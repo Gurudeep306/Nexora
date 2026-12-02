@@ -8,6 +8,8 @@
  *  - NAT: within a "lo:hi" / "lo to hi" range (±0.01) or ±0.05 of the key.
  *  - Old-pattern TF / fill-in / descriptive: loose text match, never negative.
  *  - Official keys may list alternatives separated by " or ".
+ *  - "MTA" (marks to all): the official key dropped the question, so every
+ *    candidate gets full marks, as GATE awards them, attempted or not.
  */
 
 /*
@@ -24,6 +26,11 @@ function natRange(key) {
   if (typeof key !== "string") return null;
   const m = key.match(/^\s*(-?[\d.]+)\s*(?::|to)\s*(-?[\d.]+)\s*$/i);
   return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
+/** The official key gives marks to all (the question was dropped). */
+function isMarksToAll(q) {
+  return typeof q?.answer === "string" && /^\s*MTA\s*$/i.test(q.answer);
 }
 
 /** Whether a response counts as an answer (not blank / empty selection). */
@@ -43,6 +50,10 @@ function questionMarks(q) {
  */
 function gradeQuestion(q, userAns) {
   const qMarks = questionMarks(q);
+  if (isMarksToAll(q)) {
+    const attempted = isAnswered(userAns);
+    return { attempted, correct: attempted, marks: qMarks, max: qMarks };
+  }
   if (!isAnswered(userAns)) return { attempted: false, correct: false, marks: 0, max: qMarks };
 
   let isCorrect = false;

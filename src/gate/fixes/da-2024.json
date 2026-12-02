@@ -2829,9 +2829,9 @@
       "id": "da-2024-da-50",
       "field": "text",
       "before": "Evaluate the following limit:\nlim\n𝑥→0\nln ((𝑥2+1) cos 𝑥)\n𝑥2 = ______.\nData Science and Artificial Intelligence (DA)",
-      "after": "Evaluate the following limit:\n\n$$\\lim_{x \\to 0} \\frac{\\ln\\left((x^2 + 1)\\cos x\\right)}{x^2} = \\text{______}.$$",
-      "reason": "Re-typed from the paper: removed the running page footer and broken line wraps, converted Unicode maths to KaTeX.",
-      "source": "pdf p.38"
+      "after": "Evaluate the following limit:\n\n$$\\lim_{x \\to 0} \\frac{\\ln\\left((x^2 + 1)\\cos x\\right)}{x^2} = \\text{\\_\\_\\_\\_\\_\\_}.$$",
+      "reason": "Re-typed from the paper: removed the running page footer and broken line wraps, converted Unicode maths to KaTeX. Later: KaTeX cannot render bare underscores inside \\text{}; the blank is now escaped.",
+      "source": "pdf p.38; rendering audit (scripts/gate/audit-render.mjs)"
     },
     {
       "id": "da-2024-da-50",

@@ -414,6 +414,22 @@
       "after": "Standard TTL has V_IH = 2.0 V, so no option states the threshold itself. Key D is the only option whose voltages (2.8 V up to V_CC) are all valid logic 1s: A is unbounded above V_CC, B and C include logic-0 and undefined levels.",
       "reason": "Explain the key.",
       "source": "GATE 1998 paper (GATE_PYQ/GATE1998.pdf p. 2, Q1.15) matches the bank text; key D also on GATE Overflow (gateoverflow.in/1652)."
+    },
+    {
+      "id": "cse-1998-b-75",
+      "field": "answer",
+      "before": "S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
+      "after": "S→L1.L2 {S.val = L1.val + L2.val/$2^{\\text{L2.len}}$}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
+      "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1998-b-79",
+      "field": "answer",
+      "before": "T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))",
+      "after": "$T \\leftarrow \\rho_{\\text{pre-Cno}}(\\pi_{\\text{Cno}}(\\sigma_{\\text{student no}=2310}(\\text{COMPLETED})))$; result $= \\pi_{\\text{Cno}}(\\text{COURSES}) - \\pi_{\\text{Cno}}(\\text{PRE-REQ} - (\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T))$",
+      "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

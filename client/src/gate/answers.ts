@@ -28,6 +28,11 @@ function answerList(a: GateQuestion['answer']): string[] {
   return a == null ? [] : [String(a)]
 }
 
+/** The key gives marks to all ("MTA"): the question was dropped, or no option is correct. */
+export function isMarksToAll(q: GateQuestion) {
+  return typeof q.answer === 'string' && /^\s*MTA\s*$/i.test(q.answer)
+}
+
 /** True when the question is answered by picking options. */
 export function hasOptions(q: GateQuestion) {
   return q.options.length > 0 || q.type === 'TF'
@@ -59,6 +64,7 @@ export function isSelfCheck(q: GateQuestion) {
 
 export function checkIsCorrect(q: GateQuestion, pick: Pick): boolean {
   if (pick === undefined || pick === null || pick === '' || (Array.isArray(pick) && pick.length === 0)) return false
+  if (isMarksToAll(q)) return true
   if (q.type === 'MSQ') {
     const u = (Array.isArray(pick) ? [...pick] : [pick]).sort()
     return keyAlternatives(q.answer).some((key) => {
@@ -83,6 +89,7 @@ export function checkIsCorrect(q: GateQuestion, pick: Pick): boolean {
 export function formatKey(q: GateQuestion) {
   const a = q.answer
   if (a == null || a === '') return 'Not available'
+  if (isMarksToAll(q)) return 'marks to all (every answer gets the marks; see the note)'
   if (Array.isArray(a)) return a.join(', ')
   if (typeof a === 'string') {
     return keyAlternatives(a)

@@ -5,9 +5,9 @@
       "id": "cse-1993-a-1-5",
       "field": "text",
       "before": "In questions 1.1 to 1.7 below, one or more of the alternatives are correct. Write the code letter(s) a, b, c, d corresponding to the correct alternative(s) in the answer book. Marks will be given only if all the correct alternatives have been selected and no incorrect alternative is picked up.\n\nFourier series of the periodic function (period $2\\pi$) defined by\n\n$$f(x)=\\begin{cases}0, & -p<x<\\\\ x, & 0<x<p\\end{cases}$$\n\nis\n\n$$\\frac{p}{4}+\\sum\\left[\\frac{1}{\\pi n^2}(\\cos n\\pi-1)\\cos nx-\\frac{1}{n}\\cos n\\pi\\sin nx\\right]$$\n\nBut putting $x=\\pi$, we get the sum of the series.\n\n$$1+\\frac{1}{3^2}+\\frac{1}{5^2}+\\frac{1}{7^2}+\\dots$$ is",
-      "after": "In questions 1.1 to 1.7 below, one or more of the alternatives are correct. Write the code letter(s) a, b, c, d corresponding to the correct alternative(s) in the answer book. Marks will be given only if all the correct alternatives have been selected and no incorrect alternative is picked up.\n\nFourier series of the periodic function (period $2\\pi$) defined by\n\n$$f(x)=\\begin{cases}0, & -\\pi<x<0\\\\ x, & 0<x<\\pi\\end{cases}$$\n\nis\n\n$$\\frac{\\pi}{4}+\\sum_{n=1}^{\\infty}\\left[\\frac{1}{\\pi n^2}(\\cos n\\pi-1)\\cos nx-\\frac{1}{n}\\cos n\\pi\\sin nx\\right]$$\n\nBut putting $x=\\pi$, we get the sum of the series.\n\n$$1+\\frac{1}{3^2}+\\frac{1}{5^2}+\\frac{1}{7^2}+\\dots$$ is",
-      "reason": "Retyped scan prints 'p' for π and drops the upper limit 0 of the first interval; restored the evident original (−π<x<0, 0<x<π, π/4 constant term, which the stated series requires).",
-      "source": "GATE 1993 PDF (examrace retype) + independent solution"
+      "after": "In questions 1.1 to 1.7 below, one or more of the alternatives are correct. Write the code letter(s) a, b, c, d corresponding to the correct alternative(s) in the answer book. Marks will be given only if all the correct alternatives have been selected and no incorrect alternative is picked up.\n\nFourier series of the periodic function (period $2\\pi$) defined by\n\n$$f(x)=\\begin{cases}0, & -\\pi<x<0\\\\ x, & 0<x<\\pi\\end{cases}$$\n\nis\n\n$$\\frac{\\pi}{4}+\\sum_{n=1}^{\\infty}\\left[\\frac{1}{\\pi n^2}(\\cos n\\pi-1)\\cos nx-\\frac{1}{n}\\cos n\\pi\\sin nx\\right]$$\n\nBut putting $x=\\pi$, we get the sum of the series.\n\n$$1+\\frac{1}{3^2}+\\frac{1}{5^2}+\\frac{1}{7^2}+\\dots$$\n\nis",
+      "reason": "Retyped scan prints 'p' for π and drops the upper limit 0 of the first interval; restored the evident original (−π<x<0, 0<x<π, π/4 constant term, which the stated series requires). Later: Display maths ($$…$$) followed by words on the same line never closed, so the formula showed as raw LaTeX; the words now follow on their own line.",
+      "source": "GATE 1993 PDF (examrace retype) + independent solution; rendering audit (scripts/gate/audit-render.mjs)"
     },
     {
       "id": "cse-1993-a-1-5",
@@ -136,6 +136,30 @@
       "after": "Some keys give (c) only; (a) is accepted because the circuit is a twisted-ring shift register (JK stages wired as D stages with Q̄ of the last fed back), which counts mod 6.",
       "reason": "Record why both (a) and (c) are keyed.",
       "source": "Re-derived by seqlib simulation in content/gate-notes/_checks/dl/l6_*.py (Chapter 6 key audit)"
+    },
+    {
+      "id": "cse-1993-a-2-1",
+      "field": "text",
+      "before": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\n$$\\lim_{x\\to0}\\frac{x(e^x-1)+2(\\cos x-1)}{x(1-\\cos x)}$$ is \\_\\_\\_\\_\\_\\_",
+      "after": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\n$$\\lim_{x\\to0}\\frac{x(e^x-1)+2(\\cos x-1)}{x(1-\\cos x)}$$\n\nis \\_\\_\\_\\_\\_\\_",
+      "reason": "Display maths ($$…$$) followed by words on the same line never closed, so the formula showed as raw LaTeX; the words now follow on their own line.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1993-a-2-2",
+      "field": "text",
+      "before": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nThe radius of convergence of the power series\n\n$$\\sum^{\\infty}\\frac{(3m)!}{(m!)^3}x^{3m}$$ is: \\_\\_\\_\\_\\_\\_",
+      "after": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nThe radius of convergence of the power series\n\n$$\\sum^{\\infty}\\frac{(3m)!}{(m!)^3}x^{3m}$$\n\nis: \\_\\_\\_\\_\\_\\_",
+      "reason": "Display maths ($$…$$) followed by words on the same line never closed, so the formula showed as raw LaTeX; the words now follow on their own line.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1993-a-2-8",
+      "field": "text",
+      "before": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nGiven $\\vec V=x\\cos^2y\\,\\hat i+x^2e^z\\,\\hat j+z\\sin^2y\\,\\hat k$ and S the surface of a unit cube with one corner at the origin and edges parallel to the coordinate axes, the value of integral\n\n$$\\iint_S\\vec V\\cdot\\hat n\\,dS$$ is \\_\\_\\_\\_\\_\\_",
+      "after": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nGiven $\\vec V=x\\cos^2y\\,\\hat i+x^2e^z\\,\\hat j+z\\sin^2y\\,\\hat k$ and S the surface of a unit cube with one corner at the origin and edges parallel to the coordinate axes, the value of integral\n\n$$\\iint_S\\vec V\\cdot\\hat n\\,dS$$\n\nis \\_\\_\\_\\_\\_\\_",
+      "reason": "Display maths ($$…$$) followed by words on the same line never closed, so the formula showed as raw LaTeX; the words now follow on their own line.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

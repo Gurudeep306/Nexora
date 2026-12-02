@@ -1084,11 +1084,11 @@
         },
         {
           "title": "Part (a): the fraction bits",
-          "body": "After the point the places are $2^{-1} = 0.5$, $2^{-2} = 0.25$, $2^{-3} = 0.125$:\\n$$(0.101)_2 = 1\\cdot0.5 + 0\\cdot0.25 + 1\\cdot0.125 = 0.625.$$\\nSo $x = 6 + 0.625 = 6.625$."
+          "body": "After the point the places are $2^{-1} = 0.5$, $2^{-2} = 0.25$, $2^{-3} = 0.125$:\n$$(0.101)_2 = 1\\cdot0.5 + 0\\cdot0.25 + 1\\cdot0.125 = 0.625.$$\nSo $x = 6 + 0.625 = 6.625$."
         },
         {
           "title": "Part (b): divide 1118 by 16 repeatedly",
-          "body": "- $1118 = 16\\cdot 69 + 14$ → digit E\\n- $69 = 16\\cdot 4 + 5$ → digit 5\\n- $4 = 16\\cdot 0 + 4$ → digit 4 (quotient 0, stop)"
+          "body": "- $1118 = 16\\cdot 69 + 14$ → digit E\n- $69 = 16\\cdot 4 + 5$ → digit 5\n- $4 = 16\\cdot 0 + 4$ → digit 4 (quotient 0, stop)"
         },
         {
           "title": "Part (b): read the remainders upward",
@@ -2157,7 +2157,7 @@
         }
       ],
       "answer": {
-        "value": "2^{n^2}",
+        "value": "$2^{n^2}$",
         "choice": [
           "B"
         ],
@@ -2442,7 +2442,7 @@
         },
         {
           "title": "Each term",
-          "body": "$p_1t_1 = 0.99\\times10^{-6} = 0.99\\,\\mu s$\\n\\n$p_2(T_1+t_1) = 0.00998\\times(0.001+0.000001) = 0.00998\\times0.001001 = 9.98998\\,\\mu s$\\n\\n$p_3(T_2+T_1+t_1)=0.00002\\times(0.1+0.001+0.000001)=0.00002\\times0.101001=2.02002\\,\\mu s$"
+          "body": "$p_1t_1 = 0.99\\times10^{-6} = 0.99\\,\\mu s$\n\n$p_2(T_1+t_1) = 0.00998\\times(0.001+0.000001) = 0.00998\\times0.001001 = 9.98998\\,\\mu s$\n\n$p_3(T_2+T_1+t_1)=0.00002\\times(0.1+0.001+0.000001)=0.00002\\times0.101001=2.02002\\,\\mu s$"
         },
         {
           "title": "Sum",
@@ -2611,7 +2611,7 @@
         },
         {
           "title": "Index levels",
-          "body": "Level 1: one entry per data block → $2048/32=64$ blocks.\\n\\nLevel 2: one entry per level-1 block → $\\lceil 64/32\\rceil=2$ blocks.\\n\\nLevel 3: $\\lceil 2/32\\rceil = 1$ block (root).\\n\\nIndex area $=64+2+1=\\mathbf{67}$ blocks in **3 levels**."
+          "body": "Level 1: one entry per data block → $2048/32=64$ blocks.\n\nLevel 2: one entry per level-1 block → $\\lceil 64/32\\rceil=2$ blocks.\n\nLevel 3: $\\lceil 2/32\\rceil = 1$ block (root).\n\nIndex area $=64+2+1=\\mathbf{67}$ blocks in **3 levels**."
         }
       ],
       "answer": {
@@ -2665,7 +2665,7 @@
       "steps": [
         {
           "title": "Statement and base",
-          "body": "Claim: every binary tree in which each non-leaf has exactly 2 children satisfies $L=I+1$.\\n\\nBase $I=0$: the tree is a single node, which is a leaf: $L=1=0+1$. ✓"
+          "body": "Claim: every binary tree in which each non-leaf has exactly 2 children satisfies $L=I+1$.\n\nBase $I=0$: the tree is a single node, which is a leaf: $L=1=0+1$. ✓"
         },
         {
           "title": "Inductive hypothesis",
@@ -2999,7 +2999,7 @@
         },
         {
           "title": "Function and roles",
-          "body": "**(a)** Reads **5 bytes** from input port **20H** and stores them in **5 consecutive memory locations** starting at the address held in 5000H/5001H.\\n\\n**(b)** A: receives the input byte; H,L: memory pointer (destination address, incremented); B: byte counter (5 → 0); flags: Z from DCR ends the loop. Addresses: 5000H/5001H (pointer), port 20H (input device), and the 5-byte buffer pointed to by HL."
+          "body": "**(a)** Reads **5 bytes** from input port **20H** and stores them in **5 consecutive memory locations** starting at the address held in 5000H/5001H.\n\n**(b)** A: receives the input byte; H,L: memory pointer (destination address, incremented); B: byte counter (5 → 0); flags: Z from DCR ends the loop. Addresses: 5000H/5001H (pointer), port 20H (input device), and the 5-byte buffer pointed to by HL."
         }
       ],
       "answer": {
@@ -3253,7 +3253,7 @@
         },
         {
           "title": "Normalise",
-          "body": "Decompose teach into\\n\\n- teacher(**tno**, tname)\\n- teach(**tno, cno**)\\n\\nThe common attribute tno is the key of teacher, so the split is lossless and preserves tno → tname. Final schema: Students(rollno, sname, saddr), courses(cno, cname), enroll(rollno, cno, grade), teacher(tno, tname), teach(tno, cno) — all in 3NF."
+          "body": "Decompose teach into\n\n- teacher(**tno**, tname)\n- teach(**tno, cno**)\n\nThe common attribute tno is the key of teacher, so the split is lossless and preserves tno → tname. Final schema: Students(rollno, sname, saddr), courses(cno, cname), enroll(rollno, cno, grade), teacher(tno, tname), teach(tno, cno) — all in 3NF."
         }
       ],
       "answer": {

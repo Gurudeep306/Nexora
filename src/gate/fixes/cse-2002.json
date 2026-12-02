@@ -128,6 +128,22 @@
       "after": "tm",
       "reason": "Same topic as part 62(a).",
       "source": "GATE 2002 question paper (PDF)"
+    },
+    {
+      "id": "cse-2002-b-63-a-i",
+      "field": "answer",
+      "before": "π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))",
+      "after": "$\\pi_{\\text{srollno, sname}}(\\text{STUDENT} \\bowtie (\\pi_{\\text{srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{srollno}}(\\text{OFFER})))$",
+      "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-2002-b-63-a-ii",
+      "field": "answer",
+      "before": "π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))",
+      "after": "$\\pi_{\\text{srollno, sname}}(\\text{STUDENT} \\bowtie (\\pi_{\\text{srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{srollno}}(\\pi_{\\text{cname, srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{cname, srollno}}(\\text{OFFER}))))$",
+      "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

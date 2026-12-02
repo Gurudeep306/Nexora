@@ -3001,7 +3001,7 @@
       ],
       "steps": [
         {
-          "title": "Compare f(n) with n^{log_b a}",
+          "title": "Compare $f(n)$ with $n^{\\log_b a}$",
           "body": "$n^{\\log_2 2} = n$ and $f(n) = n^{1/2} = O(n^{1-\\epsilon})$ with $\\epsilon = \\tfrac12$."
         },
         {

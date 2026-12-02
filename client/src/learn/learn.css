@@ -268,6 +268,8 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .md hr { border: 0; border-top: 1px solid var(--color-border); margin: 2em 0; }
 .md-pre { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-background); border: 1px solid var(--color-border); font: 13px/1.65 var(--font-mono); color: var(--color-text-secondary); overflow-x: auto; white-space: pre; }
 .md-display { overflow-x: auto; padding: 4px 0; color: var(--color-text-primary); }
+/* $$…$$ written inside a sentence: still shown as its own centred line. */
+.md-display-inline { display: block; }
 .md-math .katex { font-size: 1.04em; color: var(--color-text-primary); }
 .md-table-wrap { overflow-x: auto; }
 .md table { width: 100%; border-collapse: collapse; font-size: 14px; }

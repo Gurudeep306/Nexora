@@ -4428,7 +4428,7 @@
         }
       ],
       "answer": {
-        "value": "x_p + x_q ≥ max_{k≠p,q} y_k",
+        "value": "$x_p + x_q \\ge \\max_{k \\ne p,q} y_k$",
         "choice": [
           "B"
         ],
@@ -4740,7 +4740,7 @@
         }
       ],
       "answer": {
-        "value": "2^{n-3} × 3",
+        "value": "$2^{n-3} \\times 3$",
         "choice": [
           "C"
         ],

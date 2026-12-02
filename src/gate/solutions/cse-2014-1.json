@@ -781,7 +781,7 @@
         },
         {
           "title": "Clear the division",
-          "body": "$312_b = 20_b \\times 13.1_b$:\\n$$3b^2 + b + 2 = 2b\\left(b + 3 + \\frac1b\\right) = 2b^2 + 6b + 2.$$"
+          "body": "$312_b = 20_b \\times 13.1_b$:\n$$3b^2 + b + 2 = 2b\\left(b + 3 + \\frac1b\\right) = 2b^2 + 6b + 2.$$"
         },
         {
           "title": "Solve",

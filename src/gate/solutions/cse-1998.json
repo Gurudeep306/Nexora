@@ -4670,7 +4670,7 @@
       "verification": "Parsed \"begin d semi s semi s end\": Program → begin d semi X end; X → sY; Y → semi s Y; Y → ε on end ✓."
     },
     "cse-1998-b-75": {
-      "approach": "Synthesise for each L both its integer value and its length; the fractional part is L2.val / 2^{L2.len}.",
+      "approach": "Synthesise for each L both its integer value and its length; the fractional part is $\\text{L2.val} / 2^{\\text{L2.len}}$.",
       "concepts": [
         "S-attributed definition",
         "synthesized attributes",
@@ -4691,7 +4691,7 @@
         }
       ],
       "answer": {
-        "value": "S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
+        "value": "S→L1.L2 {S.val = L1.val + L2.val/$2^{\\text{L2.len}}$}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
         "matchesKey": true
       },
       "pitfalls": [
@@ -4957,7 +4957,7 @@
         }
       ],
       "answer": {
-        "value": "T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))",
+        "value": "$T \\leftarrow \\rho_{\\text{pre-Cno}}(\\pi_{\\text{Cno}}(\\sigma_{\\text{student no}=2310}(\\text{COMPLETED})))$; result $= \\pi_{\\text{Cno}}(\\text{COURSES}) - \\pi_{\\text{Cno}}(\\text{PRE-REQ} - (\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T))$",
         "matchesKey": true
       },
       "shortcut": "Equivalently π_Cno(COURSES) − π_Cno(PRE-REQ ▷ T) (anti-join on pre-Cno).",

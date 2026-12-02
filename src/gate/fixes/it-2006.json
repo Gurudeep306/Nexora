@@ -161,9 +161,9 @@
       "id": "it-2006-cs-28",
       "field": "reviewNote",
       "before": "Integrand and limits are blurred in the scan; recovered from gateoverflow (https://gateoverflow.in/3567/gate-it-2006-question-28). The correct value sqrt(5*pi) matches none of the options (likely a printing/typo issue in the paper), so answer left null.",
-      "after": "As printed, the integral equals $\\sqrt{5\\pi} \\approx 3.96$, matching no option (stored key holds this value, not a letter). Option A (1/2) is correct only if the normalising factor $1/\\sqrt{20\\pi}$ of the $N(0,10)$ density was dropped from the paper; the solution proves $\\sqrt{5\\pi}$ and selects A under that reading. Needs an authoritative key.",
-      "reason": "Solved independently; PDF Q.28 checked",
-      "source": "GATE 2006 IT question paper (GATE2006IT.pdf)"
+      "after": "No option is correct as printed: the integral equals $\\sqrt{5\\pi} \\approx 3.96$ (the question and options match the official paper). Option A (1/2) is right only if the paper meant the $N(0,10)$ density with its factor $1/\\sqrt{20\\pi}$. Graded as marks to all until an official key is found.",
+      "reason": "Solved independently; PDF Q.28 checked Later: The note now says how the question is graded.",
+      "source": "GATE 2006 IT question paper (GATE2006IT.pdf); GATE 2006 IT paper (GATE2006IT.pdf, page 4, Q28), checked against the page image"
     },
     {
       "id": "it-2006-cs-36",
@@ -327,17 +327,17 @@
       "id": "it-2006-cs-80",
       "field": "needsReview",
       "before": false,
-      "after": true,
-      "reason": "Stored key A (Both I and IV) contradicts the standard closure result that half(L) is regular whenever L is regular; only repeat(L) can be non-regular, so the provable answer is B (Only I).",
-      "source": "GATE 2006 IT question paper (GATE2006IT.pdf)"
+      "after": false,
+      "reason": "Stored key A (Both I and IV) contradicts the standard closure result that half(L) is regular whenever L is regular; only repeat(L) can be non-regular, so the provable answer is B (Only I). Later: Key corrected and proved in the solution; nothing left to review.",
+      "source": "GATE 2006 IT question paper (GATE2006IT.pdf); key correction"
     },
     {
       "id": "it-2006-cs-80",
       "field": "reviewNote",
       "before": null,
-      "after": "Stored key A claims half(L) can be non-regular, but half(L) is always regular for regular L (DFA on pairs (state, set of states reaching F in |u| steps)); prefix and suffix are also closed. Only repeat(L) can be non-regular (repeat((a+b)*) = {ww}). Provable answer: B (Only I). Key not changed because no official key is available.",
-      "reason": "Explain the disagreement with the stored key.",
-      "source": "GATE 2006 IT question paper (GATE2006IT.pdf)"
+      "after": "Key corrected from A to B: $half(L)$ is always regular for a regular $L$; only $repeat(L)$ can be non-regular.",
+      "reason": "Explain the disagreement with the stored key. Later: The note now records the correction instead of asking for one.",
+      "source": "GATE 2006 IT question paper (GATE2006IT.pdf); key correction"
     },
     {
       "id": "it-2006-cs-76",
@@ -346,6 +346,22 @@
       "after": "First equation is printed 'x + 3/2 = 9' (blurred); read as x + y/2 = 9 following the published version. The question does not say which matrix: the Jacobi iteration matrix of the reordered system (3x + y = 10 first) has Frobenius norm sqrt(1/9 + 4) = 2.03 (key D), while the Gauss-Seidel matrix of the same system gives sqrt(5)/3 = 0.745 (option A). Kept the published key D.",
       "reason": "More precise note on the ambiguity.",
       "source": "GATE 2006 IT question paper (GATE2006IT.pdf)"
+    },
+    {
+      "id": "it-2006-cs-28",
+      "field": "answer",
+      "before": "\\sqrt{5\\pi}",
+      "after": "MTA",
+      "reason": "The key was a value ($\\sqrt{5\\pi}$), not an option letter, so no answer could ever be marked correct. As printed the integral is $\\sqrt{5\\pi} \\approx 3.96$ and no option matches, so it is graded as marks to all.",
+      "source": "GATE 2006 IT paper (GATE2006IT.pdf, page 4, Q28), checked against the page image"
+    },
+    {
+      "id": "it-2006-cs-80",
+      "field": "answer",
+      "before": "A",
+      "after": "B",
+      "reason": "half(L) of a regular L is always regular (standard closure result); repeat(L) can be non-regular (L = a*b gives {aⁿbaⁿb}); prefix and suffix are regular. Only I.",
+      "source": "GATE 2006 IT Q80; closure properties of regular languages"
     }
   ]
 }

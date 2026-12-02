@@ -92,6 +92,14 @@
       "after": "regular",
       "reason": "The question proves closure of regular languages under prefix and reversal by construction; no pumping lemma is involved.",
       "source": "GATE 1997 paper Q66"
+    },
+    {
+      "id": "cse-1997-a-34",
+      "field": "text",
+      "before": "The expression $(a*b)*c$ op ….. where 'op' is one of '+', '*' and '↑' (exponentiation) can be evaluated on a CPU with a single register without storing the value of $(a*b)$ if",
+      "after": "The expression $(a*b)*c$ op ….. where 'op' is one of '+', '\\*' and '↑' (exponentiation) can be evaluated on a CPU with a single register without storing the value of $(a*b)$ if",
+      "reason": "The quoted operator '*' started an italic run that swallowed the maths after it; it is now escaped.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

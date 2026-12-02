@@ -183,6 +183,22 @@
       "after": true,
       "reason": "True value x5 = 13 is not among the options (5, 7, 8, 16); stored key '13' names no option.",
       "source": "independent solution"
+    },
+    {
+      "id": "cse-2008-cs-79",
+      "field": "answer",
+      "before": "13",
+      "after": "MTA",
+      "reason": "The key was a value (\"13\"), not an option letter, so no answer could ever be marked correct. $x_5 = 13$ is not among the options, so it is graded as marks to all.",
+      "source": "GATE 2008 CS paper (GATE2008.pdf, page 17, Q79), checked against the page image"
+    },
+    {
+      "id": "cse-2008-cs-79",
+      "field": "reviewNote",
+      "before": "True value is 13, which is not among the options; official key/treatment unknown (possibly dropped or marks to all).",
+      "after": "No option is correct: strings with no two consecutive 0s follow $x_n = x_{n-1} + x_{n-2}$ with $x_1 = 2$, $x_2 = 3$, so $x_5 = 13$, and the options are 5, 7, 8 and 16 (they match the official paper). Graded as marks to all until an official key is found.",
+      "reason": "The note now gives the value and says how the question is graded.",
+      "source": "GATE 2008 CS paper (GATE2008.pdf, page 17, Q79), checked against the page image"
     }
   ]
 }

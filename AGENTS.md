@@ -104,6 +104,7 @@ cd client && npx oxlint src                   # lint
 cd client && npx vite build                   # production build
 npm run notes:check                           # GATE notes integrity
 npm run nexus:check                           # Nexus subject files
+node scripts/gate/audit-render.mjs --solutions # GATE questions display cleanly
 node scripts/hive-demo.js                     # Hive demo with mock providers (login owner / owner123)
 ```
 
@@ -411,6 +412,11 @@ from a range, since test files run in parallel and a clash fails the run.
   problem has solutions in all five languages. See `client/src/learn/AUTHORING.md`.
 - **GATE**: see `docs/gate/AUTHORING_QUICK.md` and `docs/gate/SOLUTION_AUTHORING.md`.
   Check every solution against the official paper.
+  Questions and solutions must display cleanly: `node scripts/gate/audit-render.mjs --solutions`
+  (also a test) finds raw LaTeX, stray `$` and maths KaTeX can't render. Write a
+  literal dollar (the parser end marker) as `\$`, blanks as `\_\_\_`. A key of
+  `MTA` means marks to all (dropped, or no option is correct): everyone gets the
+  marks. Correct a question through `src/gate/fixes/<paper>.json`, one entry per field.
 - **GATE notes subjects** (lessons, animations, Live Labs, PYQ mapping, Nexus
   links) are built with the binding pipeline in `docs/gate/notes-pipeline/`
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
