@@ -3910,6 +3910,14 @@
       "after": "Check each option against the 8 rows of the table. Row P = 0, Q1Q0 = 00 needs D1 D0 = 01: options A, C and D give D0 = 0 or D1 = 1 there. Option B, D1 = P′Q1 + P′Q0 + Q1Q0 and D0 = P′Q0′ + P′Q1 + Q1Q0′, matches all 8 rows. Answer: (B).",
       "reason": "The legacy free-text solution contradicts the key or the circuit; replaced with a short correct solution (the full teacher-style v2 solution is in src/gate/solutions).",
       "source": "Re-derived by seqlib simulation in content/gate-notes/_checks/dl/l6_*.py (Chapter 6 key audit)"
+    },
+    {
+      "id": "cse-2026-1-cs-37",
+      "field": "type",
+      "before": "MCQ",
+      "after": "MSQ",
+      "reason": "The official GATE 2026 CS-1 answer key lists Q.47 as MSQ (key A). As an MCQ it carried negative marks it should not have.",
+      "source": "GATE 2026 CS-1 official answer key (gate2026.iitg.ac.in)"
     }
   ]
 }

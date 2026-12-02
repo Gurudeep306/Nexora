@@ -102,3 +102,8 @@ test('an MCQ key is always an option letter (or MTA)', () => {
     [],
   );
 });
+
+test('the bank agrees with every stored official answer key (type, answer, marks)', async () => {
+  const { checkAll } = await load('scripts/gate/official-keys.mjs');
+  assert.deepEqual(checkAll(), [], 'run: node scripts/gate/official-keys.mjs check');
+});
