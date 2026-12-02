@@ -1109,3 +1109,8 @@
     animation: none;
   }
 }
+/* "Write on this device": the pad opens here, on a tablet. */
+.hs-here {
+  justify-self: start;
+  text-decoration: none;
+}

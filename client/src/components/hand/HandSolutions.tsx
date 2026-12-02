@@ -378,6 +378,8 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
   const [preview, setPreview] = useState<string | null>(null)
   const lastPreview = useRef(0)
   const device = mode === 'pad' ? 'tablet' : 'phone'
+  // Already on a tablet (or the installed app on an iPad): open the pad right here, full screen.
+  const [onThisDevice] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) >= 600)
   const until = new Date(link.expiresAt)
   const [madeAt] = useState(() => Date.now())
   const untilText = `${until.toDateString() === new Date(madeAt).toDateString() ? 'today' : 'tomorrow'} at ${until.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
@@ -449,6 +451,11 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
               Copy
             </button>
           </div>
+          {mode === 'pad' && onThisDevice && (
+            <a className="hs-add hs-here" href={link.url}>
+              Write on this device
+            </a>
+          )}
           <p className="hs-fine">No sign-in needed on the {device}. The code only adds work to this question, for you.</p>
         </div>
       </div>
