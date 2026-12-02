@@ -5,9 +5,9 @@ The complete operating-systems course, with the GATE course as a view of it
 bar, §0–§5): read both before you start.
 
 **What is different from the older subjects.** There are no handwritten
-reference notes behind this subject. Lessons are written from first
-principles in our own words, checked against the sources below, and cover
-the **whole** university syllabus. Lessons beyond the GATE syllabus carry
+reference notes behind this subject. Lessons are built on the standard
+textbooks below, explained in our own simple words, and cover the **whole**
+university syllabus. Lessons beyond the GATE syllabus carry
 `scope: beyond` in their frontmatter; everything else is GATE.
 
 **State today:** nothing written. The concept graph is done
@@ -25,16 +25,25 @@ hierarchy, caches), `dsa` (queues, trees, hashing), `c` (pointers, structs).
 **Feeds into:** `cn` (sockets), `dbms` (concurrency control, buffer
 management). Link both ways.
 
-## Sources (check facts against them; never copy)
+## Sources: the evidence base (owner's choice, 2026-12)
 
-| Source | Licence | Use |
-|---|---|---|
-| Hailperin, *Operating Systems and Middleware* | CC BY-SA | facts, structure, examples may be adapted (credit; the adapted lesson is CC BY-SA) |
-| Arpaci-Dusseau, *Operating Systems: Three Easy Pieces* | free to read, not reusable | check facts; link chapters as further reading |
-| *xv6* source and book (MIT) | code MIT | show real kernel code in small excerpts with credit |
-| POSIX / Linux man pages | various | exact system-call semantics (`fork`, `exec`, `wait`, `pipe`, `mmap`, `pthread_*`, `sem_*`) |
-| NPTEL operating-systems courses | CC BY-NC-SA | check facts; embed lecture videos with timestamps, never copy text |
-| GATE PYQs and official keys | — | every PYQ embedded with its full solution |
+Every lesson is **evidence-based**: built on the standard textbooks, read and
+understood, then explained in **our own simple words** with our own examples,
+diagrams and animations. Each lesson's `sources` lists the books and chapters
+it rests on, so every statement can be traced. Never copy sentences, figures,
+tables or worked examples from any book; never invent facts that the books do
+not support. Where the books disagree (terminology, conventions), say so and
+follow the convention GATE uses.
+
+| Book | Use |
+|---|---|
+| Silberschatz, Galvin, Gagne, *Operating System Concepts* (10th ed.) | the main reference: the GATE syllabus follows it closely |
+| Tanenbaum, Bos, *Modern Operating Systems* (4th ed.) | second view, especially processes, memory, file systems |
+| Stallings, *Operating Systems: Internals and Design Principles* (9th ed.) | concurrency, scheduling, I/O and disk scheduling |
+| Arpaci-Dusseau, *Operating Systems: Three Easy Pieces* (free online) | intuition, virtualisation, concurrency, persistence, crash consistency |
+| Hailperin, *Operating Systems and Middleware* (CC BY-SA) | synchronisation, transactions, security |
+| POSIX / Linux man pages, *xv6* (MIT) | exact system-call behaviour; real kernel code in small excerpts with credit |
+| GATE PYQs and official keys | every PYQ embedded with its full solution |
 
 ## Chapters (lessons in order; `beyond` marks the complete-course-only ones)
 
