@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "title": "Context switches cost time",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "The same four processes under FCFS. Above: switching is free. Below: every switch from one process to another costs 1 ms of kernel work (orange).",
+ "elements": [
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 21,
+   "bars": [],
+   "label": "no switching cost",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 130,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 21,
+   "bars": [],
+   "label": "1 ms per switch",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 210,
+   "w": 420,
+   "h": 165,
+   "bars": [
+    {
+     "label": "free switch",
+     "value": 0
+    },
+    {
+     "label": "1 ms switch",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": " %",
+   "label": "useful CPU utilisation",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Without overhead the four bursts fill 0 to 18 ms with no gap: utilisation 100 %.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 16,
+        "label": "P3"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "P4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "free switch",
+        "value": 100,
+        "tone": "success"
+       },
+       {
+        "label": "1 ms switch",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a 1 ms switch between different processes there are 3 switches (the first dispatch is not counted here). Everything finishes at 21 instead of 18.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 18,
+        "label": "P3"
+       },
+       {
+        "from": 18,
+        "to": 19,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 19,
+        "to": 21,
+        "label": "P4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Useful utilisation = useful work / total time = 18 / 21 = 85.7 %. The more often a scheduler switches, the more this overhead matters: keep it in mind for round robin with a small quantum.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "free switch",
+        "value": 100,
+        "tone": "success"
+       },
+       {
+        "label": "1 ms switch",
+        "value": 85.7,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

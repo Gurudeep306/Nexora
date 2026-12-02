@@ -4,6 +4,12 @@ import { allAlgorithms, registerAlgorithms } from '../engine/registry'
 import { EXAMPLES } from '../engine/examples'
 import { VizPlayer } from '../engine/VizPlayer'
 import '../algorithms'
+import { VizPlayer as SceneViz } from '@/viz/VizPlayer'
+import type { VizSpec } from '@/viz/schema'
+import '@/viz/viz.css'
+
+// Notes scenes (content/gate-notes/<subject>/viz/<name>.json), loaded only here.
+const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', { import: 'default' })
 
 /**
  * Development-only gallery of every animation (mounted at /viz-lab when
@@ -13,9 +19,40 @@ import '../algorithms'
  *   /viz-lab                      every topic's animations, grouped
  *   /viz-lab?topic=graph-basics   one topic
  *   /viz-lab?algo=ex-ll-reverse   one animation
+ *   /viz-lab?scene=os             every notes scene of a subject
+ *   /viz-lab?scene=os/fcfs-gantt  one notes scene
  */
 export default function VizLab() {
   const q = new URLSearchParams(window.location.search)
+  const scene = q.get('scene')
+  if (scene) return <SceneLab scene={scene} />
+  return <AlgoLab q={q} />
+}
+
+function SceneLab({ scene }: { scene: string }) {
+  const [specs, setSpecs] = useState<[string, VizSpec][] | null>(null)
+  const [clean, setClean] = useState(false)
+  useEffect(() => {
+    const [subject, name] = scene.split('/')
+    const keys = Object.keys(SCENES).filter((k) => k.includes(`/gate-notes/${subject}/viz/`) && (!name || k.endsWith(`/${name}.json`)))
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await SCENES[k]()) as VizSpec] as [string, VizSpec])).then(setSpecs)
+  }, [scene])
+  return (
+    <div className="mx-auto max-w-3xl space-y-8 p-6">
+      <h1 className="font-display text-2xl">Viz lab · {scene}</h1>
+      {!specs && <p className="text-sm">Loading…</p>}
+      {specs?.length === 0 && <p className="text-sm">No scenes.</p>}
+      {specs?.map(([name, spec]) => (
+        <section key={name} data-scene={name}>
+          <p className="mb-2 font-mono text-xs">{name}</p>
+          <SceneViz spec={spec} cleanLines={clean} onCleanLines={setClean} />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function AlgoLab({ q }: { q: URLSearchParams }) {
   const topicId = q.get('topic')
   const algoId = q.get('algo')
   const [, setTick] = useState(0)

@@ -1,0 +1,340 @@
+{
+ "version": 1,
+ "title": "Waiting, turnaround and response time, read off the chart",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "The same FCFS schedule, now one row per process. A dashed bar is time the process spends in the ready queue; a solid bar is time on the CPU.",
+ "elements": [
+  {
+   "id": "lP1",
+   "type": "text",
+   "x": 20,
+   "y": 56,
+   "text": "P1",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "gP1",
+   "type": "gantt",
+   "x": 60,
+   "y": 40,
+   "w": 560,
+   "h": 30,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "lP2",
+   "type": "text",
+   "x": 20,
+   "y": 118,
+   "text": "P2",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "gP2",
+   "type": "gantt",
+   "x": 60,
+   "y": 102,
+   "w": 560,
+   "h": 30,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "lP3",
+   "type": "text",
+   "x": 20,
+   "y": 180,
+   "text": "P3",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "gP3",
+   "type": "gantt",
+   "x": 60,
+   "y": 164,
+   "w": 560,
+   "h": 30,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "lP4",
+   "type": "text",
+   "x": 20,
+   "y": 242,
+   "text": "P4",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "gP4",
+   "type": "gantt",
+   "x": 60,
+   "y": 226,
+   "w": 560,
+   "h": 30,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 300,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "waiting",
+     "value": 0
+    },
+    {
+     "label": "turnaround",
+     "value": 0
+    },
+    {
+     "label": "response",
+     "value": 0
+    }
+   ],
+   "max": 12,
+   "label": "averages (ms)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 arrives at 0, first gets the CPU at 0 and finishes at 5. Waiting = 0 (time in the queue), turnaround = 5 − 0 = 5, response = 0 − 0 = 0.",
+   "patches": [
+    {
+     "id": "gP1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       }
+      ],
+      "ticks": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "lP1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 arrives at 1, first gets the CPU at 5 and finishes at 8. Waiting = 4 (time in the queue), turnaround = 8 − 1 = 7, response = 5 − 1 = 4.",
+   "patches": [
+    {
+     "id": "gP2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 5,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P2"
+       }
+      ],
+      "ticks": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "lP2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lP1",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 arrives at 2, first gets the CPU at 8 and finishes at 16. Waiting = 6 (time in the queue), turnaround = 16 − 2 = 14, response = 8 − 2 = 6.",
+   "patches": [
+    {
+     "id": "gP3",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 8,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 8,
+        "to": 16,
+        "label": "P3"
+       }
+      ],
+      "ticks": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "lP3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lP2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 arrives at 4, first gets the CPU at 16 and finishes at 18. Waiting = 12 (time in the queue), turnaround = 18 − 4 = 14, response = 16 − 4 = 12.",
+   "patches": [
+    {
+     "id": "gP4",
+     "set": {
+      "bars": [
+       {
+        "from": 4,
+        "to": 16,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "P4"
+       }
+      ],
+      "ticks": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "lP4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lP3",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Averages: waiting 5.5, turnaround 10, response 5.5. Turnaround always equals waiting plus the burst (here 10 = 5.5 + the average burst 4.5). In a non-preemptive scheduler a process runs in one piece, so response equals waiting.",
+   "patches": [
+    {
+     "id": "lP4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "waiting",
+        "value": 5.5,
+        "tone": "warning"
+       },
+       {
+        "label": "turnaround",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "response",
+        "value": 5.5,
+        "tone": "subject"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
