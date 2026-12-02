@@ -594,3 +594,55 @@
     height: 40px;
   }
 }
+
+/* ── Connecting the iPad Notes app (/notes-setup) ── */
+.hw-notes-setup {
+  max-width: 480px;
+}
+.hw-notes-steps {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  text-align: left;
+}
+.hw-notes-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  counter-increment: step;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.hw-notes-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.hw-notes-steps li > .hw-btn,
+.hw-notes-steps li > .hw-notes-missing {
+  grid-column: 2;
+  justify-self: start;
+}
+.hw-notes-missing {
+  font-size: 14px;
+  color: var(--color-state-warning);
+}
+.hw-notes-fine {
+  font-size: 13px !important;
+  color: var(--color-text-muted) !important;
+}

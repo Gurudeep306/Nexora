@@ -112,6 +112,7 @@ export interface SiteAdmin {
     registrations: { open: boolean }
     feature_flags: Record<FeatureFlag, boolean>
     maintenance: { enabled: boolean; message: string }
+    notes_shortcut_url: string | null
   }
   privateActive: boolean
   ownerSource: 'env' | 'cli' | 'config' | null

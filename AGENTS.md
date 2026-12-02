@@ -221,6 +221,11 @@ from a range, since test files run in parallel and a clash fails the run.
   for one member and one question for 12 hours and can only add solutions,
   so `/pad`, `/snap` and `/api/hand/device/*` pass private mode. Private until
   shared; shared ones show to others only after they answer, most helpful first.
+  **iPad Notes**: members can write in Apple's own Notes app instead; a Shortcut
+  in the share sheet posts each page to `/api/hand/notes/page` with the member's
+  personal key, and pages join the question their computer is waiting on
+  ("Write by hand → iPad Notes"). The owner builds the Shortcut once and pastes
+  its iCloud link in Admin → Site (`docs/hand/NOTES_SHORTCUT.md`).
 - **Live** (`/live`; server `src/routes/live-rooms.js` and `src/live/*`, client
   `client/src/live/`): study rooms and calls. Video or voice, several screens
   at once, a whiteboard, a tablet joined by QR (`/live/d/<token>`, no sign-in,

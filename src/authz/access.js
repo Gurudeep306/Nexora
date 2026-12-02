@@ -48,7 +48,10 @@ const isApi = (p) => /^\/api(\/|$)/i.test(canon(p));
 // The Hive bridge authenticates with its own machine token (src/routes/hive.js).
 // A handwriting link (/pad, /snap) is opened on a tablet or phone that is not
 // signed in: its token stands for the member (src/routes/hand.js).
-const isHandDevice = (p) => /^\/api\/hand\/device\/[A-Za-z0-9_-]{20,64}(\/preview)?$/.test(canon(p));
+const isHandDevice = (p) =>
+  /^\/api\/hand\/device\/[A-Za-z0-9_-]{20,64}(\/preview)?$/.test(canon(p)) ||
+  // A page from the iPad's Notes app (a Shortcut): the member's own key is the credential.
+  /^\/api\/hand\/notes\/(page|shortcut)$/.test(canon(p));
 // A tablet added to a Live room by QR: its token is the key (src/routes/live-rooms.js).
 const isLiveDevice = (p) => /^\/api\/live\/device\/[A-Za-z0-9_-]{20,64}$/.test(canon(p));
 // A tablet recording an explanation by QR: its token is the key (src/routes/explain.js).
@@ -58,6 +61,7 @@ function isPublicPath(p) {
   if (isApi(p)) return isPublicApi(p);
   if (p === "/auth" || p.startsWith("/auth/")) return true; // sign-in page + OAuth
   if (/^\/(pad|snap)\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // handwriting device pages
+  if (/^\/notes-setup\/?$/.test(p)) return true; // connecting the iPad Notes app (the key is in the #fragment)
   if (/^\/live\/d\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet joining a Live room
   if (/^\/explain\/pad\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet recording an explanation
   if (p.startsWith("/uploads/")) return false;

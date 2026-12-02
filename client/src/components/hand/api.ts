@@ -12,7 +12,7 @@ export interface HandSolution {
   id: string
   kind: HandKind
   target: string
-  source: 'pad' | 'photo' | 'upload'
+  source: 'pad' | 'photo' | 'upload' | 'notes'
   images: string[]
   note: string
   visibility: Visibility
@@ -47,7 +47,7 @@ export const handApi = {
   list: (kind: HandKind, target: string) => api.get<{ ok: true; mine: HandSolution[]; community: HandSolution[] }>('/api/hand/solutions', { query: { kind, target } }),
   link: (kind: HandKind, target: string, mode: HandMode) => api.post<{ ok: true; token: string; path: string; expiresAt: number }>('/api/hand/links', { kind, target, mode }),
   watch: (token: string) =>
-    api.get<{ ok: true; state: 'waiting' | 'opened' | 'sent' | 'expired'; solutionId: string | null; expiresAt: number; previewAt: number }>(`/api/hand/links/${enc(token)}`),
+    api.get<{ ok: true; state: 'waiting' | 'opened' | 'sent' | 'expired'; solutionId: string | null; expiresAt: number; previewAt: number; pages: number }>(`/api/hand/links/${enc(token)}`),
   preview: (token: string) => api.get<{ ok: true; image: string | null; at: number }>(`/api/hand/links/${enc(token)}/preview`),
   mine: () => api.get<{ ok: true; solutions: HandSolution[] }>('/api/hand/mine').then((r) => r.solutions),
   vote: (id: string, on: boolean) => (on ? api.put : api.delete)<{ ok: true; votes: number; voted: boolean }>(`/api/hand/solutions/${enc(id)}/vote`),
@@ -57,7 +57,36 @@ export const handApi = {
   device: (token: string) => api.get<{ ok: true } & DeviceInfo>(`/api/hand/device/${enc(token)}`),
   send: (token: string, images: string[], note?: string) => api.post<{ ok: true; id: string }>(`/api/hand/device/${enc(token)}`, { images, note }),
   sendPreview: (token: string, image: string) => api.put<{ ok: true }>(`/api/hand/device/${enc(token)}/preview`, { image }),
+  /* The iPad's Notes app, through a Shortcut (docs/hand/NOTES_SHORTCUT.md). */
+  notes: () => api.get<{ ok: true } & NotesStatus>('/api/hand/notes'),
+  /** A new personal key for the Shortcut; any older one stops working. */
+  notesKey: () => api.post<{ ok: true; key: string } & NotesStatus>('/api/hand/notes/key'),
+  notesDisconnect: () => api.delete<{ ok: true }>('/api/hand/notes/key'),
+  /** Make this question the one pages from Notes join (for 12 hours, or until another is picked). */
+  notesWait: (kind: HandKind, target: string) =>
+    api.post<{ ok: true; links: { notes: { token: string; path: null; expiresAt: number } } }>('/api/hand/links', { kind, target, modes: ['notes'] }).then((r) => r.links.notes),
 }
+
+export interface NotesStatus {
+  connected: boolean
+  createdAt: number | null
+  lastUsedAt: number | null
+  /** The Shortcut to add on the iPad (an iCloud link), when the team has published it. */
+  shortcutUrl: string | null
+  waiting: { token: string; title: string; expiresAt: number } | null
+}
+
+/**
+ * The page the iPad opens to finish setting up. The key rides in the
+ * #fragment (never sent to a server); the URL stays short enough for the
+ * logo QR card (high error correction holds about 119 characters).
+ */
+export function notesSetupUrl(key: string) {
+  return `${window.location.origin}/notes-setup#k=${key}`
+}
+
+/** The Shortcut's iCloud link, for the iPad's setup page (no sign-in there). */
+export const notesShortcutUrl = () => api.get<{ ok: true; shortcutUrl: string | null }>('/api/hand/notes/shortcut').then((r) => r.shortcutUrl)
 
 export type HandLink = { token: string; path: string; expiresAt: number }
 export type HandLinks = Record<HandMode, HandLink>

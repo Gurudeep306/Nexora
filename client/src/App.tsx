@@ -15,6 +15,7 @@ import { AdminRoute, AuthorRoute, HiveRoute } from '@/components/admin/AdminRout
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
+const NotesSetupPage = lazy(() => import('@/pages/hand/NotesSetupPage'))
 // Live: study rooms and calls. The room and the tablet page are full screen.
 const LiveLobbyPage = lazy(() => import('@/pages/live/LiveLobbyPage'))
 const LiveRoomPage = lazy(() => import('@/pages/live/LiveRoomPage'))
@@ -130,6 +131,7 @@ export default function App() {
           {/* Handwriting on a tablet or a phone: opened from a one-time link, no sign-in. */}
           <Route path="/pad/:token" element={<PadPage />} />
           <Route path="/snap/:token" element={<SnapPage />} />
+          <Route path="/notes-setup" element={<NotesSetupPage />} />
           <Route path="/live/d/:token" element={<LiveDevicePage />} />
           <Route path="/explain/pad/:token" element={<ExplainPadPage />} />
           <Route path="/live/:code" element={<RequireAuth><LiveRoomPage /></RequireAuth>} />

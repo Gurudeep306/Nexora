@@ -5,7 +5,12 @@
 //     at /pad/<token> on that device, and Submit sends the pages here;
 //   - a phone camera: the link opens /snap/<token>, which takes photos of
 //     working done on paper and sends them;
-//   - an upload from the device they are on.
+//   - an upload from the device they are on;
+//   - the iPad's own Notes app: a Shortcut in the share sheet sends each page
+//     to POST /api/hand/notes/page with the member's personal key, and the
+//     pages join the question the member's computer is waiting on (a "notes"
+//     link, made when they pick "iPad Notes" under a question). Setup steps:
+//     docs/hand/NOTES_SHORTCUT.md.
 // The tablet or phone is not signed in: the link's token stands for the member,
 // for one question, for a limited time (LINK_TTL_MS), and can only add
 // solutions. Solutions are private until their author shares them; public ones
@@ -20,6 +25,7 @@ const { requireAuthenticatedUser } = require("../middleware/auth");
 const { hasAnyAdminPerm } = require("../authz/permissions");
 const { persistUpload } = require("../upload-store");
 const { loadGateBank } = require("./gate");
+const { getSettings } = require("../authz/site-settings");
 
 // Long enough to solve a whole paper on the tablet in one sitting.
 const LINK_TTL_MS = 12 * 60 * 60 * 1000;
@@ -28,7 +34,10 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_SOLUTIONS_PER_TARGET = 30;
 const NOTE_MAX = 500;
 const KINDS = new Set(["gate"]);
-const MODES = new Set(["pad", "photo"]);
+const MODES = new Set(["pad", "photo", "notes"]);
+// Pages sent from the Notes app within this time join the same solution.
+const NOTES_JOIN_MS = 5 * 60 * 1000;
+const NOTES_KEY_RE = /^nk_[A-Za-z0-9_-]{40,60}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/;
 const DIR = path.join(__dirname, "..", "..", "public", "uploads", "hand");
 
@@ -101,6 +110,13 @@ async function ensureTables() {
     created_at INTEGER NOT NULL,
     PRIMARY KEY (solution_id, username)
   )`);
+  // One personal key per member for the Notes-app Shortcut (only its hash is kept).
+  await run(`CREATE TABLE IF NOT EXISTS hand_notes_keys (
+    username TEXT PRIMARY KEY,
+    key_hash TEXT NOT NULL UNIQUE,
+    created_at INTEGER NOT NULL,
+    last_used_at INTEGER
+  )`);
   await run(`CREATE INDEX IF NOT EXISTS idx_hand_solutions_target ON hand_solutions(kind, target, visibility)`);
   await run(`CREATE INDEX IF NOT EXISTS idx_hand_solutions_user ON hand_solutions(username, kind, target)`);
 }
@@ -153,6 +169,35 @@ async function saveImages(list) {
     urls.push(url);
   }
   return urls;
+}
+
+/** Check and store one raw image (a page from the Notes-app Shortcut). */
+async function saveRawImage(data) {
+  if (!Buffer.isBuffer(data) || !data.length) bad("Send the page as an image (the Shortcut's request body: File).");
+  if (data.length > MAX_IMAGE_BYTES) bad("This page is too large (max 5 MB). In the Shortcut, convert it to JPEG first.", 413);
+  const kind = MAGIC.find(([, test]) => test(data))?.[0];
+  if (!kind) bad("This isn't a PNG, JPG or WebP image. In the Shortcut, convert each page to JPEG before sending (HEIC and PDF are not read).", 415);
+  fs.mkdirSync(DIR, { recursive: true });
+  const name = `${crypto.randomBytes(16).toString("hex")}.${kind}`;
+  const abs = path.join(DIR, name);
+  fs.writeFileSync(abs, data);
+  const url = `/uploads/hand/${name}`;
+  await persistUpload(url, abs);
+  return url;
+}
+
+const hashKey = (key) => crypto.createHash("sha256").update(key).digest("hex");
+
+/** The member a Notes-app key belongs to (not banned), or null. */
+async function notesKeyOwner(req) {
+  const m = /^Bearer\s+(\S+)$/i.exec(String(req.headers.authorization || ""));
+  const key = m?.[1];
+  if (!key || !NOTES_KEY_RE.test(key)) return null;
+  const row = await get("SELECT username FROM hand_notes_keys WHERE key_hash=?", [hashKey(key)]);
+  if (!row) return null;
+  const access = await require("../authz/access").loadUserAccess(row.username);
+  if (!access || access.ban) return null;
+  return row.username;
 }
 
 async function createSolution({ username, kind, target, source, images, note }) {
@@ -258,7 +303,8 @@ function createHandRouter() {
     const rows = modes.map((mode) => {
       // 128 random bits: short, so the QR code has fewer modules and scans fast.
       const token = crypto.randomBytes(16).toString("base64url");
-      links[mode] = { token, path: `/${mode === "pad" ? "pad" : "snap"}/${token}`, expiresAt: now + LINK_TTL_MS };
+      // A "notes" link has no page to open: the Notes-app Shortcut finds it by the member's key.
+      links[mode] = { token, path: mode === "notes" ? null : `/${mode === "pad" ? "pad" : "snap"}/${token}`, expiresAt: now + LINK_TTL_MS };
       return [`INSERT INTO hand_links(token, username, kind, target, mode, created_at, expires_at) VALUES(?,?,?,?,?,?,?)`, [token, user, kind, target, mode, now, now + LINK_TTL_MS]];
     });
     await (rows.length > 1 ? runBatch(rows) : run(rows[0][0], rows[0][1]));
@@ -272,7 +318,17 @@ function createHandRouter() {
     const link = await get("SELECT * FROM hand_links WHERE token=? AND username=?", [String(req.params.token), req.sessionUser.username]);
     if (!link) bad("Link not found", 404);
     const expired = Number(link.expires_at) < Date.now();
+    let pages = 0;
+    if (link.last_solution) {
+      const sol = await get("SELECT images FROM hand_solutions WHERE id=?", [link.last_solution]);
+      try {
+        pages = JSON.parse(sol?.images || "[]").length;
+      } catch {
+        pages = 0;
+      }
+    }
     res.json({
+      pages,
       ok: true,
       state: link.last_solution ? "sent" : expired ? "expired" : link.opened_at ? "opened" : "waiting",
       solutionId: link.last_solution || null,
@@ -381,6 +437,122 @@ function createHandRouter() {
     res.set("Cache-Control", "no-store");
     res.json({ ok: true, image: p && Date.now() - p.at < PREVIEW_TTL_MS ? p.image : null, at: p?.at || 0 });
   }));
+
+  /* ── The iPad's Notes app, through a Shortcut ── */
+
+  const rawPage = express.raw({ type: () => true, limit: MAX_IMAGE_BYTES + 1024 });
+  const notesLimit = limiter(30, 60 * 1000, (req) => String(req.headers.authorization || req.ip).slice(-24));
+  const notesStatus = async (username) => {
+    const key = await get("SELECT created_at, last_used_at FROM hand_notes_keys WHERE username=?", [username]);
+    const link = await get(
+      "SELECT token, kind, target, expires_at FROM hand_links WHERE username=? AND mode='notes' AND expires_at > ? ORDER BY created_at DESC LIMIT 1",
+      [username, Date.now()],
+    );
+    const info = link && targetInfo(link.kind, link.target);
+    return {
+      connected: !!key,
+      createdAt: key ? Number(key.created_at) : null,
+      lastUsedAt: key?.last_used_at ? Number(key.last_used_at) : null,
+      // The Shortcut to add on the iPad (an iCloud link, published once by the team).
+      shortcutUrl: (await getSettings()).notes_shortcut_url || process.env.NOTES_SHORTCUT_URL || null,
+      waiting: info ? { token: link.token, title: info.title, expiresAt: Number(link.expires_at) } : null,
+    };
+  };
+
+  // The Shortcut's iCloud link, for the iPad's setup page (not signed in; the link is public).
+  router.get("/api/hand/notes/shortcut", notesLimit, wrap(async (_req, res) => {
+    res.json({ ok: true, shortcutUrl: (await getSettings()).notes_shortcut_url || process.env.NOTES_SHORTCUT_URL || null });
+  }));
+
+  router.get("/api/hand/notes", auth, wrap(async (req, res) => {
+    res.json({ ok: true, ...(await notesStatus(req.sessionUser.username)) });
+  }));
+
+  // A new personal key (replacing any old one). Shown once; only its hash is kept.
+  router.post("/api/hand/notes/key", auth, userLimit, wrap(async (req, res) => {
+    const key = `nk_${crypto.randomBytes(32).toString("base64url")}`;
+    await run(
+      `INSERT INTO hand_notes_keys(username, key_hash, created_at, last_used_at) VALUES(?,?,?,NULL)
+       ON CONFLICT(username) DO UPDATE SET key_hash=excluded.key_hash, created_at=excluded.created_at, last_used_at=NULL`,
+      [req.sessionUser.username, hashKey(key), Date.now()],
+    );
+    res.json({ ok: true, key, ...(await notesStatus(req.sessionUser.username)) });
+  }));
+
+  router.delete("/api/hand/notes/key", auth, userLimit, wrap(async (req, res) => {
+    await run("DELETE FROM hand_notes_keys WHERE username=?", [req.sessionUser.username]);
+    res.json({ ok: true });
+  }));
+
+  // One page from the Shortcut (raw image body). It joins the question the
+  // member's computer is waiting on; pages within a few minutes of each other
+  // become one solution. The answer is one plain sentence: the Shortcut shows it.
+  router.post(
+    "/api/hand/notes/page",
+    notesLimit,
+    // Any content type: the Shortcut labels the file as it likes. Parser errors
+    // (too large) get the same plain-text answer as everything else here.
+    (req, res, next) =>
+      rawPage(req, res, (err) =>
+        err ? res.status(err.type === "entity.too.large" ? 413 : 400).type("text/plain").send(err.type === "entity.too.large" ? "This page is too large (max 5 MB). In the Shortcut, convert it to JPEG first." : "NexoraGuru couldn't read that page.") : next(),
+      ),
+    async (req, res) => {
+      const say = (status, text) => res.status(status).type("text/plain").send(text);
+      try {
+        await ready;
+        const username = await notesKeyOwner(req);
+        if (!username) return say(401, "NexoraGuru doesn't know this key. On your computer, open a question → Write by hand → iPad Notes, and set up the Shortcut again.");
+        const now = Date.now();
+        run("UPDATE hand_notes_keys SET last_used_at=? WHERE username=?", [now, username]).catch(() => {});
+        const link = await get(
+          "SELECT * FROM hand_links WHERE username=? AND mode='notes' AND expires_at > ? ORDER BY created_at DESC LIMIT 1",
+          [username, now],
+        );
+        const info = link && targetInfo(link.kind, link.target);
+        if (!info) return say(409, "No question is waiting. On your computer, open the question, choose Write by hand → iPad Notes, then share again.");
+        // Join the solution started a moment ago, while it has room.
+        const prev = link.last_solution ? await get("SELECT * FROM hand_solutions WHERE id=? AND username=?", [link.last_solution, username]) : null;
+        let images = [];
+        try {
+          images = prev ? JSON.parse(prev.images) : [];
+        } catch {
+          images = [];
+        }
+        if (prev && now - Number(prev.updated_at) < NOTES_JOIN_MS && images.length < MAX_IMAGES) {
+          const url = await saveRawImage(req.body);
+          images.push(url);
+          await run("UPDATE hand_solutions SET images=?, updated_at=? WHERE id=?", [JSON.stringify(images), now, prev.id]);
+          return say(200, `Page ${images.length} added to ${info.title}.`);
+        }
+        const n = await get("SELECT COUNT(*) AS n FROM hand_solutions WHERE username=? AND kind=? AND target=?", [username, link.kind, link.target]);
+        if (Number(n?.n) >= MAX_SOLUTIONS_PER_TARGET) return say(409, "You have reached the limit for this question. Remove an old one first.");
+        const url = await saveRawImage(req.body);
+        const row = {
+          id: `hs_${crypto.randomBytes(9).toString("base64url")}`,
+          username,
+          kind: link.kind,
+          target: link.target,
+          source: "notes",
+          images: JSON.stringify([url]),
+          note: "",
+          visibility: "private",
+          created_at: now,
+          updated_at: now,
+        };
+        await run(
+          `INSERT INTO hand_solutions(id, username, kind, target, source, images, note, visibility, created_at, updated_at)
+           VALUES(?,?,?,?,?,?,?,?,?,?)`,
+          Object.values(row),
+        );
+        await run("UPDATE hand_links SET last_solution=?, opened_at=COALESCE(opened_at, ?) WHERE token=?", [row.id, now, link.token]);
+        say(200, `Page 1 added to ${info.title}.`);
+      } catch (e) {
+        if (e instanceof HttpError) return say(e.status, e.message);
+        console.error(`[hand] notes page: ${e.message}`);
+        if (!res.headersSent) say(500, "Something went wrong on NexoraGuru. Try again in a moment.");
+      }
+    },
+  );
 
   /* ── The tablet or phone, holding a link ── */
 

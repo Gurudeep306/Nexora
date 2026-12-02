@@ -45,6 +45,7 @@ export function SiteSettingsPanel() {
   // Unsaved edits (null = showing the saved value).
   const [messageDraft, setMessage] = useState<string | null>(null)
   const [maintDraft, setMaint] = useState<string | null>(null)
+  const [shortcutDraft, setShortcut] = useState<string | null>(null)
   const [entry, setEntry] = useState('')
   const [note, setNote] = useState('')
   const [confirmPrivate, setConfirmPrivate] = useState<boolean | null>(null)
@@ -63,6 +64,7 @@ export function SiteSettingsPanel() {
   const s = data.settings
   const message = messageDraft ?? s.private_mode.message
   const maint = maintDraft ?? s.maintenance.message
+  const shortcut = shortcutDraft ?? s.notes_shortcut_url ?? ''
   const on = data.privateActive
 
   return (
@@ -243,6 +245,41 @@ export function SiteSettingsPanel() {
             onClick={() =>
               act('maint-msg', () => api.put('/api/admin/site/maintenance', { enabled: s.maintenance.enabled, message: maint }), 'Saved', () => {
                 setMaint(null)
+                refetch()
+              })
+            }
+          >
+            Save
+          </button>
+        </div>
+      </Panel>
+
+      <Panel
+        icon="link"
+        title="iPad Notes shortcut"
+        description={
+          s.notes_shortcut_url
+            ? 'Members add this Shortcut to send pages from the iPad Notes app.'
+            : 'Not set: members can’t finish connecting iPad Notes. Build the Shortcut once (docs/hand/NOTES_SHORTCUT.md), then paste its iCloud link.'
+        }
+      >
+        <div className="flex gap-2">
+          <input
+            className="nx-input"
+            value={shortcut}
+            onChange={(e) => setShortcut(e.target.value)}
+            placeholder="https://www.icloud.com/shortcuts/…"
+            maxLength={200}
+            inputMode="url"
+            aria-label="iCloud link of the iPad Notes shortcut"
+          />
+          <button
+            type="button"
+            className="nx-btn"
+            disabled={shortcut === (s.notes_shortcut_url ?? '') || busy === 'shortcut'}
+            onClick={() =>
+              act('shortcut', () => api.put('/api/admin/site/notes-shortcut', { url: shortcut.trim() || null }), 'Saved', () => {
+                setShortcut(null)
                 refetch()
               })
             }
