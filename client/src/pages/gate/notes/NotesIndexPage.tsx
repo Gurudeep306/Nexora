@@ -154,7 +154,7 @@ export default function NotesIndexPage() {
                     <li key={e.bank}>
                       <span className="nh-soon-name">{e.name}</span>
                       <span className="flex gap-1.5">
-                        <Link to={`/learn/${e.nexus}`} className="nh-soon-link">
+                        <Link to={`/learn/${e.nexus}?scope=gate`} className="nh-soon-link">
                           Skill tree
                         </Link>
                         <Link to={`/gate/practice?subject=${encodeURIComponent(e.bank)}`} className="nh-soon-link">

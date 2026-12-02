@@ -3656,7 +3656,7 @@
         }
       ],
       "answer": {
-        "value": "S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
+        "value": "S→L1.L2: S.val = L1.val + L2.val/$2^{\\text{L2.len}}$; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
         "matchesKey": true
       },
       "pitfalls": [
@@ -4485,7 +4485,7 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Using the whole 2¹⁶ address space instead of one segment: 2^{17−p} ≤ 2^p gives p ≥ 9 (512 bytes) — but the page table is per segment."
+        "Using the whole 2¹⁶ address space instead of one segment: $2^{17-p} \\le 2^p$ gives $p \\ge 9$ (512 bytes) — but the page table is per segment."
       ],
       "verification": "p = 7: 2⁶ entries × 2 B = 128 B = one page ✓; p = 6: 2⁷ × 2 = 256 B > 64 B ✗."
     },
@@ -4615,7 +4615,7 @@
         }
       ],
       "answer": {
-        "value": "Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).",
+        "value": "Leaf nodes: max $(2m-1)^h$, min $2m^{h-1}$; with $m-1 \\ldots 2m-2$ keys per leaf, records: max $(2m-1)^h(2m-2)$, min $2m^{h-1}(m-1)$.",
         "matchesKey": true
       },
       "pitfalls": [

@@ -1491,7 +1491,7 @@
           "A"
         ],
         "matchesKey": false,
-        "keyNote": "The stored key is the literal value $\\sqrt{5\\pi}$, which is not an option letter. As printed no option is correct; option A is right only if the normalising constant $\\frac{1}{\\sqrt{20\\pi}}$ was dropped from the paper. Flagged for review."
+        "keyNote": "As printed no option is correct, so the question is graded as marks to all. Option A is right only if the normalising constant $\\frac{1}{\\sqrt{20\\pi}}$ was dropped from the paper."
       },
       "optionAnalysis": [
         {
@@ -5185,8 +5185,7 @@
         "choice": [
           "B"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key A (Both I and IV) is wrong: half(L) of a regular L is always regular (standard closure result, e.g. Hopcroft–Ullman exercise), so only repeat(L) can be non-regular. Flagged with needsReview."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {

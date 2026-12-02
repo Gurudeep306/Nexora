@@ -551,9 +551,14 @@ const FRONTMATTER = {
   difficulty: (v) => (DIFFICULTIES.includes(v) ? null : `must be ${DIFFICULTIES.join(" | ")}`),
   status: (v) => (STATUSES.includes(v) ? null : `must be ${STATUSES.join(" | ")}`),
   needs_review: (v) => (typeof v === "boolean" ? null : "must be true or false"),
+  // "beyond": taught in the complete course, not on the GATE syllabus (docs/kb/README.md). Default: gate.
+  scope: (v) => (v === "gate" || v === "beyond" ? null : "must be gate or beyond"),
   sources: (v) => (strList(v, 50, 300) || (Array.isArray(v) && v.length === 0) ? null : "must be a list of strings"),
   updated: (v) => (typeof v === "string" && DATE_RE.test(v) && !Number.isNaN(Date.parse(v)) ? null : "must be a date YYYY-MM-DD (quote it)"),
 };
+
+/** Fields a lesson may leave out (scope defaults to gate). */
+const OPTIONAL_FRONTMATTER = new Set(["scope"]);
 
 function splitFrontmatter(src) {
   if (!src.startsWith("---\n") && !src.startsWith("---\r\n")) return null;
@@ -899,6 +904,7 @@ async function build(opts = {}) {
         difficulty: l.fm.difficulty,
         status: l.fm.status,
         ...(l.fm.needs_review ? { needs_review: true } : {}),
+        ...(l.fm.scope === "beyond" ? { scope: "beyond" } : {}),
         updated: l.fm.updated,
         prerequisites: (l.prereqs || []).map((p) => ({ subject: p.subject, id: p.fm.id, title: p.fm.title })),
         pyq_topics: l.fm.pyq_topics || [],
@@ -1139,6 +1145,7 @@ function loadLesson(file, ctx) {
   for (const k of Object.keys(fm)) if (!FRONTMATTER[k]) report.error(file, fmLine(k), `frontmatter: unknown field "${k}"`);
   for (const [k, check] of Object.entries(FRONTMATTER)) {
     if (fm[k] === undefined) {
+      if (OPTIONAL_FRONTMATTER.has(k)) continue;
       report.error(file, 1, `frontmatter: ${k} is required`);
       continue;
     }

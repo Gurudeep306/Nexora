@@ -39,7 +39,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         theme={mode}
         position={journal ? 'bottom-left' : 'bottom-right'}
         gap={8}
-        offset={20}
+        // Above a bottom Dock (index.css --dock-bottom), never under it.
+        offset={{ top: 20, left: 20, right: 20, bottom: 'calc(var(--dock-bottom, 0px) + 20px)' }}
         visibleToasts={3}
         closeButton
         duration={5000}

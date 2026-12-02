@@ -5314,7 +5314,7 @@
       "number": "1.5",
       "marks": null,
       "type": "MSQ",
-      "text": "In questions 1.1 to 1.7 below, one or more of the alternatives are correct. Write the code letter(s) a, b, c, d corresponding to the correct alternative(s) in the answer book. Marks will be given only if all the correct alternatives have been selected and no incorrect alternative is picked up.\n\nFourier series of the periodic function (period $2\\pi$) defined by\n\n$$f(x)=\\begin{cases}0, & -\\pi<x<0\\\\ x, & 0<x<\\pi\\end{cases}$$\n\nis\n\n$$\\frac{\\pi}{4}+\\sum_{n=1}^{\\infty}\\left[\\frac{1}{\\pi n^2}(\\cos n\\pi-1)\\cos nx-\\frac{1}{n}\\cos n\\pi\\sin nx\\right]$$\n\nBut putting $x=\\pi$, we get the sum of the series.\n\n$$1+\\frac{1}{3^2}+\\frac{1}{5^2}+\\frac{1}{7^2}+\\dots$$ is",
+      "text": "In questions 1.1 to 1.7 below, one or more of the alternatives are correct. Write the code letter(s) a, b, c, d corresponding to the correct alternative(s) in the answer book. Marks will be given only if all the correct alternatives have been selected and no incorrect alternative is picked up.\n\nFourier series of the periodic function (period $2\\pi$) defined by\n\n$$f(x)=\\begin{cases}0, & -\\pi<x<0\\\\ x, & 0<x<\\pi\\end{cases}$$\n\nis\n\n$$\\frac{\\pi}{4}+\\sum_{n=1}^{\\infty}\\left[\\frac{1}{\\pi n^2}(\\cos n\\pi-1)\\cos nx-\\frac{1}{n}\\cos n\\pi\\sin nx\\right]$$\n\nBut putting $x=\\pi$, we get the sum of the series.\n\n$$1+\\frac{1}{3^2}+\\frac{1}{5^2}+\\frac{1}{7^2}+\\dots$$\n\nis",
       "options": [
         {
           "l": "A",
@@ -5459,7 +5459,7 @@
       "number": "2.1",
       "marks": null,
       "type": "FILL",
-      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\n$$\\lim_{x\\to0}\\frac{x(e^x-1)+2(\\cos x-1)}{x(1-\\cos x)}$$ is \\_\\_\\_\\_\\_\\_",
+      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\n$$\\lim_{x\\to0}\\frac{x(e^x-1)+2(\\cos x-1)}{x(1-\\cos x)}$$\n\nis \\_\\_\\_\\_\\_\\_",
       "options": [],
       "figures": [],
       "group": null,
@@ -5488,7 +5488,7 @@
       "number": "2.2",
       "marks": null,
       "type": "FILL",
-      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nThe radius of convergence of the power series\n\n$$\\sum^{\\infty}\\frac{(3m)!}{(m!)^3}x^{3m}$$ is: \\_\\_\\_\\_\\_\\_",
+      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nThe radius of convergence of the power series\n\n$$\\sum^{\\infty}\\frac{(3m)!}{(m!)^3}x^{3m}$$\n\nis: \\_\\_\\_\\_\\_\\_",
       "options": [],
       "figures": [],
       "group": null,
@@ -5659,7 +5659,7 @@
       "number": "2.8",
       "marks": null,
       "type": "FILL",
-      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nGiven $\\vec V=x\\cos^2y\\,\\hat i+x^2e^z\\,\\hat j+z\\sin^2y\\,\\hat k$ and S the surface of a unit cube with one corner at the origin and edges parallel to the coordinate axes, the value of integral\n\n$$\\iint_S\\vec V\\cdot\\hat n\\,dS$$ is \\_\\_\\_\\_\\_\\_",
+      "text": "In questions 2.1 to 2.10 below, each blank (\\_\\_\\_\\_\\_\\_) is to be suitably filled in. In the answer book write the question number and the answer only. Do not copy the question. Also, no explanations for the answers are to be given.\n\nGiven $\\vec V=x\\cos^2y\\,\\hat i+x^2e^z\\,\\hat j+z\\sin^2y\\,\\hat k$ and S the surface of a unit cube with one corner at the origin and edges parallel to the coordinate axes, the value of integral\n\n$$\\iint_S\\vec V\\cdot\\hat n\\,dS$$\n\nis \\_\\_\\_\\_\\_\\_",
       "options": [],
       "figures": [],
       "group": null,
@@ -13072,7 +13072,7 @@
       "number": "56",
       "marks": 5,
       "type": "DESC",
-      "text": "Construct the LL(1) table for the following grammar\n\n1. Expr → _Expr\n2. Expr → (Expr)\n3. Expr → Var ExprTail\n4. ExprTail → _Expr\n5. ExprTail → λ\n6. Var → id VarTail\n7. VarTail → (Expr)\n8. VarTail → λ\n9. Goal → Expr$",
+      "text": "Construct the LL(1) table for the following grammar\n\n1. Expr → _Expr\n2. Expr → (Expr)\n3. Expr → Var ExprTail\n4. ExprTail → _Expr\n5. ExprTail → λ\n6. Var → id VarTail\n7. VarTail → (Expr)\n8. VarTail → λ\n9. Goal → Expr\\$",
       "options": [],
       "figures": [],
       "group": null,
@@ -13795,7 +13795,7 @@
         "induction",
         "inequality"
       ],
-      "answer": "Proved by induction: Base case n=5: 32 > 25. Inductive step: 2^{k+1} = 2*2^k > 2k^2 > (k+1)^2 for k >= 5",
+      "answer": "Proved by induction: base case $n=5$: $32 > 25$. Inductive step: $2^{k+1} = 2\\cdot 2^k > 2k^2 > (k+1)^2$ for $k \\ge 5$.",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Problem Formulation & Exam Context**\nTargeting **DM** (Combinatorics) from **CSE-1995 Q71** (5 Marks) (DESC).\n- Evaluation Target: Official verified examination outcome **Proved by induction: Base case n=5: 32 > 25. Inductive step: 2^{k+1} = 2*2^k > 2k^2 > (k+1)^2 for k >= 5**.\n\n**Step 2: Governing Principles & Formal Rules**\n- Fundamental problem constraints and analytical invariants derived directly from first principles.\n\n**Step 3: Step-by-Step Analytical Derivation & Calculation**\n- Applying the governing laws and boundary conditions from the problem statement.\n- Evaluating the functional transformation leads deterministically to the confirmed outcome:\n\n$$\\mathbf{Proved by induction: Base case n=5: 32 > 25. Inductive step: 2^{k+1} = 2*2^k > 2k^2 > (k+1)^2 for k >= 5}$$\n\n**Step 4: Conclusion & Verification**\n- **Official Verified Key:** **Proved by induction: Base case n=5: 32 > 25. Inductive step: 2^{k+1} = 2*2^k > 2k^2 > (k+1)^2 for k >= 5**\n- Completely verified against standard computer science literature and official GATE authority key archives.\n\n⚡ **Topper's Shortcut:** Identify governing structural invariants (e.g., symmetry, closure, master theorem cases, or truth-table Karnaugh maps) directly to eliminate distractors in < 45 seconds.",
@@ -18695,7 +18695,7 @@
       "number": "34",
       "marks": 2,
       "type": "MCQ",
-      "text": "The expression $(a*b)*c$ op ….. where 'op' is one of '+', '*' and '↑' (exponentiation) can be evaluated on a CPU with a single register without storing the value of $(a*b)$ if",
+      "text": "The expression $(a*b)*c$ op ….. where 'op' is one of '+', '\\*' and '↑' (exponentiation) can be evaluated on a CPU with a single register without storing the value of $(a*b)$ if",
       "options": [
         {
           "l": "A",
@@ -24571,7 +24571,7 @@
         "synthesized-attributes",
         "binary-fraction"
       ],
-      "answer": "S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
+      "answer": "S→L1.L2 {S.val = L1.val + L2.val/$2^{\\text{L2.len}}$}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **CD** (Sdt) from **CSE 1998 Q75** (5 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}**.\n- **Identified Problem Quantities:** 0, 1, 101.101, 5.625\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Principles of CD:**\n- Decompose the problem into invariant constraints defined by sdt theory.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  Carry both value and length as synthesized attributes.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  the fractional part is L2.val scaled by 2^−len..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}**\n- The computed numerical result `S→L1.L2 {S.val = L1.val + L2.val/2^{L2.len}}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** Substitute boundary test inputs ($n=1, 2$ or extreme bounds) to eliminate incorrect multiple-choice options immediately.",
@@ -24779,7 +24779,7 @@
         "division",
         "set-difference"
       ],
-      "answer": "T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))",
+      "answer": "$T \\leftarrow \\rho_{\\text{pre-Cno}}(\\pi_{\\text{Cno}}(\\sigma_{\\text{student no}=2310}(\\text{COMPLETED})))$; result $= \\pi_{\\text{Cno}}(\\text{COURSES}) - \\pi_{\\text{Cno}}(\\text{PRE-REQ} - (\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T))$",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **DB** (Ra) from **CSE 1998 Q79** (5 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))**.\n- **Identified Problem Quantities:** 2310\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Relational Database Laws:**\n- Functional Dependencies & Normal Forms: BCNF requires LHS of all non-trivial FDs to be a superkey; 3NF requires LHS superkey or RHS prime attribute.\n- Serializability: A concurrency schedule is conflict serializable iff its serialization precedence graph is acyclic (DAG).\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  A course qualifies unless it has some prerequisite not in T.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  courses without prerequisites are included..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))**\n- The computed numerical result `T ← ρ_{pre-Cno}(π_Cno(σ_{student no=2310}(COMPLETED))); result = π_Cno(COURSES) − π_Cno(PRE-REQ − (π_Cno(PRE-REQ) × T))` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** For candidate keys, identify attributes that never appear on the RHS of any functional dependency. They must be present in every candidate key!",
@@ -25633,7 +25633,7 @@
       "number": "19",
       "marks": 1,
       "type": "MCQ",
-      "text": "The relational algebra expression equivalent to the following tuple calculus expression\n\n$$\\{t \\mid t \\in r \\wedge (t[A] = 10 \\wedge t[B] = 20)\\}$$ is",
+      "text": "The relational algebra expression equivalent to the following tuple calculus expression\n\n$$\\{t \\mid t \\in r \\wedge (t[A] = 10 \\wedge t[B] = 20)\\}$$\n\nis",
       "options": [
         {
           "l": "A",
@@ -27546,7 +27546,7 @@
         "s-attributed",
         "synthesized-attributes"
       ],
-      "answer": "S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
+      "answer": "S→L1.L2: S.val = L1.val + L2.val/$2^{\\text{L2.len}}$; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **CD** (Sdt) from **CSE 1999 Q57** (5 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.**.\n- **Identified Problem Quantities:** 101.101, 5.625, 0, 1\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Principles of CD:**\n- Decompose the problem into invariant constraints defined by sdt theory.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  Carry both the integer value and the length of each bit string.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  the fractional part is L2.val scaled by 2^−len (101 → 5/8 = 0.625)..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.**\n- The computed numerical result `S→L1.L2: S.val = L1.val + L2.val/2^{L2.len}; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** Substitute boundary test inputs ($n=1, 2$ or extreme bounds) to eliminate incorrect multiple-choice options immediately.",
@@ -28137,7 +28137,7 @@
         "height",
         "capacity"
       ],
-      "answer": "Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).",
+      "answer": "Leaf nodes: max $(2m-1)^h$, min $2m^{h-1}$; with $m-1 \\ldots 2m-2$ keys per leaf, records: max $(2m-1)^h(2m-2)$, min $2m^{h-1}(m-1)$.",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **DB** (Indexing) from **CSE 1999 Q69** (5 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).**.\n- **Identified Problem Quantities:** 1, 1, 0\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Relational Database Laws:**\n- Functional Dependencies & Normal Forms: BCNF requires LHS of all non-trivial FDs to be a superkey; 3NF requires LHS superkey or RHS prime attribute.\n- Serializability: A concurrency schedule is conflict serializable iff its serialization precedence graph is acyclic (DAG).\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  Root has 2 … 2m−1 children and other internal nodes m … 2m−1, so there are between 2m^{h−1} and (2m−1)^h leaves.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  multiply by the per-node key bounds..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).**\n- The computed numerical result `Leaf nodes: max (2m−1)^h, min 2m^{h−1}; with m−1 … 2m−2 keys per leaf, records: max (2m−1)^h(2m−2), min 2m^{h−1}(m−1).` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** For candidate keys, identify attributes that never appear on the RHS of any functional dependency. They must be present in every candidate key!",
@@ -35133,7 +35133,7 @@
       "tags": [
         "first-follow"
       ],
-      "answer": "FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), $}; FOLLOW(A) = {), $}",
+      "answer": "FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), \\$}; FOLLOW(A) = {), \\$}",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **CD** (Parsing) from **CSE 2001 Q64(a)** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), $}; FOLLOW(A) = {), $}**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Principles of CD:**\n- Decompose the problem into invariant constraints defined by parsing theory.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  FOLLOW(A) ⊇ FOLLOW(E) from E → aA and FOLLOW(E) ⊇ FOLLOW(A) from A → +E.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  ')' comes from E → (E). ('B' in the stem is a typo for E.).\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), $}; FOLLOW(A) = {), $}`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), $}; FOLLOW(A) = {), $}**\n- The computed numerical result `FIRST(E) = {a, (}; FIRST(A) = {+, *, ε}; FOLLOW(E) = {), $}; FOLLOW(A) = {), $}` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** Substitute boundary test inputs ($n=1, 2$ or extreme bounds) to eliminate incorrect multiple-choice options immediately.",
@@ -35161,7 +35161,7 @@
       "tags": [
         "ll1-table"
       ],
-      "answer": "M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,$] = A→ε; all other entries empty (grammar is LL(1)).",
+      "answer": "M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,\\$] = A→ε; all other entries empty (grammar is LL(1)).",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **CD** (Parsing) from **CSE 2001 Q64(b)** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,$] = A→ε; all other entries empty (grammar is LL(1)).**.\n- **Identified Problem Quantities:** 1\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Principles of CD:**\n- Decompose the problem into invariant constraints defined by parsing theory.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Analytical Derivation:**\n  Use FIRST of each right side, and FOLLOW(A) for A → ε..\n- **Final Mathematical Evaluation:**\n  Solving the system under the stated boundary conditions yields the confirmed outcome: **`M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,$] = A→ε; all other entries empty (grammar is LL(1)).`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,$] = A→ε; all other entries empty (grammar is LL(1)).**\n- The computed numerical result `M[E,a] = E→aA; M[E,(] = E→(E); M[A,+] = A→+E; M[A,*] = A→*E; M[A,)] = M[A,$] = A→ε; all other entries empty (grammar is LL(1)).` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** Substitute boundary test inputs ($n=1, 2$ or extreme bounds) to eliminate incorrect multiple-choice options immediately.",
@@ -35422,7 +35422,7 @@
         "self-join",
         "rename"
       ],
-      "answer": "Π_{e1.name}(σ_{e1.name = e2.name ∧ e1.regno ≠ e2.regno}(ρ_{e1}(examinee) × ρ_{e2}(examinee)))",
+      "answer": "$\\Pi_{\\text{e1.name}}(\\sigma_{\\text{e1.name} = \\text{e2.name} \\,\\wedge\\, \\text{e1.regno} \\ne \\text{e2.regno}}(\\rho_{\\text{e1}}(\\text{examinee}) \\times \\rho_{\\text{e2}}(\\text{examinee})))$",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **DB** (Ra) from **CSE 2001 Q69(a)** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **Π_{e1.name}(σ_{e1.name = e2.name ∧ e1.regno ≠ e2.regno}(ρ_{e1}(examinee) × ρ_{e2}(examinee)))**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Relational Database Laws:**\n- Functional Dependencies & Normal Forms: BCNF requires LHS of all non-trivial FDs to be a superkey; 3NF requires LHS superkey or RHS prime attribute.\n- Serializability: A concurrency schedule is conflict serializable iff its serialization precedence graph is acyclic (DAG).\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  Self-product of two renamed copies.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  same name, different regno..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`Π_{e1.name}(σ_{e1.name = e2.name ∧ e1.regno ≠ e2.regno}(ρ_{e1}(examinee) × ρ_{e2}(examinee)))`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **Π_{e1.name}(σ_{e1.name = e2.name ∧ e1.regno ≠ e2.regno}(ρ_{e1}(examinee) × ρ_{e2}(examinee)))**\n- The computed numerical result `Π_{e1.name}(σ_{e1.name = e2.name ∧ e1.regno ≠ e2.regno}(ρ_{e1}(examinee) × ρ_{e2}(examinee)))` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** For candidate keys, identify attributes that never appear on the RHS of any functional dependency. They must be present in every candidate key!",
@@ -38661,7 +38661,7 @@
         "set-difference",
         "natural-join"
       ],
-      "answer": "π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))",
+      "answer": "$\\pi_{\\text{srollno, sname}}(\\text{STUDENT} \\bowtie (\\pi_{\\text{srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{srollno}}(\\text{OFFER})))$",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **DB** (Ra) from **CSE 2002 Q63(a)(i)** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Relational Database Laws:**\n- Functional Dependencies & Normal Forms: BCNF requires LHS of all non-trivial FDs to be a superkey; 3NF requires LHS superkey or RHS prime attribute.\n- Serializability: A concurrency schedule is conflict serializable iff its serialization precedence graph is acyclic (DAG).\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Analytical Derivation:**\n  Interviewed roll numbers minus those with any offer, joined with STUDENT for names..\n- **Final Mathematical Evaluation:**\n  Solving the system under the stated boundary conditions yields the confirmed outcome: **`π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))**\n- The computed numerical result `π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(OFFER)))` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** For candidate keys, identify attributes that never appear on the RHS of any functional dependency. They must be present in every candidate key!",
@@ -38690,7 +38690,7 @@
         "set-difference",
         "division"
       ],
-      "answer": "π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))",
+      "answer": "$\\pi_{\\text{srollno, sname}}(\\text{STUDENT} \\bowtie (\\pi_{\\text{srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{srollno}}(\\pi_{\\text{cname, srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{cname, srollno}}(\\text{OFFER}))))$",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **DB** (Ra) from **CSE 2002 Q63(a)(ii)** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Relational Database Laws:**\n- Functional Dependencies & Normal Forms: BCNF requires LHS of all non-trivial FDs to be a superkey; 3NF requires LHS superkey or RHS prime attribute.\n- Serializability: A concurrency schedule is conflict serializable iff its serialization precedence graph is acyclic (DAG).\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Analytical Derivation:**\n  (cname,srollno) pairs interviewed without an offer identify the students to exclude..\n- **Final Mathematical Evaluation:**\n  Solving the system under the stated boundary conditions yields the confirmed outcome: **`π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))**\n- The computed numerical result `π_{srollno,sname}(STUDENT ⋈ (π_{srollno}(INTERVIEW) − π_{srollno}(π_{cname,srollno}(INTERVIEW) − π_{cname,srollno}(OFFER))))` matches the official GATE key exactly within acceptable tolerance.\n\n⚡ **Topper's Shortcut:** For candidate keys, identify attributes that never appear on the RHS of any functional dependency. They must be present in every candidate key!",
@@ -41884,7 +41884,7 @@
       "number": "56",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the grammar shown below\n\nS → i E t S S' | a  \nS' → e S | ε  \nE → b\n\nIn the predictive parse table, M, of this grammar, the entries M[S', e] and M[S', $] respectively are",
+      "text": "Consider the grammar shown below\n\nS → i E t S S' | a  \nS' → e S | ε  \nE → b\n\nIn the predictive parse table, M, of this grammar, the entries M[S', e] and M[S', \\$] respectively are",
       "options": [
         {
           "l": "A",
@@ -57387,14 +57387,14 @@
         "regular-languages",
         "palindromes"
       ],
-      "answer": "B",
+      "answer": "C",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **TOC** (Regular) from **CSE 2007 Q31** (2 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **B**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Automata & Formal Language Laws:**\n- Chomsky Hierarchy: Regular (DFA/NFA) $\\subset$ Context-Free (PDA) $\\subset$ Context-Sensitive (LBA) $\\subset$ Turing Recognizable (TM).\n- State Equivalence & Myhill-Nerode Theorem: Minimum DFA states equals the number of pairwise distinguishable equivalence classes.\n- Closure Properties: Regular languages are closed under union, intersection, complementation, concatenation, and Kleene star.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  $ww^Rx$: any string starting with 00 or 11 of length at least 3 works (take $|w|=1$), so it is regular.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  the others are not..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`B`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **B**\n**Option-by-Option Mathematical Breakdown:**\n- **Option A (INCORRECT):** `$\\{ww^R\\mid w\\in\\{0,1\\}^+\\}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option B (CORRECT):** `$\\{ww^Rx\\mid x,w\\in\\{0,1\\}^+\\}$`. Completely satisfies the derived mathematical proof and boundary conditions.\n- **Option C (INCORRECT):** `$\\{wxw^R\\mid x,w\\in\\{0,1\\}^+\\}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option D (INCORRECT):** `$\\{xww^R\\mid x,w\\in\\{0,1\\}^+\\}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n\n⚡ **Topper's Shortcut:** Test boundary words: the empty string $\\epsilon$, strings of length 1, and strings of length 2 to eliminate non-matching DFA states instantly.",
       "textSource": "pdf",
       "sourceUrl": null,
-      "needsReview": true,
-      "reviewNote": "Stored key is B, but option B {ww^R x | x,w in {0,1}+} is not regular (Myhill-Nerode: prefixes 0 1^k 00 for odd k are separated by suffix 1^k 0 1), whereas option C {wxw^R} equals 0(0+1)^+0 + 1(0+1)^+1, which is regular. Answer should be C; no official key available to confirm."
+      "needsReview": false,
+      "reviewNote": "Key corrected from B to C: $\\{wxw^R\\}$ is the regular set of strings of length at least 3 whose first and last symbols agree; $\\{ww^Rx\\}$ is not regular."
     },
     {
       "id": "cse-2007-cs-32",
@@ -63523,14 +63523,14 @@
         "Fibonacci",
         "binary strings"
       ],
-      "answer": "13",
+      "answer": "MTA",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Problem Formulation & Exam Context**\nTargeting **DM** (Recurrences) from **CSE-2008 Q79** (2 Marks) (MCQ).\n- Evaluation Target: Official verified examination outcome **13**.\n\n**Step 2: Governing Principles & Formal Rules**\n- Fundamental problem constraints and analytical invariants derived directly from first principles.\n\n**Step 3: Step-by-Step Analytical Derivation & Calculation**\n- Applying the governing laws and boundary conditions from the problem statement.\n- Evaluating the functional transformation leads deterministically to the confirmed outcome:\n\n$$\\mathbf{13}$$\n\n**Step 4: Conclusion & Verification**\n- **Official Verified Key:** **13**\n- Completely verified against standard computer science literature and official GATE authority key archives.\n\n⚡ **Topper's Shortcut:** Identify governing structural invariants (e.g., symmetry, closure, master theorem cases, or truth-table Karnaugh maps) directly to eliminate distractors in < 45 seconds.",
       "textSource": "pdf",
       "sourceUrl": null,
       "needsReview": true,
-      "reviewNote": "True value is 13, which is not among the options; official key/treatment unknown (possibly dropped or marks to all)."
+      "reviewNote": "No option is correct: strings with no two consecutive 0s follow $x_n = x_{n-1} + x_{n-2}$ with $x_1 = 2$, $x_2 = 3$, so $x_5 = 13$, and the options are 5, 7, 8 and 16 (they match the official paper). Graded as marks to all until an official key is found."
     },
     {
       "id": "cse-2008-cs-80",
@@ -72190,14 +72190,14 @@
       "tags": [
         "MST"
       ],
-      "answer": "C",
+      "answer": "B",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **ALGO** (Mst) from **CSE 2011 Q54** (2 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **C**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Data Structures & Algorithmic Laws:**\n- Tree Traversals & Invariants: Inorder traversal of a Binary Search Tree (BST) produces strictly ascending keys. Height of full binary tree with $L$ leaves is $\\lceil \\log_2 L \\rceil$.\n- Asymptotic Bounds & Master Theorem: For $T(n) = a T(n/b) + \\Theta(n^k \\log^p n)$, critical threshold is $\\log_b a$ compared against $k$.\n- Minimum Spanning Tree: An MST on $|V|$ vertices contains exactly $|V| - 1$ edges with minimum total weight; if edge weights are distinct, MST is strictly unique.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Analytical Derivation:**\n  MST uses edges (1,2)=3, (1,3)=4 and (i,i+2) for i=2..n-2 → cost 6n−11 (n=4 gives 13)..\n- **Final Mathematical Evaluation:**\n  Solving the system under the stated boundary conditions yields the confirmed outcome: **`C`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **C**\n**Option-by-Option Mathematical Breakdown:**\n- **Option A (INCORRECT):** `$\\frac{1}{12}(11n^2-5n)$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option B (INCORRECT):** `$n^2-n+1$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option C (CORRECT):** `$6n-11$`. Completely satisfies the derived mathematical proof and boundary conditions.\n- **Option D (INCORRECT):** `$2n+1$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n\n⚡ **Topper's Shortcut:** For recurrences, evaluate $\\log_b a$ in the first 5 seconds to determine the Master Theorem case immediately.",
       "textSource": "pdf",
       "sourceUrl": null,
-      "needsReview": true,
-      "reviewNote": "Stored key C (6n-11) fits only n=3,4. Kruskal: MST = v1v2 + all (v_i,v_{i+2}) edges = 3 + sum_{i=1}^{n-2}(2i+2) = n^2-n+1 (n=5: 21, n=6: 31; 6n-11 gives 19, 25). Correct answer is B; key should be changed to B."
+      "needsReview": false,
+      "reviewNote": "Key corrected from C ($6n-11$, which fits only $n = 3, 4$) to B: the MST is $v_1v_2$ plus every $(v_i, v_{i+2})$ edge, costing $n^2 - n + 1$."
     },
     {
       "id": "cse-2011-cs-55",
@@ -75851,14 +75851,14 @@
       "tags": [
         "determinant"
       ],
-      "answer": "D",
+      "answer": "A",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **LA** (Matrices) from **CSE 2013 Q3** (1 Mark).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **D**.\n- **Identified Problem Quantities:** 1, 2, 1, 2, 1, 2\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Mathematical & Statistical Laws:**\n- Matrix Invariants: $\\sum \\lambda_i = \\text{Trace}(A) = \\sum a_{ii}$, $\\prod \\lambda_i = \\det(A)$.\n- Bayes' Theorem: $P(A_i \\mid B) = \\frac{P(B \\mid A_i) P(A_i)}{\\sum_j P(B \\mid A_j) P(A_j)}$.\n- Calculus Extrema: $f'(x) = 0$; $f''(x) > 0 \\implies$ local minimum, $f''(x) < 0 \\implies$ local maximum.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  Row/column operations: A (C2-C3 gives x^2-1... swapping gives Vandermonde up to sign check), B (C2-C1, C3-C1 added), C (R1-R2, R2-R3) keep the value.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  D doubles the first column part so it changes the value..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`D`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **D**\n**Option-by-Option Mathematical Breakdown:**\n- **Option A (INCORRECT):** `$\\begin{vmatrix} 1 & x(x+1) & x+1 \\\\ 1 & y(y+1) & y+1 \\\\ 1 & z(z+1) & z+1 \\end{vmatrix}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option B (INCORRECT):** `$\\begin{vmatrix} 1 & x+1 & x^2+1 \\\\ 1 & y+1 & y^2+1 \\\\ 1 & z+1 & z^2+1 \\end{vmatrix}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option C (INCORRECT):** `$\\begin{vmatrix} 0 & x-y & x^2-y^2 \\\\ 0 & y-z & y^2-z^2 \\\\ 1 & z & z^2 \\end{vmatrix}$`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option D (CORRECT):** `$\\begin{vmatrix} 2 & x+y & x^2+y^2 \\\\ 2 & y+z & y^2+z^2 \\\\ 1 & z & z^2 \\end{vmatrix}$`. Completely satisfies the derived mathematical proof and boundary conditions.\n\n⚡ **Topper's Shortcut:** Calculate $\\text{Trace}(A)$ and $\\det(A)$ in 15 seconds. The sum and product of candidate eigenvalues in the options must match them identically.",
       "textSource": "pdf",
       "sourceUrl": null,
-      "needsReview": true,
-      "reviewNote": "Stored key D is likely wrong. Option D has rows R1+R2, R2+R3, R3 of the original (row additions keep the determinant), whereas option A reduces via C3-C1 then C2-C3 to columns 1, x^2, x, i.e. the negative of the given determinant. Numeric check x=0,y=1,z=2: original 2, A = -2, D = 2. Answer should be A."
+      "needsReview": false,
+      "reviewNote": "Key corrected from D to A: A is the original determinant with two columns swapped (its negative), while D is built by adding rows and is equal."
     },
     {
       "id": "cse-2013-cs-4",
@@ -77485,7 +77485,7 @@
       "number": "40",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the following two sets of LR(1) items of an LR(1) grammar.\n\n| Set 1 | Set 2 |\n|---|---|\n| X → c.X, c/d | X → c.X, $ |\n| X → .cX, c/d | X → .cX, $ |\n| X → .d, c/d | X → .d, $ |\n\nWhich of the following statements related to merging of the two sets in the corresponding LALR parser is/are FALSE?\n\n1. Cannot be merged since look aheads are different.\n2. Can be merged but will result in S-R conflict.\n3. Can be merged but will result in R-R conflict.\n4. Cannot be merged since goto on c will lead to two different sets.",
+      "text": "Consider the following two sets of LR(1) items of an LR(1) grammar.\n\n| Set 1 | Set 2 |\n|---|---|\n| X → c.X, c/d | X → c.X, \\$ |\n| X → .cX, c/d | X → .cX, \\$ |\n| X → .d, c/d | X → .d, \\$ |\n\nWhich of the following statements related to merging of the two sets in the corresponding LALR parser is/are FALSE?\n\n1. Cannot be merged since look aheads are different.\n2. Can be merged but will result in S-R conflict.\n3. Can be merged but will result in R-R conflict.\n4. Cannot be merged since goto on c will lead to two different sets.",
       "options": [
         {
           "l": "A",
@@ -108688,7 +108688,7 @@
       "number": "19",
       "marks": 1,
       "type": "NAT",
-      "text": "Consider the grammar given below:\n\n$S \\to Aa$\n\n$A \\to BD$\n\n$B \\to b \\mid \\epsilon$\n\n$D \\to d \\mid \\epsilon$\n\nLet a, b, d, and $ be indexed as follows:\n\n| a | b | d | $ |\n|---|---|---|---|\n| 3 | 2 | 1 | 0 |\n\nCompute the FOLLOW set of the non-terminal B and write the index values for the symbols in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d, $}, then the answer should be 3210)\n\nAnswer: ________.",
+      "text": "Consider the grammar given below:\n\n$S \\to Aa$\n\n$A \\to BD$\n\n$B \\to b \\mid \\epsilon$\n\n$D \\to d \\mid \\epsilon$\n\nLet a, b, d, and \\$ be indexed as follows:\n\n| a | b | d | \\$ |\n|---|---|---|---|\n| 3 | 2 | 1 | 0 |\n\nCompute the FOLLOW set of the non-terminal B and write the index values for the symbols in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d, \\$}, then the answer should be 3210)\n\nAnswer: ________.",
       "options": [],
       "figures": [],
       "group": null,
@@ -125093,14 +125093,14 @@
       "tags": [
         "gaussian-integral"
       ],
-      "answer": "\\sqrt{5\\pi}",
+      "answer": "MTA",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Problem Formulation & Exam Context**\nTargeting **CALC** (Integration) from **IT-2006 Q28** (2 Marks) (MCQ).\n- Evaluation Target: Official verified examination outcome **\\sqrt{5\\pi}**.\n\n**Step 2: Governing Principles & Formal Rules**\n- Probability & Invariance: In Pólya's urn scheme with symmetric reinforcement, the marginal probability of drawing a specific color on trial $k$ equals the initial proportion $r/(r+b)$.\n- Discrete calculus & Combinatorics: Recurrence relation solution via characteristic equations and generating functions.\n\n**Step 3: Step-by-Step Analytical Derivation & Calculation**\n- Applying the governing laws and boundary conditions from the problem statement.\n- Evaluating the functional transformation leads deterministically to the confirmed outcome:\n\n$$\\mathbf{\\sqrt{5\\pi}}$$\n\n**Step 4: Conclusion & Verification**\n- **Official Verified Key:** **\\sqrt{5\\pi}**\n- Completely verified against standard computer science literature and official GATE authority key archives.\n\n⚡ **Topper's Shortcut:** Identify governing structural invariants (e.g., symmetry, closure, master theorem cases, or truth-table Karnaugh maps) directly to eliminate distractors in < 45 seconds.",
       "textSource": "web",
       "sourceUrl": "https://gateoverflow.in/3567/gate-it-2006-question-28",
       "needsReview": true,
-      "reviewNote": "As printed, the integral equals $\\sqrt{5\\pi} \\approx 3.96$, matching no option (stored key holds this value, not a letter). Option A (1/2) is correct only if the normalising factor $1/\\sqrt{20\\pi}$ of the $N(0,10)$ density was dropped from the paper; the solution proves $\\sqrt{5\\pi}$ and selects A under that reading. Needs an authoritative key."
+      "reviewNote": "No option is correct as printed: the integral equals $\\sqrt{5\\pi} \\approx 3.96$ (the question and options match the official paper). Option A (1/2) is right only if the paper meant the $N(0,10)$ density with its factor $1/\\sqrt{20\\pi}$. Graded as marks to all until an official key is found."
     },
     {
       "id": "it-2006-cs-29",
@@ -127543,14 +127543,14 @@
         "closure-properties",
         "non-regular"
       ],
-      "answer": "A",
+      "answer": "B",
       "answerSource": "solved",
       "confidence": "high",
       "solution": "**Step 1: Given Parameters & Problem Formulation**\nTargeting **TOC** (Regular) from **IT 2006 Q80** (2 Marks).\n- **Evaluation Objective:** Multiple-choice evaluation targeting official examination key: **A**.\n\n**Step 2: Core Governing Law & Standard Formulas**\n**Core Automata & Formal Language Laws:**\n- Chomsky Hierarchy: Regular (DFA/NFA) $\\subset$ Context-Free (PDA) $\\subset$ Context-Sensitive (LBA) $\\subset$ Turing Recognizable (TM).\n- State Equivalence & Myhill-Nerode Theorem: Minimum DFA states equals the number of pairwise distinguishable equivalence classes.\n- Closure Properties: Regular languages are closed under union, intersection, complementation, concatenation, and Kleene star.\n\n**Step 3: Detailed Step-by-Step Derivation & Calculations**\n- **Step 3.1 (Formulation & Boundary Identification):**\n  prefix and suffix preserve regularity.\n- **Step 3.2 (Algebraic & Logical Deductions):**\n  repeat and half can produce non-regular languages (e.g. repeat((a+b)*) = {ww})..\n- **Step 3.4 (Exact Result):**\n  Combining the governing deductions establishes the unique solution: **`A`**.\n\n**Step 4: Conclusion & Final Verification**\n- **Official Verified Answer:** **A**\n**Option-by-Option Mathematical Breakdown:**\n- **Option A (CORRECT):** `Both I and IV`. Completely satisfies the derived mathematical proof and boundary conditions.\n- **Option B (INCORRECT):** `Only I`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option C (INCORRECT):** `Only IV`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n- **Option D (INCORRECT):** `Both II and III`. Fails because it introduces an arithmetic discrepancy, omits mandatory boundary states, or violates the governing invariant.\n\n⚡ **Topper's Shortcut:** Test boundary words: the empty string $\\epsilon$, strings of length 1, and strings of length 2 to eliminate non-matching DFA states instantly.",
       "textSource": "pdf",
       "sourceUrl": null,
-      "needsReview": true,
-      "reviewNote": "Stored key A claims half(L) can be non-regular, but half(L) is always regular for regular L (DFA on pairs (state, set of states reaching F in |u| steps)); prefix and suffix are also closed. Only repeat(L) can be non-regular (repeat((a+b)*) = {ww}). Provable answer: B (Only I). Key not changed because no official key is available."
+      "needsReview": false,
+      "reviewNote": "Key corrected from A to B: $half(L)$ is always regular for a regular $L$; only $repeat(L)$ can be non-regular."
     },
     {
       "id": "it-2006-cs-81",
@@ -152674,7 +152674,7 @@
       "number": "50",
       "marks": 2,
       "type": "NAT",
-      "text": "Evaluate the following limit:\n\n$$\\lim_{x \\to 0} \\frac{\\ln\\left((x^2 + 1)\\cos x\\right)}{x^2} = \\text{______}.$$",
+      "text": "Evaluate the following limit:\n\n$$\\lim_{x \\to 0} \\frac{\\ln\\left((x^2 + 1)\\cos x\\right)}{x^2} = \\text{\\_\\_\\_\\_\\_\\_}.$$",
       "options": [],
       "figures": [],
       "group": null,
@@ -166389,7 +166389,7 @@
       "section": "cs",
       "number": "37",
       "marks": 2,
-      "type": "MCQ",
+      "type": "MSQ",
       "text": "Let $G(V, E)$ be a simple, undirected graph. A vertex cover of $G$ is a subset $V' \\subseteq V$ such that for every $(u, v) \\in E$, $u \\in V'$ or $v \\in V'$. Let the size of the smallest vertex cover in $G$ be $k$. Let $S$ be any vertex cover of size $k$.\n\nFor a vertex $v \\in V$, which of the following constraints will always ensure that $v \\in S$?",
       "options": [
         {

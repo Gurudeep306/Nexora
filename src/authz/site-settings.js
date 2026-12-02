@@ -13,6 +13,9 @@ const CACHE_TTL_MS = Number(process.env.SITE_SETTINGS_TTL_MS) || 60_000;
 
 const FEATURE_FLAGS = ["gate", "contests", "social", "ai_tutor", "practice", "learn", "nexus", "notes", "workshop"];
 
+/** An Apple iCloud Shortcut link, the only kind the site offers to add. */
+const NOTES_SHORTCUT_RE = /^https:\/\/www\.icloud\.com\/shortcuts\/[A-Za-z0-9]{16,64}\/?$/;
+
 const DEFAULT_PRIVATE_MESSAGE = "We're putting the finishing touches on NexoraGuru. Check back soon.";
 
 function envOwner() {
@@ -86,6 +89,9 @@ function build(raw) {
     maintenance: { enabled: !!maint.enabled, message: String(maint.message || "") },
     // The design style new visitors see until they pick their own (Admin → Site).
     default_style: typeof raw.default_style === "string" && /^[a-z-]{2,40}$/.test(raw.default_style) ? raw.default_style : null,
+    // The iCloud link of the NexoraGuru Shortcut for the iPad Notes app
+    // (Admin → Site; docs/hand/NOTES_SHORTCUT.md). NOTES_SHORTCUT_URL is the fallback.
+    notes_shortcut_url: NOTES_SHORTCUT_RE.test(String(raw.notes_shortcut_url || "")) ? raw.notes_shortcut_url : null,
   };
 }
 
@@ -123,6 +129,7 @@ function privateModeActive(settings) {
 }
 
 module.exports = {
+  NOTES_SHORTCUT_RE,
   CACHE_TTL_MS,
   DEFAULT_PRIVATE_MESSAGE,
   FEATURE_FLAGS,

@@ -1352,6 +1352,10 @@ input[type='search']::-webkit-search-results-decoration {
 /* The page leaves room on the Dock's side (wide screens only; Deck.tsx sets
    --dock-room from the Dock's size). */
 @media (min-width: 768px) {
+  /* A bottom Dock floats over the page's last strip. Fixed-height panels
+     (Messages) and things pinned to the bottom (toasts, banners) stay above
+     it with --dock-bottom; it is 0 when the Dock is elsewhere or hidden. */
+  html[data-dock='bottom'] { --dock-bottom: var(--dock-room, 80px); }
   html[data-dock='left'] #main-content { padding-left: calc(var(--dock-room, 80px) + 0.75rem); padding-bottom: 3rem; }
   html[data-dock='right'] #main-content { padding-right: calc(var(--dock-room, 80px) + 0.75rem); padding-bottom: 3rem; }
 }

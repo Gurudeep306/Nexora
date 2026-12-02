@@ -2382,7 +2382,7 @@
         },
         {
           "title": "Test each value: multiply by 8",
-          "body": "- (i) $31.5 \\times 8 = 252$: whole, in range → exact ($11111.100$).\\n- (ii) $0.875 \\times 8 = 7$: whole → exact ($00000.111$).\\n- (iii) $12.1 \\times 8 = 96.8$: not whole → not exact.\\n- (iv) $3.001 \\times 8 = 24.008$: not whole → not exact."
+          "body": "- (i) $31.5 \\times 8 = 252$: whole, in range → exact ($11111.100$).\n- (ii) $0.875 \\times 8 = 7$: whole → exact ($00000.111$).\n- (iii) $12.1 \\times 8 = 96.8$: not whole → not exact.\n- (iv) $3.001 \\times 8 = 24.008$: not whole → not exact."
         },
         {
           "title": "Conclude",
@@ -2999,7 +2999,7 @@
         }
       ],
       "answer": {
-        "value": "r LOJ (σ_{B<5}(s))",
+        "value": "r LOJ ($\\sigma_{B<5}(s)$)",
         "choice": [
           "C"
         ],

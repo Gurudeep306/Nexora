@@ -4,7 +4,7 @@ import { Avatar, Modal, useToast } from '@/components/ui'
 import { Icon } from '@/components/icon/Icon'
 import { cn } from '@/lib/utils'
 import { timeAgo } from '@/gate/insights/format'
-import { getLinks, handApi, prefetchOn, shrinkPhoto, type HandKind, type HandLinks, type HandMode, type HandSolution } from './api'
+import { getLinks, handApi, notesSetupUrl, prefetchOn, shrinkPhoto, type HandKind, type HandLinks, type HandMode, type HandSolution, type NotesStatus } from './api'
 import { handQrCard, handQrPlaceholder, themeQrColors } from './qrCard'
 import './hand-panel.css'
 
@@ -15,13 +15,16 @@ import './hand-panel.css'
     - Write on a tablet  → a QR / link opens the writing pad there (/pad/…),
                            and this page shows a live view while you write;
     - Photo with a phone → a QR / link opens the camera page (/snap/…);
+    - iPad Notes         → write in the iPad's own Notes app and share each
+                           page to the NexoraGuru Shortcut; pages join this
+                           question (docs/hand/NOTES_SHORTCUT.md);
     - Upload             → pick photos or scans on this device.
   Whatever arrives shows here at once. Each solution is private until you
   share it; shared ones from others appear only after you have answered, so
   they never give the answer away, most helpful first.
 */
 
-const SOURCE: Record<HandSolution['source'], string> = { pad: 'Tablet', photo: 'Phone photo', upload: 'Upload' }
+const SOURCE: Record<HandSolution['source'], string> = { pad: 'Tablet', photo: 'Phone photo', upload: 'Upload', notes: 'iPad Notes' }
 
 export function HandSolutions({ kind, target, revealed, openSignal = 0 }: { kind: HandKind; target: string; revealed: boolean; openSignal?: number }) {
   const toast = useToast()
@@ -291,12 +294,13 @@ function Card({ s, onOpen, onVote }: { s: HandSolution; onOpen: () => void; onVo
 
 /* ── Adding: tablet, phone or upload ─────────────────────────────────────── */
 
-type Way = HandMode | 'upload'
+type Way = HandMode | 'notes' | 'upload'
 type Link = { token: string; url: string; expiresAt: number }
 
 const WAYS: { id: Way; label: string; short: string }[] = [
   { id: 'pad', label: 'Write on a tablet', short: 'Tablet' },
   { id: 'photo', label: 'Photo with your phone', short: 'Phone photo' },
+  { id: 'notes', label: 'Write in the iPad Notes app', short: 'iPad Notes' },
   { id: 'upload', label: 'Upload from this device', short: 'Upload' },
 ]
 
@@ -344,6 +348,8 @@ function AddDialog({ kind, target, onClose, onAdded }: { kind: HandKind; target:
       <div className="hs-tabpanel" role="tabpanel" aria-label={WAYS.find((w) => w.id === way)!.label}>
         {way === 'upload' ? (
           <UploadStep kind={kind} target={target} onDone={sent} />
+        ) : way === 'notes' ? (
+          <NotesStep kind={kind} target={target} colors={colors} onDone={sent} />
         ) : error ? (
           <p className="hs-status is-bad" role="alert">
             <span className="hs-dot" aria-hidden="true" />
@@ -372,6 +378,8 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
   const [preview, setPreview] = useState<string | null>(null)
   const lastPreview = useRef(0)
   const device = mode === 'pad' ? 'tablet' : 'phone'
+  // Already on a tablet (or the installed app on an iPad): open the pad right here, full screen.
+  const [onThisDevice] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) >= 600)
   const until = new Date(link.expiresAt)
   const [madeAt] = useState(() => Date.now())
   const untilText = `${until.toDateString() === new Date(madeAt).toDateString() ? 'today' : 'tomorrow'} at ${until.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
@@ -443,6 +451,11 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
               Copy
             </button>
           </div>
+          {mode === 'pad' && onThisDevice && (
+            <a className="hs-add hs-here" href={link.url}>
+              Write on this device
+            </a>
+          )}
           <p className="hs-fine">No sign-in needed on the {device}. The code only adds work to this question, for you.</p>
         </div>
       </div>
@@ -452,6 +465,179 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
           <figcaption>Live view from your tablet</figcaption>
         </figure>
       )}
+    </div>
+  )
+}
+
+/*
+  The iPad's own Notes app. Apple Notes has no API a website can read, so a
+  Shortcut in the iPad's share sheet sends each page here with the member's
+  personal key; this window makes the question the one pages join, and shows
+  them arriving. Setting up (once per iPad): a QR opens /notes-setup on the
+  iPad, which holds the key and the "Add shortcut" button.
+*/
+function NotesStep({ kind, target, colors, onDone }: { kind: HandKind; target: string; colors: ReturnType<typeof themeQrColors>; onDone: () => void }) {
+  const toast = useToast()
+  const [status, setStatus] = useState<NotesStatus | null>(null)
+  const [token, setToken] = useState<string | null>(null)
+  const [setupKey, setSetupKey] = useState<string | null>(null)
+  const [pages, setPages] = useState(0)
+  const [error, setError] = useState<string | null>(null)
+
+  // This question becomes the one pages join, and the key's state is read.
+  useEffect(() => {
+    let live = true
+    Promise.all([handApi.notes(), handApi.notesWait(kind, target)])
+      .then(async ([st, link]) => {
+        if (!live) return
+        setToken(link.token)
+        if (st.connected) return setStatus(st)
+        // Not set up yet: make the key now, so the code is ready to scan.
+        const made = await handApi.notesKey()
+        if (!live) return
+        setSetupKey(made.key)
+        setStatus(made)
+      })
+      .catch((e: Error) => live && setError(e.message || 'Could not get ready. Try again.'))
+    return () => {
+      live = false
+    }
+  }, [kind, target])
+
+  // Pages arriving.
+  useEffect(() => {
+    if (!token) return
+    let live = true
+    const tick = async () => {
+      try {
+        const r = await handApi.watch(token)
+        if (live) setPages(r.pages || 0)
+      } catch {
+        /* a missed beat */
+      }
+    }
+    void tick()
+    const id = window.setInterval(tick, 2000)
+    return () => {
+      live = false
+      window.clearInterval(id)
+    }
+  }, [token])
+
+  const setUpAgain = async () => {
+    if (status?.connected && !window.confirm('Set up the iPad again? The key in your current Shortcut stops working, and you paste the new one when you add the Shortcut again.')) return
+    try {
+      const made = await handApi.notesKey()
+      setSetupKey(made.key)
+      setStatus(made)
+    } catch (e) {
+      toast.error('Could not make a new key', (e as Error).message)
+    }
+  }
+  const disconnect = async () => {
+    if (!window.confirm('Disconnect the iPad? Its Shortcut stops working until you set it up again.')) return
+    try {
+      await handApi.notesDisconnect()
+      setStatus((st) => (st ? { ...st, connected: false } : st))
+      setSetupKey(null)
+      toast.success('iPad disconnected')
+    } catch (e) {
+      toast.error('Could not disconnect', (e as Error).message)
+    }
+  }
+
+  const setupUrl = setupKey ? notesSetupUrl(setupKey) : null
+  const card = useMemo(() => {
+    if (!setupUrl) return null
+    try {
+      return handQrCard(setupUrl, { title: 'Scan with your iPad', sub: 'Sets up the Notes app once', colors })
+    } catch {
+      return null // too long for a code here: the link below still works
+    }
+  }, [setupUrl, colors])
+
+  if (error)
+    return (
+      <p className="hs-status is-bad" role="alert">
+        <span className="hs-dot" aria-hidden="true" />
+        {error}
+      </p>
+    )
+  if (!status)
+    return (
+      <div className="hs-link" aria-busy="true">
+        <div className="hs-link-main">
+          <div className="hs-qrcard is-waiting" dangerouslySetInnerHTML={{ __html: handQrPlaceholder(colors) }} />
+        </div>
+      </div>
+    )
+
+  if (setupKey && setupUrl)
+    return (
+      <div className="hs-link">
+        <div className="hs-link-main">
+          {card ? (
+            <div className="hs-qrcard" dangerouslySetInnerHTML={{ __html: card }} />
+          ) : (
+            <div className="hs-url">
+              <input readOnly value={setupUrl} aria-label="The setup link, to open on your iPad" onFocus={(e) => e.currentTarget.select()} />
+            </div>
+          )}
+          <div className="hs-link-side">
+            <p className="hs-notes-lead">Connect your iPad once. After that you only write and share.</p>
+            <ol className="hs-steps">
+              <li>Point your iPad's camera at the code and open the page.</li>
+              <li>On the iPad, tap Copy key, then Add the shortcut.</li>
+              <li>When Shortcuts asks for your NexoraGuru key, paste it.</li>
+            </ol>
+            {!status.shortcutUrl && (
+              <p className="hs-status is-bad" role="status">
+                <span className="hs-dot" aria-hidden="true" />
+                The NexoraGuru shortcut isn't published yet, so setup can't be finished on the iPad. The team is adding it.
+              </p>
+            )}
+            <button type="button" className="hs-add" onClick={() => setSetupKey(null)}>
+              I've added it
+            </button>
+            <p className="hs-fine">The code holds your personal key. It can only add handwritten pages, for you. Don't share it.</p>
+          </div>
+        </div>
+      </div>
+    )
+
+  return (
+    <div className="hs-link">
+      <div className="hs-link-main">
+        <div className="hs-notes-art" aria-hidden="true">
+          <WayArt kind="notes" />
+        </div>
+        <div className="hs-link-side">
+          <ol className="hs-steps">
+            <li>In the Notes app on your iPad, write your working with Apple Pencil.</li>
+            <li>Tap Share, then NexoraGuru.</li>
+            <li>Each page appears here. Pages sent within a few minutes become one solution.</li>
+          </ol>
+          <div className={cn('hs-live-status', pages > 0 ? 'is-sent' : 'is-waiting')} role="status" aria-live="polite">
+            <span className="hs-dot" aria-hidden="true" />
+            <span>{pages > 0 ? `${pages} ${pages === 1 ? 'page' : 'pages'} received.` : 'Waiting for your note…'}</span>
+          </div>
+          {pages > 0 && (
+            <button type="button" className="hs-add" onClick={onDone}>
+              Done
+            </button>
+          )}
+          <p className="hs-fine">
+            No NexoraGuru in the share sheet? In Notes tap ⋯ → Print, then share from the preview.{' '}
+            <button type="button" className="hs-back" onClick={() => void setUpAgain()}>
+              Set up the iPad again
+            </button>{' '}
+            ·{' '}
+            <button type="button" className="hs-back" onClick={() => void disconnect()}>
+              Disconnect
+            </button>
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -532,7 +718,7 @@ function UploadStep({ kind, target, onDone }: { kind: HandKind; target: string; 
   )
 }
 
-function WayArt({ kind }: { kind: 'pad' | 'photo' | 'upload' }) {
+function WayArt({ kind }: { kind: 'pad' | 'photo' | 'notes' | 'upload' }) {
   return (
     <span className="hs-way-art" aria-hidden="true">
       <svg viewBox="0 0 40 40">
@@ -548,6 +734,13 @@ function WayArt({ kind }: { kind: 'pad' | 'photo' | 'upload' }) {
             <rect x="11" y="4" width="18" height="32" rx="3.5" />
             <circle cx="20" cy="17" r="5" />
             <path d="M17 31h6" />
+          </>
+        )}
+        {kind === 'notes' && (
+          <>
+            <rect x="5" y="6" width="22" height="28" rx="3" />
+            <path d="M10 14c2-2 4 2 6 0s4 2 6 0M10 20c2-2 4 2 6 0M10 26h7" />
+            <path d="M30 21v-9M26.5 15.5 30 12l3.5 3.5M27 25h6v8h-6z" />
           </>
         )}
         {kind === 'upload' && (

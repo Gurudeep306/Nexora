@@ -1,0 +1,4 @@
+{
+  "title": "Virtual memory",
+  "summary": "Demand paging and page faults, page replacement (FIFO, OPT, LRU, clock) and Belady's anomaly, working sets and thrashing, and (beyond GATE) virtual machines and containers."
+}

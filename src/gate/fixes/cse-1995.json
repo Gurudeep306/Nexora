@@ -138,6 +138,22 @@
       "after": "ra",
       "reason": "Relational-algebra query (PROJECT), same as parts 75(b) and 75(c).",
       "source": "GATE 1995 question paper (GATE_PYQ/GATE1995.pdf, p.7–8)"
+    },
+    {
+      "id": "cse-1995-b-56",
+      "field": "text",
+      "before": "Construct the LL(1) table for the following grammar\n\n1. Expr → _Expr\n2. Expr → (Expr)\n3. Expr → Var ExprTail\n4. ExprTail → _Expr\n5. ExprTail → λ\n6. Var → id VarTail\n7. VarTail → (Expr)\n8. VarTail → λ\n9. Goal → Expr$",
+      "after": "Construct the LL(1) table for the following grammar\n\n1. Expr → _Expr\n2. Expr → (Expr)\n3. Expr → Var ExprTail\n4. ExprTail → _Expr\n5. ExprTail → λ\n6. Var → id VarTail\n7. VarTail → (Expr)\n8. VarTail → λ\n9. Goal → Expr\\$",
+      "reason": "The end-of-input marker $ was written as a bare $, which the renderer reads as the start of maths (two on one line turned the text between them into maths); it is now escaped as \\$.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1995-b-71",
+      "field": "answer",
+      "before": "Proved by induction: Base case n=5: 32 > 25. Inductive step: 2^{k+1} = 2*2^k > 2k^2 > (k+1)^2 for k >= 5",
+      "after": "Proved by induction: base case $n=5$: $32 > 25$. Inductive step: $2^{k+1} = 2\\cdot 2^k > 2k^2 > (k+1)^2$ for $k \\ge 5$.",
+      "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

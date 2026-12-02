@@ -4524,11 +4524,11 @@
         },
         {
           "title": "A 2-cycle breaks (a), (b), (c)",
-          "body": "Take $n=2$, edges $1\\to2$, $2\\to1$. Trace:\\n\\n- $i=1$: $A[2,2]=\\max(0, A[2,1]+A[1,2]) = 1+1 = 2$.\\n- $i=2$: $A[1,1]=\\max(0, 1+1)=2$; $A[1,2]=\\max(1, A[1,2]+A[2,2]) = 1+2 = 3$; $A[2,1]=\\max(1, A[2,2]+A[2,1]) = 2+1 = 3$; $A[2,2]=\\max(2, 2+2)=4$.\\n\\nSo $A[2,2]=4>n$ — (a) fails. The longest *path* (simple) from 1 to 2 has 1 edge but $A[1,2]=3$ — (c) fails. Add an isolated vertex 3 ($n=3$): still $A[1,1]\\ge 2 = n-1$, yet no Hamiltonian cycle exists — (b) fails."
+          "body": "Take $n=2$, edges $1\\to2$, $2\\to1$. Trace:\n\n- $i=1$: $A[2,2]=\\max(0, A[2,1]+A[1,2]) = 1+1 = 2$.\n- $i=2$: $A[1,1]=\\max(0, 1+1)=2$; $A[1,2]=\\max(1, A[1,2]+A[2,2]) = 1+2 = 3$; $A[2,1]=\\max(1, A[2,2]+A[2,1]) = 2+1 = 3$; $A[2,2]=\\max(2, 2+2)=4$.\n\nSo $A[2,2]=4>n$ — (a) fails. The longest *path* (simple) from 1 to 2 has 1 edge but $A[1,2]=3$ — (c) fails. Add an isolated vertex 3 ($n=3$): still $A[1,1]\\ge 2 = n-1$, yet no Hamiltonian cycle exists — (b) fails."
         },
         {
           "title": "Prove (d) by induction",
-          "body": "Claim: after iteration $i$, $A[j,k] \\ge$ length of every simple $j\\to k$ path whose intermediate vertices lie in $\\{1,\\dots,i\\}$.\\n\\nTake such a path $p$. If it does not use $i$, the claim held earlier and entries never decrease. If it uses $i$, split $p$ at $i$ into simple paths $j\\leadsto i$ and $i\\leadsto k$ with intermediates in $\\{1,\\dots,i-1\\}$; by induction $A[j,i]\\ge|p_1|$ and $A[i,k]\\ge|p_2|$, so the update gives $A[j,k]\\ge|p_1|+|p_2|=|p|$.\\n\\nAfter $i=n$ every simple path is covered, so every simple $j\\to k$ path has at most $A[j,k]$ edges."
+          "body": "Claim: after iteration $i$, $A[j,k] \\ge$ length of every simple $j\\to k$ path whose intermediate vertices lie in $\\{1,\\dots,i\\}$.\n\nTake such a path $p$. If it does not use $i$, the claim held earlier and entries never decrease. If it uses $i$, split $p$ at $i$ into simple paths $j\\leadsto i$ and $i\\leadsto k$ with intermediates in $\\{1,\\dots,i-1\\}$; by induction $A[j,i]\\ge|p_1|$ and $A[i,k]\\ge|p_2|$, so the update gives $A[j,k]\\ge|p_1|+|p_2|=|p|$.\n\nAfter $i=n$ every simple path is covered, so every simple $j\\to k$ path has at most $A[j,k]$ edges."
         }
       ],
       "answer": {
@@ -4972,7 +4972,7 @@
       "steps": [
         {
           "title": "FCFS",
-          "body": "P1 runs 0–10, P2 runs 10–20. P1's I/O ends at $10+90=100$, P2's at $20+90=110$. Then P1 runs 100–110, P2 110–120, and the pattern repeats every 100 ms.\\n\\n$$U = \\frac{20}{100} = 20\\%$$"
+          "body": "P1 runs 0–10, P2 runs 10–20. P1's I/O ends at $10+90=100$, P2's at $20+90=110$. Then P1 runs 100–110, P2 110–120, and the pattern repeats every 100 ms.\n\n$$U = \\frac{20}{100} = 20\\%$$"
         },
         {
           "title": "SRTF and static priority",
@@ -4980,7 +4980,7 @@
         },
         {
           "title": "Round robin, q = 5 ms",
-          "body": "P1 0–5, P2 5–10, P1 10–15 (done), P2 15–20 (done). I/O: P1 until $15+90=105$, P2 until $20+90=110$.\\n\\nP1 105–110, P2 110–115, P1 115–120, P2 120–125; I/O ends at 210 and 215; next CPU activity starts at 210. The cycle is $210-105 = 105$ ms long with 20 ms of CPU work.\\n\\n$$U = \\frac{20}{105} \\approx 19.05\\%$$",
+          "body": "P1 0–5, P2 5–10, P1 10–15 (done), P2 15–20 (done). I/O: P1 until $15+90=105$, P2 until $20+90=110$.\n\nP1 105–110, P2 110–115, P1 115–120, P2 120–125; I/O ends at 210 and 215; next CPU activity starts at 210. The cycle is $210-105 = 105$ ms long with 20 ms of CPU work.\n\n$$U = \\frac{20}{105} \\approx 19.05\\%$$",
           "scene": {
             "kind": "gantt",
             "unit": "ms",
@@ -5209,11 +5209,11 @@
       "steps": [
         {
           "title": "Translation",
-          "body": "TLB is always looked up: $1$ ns. On a miss (4%) walk two levels in memory: $2 \\times 10 = 20$ ns.\\n\\n$$T_{\\text{trans}} = 1 + 0.04 \\times 20 = 1 + 0.8 = 1.8 \\text{ ns}$$"
+          "body": "TLB is always looked up: $1$ ns. On a miss (4%) walk two levels in memory: $2 \\times 10 = 20$ ns.\n\n$$T_{\\text{trans}} = 1 + 0.04 \\times 20 = 1 + 0.8 = 1.8 \\text{ ns}$$"
         },
         {
           "title": "Data access",
-          "body": "Cache is checked first: hit costs $1$ ns; miss costs $1 + 10 = 11$ ns.\\n\\n$$T_{\\text{data}} = 0.9 \\times 1 + 0.1 \\times 11 = 0.9 + 1.1 = 2.0 \\text{ ns}$$"
+          "body": "Cache is checked first: hit costs $1$ ns; miss costs $1 + 10 = 11$ ns.\n\n$$T_{\\text{data}} = 0.9 \\times 1 + 0.1 \\times 11 = 0.9 + 1.1 = 2.0 \\text{ ns}$$"
         },
         {
           "title": "Total",
@@ -5267,7 +5267,7 @@
         },
         {
           "title": "Outer indices used",
-          "body": "Outer index = top 10 bits = address $\\gg 22$.\\n\\n| Pages | Addresses | Outer index |\\n|---|---|---|\\n| Code | 0x00000000, 0x00001000 | 0 |\\n| Data | 0x00400000, 0x00401000 | $2^{22} \\gg 22 = 1$ |\\n| Stack | 0xFFFFF000 | 1023 |\\n\\nThree distinct indices ⇒ three second-level tables."
+          "body": "Outer index = top 10 bits = address $\\gg 22$.\n\n| Pages | Addresses | Outer index |\n|---|---|---|\n| Code | 0x00000000, 0x00001000 | 0 |\n| Data | 0x00400000, 0x00401000 | $2^{22} \\gg 22 = 1$ |\n| Stack | 0xFFFFF000 | 1023 |\n\nThree distinct indices ⇒ three second-level tables."
         },
         {
           "title": "Total",
@@ -5365,7 +5365,7 @@
         },
         {
           "title": "Pick the mutex",
-          "body": "(c): both processes use $P(S)$ before and $V(S)$ after their prints, $S=1$. This is a critical section, so pairs are never split.\\n\\nCounter-example for (a)/(b)/(d): P prints 0, Q prints 1, P prints 0 → \"010\" ($n=1$)."
+          "body": "(c): both processes use $P(S)$ before and $V(S)$ after their prints, $S=1$. This is a critical section, so pairs are never split.\n\nCounter-example for (a)/(b)/(d): P prints 0, Q prints 1, P prints 0 → \"010\" ($n=1$)."
         }
       ],
       "answer": {
@@ -5412,7 +5412,7 @@
         },
         {
           "title": "Third octet AND 31",
-          "body": "(b): $28 \\wedge 31 = 28$, $29 \\wedge 31 = 29$ — differ.\\n\\n(d): $129 = 10000001_2 \\Rightarrow 129 \\wedge 00011111_2 = 1$; $161 = 10100001_2 \\Rightarrow 161 \\wedge 00011111_2 = 1$ — equal. Network: 128.8.1.0 for both."
+          "body": "(b): $28 \\wedge 31 = 28$, $29 \\wedge 31 = 29$ — differ.\n\n(d): $129 = 10000001_2 \\Rightarrow 129 \\wedge 00011111_2 = 1$; $161 = 10100001_2 \\Rightarrow 161 \\wedge 00011111_2 = 1$ — equal. Network: 128.8.1.0 for both."
         }
       ],
       "answer": {
@@ -5459,7 +5459,7 @@
         },
         {
           "title": "Minimum size",
-          "body": "$$L_{\\min} = 2T_p \\times B = 2 \\times 10^{-5} \\times 10^7 = 200 \\text{ bits} = 25 \\text{ bytes}$$\\n\\n25 bytes is not among (a)–(c)."
+          "body": "$$L_{\\min} = 2T_p \\times B = 2 \\times 10^{-5} \\times 10^7 = 200 \\text{ bits} = 25 \\text{ bytes}$$\n\n25 bytes is not among (a)–(c)."
         }
       ],
       "answer": {
@@ -5507,11 +5507,11 @@
       "steps": [
         {
           "title": "Cycle length",
-          "body": "$$T_t + 2T_p = 50 + 2 \\times 200 = 450\\ \\mu\\text{s}$$\\n\\nThe window occupies only $5 \\times 50 = 250\\ \\mu\\text{s} < 450\\ \\mu\\text{s}$, so the sender idles waiting for the first ACK."
+          "body": "$$T_t + 2T_p = 50 + 2 \\times 200 = 450\\ \\mu\\text{s}$$\n\nThe window occupies only $5 \\times 50 = 250\\ \\mu\\text{s} < 450\\ \\mu\\text{s}$, so the sender idles waiting for the first ACK."
         },
         {
           "title": "Throughput",
-          "body": "$$\\frac{5 \\times 1000 \\text{ bytes}}{450 \\times 10^{-6}\\text{ s}} = 11.11 \\times 10^6 \\text{ bytes/s}\\ (= 88.9 \\times 10^6 \\text{ bits/s})$$\\n\\nThis matches option (b) numerically; the option's unit \"bps\" must be read as bytes per second."
+          "body": "$$\\frac{5 \\times 1000 \\text{ bytes}}{450 \\times 10^{-6}\\text{ s}} = 11.11 \\times 10^6 \\text{ bytes/s}\\ (= 88.9 \\times 10^6 \\text{ bits/s})$$\n\nThis matches option (b) numerically; the option's unit \"bps\" must be read as bytes per second."
         }
       ],
       "answer": {
@@ -5659,7 +5659,7 @@
       "steps": [
         {
           "title": "D3 and D2 conflicts",
-          "body": "D3: $R_2(D3)$ (t1) before $W_3(D3)$ (t9) ⇒ $T_2 \\to T_3$.\\n\\nD2: $W_2(D2)$ (t3) before $R_3(D2)$ (t4) ⇒ $T_2 \\to T_3$; $R_2/W_2(D2)$ before $R_1/W_1(D2)$ (t11–12) ⇒ $T_2 \\to T_1$; $R_3(D2)$, $W_3(D2)$ (t4, t8) before $R_1(D2)$, $W_1(D2)$ ⇒ $T_3 \\to T_1$.",
+          "body": "D3: $R_2(D3)$ (t1) before $W_3(D3)$ (t9) ⇒ $T_2 \\to T_3$.\n\nD2: $W_2(D2)$ (t3) before $R_3(D2)$ (t4) ⇒ $T_2 \\to T_3$; $R_2/W_2(D2)$ before $R_1/W_1(D2)$ (t11–12) ⇒ $T_2 \\to T_1$; $R_3(D2)$, $W_3(D2)$ (t4, t8) before $R_1(D2)$, $W_1(D2)$ ⇒ $T_3 \\to T_1$.",
           "scene": {
             "edgeTones": {
               "T2>T3": "accent",
@@ -6013,7 +6013,7 @@
         {
           "option": "B",
           "correct": true,
-          "reason": "Correct: f checks d_i ≤ d_{i+1} for every adjacent pair."
+          "reason": "Correct: f checks $d_i \\le d_{i+1}$ for every adjacent pair."
         },
         {
           "option": "C",

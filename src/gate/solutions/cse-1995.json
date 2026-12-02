@@ -2220,7 +2220,7 @@
         }
       ],
       "answer": {
-        "value": "c₁e^{-x} + c₂e^{-2x}",
+        "value": "$c_1e^{-x} + c_2e^{-2x}$",
         "choice": [
           "C"
         ],
@@ -4521,7 +4521,7 @@
       }
     },
     "cse-1995-b-71": {
-      "approach": "Standard induction: check n = 5, then show 2^{k+1} = 2·2^k > 2k² and that 2k² ≥ (k+1)² once k ≥ 3.",
+      "approach": "Standard induction: check $n = 5$, then show $2^{k+1} = 2\\cdot 2^k > 2k^2$ and that $2k^2 \\ge (k+1)^2$ once $k \\ge 3$.",
       "concepts": [
         "Mathematical induction",
         "Polynomial vs exponential growth"
@@ -4541,7 +4541,7 @@
         }
       ],
       "answer": {
-        "value": "Base n = 5: 32 > 25. If 2^k > k² (k ≥ 5) then 2^{k+1} > 2k² = (k+1)² + (k−1)² − 2 > (k+1)². Hence 2^n > n² for all n ≥ 5.",
+        "value": "Base $n = 5$: $32 > 25$. If $2^k > k^2$ ($k \\ge 5$) then $2^{k+1} > 2k^2 = (k+1)^2 + (k-1)^2 - 2 > (k+1)^2$. Hence $2^n > n^2$ for all $n \\ge 5$.",
         "matchesKey": true
       },
       "pitfalls": [

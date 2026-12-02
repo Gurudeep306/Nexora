@@ -1,6 +1,7 @@
 import { Fragment, useMemo, type ReactNode } from 'react'
 import katex from 'katex'
 import { mathLabelled } from './mathLabelled'
+import { displayBlock, inlineTokens } from './mdInline'
 import 'katex/dist/katex.min.css'
 import { cn } from '@/lib/utils'
 import { tokenize } from './engine/code'
@@ -24,50 +25,64 @@ function math(src: string, display: boolean) {
 }
 
 export function Inline({ text, header }: { text: string; header?: boolean }) {
+  // The tokens (and their order) live in mdInline.ts, shared with the GATE
+  // rendering audit. <u>underline</u> and <br> are the only HTML the
+  // (transcribed) GATE papers use; both become React elements and nothing is
+  // injected except KaTeX's own output.
   const nodes: ReactNode[] = []
-  // The last two alternatives are the only HTML the (transcribed) GATE
-  // papers use for emphasis: <u>underline</u> and <br>. Both become React
-  // elements; nothing is injected.
-  const re = /(\$[^$\n]+\$)|(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*)|(!\[[^\]]*\]\([^)]+\))|(\[[^\]]+\]\([^)]+\))|(<u>[^<]+<\/u>)|(<br\s*\/?>)/g
-  let last = 0
-  let m: RegExpExecArray | null
   let k = 0
-  while ((m = re.exec(text))) {
-    if (m.index > last) nodes.push(text.slice(last, m.index))
-    const tok = m[0]
-    if (m[1]) nodes.push(<span key={k++} className="md-math" dangerouslySetInnerHTML={{ __html: header ? mathLabelled(tok.slice(1, -1)) : math(tok.slice(1, -1), false) }} />)
-    else if (m[2]) nodes.push(<code key={k++}>{tok.slice(1, -1)}</code>)
-    else if (m[3]) nodes.push(<strong key={k++}><Inline text={tok.slice(2, -2)} header={header} /></strong>)
-    else if (m[4]) nodes.push(<em key={k++}><Inline text={tok.slice(1, -1)} header={header} /></em>)
-    else if (m[5]) {
-      const [, alt, src] = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(tok)!
-      nodes.push(
-        <img
-          key={k++}
-          src={src}
-          alt={alt || 'Figure'}
-          loading="lazy"
-          className="inline-block max-h-56 max-w-full rounded-xl border border-border bg-bg-surface-2 p-2 shadow-sm my-1.5 align-middle object-contain"
-        />,
-      )
-    } else if (m[6]) {
-      const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!
-      const external = /^https?:/.test(href)
-      nodes.push(
-        <a key={k++} href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          {label}
-        </a>,
-      )
-    } else if (m[7]) {
-      nodes.push(
-        <u key={k++}>
-          <Inline text={tok.slice(3, -4)} />
-        </u>,
-      )
-    } else if (m[8]) nodes.push(<br key={k++} />)
-    last = m.index + tok.length
+  for (const t of inlineTokens(text)) {
+    switch (t.k) {
+      case 'text':
+      case 'escape':
+        nodes.push(t.s)
+        break
+      case 'math':
+        nodes.push(
+          t.display && !header ? (
+            <span key={k++} className="md-display md-display-inline" dangerouslySetInnerHTML={{ __html: math(t.tex, true) }} />
+          ) : (
+            <span key={k++} className="md-math" dangerouslySetInnerHTML={{ __html: header ? mathLabelled(t.tex) : math(t.tex, false) }} />
+          ),
+        )
+        break
+      case 'code':
+        nodes.push(<code key={k++}>{t.s}</code>)
+        break
+      case 'bold':
+        nodes.push(<strong key={k++}><Inline text={t.inner} header={header} /></strong>)
+        break
+      case 'italic':
+        nodes.push(<em key={k++}><Inline text={t.inner} header={header} /></em>)
+        break
+      case 'underline':
+        nodes.push(<u key={k++}><Inline text={t.inner} /></u>)
+        break
+      case 'image':
+        nodes.push(
+          <img
+            key={k++}
+            src={t.src}
+            alt={t.alt || 'Figure'}
+            loading="lazy"
+            className="inline-block max-h-56 max-w-full rounded-xl border border-border bg-bg-surface-2 p-2 shadow-sm my-1.5 align-middle object-contain"
+          />,
+        )
+        break
+      case 'link': {
+        const external = /^https?:/.test(t.href)
+        nodes.push(
+          <a key={k++} href={t.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+            {t.label}
+          </a>,
+        )
+        break
+      }
+      case 'br':
+        nodes.push(<br key={k++} />)
+        break
+    }
   }
-  if (last < text.length) nodes.push(text.slice(last))
   return <>{nodes.map((n, i) => (typeof n === 'string' ? <Fragment key={`t${i}`}>{n}</Fragment> : n))}</>
 }
 
@@ -124,14 +139,17 @@ function parse(src: string): MdNode[] {
       continue
     }
     if (/^\$\$/.test(line)) {
-      const body: string[] = [line.replace(/^\$\$/, '')]
-      if (!/\$\$\s*$/.test(line.slice(2))) {
-        i++
-        while (i < L.length && !/\$\$\s*$/.test(L[i])) body.push(L[i++])
-        body.push(L[i] ?? '')
+      const block = displayBlock(L, i)
+      if (!block) {
+        // Never closed: everything left is the maths (KaTeX shows the error).
+        out.push({ k: 'math', tex: [line.replace(/^\$\$/, ''), ...L.slice(i + 1)].join('\n') })
+        break
       }
-      i++
-      out.push({ k: 'math', tex: body.join('\n').replace(/\$\$\s*$/, '') })
+      out.push({ k: 'math', tex: block.tex })
+      // Words after the closing $$ on the same line read on as a new line.
+      if (block.rest) L[block.end] = block.rest
+      else block.end++
+      i = block.end
       continue
     }
     const h = /^(#{2,4})\s+(.*)/.exec(line)

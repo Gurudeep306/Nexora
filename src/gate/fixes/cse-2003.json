@@ -380,6 +380,14 @@
       "after": "The scanned reprint lists only 15 events and omits c_e (with C never ending the answer would be 5). The text follows the original GATE 2003 sequence with c_e after d_s, which gives a peak overlap of 4 (key B).",
       "reason": "Precise note on the reprint discrepancy.",
       "source": "GATE2003.pdf p.6-10 (scanned reprint), redrawn/verified"
+    },
+    {
+      "id": "cse-2003-cs-56",
+      "field": "text",
+      "before": "Consider the grammar shown below\n\nS → i E t S S' | a  \nS' → e S | ε  \nE → b\n\nIn the predictive parse table, M, of this grammar, the entries M[S', e] and M[S', $] respectively are",
+      "after": "Consider the grammar shown below\n\nS → i E t S S' | a  \nS' → e S | ε  \nE → b\n\nIn the predictive parse table, M, of this grammar, the entries M[S', e] and M[S', \\$] respectively are",
+      "reason": "The end-of-input marker $ was written as a bare $, which the renderer reads as the start of maths (two on one line turned the text between them into maths); it is now escaped as \\$.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

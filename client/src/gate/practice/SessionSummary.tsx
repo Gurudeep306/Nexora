@@ -20,7 +20,7 @@ export function SessionSummary({ events, onReset, className }: { events: Session
 
   return (
     <>
-      <div className={cn('pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 flex justify-center px-4', className)}>
+      <div className={cn('pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] md:bottom-[calc(var(--dock-bottom,0px)+1rem)] z-40 flex justify-center px-4', className)}>
         <button
           type="button"
           onClick={() => setOpen(true)}

@@ -124,7 +124,8 @@ function view(doc) {
     color: s.color,
     description: s.description,
     exam: s.exam,
-    ...(s.hidden ? { hidden: true } : {}),
+    // A subject with no lesson to read yet stays out of members' lists (staff still see it).
+    ...(s.hidden || lessonCount === 0 ? { hidden: true } : {}),
     chapterCount: chapters.length,
     lessonCount,
     est_minutes: order.reduce((n, id) => n + (doc.lessons[id].est_minutes || 0), 0),

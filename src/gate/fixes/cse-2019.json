@@ -293,6 +293,14 @@
       "after": "Consider the following C program:\n\n```c\n#include <stdio.h>\nint main()\n{\n    int a[] = {2, 4, 6, 8, 10};\n    int i, sum = 0, *b = a + 4;\n    for (i = 0; i < 5; i++)\n        sum = sum + (*b - i) - *(b - i);\n    printf (\"%d\\n\", sum);\n    return 0;\n}\n```\n\nThe output of the above C program is __________.",
       "reason": "En-dashes inside C code replaced by minus signs (as in the PDF intent: *b - i, *(b - i)).",
       "source": "GATE 2019 CS paper PDF Q.53"
+    },
+    {
+      "id": "cse-2019-cs-19",
+      "field": "text",
+      "before": "Consider the grammar given below:\n\n$S \\to Aa$\n\n$A \\to BD$\n\n$B \\to b \\mid \\epsilon$\n\n$D \\to d \\mid \\epsilon$\n\nLet a, b, d, and $ be indexed as follows:\n\n| a | b | d | $ |\n|---|---|---|---|\n| 3 | 2 | 1 | 0 |\n\nCompute the FOLLOW set of the non-terminal B and write the index values for the symbols in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d, $}, then the answer should be 3210)\n\nAnswer: ________.",
+      "after": "Consider the grammar given below:\n\n$S \\to Aa$\n\n$A \\to BD$\n\n$B \\to b \\mid \\epsilon$\n\n$D \\to d \\mid \\epsilon$\n\nLet a, b, d, and \\$ be indexed as follows:\n\n| a | b | d | \\$ |\n|---|---|---|---|\n| 3 | 2 | 1 | 0 |\n\nCompute the FOLLOW set of the non-terminal B and write the index values for the symbols in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d, \\$}, then the answer should be 3210)\n\nAnswer: ________.",
+      "reason": "The end-of-input marker $ was written as a bare $, which the renderer reads as the start of maths (two on one line turned the text between them into maths); it is now escaped as \\$.",
+      "source": "rendering audit (scripts/gate/audit-render.mjs)"
     }
   ]
 }

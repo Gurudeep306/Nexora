@@ -13,17 +13,17 @@
       "id": "cse-2007-cs-31",
       "field": "needsReview",
       "before": false,
-      "after": true,
-      "reason": "Stored key B appears wrong: {ww^R x} is not regular, while {wxw^R} (strings of length >= 3 with equal first and last symbol) is regular, so the answer should be C.",
-      "source": "GATE 2007 question paper (scanned PDF) + independent solution"
+      "after": false,
+      "reason": "Stored key B appears wrong: {ww^R x} is not regular, while {wxw^R} (strings of length >= 3 with equal first and last symbol) is regular, so the answer should be C. Later: Key corrected and proved in the solution; nothing left to review.",
+      "source": "GATE 2007 question paper (scanned PDF) + independent solution; key correction"
     },
     {
       "id": "cse-2007-cs-31",
       "field": "reviewNote",
       "before": null,
-      "after": "Stored key is B, but option B {ww^R x | x,w in {0,1}+} is not regular (Myhill-Nerode: prefixes 0 1^k 00 for odd k are separated by suffix 1^k 0 1), whereas option C {wxw^R} equals 0(0+1)^+0 + 1(0+1)^+1, which is regular. Answer should be C; no official key available to confirm.",
-      "reason": "Explain disagreement with stored key.",
-      "source": "GATE 2007 question paper (scanned PDF) + independent solution"
+      "after": "Key corrected from B to C: $\\{wxw^R\\}$ is the regular set of strings of length at least 3 whose first and last symbols agree; $\\{ww^Rx\\}$ is not regular.",
+      "reason": "Explain disagreement with stored key. Later: The note now records the correction instead of asking for one.",
+      "source": "GATE 2007 question paper (scanned PDF) + independent solution; key correction"
     },
     {
       "id": "cse-2007-cs-43",
@@ -80,6 +80,14 @@
       "after": "Consider the CFG with $\\{S,A,B\\}$ as the non-terminal alphabet, $\\{a,b\\}$ as the terminal alphabet, S as the start symbol and the following set of production rules:\n\n| | |\n|---|---|\n| $S\\to aB$ | $S\\to bA$ |\n| $B\\to b$ | $A\\to a$ |\n| $B\\to bS$ | $A\\to aS$ |\n| $B\\to aBB$ | $A\\to bAA$ |\n\nFor the correct answer string to Q.78, how many derivation trees are there?",
       "reason": "Lay out the production rules as a two-column table as in the paper (the run-together inline layout was hard to read).",
       "source": "GATE2007.pdf p.20"
+    },
+    {
+      "id": "cse-2007-cs-31",
+      "field": "answer",
+      "before": "B",
+      "after": "C",
+      "reason": "{w x wᴿ} is exactly the strings of length ≥ 3 whose first and last symbols agree, which is regular; {w wᴿ x} is not (Myhill–Nerode).",
+      "source": "GATE 2007 CS Q31; language identity and Myhill–Nerode"
     }
   ]
 }

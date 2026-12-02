@@ -607,8 +607,7 @@
         "choice": [
           "A"
         ],
-        "matchesKey": false,
-        "keyNote": "The stored key D is wrong: D is obtained from the original by adding rows (R1+R2, R2+R3, R3), which leaves the determinant unchanged, whereas A reduces to the original with two columns swapped, i.e. its negative."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {

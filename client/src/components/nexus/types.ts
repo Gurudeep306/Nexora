@@ -236,11 +236,11 @@ export interface NexusWebStructure {
     order: number
     engine: string | null
     /** the GATE subject behind it (PYQ bank id, notes id) */
-    gate?: { pyq: string | null; notes: string | null }
+    gate?: { pyq: string | null; notes: string | null; /** official syllabus its nodes are classified against ("gate-cs") */ syllabus?: string }
     description?: string
     zones: { level: number; name: string; color: string }[]
-    /** x (0–100) and r (row in its zone): the subject tree's layout */
-    nodes: { id: string; n: string; z: number; req: string[]; cx?: string[]; k?: string; i?: string; ls?: string[]; o?: number; xp: number; x?: number; r?: number }[]
+    /** x (0–100) and r (row in its zone): the subject tree's layout; g: 1 on the GATE syllabus */
+    nodes: { id: string; n: string; z: number; req: string[]; cx?: string[]; k?: string; i?: string; ls?: string[]; o?: number; g?: number; xp: number; x?: number; r?: number }[]
   }[]
 }
 

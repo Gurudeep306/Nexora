@@ -8,11 +8,12 @@
   "order": 4,
   "icon": "server",
   "color": "#14b8a6",
-  "description": "Processes and threads, CPU scheduling, synchronisation, deadlock, memory management, virtual memory and file systems.",
+  "description": "The complete operating-systems course: processes and threads, IPC, scheduling (including multiprocessor and real-time), synchronisation, deadlock, memory and virtual memory, virtualisation, files, I/O, RAID and security. The GATE view keeps only what the GATE syllabus lists.",
   "rankTitle": "Kernel Whisperer",
   "gate": {
     "pyqSubject": "os",
-    "notesSubject": null
+    "notesSubject": null,
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -80,6 +81,9 @@
           "title": "Operating Systems: Three Easy Pieces",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
         }
+      ],
+      "syllabus": [
+        "gate-cs:os.system-calls"
       ]
     },
     {
@@ -103,7 +107,10 @@
       "pyqTopics": [
         "os/processes"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:os.processes"
+      ]
     },
     {
       "id": "process-states",
@@ -132,7 +139,10 @@
         "preemption",
         "scheduler"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:os.processes"
+      ]
     },
     {
       "id": "fork",
@@ -159,7 +169,11 @@
         "fork",
         "process-creation"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:os.processes",
+        "gate-cs:os.system-calls"
+      ]
     },
     {
       "id": "threads",
@@ -185,7 +199,65 @@
       "pyqTags": [
         "thread"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:os.threads"
+      ]
+    },
+    {
+      "id": "ipc",
+      "zone": 1,
+      "name": "Inter-process communication",
+      "icon": "share",
+      "desc": "How processes exchange data: shared memory, message passing, pipes and sockets.",
+      "summary": "You will be able to compare shared memory with message passing, use pipes between related processes, and say when each kind of IPC fits.",
+      "topics": [
+        "Why processes need IPC",
+        "Shared memory and its synchronisation",
+        "Message passing: direct and indirect (mailboxes), blocking and non-blocking",
+        "Pipes and named pipes (FIFOs)",
+        "Sockets and signals in brief"
+      ],
+      "kind": "concept",
+      "requires": [
+        "processes"
+      ],
+      "syllabus": [
+        "gate-cs:os.ipc"
+      ],
+      "xpReward": 50,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
+    },
+    {
+      "id": "os-types",
+      "zone": 1,
+      "name": "Kinds of operating systems",
+      "icon": "layers",
+      "desc": "Batch, multiprogrammed, time-sharing, real-time, distributed and mobile systems, and how OS design followed hardware.",
+      "summary": "You will be able to place an operating system among its kinds and explain what each kind optimises.",
+      "topics": [
+        "Batch and multiprogrammed systems",
+        "Time-sharing and interactive systems",
+        "Real-time systems: hard and soft",
+        "Distributed, cluster and cloud systems",
+        "Mobile and embedded operating systems"
+      ],
+      "kind": "concept",
+      "requires": [
+        "os-structure"
+      ],
+      "xpReward": 40,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
     },
     {
       "id": "cpu-scheduling",
@@ -208,7 +280,10 @@
       "pyqTopics": [
         "os/scheduling"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:os.cpu-scheduling"
+      ]
     },
     {
       "id": "sjf-srtf",
@@ -239,7 +314,10 @@
         "fcfs",
         "lrtf"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:os.cpu-scheduling"
+      ]
     },
     {
       "id": "round-robin",
@@ -267,7 +345,10 @@
         "quantum",
         "time-sharing"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:os.cpu-scheduling"
+      ]
     },
     {
       "id": "priority-scheduling",
@@ -295,7 +376,61 @@
         "preempt",
         "starvation"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:os.cpu-scheduling"
+      ]
+    },
+    {
+      "id": "multiprocessor-scheduling",
+      "zone": 2,
+      "name": "Multiprocessor scheduling",
+      "icon": "cpu",
+      "desc": "Scheduling on many cores: run queues, load balancing, processor affinity and gang scheduling.",
+      "summary": "You will be able to explain how a scheduler spreads work over many cores and why affinity and load balancing pull in opposite directions.",
+      "topics": [
+        "Symmetric and asymmetric multiprocessing",
+        "Per-core run queues and load balancing",
+        "Processor affinity and cache warmth",
+        "Gang and co-scheduling",
+        "Linux CFS in outline"
+      ],
+      "kind": "concept",
+      "requires": [
+        "cpu-scheduling"
+      ],
+      "xpReward": 50,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
+    },
+    {
+      "id": "real-time-scheduling",
+      "zone": 2,
+      "name": "Real-time scheduling",
+      "icon": "clock",
+      "desc": "Meeting deadlines: rate-monotonic and earliest-deadline-first scheduling and their schedulability tests.",
+      "summary": "You will be able to test whether periodic tasks are schedulable under rate-monotonic or EDF scheduling.",
+      "topics": [
+        "Hard and soft deadlines, periodic tasks",
+        "Rate-monotonic scheduling and the Liu–Layland bound",
+        "Earliest deadline first",
+        "Priority inversion and priority inheritance"
+      ],
+      "kind": "concept",
+      "requires": [
+        "priority-scheduling"
+      ],
+      "xpReward": 60,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
     },
     {
       "id": "critical-section",
@@ -326,7 +461,10 @@
         "strict",
         "busy"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:os.sync"
+      ]
     },
     {
       "id": "synchronization",
@@ -349,7 +487,10 @@
       "pyqTopics": [
         "os/sync"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:os.sync"
+      ]
     },
     {
       "id": "semaphores",
@@ -376,7 +517,10 @@
         "semaphore",
         "mutex"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:os.sync"
+      ]
     },
     {
       "id": "classic-sync-problems",
@@ -405,7 +549,10 @@
         "barrier",
         "dining"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:os.sync"
+      ]
     },
     {
       "id": "precedence-graphs",
@@ -433,7 +580,10 @@
         "parbegin",
         "ordering"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:os.sync"
+      ]
     },
     {
       "id": "deadlock",
@@ -456,7 +606,10 @@
       "pyqTopics": [
         "os/deadlock"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:os.deadlock"
+      ]
     },
     {
       "id": "bankers-algorithm",
@@ -484,7 +637,10 @@
         "safe",
         "avoidance"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:os.deadlock"
+      ]
     },
     {
       "id": "deadlock-prevention",
@@ -514,7 +670,10 @@
         "wound",
         "preemption"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:os.deadlock"
+      ]
     },
     {
       "id": "contiguous-allocation",
@@ -544,7 +703,10 @@
         "fragmentation",
         "contiguous"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:os.memory-mgmt"
+      ]
     },
     {
       "id": "segmentation",
@@ -573,7 +735,10 @@
         "relocation",
         "overlay"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:os.memory-mgmt"
+      ]
     },
     {
       "id": "paging",
@@ -602,7 +767,10 @@
         "page-table",
         "address-translation"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:os.memory-mgmt"
+      ]
     },
     {
       "id": "tlb",
@@ -633,7 +801,11 @@
         "effective",
         "emat"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:os.memory-mgmt",
+        "gate-cs:os.virtual-memory"
+      ]
     },
     {
       "id": "multilevel-paging",
@@ -662,7 +834,11 @@
         "page-table-entry",
         "inverted"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:os.memory-mgmt",
+        "gate-cs:os.virtual-memory"
+      ]
     },
     {
       "id": "virtual-memory",
@@ -691,6 +867,9 @@
           "title": "Operating Systems: Three Easy Pieces",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
         }
+      ],
+      "syllabus": [
+        "gate-cs:os.virtual-memory"
       ]
     },
     {
@@ -723,7 +902,10 @@
         "LRU",
         "FIFO"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "syllabus": [
+        "gate-cs:os.virtual-memory"
+      ]
     },
     {
       "id": "thrashing",
@@ -752,7 +934,36 @@
         "demand",
         "swap"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "syllabus": [
+        "gate-cs:os.virtual-memory"
+      ]
+    },
+    {
+      "id": "virtualization",
+      "zone": 6,
+      "name": "Virtual machines & containers",
+      "icon": "layers",
+      "desc": "Hypervisors, hardware-assisted virtualisation, and containers built from namespaces and control groups.",
+      "summary": "You will be able to explain how a hypervisor runs whole operating systems and how containers isolate processes without one.",
+      "topics": [
+        "Type 1 and type 2 hypervisors",
+        "Trap-and-emulate and hardware support",
+        "Memory virtualisation: shadow and nested page tables",
+        "Containers: namespaces and cgroups",
+        "When to use a VM and when a container"
+      ],
+      "kind": "concept",
+      "requires": [
+        "virtual-memory"
+      ],
+      "xpReward": 60,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
     },
     {
       "id": "file-systems",
@@ -775,7 +986,10 @@
       "pyqTopics": [
         "os/files"
       ],
-      "xpReward": 230
+      "xpReward": 230,
+      "syllabus": [
+        "gate-cs:os.file-systems"
+      ]
     },
     {
       "id": "file-allocation",
@@ -808,7 +1022,10 @@
         "directory",
         "disk-blocks"
       ],
-      "xpReward": 230
+      "xpReward": 230,
+      "syllabus": [
+        "gate-cs:os.file-systems"
+      ]
     },
     {
       "id": "disk-scheduling",
@@ -839,7 +1056,88 @@
         "scan",
         "look"
       ],
-      "xpReward": 230
+      "xpReward": 230,
+      "syllabus": [
+        "gate-cs:os.io-scheduling"
+      ]
+    },
+    {
+      "id": "io-systems",
+      "zone": 7,
+      "name": "I/O systems & drivers",
+      "icon": "server",
+      "desc": "Devices, drivers, buffering, caching and spooling, and how the kernel moves data to and from devices.",
+      "summary": "You will be able to trace an I/O request from a system call to a device and back.",
+      "topics": [
+        "Device controllers and drivers",
+        "Polling, interrupts and DMA from the OS side",
+        "Buffering, caching and spooling",
+        "Blocking, non-blocking and asynchronous I/O"
+      ],
+      "kind": "concept",
+      "requires": [
+        "disk-scheduling",
+        "coa:io-interrupts"
+      ],
+      "xpReward": 50,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
+    },
+    {
+      "id": "raid-journaling",
+      "zone": 7,
+      "name": "RAID & crash consistency",
+      "icon": "shield",
+      "desc": "RAID levels for speed and safety, and how journaling file systems survive a crash.",
+      "summary": "You will be able to compare RAID levels and explain how a journal keeps a file system consistent after a crash.",
+      "topics": [
+        "RAID 0, 1, 4, 5 and 6: capacity, speed and failures tolerated",
+        "The crash-consistency problem",
+        "Journaling: data and metadata journaling",
+        "fsck and copy-on-write file systems"
+      ],
+      "kind": "concept",
+      "requires": [
+        "file-allocation"
+      ],
+      "xpReward": 60,
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        }
+      ]
+    },
+    {
+      "id": "protection-security",
+      "zone": 7,
+      "name": "Protection & security",
+      "icon": "lock",
+      "desc": "Who may do what: protection domains, the access matrix, access control lists, capabilities and authentication.",
+      "summary": "You will be able to model access rights with an access matrix and compare access control lists with capabilities.",
+      "topics": [
+        "Goals and principles of protection",
+        "Protection domains and the access matrix",
+        "Access control lists and capabilities",
+        "Authentication and common attacks",
+        "Sandboxing in brief"
+      ],
+      "kind": "concept",
+      "requires": [
+        "os-structure",
+        "file-systems"
+      ],
+      "xpReward": 50,
+      "resources": [
+        {
+          "title": "Operating Systems and Middleware (Hailperin, CC BY-SA)",
+          "url": "https://open.umn.edu/opentextbooks/textbooks/operating-systems-and-middleware-supporting-controlled-interaction"
+        }
+      ]
     }
   ]
 }

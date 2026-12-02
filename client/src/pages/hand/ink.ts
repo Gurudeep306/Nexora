@@ -4,7 +4,9 @@
   same code draws the page on screen at any zoom, the live view, and the
   full-size image that is sent.
 */
+import { getStroke, type StrokeOptions } from 'perfect-freehand'
 import { texToPlain } from '@/gate/texPlain'
+import { inlineTokens } from '@/learn/mdInline'
 import type { DeviceQuestion } from '@/components/hand/api'
 
 export const W = 1240
@@ -13,30 +15,33 @@ export const H = 1754
 export const GAP = 56
 export const MARGIN = 80
 
-export type Tool = 'pen' | 'pencil' | 'line' | 'marker' | 'eraser' | 'hand'
-export type InkTool = Exclude<Tool, 'eraser' | 'hand'>
+export type Tool = 'pen' | 'pencil' | 'line' | 'marker' | 'eraser' | 'lasso' | 'hand'
+export type InkTool = 'pen' | 'pencil' | 'line' | 'marker'
 export type Pt = [number, number, number]
-export type Stroke = { tool: InkTool; color: string; size: number; pts: Pt[] }
+/** `shape`: snapped to a clean line or figure (drawn with an even width). */
+export type Stroke = { tool: InkTool; color: string; size: number; pts: Pt[]; shape?: true }
 export type Page = Stroke[]
 export type PaperStyle = 'blank' | 'ruled' | 'grid' | 'dots'
 export type PaperTone = 'white' | 'cream' | 'dark'
 
 export const COLORS: { id: string; label: string; light: string; dark: string }[] = [
-  { id: 'ink', label: 'Ink', light: '#1c1b19', dark: '#f3f0e8' },
-  { id: 'blue', label: 'Blue', light: '#1f4fd1', dark: '#7aa2ff' },
-  { id: 'red', label: 'Red', light: '#c62828', dark: '#ff7a70' },
-  { id: 'green', label: 'Green', light: '#1b7a3e', dark: '#5fd38d' },
-  { id: 'orange', label: 'Orange', light: '#d9620b', dark: '#ffa45c' },
-  { id: 'purple', label: 'Purple', light: '#6b3fb8', dark: '#c09cff' },
-  { id: 'teal', label: 'Teal', light: '#0f7c80', dark: '#5fd6d9' },
-  { id: 'yellow', label: 'Yellow', light: '#e0b400', dark: '#ffd84d' },
+  { id: 'ink', label: 'Ink', light: '#14161a', dark: '#f5f2ea' },
+  { id: 'blue', label: 'Blue', light: '#1747c9', dark: '#82a8ff' },
+  { id: 'red', label: 'Red', light: '#c4261f', dark: '#ff7d72' },
+  { id: 'green', label: 'Green', light: '#13773a', dark: '#62d892' },
+  { id: 'orange', label: 'Orange', light: '#d45a00', dark: '#ffa95e' },
+  { id: 'purple', label: 'Purple', light: '#6a36c0', dark: '#c4a2ff' },
+  { id: 'teal', label: 'Teal', light: '#0a7a7f', dark: '#5fdadc' },
+  { id: 'yellow', label: 'Yellow', light: '#e3b100', dark: '#ffdb4d' },
+  { id: 'pink', label: 'Pink', light: '#c2185b', dark: '#ff85b8' },
+  { id: 'grey', label: 'Grey', light: '#6b6f76', dark: '#b8bcc4' },
 ]
-export const SIZES: Record<InkTool, number[]> = { pen: [3, 5.5, 9], pencil: [2.4, 4, 6.5], line: [3, 5.5, 9], marker: [18, 28, 42] }
-export const ERASER_R = [14, 26, 44]
+export const SIZES: Record<InkTool, number[]> = { pen: [2.6, 4.4, 7.5], pencil: [2.2, 3.6, 6], line: [2.6, 4.4, 7.5], marker: [18, 28, 42] }
+export const ERASER_R = [12, 24, 44]
 export const TONES: Record<PaperTone, { paper: string; line: string; ink: string; muted: string; label: string }> = {
-  white: { paper: '#ffffff', line: 'rgba(40, 60, 110, 0.16)', ink: '#1c1b19', muted: '#5f5d57', label: 'White' },
-  cream: { paper: '#f6f0e1', line: 'rgba(120, 90, 40, 0.18)', ink: '#1c1b19', muted: '#5f5a4d', label: 'Cream' },
-  dark: { paper: '#1d2125', line: 'rgba(255, 255, 255, 0.12)', ink: '#f3f0e8', muted: '#a9adb2', label: 'Board' },
+  white: { paper: '#ffffff', line: 'rgba(40, 60, 110, 0.14)', ink: '#14161a', muted: '#5f5d57', label: 'White' },
+  cream: { paper: '#f7f1e3', line: 'rgba(120, 90, 40, 0.17)', ink: '#14161a', muted: '#5f5a4d', label: 'Cream' },
+  dark: { paper: '#1b1f23', line: 'rgba(255, 255, 255, 0.11)', ink: '#f5f2ea', muted: '#a9adb2', label: 'Board' },
 }
 
 export const colorOf = (id: string, tone: PaperTone) => {
@@ -81,68 +86,216 @@ export function drawPaper(ctx: CanvasRenderingContext2D, style: PaperStyle, tone
   }
 }
 
-/** One stroke, smoothed through the midpoints of its samples. Pens follow pressure; the marker is even and see-through. */
-export function drawStroke(ctx: CanvasRenderingContext2D, s: Stroke, tone: PaperTone) {
+/* ── Ink ──
+   Freehand strokes are filled outlines (perfect-freehand): the width follows
+   the stylus pressure, or the speed for a finger or mouse, and the ends taper
+   like a real pen. A finished stroke's outline is built once and kept
+   (WeakMap), so repainting a page is one fill per stroke. Lines and snapped
+   shapes are drawn with an even width. */
+
+/** A finger or mouse reports no pressure (every sample 0.5): the speed stands in for it. */
+const noPressure = (pts: Pt[]) => pts.every((p) => p[2] === 0.5)
+
+function outlineOptions(s: Stroke, last: boolean): StrokeOptions {
+  const simulatePressure = noPressure(s.pts)
+  if (s.tool === 'marker') return { size: s.size, thinning: 0, smoothing: 0.7, streamline: 0.55, simulatePressure: false, last, start: { cap: false }, end: { cap: false } }
+  if (s.tool === 'pencil') return { size: s.size * 1.05, thinning: 0.4, smoothing: 0.55, streamline: 0.4, simulatePressure, last, start: { taper: 6 }, end: { taper: 6 } }
+  return { size: s.size * 1.12, thinning: 0.55, smoothing: 0.6, streamline: 0.42, easing: (t) => Math.sin((t * Math.PI) / 2), simulatePressure, last, start: { taper: simulatePressure ? 10 : 0, cap: true }, end: { taper: simulatePressure ? 14 : 4, cap: true } }
+}
+
+/** The outline polygon as a smooth closed path (midpoint quadratics). */
+function outlinePath(outline: number[][]): Path2D {
+  const p = new Path2D()
+  const n = outline.length
+  if (n < 2) return p
+  p.moveTo(outline[0][0], outline[0][1])
+  for (let i = 0; i < n; i++) {
+    const [x0, y0] = outline[i]
+    const [x1, y1] = outline[(i + 1) % n]
+    p.quadraticCurveTo(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2)
+  }
+  p.closePath()
+  return p
+}
+
+const kept = new WeakMap<Stroke, Path2D>()
+
+/** The fill path of a stroke. `live`: still being written (not cached, the end is open). */
+export function strokePath(s: Stroke, live = false): Path2D {
+  if (!live) {
+    const hit = kept.get(s)
+    if (hit) return hit
+  }
+  const path = outlinePath(getStroke(s.pts, outlineOptions(s, !live)))
+  if (!live) kept.set(s, path)
+  return path
+}
+
+const isEven = (s: Stroke) => s.tool === 'line' || !!s.shape
+
+export function drawStroke(ctx: CanvasRenderingContext2D, s: Stroke, tone: PaperTone, live = false) {
   const pts = s.pts
   if (!pts.length) return
   ctx.save()
   ctx.strokeStyle = colorOf(s.color, tone)
   ctx.fillStyle = ctx.strokeStyle
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-  if (s.tool === 'marker') {
-    ctx.globalAlpha = tone === 'dark' ? 0.42 : 0.34
-    ctx.lineWidth = s.size
-    ctx.lineCap = 'butt'
+  if (s.tool === 'marker') ctx.globalAlpha = tone === 'dark' ? 0.4 : 0.32
+  else if (s.tool === 'pencil') ctx.globalAlpha = 0.86
+  if (isEven(s)) {
+    ctx.lineWidth = s.size * (s.tool === 'marker' ? 1 : 1.1)
+    ctx.lineCap = s.tool === 'marker' ? 'butt' : 'round'
+    ctx.lineJoin = 'round'
     ctx.beginPath()
     ctx.moveTo(pts[0][0], pts[0][1])
-    for (let i = 1; i < pts.length - 1; i++) {
-      const mx = (pts[i][0] + pts[i + 1][0]) / 2
-      const my = (pts[i][1] + pts[i + 1][1]) / 2
-      ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my)
-    }
-    const last = pts[pts.length - 1]
-    ctx.lineTo(last[0], last[1])
+    const ends = s.tool === 'line' ? [pts[pts.length - 1]] : pts.slice(1)
+    for (const p of ends) ctx.lineTo(p[0], p[1])
     ctx.stroke()
-    ctx.restore()
-    return
-  }
-  if (s.tool === 'line') {
-    const a = pts[0]
-    const b = pts[pts.length - 1]
-    ctx.lineWidth = s.size
-    ctx.beginPath()
-    ctx.moveTo(a[0], a[1])
-    ctx.lineTo(b[0], b[1])
-    ctx.stroke()
-    ctx.restore()
-    return
-  }
-  if (s.tool === 'pencil') ctx.globalAlpha = 0.82
-  const width = (p: number) => s.size * (s.tool === 'pencil' ? 0.55 + p * 0.7 : 0.35 + p * 1.15)
-  if (pts.length === 1) {
-    ctx.beginPath()
-    ctx.arc(pts[0][0], pts[0][1], width(pts[0][2]) / 2, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.restore()
-    return
-  }
-  let px = pts[0][0]
-  let py = pts[0][1]
-  for (let i = 1; i < pts.length; i++) {
-    const [x, y, p] = pts[i]
-    const next = pts[i + 1]
-    const mx = next ? (x + next[0]) / 2 : x
-    const my = next ? (y + next[1]) / 2 : y
-    ctx.lineWidth = width((pts[i - 1][2] + p) / 2)
-    ctx.beginPath()
-    ctx.moveTo(px, py)
-    ctx.quadraticCurveTo(x, y, mx, my)
-    ctx.stroke()
-    px = mx
-    py = my
-  }
+  } else ctx.fill(strokePath(s, live))
   ctx.restore()
+}
+
+/** Every stroke of a page: highlighter first, so it sits under the ink as on paper. */
+export function drawStrokes(ctx: CanvasRenderingContext2D, page: Page, tone: PaperTone) {
+  for (const s of page) if (s.tool === 'marker') drawStroke(ctx, s, tone)
+  for (const s of page) if (s.tool !== 'marker') drawStroke(ctx, s, tone)
+}
+
+/* ── Snapping a held stroke to a clean shape ── */
+
+const dist = (a: Pt | number[], b: Pt | number[]) => Math.hypot(a[0] - b[0], a[1] - b[1])
+
+/** Ramer–Douglas–Peucker: the corners of a rough polyline. */
+function simplify(pts: Pt[], eps: number): Pt[] {
+  if (pts.length < 3) return pts
+  const [a, b] = [pts[0], pts[pts.length - 1]]
+  const len = dist(a, b) || 1
+  let at = 0
+  let far = 0
+  for (let i = 1; i < pts.length - 1; i++) {
+    const d = Math.abs((b[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (b[1] - a[1])) / len
+    if (d > far) {
+      far = d
+      at = i
+    }
+  }
+  if (far <= eps) return [a, b]
+  return [...simplify(pts.slice(0, at + 1), eps).slice(0, -1), ...simplify(pts.slice(at), eps)]
+}
+
+/**
+ * Held at the end of a stroke, a rough line, triangle, rectangle or circle
+ * becomes a clean one (as in the Notes app). Returns the new points, or null
+ * when the stroke doesn't look like a shape.
+ */
+export function snapShape(pts: Pt[]): Pt[] | null {
+  if (pts.length < 6) return null
+  let length = 0
+  for (let i = 1; i < pts.length; i++) length += dist(pts[i - 1], pts[i])
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  const diag = Math.hypot(x1 - x0, y1 - y0)
+  if (diag < 24) return null
+  const first = pts[0]
+  const last = pts[pts.length - 1]
+  const at = (x: number, y: number): Pt => [Math.round(x * 10) / 10, Math.round(y * 10) / 10, 0.5]
+  // Nearly straight: a line.
+  if (dist(first, last) / length > 0.94) return [at(first[0], first[1]), at(last[0], last[1])]
+  const closed = dist(first, last) < Math.max(28, diag * 0.22)
+  if (!closed) return null
+  const corners = simplify(pts, diag * 0.07)
+  // A closed outline repeats its start; drop it (and a corner within the closing gap).
+  const ring = corners.slice(0, -1).filter((p, i, a) => i === 0 || dist(p, a[0]) > diag * 0.12)
+  if (ring.length === 3 || ring.length === 4) return [...ring, ring[0]].map((p) => at(p[0], p[1]))
+  // Round: every point about as far from the centre (relative to the box).
+  const cx = (x0 + x1) / 2
+  const cy = (y0 + y1) / 2
+  const [rx, ry] = [(x1 - x0) / 2 || 1, (y1 - y0) / 2 || 1]
+  const radial = pts.map((p) => Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry))
+  const mean = radial.reduce((a, b) => a + b, 0) / radial.length
+  const spread = Math.sqrt(radial.reduce((a, r) => a + (r - mean) ** 2, 0) / radial.length)
+  if (spread / mean > 0.16) return null
+  const out: Pt[] = []
+  for (let i = 0; i <= 72; i++) {
+    const t = (i / 72) * Math.PI * 2
+    out.push(at(cx + rx * Math.cos(t), cy + ry * Math.sin(t)))
+  }
+  return out
+}
+
+/* ── Erasing part of a stroke ── */
+
+/** The stroke split where the eraser (circle at x, y, radius r) touches it; [] when nothing is left. */
+export function eraseFrom(s: Stroke, x: number, y: number, r: number): Stroke[] | null {
+  const rr = (r + s.size / 2) ** 2
+  // Lines and shapes are made of few points: sample between them first.
+  let pts = s.pts
+  if (isEven(s)) {
+    const dense: Pt[] = []
+    const ends = s.tool === 'line' ? [s.pts[0], s.pts[s.pts.length - 1]] : s.pts
+    for (let i = 1; i < ends.length; i++) {
+      const [a, b] = [ends[i - 1], ends[i]]
+      const n = Math.max(1, Math.ceil(dist(a, b) / 4))
+      for (let k = 0; k < n; k++) dense.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n, 0.5])
+    }
+    dense.push(ends[ends.length - 1])
+    pts = dense
+  }
+  if (!pts.some(([px, py]) => (px - x) ** 2 + (py - y) ** 2 < rr)) return null
+  const runs: Pt[][] = [[]]
+  for (const p of pts) {
+    if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < rr) {
+      if (runs[runs.length - 1].length) runs.push([])
+    } else runs[runs.length - 1].push(p)
+  }
+  const tool: InkTool = s.tool === 'line' ? 'pen' : s.tool
+  return runs.filter((r2) => r2.length > 1).map((r2) => ({ tool, color: s.color, size: s.size, pts: r2, ...(isEven(s) ? { shape: true as const } : {}) }))
+}
+
+/* ── Lasso ── */
+
+export function insidePolygon(x: number, y: number, poly: number[][]) {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]
+    const [xj, yj] = poly[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** Strokes mostly inside the lasso. */
+export function lassoPick(page: Page, poly: number[][]): number[] {
+  if (poly.length < 3) return []
+  const out: number[] = []
+  page.forEach((s, i) => {
+    const n = s.pts.filter(([x, y]) => insidePolygon(x, y, poly)).length
+    if (n && n / s.pts.length >= 0.6) out.push(i)
+  })
+  return out
+}
+
+export function boundsOf(strokes: Stroke[]) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+  for (const s of strokes)
+    for (const [x, y] of s.pts) {
+      const pad = s.size
+      x0 = Math.min(x0, x - pad)
+      y0 = Math.min(y0, y - pad)
+      x1 = Math.max(x1, x + pad)
+      y1 = Math.max(y1, y + pad)
+    }
+  return { x0, y0, x1, y1 }
+}
+
+/** Strokes moved by (dx, dy) and scaled by k about (ox, oy). */
+export function transformStrokes(strokes: Stroke[], dx: number, dy: number, k = 1, ox = 0, oy = 0): Stroke[] {
+  const r = (v: number) => Math.round(v * 10) / 10
+  return strokes.map((s) => ({
+    ...s,
+    size: Math.round(s.size * k * 100) / 100,
+    pts: s.pts.map(([x, y, p]) => [r(ox + (x - ox) * k + dx), r(oy + (y - oy) * k + dy), p] as Pt),
+  }))
 }
 
 /* ── The question, printed at the top of page 1 ── */
@@ -150,16 +303,28 @@ export function drawStroke(ctx: CanvasRenderingContext2D, s: Stroke, tone: Paper
 const SERIF = "'Newsreader', 'Iowan Old Style', Georgia, serif"
 const MONO = "ui-monospace, 'SF Mono', Menlo, monospace"
 
-/** Markdown with $maths$ as plain readable text, one entry per paragraph. */
+/** One line of inline Markdown as plain text: maths in readable symbols, escapes as their character. */
+function plainInline(text: string): string {
+  return inlineTokens(text)
+    .map((t) => {
+      if (t.k === 'text' || t.k === 'escape' || t.k === 'code') return t.s
+      if (t.k === 'math') return texToPlain(t.tex)
+      if (t.k === 'bold' || t.k === 'italic' || t.k === 'underline') return plainInline(t.inner)
+      if (t.k === 'link') return t.label
+      return t.k === 'br' ? ' ' : ''
+    })
+    .join('')
+}
+
+/** Markdown with $maths$ as plain readable text, one entry per paragraph (tables become rows of cells). */
 export function plainParagraphs(md: string): string[] {
   return md
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\$\$([^$]+)\$\$/g, (_, t: string) => texToPlain(t))
-    .replace(/\$([^$]+)\$/g, (_, t: string) => texToPlain(t))
-    .replace(/```[\s\S]*?```/g, (m) => m.replace(/```\w*/g, ''))
-    .replace(/[*_`#>]/g, '')
-    .split(/\n{2,}|\n(?=\s*[-•]\s)/)
-    .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, t: string) => `$${t.replace(/\s*\n\s*/g, ' ')}$`)
+    .replace(/```\w*\n?([\s\S]*?)```/g, (_, code: string) => `\n\n${code.replace(/[`$\\*_]/g, (c) => `\\${c}`)}\n\n`)
+    .split(/\n{2,}|\n(?=\s*[-•]\s)|\n(?=\|)/)
+    .map((p) => p.replace(/^\s*#{1,4}\s+/, '').replace(/^\|?[\s:|-]+\|?$/, '').replace(/^\|(.*)\|$/, (_, row: string) => row.split('|').map((c) => c.trim()).join('   ')))
+    .map((p) => plainInline(p.replace(/\s*\n\s*/g, ' ')).trim())
     .filter(Boolean)
 }
 
@@ -263,5 +428,5 @@ export function renderPage(ctx: CanvasRenderingContext2D, page: Page, style: Pap
     drawPaper(ctx, style, tone, art.top)
     drawQuestion(ctx, art.art, tone)
   } else drawPaper(ctx, style, tone)
-  for (const s of page) drawStroke(ctx, s, tone)
+  drawStrokes(ctx, page, tone)
 }

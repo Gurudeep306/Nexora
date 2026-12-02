@@ -219,17 +219,17 @@
       "id": "cse-2011-cs-54",
       "field": "needsReview",
       "before": false,
-      "after": true,
-      "reason": "Stored key C (6n-11) is disproved by Kruskal for n=5 (MST = 21 = n^2-n+1; 6n-11 = 19).",
-      "source": "independent solution"
+      "after": false,
+      "reason": "Stored key C (6n-11) is disproved by Kruskal for n=5 (MST = 21 = n^2-n+1; 6n-11 = 19). Later: Key corrected and proved in the solution; nothing left to review.",
+      "source": "independent solution; key correction"
     },
     {
       "id": "cse-2011-cs-54",
       "field": "reviewNote",
       "before": null,
-      "after": "Stored key C (6n-11) fits only n=3,4. Kruskal: MST = v1v2 + all (v_i,v_{i+2}) edges = 3 + sum_{i=1}^{n-2}(2i+2) = n^2-n+1 (n=5: 21, n=6: 31; 6n-11 gives 19, 25). Correct answer is B; key should be changed to B.",
-      "reason": "Document the key disagreement.",
-      "source": "independent solution"
+      "after": "Key corrected from C ($6n-11$, which fits only $n = 3, 4$) to B: the MST is $v_1v_2$ plus every $(v_i, v_{i+2})$ edge, costing $n^2 - n + 1$.",
+      "reason": "Document the key disagreement. Later: The note now records the correction instead of asking for one.",
+      "source": "independent solution; key correction"
     },
     {
       "id": "cse-2011-ga-62",
@@ -246,6 +246,14 @@
       "after": null,
       "reason": "Review resolved (see needsReview fix).",
       "source": "pdf p.17"
+    },
+    {
+      "id": "cse-2011-cs-54",
+      "field": "answer",
+      "before": "C",
+      "after": "B",
+      "reason": "For n = 5 the MST is 3+4+6+8 = 21 = n²−n+1 (B); the old key 6n−11 gives 19 and only matches n = 3, 4.",
+      "source": "GATE 2011 CS Q54; MST worked for n = 3, 4, 5"
     }
   ]
 }

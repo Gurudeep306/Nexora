@@ -832,7 +832,7 @@
         }
       ],
       "answer": {
-        "value": "0 to (2^i − 2^{−f})",
+        "value": "$0$ to $(2^i - 2^{-f})$",
         "choice": [
           "D"
         ],
@@ -997,7 +997,7 @@
         }
       ],
       "answer": {
-        "value": "{(ab)^n c b^{m1} c b^{m2} … c b^{mn} | n, m1, …, mn ≥ 1}",
+        "value": "$\\{(ab)^n c\\, b^{m_1} c\\, b^{m_2} \\cdots c\\, b^{m_n} \\mid n, m_1, \\ldots, m_n \\ge 1\\}$",
         "choice": [
           "B"
         ],

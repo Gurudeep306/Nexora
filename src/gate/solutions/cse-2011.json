@@ -3984,8 +3984,7 @@
         "choice": [
           "B"
         ],
-        "matchesKey": false,
-        "keyNote": "The stored key C ($6n-11$) is wrong: it matches only n = 3 and n = 4. Kruskal for n = 5 gives MST cost 21 = n²−n+1, while 6n−11 = 19."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {

@@ -506,7 +506,7 @@
       ],
       "steps": [
         {
-          "title": "I. e^{-x}",
+          "title": "I. $e^{-x}$",
           "body": "$f'(x) = -e^{-x} < 0$, so it is decreasing. Not increasing."
         },
         {
@@ -548,7 +548,7 @@
         {
           "option": "D",
           "correct": false,
-          "reason": "e^{-x} is decreasing."
+          "reason": "$e^{-x}$ is decreasing."
         }
       ],
       "pitfalls": [
@@ -1445,7 +1445,7 @@
       "steps": [
         {
           "title": "Inner query",
-          "body": "Rows with `pno = 'P4'`: $(S2,P4,200)$ and $(S3,P4,250)$.\\n\\n$$\\text{AVG(cost)} = \\frac{200+250}{2} = \\frac{450}{2} = 225$$\\nGROUP BY pno gives a single group, so the subquery returns one value, 225.",
+          "body": "Rows with `pno = 'P4'`: $(S2,P4,200)$ and $(S3,P4,250)$.\n\n$$\\text{AVG(cost)} = \\frac{200+250}{2} = \\frac{450}{2} = 225$$\nGROUP BY pno gives a single group, so the subquery returns one value, 225.",
           "scene": {
             "hl": [
               {
@@ -1884,7 +1884,7 @@
         },
         {
           "title": "AMAT",
-          "body": "$$T = 3 + 0.06\\times 175 = 3 + 10.5 = 13.5\\text{ ns}$$\\nEquivalently $0.94\\times 3 + 0.06\\times(3+175) = 2.82 + 10.68 = 13.5$ ns."
+          "body": "$$T = 3 + 0.06\\times 175 = 3 + 10.5 = 13.5\\text{ ns}$$\nEquivalently $0.94\\times 3 + 0.06\\times(3+175) = 2.82 + 10.68 = 13.5$ ns."
         }
       ],
       "answer": {

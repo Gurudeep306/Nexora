@@ -929,7 +929,7 @@
       "verification": "The base element is the only HTML mechanism that changes resolution of every relative URL in a document."
     },
     "cse-2015-3-cs-9": {
-      "approach": "Take logarithms: the exponent e^{−x} decays far faster than ln(1+x²) grows, so the log tends to 0 and the limit is e⁰ = 1.",
+      "approach": "Take logarithms: the exponent $e^{-x}$ decays far faster than $\\ln(1+x^2)$ grows, so the log tends to 0 and the limit is $e^0 = 1$.",
       "concepts": [
         "Limits",
         "Indeterminate form ∞⁰",
@@ -975,7 +975,7 @@
         {
           "option": "D",
           "correct": false,
-          "reason": "The exponent e^{-x} shrinks faster than ln(1+x²) grows."
+          "reason": "The exponent $e^{-x}$ shrinks faster than ln(1+x²) grows."
         }
       ],
       "verification": "At $x=20$: $e^{-20}\\ln 401\\approx 2.06\\times10^{-9}\\times 6.0\\approx 1.2\\times10^{-8}$, so the value is $\\approx 1$."

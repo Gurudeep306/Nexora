@@ -26,6 +26,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   'site.feature_flags': 'Feature switches',
   'site.maintenance': 'Maintenance banner',
   'site.default_style': 'Default theme',
+  'site.notes_shortcut': 'iPad Notes shortcut',
   'site.allowlist.add': 'Invited to early access',
   'site.allowlist.remove': 'Removed an invite',
   'ai.provider.add': 'Added an AI provider',

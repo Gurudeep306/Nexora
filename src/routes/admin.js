@@ -29,6 +29,7 @@ const announcementCache = sharedCache({ name: "announcements", ttlMs: 5 * 60 * 1
 const { defaultAvatar } = require("../avatar-set");
 const {
   FEATURE_FLAGS,
+  NOTES_SHORTCUT_RE,
   ownerSource,
   getSettings,
   privateModeActive,
@@ -1172,6 +1173,21 @@ function createAdminRouter(deps) {
       await audit(req, "site.default_style", { targetType: "site", target: "default_style", before, after });
       siteChanged();
       res.json({ ok: true, default_style: after });
+    }),
+  );
+
+  // The iCloud link of the iPad Notes Shortcut (docs/hand/NOTES_SHORTCUT.md); empty removes it.
+  router.put(
+    "/api/admin/site/notes-shortcut",
+    requirePerm("site.settings"),
+    h(async (req, res) => {
+      const before = (await getSettings()).notes_shortcut_url;
+      const v = req.body?.url;
+      const after = v === null || v === "" || v === undefined ? null : str(v, { max: 200, field: "url" }).trim();
+      if (after !== null && !NOTES_SHORTCUT_RE.test(after)) bad("Paste the iCloud link of the shortcut: https://www.icloud.com/shortcuts/…");
+      await setSetting("notes_shortcut_url", after, req.access.username);
+      await audit(req, "site.notes_shortcut", { targetType: "site", target: "notes_shortcut_url", before, after });
+      res.json({ ok: true, notes_shortcut_url: after });
     }),
   );
 

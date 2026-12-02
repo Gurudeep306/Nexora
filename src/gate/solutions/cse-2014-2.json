@@ -3028,11 +3028,11 @@
       "steps": [
         {
           "title": "Merge the two smallest repeatedly",
-          "body": "- $20+24=44$: $\\{30,35,44,50\\}$\\n- $30+35=65$: $\\{44,50,65\\}$\\n- $44+50=94$: $\\{65,94\\}$\\n- $65+94=159$: done."
+          "body": "- $20+24=44$: $\\{30,35,44,50\\}$\n- $30+35=65$: $\\{44,50,65\\}$\n- $44+50=94$: $\\{65,94\\}$\n- $65+94=159$: done."
         },
         {
           "title": "Worst-case comparisons per merge",
-          "body": "Merging $m$ and $n$ elements needs at most $m+n-1$ comparisons:\\n$$43+64+93+158$$"
+          "body": "Merging $m$ and $n$ elements needs at most $m+n-1$ comparisons:\n$$43+64+93+158$$"
         },
         {
           "title": "Add up",
@@ -3060,7 +3060,7 @@
       "steps": [
         {
           "title": "Bottom operators",
-          "body": "Leaves are 0 or 1.\\n- $+$ node: max $1+1=2$.\\n- $-$ node: max $1-0=1$, min $0-1=-1$.",
+          "body": "Leaves are 0 or 1.\n- $+$ node: max $1+1=2$.\n- $-$ node: max $1-0=1$, min $0-1=-1$.",
           "scene": {
             "root": {
               "label": "+",
@@ -3488,7 +3488,7 @@
         },
         {
           "title": "Two-decimal value",
-          "body": "$1.73^2=2.9929$, $|2.9929-3|=0.0071<0.01$ ✓.\\n$1.72^2=2.9584$ and $1.74^2=3.0276$ fail. So $q=1.73\\;(\\approx\\sqrt3)$."
+          "body": "$1.73^2=2.9929$, $|2.9929-3|=0.0071<0.01$ ✓.\n$1.72^2=2.9584$ and $1.74^2=3.0276$ fail. So $q=1.73\\;(\\approx\\sqrt3)$."
         }
       ],
       "answer": {
@@ -3802,7 +3802,7 @@
         },
         {
           "title": "Iterate",
-          "body": "$x_0=2$: $f=6-8-4+4=-2$, $f'=9-8-2=-1$, $x_1=2-\\frac{-2}{-1}=0$.\\n$x_1=0$: $f=4$, $f'=-2$, $x_2=0-\\frac{4}{-2}=2$.\\nSo $x_3=0$, $x_4=2,\\ldots$"
+          "body": "$x_0=2$: $f=6-8-4+4=-2$, $f'=9-8-2=-1$, $x_1=2-\\frac{-2}{-1}=0$.\n$x_1=0$: $f=4$, $f'=-2$, $x_2=0-\\frac{4}{-2}=2$.\nSo $x_3=0$, $x_4=2,\\ldots$"
         },
         {
           "title": "Judge the statements",
@@ -4300,7 +4300,7 @@
         },
         {
           "title": "Test with duplicates",
-          "body": "Let R $=\\{(1),(1)\\}$, S $=\\{(1),(1)\\}$. IN gives 2 rows.\\n- (A) join: $2\\times2=4$ rows ✗.\\n- (B) distinct: 1 row ✗.\\n- (C) S1 $=\\{1\\}$, join: 2 rows ✓."
+          "body": "Let R $=\\{(1),(1)\\}$, S $=\\{(1),(1)\\}$. IN gives 2 rows.\n- (A) join: $2\\times2=4$ rows ✗.\n- (B) distinct: 1 row ✗.\n- (C) S1 $=\\{1\\}$, join: 2 rows ✓."
         }
       ],
       "answer": {

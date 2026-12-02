@@ -1,0 +1,10 @@
+{
+  "title": "Operating Systems",
+  "order": 4,
+  "icon": "server",
+  "color": "syntax-keyword",
+  "description": "The complete operating-systems course: processes and threads, IPC, CPU scheduling, synchronisation, deadlock, memory and virtual memory, files, disks and I/O, built from first principles with C code, animated diagrams, Live Labs and every GATE question solved and mapped. Lessons beyond the GATE syllabus are marked.",
+  "pyq_scope": [
+    "os"
+  ]
+}

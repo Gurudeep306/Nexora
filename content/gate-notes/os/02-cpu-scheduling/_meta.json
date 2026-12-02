@@ -1,0 +1,4 @@
+{
+  "title": "CPU scheduling",
+  "summary": "Scheduling criteria and Gantt charts, FCFS, SJF and SRTF, round robin, priority scheduling with aging and multilevel queues, and (beyond GATE) multiprocessor and real-time scheduling."
+}

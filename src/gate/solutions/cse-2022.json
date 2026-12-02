@@ -1511,7 +1511,7 @@
         {
           "option": "B",
           "correct": true,
-          "reason": "True: every element is its own inverse, so xy = (xy)^{-1} = yx."
+          "reason": "True: every element is its own inverse, so $xy = (xy)^{-1} = yx$."
         },
         {
           "option": "C",

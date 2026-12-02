@@ -3064,7 +3064,7 @@
         }
       ],
       "answer": {
-        "value": "If f(n) is O(n^{log_b(a) − ε}) for some ε > 0, then T(n) is Θ(n^{log_b(a)}).",
+        "value": "If $f(n)$ is $O(n^{\\log_b a - \\varepsilon})$ for some $\\varepsilon > 0$, then $T(n)$ is $\\Theta(n^{\\log_b a})$.",
         "choice": [
           "C"
         ],
@@ -3089,7 +3089,7 @@
         {
           "option": "D",
           "correct": false,
-          "reason": "Case 2 adds a log factor: Θ(n^{log_b a} log n)."
+          "reason": "Case 2 adds a log factor: $\\Theta(n^{\\log_b a} \\log n)$."
         }
       ],
       "pitfalls": [

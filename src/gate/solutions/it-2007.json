@@ -3744,7 +3744,7 @@
       "verification": "Method only: the P/Q edge labels could not be read, so the stored answer A is kept and flagged for review."
     },
     "it-2007-cs-51": {
-      "approach": "In the exponential reliability model R(t) = e^{-λt}, with the failure rate λ = 1/MTTF estimated from the observed times between failures.",
+      "approach": "In the exponential reliability model $R(t) = e^{-\\lambda t}$, with the failure rate λ = 1/MTTF estimated from the observed times between failures.",
       "concepts": [
         "software reliability",
         "exponential model",

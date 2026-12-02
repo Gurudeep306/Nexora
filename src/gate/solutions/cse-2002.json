@@ -3717,11 +3717,11 @@
       "steps": [
         {
           "title": "Construction of M (parts a, b)",
-          "body": "Given $\\langle M', x\\rangle$, the reduction outputs a machine $M$ that, on input $w$:\\n\\n1. erases $w$ and writes the fixed string $x$ on its tape (step a);\\n2. simulates $M'$ on $x$; if the simulation halts, $M$ erases the tape, writes $1$ and halts (step b).\\n\\nThis is a purely syntactic transformation of $\\langle M', x\\rangle$, so it is computable (and always terminates)."
+          "body": "Given $\\langle M', x\\rangle$, the reduction outputs a machine $M$ that, on input $w$:\n\n1. erases $w$ and writes the fixed string $x$ on its tape (step a);\n2. simulates $M'$ on $x$; if the simulation halts, $M$ erases the tape, writes $1$ and halts (step b).\n\nThis is a purely syntactic transformation of $\\langle M', x\\rangle$, so it is computable (and always terminates)."
         },
         {
           "title": "Key property (part c)",
-          "body": "Because $M$ discards $w$, its run is identical for every $w$:\\n\\n- if $M'$ halts on $x$ $\\Rightarrow$ $M$ halts with output $1$ on **every** $w$, so $\\langle M\\rangle \\in L$;\\n- if $M'$ does not halt on $x$ $\\Rightarrow$ $M$ runs forever on **every** $w$, so $\\langle M\\rangle \\notin L$.\\n\\nHence $\\langle M\\rangle \\in L \\iff M'$ halts on $x$."
+          "body": "Because $M$ discards $w$, its run is identical for every $w$:\n\n- if $M'$ halts on $x$ $\\Rightarrow$ $M$ halts with output $1$ on **every** $w$, so $\\langle M\\rangle \\in L$;\n- if $M'$ does not halt on $x$ $\\Rightarrow$ $M$ runs forever on **every** $w$, so $\\langle M\\rangle \\notin L$.\n\nHence $\\langle M\\rangle \\in L \\iff M'$ halts on $x$."
         },
         {
           "title": "Conclusion",
@@ -3757,7 +3757,7 @@
         },
         {
           "title": "Attach names",
-          "body": "Join with STUDENT on srollno and project:\\n\\n$$\\pi_{srollno,\\,sname}\\big(\\text{STUDENT} \\bowtie (\\pi_{srollno}(\\text{INTERVIEW}) - \\pi_{srollno}(\\text{OFFER}))\\big)$$"
+          "body": "Join with STUDENT on srollno and project:\n\n$$\\pi_{srollno,\\,sname}\\big(\\text{STUDENT} \\bowtie (\\pi_{srollno}(\\text{INTERVIEW}) - \\pi_{srollno}(\\text{OFFER}))\\big)$$"
         }
       ],
       "answer": {
@@ -4030,7 +4030,7 @@
         },
         {
           "title": "Contents of V",
-          "body": "| A | B |\\n|---|---|\\n| 1 | 3 |\\n| 1 | 4 |\\n| 2 | 5 |"
+          "body": "| A | B |\n|---|---|\n| 1 | 3 |\n| 1 | 4 |\n| 2 | 5 |"
         }
       ],
       "answer": {
@@ -4089,11 +4089,11 @@
       "steps": [
         {
           "title": "New tuples as R1",
-          "body": "$(2,11)$: tuples with $A=11$ — the new $(11,6)$ $\\Rightarrow (2,6)$.\\n\\n$(11,6)$: tuples with $A=6$ — $(6,7)$, $(6,8)$ $\\Rightarrow (11,7)$, $(11,8)$."
+          "body": "$(2,11)$: tuples with $A=11$ — the new $(11,6)$ $\\Rightarrow (2,6)$.\n\n$(11,6)$: tuples with $A=6$ — $(6,7)$, $(6,8)$ $\\Rightarrow (11,7)$, $(11,8)$."
         },
         {
           "title": "New tuples as R2",
-          "body": "$(2,11)$ has $A=2$; tuples with $B=2$: $(1,2)$ $\\Rightarrow (1,11)$.\\n\\n$(11,6)$ has $A=11$; tuples with $B=11$: only $(2,11)$ $\\Rightarrow (2,6)$ (already found)."
+          "body": "$(2,11)$ has $A=2$; tuples with $B=2$: $(1,2)$ $\\Rightarrow (1,11)$.\n\n$(11,6)$ has $A=11$; tuples with $B=11$: only $(2,11)$ $\\Rightarrow (2,6)$ (already found)."
         },
         {
           "title": "Additional tuples",
@@ -4202,7 +4202,7 @@
       "steps": [
         {
           "title": "Entry",
-          "body": "If mutex was 0, TEST-AND-SET returns 0 and atomically sets mutex = 1: the loop exits and the caller owns the lock. If mutex was 1 it returns 1 and the caller keeps spinning.\\n\\n```c\nint mutex = 0;\nvoid enter_cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave_cs() { mutex = 0; }\n```"
+          "body": "If mutex was 0, TEST-AND-SET returns 0 and atomically sets mutex = 1: the loop exits and the caller owns the lock. If mutex was 1 it returns 1 and the caller keeps spinning.\n\\n```c\nint mutex = 0;\nvoid enter_cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave_cs() { mutex = 0; }\n```"
         },
         {
           "title": "Exit",
@@ -4284,7 +4284,7 @@
         },
         {
           "title": "Translation path",
-          "body": "1. Page-table base register (PTBR) $+\\ 4\\cdot p_1$ $\\to$ level-1 entry, which holds the frame of the level-2 table.\\n2. That frame base $+\\ 4\\cdot p_2$ $\\to$ level-2 entry, which holds the 20-bit frame number $f$.\\n3. Physical address = $f$ (20 bits) concatenated with the 12-bit offset $d$: $PA = f\\cdot 2^{12}+d$."
+          "body": "1. Page-table base register (PTBR) $+\\ 4\\cdot p_1$ $\\to$ level-1 entry, which holds the frame of the level-2 table.\n2. That frame base $+\\ 4\\cdot p_2$ $\\to$ level-2 entry, which holds the 20-bit frame number $f$.\n3. Physical address = $f$ (20 bits) concatenated with the 12-bit offset $d$: $PA = f\\cdot 2^{12}+d$."
         },
         {
           "title": "Why 10 bits fit",
@@ -4466,7 +4466,7 @@
         },
         {
           "title": "Transitions",
-          "body": "| State | a | b |\\n|---|---|---|\\n| $\\to q_0$ | $\\{q_0,q_1\\}$ | $\\{q_0\\}$ |\\n| $q_1$ | $\\varnothing$ | $\\{q_2\\}$ |\\n| $q_2$ | $\\varnothing$ | $\\{q_3\\}$ |\\n| $*q_3$ | $\\varnothing$ | $\\varnothing$ |"
+          "body": "| State | a | b |\n|---|---|---|\n| $\\to q_0$ | $\\{q_0,q_1\\}$ | $\\{q_0\\}$ |\n| $q_1$ | $\\varnothing$ | $\\{q_2\\}$ |\n| $q_2$ | $\\varnothing$ | $\\{q_3\\}$ |\n| $*q_3$ | $\\varnothing$ | $\\varnothing$ |"
         },
         {
           "title": "Check",
@@ -4537,7 +4537,7 @@
         },
         {
           "title": "Transitions",
-          "body": "| State | a | b |\\n|---|---|---|\\n| $\\to q_0$ | $q_1$ | $q_0$ |\\n| $q_1$ | $q_1$ | $q_2$ |\\n| $q_2$ | $q_1$ | $q_3$ |\\n| $*q_3$ | $q_1$ | $q_0$ |\\n\\nAn $a$ always restarts a match ($\\to q_1$); a $b$ from $q_3$ leaves suffix $\\ldots bbb$, which matches nothing ($\\to q_0$)."
+          "body": "| State | a | b |\n|---|---|---|\n| $\\to q_0$ | $q_1$ | $q_0$ |\n| $q_1$ | $q_1$ | $q_2$ |\n| $q_2$ | $q_1$ | $q_3$ |\n| $*q_3$ | $q_1$ | $q_0$ |\n\nAn $a$ always restarts a match ($\\to q_1$); a $b$ from $q_3$ leaves suffix $\\ldots bbb$, which matches nothing ($\\to q_0$)."
         },
         {
           "title": "Run on ababb",
@@ -4702,11 +4702,11 @@
       "steps": [
         {
           "title": "Root E → E + E",
-          "body": "Left $E\\Rightarrow i$; right $E\\Rightarrow E*E\\Rightarrow j*k$. Tree groups as $i+(j*k)$.\\n\\nLeftmost derivation: $E\\Rightarrow E+E\\Rightarrow i+E\\Rightarrow i+E*E\\Rightarrow i+j*E\\Rightarrow i+j*k$."
+          "body": "Left $E\\Rightarrow i$; right $E\\Rightarrow E*E\\Rightarrow j*k$. Tree groups as $i+(j*k)$.\n\nLeftmost derivation: $E\\Rightarrow E+E\\Rightarrow i+E\\Rightarrow i+E*E\\Rightarrow i+j*E\\Rightarrow i+j*k$."
         },
         {
           "title": "Root E → E * E",
-          "body": "Left $E\\Rightarrow E+E\\Rightarrow i+j$; right $E\\Rightarrow k$. Tree groups as $(i+j)*k$.\\n\\nLeftmost derivation: $E\\Rightarrow E*E\\Rightarrow E+E*E\\Rightarrow i+E*E\\Rightarrow i+j*E\\Rightarrow i+j*k$."
+          "body": "Left $E\\Rightarrow E+E\\Rightarrow i+j$; right $E\\Rightarrow k$. Tree groups as $(i+j)*k$.\n\nLeftmost derivation: $E\\Rightarrow E*E\\Rightarrow E+E*E\\Rightarrow i+E*E\\Rightarrow i+j*E\\Rightarrow i+j*k$."
         },
         {
           "title": "No others",
@@ -4868,7 +4868,7 @@
       "steps": [
         {
           "title": "Rewrite",
-          "body": "$$E\\to E+T \\mid T \\qquad T\\to T*F \\mid F \\qquad F\\to id$$\\n\\n$*$ is generated deeper ($T$ level), so it binds tighter than $+$; left recursion makes both left-associative."
+          "body": "$$E\\to E+T \\mid T \\qquad T\\to T*F \\mid F \\qquad F\\to id$$\n\n$*$ is generated deeper ($T$ level), so it binds tighter than $+$; left recursion makes both left-associative."
         },
         {
           "title": "Effect on i + j * k",

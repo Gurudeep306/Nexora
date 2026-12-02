@@ -1407,7 +1407,7 @@
         },
         {
           "title": "Total",
-          "body": "$$9 + 1 + 9 = 19$$\\nAny path starting at $p$ skips a whole grid and is shorter. Starting DFS at vertex 1 and following the path shown gives recursion depth **19**."
+          "body": "$$9 + 1 + 9 = 19$$\nAny path starting at $p$ skips a whole grid and is shorter. Starting DFS at vertex 1 and following the path shown gives recursion depth **19**."
         }
       ],
       "answer": {
@@ -1661,7 +1661,7 @@
         },
         {
           "title": "Recurrence",
-          "body": "$$T(n) = T(n-1) + cn = c\\,(n + (n-1) + \\dots + 1) = \\frac{c\\,n(n+1)}{2} = \\Theta(n^2)$$\\nQuicksort never does worse than this, so the tightest upper bound is $O(n^2)$."
+          "body": "$$T(n) = T(n-1) + cn = c\\,(n + (n-1) + \\dots + 1) = \\frac{c\\,n(n+1)}{2} = \\Theta(n^2)$$\nQuicksort never does worse than this, so the tightest upper bound is $O(n^2)$."
         }
       ],
       "answer": {
@@ -1711,7 +1711,7 @@
         },
         {
           "title": "Length 3",
-          "body": "$aaa, aab, abb, bbb$ fit $a^*b^*$; $aba = a\\cdot b\\cdot a$, $baa = b\\cdot aa$ and $bba = bb\\cdot a$ fit $a^*b^*a^*$.\\n\\nFor $bab$: the prefix matched by $a^*b^*$ is either $\\varepsilon$ or $b$.\\n- Prefix $b$: the rest $ab$ must match $(ba)^*a^*$; it starts with $a$, so it must be all $a$s — fails.\\n- Prefix $\\varepsilon$: $bab$ must match $(ba)^*a^*$; after $ba$ the remaining $b$ is neither $ba$ nor $a$ — fails.\\n\\nSo $bab \\notin L$."
+          "body": "$aaa, aab, abb, bbb$ fit $a^*b^*$; $aba = a\\cdot b\\cdot a$, $baa = b\\cdot aa$ and $bba = bb\\cdot a$ fit $a^*b^*a^*$.\n\nFor $bab$: the prefix matched by $a^*b^*$ is either $\\varepsilon$ or $b$.\n- Prefix $b$: the rest $ab$ must match $(ba)^*a^*$; it starts with $a$, so it must be all $a$s — fails.\n- Prefix $\\varepsilon$: $bab$ must match $(ba)^*a^*$; after $ba$ the remaining $b$ is neither $ba$ nor $a$ — fails.\n\nSo $bab \\notin L$."
         },
         {
           "title": "Answer",
@@ -1834,7 +1834,7 @@
       "steps": [
         {
           "title": "Check each statement",
-          "body": "1. **True**: with one fixed record per procedure, nested active calls overwrite each other's locals.\\n2. **False**: stack frames are freed on return, so no garbage collector is needed.\\n3. **True**: activation records must be created at run time (usually on a stack), one per call.\\n4. **False**: a stack alone is enough; a heap is not essential."
+          "body": "1. **True**: with one fixed record per procedure, nested active calls overwrite each other's locals.\n2. **False**: stack frames are freed on return, so no garbage collector is needed.\n3. **True**: activation records must be created at run time (usually on a stack), one per call.\n4. **False**: a stack alone is enough; a heap is not essential."
         },
         {
           "title": "Combine",
@@ -1884,7 +1884,7 @@
       "steps": [
         {
           "title": "Definitions",
-          "body": "**Cohesion**: how closely the elements inside one module belong together; we want it high.\\n\\n**Coupling**: how much modules depend on each other; we want it low, so a change stays local."
+          "body": "**Cohesion**: how closely the elements inside one module belong together; we want it high.\n\n**Coupling**: how much modules depend on each other; we want it low, so a change stays local."
         },
         {
           "title": "Answer",
@@ -1952,7 +1952,7 @@
         },
         {
           "title": "2, 7, 2",
-          "body": "2: miss, evict LRU page 7 → $\\{2, 6, 1\\}$, faults $= 5$.\\n\\n7: miss, evict LRU page 6 → $\\{2, 7, 1\\}$, faults $= 6$.\\n\\n2: hit.\\n\\nTotal page faults $=$ **6**.",
+          "body": "2: miss, evict LRU page 7 → $\\{2, 6, 1\\}$, faults $= 5$.\n\n7: miss, evict LRU page 6 → $\\{2, 7, 1\\}$, faults $= 6$.\n\n2: hit.\n\nTotal page faults $=$ **6**.",
           "scene": {
             "upto": 10
           }
@@ -1996,7 +1996,7 @@
       "steps": [
         {
           "title": "Merge the selections",
-          "body": "$$\\sigma_{F1}(\\sigma_{F2}(r)) = \\sigma_{F1 \\wedge F2}(r)$$\\nA tuple survives only if it satisfies both conditions."
+          "body": "$$\\sigma_{F1}(\\sigma_{F2}(r)) = \\sigma_{F1 \\wedge F2}(r)$$\nA tuple survives only if it satisfies both conditions."
         },
         {
           "title": "Reduce the projections",
@@ -2239,7 +2239,7 @@
       "steps": [
         {
           "title": "Each field",
-          "body": "(i) **TTL** is decremented by every router.\\n\\n(iii) If a link on the way has a smaller MTU, D is fragmented, and a fragment that reaches B can have a non-zero **fragment offset**.\\n\\n(ii) Because the header changed, the **checksum** is recomputed at each hop."
+          "body": "(i) **TTL** is decremented by every router.\n\n(iii) If a link on the way has a smaller MTU, D is fragmented, and a fragment that reaches B can have a non-zero **fragment offset**.\n\n(ii) Because the header changed, the **checksum** is recomputed at each hop."
         },
         {
           "title": "Answer",
@@ -2290,7 +2290,7 @@
       "steps": [
         {
           "title": "Compare the second octets",
-          "body": "| Prefix | 2nd octet | Bits compared | Match? |\\n|---|---|---|---|\\n| 131.16.0.0/12 | 00010000 | first 4: 0001 vs 0001 | yes |\\n| 131.28.0.0/14 | 00011100 | first 6: 000111 vs 000101 | no |\\n| 131.19.0.0/16 | 00010011 | all 8: 19 vs 23 | no |\\n| 131.22.0.0/15 | 00010110 | first 7: 0001011 vs 0001011 | yes |"
+          "body": "| Prefix | 2nd octet | Bits compared | Match? |\n|---|---|---|---|\n| 131.16.0.0/12 | 00010000 | first 4: 0001 vs 0001 | yes |\n| 131.28.0.0/14 | 00011100 | first 6: 000111 vs 000101 | no |\n| 131.19.0.0/16 | 00010011 | all 8: 19 vs 23 | no |\n| 131.22.0.0/15 | 00010110 | first 7: 0001011 vs 0001011 | yes |"
         },
         {
           "title": "Pick the longest",
@@ -2316,7 +2316,7 @@
       "steps": [
         {
           "title": "Allocate the bits",
-          "body": "IPv4 address (unique across hosts): 32 bits.\\n\\nUp to 1000 IDs per second: $\\lceil \\log_2 1000 \\rceil = 10$ bits ($2^{10} = 1024$).\\n\\nLeft for the 1-second clock: $50 - 32 - 10 = 8$ bits."
+          "body": "IPv4 address (unique across hosts): 32 bits.\n\nUp to 1000 IDs per second: $\\lceil \\log_2 1000 \\rceil = 10$ bits ($2^{10} = 1024$).\n\nLeft for the 1-second clock: $50 - 32 - 10 = 8$ bits."
         },
         {
           "title": "Wrap-around",
@@ -2347,7 +2347,7 @@
         },
         {
           "title": "Fragments",
-          "body": "| Fragment | Data bytes | Offset (8-byte units) | Total length | MF |\\n|---|---|---|---|---|\\n| 1 | 0–1479 (1480) | 0 | 1500 | 1 |\\n| 2 | 1480–2959 (1480) | 185 | 1500 | 1 |\\n| 3 | 2960–4383 (1424) | 370 | 1444 | 0 |"
+          "body": "| Fragment | Data bytes | Offset (8-byte units) | Total length | MF |\n|---|---|---|---|---|\n| 1 | 0–1479 (1480) | 0 | 1500 | 1 |\n| 2 | 1480–2959 (1480) | 185 | 1500 | 1 |\n| 3 | 2960–4383 (1424) | 370 | 1444 | 0 |"
         },
         {
           "title": "Third fragment",
@@ -2394,14 +2394,14 @@
       "steps": [
         {
           "title": "S1 conflicts",
-          "body": "- $r_3(X)$ before $w_1(X)$ ⇒ $T_3 \\to T_1$\\n- $r_2(Y)$ before $w_3(Y)$ ⇒ $T_2 \\to T_3$\\n- $r_2(Z), w_2(Z)$ before $r_1(Z), w_1(Z)$ ⇒ $T_2 \\to T_1$\\n\\nNo cycle, so S1 is conflict-serializable (order $T_2, T_3, T_1$).",
+          "body": "- $r_3(X)$ before $w_1(X)$ ⇒ $T_3 \\to T_1$\n- $r_2(Y)$ before $w_3(Y)$ ⇒ $T_2 \\to T_3$\n- $r_2(Z), w_2(Z)$ before $r_1(Z), w_1(Z)$ ⇒ $T_2 \\to T_1$\n\nNo cycle, so S1 is conflict-serializable (order $T_2, T_3, T_1$).",
           "scene": {
             "caption": "S1: no cycle"
           }
         },
         {
           "title": "S2 conflicts",
-          "body": "- $r_1(Z)$ before $w_2(Z)$ ⇒ $T_1 \\to T_2$\\n- $r_2(Z)$ before $w_1(Z)$ ⇒ $T_2 \\to T_1$\\n- also $r_3(X)$ before $w_1(X)$ ⇒ $T_3 \\to T_1$, and $r_2(Y)$ before $w_3(Y)$ ⇒ $T_2 \\to T_3$\\n\\nThe cycle $T_1 \\to T_2 \\to T_1$ means S2 is **not** conflict-serializable.",
+          "body": "- $r_1(Z)$ before $w_2(Z)$ ⇒ $T_1 \\to T_2$\n- $r_2(Z)$ before $w_1(Z)$ ⇒ $T_2 \\to T_1$\n- also $r_3(X)$ before $w_1(X)$ ⇒ $T_3 \\to T_1$, and $r_2(Y)$ before $w_3(Y)$ ⇒ $T_2 \\to T_3$\n\nThe cycle $T_1 \\to T_2 \\to T_1$ means S2 is **not** conflict-serializable.",
           "scene": {
             "kind": "graph",
             "directed": true,
@@ -2626,7 +2626,7 @@
         },
         {
           "title": "Waiting times",
-          "body": "| Process | Completion | WT = C − A − B |\\n|---|---|---|\\n| P1 | 27 | 27 − 0 − 12 = 15 |\\n| P2 | 6 | 6 − 2 − 4 = 0 |\\n| P3 | 12 | 12 − 3 − 6 = 3 |\\n| P4 | 17 | 17 − 8 − 5 = 4 |\\n\\nAverage $= (15 + 0 + 3 + 4) / 4 = 22 / 4 =$ **5.5** ms."
+          "body": "| Process | Completion | WT = C − A − B |\n|---|---|---|\n| P1 | 27 | 27 − 0 − 12 = 15 |\n| P2 | 6 | 6 − 2 − 4 = 0 |\n| P3 | 12 | 12 − 3 − 6 = 3 |\n| P4 | 17 | 17 − 8 − 5 = 4 |\n\nAverage $= (15 + 0 + 3 + 4) / 4 = 22 / 4 =$ **5.5** ms."
         }
       ],
       "answer": {
@@ -2742,7 +2742,7 @@
         },
         {
           "title": "Interior nodes",
-          "body": "1. $a = b_0 + c_0$ → node $n_1$\\n2. $c = n_1 + d_0$ → node $n_2$\\n3. $d = b_0 + n_2$ → node $n_3$ (uses the new $c$, so it differs from $n_1$)\\n4. $e = n_3 - b_0$ → node $n_4$\\n5. $a = n_4 + b_0$ → node $n_5$\\n\\nNo operator–operand combination repeats, so there are 5 interior nodes.",
+          "body": "1. $a = b_0 + c_0$ → node $n_1$\n2. $c = n_1 + d_0$ → node $n_2$\n3. $d = b_0 + n_2$ → node $n_3$ (uses the new $c$, so it differs from $n_1$)\n4. $e = n_3 - b_0$ → node $n_4$\n5. $a = n_4 + b_0$ → node $n_5$\n\nNo operator–operand combination repeats, so there are 5 interior nodes.",
           "scene": {
             "tones": {
               "b": "info",

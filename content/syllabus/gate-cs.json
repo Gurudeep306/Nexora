@@ -1,0 +1,441 @@
+{
+ "exam": "gate-cs",
+ "name": "GATE CS & IT",
+ "year": 2026,
+ "source": "https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf",
+ "note": "The official syllabus, one item per topic it lists (wording kept). A Nexus node that teaches an item lists it in `syllabus` (\"gate-cs:os.ipc\"); nodes with no item are beyond the GATE syllabus. node scripts/syllabus-check.js reports coverage.",
+ "sections": [
+  {
+   "id": "dm",
+   "name": "Discrete Mathematics",
+   "nexus": [
+    "dm"
+   ],
+   "items": [
+    {
+     "id": "dm.propositional-and-first-order-logic",
+     "text": "Propositional and first order logic"
+    },
+    {
+     "id": "dm.sets-relations-functions",
+     "text": "Sets, relations, functions"
+    },
+    {
+     "id": "dm.partial-orders-and-lattices",
+     "text": "Partial orders and lattices"
+    },
+    {
+     "id": "dm.monoids-groups",
+     "text": "Monoids, Groups"
+    },
+    {
+     "id": "dm.graphs-connectivity-matching-colouring",
+     "text": "Graphs: connectivity, matching, colouring"
+    },
+    {
+     "id": "dm.combinatorics-counting",
+     "text": "Combinatorics: counting"
+    },
+    {
+     "id": "dm.recurrence-relations",
+     "text": "Recurrence relations"
+    },
+    {
+     "id": "dm.generating-functions",
+     "text": "Generating functions"
+    }
+   ]
+  },
+  {
+   "id": "la",
+   "name": "Linear Algebra",
+   "nexus": [
+    "la"
+   ],
+   "items": [
+    {
+     "id": "la.matrices-determinants",
+     "text": "Matrices, determinants"
+    },
+    {
+     "id": "la.system-of-linear-equations",
+     "text": "System of linear equations"
+    },
+    {
+     "id": "la.eigenvalues-and-eigenvectors",
+     "text": "Eigenvalues and eigenvectors"
+    },
+    {
+     "id": "la.lu-decomposition",
+     "text": "LU decomposition"
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "name": "Calculus",
+   "nexus": [
+    "calc"
+   ],
+   "items": [
+    {
+     "id": "calc.limits-continuity-and-differentiability",
+     "text": "Limits, continuity and differentiability"
+    },
+    {
+     "id": "calc.maxima-and-minima",
+     "text": "Maxima and minima"
+    },
+    {
+     "id": "calc.mean-value-theorem",
+     "text": "Mean value theorem"
+    },
+    {
+     "id": "calc.integration",
+     "text": "Integration"
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "name": "Probability and Statistics",
+   "nexus": [
+    "prob",
+    "statistics"
+   ],
+   "items": [
+    {
+     "id": "prob.random-variables",
+     "text": "Random variables"
+    },
+    {
+     "id": "prob.uniform-normal-exponential-poisson-and-b",
+     "text": "Uniform, normal, exponential, Poisson and binomial distributions"
+    },
+    {
+     "id": "prob.mean-median-mode-and-standard-deviation",
+     "text": "Mean, median, mode and standard deviation"
+    },
+    {
+     "id": "prob.conditional-probability-and-bayes-theore",
+     "text": "Conditional probability and Bayes theorem"
+    }
+   ]
+  },
+  {
+   "id": "dl",
+   "name": "Digital Logic",
+   "nexus": [
+    "dl"
+   ],
+   "items": [
+    {
+     "id": "dl.boolean-algebra",
+     "text": "Boolean algebra"
+    },
+    {
+     "id": "dl.combinational-and-sequential-circuits",
+     "text": "Combinational and sequential circuits"
+    },
+    {
+     "id": "dl.minimization",
+     "text": "Minimization"
+    },
+    {
+     "id": "dl.number-representations-and-computer-arit",
+     "text": "Number representations and computer arithmetic (fixed and floating point)"
+    }
+   ]
+  },
+  {
+   "id": "coa",
+   "name": "Computer Organization and Architecture",
+   "nexus": [
+    "coa"
+   ],
+   "items": [
+    {
+     "id": "coa.machine-instructions-and-addressing-mode",
+     "text": "Machine instructions and addressing modes"
+    },
+    {
+     "id": "coa.alu-data-path-and-control-unit",
+     "text": "ALU, data-path and control unit"
+    },
+    {
+     "id": "coa.instruction-pipelining-pipeline-hazards",
+     "text": "Instruction pipelining, pipeline hazards"
+    },
+    {
+     "id": "coa.memory-hierarchy-cache-main-memory-and-s",
+     "text": "Memory hierarchy: cache, main memory and secondary storage"
+    },
+    {
+     "id": "coa.i-o-interface-interrupt-and-dma-mode",
+     "text": "I/O interface (interrupt and DMA mode)"
+    }
+   ]
+  },
+  {
+   "id": "pds",
+   "name": "Programming and Data Structures",
+   "nexus": [
+    "c",
+    "dsa"
+   ],
+   "items": [
+    {
+     "id": "pds.programming-in-c",
+     "text": "Programming in C"
+    },
+    {
+     "id": "pds.recursion",
+     "text": "Recursion"
+    },
+    {
+     "id": "pds.arrays-stacks-queues-linked-lists",
+     "text": "Arrays, stacks, queues, linked lists"
+    },
+    {
+     "id": "pds.trees-binary-search-trees-binary-heaps",
+     "text": "Trees, binary search trees, binary heaps"
+    },
+    {
+     "id": "pds.graphs",
+     "text": "Graphs"
+    }
+   ]
+  },
+  {
+   "id": "algo",
+   "name": "Algorithms",
+   "nexus": [
+    "algo",
+    "dsa"
+   ],
+   "items": [
+    {
+     "id": "algo.searching-sorting-hashing",
+     "text": "Searching, sorting, hashing"
+    },
+    {
+     "id": "algo.asymptotic-worst-case-time-and-space-com",
+     "text": "Asymptotic worst case time and space complexity"
+    },
+    {
+     "id": "algo.algorithm-design-techniques-greedy",
+     "text": "Algorithm design techniques: greedy"
+    },
+    {
+     "id": "algo.dynamic-programming",
+     "text": "Dynamic programming"
+    },
+    {
+     "id": "algo.divide-and-conquer",
+     "text": "Divide-and-conquer"
+    },
+    {
+     "id": "algo.graph-traversals",
+     "text": "Graph traversals"
+    },
+    {
+     "id": "algo.minimum-spanning-trees",
+     "text": "Minimum spanning trees"
+    },
+    {
+     "id": "algo.shortest-paths",
+     "text": "Shortest paths"
+    }
+   ]
+  },
+  {
+   "id": "toc",
+   "name": "Theory of Computation",
+   "nexus": [
+    "toc"
+   ],
+   "items": [
+    {
+     "id": "toc.regular-expressions-and-finite-automata",
+     "text": "Regular expressions and finite automata"
+    },
+    {
+     "id": "toc.context-free-grammars-and-push-down-auto",
+     "text": "Context-free grammars and push-down automata"
+    },
+    {
+     "id": "toc.regular-and-context-free-languages-pumpi",
+     "text": "Regular and context-free languages, pumping lemma"
+    },
+    {
+     "id": "toc.turing-machines-and-undecidability",
+     "text": "Turing machines and undecidability"
+    }
+   ]
+  },
+  {
+   "id": "cd",
+   "name": "Compiler Design",
+   "nexus": [
+    "cd"
+   ],
+   "items": [
+    {
+     "id": "cd.lexical-analysis",
+     "text": "Lexical analysis"
+    },
+    {
+     "id": "cd.parsing",
+     "text": "Parsing"
+    },
+    {
+     "id": "cd.syntax-directed-translation",
+     "text": "Syntax-directed translation"
+    },
+    {
+     "id": "cd.runtime-environments",
+     "text": "Runtime environments"
+    },
+    {
+     "id": "cd.intermediate-code-generation",
+     "text": "Intermediate code generation"
+    },
+    {
+     "id": "cd.local-optimisation",
+     "text": "Local optimisation"
+    },
+    {
+     "id": "cd.data-flow-analyses-constant-propagation-",
+     "text": "Data flow analyses: constant propagation, liveness analysis, common sub expression elimination"
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "name": "Operating System",
+   "nexus": [
+    "os"
+   ],
+   "items": [
+    {
+     "id": "os.system-calls",
+     "text": "System calls"
+    },
+    {
+     "id": "os.processes",
+     "text": "Processes"
+    },
+    {
+     "id": "os.threads",
+     "text": "Threads"
+    },
+    {
+     "id": "os.ipc",
+     "text": "Inter-process communication"
+    },
+    {
+     "id": "os.sync",
+     "text": "Concurrency and synchronization"
+    },
+    {
+     "id": "os.deadlock",
+     "text": "Deadlock"
+    },
+    {
+     "id": "os.cpu-scheduling",
+     "text": "CPU scheduling"
+    },
+    {
+     "id": "os.io-scheduling",
+     "text": "I/O scheduling"
+    },
+    {
+     "id": "os.memory-mgmt",
+     "text": "Memory management"
+    },
+    {
+     "id": "os.virtual-memory",
+     "text": "Virtual memory"
+    },
+    {
+     "id": "os.file-systems",
+     "text": "File systems"
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "name": "Databases",
+   "nexus": [
+    "dbms"
+   ],
+   "items": [
+    {
+     "id": "db.er-model",
+     "text": "ER-model"
+    },
+    {
+     "id": "db.relational-model-relational-algebra-tupl",
+     "text": "Relational model: relational algebra, tuple calculus, SQL"
+    },
+    {
+     "id": "db.integrity-constraints",
+     "text": "Integrity constraints"
+    },
+    {
+     "id": "db.normal-forms",
+     "text": "Normal forms"
+    },
+    {
+     "id": "db.file-organization-indexing-e-g-b-and-b-t",
+     "text": "File organization, indexing (e.g., B and B+ trees)"
+    },
+    {
+     "id": "db.transactions-and-concurrency-control",
+     "text": "Transactions and concurrency control"
+    }
+   ]
+  },
+  {
+   "id": "cn",
+   "name": "Computer Networks",
+   "nexus": [
+    "cn"
+   ],
+   "items": [
+    {
+     "id": "cn.concept-of-layering-osi-and-tcp-ip-proto",
+     "text": "Concept of layering: OSI and TCP/IP Protocol Stacks"
+    },
+    {
+     "id": "cn.basics-of-packet-circuit-and-virtual-cir",
+     "text": "Basics of packet, circuit and virtual circuit-switching"
+    },
+    {
+     "id": "cn.data-link-layer-framing-error-detection-",
+     "text": "Data link layer: framing, error detection, Medium Access Control, Ethernet bridging"
+    },
+    {
+     "id": "cn.routing-protocols-shortest-path-flooding",
+     "text": "Routing protocols: shortest path, flooding, distance vector and link state routing"
+    },
+    {
+     "id": "cn.fragmentation-and-ip-addressing-ipv4-cid",
+     "text": "Fragmentation and IP addressing, IPv4, CIDR notation"
+    },
+    {
+     "id": "cn.basics-of-ip-support-protocols-arp-dhcp-",
+     "text": "Basics of IP support protocols (ARP, DHCP, ICMP), Network Address Translation (NAT)"
+    },
+    {
+     "id": "cn.transport-layer-flow-control-and-congest",
+     "text": "Transport layer: flow control and congestion control, UDP, TCP, sockets"
+    },
+    {
+     "id": "cn.application-layer-protocols-dns-smtp-htt",
+     "text": "Application layer protocols: DNS, SMTP, HTTP, FTP, Email"
+    }
+   ]
+  }
+ ]
+}

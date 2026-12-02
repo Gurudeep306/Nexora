@@ -2098,7 +2098,7 @@
         {
           "option": "D",
           "correct": false,
-          "reason": "A finite union of the CFLs {a^n b^n}, {a^n b^{3n}}, {a^n b^{5n}} is a CFL."
+          "reason": "A finite union of the CFLs $\\{a^n b^n\\}$, $\\{a^n b^{3n}\\}$, $\\{a^n b^{5n}\\}$ is a CFL."
         }
       ],
       "pitfalls": [

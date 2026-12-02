@@ -4940,7 +4940,7 @@
           "C"
         ],
         "matchesKey": false,
-        "keyNote": "The stored key is \"13\", the true value, which matches no option letter. No option is actually correct; (C) is chosen only as the off-by-one value $x_4=8$. Flagged for review."
+        "keyNote": "No option is correct: $x_5 = 13$ is not listed, so the question is graded as marks to all. (C) $= x_4 = 8$ is only the off-by-one value."
       },
       "optionAnalysis": [
         {

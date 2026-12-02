@@ -26,6 +26,11 @@ for (const d of docs) {
   nodes += d.nodes.length;
   console.log(`${d.id.padEnd(24)} ${String(d.nodes.length).padStart(3)} nodes  ${d.zones.length} zones  ${String(cross).padStart(2)} cross links  [${d.domain}]`);
 }
+// The official GATE syllabi: a classified subject must teach every item of its section.
+const coverage = require("../src/nexus/subjects").syllabusCoverage(docs);
+const done = coverage.filter((r) => !r.pending);
+for (const r of done) if (r.missing.length) errors.push(`syllabus ${r.exam} ${r.section}: no node teaches ${r.missing.join(", ")}`);
+console.log(`\nGATE syllabus: ${done.length} of ${coverage.length} sections classified (${done.map((r) => `${r.exam}/${r.section}`).join(", ") || "none"}).`);
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n  ${errors.join("\n  ")}`);
   process.exit(1);
