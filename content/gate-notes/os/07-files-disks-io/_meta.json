@@ -1,0 +1,4 @@
+{
+  "title": "Files, disks and I/O",
+  "summary": "The file-system interface and directories, contiguous, linked and indexed allocation and inodes, disk scheduling, and (beyond GATE) I/O systems, RAID and crash consistency, and protection and security."
+}
