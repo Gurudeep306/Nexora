@@ -339,7 +339,7 @@ test('node contents: every node has a summary and 3+ topics (data and validation
   }
   const dsa = subjects.readDsaContent();
   for (const n of NEXUS_NODES) assert.ok(dsa[n.id]?.summary && dsa[n.id].topics.length >= 3, `dsa:${n.id}`);
-  assert.equal(count + NEXUS_NODES.length, 1383); // 1407 before System Design (24 nodes) was removed
+  assert.equal(count + NEXUS_NODES.length, 1391); // 1407 before System Design (24 nodes) was removed; +8 Operating Systems (IPC and the complete course)
   assert.deepEqual(subjects.dsaContentGaps(NEXUS_NODES), []);
   // The strict check rejects a node without them.
   const bad = JSON.parse(JSON.stringify(DOCS.find((d) => d.id === 'rust')));
@@ -375,7 +375,7 @@ test('one model: every radial node is exactly one subject-tree node, and back', 
   const { body: st } = await call('GET', '/api/nexus/structure');
   const radial = new Set();
   for (const c of st.clusters) for (const n of c.nodes) radial.add(`${c.id}:${n.id}`);
-  assert.equal(radial.size, 1383);
+  assert.equal(radial.size, 1391);
   const tree = new Set();
   for (const c of st.clusters) {
     const { status, body } = await call('GET', `/api/nexus?subject=${c.id}`);

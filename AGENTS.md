@@ -422,6 +422,13 @@ from a range, since test files run in parallel and a clash fails the run.
   literal dollar (the parser end marker) as `\$`, blanks as `\_\_\_`. A key of
   `MTA` means marks to all (dropped, or no option is correct): everyone gets the
   marks. Correct a question through `src/gate/fixes/<paper>.json`, one entry per field.
+- **Knowledge base** (`docs/kb/README.md`): every subject is one store with two
+  views, the complete course and the GATE course. GATE means the official
+  syllabus (`content/syllabus/<exam>.json`); a Nexus concept that teaches an
+  item lists it in `syllabus` ("gate-cs:os.ipc"), and a classified subject sets
+  `gate.syllabus`. `npm run nexus:check` fails while a classified section has
+  an item no concept teaches. New subjects are written from open sources and
+  the question bank, not from third-party handwritten notes.
 - **GATE notes subjects** (lessons, animations, Live Labs, PYQ mapping, Nexus
   links) are built with the binding pipeline in `docs/gate/notes-pipeline/`
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the

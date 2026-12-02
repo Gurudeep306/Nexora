@@ -36,6 +36,7 @@ export function SubjectContents({
   nextId,
   onOpen,
   aside,
+  beyond,
 }: {
   zones: NexusZone[]
   nodes: NexusNode[]
@@ -48,6 +49,8 @@ export function SubjectContents({
   onOpen: (id: string) => void
   /** The atlas card and anything else under the index. */
   aside?: ReactNode
+  /** Lessons beyond the GATE syllabus (marked as such in the complete course). */
+  beyond?: Set<string>
 }) {
   const byZone = zones.map((z) => ({ z, list: nodes.filter((n) => n.zone === z.level) })).filter((x) => x.list.length)
   const [current, setCurrent] = useState<number | null>(byZone[0]?.z.level ?? null)
@@ -124,6 +127,7 @@ export function SubjectContents({
                         <span className="min-w-0 flex-1">
                           <span className="ed-ui block">{n.name}</span>
                           {n.id === nextId && <span className="ed-caption sx-next mt-0.5 block">Next up</span>}
+                          {beyond?.has(n.id) && <span className="ed-caption ed-muted mt-0.5 block">Beyond GATE</span>}
                         </span>
                         {min ? <span className="ed-mono ed-muted text-[12px]">{fmtMinutes(min)}</span> : null}
                         <span className="sx-lesson-state">

@@ -1,0 +1,305 @@
+{
+ "exam": "gate-da",
+ "name": "GATE Data Science & AI",
+ "year": 2026,
+ "source": "https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/DA_2026_Syllabus.pdf",
+ "note": "The official syllabus, one item per topic it lists. See gate-cs.json.",
+ "sections": [
+  {
+   "id": "prob",
+   "name": "Probability and Statistics",
+   "nexus": [
+    "prob",
+    "statistics"
+   ],
+   "items": [
+    {
+     "id": "prob.counting-permutation-and-combinations",
+     "text": "Counting (permutation and combinations)"
+    },
+    {
+     "id": "prob.probability-axioms-sample-space-events-i",
+     "text": "Probability axioms, sample space, events, independent and mutually exclusive events"
+    },
+    {
+     "id": "prob.marginal-conditional-and-joint-probabili",
+     "text": "Marginal, conditional and joint probability, Bayes Theorem"
+    },
+    {
+     "id": "prob.conditional-expectation-and-variance",
+     "text": "Conditional expectation and variance"
+    },
+    {
+     "id": "prob.mean-median-mode-and-standard-deviation-",
+     "text": "Mean, median, mode and standard deviation, correlation and covariance"
+    },
+    {
+     "id": "prob.random-variables-discrete-random-variabl",
+     "text": "Random variables, discrete random variables and probability mass functions"
+    },
+    {
+     "id": "prob.uniform-bernoulli-binomial-distribution",
+     "text": "Uniform, Bernoulli, binomial distribution"
+    },
+    {
+     "id": "prob.continuous-random-variables-and-probabil",
+     "text": "Continuous random variables and probability distribution function"
+    },
+    {
+     "id": "prob.uniform-exponential-poisson-normal-stand",
+     "text": "Uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions"
+    },
+    {
+     "id": "prob.cumulative-distribution-function-conditi",
+     "text": "Cumulative distribution function, conditional PDF"
+    },
+    {
+     "id": "prob.central-limit-theorem",
+     "text": "Central limit theorem"
+    },
+    {
+     "id": "prob.confidence-interval-z-test-t-test-chi-sq",
+     "text": "Confidence interval, z-test, t-test, chi-squared test"
+    }
+   ]
+  },
+  {
+   "id": "la",
+   "name": "Linear Algebra",
+   "nexus": [
+    "la"
+   ],
+   "items": [
+    {
+     "id": "la.vector-space-subspaces-linear-dependence",
+     "text": "Vector space, subspaces, linear dependence and independence of vectors"
+    },
+    {
+     "id": "la.matrices-projection-orthogonal-idempoten",
+     "text": "Matrices: projection, orthogonal, idempotent, partition matrices and their properties"
+    },
+    {
+     "id": "la.quadratic-forms",
+     "text": "Quadratic forms"
+    },
+    {
+     "id": "la.systems-of-linear-equations-and-solution",
+     "text": "Systems of linear equations and solutions; Gaussian elimination"
+    },
+    {
+     "id": "la.eigenvalues-and-eigenvectors",
+     "text": "Eigenvalues and eigenvectors"
+    },
+    {
+     "id": "la.determinant-rank-nullity-projections",
+     "text": "Determinant, rank, nullity, projections"
+    },
+    {
+     "id": "la.lu-decomposition",
+     "text": "LU decomposition"
+    },
+    {
+     "id": "la.singular-value-decomposition",
+     "text": "Singular value decomposition"
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "name": "Calculus and Optimization",
+   "nexus": [
+    "calc"
+   ],
+   "items": [
+    {
+     "id": "calc.functions-of-a-single-variable-limit-con",
+     "text": "Functions of a single variable, limit, continuity and differentiability"
+    },
+    {
+     "id": "calc.taylor-series",
+     "text": "Taylor series"
+    },
+    {
+     "id": "calc.maxima-and-minima",
+     "text": "Maxima and minima"
+    },
+    {
+     "id": "calc.optimization-involving-a-single-variable",
+     "text": "Optimization involving a single variable"
+    }
+   ]
+  },
+  {
+   "id": "pdsa",
+   "name": "Programming, Data Structures and Algorithms",
+   "nexus": [
+    "python",
+    "dsa",
+    "algo"
+   ],
+   "items": [
+    {
+     "id": "pdsa.programming-in-python",
+     "text": "Programming in Python"
+    },
+    {
+     "id": "pdsa.stacks-queues-linked-lists-trees-hash-ta",
+     "text": "Stacks, queues, linked lists, trees, hash tables"
+    },
+    {
+     "id": "pdsa.linear-search-and-binary-search",
+     "text": "Linear search and binary search"
+    },
+    {
+     "id": "pdsa.selection-sort-bubble-sort-and-insertion",
+     "text": "Selection sort, bubble sort and insertion sort"
+    },
+    {
+     "id": "pdsa.divide-and-conquer-mergesort-quicksort",
+     "text": "Divide and conquer: mergesort, quicksort"
+    },
+    {
+     "id": "pdsa.introduction-to-graph-theory",
+     "text": "Introduction to graph theory"
+    },
+    {
+     "id": "pdsa.graph-traversals-and-shortest-path",
+     "text": "Graph traversals and shortest path"
+    }
+   ]
+  },
+  {
+   "id": "dbw",
+   "name": "Database Management and Warehousing",
+   "nexus": [
+    "dbms",
+    "data-engineering"
+   ],
+   "items": [
+    {
+     "id": "dbw.er-model",
+     "text": "ER-model"
+    },
+    {
+     "id": "dbw.relational-model-relational-algebra-tupl",
+     "text": "Relational model: relational algebra, tuple calculus, SQL"
+    },
+    {
+     "id": "dbw.integrity-constraints-normal-form",
+     "text": "Integrity constraints, normal form"
+    },
+    {
+     "id": "dbw.file-organization-indexing",
+     "text": "File organization, indexing"
+    },
+    {
+     "id": "dbw.data-types-data-transformation-normaliza",
+     "text": "Data types, data transformation: normalization, discretization, sampling, compression"
+    },
+    {
+     "id": "dbw.data-warehouse-modelling-schema-for-mult",
+     "text": "Data warehouse modelling: schema for multidimensional data models"
+    },
+    {
+     "id": "dbw.concept-hierarchies-measures-categorizat",
+     "text": "Concept hierarchies, measures: categorization and computations"
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "name": "Machine Learning",
+   "nexus": [
+    "ml",
+    "deep"
+   ],
+   "items": [
+    {
+     "id": "ml.regression-and-classification-problems",
+     "text": "Regression and classification problems"
+    },
+    {
+     "id": "ml.simple-multiple-and-ridge-linear-regress",
+     "text": "Simple, multiple and ridge linear regression"
+    },
+    {
+     "id": "ml.logistic-regression",
+     "text": "Logistic regression"
+    },
+    {
+     "id": "ml.k-nearest-neighbour",
+     "text": "k-nearest neighbour"
+    },
+    {
+     "id": "ml.naive-bayes-classifier",
+     "text": "Naive Bayes classifier"
+    },
+    {
+     "id": "ml.linear-discriminant-analysis",
+     "text": "Linear discriminant analysis"
+    },
+    {
+     "id": "ml.support-vector-machine",
+     "text": "Support vector machine"
+    },
+    {
+     "id": "ml.decision-trees",
+     "text": "Decision trees"
+    },
+    {
+     "id": "ml.bias-variance-trade-off",
+     "text": "Bias-variance trade-off"
+    },
+    {
+     "id": "ml.cross-validation-leave-one-out-k-fold",
+     "text": "Cross-validation: leave-one-out, k-fold"
+    },
+    {
+     "id": "ml.multi-layer-perceptron-feed-forward-neur",
+     "text": "Multi-layer perceptron, feed-forward neural network"
+    },
+    {
+     "id": "ml.clustering-k-means-k-medoid",
+     "text": "Clustering: k-means/k-medoid"
+    },
+    {
+     "id": "ml.hierarchical-clustering-top-down-bottom-",
+     "text": "Hierarchical clustering: top-down, bottom-up, single and multiple linkage"
+    },
+    {
+     "id": "ml.dimensionality-reduction-principal-compo",
+     "text": "Dimensionality reduction, principal component analysis"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI",
+   "nexus": [
+    "ai"
+   ],
+   "items": [
+    {
+     "id": "ai.search-informed-uninformed-adversarial",
+     "text": "Search: informed, uninformed, adversarial"
+    },
+    {
+     "id": "ai.logic-propositional-predicate",
+     "text": "Logic: propositional, predicate"
+    },
+    {
+     "id": "ai.reasoning-under-uncertainty-conditional-",
+     "text": "Reasoning under uncertainty: conditional independence representation"
+    },
+    {
+     "id": "ai.exact-inference-through-variable-elimina",
+     "text": "Exact inference through variable elimination"
+    },
+    {
+     "id": "ai.approximate-inference-through-sampling",
+     "text": "Approximate inference through sampling"
+    }
+   ]
+  }
+ ]
+}

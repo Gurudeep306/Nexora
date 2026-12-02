@@ -74,6 +74,18 @@ export default function SubjectPage() {
       .catch(() => {})
   }, [])
   const cluster = structure?.clusters.find((c) => c.id === subject) ?? null
+  // Two courses from one subject: the GATE syllabus only, or the complete
+  // university course (content/syllabus; nodes marked g are on the syllabus).
+  const scoped = !!cluster?.gate?.syllabus
+  const gateIds = useMemo(() => new Set((cluster?.nodes ?? []).filter((n) => n.g).map((n) => n.id)), [cluster])
+  const [scopePick, setScopePick] = useState<'gate' | 'all'>(() => (new URLSearchParams(location.search).get('scope') === 'gate' ? 'gate' : 'all'))
+  const setScope = (v: 'gate' | 'all') => {
+    setScopePick(v)
+    const url = new URL(window.location.href)
+    if (v === 'gate') url.searchParams.set('scope', 'gate')
+    else url.searchParams.delete('scope')
+    window.history.replaceState(window.history.state, '', url)
+  }
   const stream = structure?.streams?.find((s) => s.id === (cluster?.stream ?? cluster?.domain))
   const hueOf = useMemo(() => {
     const hue = new Map((structure?.streams ?? []).map((x) => [x.id, x.hue]))
@@ -280,7 +292,10 @@ export default function SubjectPage() {
   )
   if (!nexus) return error ? <ErrorState message={error} onRetry={refetch} /> : loadingView
 
-  const { player, zones, nodes } = nexus
+  const { player, zones, nodes: allNodes } = nexus
+  const scope = scoped ? scopePick : 'all'
+  const nodes = scope === 'gate' ? allNodes.filter((n) => gateIds.has(n.id)) : allNodes
+  const beyondIds = scoped ? new Set(allNodes.filter((n) => !gateIds.has(n.id)).map((n) => n.id)) : undefined
   const rank = nexus.subjectRank
   const done = nodes.filter((n) => n.completed).length
   const pct = isDsa ? Math.round((done / Math.max(1, nodes.length)) * 100) : (rank?.progress ?? 0)
@@ -467,6 +482,22 @@ export default function SubjectPage() {
           active={tab}
           onChange={(id) => setTab(id as Tab)}
         />
+        {scoped && (tab === 'contents' || tab === 'plan') && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Tabs
+              variant="pill"
+              items={[
+                { id: 'gate', label: 'GATE syllabus' },
+                { id: 'all', label: 'Complete course' },
+              ]}
+              active={scope}
+              onChange={(id) => setScope(id as 'gate' | 'all')}
+            />
+            <span className="ed-mono ed-muted text-[12px]">
+              {scope === 'gate' ? `${nodes.length} of ${allNodes.length} lessons are on the GATE syllabus` : `${allNodes.length - gateIds.size} lessons go beyond GATE`}
+            </span>
+          </div>
+        )}
         {tab === 'tree' && (
           <div className="flex flex-wrap items-center gap-2">
             <Button variant={revision ? 'primary' : 'outline'} size="sm" className="nx-press" onClick={() => setRevision((v) => !v)} aria-pressed={revision}>
@@ -492,6 +523,7 @@ export default function SubjectPage() {
           nextId={nextNode?.id ?? null}
           onOpen={(id) => setSelectedId(id)}
           aside={structure ? <div className="ed-card-sm p-5">{<SubjectMiniMap structure={structure} subject={subject} />}</div> : undefined}
+          beyond={scope === 'all' ? beyondIds : undefined}
         />
       ) : tab === 'plan' ? (
         <StudyPlanView subject={subject} nodes={planNodes} names={names} minutes={minutes} weight={weight} examDate={examDate} onPick={(id) => setSelectedId(id)} />

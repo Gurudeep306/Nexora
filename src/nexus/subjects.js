@@ -26,6 +26,53 @@ const crypto = require("crypto");
 const path = require("path");
 
 const DIR = path.join(__dirname, "..", "..", "content", "nexus");
+const SYLLABUS_DIR = path.join(__dirname, "..", "..", "content", "syllabus");
+
+/*
+ * Official exam syllabi (content/syllabus/<exam>.json): sections of items,
+ * each item one topic the syllabus lists. A node that teaches an item lists
+ * it in `syllabus` ("gate-cs:os.ipc"); a subject whose nodes are classified
+ * names its exam in `gate.syllabus`. Its GATE view is the nodes with an item;
+ * the rest of the subject is beyond the GATE syllabus.
+ */
+function readSyllabi(dir = SYLLABUS_DIR) {
+  const out = new Map(); // exam → { exam, name, year, source, sections, items: Map(id → item) }
+  let files = [];
+  try {
+    files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  } catch {
+    return out;
+  }
+  for (const f of files) {
+    const doc = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const items = new Map();
+    for (const sec of doc.sections || []) for (const it of sec.items || []) items.set(it.id, { ...it, section: sec.id, nexus: sec.nexus || [] });
+    out.set(doc.exam, { ...doc, items });
+  }
+  return out;
+}
+
+/**
+ * How much of each official syllabus the classified subjects teach: per exam
+ * and section (only sections with a classified subject), the items no node
+ * covers. Unclassified sections are listed as pending.
+ */
+function syllabusCoverage(docs, syllabi = readSyllabi()) {
+  const report = [];
+  for (const [exam, syl] of syllabi) {
+    for (const sec of syl.sections || []) {
+      const mapped = docs.filter((d) => sec.nexus.includes(d.id) && d.gate?.syllabus === exam);
+      if (!mapped.length) {
+        report.push({ exam, section: sec.id, name: sec.name, pending: true, items: sec.items.length, missing: [] });
+        continue;
+      }
+      const covered = new Set(mapped.flatMap((d) => (d.nodes || []).flatMap((n) => n.syllabus || [])));
+      const missing = sec.items.filter((it) => !covered.has(`${exam}:${it.id}`)).map((it) => it.id);
+      report.push({ exam, section: sec.id, name: sec.name, pending: false, items: sec.items.length, missing, subjects: mapped.map((d) => d.id) });
+    }
+  }
+  return report;
+}
 const MAX_PER_ROW = 5;
 const DEFAULT_TARGET = 10;
 
@@ -146,6 +193,22 @@ function validateOutlines(docs, dsaNodes, opts = {}) {
       } else {
         colour.set(top[0], 2);
         stack.pop();
+      }
+    }
+  }
+  // Syllabus items exist, and belong to the exam the subject is classified for.
+  const syllabi = opts.syllabi || readSyllabi();
+  for (const d of docs) {
+    const exam = d.gate?.syllabus || null;
+    if (exam && !syllabi.has(exam)) errors.push(`${d._file || d.id}: unknown syllabus ${exam}`);
+    for (const n of d.nodes || []) {
+      if (n.syllabus === undefined) continue;
+      if (!exam) errors.push(`${d.id}:${n.id} lists syllabus items but the subject has no gate.syllabus`);
+      if (!Array.isArray(n.syllabus) || !n.syllabus.length) errors.push(`${d.id}:${n.id} syllabus must be a non-empty list (leave it out for beyond-syllabus nodes)`);
+      for (const ref of n.syllabus || []) {
+        const [ex, id] = String(ref).split(":");
+        if (ex !== exam || !syllabi.get(ex)?.items.has(id)) errors.push(`${d.id}:${n.id} unknown syllabus item ${ref}`);
+        else if (!syllabi.get(ex).items.get(id).nexus.includes(d.id)) errors.push(`${d.id}:${n.id} syllabus item ${ref} belongs to another subject`);
       }
     }
   }
@@ -331,6 +394,7 @@ function loadRegistry(dsaNodes) {
       description: d.description || "",
       pyqSubject: d.gate?.pyqSubject || null,
       notesSubject: d.gate?.notesSubject || null,
+      syllabus: d.gate?.syllabus || null,
       engine: d.engine || null,
       rankTitle: d.rankTitle || null,
     };
@@ -638,9 +702,11 @@ function webStructure(reg, dsa) {
           // Course links: the GATE notes lessons this node teaches.
           if (s.meta.notesSubject && n.lessons?.length) out.ls = n.lessons;
           if (n.optional === true || (n.optional !== false && n.kind === "project")) out.o = 1;
+          // On the GATE syllabus (classified subjects only; the rest is beyond it).
+          if (s.meta.syllabus && n.syllabus?.length) out.g = 1;
           return out;
         });
-    const gate = s.meta.pyqSubject || s.meta.notesSubject ? { pyq: s.meta.pyqSubject || null, notes: s.meta.notesSubject || null } : null;
+    const gate = s.meta.pyqSubject || s.meta.notesSubject ? { pyq: s.meta.pyqSubject || null, notes: s.meta.notesSubject || null, ...(s.meta.syllabus ? { syllabus: s.meta.syllabus } : {}) } : null;
     clusters.push({ id: sid, name: s.meta.name, short: s.meta.short, domain: s.meta.domain, stream: s.meta.stream, order: s.meta.order ?? 99, engine: s.engine || null, ...(gate ? { gate } : {}), description: s.meta.description || "", zones, nodes });
   }
   const routes = readRoutes(reg);
@@ -744,6 +810,8 @@ function countLabel(n) {
 }
 
 module.exports = {
+  readSyllabi,
+  syllabusCoverage,
   readDsaContent,
   dsaContentGaps,
   readStreams,
