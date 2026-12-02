@@ -45,14 +45,17 @@ function useFitHeight(ref: React.RefObject<HTMLDivElement | null>, on: boolean, 
     root.dataset.chatFit = ''
     const fit = () => {
       const top = el.getBoundingClientRect().top + window.scrollY
-      // Room for whatever is fixed along the bottom: the phone's tab bar or the Dock.
+      // Room for whatever is fixed along the bottom: the phone's tab bar, or a
+      // bottom Dock (its room is --dock-bottom, index.css). The Dock floats
+      // above the edge and slides in after load, so it is not measured.
       let reserve = 12
-      for (const sel of ['.tabbar', 'nav[aria-label="Dock"]']) {
-        const bar = document.querySelector<HTMLElement>(sel)
-        if (!bar || getComputedStyle(bar).display === 'none') continue
-        const r = bar.getBoundingClientRect()
-        if (r.height > 0 && r.top < window.innerHeight && r.bottom > window.innerHeight - 4) reserve = Math.max(reserve, window.innerHeight - r.top + 8)
+      const tabbar = document.querySelector<HTMLElement>('.tabbar')
+      if (tabbar && getComputedStyle(tabbar).display !== 'none') {
+        const r = tabbar.getBoundingClientRect()
+        if (r.height > 0) reserve = Math.max(reserve, window.innerHeight - r.top + 8)
       }
+      const dock = parseFloat(getComputedStyle(root).getPropertyValue('--dock-bottom')) || 0
+      if (dock) reserve = Math.max(reserve, dock + 8)
       el.style.height = `${Math.max(320, Math.round(window.innerHeight - top - reserve))}px`
     }
     fit()

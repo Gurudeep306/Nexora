@@ -3,8 +3,8 @@
 .chat-app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  /* The screen under the top bar, less room for the Dock. */
-  height: clamp(30rem, calc(100dvh - 10.5rem), 56rem);
+  /* The screen under the top bar, less room for the Dock (when it sits at the bottom). */
+  height: clamp(30rem, calc(100dvh - 10.5rem - var(--dock-bottom, 0px)), 56rem);
   scroll-margin-top: 4.5rem;
   overflow: hidden;
   border: 1px solid var(--color-border);

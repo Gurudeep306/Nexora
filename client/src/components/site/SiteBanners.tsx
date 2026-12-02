@@ -134,7 +134,7 @@ export function SiteBanners() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-24 left-1/2 z-[1200] -translate-x-1/2 md:bottom-6"
+            className="fixed bottom-24 left-1/2 z-[1200] -translate-x-1/2 md:bottom-[calc(var(--dock-bottom,0px)+1.5rem)]"
           >
             <div className="nx-panel flex items-center gap-3 !rounded-full py-1.5 pr-1.5 pl-3.5 text-[13px] text-text-secondary">
               <Icon name="eye" className="size-4 text-[var(--nx-b1)]" />
