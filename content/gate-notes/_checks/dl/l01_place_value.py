@@ -176,4 +176,106 @@ assert nl.value("51", 9) == nl.value("64", 7) == 46
 assert nl.min_bits_for_decimal_digits(25) == 84 and math.ceil(25 * 3.32) == 83 and 2 ** 83 < 10 ** 25
 nl.must_contain(L, "$k = 25$ needs 84 bits, not 83")
 
+# Quality-pass additions: six more worked examples and the digit-count scene.
+assert nl.value("7.4", 8) == F(15, 2)
+has("$(7.4)_8 = 7.5$")
+assert nl.to_base(500, 7) == "1313" and [r[2] for r in nl.division_steps(500, 7)] == [3, 1, 3, 1]
+has("$500 = (1313)_7$", "$343 + 147 + 7 + 3 = 500$")
+assert nl.value("7E", 16) == 126 and nl.to_base(126, 9) == "150"
+has("$(7E)_{16} = (150)_9$", "81 + 45 = 126")
+assert nl.to_base(2 ** 30, 16) == "40000000" and nl.digit_count(2 ** 30, 16) == 8 == 30 // 4 + 1
+has("$2^{30} = (40000000)_{16}$", "8 hexadecimal digits")
+assert bases(lambda b: nl.poly_value("13", b) * nl.poly_value("11", b) == nl.poly_value("203", b), "1311203") == [4]
+assert nl.value("13", 4) * nl.value("11", 4) == nl.value("203", 4) == 35
+has("$b = 4$ (b = 0 is not a base).", "$7 \\cdot 5 = 35$")
+s = count(lambda x, y: 2 * x + 6 == 8 * y + 4 and x >= 7, range(2, 60), range(0, 8))
+assert s == [(7, 2), (11, 3), (15, 4), (19, 5), (23, 6), (27, 7)] and len(s) == 6
+assert nl.value("26", 7) == nl.value("24", 8) == 20
+has("6 solutions", "$(26)_7 = 20$ and $(24)_8 = 20$")
+
+
+# Quality-pass practice bank (q10–q62): every key re-derived from scratch.
+nl.assert_nat(P["nx-dl-01-01-q10"], nl.value("1011", 2))
+nl.assert_nat(P["nx-dl-01-01-q11"], nl.value("3A", 16))
+nl.assert_nat(P["nx-dl-01-01-q12"], nl.value("0.11", 2))
+nl.assert_nat(P["nx-dl-01-01-q13"], nl.value("777", 8))
+nl.assert_nat(P["nx-dl-01-01-q14"], nl.value("12.3", 4))
+nl.assert_nat(P["nx-dl-01-01-q15"], nl.value("0.2", 5))
+nl.assert_mcq(P["nx-dl-01-01-q16"], "A")
+assert nl.to_base(999, 2) == "1111100111"
+nl.assert_mcq(P["nx-dl-01-01-q17"], "A")
+assert nl.to_base(1234, 16) == "4D2"
+nl.assert_mcq(P["nx-dl-01-01-q18"], "A")
+assert nl.to_base(1000, 3) == "1101001"
+nl.assert_mcq(P["nx-dl-01-01-q19"], "A")
+assert nl.to_base(200, 16) == "C8"
+nl.assert_mcq(P["nx-dl-01-01-q20"], "A")
+assert nl.to_base(nl.value("234", 5), 8) == "105"
+nl.assert_mcq(P["nx-dl-01-01-q21"], "A")
+assert nl.to_base(nl.value("1000", 3), 2) == "11011"
+nl.assert_nat(P["nx-dl-01-01-q22"], nl.to_base(nl.value("101", 2), 8))
+nl.assert_nat(P["nx-dl-01-01-q23"], nl.value("4321", 5))
+nl.assert_nat(P["nx-dl-01-01-q24"], nl.digit_count(999, 2))
+nl.assert_nat(P["nx-dl-01-01-q25"], nl.digit_count(2 ** 40, 2))
+nl.assert_nat(P["nx-dl-01-01-q26"], nl.digit_count(10 ** 6, 16))
+nl.assert_nat(P["nx-dl-01-01-q27"], nl.min_bits_for_decimal_digits(15))
+nl.assert_nat(P["nx-dl-01-01-q28"], nl.digit_count(2 ** 33, 8))
+nl.assert_nat(P["nx-dl-01-01-q29"], bases(lambda b: nl.poly_value("35", b) == 26, "35")[0])
+nl.assert_nat(P["nx-dl-01-01-q30"], bases(lambda b: nl.poly_value("42", b) == 30, "42")[0])
+nl.assert_nat(P["nx-dl-01-01-q31"], bases(lambda b: nl.poly_value("100", b) == 64, "100")[0])
+nl.assert_nat(P["nx-dl-01-01-q32"], bases(lambda b: nl.poly_value("12", b) ** 2 == nl.poly_value("210", b), "12210")[0])
+nl.assert_mcq(P["nx-dl-01-01-q33"], "C")
+assert bases(lambda r: nl.poly_value("144", r) == nl.poly_value("12", r) ** 2, "14412") == list(range(5, 65))
+s = [(x, y) for x in range(2, 60) for y in range(0, 8) if 3 * x + 6 == 8 * y + 5 and x >= 7]
+assert s == [(13, 5)]
+nl.assert_nat(P["nx-dl-01-01-q34"], len(s))
+nl.assert_nat(P["nx-dl-01-01-q35"], 0)
+assert all(4 * x != 6 * y + 1 for x in range(2, 60) for y in range(0, 6))
+s = [(x, y) for x in range(2, 60) for y in range(0, 9) if 2 * x + 6 == 9 * y + 4 and x >= 7]
+assert s == [(8, 2), (17, 4), (26, 6), (35, 8)], s
+nl.assert_nat(P["nx-dl-01-01-q36"], len(s))
+nl.assert_mcq(P["nx-dl-01-01-q37"], "C")
+assert nl.valid_in("777", 8) and nl.valid_in("1010", 2) and not nl.valid_in("19", 8) and nl.valid_in("2A", 16)
+ok = sorted(k for k, (s_, b) in {"A": ("20", 8), "B": ("1000", 2), "C": ("31", 5), "D": ("10", 16)}.items() if nl.value(s_, b) == nl.value("100", 4))
+assert ok == ["A", "C", "D"]
+nl.assert_msq(P["nx-dl-01-01-q38"], ok)
+nl.assert_nat(P["nx-dl-01-01-q39"], bases(lambda b: nl.poly_value("231", b) / nl.poly_value("20", b) == nl.poly_value("11.4", b), "2312011.4".replace(".", ""))[0])
+nl.assert_nat(P["nx-dl-01-01-q40"], nl.digit_count(255, 2))
+nl.assert_mcq(P["nx-dl-01-01-q41"], "A")
+assert nl.to_base(nl.value("A7", 16), 5) == "1132"
+nl.assert_nat(P["nx-dl-01-01-q42"], len([(x, y) for x in range(2, 60) for y in range(0, 7) if 5 * x + 2 == 7 * y + 3 and x >= 6]))
+assert [(x, y) for x in range(2, 60) for y in range(0, 7) if 5 * x + 2 == 7 * y + 3] == [(3, 2)]
+nl.assert_nat(P["nx-dl-01-01-q43"], nl.value("5.5", 8))
+nl.assert_nat(P["nx-dl-01-01-q44"], bases(lambda b: nl.poly_value("16", b) * 5 == nl.poly_value("106", b), "16106")[0])
+nl.assert_mcq(P["nx-dl-01-01-q45"], "A")
+assert nl.to_base(45, 7) == "63"
+nl.assert_nat(P["nx-dl-01-01-q46"], nl.value("7A5", 11))
+assert min(b for b in range(2, 37) if nl.valid_in("7A5", b)) == 11
+nl.assert_nat(P["nx-dl-01-01-q47"], nl.digit_count(1024, 2))
+nl.assert_mcq(P["nx-dl-01-01-q48"], "A")
+assert nl.to_base(nl.value("3210", 4), 16) == "E4"
+s = [(x, y) for x in range(2, 60) for y in range(0, 8) if 4 * x + 3 == 8 * y + 3 and x >= 5]
+assert s == [(6, 3), (8, 4), (10, 5), (12, 6), (14, 7)]
+nl.assert_nat(P["nx-dl-01-01-q49"], len(s))
+nl.assert_mcq(P["nx-dl-01-01-q50"], "C")
+assert nl.digit_count(256, 2) == 9 and math.ceil(math.log2(256)) == 8
+nl.assert_nat(P["nx-dl-01-01-q51"], bases(lambda b: nl.poly_value("25", b) == 17, "25")[0])
+nl.assert_nat(P["nx-dl-01-01-q52"], nl.value("100000", 2))
+nl.assert_mcq(P["nx-dl-01-01-q53"], "A")
+assert nl.to_base(100, 2) == "1100100"
+nl.assert_nat(P["nx-dl-01-01-q54"], nl.digit_count(3 ** 10, 3))
+nl.assert_nat(P["nx-dl-01-01-q55"], nl.to_base(100, 2))
+nl.assert_nat(P["nx-dl-01-01-q56"], bases(lambda b: nl.poly_value("34", b) == 25, "34")[0])
+nl.assert_mcq(P["nx-dl-01-01-q57"], "A")
+assert nl.to_base(nl.value("726", 8), 16) == "1D6"
+s = [(x, y) for x in range(2, 60) for y in range(0, 5) if 3 * x + 1 == 5 * y + 4 and x >= 4]
+assert s == [(6, 3)]
+nl.assert_nat(P["nx-dl-01-01-q58"], len(s))
+nl.assert_mcq(P["nx-dl-01-01-q59"], "A")
+assert all(nl.value("10", b) == b for b in range(2, 20))
+nl.assert_nat(P["nx-dl-01-01-q60"], nl.value("2B.8", 16))
+nl.assert_nat(P["nx-dl-01-01-q61"], (1001).bit_length())
+assert (1000).bit_length() == 10 and (1001).bit_length() == 10
+nl.assert_nat(P["nx-dl-01-01-q62"], bases(lambda r: nl.poly_value("1331", r) == nl.poly_value("11", r) ** 3, "1331")[0])
+
 print("l01_place_value: every value in the lesson, its PYQ keys and its practice answers check out")

@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "title": "The range of a toy 8-bit float: smallest to largest, and the gap at each end",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
+ "intro": "Three bars on one scale: the smallest normal value, 1, and the largest value of the toy format (3 exponent bits, bias 3, 4 fraction bits, hidden bit), with the gap between neighbours at each.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Range of the toy format: 1/4 to 15.5, gaps 1/64 to 1/2",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Range 1/4 … 15.5",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "nm0",
+   "type": "text",
+   "x": 30,
+   "y": 114,
+   "text": "smallest normal",
+   "size": 16,
+   "tone": "muted",
+   "narrow": {
+    "x": 24,
+    "y": 114,
+    "size": 14
+   }
+  },
+  {
+   "id": "bar0",
+   "type": "box",
+   "x": 170,
+   "y": 90,
+   "w": 46.0,
+   "h": 34,
+   "fill": "info",
+   "tone": "ink",
+   "narrow": {
+    "x": 130,
+    "y": 90,
+    "w": 55.0,
+    "h": 34
+   },
+   "label": ""
+  },
+  {
+   "id": "vl0",
+   "type": "text",
+   "x": 226.0,
+   "y": 114,
+   "text": "1/4",
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 195.0,
+    "y": 114,
+    "size": 15
+   }
+  },
+  {
+   "id": "gp0",
+   "type": "text",
+   "x": 30,
+   "y": 146,
+   "text": "gap here = 1/64",
+   "size": 15,
+   "tone": "subject",
+   "hidden": true,
+   "narrow": {
+    "x": 24,
+    "y": 146,
+    "size": 14
+   }
+  },
+  {
+   "id": "nm1",
+   "type": "text",
+   "x": 30,
+   "y": 178,
+   "text": "1",
+   "size": 16,
+   "tone": "muted",
+   "narrow": {
+    "x": 24,
+    "y": 178,
+    "size": 14
+   }
+  },
+  {
+   "id": "bar1",
+   "type": "box",
+   "x": 170,
+   "y": 154,
+   "w": 64.0,
+   "h": 34,
+   "fill": "info",
+   "tone": "ink",
+   "narrow": {
+    "x": 130,
+    "y": 154,
+    "w": 100.0,
+    "h": 34
+   },
+   "label": ""
+  },
+  {
+   "id": "vl1",
+   "type": "text",
+   "x": 244.0,
+   "y": 178,
+   "text": "1",
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 240.0,
+    "y": 178,
+    "size": 15
+   }
+  },
+  {
+   "id": "gp1",
+   "type": "text",
+   "x": 30,
+   "y": 210,
+   "text": "gap here = 1/16",
+   "size": 15,
+   "tone": "subject",
+   "hidden": false,
+   "narrow": {
+    "x": 24,
+    "y": 210,
+    "size": 14
+   }
+  },
+  {
+   "id": "nm2",
+   "type": "text",
+   "x": 30,
+   "y": 242,
+   "text": "largest",
+   "size": 16,
+   "tone": "muted",
+   "narrow": {
+    "x": 24,
+    "y": 242,
+    "size": 14
+   }
+  },
+  {
+   "id": "bar2",
+   "type": "box",
+   "x": 170,
+   "y": 218,
+   "w": 412.0,
+   "h": 34,
+   "fill": "subject",
+   "tone": "ink",
+   "narrow": {
+    "x": 130,
+    "y": 218,
+    "w": 300,
+    "h": 34
+   },
+   "label": ""
+  },
+  {
+   "id": "vl2",
+   "type": "text",
+   "x": 592.0,
+   "y": 242,
+   "text": "31/2",
+   "size": 17,
+   "mono": true,
+   "narrow": {
+    "x": 440,
+    "y": 242,
+    "size": 15
+   }
+  },
+  {
+   "id": "gp2",
+   "type": "text",
+   "x": 30,
+   "y": 274,
+   "text": "gap here = 1/2",
+   "size": 15,
+   "tone": "subject",
+   "hidden": false,
+   "narrow": {
+    "x": 24,
+    "y": 274,
+    "size": 14
+   }
+  },
+  {
+   "id": "sum",
+   "type": "box",
+   "x": 150,
+   "y": 292,
+   "w": 340,
+   "h": 44,
+   "size": 16,
+   "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 292,
+    "w": 320,
+    "h": 44,
+    "size": 15
+   },
+   "label": ""
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The smallest normal value has the smallest exponent, E = −2 (field 001, bias 3), and significand 1.0000: 1 × 2⁻² = 1/4.",
+   "patches": [
+    {
+     "id": "gp0",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 1 the exponent is 0 and the gap is 2^(0−4) = 1/16: the 4 fraction bits give 16 values per binade.",
+   "patches": []
+  },
+  {
+   "caption": "The largest value has the largest exponent, E = +3 (field 110), and the all-ones fraction: (2 − 2⁻⁴) × 2³ = 31/2. Its gap is 2^(3−4) = 1/2.",
+   "patches": [
+    {
+     "id": "gp2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the same 8 bits cover 1/4 to 31/2 — a ratio of 62 — while the gap grows from 1/64 to 1/2, a factor 32. Range and precision trade off inside one word.",
+   "patches": [
+    {
+     "id": "sum",
+     "set": {
+      "hidden": false,
+      "label": "ratio largest/smallest = 62; gap ×32",
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

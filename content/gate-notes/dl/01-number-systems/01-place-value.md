@@ -284,6 +284,22 @@ $(1A.8)_{16} = 26.5$, not $26.8$.
 :::
 ::::
 
+::::example{#ex-dec-frac2 level="easy" title="An octal fraction" depth="quick"}
+Find the decimal value of $(7.4)_8$.
+
+:::step{why="The point splits the numeral: the left digit is worth 8⁰ and the right digit is worth 8⁻¹ = 1/8."}
+$(7.4)_8 = 7 \cdot 1 + 4 \cdot \tfrac18$.
+:::
+
+:::step{why="Four eighths is one half, so the value is 7 and a half."}
+$7 + \tfrac48 = 7 + 0.5 = 7.5$.
+:::
+
+:::answer
+$(7.4)_8 = 7.5$. The fraction digit is worth eighths, not tenths.
+:::
+::::
+
 ::::check{#check-horner title="Your turn" depth="standard"}
 Use Horner's chain to find $(1101)_2$ and $(342)_5$.
 
@@ -445,6 +461,26 @@ $0 = (0)_8$, $7 = (7)_8$, $8 = (10)_8$. In every base, the base itself is writte
 :::
 ::::
 
+::::example{#ex-div-seven level="medium" title="Decimal to base 7" depth="standard"}
+Write $500$ in base 7.
+
+:::step{why="Divide by 7 repeatedly; each remainder is one base-7 digit, produced units-first."}
+$500 = 7 \cdot 71 + 3$, $71 = 7 \cdot 10 + 1$, $10 = 7 \cdot 1 + 3$, $1 = 7 \cdot 0 + 1$.
+:::
+
+:::step{why="Read the remainders from the last to the first."}
+Upward: $1, 3, 1, 3$, so $500 = (1313)_7$.
+:::
+
+:::step{why="Expand to check: 1·343 + 3·49 + 1·7 + 3."}
+$343 + 147 + 7 + 3 = 500$.
+:::
+
+:::answer
+$500 = (1313)_7$
+:::
+::::
+
 :::trap{#trap-read-down title="Reading the remainders from top to bottom" depth="quick"}
 The first remainder is the **units** digit. Writing the remainders in the order you found them
 reverses the numeral: $39$ would come out as $(421)_5 = 111$ instead of $(124)_5$. GATE options
@@ -569,6 +605,26 @@ There is no answer: $(194)_8$ is invalid. In an MCQ, prefer "none of these" or "
 :::
 ::::
 
+::::example{#ex-bb-hex9 level="gate" title="Hexadecimal to base 9, through decimal" depth="standard"}
+Convert $(7E)_{16}$ to base 9.
+
+:::step{why="Hex and base 9 share no common power, so decimal is the bridge. Translate the letter first: E = 14."}
+$(7E)_{16} = 7 \cdot 16 + 14 = 112 + 14 = 126$.
+:::
+
+:::step{why="Now write 126 in base 9 by repeated division."}
+$126 = 9 \cdot 14 + 0$, $14 = 9 \cdot 1 + 5$, $1 = 9 \cdot 0 + 1$.
+:::
+
+:::step{why="Read the remainders upward and verify by expanding in base 9."}
+Upward: $(150)_9$. Check: $1 \cdot 81 + 5 \cdot 9 + 0 = 81 + 45 = 126$.
+:::
+
+:::answer
+$(7E)_{16} = (150)_9$
+:::
+::::
+
 :::note{#recap-b2b title="Recap" depth="quick"}
 Base $b$ to base $c$: expand into a value, then divide repeatedly by $c$. Check every digit
 against its base before you start, and check the answer by converting back.
@@ -596,6 +652,9 @@ $$
 - Every $k$-digit decimal number is at most $10^k - 1$, so it fits in $n$ bits exactly when $2^n \ge 10^k$, that is $n = \lceil k \log_2 10 \rceil$ bits (about $3.32\,k$).
 
 **Sanity check.** $N = 8$ in base 2: $\lfloor \log_2 8 \rfloor + 1 = 3 + 1 = 4$, and indeed $8 = (1000)_2$.
+:::
+
+:::viz{#brackets spec="power-brackets" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: digit counts
@@ -669,6 +728,26 @@ $\lceil \log_2 1024 \rceil = 10$, one too few. The ceiling form is only safe for
 
 :::answer
 11 bits. Use $\lfloor \log_b N \rfloor + 1$ for the digits of $N$, or $\lceil \log_2 (M+1) \rceil$ for the range $0 \dots M$.
+:::
+::::
+
+::::example{#ex-digits-hexpow level="medium" title="Hex digits of a power of two" depth="standard"}
+How many hexadecimal digits does $2^{30}$ have?
+
+:::step{why="Group the 30 factors of 2 into fours, because 16 = 2⁴: 30 = 4·7 + 2."}
+$2^{30} = 2^{28} \cdot 2^2 = 4 \cdot 16^7$.
+:::
+
+:::step{why="So the hex numeral is a 4 followed by seven zeros."}
+$2^{30} = (40000000)_{16}$, which has 8 digits.
+:::
+
+:::step{why="The formula agrees: log₁₆(2³⁰) = 30/4 = 7.5, so ⌊7.5⌋ + 1 = 8."}
+Formula check: $\lfloor 30/4 \rfloor + 1 = 7 + 1 = 8$.
+:::
+
+:::answer
+8 hexadecimal digits.
 :::
 ::::
 
@@ -812,6 +891,30 @@ Every $r \ge 5$ (not only $r = 10$).
 :::
 ::::
 
+::::example{#ex-base-product level="gate" title="A product of two numerals in one unknown base" depth="standard"}
+For which base $b$ is $(13)_b \times (11)_b = (203)_b$?
+
+:::step{why="Expand all three numerals as polynomials in the same b."}
+$(13)_b = b + 3$, $(11)_b = b + 1$, $(203)_b = 2b^2 + 0 \cdot b + 3$.
+:::
+
+:::step{why="Multiply the left side and compare with the right side."}
+$(b+3)(b+1) = b^2 + 4b + 3$, so $b^2 + 4b + 3 = 2b^2 + 3$.
+:::
+
+:::step{why="Rearrange: b² − 4b = 0, so b(b − 4) = 0. Only b = 4 is a real base."}
+$b = 4$ (b = 0 is not a base).
+:::
+
+:::step{why="Digit limit: the largest digit used anywhere is 3, and 4 > 3. Substitute back to confirm."}
+$(13)_4 = 7$, $(11)_4 = 5$, $7 \cdot 5 = 35$, and $(203)_4 = 2 \cdot 16 + 3 = 35$.
+:::
+
+:::answer
+$b = 4$
+:::
+::::
+
 :::theorem{#all-bases name="Identities that hold in every base" depth="standard"}
 If two numerals, read as polynomials in the base $r$, are the same polynomial, then the
 equation between them holds in **every** base $r$ larger than all the digits used. For example
@@ -949,6 +1052,26 @@ Strike $(7,6)$. Keep $(1,42), (2,21), (3,14), (6,7)$.
 :::
 ::::
 
+::::example{#ex-count-ratio2 level="gate" title="Counting pairs when a digit and a base are both unknown" depth="standard"}
+How many pairs $(x, y)$ satisfy $(26)_x = (y4)_8$, where $y$ is a digit of base 8?
+
+:::step{why="Translate both sides: x is a base, y is a base-8 digit (0 to 7)."}
+$2x + 6 = 8y + 4$, so $x = 4y - 1$.
+:::
+
+:::step{why="List every candidate y from 0 to 7 and compute x."}
+$y = 0,1,2,3,4,5,6,7$ give $x = -1, 3, 7, 11, 15, 19, 23, 27$.
+:::
+
+:::step{why="Apply the rules: x must be a base larger than every digit of (26)ₓ, so x ≥ 7. Strike y = 0 and y = 1."}
+The pairs $(7,2), (11,3), (15,4), (19,5), (23,6), (27,7)$ all survive; check one: $(26)_7 = 20$ and $(24)_8 = 20$.
+:::
+
+:::answer
+6 solutions.
+:::
+::::
+
 :::trap{#trap-count title="Counting before applying the digit limits" depth="quick"}
 The equation alone always over-counts. In $(43)_x = (y3)_8$ the relation $x = 2y$ has seven
 candidates with $y = 1 \dots 7$, but the digit 4 needs $x \ge 5$, so only five survive. In
@@ -1002,8 +1125,9 @@ the blocks it uses.
 
 ## Practice
 
-Our own questions, in the same formats as GATE: three warm-ups, then exam-level questions, then
-two that need care.
+Our own questions, in the same formats as GATE: conversions both ways, Horner, digit counts,
+unknown bases, identities in every base, counting solutions and the digit-limit traps — easy
+warm-ups first, then exam-level questions.
 
 :::practice{id="nx-dl-01-01-q01" depth="standard"}
 :::
@@ -1030,6 +1154,165 @@ two that need care.
 :::
 
 :::practice{id="nx-dl-01-01-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q60" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q61" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-01-q62" depth="standard"}
 :::
 
 ## Summary

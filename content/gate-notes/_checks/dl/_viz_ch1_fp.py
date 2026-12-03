@@ -158,12 +158,12 @@ def ulp_precision():
         X = x0 + float(v) * sc
         els.append(line(f"t{i}", [[X, y - 12], [X, y + 12]], "wide", tone="info"))
     for k in (0, 1, 2, 4, 8):
-        els.append(text(f"l{k}", x0 + k * sc, y + 30, str(k), "wide", anchor="middle", size=14, mono=True, tone="muted"))
-    els.append(text("l0half", x0 + 0.5 * sc, y + 30, "½", "wide", anchor="middle", size=14, mono=True, tone="muted"))
+        els.append(text(f"l{k}", x0 + k * sc, y + 32, str(k), "wide", anchor="middle", size=18, mono=True, tone="muted"))
+    els.append(text("l0half", x0 + 0.5 * sc, y + 32, "½", "wide", anchor="middle", size=18, mono=True, tone="muted"))
     gap_y = [y - 30, y - 30, y - 30, y - 30]
     for j, (lo, g) in enumerate(binades):
         cx = x0 + float(lo) * 1.5 * sc
-        els.append(text(f"g{j}", cx, gap_y[j], f"gap {g}", "wide", anchor="middle", size=14, tone="subject", hidden=True))
+        els.append(text(f"g{j}", cx, gap_y[j] - 6, f"gap {g}", "wide", anchor="middle", size=17, weight="bold", tone="subject", hidden=True))
     # Narrow: one row per binade, each stretched to the same width (same 4 ticks, different labels).
     for j, (lo, g) in enumerate(binades):
         ry = 78 + j * 64
@@ -191,6 +191,107 @@ def ulp_precision():
                       ("rel", {"label": "relative gap = 2⁻² in every binade", "tone": "success", "fill": "success"})))
     return spec("The gap between neighbours doubles every binade", (680, 250), (360, 390),
                 "Positive values of a toy floating-point format with a hidden bit and 2 fraction bits, from 1/2 up to 8, marked on a number line.",
+                els, steps)
+
+
+@scene
+def encode_walk():
+    # Encode −0.375 in a toy 8-bit format: 1 sign, 3 exponent bits (bias 3), 4 fraction bits, hidden bit.
+    k, f = 3, 4
+    v = F(-3, 8)
+    n = fp.encode(v, k=k, f=f)
+    s, e, fr = fp.split_fields(n, k, f)
+    M, E = fp.normalise_hidden(-v)
+    assert (s, e, fr) == ("1", "001", "1000") and n == 0x98 and fp.decode(n, k, f) == v
+    assert fp.bias(k) == 3 and int(e, 2) - 3 == E == -2 and M == F(3, 2)
+    els = [
+        *heads("Encoding −0.375 in an 8-bit toy format (1+3+4, hidden bit)", "Encoding −0.375, toy 8-bit format", 640),
+        text("v0", 60, 66, "value: −0.375 = −3/8", {"x": 30, "y": 64, "size": 16}, size=18, mono=True),
+        bits("bin", 60, 104, "0.011", 44, {"x": 30, "y": 108, "cell": 40}, labels=[""] * 5),
+        text("v1", 60, 146, "binary: 0.011 × 2⁰", {"x": 30, "y": 152, "size": 16}, size=18, mono=True),
+        bits("norm", 60, 184, "1.100", 44, {"x": 30, "y": 196, "cell": 40}, labels=[""] * 5, hidden=True),
+        text("v2", 60, 226, "normalised: 1.100 × 2⁻²", {"x": 30, "y": 240, "size": 16}, size=18, mono=True, hidden=True),
+        bits("word", 60, 280, s + e + fr, 40, {"x": 30, "y": 300, "cell": 34}, labels=["31", "", "", "", "", "", "", "0"], hidden=True),
+        text("fields", 60, 330, "s=1   e=001 (E=−2, bias 3)   f=1000", {"x": 30, "y": 344, "size": 14}, size=16, mono=True, hidden=True),
+        box("hex", 470, 268, 130, 52, "0x98", {"x": 220, "y": 300, "w": 110, "h": 52, "size": 20}, mono=True, size=22, tone="success", hidden=True),
+    ]
+    steps = [
+        step("Write the value in binary: −3/8 = −0.011₂. The sign bit is 1 because the value is negative.",
+             ("v0", {"tone": "danger"})),
+        step("Normalise to the hidden-bit form 1.f: 0.011 = 1.100 × 2⁻². The significand is 1.5 and the true exponent is −2.",
+             ("bin", {"highlight": [4]}), ("norm", {"hidden": False}), ("v2", {"hidden": False})),
+        step("Encode the exponent with the bias: stored e = E + bias = −2 + 3 = 1 = 001₂. The fraction field keeps the bits after the point: 1000.",
+             ("fields", {"hidden": False})),
+        step("Pack the fields in order — sign, exponent, fraction: 1 001 1000. As a byte that is 10011000₂ = 0x98.",
+             ("word", {"hidden": False}), ("hex", {"hidden": False})),
+        step("Decode to check: 0x98 → s=1, e=001 → E=1−3=−2, f=1000 → 1.100₂ × 2⁻² = 1.5/4 = 3/8, with the sign: −3/8 = −0.375 ✓.",
+             ("word", {"tone": "success", "fill": "success"}), ("hex", {"fill": "success"})),
+    ]
+    return spec("Encoding a value field by field: −0.375 → 0x98", (640, 360), (360, 400),
+                "The value −0.375 is converted to binary, normalised, and packed into the 8-bit toy format: 1 sign bit, 3 exponent bits (bias 3), 4 fraction bits with a hidden leading 1.",
+                els, steps)
+
+
+@scene
+def range_ladder():
+    # Toy format k=3 (bias 3), f=4, hidden bit: E runs −2..3, largest 15.5, smallest normal 1/4.
+    k, f = 3, 4
+    lo, hi = fp.smallest_normal(k, f), fp.largest(k, f)
+    assert (lo, hi) == (F(1, 4), F(31, 2))
+    g_lo, g_hi = fp.ulp(lo, k, f), fp.ulp(hi, k, f)
+    assert (g_lo, g_hi) == (F(1, 64), F(1, 2))
+    rows = [("smallest normal", lo, g_lo), ("1", F(1), fp.ulp(1, k, f)), ("largest", hi, g_hi)]
+    els = [*heads("Range of the toy format: 1/4 to 15.5, gaps 1/64 to 1/2", "Range 1/4 … 15.5", 640)]
+    y0 = 90
+    for i, (name, v, g) in enumerate(rows):
+        y = y0 + i * 64
+        w = 40 + 24 * float(v)
+        els.append(text(f"nm{i}", 30, y + 24, name, {"x": 24, "y": y + 24, "size": 14}, size=16, tone="muted"))
+        els.append(box(f"bar{i}", 170, y, w, 34, "", {"x": 130, "y": y, "w": min(300, 40 + 60 * float(v)), "h": 34}, fill="subject" if i == 2 else "info", tone="ink"))
+        els.append(text(f"vl{i}", 180 + w, y + 24, frac_str(v), {"x": 140 + min(300, 40 + 60 * float(v)), "y": y + 24, "size": 15}, size=17, mono=True))
+        els.append(text(f"gp{i}", 30, y + 56, f"gap here = {frac_str(g)}", {"x": 24, "y": y + 56, "size": 14}, size=15, tone="subject", hidden=(i == 0)))
+    els.append(box("sum", 150, y0 + 3 * 64 + 10, 340, 44, "", {"x": 20, "y": y0 + 3 * 64 + 10, "w": 320, "h": 44, "size": 15}, size=16, hidden=True))
+    steps = [
+        step(f"The smallest normal value has the smallest exponent, E = −2 (field 001, bias 3), and significand 1.0000: 1 × 2⁻² = {frac_str(lo)}.",
+             ("gp0", {"hidden": False})),
+        step(f"At 1 the exponent is 0 and the gap is 2^(0−4) = {frac_str(fp.ulp(1, k, f))}: the 4 fraction bits give 16 values per binade."),
+        step(f"The largest value has the largest exponent, E = +3 (field 110), and the all-ones fraction: (2 − 2⁻⁴) × 2³ = {frac_str(hi)}. Its gap is 2^(3−4) = {frac_str(g_hi)}.",
+             ("gp2", {"hidden": False})),
+        step(f"So the same 8 bits cover {frac_str(lo)} to {frac_str(hi)} — a ratio of {frac_str(hi/lo)} — while the gap grows from {frac_str(g_lo)} to {frac_str(g_hi)}, a factor {frac_str(g_hi/g_lo)}. Range and precision trade off inside one word.",
+             ("sum", {"hidden": False, "label": f"ratio largest/smallest = {frac_str(hi/lo)}; gap ×{frac_str(g_hi/g_lo)}", "tone": "success", "fill": "success"})),
+    ]
+    return spec("The range of a toy 8-bit float: smallest to largest, and the gap at each end", (640, 330), (360, 340),
+                "Three bars on one scale: the smallest normal value, 1, and the largest value of the toy format (3 exponent bits, bias 3, 4 fraction bits, hidden bit), with the gap between neighbours at each.",
+                els, steps)
+
+
+@scene
+def base16_normalise():
+    # Normalise 0.00AB₁₆ × 16² (= 171/256) in base 16: two hex-digit shifts, exponent 2 → 0.
+    v = F(0xAB, 16 ** 4) * 16 ** 2
+    M, E = fp.normalise_fraction_form(v, base=16)
+    assert v == F(171, 256) and M == F(171, 256) and E == 0 and fp.frac_bits(M, 8) == "10101011"
+    raw = "0.00AB"
+    els = [
+        *heads("Normalising in base 16: 0.00AB₁₆ × 16²", "Base-16 normalise: 0.00AB × 16²", 640),
+        bits("sig", 92, 90, raw, 52, {"x": 30, "y": 90, "cell": 40}, labels=[""] * 6),
+        text("exp", 420, 113, "× 16²", {"x": 240, "y": 113, "size": 20}, size=22, mono=True),
+        text("val", 320, 170, "value = 171/65536 × 256 = 171/256 ≈ 0.668", {"x": 180, "y": 170, "size": 15}, anchor="middle", size=17, tone="muted"),
+        box("form", 150, 210, 340, 44, "not normalised: first hex digit is 0", {"x": 20, "y": 210, "w": 320, "h": 44, "size": 15}, size=16),
+        bits("sig2", 92, 260, "0.AB00", 52, {"x": 30, "y": 260, "cell": 40}, labels=[""] * 6, hidden=True),
+        text("exp2", 420, 283, "× 16⁰", {"x": 240, "y": 283, "size": 20}, size=22, mono=True, hidden=True),
+    ]
+    steps = [
+        step("In base 16 normalisation is about the first hex digit, not the first bit: 0.00AB starts with two zero hex digits, which waste 8 bit positions.",
+             ("sig", {"highlight": [2, 3]}), ("form", {"tone": "warning", "fill": "warning"})),
+        step("Shift the significand two hex digits (8 bits) left: 0.00AB → 0.AB00. Each hex-digit shift multiplies by 16, so the exponent drops by 2: 16² → 16⁰.",
+             ("sig2", {"hidden": False, "highlight": [2]}), ("exp2", {"hidden": False}), ("exp", {"tone": "muted"}),
+             ("form", {"label": "two hex-digit shifts: exponent 2 → 0", "tone": "info", "fill": "info"})),
+        step(f"Check exactly: 0.AB00₁₆ × 16⁰ = {frac_str(M)} = {frac_str(v)} ✓. The first hex digit is now A ≠ 0, so 1/16 ≤ M < 1: normalised. In base 16 the stored fraction may still start with up to three 0 bits (A = 1010 starts with one), which is why base-16 formats guarantee fewer bits of precision.",
+             ("sig2", {"highlight": [2]}), ("form", {"label": f"normalised: 0.AB × 16⁰, value {frac_str(v)} ✓", "tone": "success", "fill": "success"})),
+    ]
+    return spec("Base-16 normalisation: shift by hex digits, not bits", (640, 320), (360, 320),
+                "The significand 0.00AB in base 16 times 16 squared equals 171/256. The first hex digit is 0, so the value is not normalised; shifting by two hex digits fixes it and lowers the exponent by two.",
                 els, steps)
 
 
