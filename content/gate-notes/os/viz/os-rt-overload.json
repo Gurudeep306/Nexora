@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "title": "Overload (U > 1): someone must miss",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "Tasks A (period 2, 1 ms) and B (period 3, 2 ms) have U = 7/6 > 1. Compare the two schedulers on the hyperperiod H = 6.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 16,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "CPU in H",
+     "value": 0
+    },
+    {
+     "label": "demand",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "ms in one hyperperiod",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "gr",
+   "type": "gantt",
+   "x": 20,
+   "y": 160,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 6,
+   "bars": [],
+   "label": "RMS",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "xr",
+   "type": "text",
+   "x": 320.0,
+   "y": 178,
+   "text": "✗ 3",
+   "anchor": "middle",
+   "tone": "danger",
+   "weight": "bold",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "ge",
+   "type": "gantt",
+   "x": 20,
+   "y": 250,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 6,
+   "bars": [],
+   "label": "EDF",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "xe",
+   "type": "text",
+   "x": 620.0,
+   "y": 268,
+   "text": "✗ 6",
+   "anchor": "middle",
+   "tone": "danger",
+   "weight": "bold",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 330.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Set A (p 2, t 1) and B (p 3, t 2): U = 1/2 + 2/3 = 7/6 > 1. In one hyperperiod H = lcm(2, 3) = 6 the CPU can supply 6 ms.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "CPU in H",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "demand",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The demand is 3 jobs of A (3 ms) + 2 jobs of B (4 ms) = 7 ms, all due by 6. 7 > 6: no scheduler can fit it — someone must miss.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "CPU in H",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "demand",
+        "value": 7,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): A runs 0–1.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): B runs 1–2.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): A runs 2–3. At t = 3, B's first job still needs 1 ms and its deadline 3 has come: B.1 misses.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "A"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): B runs 3–4.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): A runs 4–5.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RMS (A has priority, shorter period): B runs 5–6.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "xr",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EDF (nearest deadline first): A runs 0–1.",
+   "patches": [
+    {
+     "id": "ge",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "xe",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EDF (nearest deadline first): B runs 1–3. B.1 (deadline 3) beats A.2 (deadline 4): B finishes on time at 3.",
+   "patches": [
+    {
+     "id": "ge",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "B"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "xe",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EDF (nearest deadline first): A runs 3–5.",
+   "patches": [
+    {
+     "id": "ge",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "A"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "xe",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EDF (nearest deadline first): B runs 5–6. B.2 (released 3, deadline 6) ties with A.3 (deadline 6); A.3 runs first and B.2 misses at 6.",
+   "patches": [
+    {
+     "id": "ge",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "xe",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both schedulers miss, as they must at U = 7/6. Under RMS the victim is always the lowest-priority task (here B.1 at 3); under EDF the miss can fall on any task and can cascade (here B.2 at 6).",
+   "patches": []
+  }
+ ]
+}

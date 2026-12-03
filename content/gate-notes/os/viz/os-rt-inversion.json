@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "title": "Priority inversion, with and without inheritance",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "L (low) holds a lock from t = 1 for 3 ms. H (high) arrives at 1 and needs the lock, then 2 ms of CPU. M (medium) arrives at 2 and needs 5 ms, no lock. Compare the two schedules.",
+ "elements": [
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "label": "without inheritance",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "gy",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "label": "with priority inheritance",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "L (low) starts at 0 and takes the lock at t = 1; it needs 3 ms inside it.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "H (high) arrives at 1 and immediately needs the lock — it blocks. L resumes.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "M"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "M (medium) arrives at 2, needs no lock, and has higher priority than L: it preempts L and runs 5 ms.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "M"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "L"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only at 7 does L finish and release the lock; H finally runs 8–10. H is finished at 10, blocked for 7 ms — 5 of them by the unrelated M. That is priority inversion.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "M"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "L"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With priority inheritance, from t = 1 L runs at H's priority, so M cannot preempt it: L finishes at 3.",
+   "patches": [
+    {
+     "id": "gy",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "H gets the lock at 3 and runs its 2 ms, finishing at 5. H was blocked only 2 ms — exactly the time L really needed the lock.",
+   "patches": [
+    {
+     "id": "gy",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "H"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "M runs last, 5–10.",
+   "patches": [
+    {
+     "id": "gy",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "H"
+       },
+       {
+        "from": 5,
+        "to": 10,
+        "label": "M"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: without inheritance H finishes at 10 (blocked 7 ms); with inheritance at 5 (blocked 2 ms). This bug stopped the Mars Pathfinder lander in 1997 until priority inheritance was switched on.",
+   "patches": []
+  }
+ ]
+}

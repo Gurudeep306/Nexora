@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": "Latency budget: does the deadline hold?",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A motor controller must start reacting within 40 µs of a sensor interrupt. Interrupt latency 8 µs, ISR 6 µs, context switch 4 µs. The old kernel can be stuck in non-preemptible code for 30 µs; a preemptible kernel for only 5 µs. We add up the worst case for each.",
+ "elements": [
+  {
+   "id": "go",
+   "type": "gantt",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 48,
+   "bars": [],
+   "cursor": 0,
+   "label": "old kernel (µs)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 136,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 48,
+   "bars": [],
+   "cursor": 0,
+   "label": "preemptible kernel (µs)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 130,
+   "y": 226,
+   "w": 380,
+   "h": 170,
+   "bars": [
+    {
+     "label": "old",
+     "value": 0
+    },
+    {
+     "label": "new",
+     "value": 0
+    },
+    {
+     "label": "deadline",
+     "value": 0
+    }
+   ],
+   "max": 50,
+   "label": "worst-case event latency (µs)",
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "h": 190
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Old kernel: interrupt latency 8 µs — the CPU finishes the current instruction and saves state.",
+   "patches": [
+    {
+     "id": "go",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ISR 6 µs: the handler reads the sensor and wakes the task. Running total 14 µs.",
+   "patches": [
+    {
+     "id": "go",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Conflict phase: the task is ready but a low-priority process sits in a 30 µs non-preemptible kernel call holding a needed resource. Running total 44 µs.",
+   "patches": [
+    {
+     "id": "go",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       },
+       {
+        "from": 14,
+        "to": 44,
+        "label": "con"
+       }
+      ],
+      "cursor": 44
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Context switch 4 µs. Worst-case event latency 48 µs — past the 40 µs deadline by 8 µs. The old kernel can miss it.",
+   "patches": [
+    {
+     "id": "go",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       },
+       {
+        "from": 14,
+        "to": 44,
+        "label": "con"
+       },
+       {
+        "from": 44,
+        "to": 48,
+        "label": "sw"
+       }
+      ],
+      "cursor": 48
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "old",
+        "value": 48,
+        "tone": "danger"
+       },
+       {
+        "label": "new",
+        "value": 0
+       },
+       {
+        "label": "deadline",
+        "value": 40,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Preemptible kernel: the same interrupt latency and ISR, 14 µs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel call can now be interrupted, so the conflict phase is at most 5 µs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       },
+       {
+        "from": 14,
+        "to": 19,
+        "label": "con"
+       }
+      ],
+      "cursor": 19
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Plus the 4 µs switch: event latency 23 µs, inside the 40 µs deadline with 17 µs to spare.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "int"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "ISR"
+       },
+       {
+        "from": 14,
+        "to": 19,
+        "label": "con"
+       },
+       {
+        "from": 19,
+        "to": 23,
+        "label": "sw"
+       }
+      ],
+      "cursor": 23
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "old",
+        "value": 48,
+        "tone": "danger"
+       },
+       {
+        "label": "new",
+        "value": 23,
+        "tone": "success"
+       },
+       {
+        "label": "deadline",
+        "value": 40,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 8+6+30+4 = 48 > 40 (miss); 8+6+5+4 = 23 ≤ 40 (safe). For hard real time we always plan with worst-case values, never averages.",
+   "patches": []
+  }
+ ]
+}

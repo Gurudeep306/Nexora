@@ -106,6 +106,86 @@
  ],
  "steps": [
   {
+   "caption": "Five tasks want to join an RMS system that promises every deadline. The scheduler checks each newcomer: first U ≤ 1, then the Liu–Layland bound, then the exact response-time test.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0
+       },
+       {
+        "label": "LL bound",
+        "value": 0
+       },
+       {
+        "label": "EDF limit",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "caption": "T1 (p 4, t 1) asks to join. ΣU = 0.250 ≤ 1.000, the bound for n = 1: admitted at once.",
    "patches": [
     {
@@ -571,6 +651,10 @@
      }
     }
    ]
+  },
+  {
+   "caption": "Summary: the bound alone would have turned away T3 and T4; the exact response-time test admits them, and only T5 (ΣU = 1.083 > 1) is refused. Admission control is the scheduler's right to say no.",
+   "patches": []
   }
  ]
 }

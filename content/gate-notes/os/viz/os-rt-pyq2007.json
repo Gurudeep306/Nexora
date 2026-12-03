@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "title": "GATE 2007: match the scheduler to its purpose",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "Match P, Q, R on the left with 1, 2, 3 on the right by drawing the correct arrows.",
+ "elements": [
+  {
+   "id": "nP",
+   "type": "node",
+   "cx": 85,
+   "cy": 60,
+   "r": 30,
+   "label": "P",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 75,
+    "cy": 56,
+    "r": 24
+   }
+  },
+  {
+   "id": "tP",
+   "type": "text",
+   "x": 125,
+   "y": 65,
+   "text": "gang scheduling",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 75,
+    "y": 98,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "nQ",
+   "type": "node",
+   "cx": 85,
+   "cy": 140,
+   "r": 30,
+   "label": "Q",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 75,
+    "cy": 150,
+    "r": 24
+   }
+  },
+  {
+   "id": "tQ",
+   "type": "text",
+   "x": 125,
+   "y": 145,
+   "text": "rate monotonic",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 75,
+    "y": 192,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "nR",
+   "type": "node",
+   "cx": 85,
+   "cy": 220,
+   "r": 30,
+   "label": "R",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 75,
+    "cy": 244,
+    "r": 24
+   }
+  },
+  {
+   "id": "tR",
+   "type": "text",
+   "x": 125,
+   "y": 225,
+   "text": "fair share",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 75,
+    "y": 286,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "m1",
+   "type": "node",
+   "cx": 555,
+   "cy": 60,
+   "r": 26,
+   "label": "1",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 265,
+    "cy": 56,
+    "r": 22
+   }
+  },
+  {
+   "id": "u1",
+   "type": "text",
+   "x": 470,
+   "y": 48,
+   "text": "guaranteed share",
+   "anchor": "end",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 265,
+    "y": 96,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "m2",
+   "type": "node",
+   "cx": 555,
+   "cy": 140,
+   "r": 26,
+   "label": "2",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 265,
+    "cy": 150,
+    "r": 22
+   }
+  },
+  {
+   "id": "u2",
+   "type": "text",
+   "x": 470,
+   "y": 128,
+   "text": "real-time tasks",
+   "anchor": "end",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 265,
+    "y": 190,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "m3",
+   "type": "node",
+   "cx": 555,
+   "cy": 220,
+   "r": 26,
+   "label": "3",
+   "mono": true,
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "cx": 265,
+    "cy": 244,
+    "r": 22
+   }
+  },
+  {
+   "id": "u3",
+   "type": "text",
+   "x": 470,
+   "y": 208,
+   "text": "threads of a job",
+   "anchor": "end",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 265,
+    "y": 284,
+    "anchor": "middle",
+    "size": 11
+   }
+  },
+  {
+   "id": "aP3",
+   "type": "arrow",
+   "from": "nP",
+   "to": "m3",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "aQ2",
+   "type": "arrow",
+   "from": "nQ",
+   "to": "m2",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "aR1",
+   "type": "arrow",
+   "from": "nR",
+   "to": "m1",
+   "head": "end",
+   "hidden": true
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2007 asked to match three algorithms with what they schedule. P is gang scheduling.",
+   "patches": [
+    {
+     "id": "nP",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tP",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q is rate-monotonic scheduling: fixed priorities by period, for periodic tasks with deadlines.",
+   "patches": [
+    {
+     "id": "nQ",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tQ",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R is fair-share scheduling: the CPU is shared among users or groups, not processes.",
+   "patches": [
+    {
+     "id": "nR",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tR",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On the right: 1 promises each user a guaranteed share of the CPU.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2 is real-time scheduling: deadlines that must be met.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3 is thread scheduling: the threads of one parallel job run together.",
+   "patches": [
+    {
+     "id": "m3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "u3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Gang scheduling co-schedules the threads of one program, so P → 3.",
+   "patches": [
+    {
+     "id": "aP3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rate-monotonic is the classic real-time scheduler, so Q → 2.",
+   "patches": [
+    {
+     "id": "aQ2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Fair-share guarantees each user a share, so R → 1. Matching: P-3, Q-2, R-1.",
+   "patches": [
+    {
+     "id": "aR1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: P-3, Q-2, R-1 — the 2007 answer. Read each algorithm's purpose, then match; no computation needed.",
+   "patches": []
+  }
+ ]
+}
