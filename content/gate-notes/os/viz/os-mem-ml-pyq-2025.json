@@ -1,0 +1,303 @@
+{
+ "version": 1,
+ "title": "PYQ 2025: the outer index b = 11 when inner entries are 8 bytes",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "A 2^32-byte logical space, 4096-byte pages, two-level paging, 8-byte inner entries, every table one 4096-byte page. The inner table holds 4096/8 = 512 = 2^9 entries, so 9 bits index it and b = 32 - 12 - 9 = 11. GATE 2025 answer: 11.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 20,
+   "y": 64,
+   "bits": "10101011110011010001001000110100",
+   "cell": 18.75,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cell": 9.875
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 123.125,
+   "y": 46,
+   "text": "outer b bits",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 66.3125,
+    "size": 11
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 310.625,
+   "y": 46,
+   "text": "inner 9 bits",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 165.0625,
+    "size": 11
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 507.5,
+   "y": 46,
+   "text": "offset 12",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 268.75,
+    "size": 11
+   }
+  },
+  {
+   "id": "v1",
+   "type": "box",
+   "x": 20,
+   "y": 116,
+   "w": 206.25,
+   "h": 46,
+   "label": "b = 11",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "w": 108.625
+   }
+  },
+  {
+   "id": "v2",
+   "type": "box",
+   "x": 234.25,
+   "y": 116,
+   "w": 168.75,
+   "h": 46,
+   "label": "inner = 9",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 128.625,
+    "w": 88.875
+   }
+  },
+  {
+   "id": "v3",
+   "type": "box",
+   "x": 411,
+   "y": 116,
+   "w": 225,
+   "h": 46,
+   "label": "off = 12 bits",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 225.5,
+    "w": 118.5
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 200,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The page size 4096 = 2^12 fixes the offset at 12 bits - the low 12 bits of the logical address.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ]
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "offset = 12 bits (4096-byte pages)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All pages, including page tables, are 4096 bytes, and inner entries are 8 bytes: the inner table holds 4096/8 = 512 = 2^9 entries - so the inner index is 9 bits.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "inner = 9"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "inner table: 4096/8 = 512 = 2^9 entries -> 9 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The remaining bits form the outer index: b = 32 - 12 - 9 = 11.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b = 11"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "b = 32 - 12 - 9 = 11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check the total: b + inner + offset = 11 + 9 + 12 = 32 bits - consistent.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "11 + 9 + 12 = 32 - consistent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2025 (2 marks) asks for b: the answer is 11 (NAT).",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: b = 11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: if the inner entries were 4 bytes (as in GATE 2002), the inner table would hold 1024 = 2^10 entries and the split would be the equal 10 | 10 | 12. Entry size changes the split - always recompute.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4 B entries -> 2^10 per table -> 10|10|12 (GATE 2002)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Do not assume an equal split: the question defines b as whatever bits remain after the offset and the inner index. Reading the givens beats pattern-matching to 10|10|12.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "read the question's definition of b - no equal-split assumption"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: offset 12 (page size), inner 9 (page size / entry size), outer b = 32 - 12 - 9 = 11. Three divisions, no guessing - answer 11.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "b = 11; split 11|9|12"
+     }
+    }
+   ]
+  }
+ ]
+}

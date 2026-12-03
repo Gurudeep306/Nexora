@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "title": "Inverted page table: search by (pid, vpn) over the frames",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "An inverted page table has exactly one entry per physical frame; entry f stores which (pid, vpn) lives in frame f. Translating (pid 7, vpn 43) means scanning until the match: frame 6, after 7 reads.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "one entry per physical frame",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 200.0,
+   "cellH": 27,
+   "rows": [
+    [
+     "frame",
+     "pid",
+     "vpn"
+    ],
+    [
+     "0",
+     "-",
+     "-"
+    ],
+    [
+     "1",
+     "-",
+     "-"
+    ],
+    [
+     "2",
+     "-",
+     "-"
+    ],
+    [
+     "3",
+     "7",
+     "42"
+    ],
+    [
+     "4",
+     "-",
+     "-"
+    ],
+    [
+     "5",
+     "-",
+     "-"
+    ],
+    [
+     "6",
+     "7",
+     "43"
+    ],
+    [
+     "7",
+     "-",
+     "-"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.33333333333333
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 316,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 336,
+    "size": 11
+   }
+  },
+  {
+   "id": "acc",
+   "type": "text",
+   "x": 320.0,
+   "y": 348,
+   "text": "reads: 0",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 368
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Eight frames, so the table has exactly 8 entries - no matter how large the virtual address space is or how many processes run. Entry 3 holds (pid 7, vpn 42), entry 6 holds (pid 7, vpn 43).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate (pid 7, vpn 43): scan from frame 0. Frames 0, 1, 2 are empty; frame 3 has (7, 42) - the pid matches but the vpn does not. Reads so far: 4.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "reads: 4 (frames 0-3, no match)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frames 4 and 5 are empty. Continue the scan.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "reads: 6 (frames 0-5, no match)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frame 6 holds (7, 43): match at frame 6 after 7 reads. The frame number found IS the answer - the physical address is frame 6 << 12 | offset, and the offset is never translated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "match at frame 6: PA = 6 << 12 | offset"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "reads: 7 + 1 data = 8 accesses"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: (pid 7, vpn 42) would have been found at frame 3 after only 4 reads. Same table, same process, different cost - so the access time is NOT the same for all addresses.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vpn 42: 4 reads vs vpn 43: 7 - not constant"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is exactly GATE 2022's false statement: 'access time with an inverted page table is always the same' is false for a linear scan; it becomes constant only with fully associative (parallel) hardware.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "GATE 2022: 'always the same' is FALSE without associative search"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Size: one entry per frame. A machine with 2^24 frames needs only 2^24 entries total, shared by ALL processes - no per-process tables at all. That is the inverted table's great strength.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "size = 2^(p-o) entries, shared by all processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: scan frames until (pid, vpn) matches; the index of the match is the frame number. vpn 43 cost 7 reads here, vpn 42 would cost 4 - position decides the cost.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "scan cost varies: 4 vs 7 reads"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1389,5 +1389,399 @@
       "emat"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A system has 32-bit virtual addresses, 4 KB pages and 4-byte page-table entries. Why is a single-level page table for virtual-to-physical translation not practical?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It causes a large amount of internal fragmentation"
+      },
+      {
+        "l": "B",
+        "t": "It causes a large amount of external fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "It needs a large amount of memory just to store the page table (2^20 entries x 4 B = 4 MB per process)"
+      },
+      {
+        "l": "D",
+        "t": "It makes each address translation a slow multi-step computation"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The number of entries is set by the virtual space: 2^32 / 2^12 = 2^20 entries; at 4 B each the table is 4 MB, contiguous, per process.",
+      "That is a memory cost, not a time cost: one lookup is still a single indexed read, so D is wrong.",
+      "Internal/external fragmentation concern free memory between allocations; the page table is one allocated block, so A and B are wrong."
+    ],
+    "concept": "A single-level page table is sized by the virtual address space, not by physical memory or by use.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Internal fragmentation is unused space inside allocated blocks (here: inside pages); the table's 4 MB is fully used by entries."
+      },
+      {
+        "answer": "D",
+        "why": "Translation is one indexed read (base + page number x entry size); the problem is space, not speed."
+      }
+    ],
+    "blocks": [
+      "page-table-size",
+      "table-size-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system has byte-addressable memory, 32-bit logical addresses, 2 KB pages and 4-byte page-table entries. What is the size of one process's single-level page table, in megabytes? (Answer in integer.)",
+    "answer": 8,
+    "solution": [
+      "Offset = log2(2048) = 11 bits, so the page number has 32 - 11 = 21 bits.",
+      "Entries = 2^21; table size = 2^21 x 4 B = 2^23 B = 8 MB."
+    ],
+    "concept": "Page-table size = 2^(va_bits - offset_bits) x entry size.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That uses 4 KB pages (2^20 entries x 4 B); with 2 KB pages the offset is 11 bits, not 12."
+      }
+    ],
+    "blocks": [
+      "table-size-theorem",
+      "page-table-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A computer uses 32-bit virtual and physical addresses, 4 KB pages, two-level page tables with an equal number of bits for each level, and 4-byte entries. How many page-table entries can each page table (each page of a table) contain? (Answer in integer.)",
+    "answer": 1024,
+    "solution": [
+      "Each table occupies exactly one page = 4096 bytes.",
+      "Entries per table = 4096 / 4 = 1024 (which is why each level indexes 10 bits: 10 + 10 + 12 = 32)."
+    ],
+    "concept": "Entries per table = page size / entry size; every table is one page.",
+    "common_wrong": [
+      {
+        "answer": 1000,
+        "why": "4096/4 = 1024 exactly (2^10), not a decimal 1000."
+      },
+      {
+        "answer": 4096,
+        "why": "That counts bytes, not entries; each entry is 4 bytes."
+      }
+    ],
+    "blocks": [
+      "entries-per-table",
+      "trick-entries-per-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A virtual memory system has 36-bit physical addresses, 8 KB pages and 4-byte (32-bit) page-table entries. The main memory is byte addressable. How many bits of each entry are available for protection and other information (the entry holds only the frame number and flags)? (Answer in integer.)",
+    "answer": 9,
+    "solution": [
+      "Offset = log2(8192) = 13 bits, so the frame number needs 36 - 13 = 23 bits.",
+      "Bits available = 32 - 23 = 9."
+    ],
+    "concept": "Frame number width comes from the physical address space: pa_bits - offset bits; the rest of the entry is free for flags.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That would be 36 - 12 (4 KB pages); with 8 KB pages the offset is 13 bits, leaving 32 - 23 = 9."
+      },
+      {
+        "answer": 19,
+        "why": "That is the frame number width for 32-bit physical addresses; here the physical space is 36 bits."
+      }
+    ],
+    "blocks": [
+      "pte-bits",
+      "trap-pte-physical"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which one of the following is a reason a multilevel page table is preferred over a single-level page table for virtual-to-physical translation?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It reduces the number of memory accesses needed to read or write a memory location"
+      },
+      {
+        "l": "B",
+        "t": "It reduces the amount of memory needed to store the page tables of a process, because only the parts of the address space in use get tables"
+      },
+      {
+        "l": "C",
+        "t": "It is required for the translation lookaside buffer to work"
+      },
+      {
+        "l": "D",
+        "t": "It reduces the number of page faults during page replacement"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A multilevel table allocates the outer table (one page) plus one inner table per valid outer entry, so a process using a few scattered pages pays a few pages, not 2^(v-o) entries.",
+      "It actually increases the accesses per translation on a TLB miss (k+1 instead of 2), so A is wrong.",
+      "The TLB works with any page-table structure (C wrong); page faults depend on replacement, not on table structure (D wrong)."
+    ],
+    "concept": "Multilevel tables trade extra memory reads for page-table memory proportional to use.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "On a TLB miss a k-level walk costs k+1 accesses, more than the single level's 2; the TLB is what restores speed."
+      },
+      {
+        "answer": "D",
+        "why": "Page faults are governed by the replacement algorithm and the frames available, not by how the page table is structured."
+      }
+    ],
+    "blocks": [
+      "multilevel-paging",
+      "access-count-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 32-bit system uses 4 KB pages, 4-byte entries and a two-level page table with split 10 | 10 | 12. A process touches exactly the pages with virtual page numbers 0, 1, 1024, 2048 and 3072. How many kilobytes of memory do this process's page tables occupy in total? (Answer in integer.)",
+    "answer": 20,
+    "solution": [
+      "The outer index of a VPN is VPN >> 10: 0>>10=0, 1>>10=0, 1024>>10=1, 2048>>10=2, 3072>>10=3, so the distinct outer indices are {0, 1, 2, 3} — four of them.",
+      "Tables used = 1 outer + 4 inner = 5 tables; each is one page = 4 KB.",
+      "Total = 5 x 4 KB = 20 KB."
+    ],
+    "concept": "Tables used = 1 outer + one inner table per distinct outer index among the used pages.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "That counts 5 inner tables (one per page); pages 0 and 1 share outer index 0, so they share one inner table."
+      },
+      {
+        "answer": 4096,
+        "why": "That is the single-level table size in KB (4 MB); the two-level structure only allocates the touched branches."
+      }
+    ],
+    "blocks": [
+      "tables-used-theorem",
+      "trap-all-inner-tables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system uses 42-bit virtual addresses, 4 KB pages and 8-byte page-table entries at every level of a tree-structured (multilevel) page table. What is the minimum number of levels L? (Answer in integer.)",
+    "answer": 4,
+    "solution": [
+      "Page-number bits = 42 - 12 = 30.",
+      "Entries per table = 4096 / 8 = 512 = 2^9, so each level consumes 9 bits.",
+      "L = ceil(30 / 9) = ceil(3.33) = 4."
+    ],
+    "concept": "Minimum levels = ceil((va_bits - offset_bits) / log2(page_size / entry_size)).",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "3 levels cover only 27 page-number bits; 30 bits need a 4th level (round up, not down)."
+      }
+    ],
+    "blocks": [
+      "levels-needed",
+      "trick-levels-needed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A three-level page table translates a 39-bit virtual address with split 9 | 9 | 9 | 12. The page size is 4 KB and every page-table entry is 8 bytes. A process uses 512 MB of virtual memory (assume the used pages are contiguous, which gives the minimum). What is the minimum total memory used by the process's page tables across all levels, in KB? (Answer in integer.)",
+    "answer": 1032,
+    "solution": [
+      "Used pages = 512 MB / 4 KB = 2^29 / 2^12 = 2^17 pages.",
+      "Level-3 tables = 2^17 / 2^9 = 2^8 = 256; level-2 tables = ceil(256 / 512) = 1; level-1 table = 1.",
+      "Total = (256 + 1 + 1) x 4 KB = 258 x 4 KB = 1032 KB."
+    ],
+    "concept": "Per-level table counts divide the used pages by the entries per table, rounding up; the outer level is always one table.",
+    "common_wrong": [
+      {
+        "answer": 1028,
+        "why": "That is the 2 GB process's answer (1 + 2 + 1024 tables); with 512 MB the level-3 count is 256, not 1024."
+      },
+      {
+        "answer": 1024,
+        "why": "That counts only the level-3 tables and forgets the level-2 and level-1 tables."
+      }
+    ],
+    "blocks": [
+      "tables-used-theorem",
+      "ex-3level-gate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q09",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following statements about hashed page tables are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The size of the table is proportional to the number of pages actually mapped, not to the size of the virtual address space"
+      },
+      {
+        "l": "B",
+        "t": "Two distinct virtual page numbers that hash to the same bucket always take the same number of table reads to translate"
+      },
+      {
+        "l": "C",
+        "t": "Each entry stores the virtual page number and the process id along with the frame number"
+      },
+      {
+        "l": "D",
+        "t": "The hash function is computed on the physical frame number"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The bucket count is chosen around the number of mapped pages (often near the number of frames), so the table tracks use, not the address space: A is true.",
+      "Entries store (vpn, pid, frame) because several entries share a bucket and the vpn/pid must be compared: C is true.",
+      "Colliding entries form a chain walked in order, so the read count depends on the match's position in the chain: B is false.",
+      "The hash is computed on the virtual page number (that is the key being looked up), never on a frame number: D is false."
+    ],
+    "concept": "Hashed page tables: size tracks mapped pages; entries carry (vpn, pid, frame); cost varies with chain position.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "B is false: two VPNs in the same bucket are at different chain positions, so one may need more reads than the other."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "D is false: the hash input is the virtual page number, the lookup key; frame numbers are the output."
+      }
+    ],
+    "blocks": [
+      "hashed-page-table",
+      "ex-hashed-medium"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A machine has 16 GB of physical memory and 4 KB frames, and uses one system-wide inverted page table. How many entries does the inverted page table have? (Answer in integer.)",
+    "answer": 4194304,
+    "solution": [
+      "Number of frames = 16 GB / 4 KB = 2^34 / 2^12 = 2^22.",
+      "An inverted page table has exactly one entry per physical frame, shared by all processes: 2^22 = 4194304 entries."
+    ],
+    "concept": "An inverted page table has one entry per physical frame, independent of the virtual address space and the process count.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "That divides 16 MB by 4 KB; the memory is 16 GB = 2^34 bytes, giving 2^22 frames."
+      }
+    ],
+    "blocks": [
+      "inverted-page-table",
+      "ex-inverted-easy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses two-level page tables. The TLB has a hit ratio of 0.9, a TLB access takes 10 ns and a memory access takes 100 ns. What is the effective memory access time, in nanoseconds? (Answer in integer.)",
+    "answer": 130,
+    "solution": [
+      "On a TLB hit: TLB access + one memory access for the data = 10 + 100 = 110 ns.",
+      "On a miss: TLB access + two page-table reads + the data read = 10 + 3 x 100 = 310 ns.",
+      "EMAT = 0.9 x 110 + 0.1 x 310 = 99 + 31 = 130 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + (k+1) t_m); a k-level walk costs k+1 memory accesses on a miss.",
+    "common_wrong": [
+      {
+        "answer": 120,
+        "why": "That uses 2 memory accesses on a miss (single-level); with two levels the miss costs 3 accesses, giving 130 ns."
+      }
+    ],
+    "blocks": [
+      "emat-derivation",
+      "access-count-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A processor has 40-bit physical addresses and 32-bit virtual addresses, with 4 KB frames and 4-byte page-table entries. It uses a three-level page table where the virtual address splits as 10 | 9 | 9 | 12 (level-1 index, level-2 index, level-3 index, offset). The number of bits required in a level-1, level-2 and level-3 entry for addressing the next-level page table (or the page frame) are respectively:",
+    "options": [
+      {
+        "l": "A",
+        "t": "28, 28, 28"
+      },
+      {
+        "l": "B",
+        "t": "29, 29, 28"
+      },
+      {
+        "l": "C",
+        "t": "28, 29, 29"
+      },
+      {
+        "l": "D",
+        "t": "29, 28, 28"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A level-2 or level-3 table has 2^9 = 512 entries x 4 B = 2 KB, so its base is 2 KB-aligned and needs 40 - 11 = 29 bits in the parent entry.",
+      "A level-1 entry points at a 2 KB level-2 table (29 bits); a level-2 entry points at a 2 KB level-3 table (29 bits); a level-3 entry points at a 4 KB frame and needs the 40 - 12 = 28-bit frame number.",
+      "So the answer is 29, 29, 28."
+    ],
+    "concept": "A next-level table of s bytes needs pa_bits - log2(s) address bits; a frame needs pa_bits - offset bits.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That assumes every table is page-aligned (4 KB); the 2 KB level-2/3 tables are only 2 KB-aligned, so their base needs one more bit (29)."
+      }
+    ],
+    "blocks": [
+      "alignment-bits",
+      "ex-3level-medium"
+    ],
+    "source": "nexora"
   }
 ]

@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "A two-level page table walk: two table reads plus the data read",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Translating 0x00401ABC: the MMU reads the outer entry, then the inner entry, then the data - three memory accesses when the TLB misses.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 20,
+   "y": 48,
+   "bits": "00000000010000000001101010111100",
+   "cell": 18.75,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cell": 9.875
+   }
+  },
+  {
+   "id": "l1",
+   "type": "box",
+   "x": 20,
+   "y": 108,
+   "w": 270,
+   "h": 54,
+   "label": "L1 table (frame 100)",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "w": 148
+   }
+  },
+  {
+   "id": "e1",
+   "type": "box",
+   "x": 350,
+   "y": 108,
+   "w": 270,
+   "h": 54,
+   "label": "L1[1] -> L2",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "w": 148
+   }
+  },
+  {
+   "id": "l2",
+   "type": "box",
+   "x": 20,
+   "y": 214,
+   "w": 270,
+   "h": 54,
+   "label": "L2 table (frame 200)",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "w": 148
+   }
+  },
+  {
+   "id": "e2",
+   "type": "box",
+   "x": 350,
+   "y": 214,
+   "w": 270,
+   "h": 54,
+   "label": "L2[1] -> frame",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "w": 148
+   }
+  },
+  {
+   "id": "pa",
+   "type": "bits",
+   "x": 20,
+   "y": 322,
+   "bits": "00000000011100101101101010111100",
+   "cell": 18.75,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cell": 9.875
+   }
+  },
+  {
+   "id": "pat",
+   "type": "text",
+   "x": 320.0,
+   "y": 306,
+   "text": "physical address 0x0072DABC: frame bits | offset",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "acc",
+   "type": "text",
+   "x": 320.0,
+   "y": 396,
+   "text": "memory accesses: 0",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "va",
+   "to": "l1",
+   "tone": "info",
+   "label": "index L1"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "l1",
+   "to": "e1",
+   "tone": "muted"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "e1",
+   "to": "l2",
+   "tone": "info",
+   "label": "base + L2 index"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "l2",
+   "to": "e2",
+   "tone": "muted"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "e2",
+   "to": "pa",
+   "tone": "info"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The MMU splits 0x00401ABC into L1 = 1, L2 = 1, offset = 0xABC. The page-table base register (PTBR) points at the outer table in frame 100, and the first memory read fetches entry L1[1].",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "L1 table, read idx 1"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 1 (L1 entry)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L1[1] holds the base of the inner table: frame 200. That was the first of the two table reads.",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "L1[1] -> L2 frame 200"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "L1 table (frame 100)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the MMU reads L2[1] from the inner table in frame 200 - the second memory read.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "L2 table, read idx 1"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 2 (L1 + L2 entries)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L2[1] = frame 1837: the inner entry gives the frame number of the data page.",
+   "patches": [
+    {
+     "id": "e2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "L2[1] -> frame 1837"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "L2 table (frame 200)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The offset 0xABC is copied unchanged. The physical address is the frame number concatenated with the offset: 0x72D << 12 | 0xABC = 0x0072DABC.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ]
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 20 highlighted bits of the physical address are the frame number 1837; the low 12 bits are the same offset 0xABC from the virtual address. Nothing in the offset was translated.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU now reads the data word at 0x0072DABC - the third memory access. On a TLB miss, a two-level translation costs exactly 3 memory accesses.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 3 (L1 + L2 + data)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General rule: a k-level walk reads one entry per level plus the data, so k+1 accesses on a TLB miss (here k = 2, so 3). A single-level table needs 2. The TLB exists to skip the table reads.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "k levels -> k+1 accesses on a miss"
+     }
+    }
+   ]
+  }
+ ]
+}

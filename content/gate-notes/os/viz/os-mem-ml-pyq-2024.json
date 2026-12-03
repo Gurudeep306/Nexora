@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "title": "PYQ 2024: 2000 unique pages - minimum 3 tables, maximum 1025",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "A 10|10|12 two-level scheme, 2000 unique pages, inner tables allocated only when they have a valid entry. Packed tightly the pages need 2 inner tables (X = 3 total); scattered one-per-table they need 1024 (Y = 1025). X + Y = 1028 - the GATE 2024 answer.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 52,
+   "cellW": 200.0,
+   "cellH": 30,
+   "rows": [
+    [
+     "case",
+     "inner",
+     "total"
+    ],
+    [
+     "min packed",
+     "ceil = 2",
+     "X = 3"
+    ],
+    [
+     "max scatter",
+     "cap = 1024",
+     "Y = 1025"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.33333333333333
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 190,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "min X",
+     "value": 0
+    }
+   ],
+   "max": 1025,
+   "unit": " tables",
+   "label": "total page tables of the process",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 176,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 216,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each inner table holds 4 KB / 4 B = 1024 entries, so it covers 1024 pages. The outer table is one page with 1024 entries and always exists.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inner table covers 1024 pages; outer always 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Minimum: pack the 2000 pages as tightly as possible - ceil(2000/1024) = 2 inner tables suffice. Total X = 1 outer + 2 = 3 tables.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "min X",
+        "value": 3,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "X = 1 + ceil(2000/1024) = 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Maximum: spread the pages so each inner table has just one valid entry. You would like 2000 inner tables, but the outer table has only 1024 entries, so at most 1024 inner tables can exist: min(2000, 1024) = 1024.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cap: outer has only 1024 entries -> max 1024 inner"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total Y = 1 outer + 1024 inner = 1025 tables.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "min X",
+        "value": 3,
+        "tone": "success"
+       },
+       {
+        "label": "max Y",
+        "value": 1025,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Y = 1 + 1024 = 1025"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2024 asks for X + Y = 3 + 1025 = 1028. Answer: 1028 (NAT).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "X + Y = 3 + 1025 = 1028 -> answer 1028"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The trap: answering 1 + 2000 = 2001 ignores that the outer table caps the number of inner tables at 1024. The outer table is one page, so it has exactly 1024 entries.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap: 1 + 2000 forgets the outer cap of 1024"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory check: X tables use 3 x 4 KB = 12 KB; Y tables use 1025 x 4 KB = 4100 KB. Both far below the 4 MB single-level table - the scheme wins either way.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3 x 4 KB = 12 KB vs 1025 x 4 KB = 4100 KB vs 4096 KB single"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: minimum 3 tables (packed), maximum 1025 (one page per inner table, capped by the 1024 outer entries), X + Y = 1028. Count distinct outer indices - never assume all inner tables exist.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: X+Y = 1028"
+     }
+    }
+   ]
+  }
+ ]
+}
