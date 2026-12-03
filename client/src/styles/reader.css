@@ -1496,3 +1496,32 @@
     border-left: 1px solid var(--ed-line, var(--color-border));
   }
 }
+
+/* ═══ Questions inside a lesson (2026-12) ════════════════════════════════════
+   A past or practice question in the reader reads at the lesson's own size
+   and face, not the smaller display face of the practice page; its tables
+   take the width they need, not the whole card. */
+.nr-main .qc .qc-text,
+.nr-main .qc .qc-text .md {
+  font-family: var(--read-font, var(--kit-read, var(--font-body)));
+  font-size: calc(var(--read-size, 1.2rem) * 0.92);
+  line-height: 1.6;
+}
+.nr-main .qc .qc-text .md table {
+  font-size: 0.9em;
+}
+.nr-main .qc .qc-text .md-table-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 0.75rem 1rem;
+}
+.nr-main .qc .qc-text .md-table-wrap table {
+  width: auto;
+  min-width: 16rem;
+}
+.nr-main .qc .qc-option {
+  font-size: calc(var(--read-size, 1.2rem) * 0.88);
+}
+.nr-main .qc .qc-option :is(.md, p) {
+  font-family: var(--read-font, var(--kit-read, var(--font-body)));
+}
