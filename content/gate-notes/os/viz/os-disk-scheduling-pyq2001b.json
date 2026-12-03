@@ -1,0 +1,525 @@
+{
+ "version": 1,
+ "title": "PYQ 2001-b-56: capacity and transfer rate",
+ "width": 640,
+ "height": 516,
+ "narrow": {
+  "width": 340,
+  "height": 516,
+  "below": 560
+ },
+ "intro": "Total capacity of a 20-surface, 1000-track, 16-sector, 1 KiB-sector disk, and its data transfer rate at 3000 rpm.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 44,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "given",
+     "value"
+    ],
+    [
+     "surfaces",
+     "20"
+    ],
+    [
+     "tracks per surface",
+     "1000"
+    ],
+    [
+     "sectors per track",
+     "16"
+    ],
+    [
+     "data per sector",
+     "1 KB"
+    ],
+    [
+     "rotation",
+     "3000 rpm"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 236,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 254,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 494,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2001-b-56: 20 surfaces, 1000 tracks per surface, 16 sectors of 1 KB, 3000 rpm. Find the total capacity.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "20,000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "20 surfaces × 1000 tracks = 20,000 tracks in the pack.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "320,000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each track has 16 sectors, so the disk holds 320,000 sectors.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "320,000 KiB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 1 KiB per sector the capacity is 320,000 KiB.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ],
+       [
+        "× 1024 bytes",
+        "327,680,000 B"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "327,680,000 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In bytes that is 320,000 × 1024 = 327,680,000 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ],
+       [
+        "× 1024 bytes",
+        "327,680,000 B"
+       ],
+       [
+        "rev/s = 3000 ÷ 60",
+        "50 rev/s"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "312.5 MiB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is 312.5 MiB — GATE's option '320000 KB (≈ 312.5 MB)'.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ],
+       [
+        "× 1024 bytes",
+        "327,680,000 B"
+       ],
+       [
+        "rev/s = 3000 ÷ 60",
+        "50 rev/s"
+       ],
+       [
+        "per revolution",
+        "16 KiB"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "50 rev/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3000 rpm is 50 revolutions per second.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ],
+       [
+        "× 1024 bytes",
+        "327,680,000 B"
+       ],
+       [
+        "rev/s = 3000 ÷ 60",
+        "50 rev/s"
+       ],
+       [
+        "per revolution",
+        "16 KiB"
+       ],
+       [
+        "16 KiB × 50",
+        "800 KiB/s"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "800 KiB/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One revolution brings one track — 16 KiB — past the head, so the transfer rate is 16 × 50 = 800 KiB/s (819,200 B/s).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "tracks = 20 × 1000",
+        "20,000"
+       ],
+       [
+        "20,000 × 16",
+        "320,000"
+       ],
+       [
+        "320,000 KiB",
+        "312.5 MiB"
+       ],
+       [
+        "× 1024 bytes",
+        "327,680,000 B"
+       ],
+       [
+        "rev/s = 3000 ÷ 60",
+        "50 rev/s"
+       ],
+       [
+        "per revolution",
+        "16 KiB"
+       ],
+       [
+        "16 KiB × 50",
+        "800 KiB/s"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "= 819,200 B/s"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "= 819,200 B/s",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

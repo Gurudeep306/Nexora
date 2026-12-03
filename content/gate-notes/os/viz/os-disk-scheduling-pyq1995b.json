@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "title": "PYQ 1995-b-62: capacity and effective transfer rate",
+ "width": 640,
+ "height": 542,
+ "narrow": {
+  "width": 340,
+  "height": 542,
+  "below": 560
+ },
+ "intro": "Compute the unformatted and formatted capacity of the disk, then the effective data transfer rate at 3600 rpm (bytes of user data per second).",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 44,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "given",
+     "value"
+    ],
+    [
+     "surfaces",
+     "8"
+    ],
+    [
+     "outer/inner diam",
+     "12/4 cm"
+    ],
+    [
+     "inter-track",
+     "0.1 mm"
+    ],
+    [
+     "sectors per track",
+     "20"
+    ],
+    [
+     "sector/overhead",
+     "4000/96 B"
+    ],
+    [
+     "rotation (b)",
+     "3600 rpm"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 262,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 280,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 520,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1995-b-62: 8 surfaces, 12 cm outer and 4 cm inner diameter, 0.1 mm between tracks, 20 sectors of 4000 B with 96 B formatting overhead per sector.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "40 mm"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The usable radial span is (12 − 4) ÷ 2 = 4 cm = 40 mm.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "400 tracks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 0.1 mm per track that gives 40 ÷ 0.1 = 400 tracks per surface.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "256,000,000 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Unformatted capacity: 8 surfaces × 400 tracks × 20 sectors × 4000 B = 256,000,000 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ],
+       [
+        "4000 − 96",
+        "3904 B"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3904 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Formatting takes 96 bytes of every 4000-byte sector, leaving 3904 usable bytes per sector.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ],
+       [
+        "4000 − 96",
+        "3904 B"
+       ],
+       [
+        "formatted cap.",
+        "249,856,000 B"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "249,856,000 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Formatted capacity: 8 × 400 × 20 × 3904 = 249,856,000 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ],
+       [
+        "4000 − 96",
+        "3904 B"
+       ],
+       [
+        "formatted cap.",
+        "249,856,000 B"
+       ],
+       [
+        "rev/s = 3600 ÷ 60",
+        "60 rev/s"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "60 rev/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 3600 rpm the disk makes 60 revolutions per second.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ],
+       [
+        "4000 − 96",
+        "3904 B"
+       ],
+       [
+        "formatted cap.",
+        "249,856,000 B"
+       ],
+       [
+        "rev/s = 3600 ÷ 60",
+        "60 rev/s"
+       ],
+       [
+        "20·3904·60",
+        "4,684,800 B/s"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4,684,800 B/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each revolution delivers one formatted track: 20 × 3904 = 78,080 bytes, so the effective transfer rate is 78,080 × 60 = 4,684,800 bytes/s.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "(12−4)/2 = 40 mm",
+        "40 mm"
+       ],
+       [
+        "tracks = 40 ÷ 0.1",
+        "400"
+       ],
+       [
+        "8·400·20·4000",
+        "256,000,000 B"
+       ],
+       [
+        "4000 − 96",
+        "3904 B"
+       ],
+       [
+        "formatted cap.",
+        "249,856,000 B"
+       ],
+       [
+        "rev/s = 3600 ÷ 60",
+        "60 rev/s"
+       ],
+       [
+        "20·3904·60",
+        "4,684,800 B/s"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rate = 78,080 × 60"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rate = 78,080 × 60",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

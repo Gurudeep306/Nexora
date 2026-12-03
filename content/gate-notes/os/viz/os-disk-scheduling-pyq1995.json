@@ -1,0 +1,497 @@
+{
+ "version": 1,
+ "title": "PYQ 1995-b-68: FCFS vs SSTF head movement",
+ "width": 640,
+ "height": 412,
+ "narrow": {
+  "width": 340,
+  "height": 412,
+  "below": 560
+ },
+ "intro": "Head at track 55, FIFO queue 10, 70, 75, 23, 65 on a 100-track disk: total head movement under FCFS and under SSTF.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 44,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "given",
+     "value"
+    ],
+    [
+     "head",
+     "55"
+    ],
+    [
+     "queue (FIFO)",
+     "10,70,75,23,65"
+    ],
+    [
+     "disk",
+     "0–99"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 184,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 202,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 390,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1995-b-68: head at 55, queue 10, 70, 75, 23, 65. Compare FCFS and SSTF by total head movement.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "204"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS serves in arrival order: 55 → 10 → 70 → 75 → 23 → 65.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "204 tracks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS distances: |55−10| + |10−70| + |70−75| + |75−23| + |23−65| = 45 + 60 + 5 + 52 + 42 = 204 tracks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "65,70,75,23,10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF always takes the nearest: from 55 the nearest is 65, then 70, then 75, then 23, then 10.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ],
+       [
+        "SSTF: 10+5+5+52+13",
+        "85"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "85"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF distances: 10 + 5 + 5 + 52 + 13.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ],
+       [
+        "SSTF: 10+5+5+52+13",
+        "85"
+       ],
+       [
+        "answer: SSTF less",
+        "204 vs 85"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "85 tracks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF total = 85 tracks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ],
+       [
+        "SSTF: 10+5+5+52+13",
+        "85"
+       ],
+       [
+        "answer: SSTF less",
+        "204 vs 85"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 85 < 204"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF (85) needs far less movement than FCFS (204) — that is why real disks use seek-minimising policies.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ],
+       [
+        "SSTF: 10+5+5+52+13",
+        "85"
+       ],
+       [
+        "answer: SSTF less",
+        "204 vs 85"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total = Σ|Δ|"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Method for any such question: write the arm path, sum |Δ| between consecutive positions. Never average the request distances.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "FCFS path 55→10→…→65",
+        "204 tracks"
+       ],
+       [
+        "FCFS: 45+60+5+52+42",
+        "204"
+       ],
+       [
+        "SSTF: 65,70,75,23,10",
+        "85 tracks"
+       ],
+       [
+        "SSTF: 10+5+5+52+13",
+        "85"
+       ],
+       [
+        "answer: SSTF less",
+        "204 vs 85"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: SSTF"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: SSTF",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

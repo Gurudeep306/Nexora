@@ -1,0 +1,497 @@
+{
+ "version": 1,
+ "title": "PYQ 1993: average latency and transfer rate",
+ "width": 640,
+ "height": 412,
+ "narrow": {
+  "width": 340,
+  "height": 412,
+  "below": 560
+ },
+ "intro": "Given 2400 rpm and 62,500 bits per track, compute the average rotational latency P in ms and the data transfer rate Q in bits/s.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 44,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "given",
+     "value"
+    ],
+    [
+     "tracks per surface",
+     "200"
+    ],
+    [
+     "rotation speed",
+     "2400 rpm"
+    ],
+    [
+     "track capacity",
+     "62,500 bits"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 184,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 202,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 390,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1993: a disk spins at 2400 rpm with 62,500 bits per track. Find the average latency P and the transfer rate Q.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "40 rev/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2400 rpm is 2400 ÷ 60 = 40 revolutions per second.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "25 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One revolution takes 60,000 ÷ 2400 = 25 ms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P = 12.5 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On average the wanted sector is half a revolution away, so P = 25 ÷ 2 = 12.5 ms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ],
+       [
+        "62,500 × 40",
+        "2.5e6 bits/s"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Q = 2.5e6 bits/s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every revolution brings the whole track past the head: 62,500 bits × 40 rev/s = 2,500,000 bits/s.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ],
+       [
+        "62,500 × 40",
+        "2.5e6 bits/s"
+       ],
+       [
+        "answer P, Q",
+        "12.5 ms, 2.5e6"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P = 12.5, Q = 2.5e6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So Q = 2.5 × 10⁶ bits/s — the transfer rate depends only on the track capacity and the rotation speed.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ],
+       [
+        "62,500 × 40",
+        "2.5e6 bits/s"
+       ],
+       [
+        "answer P, Q",
+        "12.5 ms, 2.5e6"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rev=60000/rpm"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P = 12.5 ms, Q = 2.5 × 10⁶ bits/s: latency is half a revolution, rate is track bits × revolutions per second.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ],
+       [
+        "62,500 × 40",
+        "2.5e6 bits/s"
+       ],
+       [
+        "answer P, Q",
+        "12.5 ms, 2.5e6"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "lat = rev/2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note the pattern for every GATE disk-timing question: revolution time = 60,000/rpm ms; average latency = half of it; transfer rate = track capacity × rpm/60.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "2400 ÷ 60",
+        "40 rev/s"
+       ],
+       [
+        "60,000 ÷ 2400",
+        "25 ms"
+       ],
+       [
+        "P = half rev",
+        "12.5 ms"
+       ],
+       [
+        "62,500 × 40",
+        "2.5e6 bits/s"
+       ],
+       [
+        "answer P, Q",
+        "12.5 ms, 2.5e6"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rate = track × rpm/60"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rate = track × rpm/60",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
