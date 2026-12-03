@@ -23,7 +23,7 @@ PRACTICE = CONTENT / "03-synchronisation" / "practice.json"
 ROOT = CONTENT.parents[2]
 BANK = json.loads((ROOT / "src" / "gate" / "questions.json").read_text())["questions"]
 BY_ID = {q["id"]: q for q in BANK}
-P = {q["id"]: q for q in json.loads(PRACTICE.read_text())}
+P = {q["id"]: q for q in json.loads(PRACTICE.read_text()) if q["id"].startswith("nx-os-03-01-")}  # the chapter file holds every lesson's questions
 text = LESSON.read_text()
 
 

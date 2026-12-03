@@ -262,7 +262,7 @@ st = {"R_requested": {}, "proceed": {}, "busy": True}
 assert release_R(1, st) is None and not st["busy"]
 
 # ── 3. Practice answers ─────────────────────────────────────────────────────
-P = {q["id"]: q for q in json.loads((CONTENT / "03-synchronisation" / "practice.json").read_text())}
+P = {q["id"]: q for q in json.loads((CONTENT / "03-synchronisation" / "practice.json").read_text()) if q["id"].startswith("nx-os-03-03-")}  # the chapter file holds every lesson's questions
 for q in P.values():
     for blk in q["blocks"]:
         assert f"#{blk} " in LESSON or f"#{blk}}}" in LESSON, (q["id"], blk)

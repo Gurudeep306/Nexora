@@ -429,7 +429,10 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
               <span className="nr-toc-bar" aria-hidden="true">
                 <span style={{ transform: `scaleX(${pct / 100})` }} />
               </span>
-              <span>{Math.round(pct)}% read</span>
+              <span>
+                {Math.round(pct)}% read
+                {pct > 0 && pct < 98 && lesson.est_minutes > 0 && <> · {fmtMinutes(Math.max(1, Math.round(lesson.est_minutes * (1 - pct / 100))))} left</>}
+              </span>
             </div>
             {pyqCount > 0 && (
               <a href="#lesson-pyqs" className="nr-toc-link" onClick={(e) => {

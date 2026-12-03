@@ -20,7 +20,7 @@ import _viz_ch4_l02 as viz  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 LESSON = (ROOT / "content/gate-notes/os/04-deadlock/02-bankers-algorithm.md").read_text()
-PRACTICE = json.loads((ROOT / "content/gate-notes/os/04-deadlock/practice.json").read_text())
+PRACTICE = [q for q in json.loads((ROOT / "content/gate-notes/os/04-deadlock/practice.json").read_text()) if q["id"].startswith("nx-os-04-02-")]  # the chapter file holds every lesson's questions
 
 RE = viz.RE
 UN = viz.UN
