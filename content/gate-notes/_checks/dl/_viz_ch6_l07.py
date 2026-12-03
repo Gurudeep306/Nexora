@@ -139,7 +139,7 @@ def sequence_detector(L):
     if s.wd:
         geo = {(0, 0): dict(side="top", lx=150, ly=102), (0, 1): dict(curve=0, lx=245, ly=156),
                (1, 1): dict(side="top", lx=340, ly=102), (1, 0): dict(curve=-0.3, lx=435, ly=136),
-               (2, 1): dict(curve=-0.3, lx=435, ly=206), (2, 0): dict(curve=-0.6, lx=340, ly=258)}
+               (2, 1): dict(curve=-0.3, lx=435, ly=226), (2, 0): dict(curve=-0.6, lx=340, ly=258)}
     else:
         geo = {(0, 0): dict(side="top", lx=80, ly=66), (0, 1): dict(curve=0, lx=180, ly=114),
                (1, 1): dict(side="top", lx=280, ly=66), (1, 0): dict(curve=0.3, lx=194, ly=180),

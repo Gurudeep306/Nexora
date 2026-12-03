@@ -174,11 +174,13 @@ def gate_symbols():
         for j in range(n_in):
             lab = "AB"[j]
             els.append(wire(f"w{k}{j}", [x0 + 14, p[j][1]], p[j], {"points": wire_pts([nx0 + 14, np_[j][1]], np_[j])}))
-            els.append(text(f"l{k}{j}", x0 + 6, p[j][1], lab, {"x": nx0 + 6, "y": np_[j][1]}, anchor="middle", size=13, weight="bold"))
+            # Two inputs sit 14 units apart: nudge their letters apart so they never touch.
+            dy = 0 if n_in == 1 else (-3 if j == 0 else 3)
+            els.append(text(f"l{k}{j}", x0 + 6, p[j][1] + dy, lab, {"x": nx0 + 6, "y": np_[j][1] + dy}, anchor="middle", size=13, weight="bold"))
         els.append(wire(f"o{k}", o, [o[0] + 18, o[1]], {"points": [no, [no[0] + 18, no[1]]]}))
         els.append(text(f"v{k}", o[0] + 30, o[1], "", {"x": no[0] + 30, "y": no[1]}, anchor="middle", size=17, weight="bold", mono=True))
         els.append(text(f"n{k}", gx + gw / 2, gy + gh + 16, name, {"x": ngx + gw / 2, "y": ngy + gh + 16}, anchor="middle", size=14, weight="bold"))
-        els.append(bits(f"t{k}", x0 + 30, y0 + 92, "    ", 22, {"x": nx0 + 30, "y": ny0 + 92}, labels=["00", "01", "10", "11"]))
+        els.append(bits(f"t{k}", x0 + 30, y0 + 100, "    ", 22, {"x": nx0 + 30, "y": ny0 + 100}, labels=["00", "01", "10", "11"]))
     steps = []
     for r, (a, b) in enumerate(rows):
         pat = [("row", {"text": f"A = {a}, B = {b}  (row {r})"})]
@@ -193,7 +195,7 @@ def gate_symbols():
     fin = [(f"t{k}", {"highlight": []}) for k in range(7)]
     steps.append(step("Each gate's four outputs, read top to bottom, are its truth table: NOT 1100 (it reads only A), AND 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001.",
                       *fin, ("row", {"text": "rows 00, 01, 10, 11"})))
-    return spec("The seven logic gates with their truth tables filling row by row", (W, 380), (NW, 680),
+    return spec("The seven logic gates with their truth tables filling row by row", (W, 388), (NW, 688),
                 "NOT, AND, OR, NAND, NOR, XOR and XNOR, each fed by the inputs A and B (NOT reads only A). The strip under each gate will hold its output for rows 00, 01, 10 and 11.",
                 els, steps)
 
