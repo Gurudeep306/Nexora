@@ -196,6 +196,17 @@
  ],
  "steps": [
   {
+   "caption": "The model: each thread alternates 2 cycles of compute with 6 cycles stalled on memory. One thread alone leaves the core idle during every stall.",
+   "patches": [
+    {
+     "id": "core",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
    "caption": "One thread: it computes 2 cycles, then the core sits idle for 6 cycles while the cache miss is served. The core computes only 2 of every 8 cycles: 25 %.",
    "patches": [
     {
@@ -502,7 +513,7 @@
    ]
   },
   {
-   "caption": "Four hardware threads: by the time T3 stalls, T0's memory access has completed, so the core never idles: 100 %. This is why chips run 2 (or more) threads per core.",
+   "caption": "Four hardware threads: by the time the last thread stalls, the first one's memory access has completed, so the core never idles: 100 %. This is why chips run 2 (or more) threads per core.",
    "patches": [
     {
      "id": "core",
@@ -737,6 +748,10 @@
    ]
   },
   {
+   "caption": "A fifth thread would add nothing: utilisation is already 100 % with 4, because (c + s)/c = 8/2 = 4 threads exactly cover the stall. Extra threads only fight over the cache.",
+   "patches": []
+  },
+  {
    "caption": "A real core pays for each switch (here 1 cycle to swap thread state, orange). With 4 threads the core now computes 2 of every 3 cycles, about 66.7 %. Fine-grained designs switch every cycle with no such cost; coarse-grained ones switch only on a long stall.",
    "patches": [
     {
@@ -955,6 +970,10 @@
      }
     }
    ]
+  },
+  {
+   "caption": "The long-run utilisation is U = min(k·2/(2+6+w), 2/(2+w)): enough threads cover the stall, but every switch costs w cycles, so the core can never pass 2/(2+w).",
+   "patches": []
   }
  ]
 }

@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "title": "One lock, many CPUs",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "A single shared ready queue is protected by one lock. Each of the m CPUs takes that lock for 2 µs every 100 µs on average. The lock is held for the SUM of those times.",
+ "elements": [
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "one shared queue needs one lock; each CPU holds it 2 µs every 100 µs",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 110,
+   "cellH": 28,
+   "rows": [
+    [
+     "CPUs m",
+     "lock held"
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "8",
+     ""
+    ],
+    [
+     "16",
+     ""
+    ],
+    [
+     "32",
+     ""
+    ],
+    [
+     "64",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 90
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 270,
+   "y": 56,
+   "w": 350,
+   "h": 240,
+   "bars": [
+    {
+     "label": "m=4",
+     "value": 0
+    },
+    {
+     "label": "m=8",
+     "value": 0
+    },
+    {
+     "label": "m=16",
+     "value": 0
+    },
+    {
+     "label": "m=32",
+     "value": 0
+    },
+    {
+     "label": "m=64",
+     "value": 0
+    }
+   ],
+   "max": 140,
+   "unit": "%",
+   "label": "share of time the lock is held",
+   "narrow": {
+    "x": 10,
+    "y": 250,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Only one CPU can hold the run-queue lock at a time, so the held fractions of all CPUs ADD UP: lock held = m × 2/100. The table and chart fill in as m grows.",
+   "patches": []
+  },
+  {
+   "caption": "m = 4: the lock is held 4 × 2/100 = 8 % of the time. Fine.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs m",
+        "lock held"
+       ],
+       [
+        "4",
+        "8 %"
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "16",
+        ""
+       ],
+       [
+        "32",
+        ""
+       ],
+       [
+        "64",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=4",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "m=8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=16",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=32",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=64",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "m = 8: the lock is held 8 × 2/100 = 16 % of the time. Fine.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs m",
+        "lock held"
+       ],
+       [
+        "4",
+        "8 %"
+       ],
+       [
+        "8",
+        "16 %"
+       ],
+       [
+        "16",
+        ""
+       ],
+       [
+        "32",
+        ""
+       ],
+       [
+        "64",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=4",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "m=8",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "m=16",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=32",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=64",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "m = 16: the lock is held 16 × 2/100 = 32 % of the time. Fine.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs m",
+        "lock held"
+       ],
+       [
+        "4",
+        "8 %"
+       ],
+       [
+        "8",
+        "16 %"
+       ],
+       [
+        "16",
+        "32 %"
+       ],
+       [
+        "32",
+        ""
+       ],
+       [
+        "64",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=4",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "m=8",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "m=16",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "m=32",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=64",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "m = 32: the lock is held 32 × 2/100 = 64 % of the time. Half the time or more: CPUs start waiting for each other at the lock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs m",
+        "lock held"
+       ],
+       [
+        "4",
+        "8 %"
+       ],
+       [
+        "8",
+        "16 %"
+       ],
+       [
+        "16",
+        "32 %"
+       ],
+       [
+        "32",
+        "64 %"
+       ],
+       [
+        "64",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=4",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "m=8",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "m=16",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "m=32",
+        "value": 64,
+        "tone": "warning"
+       },
+       {
+        "label": "m=64",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "m = 64: the lock is held 64 × 2/100 = 128 % of the time. Over 100 %: the lock cannot keep up at all, and scheduling slows the whole machine.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs m",
+        "lock held"
+       ],
+       [
+        "4",
+        "8 %"
+       ],
+       [
+        "8",
+        "16 %"
+       ],
+       [
+        "16",
+        "32 %"
+       ],
+       [
+        "32",
+        "64 %"
+       ],
+       [
+        "64",
+        "128 %"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=4",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "m=8",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "m=16",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "m=32",
+        "value": 64,
+        "tone": "warning"
+       },
+       {
+        "label": "m=64",
+        "value": 128,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the chart against the 100 % mark: at 32 CPUs the lock is held 64 % of the time, so a CPU arriving at the queue often finds it taken and waits; the wait is pure overhead on top of running the process.",
+   "patches": []
+  },
+  {
+   "caption": "8 CPUs: 16 %, 32: 64 %, 64: 128 %. Long before 100 % the lock becomes the bottleneck; per-CPU queues remove it because each CPU takes only its own lock.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "lock held = m × 2/100  →  64 CPUs need 128 % of one lock: impossible"
+     }
+    }
+   ]
+  }
+ ]
+}

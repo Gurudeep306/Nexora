@@ -5,7 +5,7 @@
  "height": 300,
  "narrow": {
   "width": 340,
-  "height": 410,
+  "height": 450,
   "below": 560
  },
  "intro": "Two NUMA nodes, each with its own CPUs and its own memory. A CPU reaches its own node's memory in 100 ns and the other node's in 250 ns. Thread X's pages live in memory 0.",
@@ -24,7 +24,7 @@
     "x": 10,
     "y": 30,
     "w": 320,
-    "h": 150
+    "h": 175
    }
   },
   {
@@ -69,7 +69,7 @@
    "fill": "success",
    "narrow": {
     "x": 26,
-    "y": 118,
+    "y": 143,
     "w": 288,
     "size": 12
    }
@@ -94,9 +94,9 @@
    "dashed": true,
    "narrow": {
     "x": 10,
-    "y": 200,
+    "y": 225,
     "w": 320,
-    "h": 150
+    "h": 175
    }
   },
   {
@@ -110,7 +110,7 @@
    "tone": "muted",
    "narrow": {
     "x": 20,
-    "y": 218
+    "y": 243
    }
   },
   {
@@ -124,7 +124,7 @@
    "size": 13,
    "narrow": {
     "x": 26,
-    "y": 234,
+    "y": 259,
     "w": 120
    }
   },
@@ -141,7 +141,7 @@
    "fill": "none",
    "narrow": {
     "x": 26,
-    "y": 288,
+    "y": 338,
     "w": 288,
     "size": 12
    }
@@ -192,7 +192,7 @@
    "hidden": true,
    "narrow": {
     "cx": 210,
-    "cy": 257
+    "cy": 282
    }
   },
   {
@@ -202,16 +202,21 @@
    "y": 270,
    "text": "",
    "size": 13,
+   "anchor": "middle",
    "narrow": {
     "x": 170.0,
-    "y": 392,
+    "y": 425,
     "size": 11
    }
   }
  ],
  "steps": [
   {
-   "caption": "X runs on node 0. All its memory accesses are local: 1,000,000 accesses × 100 ns = 100 ms of memory time.",
+   "caption": "Two nodes, each with two CPUs and its own memory bank. Thread X's pages were allocated in memory 0 (Linux 'first touch': the page lives where it was first written).",
+   "patches": []
+  },
+  {
+   "caption": "X runs on node 0, next to its pages. Every cache-missing access is local: the CPU-to-memory arrow stays inside the node (100 ns).",
    "patches": [
     {
      "id": "loc0",
@@ -222,13 +227,35 @@
     {
      "id": "note",
      "set": {
-      "text": "all local: 100 ms"
+      "text": "X on node 0: all accesses local (100 ns)"
      }
     }
    ]
   },
   {
-   "caption": "A load balancer that ignores NUMA moves X to node 1. Its pages stay in memory 0, so every access crosses the interconnect: 1,000,000 × 250 ns = 250 ms, 2.5 times slower.",
+   "caption": "X makes 1,000,000 memory accesses that miss its caches — that is the whole cost of a memory-heavy program.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1,000,000 cache-missing accesses to serve"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All local: 1,000,000 × 100 ns = 100 ms of memory time.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "all local: 1,000,000 × 100 ns = 100 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A load balancer that ignores NUMA moves X to node 1 (red X). Its pages stay in memory 0, so every access now crosses the interconnect.",
    "patches": [
     {
      "id": "loc0",
@@ -258,13 +285,24 @@
     {
      "id": "note",
      "set": {
-      "text": "all remote: 250 ms"
+      "text": "X moved to node 1: pages still in memory 0"
      }
     }
    ]
   },
   {
-   "caption": "Even a quarter of remote accesses hurts: 0.75 × 100 + 0.25 × 250 = 137.5 ns on average, 137.5 ms in all. NUMA-aware schedulers keep a thread on its home node and balance first within a node.",
+   "caption": "All remote: 1,000,000 × 250 ns = 250 ms of memory time — 2.5× slower than local, for the same program.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "all remote: 1,000,000 × 250 ns = 250 ms (2.5× slower)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Even a quarter of remote accesses hurts: average = 0.75 × 100 + 0.25 × 250 = 137.5 ns, so 137.5 ms in all. This is the same weighted-average formula as caches and TLBs in Chapter 5.",
    "patches": [
     {
      "id": "far",
@@ -282,7 +320,18 @@
     {
      "id": "note",
      "set": {
-      "text": "¼ remote: 137.5 ms"
+      "text": "¼ remote: avg 137.5 ns → 137.5 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule: migration has a second cost on NUMA machines — remote memory. NUMA-aware schedulers keep a thread on its home node and balance within a node first, moving threads between nodes only for a large imbalance.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "NUMA rule: balance inside a node before crossing nodes"
      }
     }
    ]

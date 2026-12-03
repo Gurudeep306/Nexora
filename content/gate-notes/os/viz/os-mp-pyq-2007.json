@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "title": "GATE 2007 walkthrough: match each scheduler to its purpose",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "GATE CSE 2007 Q16 (1 mark): match Group 1 (P gang scheduling, Q rate-monotonic, R fair share) to Group 2 (1 guaranteed scheduling, 2 real-time scheduling, 3 thread scheduling).",
+ "elements": [
+  {
+   "id": "p",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 240,
+   "h": 52,
+   "label": "P · Gang scheduling",
+   "size": 12,
+   "tone": "subject",
+   "fill": "subject",
+   "narrow": {
+    "x": 8,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "q",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 240,
+   "h": 52,
+   "label": "Q · Rate monotonic",
+   "size": 12,
+   "tone": "subject",
+   "fill": "subject",
+   "narrow": {
+    "x": 8,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "r",
+   "type": "box",
+   "x": 20,
+   "y": 200,
+   "w": 240,
+   "h": 52,
+   "label": "R · Fair share",
+   "size": 12,
+   "tone": "subject",
+   "fill": "subject",
+   "narrow": {
+    "x": 8,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "n3",
+   "type": "box",
+   "x": 380,
+   "y": 60,
+   "w": 240,
+   "h": 52,
+   "label": "3 · Thread scheduling",
+   "size": 12,
+   "narrow": {
+    "x": 178,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "n2",
+   "type": "box",
+   "x": 380,
+   "y": 130,
+   "w": 240,
+   "h": 52,
+   "label": "2 · Real-time sched.",
+   "size": 12,
+   "narrow": {
+    "x": 178,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "n1",
+   "type": "box",
+   "x": 380,
+   "y": 200,
+   "w": 240,
+   "h": 52,
+   "label": "1 · Guaranteed sched.",
+   "size": 12,
+   "narrow": {
+    "x": 178,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "aP",
+   "type": "arrow",
+   "from": "p",
+   "to": "n3",
+   "label": "3",
+   "tone": "accent",
+   "hidden": true,
+   "curve": 0.12,
+   "narrow": {
+    "curve": 0
+   }
+  },
+  {
+   "id": "aQ",
+   "type": "arrow",
+   "from": "q",
+   "to": "n2",
+   "label": "2",
+   "tone": "accent",
+   "hidden": true,
+   "curve": 0.12,
+   "narrow": {
+    "curve": 0
+   }
+  },
+  {
+   "id": "aR",
+   "type": "arrow",
+   "from": "r",
+   "to": "n1",
+   "label": "1",
+   "tone": "accent",
+   "hidden": true,
+   "curve": 0.12,
+   "narrow": {
+    "curve": 0
+   }
+  },
+  {
+   "id": "key",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the two groups. The question tests the PURPOSE of each named policy, not its mechanics — match what each one is FOR.",
+   "patches": []
+  },
+  {
+   "caption": "Group 2 recap: guaranteed scheduling promises each user a fixed CPU share; real-time scheduling meets deadlines (fixed priorities by period); thread scheduling runs the threads of one parallel job together.",
+   "patches": []
+  },
+  {
+   "caption": "P — gang scheduling runs ALL threads of one parallel job at the same time on different CPUs and switches whole gangs together. That is scheduling of THREADS: P → 3.",
+   "patches": [
+    {
+     "id": "aP",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q — rate-monotonic assigns each periodic task a FIXED priority from its period (shorter period, higher priority), for tasks with deadlines. That is REAL-TIME scheduling: Q → 2.",
+   "patches": [
+    {
+     "id": "aQ",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R — fair-share divides the CPU among USERS or groups by agreed shares, so one user's many processes cannot grab more. That is GUARANTEED scheduling: R → 1.",
+   "patches": [
+    {
+     "id": "aR",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check the reverse: no other pairing makes sense — gang scheduling promises no shares and no deadlines; rate-monotonic says nothing about threads of one job; fair share is not a real-time policy.",
+   "patches": [
+    {
+     "id": "aP",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "aQ",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "aR",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Eliminate the options: B swaps P and R, C makes gang real-time, D makes rate-monotonic a thread policy. Only A has all three pairs right.",
+   "patches": []
+  },
+  {
+   "caption": "The matches are P-3, Q-2, R-1, which is option A — the official key.",
+   "patches": [
+    {
+     "id": "key",
+     "set": {
+      "text": "P-3; Q-2; R-1  →  option A"
+     }
+    }
+   ]
+  }
+ ]
+}

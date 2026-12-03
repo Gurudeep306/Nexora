@@ -152,7 +152,7 @@
  ],
  "steps": [
   {
-   "caption": "t = 0: CPU 0 is free and takes P1 from the front of the shared queue (it arrived at 0 and starts at once). P1 runs to 6. Still waiting: nobody.",
+   "caption": "t = 0: P1 (burst 6) arrives and joins the back of the shared queue. Waiting now: nobody.",
    "patches": [
     {
      "id": "rq",
@@ -168,6 +168,56 @@
         "from": 0,
         "to": 6,
         "label": "P1"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 0 is free and takes P1 from the shared queue (P1 is at the front of the queue; it arrived at 0 and started at once). P1 runs to 6. Still waiting: nobody.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
        }
       ],
       "cursor": 0
@@ -257,7 +307,49 @@
    ]
   },
   {
-   "caption": "t = 1: CPU 1 is free and takes P2 from the front of the shared queue (it arrived at 1 and starts at once). P2 runs to 5. Still waiting: nobody.",
+   "caption": "t = 1: P2 (burst 4) arrives and joins the back of the shared queue. Waiting now: nobody.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       }
+      ],
+      "cursor": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: CPU 1 is free and takes P2 from the shared queue (P2 is at the front of the queue; it arrived at 1 and started at once). P2 runs to 5. Still waiting: nobody.",
    "patches": [
     {
      "id": "rq",
@@ -278,6 +370,19 @@
         "from": 1,
         "to": 5,
         "label": "P2"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
        }
       ],
       "cursor": 1
@@ -367,7 +472,146 @@
    ]
   },
   {
-   "caption": "t = 5: CPU 1 is free and takes P3 from the front of the shared queue (it arrived at 2, so it waited 3). P3 runs to 8. Still waiting: P4, P5.",
+   "caption": "t = 2: P3 (burst 3) arrives and joins the back of the shared queue. Waiting now: P3.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P4 (burst 5) arrives and joins the back of the shared queue. Waiting now: P3, P4.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3",
+       "P4"
+      ]
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P5 (burst 2) arrives and joins the back of the shared queue. Waiting now: P4, P5.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: CPU 1 is free and takes P3 from the shared queue (P3 is at the front of the queue; it arrived at 2, so it waited 3). P3 runs to 8. Still waiting: P4, P5.",
    "patches": [
     {
      "id": "rq",
@@ -396,6 +640,19 @@
         "from": 5,
         "to": 8,
         "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
        }
       ],
       "cursor": 5
@@ -485,7 +742,7 @@
    ]
   },
   {
-   "caption": "t = 6: CPU 0 is free and takes P4 from the front of the shared queue (it arrived at 3, so it waited 3). P4 runs to 11. Still waiting: P5.",
+   "caption": "t = 6: CPU 0 is free and takes P4 from the shared queue (P4 is at the front of the queue; it arrived at 3, so it waited 3). P4 runs to 11. Still waiting: P5.",
    "patches": [
     {
      "id": "rq",
@@ -508,6 +765,29 @@
         "from": 6,
         "to": 11,
         "label": "P4"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P3"
        }
       ],
       "cursor": 6
@@ -597,7 +877,7 @@
    ]
   },
   {
-   "caption": "t = 8: CPU 1 is free and takes P5 from the front of the shared queue (it arrived at 5, so it waited 3). P5 runs to 10. Still waiting: nobody.",
+   "caption": "t = 8: CPU 1 is free and takes P5 from the shared queue (P5 is at the front of the queue; it arrived at 5, so it waited 3). P5 runs to 10. Still waiting: nobody.",
    "patches": [
     {
      "id": "rq",
@@ -628,6 +908,24 @@
         "from": 8,
         "to": 10,
         "label": "P5"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 11,
+        "label": "P4"
        }
       ],
       "cursor": 8
@@ -734,6 +1032,46 @@
     {
      "id": "g0",
      "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 11,
+        "label": "P4"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P5"
+       }
+      ],
       "cursor": 11
      }
     },

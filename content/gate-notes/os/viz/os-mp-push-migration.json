@@ -196,7 +196,39 @@
  ],
  "steps": [
   {
-   "caption": "t = 0: the balancer sees queue lengths that differ by 2 or more, so it pushes D from the back of CPU 0's queue to CPU 1's queue. Lengths are now 3, 2, 1.",
+   "caption": "Before anything runs, the queues hold 4, 1 and 1 jobs. The balancer compares lengths and, while they differ by 2 or more, moves the back job of the longest queue to the shortest.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: the balancer pushes D from the back of CPU 0's queue to CPU 1's queue. Lengths are now 3, 2, 1.",
    "patches": [
     {
      "id": "q0",
@@ -233,7 +265,7 @@
    ]
   },
   {
-   "caption": "t = 0: the balancer sees queue lengths that differ by 2 or more, so it pushes C from the back of CPU 0's queue to CPU 2's queue. Lengths are now 2, 2, 2.",
+   "caption": "t = 0: the balancer pushes C from the back of CPU 0's queue to CPU 2's queue. Lengths are now 2, 2, 2.",
    "patches": [
     {
      "id": "q0",
@@ -270,29 +302,132 @@
    ]
   },
   {
-   "caption": "Every queue now holds two jobs, so the balancer stops. Each CPU runs its own queue in order.",
+   "caption": "Every queue now holds two jobs, so the balancer stops. Each CPU starts running its own queue in order (A, E, F at t = 0).",
    "patches": [
     {
      "id": "q0",
      "set": {
-      "items": [],
+      "items": [
+       "A",
+       "B"
+      ],
       "highlight": []
      }
     },
     {
      "id": "q1",
      "set": {
-      "items": [],
+      "items": [
+       "E",
+       "D"
+      ],
       "highlight": []
      }
     },
     {
      "id": "q2",
      "set": {
-      "items": [],
+      "items": [
+       "F",
+       "C"
+      ],
       "highlight": []
      }
     },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "A"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: CPU 2 becomes free and runs C from its own queue to 5.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: CPU 1 becomes free and runs D from its own queue to 5.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "D",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: CPU 0 becomes free and runs B from its own queue to 9.",
+   "patches": [
     {
      "id": "g0",
      "set": {
@@ -308,7 +443,29 @@
         "label": "B"
        }
       ],
-      "cursor": 9
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Push ends at 9, pull at 8, nothing at 14. Counting jobs is a rough measure of load: CPU 0 kept A and B (9 units of work) while the others got 5 each. Real balancers weigh the work, and Linux uses both push and pull.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "B"
+       }
+      ]
      }
     },
     {
@@ -327,8 +484,7 @@
         "tone": "info",
         "fill": "info"
        }
-      ],
-      "cursor": 5
+      ]
      }
     },
     {
@@ -347,15 +503,9 @@
         "tone": "info",
         "fill": "info"
        }
-      ],
-      "cursor": 5
+      ]
      }
-    }
-   ]
-  },
-  {
-   "caption": "Push ends at 9, pull at 8. Counting jobs is a rough measure of load: CPU 0 kept A and B (9 units) while the others got 5 each. Real balancers weigh the work, and Linux uses both push and pull.",
-   "patches": [
+    },
     {
      "id": "ch",
      "set": {
