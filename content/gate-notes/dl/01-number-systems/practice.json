@@ -5560,5 +5560,1536 @@
   ],
   "source": "nexora",
   "answer": 943
+ },
+ {
+  "id": "nx-dl-01-06-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What decimal value does the IEEE-754 single-precision word `0x40490000` represent?",
+  "solution": [
+   "Split 0x40490000 into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is 201/64, which is 3.140625 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0x40490000 = 201/64 = 3.140625.",
+  "common_wrong": [
+   {
+    "answer": 4.140625,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": 6.28125,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 3.140625
+ },
+ {
+  "id": "nx-dl-01-06-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 single-precision word `0xC2F70000` represent?",
+  "solution": [
+   "Split 0xC2F70000 into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is -247/2, which is -123.5 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0xC2F70000 = -247/2 = -123.5.",
+  "common_wrong": [
+   {
+    "answer": -124.5,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": -247.0,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": -123.5
+ },
+ {
+  "id": "nx-dl-01-06-q12",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What decimal value does the IEEE-754 single-precision word `0x41A40000` represent?",
+  "solution": [
+   "Split 0x41A40000 into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is 41/2, which is 20.5 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0x41A40000 = 41/2 = 20.5.",
+  "common_wrong": [
+   {
+    "answer": 21.5,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": 41.0,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 20.5
+ },
+ {
+  "id": "nx-dl-01-06-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 single-precision word `0xBE580000` represent?",
+  "solution": [
+   "Split 0xBE580000 into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is -27/128, which is -0.2109375 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0xBE580000 = -27/128 = -0.2109375.",
+  "common_wrong": [
+   {
+    "answer": -1.210938,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": -0.421875,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": -0.2109375
+ },
+ {
+  "id": "nx-dl-01-06-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What decimal value does the IEEE-754 single-precision word `0x00400000` represent?",
+  "solution": [
+   "Split 0x00400000 into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is 1/170141183460469231731687303715884105728, which is 5.877471754111438e-39 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0x00400000 = 1/170141183460469231731687303715884105728 = 5.877471754111438e-39.",
+  "common_wrong": [
+   {
+    "answer": 1.0,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": 1.1754943508222875e-38,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 5.877471754111438e-39
+ },
+ {
+  "id": "nx-dl-01-06-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which IEEE-754 single-precision word represents $12.5$?",
+  "solution": [
+   "Normalise $12.5$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0x41480000."
+  ],
+  "concept": "Encoding $12.5$ in single precision gives 0x41480000.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x41480000`"
+   },
+   {
+    "l": "B",
+    "t": "`0xC1480000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x4029000000000000`"
+   },
+   {
+    "l": "D",
+    "t": "`0x41C80000`"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "nx-dl-01-06-q16",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which IEEE-754 single-precision word represents $-0.09375$?",
+  "solution": [
+   "Normalise $-0.09375$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0xBDC00000."
+  ],
+  "concept": "Encoding $-0.09375$ in single precision gives 0xBDC00000.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0xBFB8000000000000`"
+   },
+   {
+    "l": "B",
+    "t": "`0xBE400000`"
+   },
+   {
+    "l": "C",
+    "t": "`0xBDC00000`"
+   },
+   {
+    "l": "D",
+    "t": "`0x3DC00000`"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "nx-dl-01-06-q17",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which IEEE-754 single-precision word represents $13.625$?",
+  "solution": [
+   "Normalise $13.625$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0x415A0000."
+  ],
+  "concept": "Encoding $13.625$ in single precision gives 0x415A0000.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x415A0000`"
+   },
+   {
+    "l": "B",
+    "t": "`0x41DA0000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x402B400000000000`"
+   },
+   {
+    "l": "D",
+    "t": "`0xC15A0000`"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "nx-dl-01-06-q18",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which IEEE-754 single-precision word represents $-14.25$?",
+  "solution": [
+   "Normalise $-14.25$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0xC1640000."
+  ],
+  "concept": "Encoding $-14.25$ in single precision gives 0xC1640000.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0xC1640000`"
+   },
+   {
+    "l": "B",
+    "t": "`0xC02C800000000000`"
+   },
+   {
+    "l": "C",
+    "t": "`0xC1E40000`"
+   },
+   {
+    "l": "D",
+    "t": "`0x41640000`"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "nx-dl-01-06-q19",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which IEEE-754 single-precision word represents $0.5$?",
+  "solution": [
+   "Normalise $0.5$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0x3F000000."
+  ],
+  "concept": "Encoding $0.5$ in single precision gives 0x3F000000.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x3F800000`"
+   },
+   {
+    "l": "B",
+    "t": "`0x3F000000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x3FE0000000000000`"
+   },
+   {
+    "l": "D",
+    "t": "`0xBF000000`"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "nx-dl-01-06-q20",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following single-precision words are **not** normal numbers?",
+  "solution": [
+   "A word is normal when the exponent field is neither 0 (zero/denormal) nor 255 (inf/NaN)."
+  ],
+  "concept": "Normal = exponent field in 1…254.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "That word has a normal exponent field."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x00000000`"
+   },
+   {
+    "l": "B",
+    "t": "`0x3F800000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x7F800000`"
+   },
+   {
+    "l": "D",
+    "t": "`0x7FC00000`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q21",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following single-precision words are **not** normal numbers?",
+  "solution": [
+   "A word is normal when the exponent field is neither 0 (zero/denormal) nor 255 (inf/NaN)."
+  ],
+  "concept": "Normal = exponent field in 1…254.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "That word has a normal exponent field."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x80000000`"
+   },
+   {
+    "l": "B",
+    "t": "`0x00800000`"
+   },
+   {
+    "l": "C",
+    "t": "`0xFF800000`"
+   },
+   {
+    "l": "D",
+    "t": "`0x3F000000`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q22",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following single-precision words are **not** normal numbers?",
+  "solution": [
+   "A word is normal when the exponent field is neither 0 (zero/denormal) nor 255 (inf/NaN)."
+  ],
+  "concept": "Normal = exponent field in 1…254.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "That word has a normal exponent field."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x007FFFFF`"
+   },
+   {
+    "l": "B",
+    "t": "`0x7F7FFFFF`"
+   },
+   {
+    "l": "C",
+    "t": "`0xFF7FFFFF`"
+   },
+   {
+    "l": "D",
+    "t": "`0x42480000`"
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q23",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The gap between $100.0$ and the next larger single-precision value is $2^k$. What is $k$?",
+  "solution": [
+   "$100.0$ lies in binade [2^6, 2^7), where one ulp = 2^(E − 23).",
+   "ulp = 2^-17."
+  ],
+  "concept": "ulp(100.0) = 2^-17 in single precision.",
+  "common_wrong": [
+   {
+    "answer": -16,
+    "why": "The ulp was taken from the binade above, or 24 bits were counted instead of 23 fraction bits."
+   },
+   {
+    "answer": -18,
+    "why": "The hidden bit was counted as a stored fraction bit."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "answer": -17
+ },
+ {
+  "id": "nx-dl-01-06-q24",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The gap between $1.0$ and the next larger single-precision value is $2^k$. What is $k$?",
+  "solution": [
+   "$1.0$ lies in binade [2^0, 2^1), where one ulp = 2^(E − 23).",
+   "ulp = 2^-23."
+  ],
+  "concept": "ulp(1.0) = 2^-23 in single precision.",
+  "common_wrong": [
+   {
+    "answer": -22,
+    "why": "The ulp was taken from the binade above, or 24 bits were counted instead of 23 fraction bits."
+   },
+   {
+    "answer": -24,
+    "why": "The hidden bit was counted as a stored fraction bit."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "answer": -23
+ },
+ {
+  "id": "nx-dl-01-06-q25",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The gap between $0.5$ and the next larger single-precision value is $2^k$. What is $k$?",
+  "solution": [
+   "$0.5$ lies in binade [2^-1, 2^0), where one ulp = 2^(E − 23).",
+   "ulp = 2^-24."
+  ],
+  "concept": "ulp(0.5) = 2^-24 in single precision.",
+  "common_wrong": [
+   {
+    "answer": -23,
+    "why": "The ulp was taken from the binade above, or 24 bits were counted instead of 23 fraction bits."
+   },
+   {
+    "answer": -25,
+    "why": "The hidden bit was counted as a stored fraction bit."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "answer": -24
+ },
+ {
+  "id": "nx-dl-01-06-q26",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The gap between $2048.0$ and the next larger single-precision value is $2^k$. What is $k$?",
+  "solution": [
+   "$2048.0$ lies in binade [2^11, 2^12), where one ulp = 2^(E − 23).",
+   "ulp = 2^-12."
+  ],
+  "concept": "ulp(2048.0) = 2^-12 in single precision.",
+  "common_wrong": [
+   {
+    "answer": -11,
+    "why": "The ulp was taken from the binade above, or 24 bits were counted instead of 23 fraction bits."
+   },
+   {
+    "answer": -13,
+    "why": "The hidden bit was counted as a stored fraction bit."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "answer": -12
+ },
+ {
+  "id": "nx-dl-01-06-q27",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The smallest positive single-precision normal is $2^k$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is -126."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": -125,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": -127,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": -126
+ },
+ {
+  "id": "nx-dl-01-06-q28",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The smallest positive single-precision denormal is $2^k$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is -149."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": -148,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": -150,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": -149
+ },
+ {
+  "id": "nx-dl-01-06-q29",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The largest finite single-precision value is $(2 - 2^{-23}) \\cdot 2^k$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 127."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 126,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 127
+ },
+ {
+  "id": "nx-dl-01-06-q30",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The bias of the 8-bit exponent is $2^k - 1$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 7."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 6,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 7
+ },
+ {
+  "id": "nx-dl-01-06-q31",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The bias of the 11-bit exponent (double) is $2^k - 1$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 10."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 9,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 10
+ },
+ {
+  "id": "nx-dl-01-06-q32",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The largest finite double-precision exponent field value (all-ones minus one) as a true exponent: $k$.",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 1023."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 1024,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 1022,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 1023
+ },
+ {
+  "id": "nx-dl-01-06-q33",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 **double-precision** word `0x3FF0000000000000` represent?",
+  "solution": [
+   "Split the 64-bit word into 1 + 11 + 52 fields with bias 1023.",
+   "The exact value is 1 = 1.0."
+  ],
+  "concept": "Decoding a double-precision word: 0x3FF0000000000000 = 1.0.",
+  "common_wrong": [
+   {
+    "answer": 2.0,
+    "why": "The exponent was read with the single-precision bias 127."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "answer": 1.0
+ },
+ {
+  "id": "nx-dl-01-06-q34",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 **double-precision** word `0xC024000000000000` represent?",
+  "solution": [
+   "Split the 64-bit word into 1 + 11 + 52 fields with bias 1023.",
+   "The exact value is -10 = -10.0."
+  ],
+  "concept": "Decoding a double-precision word: 0xC024000000000000 = -10.0.",
+  "common_wrong": [
+   {
+    "answer": -20.0,
+    "why": "The exponent was read with the single-precision bias 127."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "answer": -10.0
+ },
+ {
+  "id": "nx-dl-01-06-q35",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 **double-precision** word `0x3FD3333333333333` represent?",
+  "solution": [
+   "Split the 64-bit word into 1 + 11 + 52 fields with bias 1023.",
+   "The exact value is 5404319552844595/18014398509481984 = 0.3."
+  ],
+  "concept": "Decoding a double-precision word: 0x3FD3333333333333 = 0.3.",
+  "common_wrong": [
+   {
+    "answer": 0.6,
+    "why": "The exponent was read with the single-precision bias 127."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "answer": 0.3
+ },
+ {
+  "id": "nx-dl-01-06-q36",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which 64-bit word is $0.75$ in IEEE-754 **double** precision?",
+  "solution": [
+   "Bias 1023: E + 1023 in 11 bits, then 52 fraction bits.",
+   "0x3FE8000000000000"
+  ],
+  "concept": "Encoding $0.75$ in double precision gives 0x3FE8000000000000.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The single-precision word was given, or the 11-bit exponent was cut to 8 bits."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x0000000000000000`"
+   },
+   {
+    "l": "B",
+    "t": "`0x3FE8000000000000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x3F400000`"
+   },
+   {
+    "l": "D",
+    "t": "`0xBFE8000000000000`"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "nx-dl-01-06-q37",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which 64-bit word is $-2.5$ in IEEE-754 **double** precision?",
+  "solution": [
+   "Bias 1023: E + 1023 in 11 bits, then 52 fraction bits.",
+   "0xC004000000000000"
+  ],
+  "concept": "Encoding $-2.5$ in double precision gives 0xC004000000000000.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The single-precision word was given, or the 11-bit exponent was cut to 8 bits."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x4004000000000000`"
+   },
+   {
+    "l": "B",
+    "t": "`0xC0200000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x0000000000000000`"
+   },
+   {
+    "l": "D",
+    "t": "`0xC004000000000000`"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "id": "nx-dl-01-06-q38",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Classify the single-precision word `0x00000000`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 00000000; classify by the table.",
+   "It is +0."
+  ],
+  "concept": "0x00000000 classifies as +0.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 0
+ },
+ {
+  "id": "nx-dl-01-06-q39",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Classify the single-precision word `0x80000000`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 00000000; classify by the table.",
+   "It is −0."
+  ],
+  "concept": "0x80000000 classifies as −0.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 0
+ },
+ {
+  "id": "nx-dl-01-06-q40",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Classify the single-precision word `0x00000001`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 00000000; classify by the table.",
+   "It is denormal 1/713623846352979940529142984724747568191373312."
+  ],
+  "concept": "0x00000001 classifies as denormal 1/713623846352979940529142984724747568191373312.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 1
+ },
+ {
+  "id": "nx-dl-01-06-q41",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Classify the single-precision word `0x7F800000`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 11111111; classify by the table.",
+   "It is +∞."
+  ],
+  "concept": "0x7F800000 classifies as +∞.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 3
+ },
+ {
+  "id": "nx-dl-01-06-q42",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Classify the single-precision word `0xFFC00000`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 11111111; classify by the table.",
+   "It is NaN."
+  ],
+  "concept": "0xFFC00000 classifies as NaN.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 4
+ },
+ {
+  "id": "nx-dl-01-06-q43",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Classify the single-precision word `0x007FFFFF`: enter 0 for zero, 1 for denormal, 2 for normal, 3 for infinity, 4 for NaN.",
+  "solution": [
+   "Exponent field = 00000000; classify by the table.",
+   "It is denormal 8388607/713623846352979940529142984724747568191373312."
+  ],
+  "concept": "0x007FFFFF classifies as denormal 8388607/713623846352979940529142984724747568191373312.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The exponent field was misread as normal."
+   }
+  ],
+  "blocks": [
+   "special-values"
+  ],
+  "source": "nexora",
+  "answer": 1
+ },
+ {
+  "id": "nx-dl-01-06-q44",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many integers $n$ with $2^{24} \\le n \\le 2^{25}$ can be stored exactly in single precision?",
+  "solution": [
+   "In binade [2^e, 2^(e+1)) the spacing is 2^(e−23) (for e ≥ 23), so all integers are representable up to 2^24.",
+   "Count per binade and add: 8388609."
+  ],
+  "concept": "Exactly 8388609 integers in [2^24, 2^25] are representable exactly.",
+  "common_wrong": [
+   {
+    "answer": 8388608,
+    "why": "The endpoint 2^hi was not counted."
+   },
+   {
+    "answer": 50331648,
+    "why": "Every integer was assumed representable; above 2^24 they are not."
+   }
+  ],
+  "blocks": [
+   "machine-epsilon"
+  ],
+  "source": "nexora",
+  "answer": 8388609
+ },
+ {
+  "id": "nx-dl-01-06-q45",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many integers $n$ with $2^{23} \\le n \\le 2^{24}$ can be stored exactly in single precision?",
+  "solution": [
+   "In binade [2^e, 2^(e+1)) the spacing is 2^(e−23) (for e ≥ 23), so all integers are representable up to 2^24.",
+   "Count per binade and add: 8388609."
+  ],
+  "concept": "Exactly 8388609 integers in [2^23, 2^24] are representable exactly.",
+  "common_wrong": [
+   {
+    "answer": 8388608,
+    "why": "The endpoint 2^hi was not counted."
+   },
+   {
+    "answer": 25165824,
+    "why": "Every integer was assumed representable; above 2^24 they are not."
+   }
+  ],
+  "blocks": [
+   "machine-epsilon"
+  ],
+  "source": "nexora",
+  "answer": 8388609
+ },
+ {
+  "id": "nx-dl-01-06-q46",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "With round-to-nearest-even, which single-precision word is $0.1$?",
+  "solution": [
+   "$0.1$ is not exactly representable; nearest-even rounds to 0x3DCCCCCD.",
+   "rtz gives 0x3DCCCCCC, up gives 0x3DCCCCCD, down gives 0x3DCCCCCC."
+  ],
+  "concept": "0.1 rounds to 0x3DCCCCCD under RNE.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A different rounding mode (truncation, up or down) was used."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x3E4CCCCD`"
+   },
+   {
+    "l": "B",
+    "t": "`0xBDCCCCCD`"
+   },
+   {
+    "l": "C",
+    "t": "`0x3DCCCCCC`"
+   },
+   {
+    "l": "D",
+    "t": "`0x3DCCCCCD`"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "id": "nx-dl-01-06-q47",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about IEEE-754 single precision are true?",
+  "solution": [
+   "Check each statement against the format definition."
+  ],
+  "concept": "Statements checked against the format.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "That statement is false."
+   }
+  ],
+  "blocks": [
+   "special-values",
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "+0 and −0 compare equal"
+   },
+   {
+    "l": "B",
+    "t": "NaN compares equal to itself"
+   },
+   {
+    "l": "C",
+    "t": "The exponent bias is 127"
+   },
+   {
+    "l": "D",
+    "t": "Denormals have a hidden 1"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q48",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about IEEE-754 single precision are true?",
+  "solution": [
+   "Check each statement against the format definition."
+  ],
+  "concept": "Statements checked against the format.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "That statement is false."
+   }
+  ],
+  "blocks": [
+   "special-values",
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The largest normal is about 3.4 × 10³⁸"
+   },
+   {
+    "l": "B",
+    "t": "e = 255 with f = 0 is infinity"
+   },
+   {
+    "l": "C",
+    "t": "Single precision has 24 significand bits"
+   },
+   {
+    "l": "D",
+    "t": "The smallest normal is 2⁻¹²⁵"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q49",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about IEEE-754 single precision are true?",
+  "solution": [
+   "Check each statement against the format definition."
+  ],
+  "concept": "Statements checked against the format.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "That statement is false."
+   }
+  ],
+  "blocks": [
+   "special-values",
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "0x00800000 is the smallest normal"
+   },
+   {
+    "l": "B",
+    "t": "Denormals are evenly spaced"
+   },
+   {
+    "l": "C",
+    "t": "The fraction field of a normal is 23 bits"
+   },
+   {
+    "l": "D",
+    "t": "e = 0 always means zero"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q50",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A single-precision word has sign 0, exponent field 10000001 (129), fraction 10110000… What is its value in decimal?",
+  "solution": [
+   "E = 129 − 127 = 2; significand 1.10110000000000000000000_2.",
+   "Value = 27/4."
+  ],
+  "concept": "Word 0x40D80000 = 27/4.",
+  "common_wrong": [
+   {
+    "answer": 13.5,
+    "why": "The bias was not subtracted."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 6.75
+ },
+ {
+  "id": "nx-dl-01-06-q51",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A single-precision word has sign 1, exponent field 01111110 (126), fraction 10000000… What is its value in decimal?",
+  "solution": [
+   "E = 126 − 127 = -1; significand 1.10000000000000000000000_2.",
+   "Value = -3/4."
+  ],
+  "concept": "Word 0xBF400000 = -3/4.",
+  "common_wrong": [
+   {
+    "answer": -1.5,
+    "why": "The bias was not subtracted."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": -0.75
+ },
+ {
+  "id": "nx-dl-01-06-q52",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A single-precision word has sign 0, exponent field 10000011 (131), fraction 01100000… What is its value in decimal?",
+  "solution": [
+   "E = 131 − 127 = 4; significand 1.01100000000000000000000_2.",
+   "Value = 22."
+  ],
+  "concept": "Word 0x41B00000 = 22.",
+  "common_wrong": [
+   {
+    "answer": 44.0,
+    "why": "The bias was not subtracted."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 22.0
+ },
+ {
+  "id": "nx-dl-01-06-q53",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about the spacing of single-precision numbers are true?",
+  "solution": [
+   "In binade [2^E, 2^(E+1)) the spacing is 2^(E−23); dividing by the binade start gives 2⁻²³ always."
+  ],
+  "concept": "ulp doubles per binade; relative gap is constant 2⁻²³.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The ulp grows with the exponent, it does not halve."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The ulp doubles every binade"
+   },
+   {
+    "l": "B",
+    "t": "The relative gap (ulp ÷ value) is constant"
+   },
+   {
+    "l": "C",
+    "t": "The ulp halves every binade"
+   },
+   {
+    "l": "D",
+    "t": "The ulp is the same in every binade"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ]
+ },
+ {
+  "id": "nx-dl-01-06-q54",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many NaN patterns does single precision have?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 16777214."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 16777215,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 16777213,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 16777214
+ },
+ {
+  "id": "nx-dl-01-06-q55",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many distinct single-precision bit patterns are there in total?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 4294967296."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 4294967297,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 4294967295,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 4294967296
+ },
+ {
+  "id": "nx-dl-01-06-q56",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The exponent field range for normals is 1 to $k$. What is $k$?",
+  "solution": [
+   "Evaluate with exact arithmetic.",
+   "The answer is 254."
+  ],
+  "concept": "Exact evaluation of an IEEE-754 landmark.",
+  "common_wrong": [
+   {
+    "answer": 255,
+    "why": "An off-by-one in the exponent."
+   },
+   {
+    "answer": 253,
+    "why": "An off-by-one in the exponent."
+   }
+  ],
+  "blocks": [
+   "extremes"
+  ],
+  "source": "nexora",
+  "answer": 254
+ },
+ {
+  "id": "nx-dl-01-06-q57",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The gap between $16777216.0$ and the next larger single-precision value is $2^k$. What is $k$?",
+  "solution": [
+   "$16777216.0$ lies in binade [2^24, 2^25), where one ulp = 2^(E − 23).",
+   "ulp = 2^1."
+  ],
+  "concept": "ulp(16777216.0) = 2^1 in single precision.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The ulp was taken from the binade above, or 24 bits were counted instead of 23 fraction bits."
+   },
+   {
+    "answer": 0,
+    "why": "The hidden bit was counted as a stored fraction bit."
+   }
+  ],
+  "blocks": [
+   "ulp-ieee"
+  ],
+  "source": "nexora",
+  "answer": 1
+ },
+ {
+  "id": "nx-dl-01-06-q58",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 single-precision word `0x7F7FFFFF` represent?",
+  "solution": [
+   "Split 0x7F7FFFFF into sign, exponent, fraction and evaluate exactly.",
+   "The exact value is 340282346638528859811704183484516925440, which is 3.4028234663852886e+38 in decimal."
+  ],
+  "concept": "Decoding a single-precision word: 0x7F7FFFFF = 340282346638528859811704183484516925440 = 3.4028234663852886e+38.",
+  "common_wrong": [
+   {
+    "answer": 3.4028234663852886e+38,
+    "why": "A one-off error in the fraction bits."
+   },
+   {
+    "answer": 340282346638528859811704183484516925440,
+    "why": "The bias was forgotten or applied twice."
+   }
+  ],
+  "blocks": [
+   "decode-ieee"
+  ],
+  "source": "nexora",
+  "answer": 3.4028234663852886e+38
+ },
+ {
+  "id": "nx-dl-01-06-q59",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What decimal value does the IEEE-754 **double-precision** word `0x400921FB54442D18` represent?",
+  "solution": [
+   "Split the 64-bit word into 1 + 11 + 52 fields with bias 1023.",
+   "The exact value is 884279719003555/281474976710656 = 3.141592653589793."
+  ],
+  "concept": "Decoding a double-precision word: 0x400921FB54442D18 = 3.141592653589793.",
+  "common_wrong": [
+   {
+    "answer": 6.28318530718,
+    "why": "The exponent was read with the single-precision bias 127."
+   }
+  ],
+  "blocks": [
+   "ieee-layout"
+  ],
+  "source": "nexora",
+  "answer": 3.141592653589793
+ },
+ {
+  "id": "nx-dl-01-06-q60",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which IEEE-754 single-precision word represents $-6.75$?",
+  "solution": [
+   "Normalise $-6.75$ to 1.f × 2^E, add the bias 127 to E, keep the 23 fraction bits.",
+   "The word is 0xC0D80000."
+  ],
+  "concept": "Encoding $-6.75$ in single precision gives 0xC0D80000.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The exponent bias was added to the wrong field or the fraction was shifted."
+   }
+  ],
+  "blocks": [
+   "encode-ieee"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0xC0D80000`"
+   },
+   {
+    "l": "B",
+    "t": "`0xC1580000`"
+   },
+   {
+    "l": "C",
+    "t": "`0x40D80000`"
+   },
+   {
+    "l": "D",
+    "t": "`0xC01B000000000000`"
+   }
+  ],
+  "answer": "A"
  }
 ]
