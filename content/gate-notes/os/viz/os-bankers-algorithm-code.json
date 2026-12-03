@@ -2,10 +2,10 @@
  "version": 1,
  "title": "The safety algorithm as the kernel runs it",
  "width": 640,
- "height": 579,
+ "height": 672,
  "narrow": {
   "width": 340,
-  "height": 579,
+  "height": 672,
   "below": 560
  },
  "intro": "The same algorithm as a small C program: compute Available and Need, then repeatedly pick an unfinished process whose Need fits in Work, add its Allocation back, until all finish (SAFE) or none can be picked (UNSAFE). The program is compiled and run for real; its output appears line by line.",
@@ -14,27 +14,27 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "The kernel's safety check in C",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "code",
    "type": "code",
    "x": 20,
-   "y": 44,
+   "y": 48,
    "w": 600,
-   "lineH": 21,
+   "lineH": 25,
    "lines": [
     "#include <stdio.h>",
     "#include <stdbool.h>",
-    "/* Banker's safety check, small */",
+    "/* Banker's safety check */",
     "int main(void) {",
     "    int alloc[3][2] = {{0,1},{2,0},{3,0}};",
     "    int maxd[3][2] = {{7,5},{3,2},{6,4}};",
@@ -43,7 +43,7 @@
     "    bool finish[3] = {false};",
     "    for j: avail[j] = total[j]-sum alloc;",
     "    for i,j: need[i][j] = maxd-alloc;",
-    "    work = avail;              /* copy */",
+    "    work = avail;",
     "    for (k = 0; k < 3; k++) {",
     "        pick i: !finish[i] && need[i]<=work;",
     "        if none: print \"UNSAFE\"; return;",
@@ -54,7 +54,7 @@
    ],
    "current": 0,
    "numbers": true,
-   "size": 11,
+   "size": 19,
    "narrow": {
     "x": 14,
     "w": 312
@@ -64,70 +64,75 @@
    "id": "out0",
    "type": "text",
    "x": 20,
-   "y": 463,
+   "y": 543,
    "text": "available = (2, 4)",
-   "size": 12,
+   "size": 18,
    "mono": true,
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "out1",
    "type": "text",
    "x": 20,
-   "y": 483,
+   "y": 566,
    "text": "P1 runs, releases (2, 0)",
-   "size": 12,
+   "size": 18,
    "mono": true,
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "out2",
    "type": "text",
    "x": 20,
-   "y": 503,
+   "y": 589,
    "text": "P2 runs, releases (3, 0)",
-   "size": 12,
+   "size": 18,
    "mono": true,
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "out3",
    "type": "text",
    "x": 20,
-   "y": 523,
+   "y": 612,
    "text": "P0 runs, releases (0, 1)",
-   "size": 12,
+   "size": 18,
    "mono": true,
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "out4",
    "type": "text",
    "x": 20,
-   "y": 543,
+   "y": 635,
    "text": "SAFE: all 3 processes can finish",
-   "size": 12,
+   "size": 18,
    "mono": true,
    "tone": "success",
    "hidden": true,
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   }
  ],

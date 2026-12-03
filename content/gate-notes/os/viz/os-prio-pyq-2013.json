@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "GATE 2013 walkthrough: priority = time waited so far",
- "width": 640,
+ "width": 500,
  "height": 380,
  "narrow": {
   "width": 340,
@@ -15,7 +15,7 @@
    "type": "gantt",
    "x": 20,
    "y": 40,
-   "w": 600,
+   "w": 460,
    "h": 38,
    "t0": 0,
    "t1": 10,
@@ -54,7 +54,7 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 250.0,
    "y": 330,
    "anchor": "middle",
    "text": "",

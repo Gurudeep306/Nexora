@@ -22,7 +22,8 @@ from _viz_ch7_base import SPECS, VIZ_DIR  # noqa: E402
 LESSON_SCENES = {
     1: ["chip-array-expansion"],
     2: ["sar-binary-search", "r2r-ladder-currents"],
-    3: ["cmos-inverter-switch", "pass-transistor-paths"],
+    3: ["cmos-inverter-switch", "pass-transistor-paths", "transmission-gate-levels", "nmos-nand-static",
+        "ttl-levels-map", "families-pdp", "nand-nor-sizing"],
 }
 for k in LESSON_SCENES:
     if (pathlib.Path(__file__).parent / f"_viz_ch7_l{k:02d}.py").exists():

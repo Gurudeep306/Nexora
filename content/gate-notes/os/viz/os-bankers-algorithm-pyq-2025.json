@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2025-2: wait-for graph and aborts",
  "width": 640,
- "height": 350,
+ "height": 380,
  "narrow": {
   "width": 340,
-  "height": 360,
+  "height": 390,
   "below": 560
  },
  "intro": "Four single-instance resources R1–R4, each assigned to one process; the claims form the wait-for graph. Every process is on a cycle, so all four are deadlocked. Which aborts (terminations) make the system deadlock free?",
@@ -14,78 +14,82 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "GATE 2025-2: which aborts free the system?",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 52,
+   "y": 56,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "size": 12
+    "size": 14
    }
   },
   {
    "id": "n_P1",
    "type": "circle",
    "cx": 320.0,
-   "cy": 92.0,
-   "r": 18,
+   "cy": 100.0,
+   "r": 20,
    "label": "P1",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "cx": 180.0
+    "cx": 185.0,
+    "size": 15
    }
   },
   {
    "id": "n_P2",
    "type": "circle",
-   "cx": 560.0,
-   "cy": 166.0,
-   "r": 18,
+   "cx": 550.0,
+   "cy": 180.0,
+   "r": 20,
    "label": "P2",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "cx": 286.0
+    "cx": 286.0,
+    "size": 15
    }
   },
   {
    "id": "n_P3",
    "type": "circle",
    "cx": 320.0,
-   "cy": 240.0,
-   "r": 18,
+   "cy": 260.0,
+   "r": 20,
    "label": "P3",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "cx": 180.0
+    "cx": 185.0,
+    "size": 15
    }
   },
   {
    "id": "n_P4",
    "type": "circle",
-   "cx": 80.0,
-   "cy": 166.0,
-   "r": 18,
+   "cx": 90.0,
+   "cy": 180.0,
+   "r": 20,
    "label": "P4",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "cx": 74.0
+    "cx": 84.0,
+    "size": 15
    }
   },
   {
@@ -142,13 +146,14 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 288,
+   "y": 312,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 300
+    "y": 330,
+    "size": 14
    }
   }
  ],
@@ -271,55 +276,55 @@
     {
      "id": "status",
      "set": {
-      "text": "cycle 2: P2→P4→P2 — all four deadlocked",
+      "text": "cycle 2: P2→P4→P2; all deadlocked",
       "tone": "danger"
      }
     }
    ]
   },
   {
-   "caption": "A: abort P1 — the cycle P2→P4→P2 survives, still deadlocked.",
+   "caption": "A: abort P1 — P2↔P4 survives — the cycle P2→P4→P2 survives, still deadlocked.",
    "patches": [
     {
      "id": "status",
      "set": {
-      "text": "A: abort P1 — the cycle P2→P4→P2 survives, still deadlocked",
+      "text": "A: abort P1 — P2↔P4 survives",
       "tone": "danger"
      }
     }
    ]
   },
   {
-   "caption": "B: abort P3 — the cycle P2→P4→P2 survives, still deadlocked.",
+   "caption": "B: abort P3 — P2↔P4 survives — the cycle P2→P4→P2 survives, still deadlocked.",
    "patches": [
     {
      "id": "status",
      "set": {
-      "text": "B: abort P3 — the cycle P2→P4→P2 survives, still deadlocked",
+      "text": "B: abort P3 — P2↔P4 survives",
       "tone": "danger"
      }
     }
    ]
   },
   {
-   "caption": "C: abort P2 — P1, P3, P4 no longer wait on anyone; deadlock free.",
+   "caption": "C: abort P2 — nobody waits on anyone — the system becomes deadlock free.",
    "patches": [
     {
      "id": "status",
      "set": {
-      "text": "C: abort P2 — P1, P3, P4 no longer wait on anyone; deadlock free",
+      "text": "C: abort P2 — nobody waits on anyone",
       "tone": "success"
      }
     }
    ]
   },
   {
-   "caption": "D: abort P1 and P4 — only P2→P3 remains, no cycle; deadlock free.",
+   "caption": "D: abort P1 and P4 — no cycle left — the system becomes deadlock free.",
    "patches": [
     {
      "id": "status",
      "set": {
-      "text": "D: abort P1 and P4 — only P2→P3 remains, no cycle; deadlock free",
+      "text": "D: abort P1 and P4 — no cycle left",
       "tone": "success"
      }
     }

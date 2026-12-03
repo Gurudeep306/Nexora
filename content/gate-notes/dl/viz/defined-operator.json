@@ -1,0 +1,492 @@
+{
+ "version": 1,
+ "title": "Identifying a defined operator from its truth-table column",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 300
+ },
+ "intro": "An operator * defined by x*0 = x′ and x*1 = x, its four outputs, and a small gallery of named 2-input functions.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "A defined operator is an old friend in disguise",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Identify the operator",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 8,
+   "y": 56,
+   "text": "x*0 = x′,  x*1 = x",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 8,
+    "y": 50,
+    "size": 13
+   }
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 8,
+   "y": 80,
+   "cellW": 64,
+   "cellH": 30,
+   "rows": [
+    [
+     "x",
+     "y",
+     "x*y"
+    ],
+    [
+     "0",
+     "0",
+     " "
+    ],
+    [
+     "0",
+     "1",
+     " "
+    ],
+    [
+     "1",
+     "0",
+     " "
+    ],
+    [
+     "1",
+     "1",
+     " "
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 74,
+    "cellW": 58,
+    "cellH": 26
+   }
+  },
+  {
+   "id": "gr",
+   "type": "text",
+   "x": 250,
+   "y": 56,
+   "text": "the 16 functions, four of them:",
+   "size": 14,
+   "narrow": {
+    "x": 196,
+    "y": 50,
+    "size": 12
+   }
+  },
+  {
+   "id": "g",
+   "type": "table",
+   "x": 250,
+   "y": 80,
+   "cellW": 100,
+   "cellH": 30,
+   "rows": [
+    [
+     "operator",
+     "column"
+    ],
+    [
+     "XOR",
+     "····"
+    ],
+    [
+     "XNOR",
+     "····"
+    ],
+    [
+     "NAND",
+     "····"
+    ],
+    [
+     "x→y",
+     "····"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 196,
+    "y": 74,
+    "cellW": 92,
+    "cellH": 26
+   }
+  },
+  {
+   "id": "r",
+   "type": "text",
+   "x": 320.0,
+   "y": 240,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "y": 236,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Row xy = 00: x*y = 1. x*0 = x′ gives the rows with y = 0.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x*y"
+       ],
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row xy = 01: x*y = 0. x*1 = x gives the rows with y = 1.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x*y"
+       ],
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row xy = 10: x*y = 0. x*0 = x′ gives the rows with y = 0.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x*y"
+       ],
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row xy = 11: x*y = 1. x*1 = x gives the rows with y = 1.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x*y"
+       ],
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The column of x*y is 1001 (rows 00, 01, 10, 11). Comparing with the gallery: XOR is 0110, not it.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "rows": [
+       [
+        "operator",
+        "column"
+       ],
+       [
+        "XOR",
+        "0110"
+       ],
+       [
+        "XNOR",
+        "····"
+       ],
+       [
+        "NAND",
+        "····"
+       ],
+       [
+        "x→y",
+        "····"
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The column of x*y is 1001 (rows 00, 01, 10, 11). Comparing with the gallery: it matches XNOR.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "rows": [
+       [
+        "operator",
+        "column"
+       ],
+       [
+        "XOR",
+        "0110"
+       ],
+       [
+        "XNOR",
+        "1001"
+       ],
+       [
+        "NAND",
+        "····"
+       ],
+       [
+        "x→y",
+        "····"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The column of x*y is 1001 (rows 00, 01, 10, 11). Comparing with the gallery: NAND is 1110, not it.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "rows": [
+       [
+        "operator",
+        "column"
+       ],
+       [
+        "XOR",
+        "0110"
+       ],
+       [
+        "XNOR",
+        "1001"
+       ],
+       [
+        "NAND",
+        "1110"
+       ],
+       [
+        "x→y",
+        "····"
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The column of x*y is 1001 (rows 00, 01, 10, 11). Comparing with the gallery: x→y is 1101, not it.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "rows": [
+       [
+        "operator",
+        "column"
+       ],
+       [
+        "XOR",
+        "0110"
+       ],
+       [
+        "XNOR",
+        "1001"
+       ],
+       [
+        "NAND",
+        "1110"
+       ],
+       [
+        "x→y",
+        "1101"
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x*y is XNOR. Its laws now apply: commutative, associative, x*x = 1, 1*y = y — so (A*B)*B = A*(B*B) = A*1 = A.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": "x*y = x ⊙ y (XNOR)",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

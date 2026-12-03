@@ -18,7 +18,7 @@
    "w": 130,
    "h": 54,
    "label": "job queue",
-   "size": 12,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "y": 50,
@@ -33,7 +33,7 @@
    "w": 130,
    "h": 54,
    "label": "ready queue",
-   "size": 12,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 190,
@@ -49,7 +49,7 @@
    "w": 150,
    "h": 54,
    "label": "CPU",
-   "size": 12,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 105,
@@ -61,16 +61,16 @@
   {
    "id": "susp",
    "type": "box",
-   "x": 240,
+   "x": 225,
    "y": 220,
-   "w": 130,
+   "w": 160,
    "h": 54,
    "label": "suspended (swap)",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "dashed": true,
    "narrow": {
-    "x": 105,
+    "x": 95,
     "y": 280,
     "w": 150,
     "h": 50
@@ -121,11 +121,11 @@
   {
    "id": "so-t",
    "type": "text",
-   "x": 330,
-   "y": 140,
+   "x": 400,
+   "y": 150,
    "text": "swap out",
    "anchor": "start",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -135,11 +135,11 @@
   {
    "id": "si-t",
    "type": "text",
-   "x": 330,
-   "y": 170,
+   "x": 400,
+   "y": 182,
    "text": "swap in",
    "anchor": "start",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -152,7 +152,7 @@
    "x": 20,
    "y": 320,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
     "y": 380

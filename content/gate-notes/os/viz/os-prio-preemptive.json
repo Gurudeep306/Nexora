@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Preemptive priority: the best ready process always runs",
- "width": 640,
+ "width": 500,
  "height": 420,
  "narrow": {
   "width": 340,
@@ -19,7 +19,7 @@
    "h": 48,
    "label": "CPU idle",
    "tone": "muted",
-   "size": 14,
+   "size": 16,
    "narrow": {
     "x": 12,
     "w": 96
@@ -47,7 +47,7 @@
    "type": "gantt",
    "x": 20,
    "y": 150,
-   "w": 600,
+   "w": 460,
    "h": 40,
    "t0": 0,
    "t1": 17,
@@ -65,7 +65,7 @@
    "type": "table",
    "x": 20,
    "y": 240,
-   "cellW": 92,
+   "cellW": 76,
    "cellH": 26,
    "rows": [
     [
@@ -122,7 +122,7 @@
    "narrow": {
     "x": 10,
     "y": 300,
-    "cellW": 53
+    "cellW": 50
    }
   }
  ],

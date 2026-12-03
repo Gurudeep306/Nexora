@@ -109,12 +109,12 @@ def klt_block(n_kernel, blocking_idx):
 STEPS_OF_INCREMENT = ("load", "add", "store")
 
 
-def counter_run(schedule):
+def counter_run(schedule, threads=("T1", "T2")):
     """schedule: list of (thread, step) with step in {'load','add','store'}.
-    Returns (final_value_of_shared, lost_updates)."""
+    Returns (final_value_of_shared, lost_updates). Works for any thread names."""
     shared = 0
-    regs = {"T1": 0, "T2": 0}
-    done = {"T1": 0, "T2": 0}  # completed increments
+    regs = {t: 0 for t in threads}
+    done = {t: 0 for t in threads}  # completed increments
     for th, step in schedule:
         if step == "load":
             regs[th] = shared
@@ -123,7 +123,7 @@ def counter_run(schedule):
         elif step == "store":
             shared = regs[th]
             done[th] += 1
-    total = done["T1"] + done["T2"]
+    total = sum(done.values())
     return shared, total - shared  # lost updates
 
 
@@ -141,6 +141,20 @@ def bad_schedule():
     """The classic lost update: T1 loads, T2 loads/adds/stores, T1 adds/stores."""
     return [("T1", "load"), ("T2", "load"), ("T2", "add"), ("T2", "store"),
             ("T1", "add"), ("T1", "store")]
+
+
+def bad_schedule_2():
+    """Mirror image: T2 loads first, T1 loads, T1 adds/stores, then T2 — still one lost update."""
+    return [("T2", "load"), ("T1", "load"), ("T1", "add"), ("T1", "store"),
+            ("T2", "add"), ("T2", "store")]
+
+
+def bad_schedule_3():
+    """Three threads all load before any store: only the last store survives (2 lost)."""
+    sched = [("T1", "load"), ("T2", "load"), ("T3", "load")]
+    for th in ("T3", "T2", "T1"):
+        sched += [(th, "add"), (th, "store")]
+    return sched
 
 
 # ── Context switch: what must be saved ──────────────────────────────────────
@@ -234,6 +248,8 @@ if __name__ == "__main__":
     assert klt_block(3, 1) == [1]
     assert counter_run(good_schedule(1)) == (2, 0)
     assert counter_run(bad_schedule()) == (1, 1)
+    assert counter_run(bad_schedule_2()) == (1, 1)
+    assert counter_run(bad_schedule_3(), threads=("T1", "T2", "T3")) == (1, 2)
     assert saves_on_thread_switch("program counter") and not saves_on_thread_switch("page-table base register")
     assert all(is_shared(x) for x, _ in SHARED) and not any(is_shared(x) for x, _ in PRIVATE)
     print("oslib_c1_06: ok")

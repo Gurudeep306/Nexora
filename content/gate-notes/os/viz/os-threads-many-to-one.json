@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Many-to-one model",
  "width": 640,
- "height": 340,
+ "height": 348,
  "narrow": {
   "width": 340,
   "height": 330,
@@ -14,13 +14,13 @@
    "id": "ulab",
    "type": "text",
    "x": 320,
-   "y": 32,
+   "y": 34,
    "text": "user threads",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 170,
-    "y": 34,
+    "y": 32,
     "size": 11
    }
   },
@@ -28,14 +28,15 @@
    "id": "U1",
    "type": "node",
    "cx": 90,
-   "cy": 70,
+   "cy": 78,
    "r": 24,
    "label": "U1",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 45,
-    "cy": 76,
-    "r": 20,
+    "cy": 72,
+    "r": 19,
     "size": 11
    }
   },
@@ -43,14 +44,15 @@
    "id": "U2",
    "type": "node",
    "cx": 240,
-   "cy": 70,
+   "cy": 78,
    "r": 24,
    "label": "U2",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 129,
-    "cy": 76,
-    "r": 20,
+    "cy": 72,
+    "r": 19,
     "size": 11
    }
   },
@@ -58,28 +60,15 @@
    "id": "U3",
    "type": "node",
    "cx": 390,
-   "cy": 70,
+   "cy": 78,
    "r": 24,
    "label": "U3",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 213,
-    "cy": 76,
-    "r": 20,
-    "size": 11
-   }
-  },
-  {
-   "id": "klab",
-   "type": "text",
-   "x": 320,
-   "y": 192,
-   "text": "kernel threads / LWPs",
-   "anchor": "middle",
-   "size": 13,
-   "narrow": {
-    "x": 170,
-    "y": 186,
+    "cy": 72,
+    "r": 19,
     "size": 11
    }
   },
@@ -87,15 +76,29 @@
    "id": "K",
    "type": "node",
    "cx": 170,
-   "cy": 230,
+   "cy": 236,
    "r": 26,
    "label": "K",
    "tone": "ink",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 100,
-    "cy": 220,
-    "r": 24,
+    "cy": 216,
+    "r": 22,
+    "size": 11
+   }
+  },
+  {
+   "id": "klab",
+   "type": "text",
+   "x": 320,
+   "y": 284,
+   "text": "kernel threads / LWPs",
+   "anchor": "middle",
+   "size": 16,
+   "narrow": {
+    "x": 170,
+    "y": 258,
     "size": 11
    }
   },
@@ -124,14 +127,14 @@
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 310,
+   "y": 322,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 300,
+    "y": 306,
     "size": 11
    }
   }

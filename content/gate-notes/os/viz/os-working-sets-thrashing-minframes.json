@@ -2,10 +2,10 @@
  "version": 1,
  "title": "The minimum number of frames a process needs",
  "width": 640,
- "height": 260,
+ "height": 236,
  "narrow": {
   "width": 340,
-  "height": 290,
+  "height": 236,
   "below": 560
  },
  "intro": "An instruction whose operand can straddle a page boundary needs two frames. With one frame it faults forever.",
@@ -14,33 +14,108 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "minimum frames: an instruction that straddles pages",
-   "size": 12,
+   "y": 30,
+   "text": "minimum frames per process",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "code",
-   "type": "code",
+   "id": "n0",
+   "type": "text",
    "x": 20,
-   "y": 70,
-   "w": 600,
-   "lineH": 24,
-   "lines": [
-    "mov rax,[2050]  ; page 2 off 2",
-    "add rax,[4098]  ; page 4 off 2",
-    "; needs 2 frames minimum"
-   ],
-   "numbers": true,
+   "y": 66,
+   "text": "1",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
    "narrow": {
-    "x": 10,
-    "w": 320
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c0",
+   "type": "text",
+   "x": 46,
+   "y": 66,
+   "text": "mov rax,[2050]  ; page 2",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 20,
+   "y": 92,
+   "text": "2",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 46,
+   "y": 92,
+   "text": "add rax,[4098]  ; page 4",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 20,
+   "y": 118,
+   "text": "3",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 46,
+   "y": 118,
+   "text": "; needs 2 frames min",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
    }
   },
   {
@@ -49,30 +124,28 @@
    "x": 20,
    "y": 170,
    "text": "",
-   "size": 12,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 180,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 220,
+   "x": 20,
+   "y": 198,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 240,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -83,7 +156,7 @@
     {
      "id": "note",
      "set": {
-      "text": "minimum frames per process: decided by the ISA"
+      "text": "min frames: decided by the ISA"
      }
     }
    ]
@@ -92,21 +165,21 @@
    "caption": "Example with 1 KB pages: address 2050 = page 2, offset 2 (2×1024 + 2 = 2050). So `mov rax, [2050]` touches page 2.",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 0
+      "tone": "accent"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "2050 = 2×1024 + 2 -> page 2, offset 2"
+      "text": "2050 -> page 2, offset 2"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "split: page = addr // 1024, offset = addr % 1024"
+      "text": "page = addr // 1024"
      }
     }
    ]
@@ -115,21 +188,27 @@
    "caption": "Address 4098 = 4×1024 + 2 = page 4, offset 2. The `add` touches page 4. One instruction now needs pages 2 AND 4 resident at once — at least 2 frames.",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 1
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "4098 = 4×1024 + 2 -> page 4, offset 2; need pages 2 and 4"
+      "text": "4098 -> page 4: need 2+4"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "one instruction, two pages -> minimum 2 frames"
+      "text": "one instruction, two pages"
      }
     }
    ]
@@ -138,16 +217,22 @@
    "caption": "With 2 frames: page 2 faults into frame 0, page 4 faults into frame 1, the instruction completes. 2 faults, then hits.",
    "patches": [
     {
+     "id": "c1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
      "id": "fr",
      "set": {
-      "text": "2 frames: page2 F -> frame0, page4 F -> frame1, done",
+      "text": "2 frames: 2 faults, done",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "enough frames -> instruction completes"
+      "text": "enough frames -> completes"
      }
     }
    ]
@@ -158,14 +243,14 @@
     {
      "id": "fr",
      "set": {
-      "text": "1 frame: page2 F, page4 F (evicts 2), page2 F (evicts 4), ...",
+      "text": "1 frame: 2F 4F 2F 4F ...",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "round-robin eviction between the two pages: 100% fault rate"
+      "text": "ping-pong eviction: 100% faults"
      }
     }
    ]
@@ -176,7 +261,7 @@
     {
      "id": "note",
      "set": {
-      "text": "below the minimum -> infinite fault loop (thrashing of one instruction)"
+      "text": "below min -> infinite fault loop"
      }
     }
    ]
@@ -187,13 +272,13 @@
     {
      "id": "fr",
      "set": {
-      "text": "allocation schemes are clamped at the ISA minimum"
+      "text": "alloc clamped at ISA minimum"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "every process gets >= min frames, or it cannot run at all"
+      "text": ">= min frames, or it cannot run"
      }
     }
    ]
@@ -204,14 +289,14 @@
     {
      "id": "fr",
      "set": {
-      "text": "min frames: from the ISA, not RAM/page size",
+      "text": "min frames: from the ISA",
       "weight": "bold"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "min frames from the ISA; below it: permanent thrashing",
+      "text": "below it: permanent thrashing",
       "weight": "bold",
       "tone": "success"
      }

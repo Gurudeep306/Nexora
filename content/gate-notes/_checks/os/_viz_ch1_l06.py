@@ -5,6 +5,12 @@
     python3 content/gate-notes/_checks/os/_viz_ch1_l06.py           # check current
 
 Scene names all start with os-threads- (max 40 chars).
+
+Text sizes: the audit renders the wide canvas (640 units) at 487 px, so every
+label on the wide canvas is >= 16 units (16 units ≈ 12.3 px on screen). Scenes
+that use the engine-fixed small labels of `stack` ("← top", 12) or `chart`
+(bar labels, 12) keep their whole drawing within ~455 units wide, so the fitted
+viewBox scales them up past 12 px. The phone canvas (340 units) uses 11-12.
 """
 import sys
 import pathlib
@@ -19,6 +25,24 @@ from oslib_c1_06 import (  # noqa: E402
     model_map, ult_block, klt_block, counter_run, good_schedule, bad_schedule,
     THREAD_CTX_SAVE, PROCESS_CTX_SAVE, saves_on_thread_switch,
 )
+
+# Short display names for the shared/private table (same order as ITEMS).
+DISP = {
+    "code (text) segment": "code segment",
+    "data segment (global variables)": "globals (data)",
+    "heap": "heap",
+    "open files (file-descriptor table)": "open files",
+    "address space / page table": "address space",
+    "process id and signal handlers": "pid, handlers",
+    "child processes": "children",
+    "stack": "stack",
+    "registers": "registers",
+    "program counter": "program counter",
+    "stack pointer": "stack pointer",
+    "thread id": "thread id",
+    "thread-local storage": "TLS",
+    "per-thread signal mask (POSIX)": "signal mask",
+}
 
 
 def B(id, x, y, w, h, label, **kw):
@@ -66,40 +90,40 @@ def one_process():
         wide = W > 400
         if wide:
             els = [
-                B("proc", 20, 36, 600, 268, "", size=13),
-                T("plabel", 320, 56, "one process: one shared address space", anchor="middle", size=13),
-                B("code", 40, 76, 170, 44, "code", tone="muted", size=13),
-                B("data", 230, 76, 180, 44, "globals+heap", tone="muted", size=13),
-                B("files", 430, 76, 170, 44, "open files", tone="muted", size=13),
-                N("t1", 110, 200, 24, "T1", tone="muted", size=13),
-                N("t2", 270, 200, 24, "T2", tone="muted", size=13),
-                B("r1", 40, 240, 140, 36, "T1: PC+regs", tone="muted", size=12),
-                B("r2", 200, 240, 140, 36, "T2: PC+regs", tone="muted", size=12),
-                ST("s1", 400, 150, 80, 24, [], "T1 stack", cap=4),
-                ST("s2", 520, 150, 80, 24, [], "T2 stack", cap=4),
+                B("proc", 16, 36, 428, 244, "", size=16),
+                T("plabel", 230, 60, "one process: one shared address space", anchor="middle", size=16),
+                B("code", 30, 80, 110, 38, "code", tone="muted", size=16),
+                B("data", 150, 80, 120, 38, "globals+heap", tone="muted", size=16),
+                B("files", 280, 80, 150, 38, "open files", tone="muted", size=16),
+                N("t1", 80, 190, 20, "T1", tone="muted", size=16),
+                N("t2", 190, 190, 20, "T2", tone="muted", size=16),
+                B("r1", 30, 226, 110, 34, "T1: PC+regs", tone="muted", size=16),
+                B("r2", 150, 226, 110, 34, "T2: PC+regs", tone="muted", size=16),
+                ST("s1", 284, 140, 52, 30, [], "T1 stack", cap=3),
+                ST("s2", 398, 140, 52, 30, [], "T2 stack", cap=3),
                 A("a1", "t1", "data", tone="muted"),
                 A("a2", "t2", "data", tone="muted"),
-                T("note", 320, 330, "", anchor="middle", size=13, weight="bold"),
+                T("note", 230, 314, "", anchor="middle", size=16, weight="bold"),
             ]
-            h = 360
+            h = 336
         else:
             els = [
-                B("proc", 12, 28, 316, 336, "", size=12),
+                B("proc", 10, 26, 320, 306, "", size=12),
                 T("plabel", 170, 46, "one process: one shared address space", anchor="middle", size=11),
-                B("code", 24, 62, 130, 36, "code", tone="muted", size=11),
-                B("data", 186, 62, 130, 36, "globals+heap", tone="muted", size=11),
-                B("files", 24, 108, 292, 36, "open files", tone="muted", size=11),
-                N("t1", 80, 196, 22, "T1", tone="muted", size=12),
-                N("t2", 210, 196, 22, "T2", tone="muted", size=12),
-                B("r1", 24, 228, 112, 30, "T1: PC+regs", tone="muted", size=11),
-                B("r2", 156, 228, 112, 30, "T2: PC+regs", tone="muted", size=11),
-                ST("s1", 24, 266, 64, 20, [], "T1 stack", cap=3),
-                ST("s2", 240, 266, 64, 20, [], "T2 stack", cap=3),
+                B("code", 20, 62, 92, 32, "code", tone="muted", size=11),
+                B("data", 120, 62, 104, 32, "globals+heap", tone="muted", size=11),
+                B("files", 20, 104, 204, 32, "open files", tone="muted", size=11),
+                N("t1", 70, 182, 18, "T1", tone="muted", size=12),
+                N("t2", 180, 182, 18, "T2", tone="muted", size=12),
+                B("r1", 20, 214, 96, 28, "T1: PC+regs", tone="muted", size=11),
+                B("r2", 126, 214, 96, 28, "T2: PC+regs", tone="muted", size=11),
+                ST("s1", 204, 148, 44, 24, [], "T1 stack", cap=3),
+                ST("s2", 302, 148, 34, 24, [], "T2 stack", cap=3),
                 A("a1", "t1", "data", tone="muted"),
                 A("a2", "t2", "data", tone="muted"),
-                T("note", 170, 358, "", anchor="middle", size=11, weight="bold"),
+                T("note", 170, 344, "", anchor="middle", size=11, weight="bold"),
             ]
-            h = 380
+            h = 364
         return {"title": "One process, two threads: what is shared, what is private",
                 "height": h,
                 "intro": "A process is a container: one address space holding code, globals, heap and open files. Threads are the things that run inside it — each with its own program counter, registers and stack.",
@@ -135,13 +159,13 @@ def one_process():
 # ── 2. Two threads sharing data with separate stacks ────────────────────────
 WORKER_SCENE_LINES = [
     "int shared = 0;",
-    "void *worker(void *arg) {",
-    "  int id = *(int *)arg;",
+    "void *worker(void *a) {",
+    "  int id = *(int *)a;",
     "  shared += 100;",
     "  printf(...);",
     "  return NULL;",
     "}",
-    "main: create, join, create, join",
+    "main: create+join ×2",
 ]
 
 
@@ -150,32 +174,32 @@ def two_stacks():
         wide = W > 400
         if wide:
             els = [
-                {"id": "code", "type": "code", "x": 20, "y": 36, "w": 300, "lineH": 24,
-                 "lines": WORKER_SCENE_LINES, "size": 12},
-                B("shr", 350, 44, 130, 48, "shared = 0", mono=True, tone="accent", size=13),
+                {"id": "code", "type": "code", "x": 10, "y": 36, "w": 280, "lineH": 24,
+                 "lines": WORKER_SCENE_LINES, "size": 16},
+                B("shr", 310, 44, 132, 44, "shared = 0", mono=True, tone="accent", size=16),
                 A("aw", "code", "shr", tone="muted", curve=0.1),
-                ST("s1", 360, 130, 60, 22, [], "T1 stack", cap=3),
-                ST("s2", 450, 130, 60, 22, [], "T2 stack", cap=3),
-                T("out1", 350, 240, "", size=12, mono=True),
-                T("out2", 350, 260, "", size=12, mono=True),
-                T("out3", 350, 280, "", size=12, mono=True),
-                T("note", 320, 322, "", anchor="middle", size=13, weight="bold"),
+                ST("s1", 310, 122, 60, 30, [], "T1 stack", cap=3),
+                ST("s2", 382, 122, 60, 30, [], "T2 stack", cap=3),
+                T("out1", 310, 252, "", size=16, mono=True),
+                T("out2", 310, 276, "", size=16, mono=True),
+                T("out3", 310, 300, "", size=16, mono=True),
+                T("note", 226, 336, "", anchor="middle", size=16, weight="bold"),
             ]
-            h = 350
+            h = 356
         else:
             els = [
-                {"id": "code", "type": "code", "x": 10, "y": 28, "w": 190, "lineH": 20,
+                {"id": "code", "type": "code", "x": 8, "y": 26, "w": 184, "lineH": 20,
                  "lines": WORKER_SCENE_LINES, "size": 11},
-                B("shr", 210, 36, 120, 44, "shared = 0", mono=True, tone="accent", size=12),
+                B("shr", 200, 34, 128, 40, "shared = 0", mono=True, tone="accent", size=12),
                 A("aw", "code", "shr", tone="muted"),
-                ST("s1", 210, 120, 55, 20, [], "T1 stack", cap=3),
-                ST("s2", 275, 120, 55, 20, [], "T2 stack", cap=3),
-                T("out1", 210, 232, "", size=11, mono=True),
-                T("out2", 210, 250, "", size=11, mono=True),
-                T("out3", 210, 268, "", size=11, mono=True),
+                ST("s1", 200, 108, 52, 22, [], "T1 stack", cap=3),
+                ST("s2", 260, 108, 52, 22, [], "T2 stack", cap=3),
+                T("out1", 200, 224, "", size=11, mono=True),
+                T("out2", 200, 244, "", size=11, mono=True),
+                T("out3", 200, 264, "", size=11, mono=True),
                 T("note", 170, 300, "", anchor="middle", size=11, weight="bold"),
             ]
-            h = 330
+            h = 324
         return {"title": "Two threads, one shared variable, two separate stacks",
                 "height": h,
                 "intro": "Thread T1 and thread T2 both run worker(). Watch the shared variable change and notice that each thread pushes frames on its OWN stack — the two stacks never mix.",
@@ -185,7 +209,7 @@ def two_stacks():
                          P("code", current=7)),
                     step("pthread_create makes T1 run worker(&a). T1 starts executing the function; its argument lands on T1's own stack.",
                          P("code", current=1), P("s1", items=["arg=&a"], tone="accent")),
-                    step("Line 'int id = *(int *)arg;' copies the argument into a local. The local lives in a stack frame of T1 only — T2 cannot see it.",
+                    step("Line 'int id = *(int *)a;' copies the argument into a local. The local lives in a stack frame of T1 only — T2 cannot see it.",
                          P("code", current=2), P("s1", items=["id=1", "arg=&a"])),
                     step("Line 'shared += 100;' reads the ONE shared variable (still 0) into T1's register...",
                          P("code", current=3)),
@@ -212,18 +236,18 @@ def two_stacks():
 
 # ── 3. PYQ 2017 walkthrough: the shared/private table ───────────────────────
 def pyq_2017():
-    rows = [["item", "shared?"]] + [[name, ""] for name, _ in ITEMS]
+    rows = [["item", "shared?"]] + [[DISP[name], ""] for name, _ in ITEMS]
 
     def build(W):
         wide = W > 400
         return {"title": "What all threads of a process share (GATE 2017 walkthrough)",
-                "height": 470 if wide else 500,
+                "height": 486 if wide else 500,
                 "intro": "Fill the table item by item. Shared means: one copy in the process address space, reachable by every thread. Private means: one copy per thread.",
                 "elements": [
                     {"id": "tbl", "type": "table", "x": 20 if wide else 12, "y": 36,
-                     "cellW": 250 if wide else 200, "cellH": 26 if wide else 25,
+                     "cellW": 260 if wide else 163, "cellH": 26 if wide else 25,
                      "rows": [r[:] for r in rows], "header": True, "highlight": []},
-                    T("note", W / 2, 440 if wide else 480, "", anchor="middle", size=13 if wide else 12, weight="bold"),
+                    T("note", W / 2, 456 if wide else 482, "", anchor="middle", size=16 if wide else 12, weight="bold"),
                 ],
                 "steps": pyq_2017_steps()}
     return responsive(build)
@@ -236,14 +260,11 @@ def pyq_2017_steps():
         verdict = "yes" if sh else "no"
         why = ("lives in the process address space — one copy for all threads"
                if sh else "is per-thread state — one copy for each thread")
-        rows = [[r[0], r[1]] for r in [["item", "shared?"]] + [[n, ""] for n, _ in ITEMS]]
+        rows = [["item", "shared?"]] + [[DISP[n], ""] for n, _ in ITEMS]
         for j, (n2, s2) in enumerate(ITEMS[:i + 1]):
             rows[j + 1][1] = "yes" if s2 else "no"
         out.append(step(f"{name}: {verdict} — {why}.",
-                        P("tbl", rows=rows, highlight=[[row, 1]]),
-                        **{}))
-        out[-1]["patches"][0]["set"]["highlight"] = [[row, 1]]
-        out[-1]["patches"][0]["set"]["rows"] = rows
+                        P("tbl", rows=rows, highlight=[[row, 1]])))
     out.append(step("All rows filled. Shared: code, globals, heap, open files, the address space itself. Private: stack, registers, program counter, thread-local storage. GATE 2017-2 asks exactly four of these — only the address space is shared, key B; IT 2004 asks the reverse — the stack is NOT shared, key A; GATE 2017-1: heap and globals both shared, key D.",
                      P("note", text="shared = address space; stack/regs/PC are private")))
     return out
@@ -251,8 +272,6 @@ def pyq_2017_steps():
 
 # ── 4. The economy of threads: create/switch costs ──────────────────────────
 def create_cost():
-    bars0 = []
-
     def mk_bars(vals):
         labels = ["fork", "thr create", "proc switch", "thr switch"]
         tones = ["danger", "success", "warning", "accent"]
@@ -263,14 +282,14 @@ def create_cost():
     def build(W):
         wide = W > 400
         return {"title": "Why threads are cheap: create and switch costs",
-                "height": 330 if wide else 350,
+                "height": 300 if wide else 300,
                 "intro": f"Illustrative typical costs: fork {PROC_CREATE_US} µs vs pthread_create {THREAD_CREATE_US} µs; switching processes {PROC_SWITCH_US} µs vs threads {THREAD_SWITCH_US} µs. Watch the ratios.",
                 "elements": [
-                    {"id": "ch", "type": "chart", "x": 20 if wide else 12, "y": 40,
-                     "w": W - 40 if wide else W - 24, "h": 180, "bars": mk_bars([0, 0, 0, 0]),
+                    {"id": "ch", "type": "chart", "x": 12 if wide else 10, "y": 44 if wide else 40,
+                     "w": 430 if wide else 320, "h": 190 if wide else 180, "bars": mk_bars([0, 0, 0, 0]),
                      "max": PROC_CREATE_US, "unit": " µs", "label": "cost (µs)"},
-                    T("note", W / 2, 268 if wide else 290, "", anchor="middle", size=13 if wide else 12, weight="bold"),
-                    T("mem", W / 2, 300 if wide else 330, "", anchor="middle", size=12 if wide else 11),
+                    T("note", 12 if wide else 10, 252 if wide else 244, "", anchor="start", size=16 if wide else 11, weight="bold"),
+                    T("mem", 12 if wide else 10, 284 if wide else 276, "", anchor="start", size=16 if wide else 11),
                 ],
                 "steps": [
                     step("Start with nothing. These are the four costs that decide between processes and threads on a busy server.",
@@ -286,7 +305,7 @@ def create_cost():
                     step(f"So a server handling 1000 clients spends 1000 × {PROC_CREATE_US} µs = 1.000 s creating processes, but only 1000 × {THREAD_CREATE_US} µs = 0.050 s creating threads. This economy is why servers, browsers and databases are threaded.",
                          P("note", text=f"create ×{create_ratio()}, switch ×{switch_ratio()} cheaper")),
                     step(f"Memory tells the same story: fork duplicates the page table ({fork_page_table_bytes()} B for a 4 MB address space per process); threads share it, so 1000 threads cost 0 extra page-table memory.",
-                         P("mem", text=f"fork copies {fork_page_table_bytes()} B of page table; threads copy 0")),
+                         P("mem", text=f"fork copies {fork_page_table_bytes()} B page table; threads 0")),
                     step("Summary: threads win on all four costs — creation is 20× cheaper, switching 5× cheaper, and no page table is duplicated. That is why 'lightweight process' is not just a nickname.",
                          P("note", text="threads are the cheap unit of execution")),
                 ]}
@@ -299,30 +318,32 @@ def ult_block_scene():
         wide = W > 400
         if wide:
             els = [
-                N("u1", 160, 60, 24, "U1", tone="accent"),
-                N("u2", 320, 60, 24, "U2", tone="accent"),
-                N("u3", 480, 60, 24, "U3", tone="accent"),
-                T("ulab", 320, 24, "user threads (kernel sees ONE process)", anchor="middle", size=12),
+                N("u1", 160, 70, 24, "U1", tone="accent", size=16),
+                N("u2", 320, 70, 24, "U2", tone="accent", size=16),
+                N("u3", 480, 70, 24, "U3", tone="accent", size=16),
+                T("ulab", 320, 30, "user threads (kernel sees ONE process)", anchor="middle", size=16),
                 A("a1", "u1", "k"), A("a2", "u2", "k"), A("a3", "u3", "k"),
-                N("k", 320, 220, 30, "1 kernel thread", tone="ink", size=12),
-                B("call", 60, 300, 220, 40, "U1 calls read() — blocks", tone="muted", size=12),
+                N("k", 320, 230, 30, "K", tone="ink", size=16),
+                T("klab", 320, 276, "1 kernel thread", anchor="middle", size=16),
+                B("call", 60, 310, 250, 40, "U1 calls read() — blocks", tone="muted", size=16),
                 A("ac", "call", "k", tone="muted"),
-                T("note", 620, 322, "", anchor="end", size=13, weight="bold"),
+                T("note", 620, 336, "", anchor="end", size=16, weight="bold"),
             ]
-            h = 360
+            h = 364
         else:
             els = [
-                N("u1", 70, 66, 22, "U1", tone="accent"),
-                N("u2", 170, 66, 22, "U2", tone="accent"),
-                N("u3", 270, 66, 22, "U3", tone="accent"),
-                T("ulab", 170, 30, "user threads (kernel sees ONE process)", anchor="middle", size=11),
+                N("u1", 70, 66, 20, "U1", tone="accent", size=12),
+                N("u2", 170, 66, 20, "U2", tone="accent", size=12),
+                N("u3", 270, 66, 20, "U3", tone="accent", size=12),
+                T("ulab", 170, 32, "user threads (kernel sees ONE process)", anchor="middle", size=11),
                 A("a1", "u1", "k"), A("a2", "u2", "k"), A("a3", "u3", "k"),
-                N("k", 170, 210, 26, "1 kernel thread", tone="ink", size=11),
-                B("call", 60, 280, 220, 38, "U1 calls read() — blocks", tone="muted", size=11),
+                N("k", 170, 200, 26, "K", tone="ink", size=12),
+                T("klab", 170, 240, "1 kernel thread", anchor="middle", size=11),
+                B("call", 40, 272, 260, 36, "U1 calls read() — blocks", tone="muted", size=11),
                 A("ac", "call", "k", tone="muted"),
-                T("note", 170, 338, "", anchor="middle", size=11, weight="bold"),
+                T("note", 170, 332, "", anchor="middle", size=11, weight="bold"),
             ]
-            h = 370
+            h = 352
         return {"title": "User-level threads: one blocking call blocks the whole process",
                 "height": h,
                 "intro": "In the many-to-one model a library in user space multiplexes U1, U2, U3 onto a single kernel thread. The kernel cannot see the user threads at all.",
@@ -337,14 +358,14 @@ def ult_block_scene():
                     step("Now U1 calls read() on a socket. A system call goes into the kernel — the kernel knows only the single process/thread.",
                          P("call", tone="warning", fill="warning"), P("ac", tone="accent")),
                     step("The kernel blocks that one kernel thread until the data arrives. Since ALL user threads live on it, the whole process is blocked — U2 and U3 cannot run even if they are ready.",
-                         P("k", tone="danger", fill="danger", label="BLOCKED"), P("u1", tone="danger"), P("u2", tone="danger"), P("u3", tone="danger")),
+                         P("k", tone="danger", fill="danger"), P("u1", tone="danger"), P("u2", tone="danger"), P("u3", tone="danger")),
                     step("This is the classic many-to-one weakness (GATE 2004, statement 2): one blocking system call blocks every user thread of the process.",
                          P("note", text="blocking call in ULT blocks ALL threads")),
                     step("A second weakness: with only one kernel thread, the process can never use more than one CPU, even on a multiprocessor machine — no true parallelism.",
-                         P("call", tone="muted", label="U1 calls read()"), P("k", tone="warning", label="1 kernel thread")),
+                         P("call", tone="muted", label="U1 calls read()"), P("k", tone="warning")),
                     step("When the read finally completes, the kernel wakes the process and the user-space library resumes one of U1–U3. Recovery works — the damage was the waiting time.",
-                         P("k", tone="success", label="awake"), P("u1", tone="accent"), P("u2", tone="accent"), P("u3", tone="accent"),
-                         P("note", text=" ULT: fast switch, but blocking hurts")),
+                         P("k", tone="success"), P("u1", tone="accent"), P("u2", tone="accent"), P("u3", tone="accent"),
+                         P("note", text="ULT: fast switch, but blocking hurts")),
                 ]}
     return responsive(build)
 
@@ -353,16 +374,18 @@ def ult_block_scene():
 def klt_block_scene():
     def build(W):
         wide = W > 400
-        pad = 20 if wide else 12
+        pad = 20 if wide else 10
         labels = ["K1 (thread 1)", "K2 (thread 2)", "K3 (thread 3)"]
-        ys = [36, 106, 176] if wide else [36, 110, 184]
+        ys = [46, 152, 258] if wide else [42, 122, 202]
+        hh = 30 if wide else 26
         els = []
         for i, lab in enumerate(labels):
-            els.append({"id": f"g{i}", "type": "gantt", "x": pad, "y": ys[i], "w": W - 2 * pad, "h": 34,
-                        "t0": 0, "t1": 9, "bars": [], "cursor": 0, "label": lab, "size": 12 if wide else 11})
-        els.append(T("note", W / 2, 250 if wide else 262, "", anchor="middle", size=13 if wide else 12, weight="bold"))
+            els.append(T(f"rl{i}", pad, ys[i] - 22, lab, size=16 if wide else 11))
+            els.append({"id": f"g{i}", "type": "gantt", "x": pad, "y": ys[i], "w": W - 2 * pad, "h": hh,
+                        "t0": 0, "t1": 9, "bars": [], "cursor": 0, "size": 17 if wide else 13})
+        els.append(T("note", W / 2, (ys[-1] + hh + 46) if wide else (ys[-1] + hh + 40), "", anchor="middle", size=16 if wide else 11, weight="bold"))
         return {"title": "Kernel-level threads: only the calling thread blocks",
-                "height": 290 if wide else 310,
+                "height": (ys[-1] + hh + 66) if wide else (ys[-1] + hh + 58),
                 "intro": "In the one-to-one model each user thread has its own kernel thread. K1 makes a blocking read at t = 2 — watch K2 and K3 keep running on the CPU.",
                 "elements": els,
                 "steps": [
@@ -418,30 +441,30 @@ def model_diagram(model):
         if wide:
             ux = {u: 90 + i * 150 for i, u in enumerate(users)}
             kx = {k: 170 + i * 220 for i, k in enumerate(kernels)}
-            uy, ky = 70, 230
-            els = [T("ulab", 320, 32, "user threads", anchor="middle", size=13)]
+            uy, ky = 78, 236
+            els = [T("ulab", 320, 34, "user threads", anchor="middle", size=16)]
             for u in users:
-                els.append(N(u, ux[u], uy, 24, u, tone="accent"))
-            els.append(T("klab", 320, 192, "kernel threads / LWPs", anchor="middle", size=13))
+                els.append(N(u, ux[u], uy, 24, u, tone="accent", size=16))
             for k in kernels:
-                els.append(N(k, kx[k], ky, 26, k, tone="ink", size=12))
+                els.append(N(k, kx[k], ky, 26, k, tone="ink", size=16))
+            els.append(T("klab", 320, ky + 48, "kernel threads / LWPs", anchor="middle", size=16))
             for u, k in pairs:
                 els.append(A(f"m{u}", u, k, tone="muted"))
-            els.append(T("note", 320, 310, "", anchor="middle", size=13, weight="bold"))
-            h = 340
+            els.append(T("note", 320, 322, "", anchor="middle", size=16, weight="bold"))
+            h = 348
         else:
             ux = {u: 45 + i * 84 for i, u in enumerate(users)}
             kx = {k: 100 + i * 150 for i, k in enumerate(kernels)}
-            uy, ky = 76, 220
-            els = [T("ulab", 170, 34, "user threads", anchor="middle", size=11)]
+            uy, ky = 72, 216
+            els = [T("ulab", 170, 32, "user threads", anchor="middle", size=11)]
             for u in users:
-                els.append(N(u, ux[u], uy, 20, u, tone="accent", size=11))
-            els.append(T("klab", 170, 186, "kernel threads / LWPs", anchor="middle", size=11))
+                els.append(N(u, ux[u], uy, 19, u, tone="accent", size=11))
             for k in kernels:
-                els.append(N(k, kx[k], ky, 24, k, tone="ink", size=11))
+                els.append(N(k, kx[k], ky, 22, k, tone="ink", size=11))
+            els.append(T("klab", 170, ky + 42, "kernel threads / LWPs", anchor="middle", size=11))
             for u, k in pairs:
                 els.append(A(f"m{u}", u, k, tone="muted"))
-            els.append(T("note", 170, 300, "", anchor="middle", size=11, weight="bold"))
+            els.append(T("note", 170, 306, "", anchor="middle", size=11, weight="bold"))
             h = 330
         steps = model_steps(model, users, kernels, pairs)
         return {"title": title, "height": h, "intro": intro, "elements": els, "steps": steps}
@@ -510,18 +533,18 @@ def model_steps(model, users, kernels, pairs):
 # ── 10. pthread_create/join: the program runs ───────────────────────────────
 PROG1_LINES = [
     "int shared = 0;",
-    "void *worker(void *arg) {",
-    "  int id = *(int *)arg;",
+    "void *worker(void *a) {",
+    "  int id = *(int *)a;",
     "  shared += 100;",
-    "  printf(\"thread %d...\", id);",
+    "  printf(...);",
     "  return NULL;",
     "}",
     "int main(void) {",
-    "  pthread_create(&t1, NULL, worker, &a);",
-    "  pthread_join(t1, NULL);",
-    "  pthread_create(&t2, NULL, worker, &b);",
-    "  pthread_join(t2, NULL);",
-    "  printf(\"main: shared = %d\", shared);",
+    "  create(&t1, worker, &a);",
+    "  join(t1);",
+    "  create(&t2, worker, &b);",
+    "  join(t2);",
+    "  printf(main...);",
     "}",
 ]
 
@@ -531,28 +554,28 @@ def pthread_run():
         wide = W > 400
         if wide:
             els = [
-                {"id": "code", "type": "code", "x": 20, "y": 32, "w": 330, "lineH": 22,
-                 "lines": PROG1_LINES, "size": 12},
-                B("shr", 390, 44, 110, 44, "shared = 0", mono=True, tone="accent", size=12),
-                T("outlab", 390, 118, "output:", size=12, weight="bold"),
-                T("out1", 390, 140, "", size=12, mono=True),
-                T("out2", 390, 160, "", size=12, mono=True),
-                T("out3", 390, 180, "", size=12, mono=True),
-                T("note", 320, 352, "", anchor="middle", size=13, weight="bold"),
+                {"id": "code", "type": "code", "x": 16, "y": 32, "w": 380, "lineH": 24,
+                 "lines": PROG1_LINES, "size": 18},
+                B("shr", 420, 44, 130, 44, "shared = 0", mono=True, tone="accent", size=16),
+                T("outlab", 420, 122, "output:", size=16, weight="bold"),
+                T("out1", 420, 146, "", size=16, mono=True),
+                T("out2", 420, 170, "", size=16, mono=True),
+                T("out3", 420, 194, "", size=16, mono=True),
+                T("note", 320, 380, "", anchor="middle", size=16, weight="bold"),
             ]
-            h = 368
+            h = 404
         else:
             els = [
-                {"id": "code", "type": "code", "x": 10, "y": 26, "w": 200, "lineH": 19,
+                {"id": "code", "type": "code", "x": 8, "y": 24, "w": 236, "lineH": 18,
                  "lines": PROG1_LINES, "size": 11},
-                B("shr", 220, 34, 110, 40, "shared = 0", mono=True, tone="accent", size=11),
-                T("outlab", 220, 100, "output:", size=11, weight="bold"),
-                T("out1", 220, 120, "", size=11, mono=True),
-                T("out2", 220, 138, "", size=11, mono=True),
-                T("out3", 220, 156, "", size=11, mono=True),
-                T("note", 170, 316, "", anchor="middle", size=11, weight="bold"),
+                B("shr", 252, 32, 82, 36, "shared = 0", mono=True, tone="accent", size=10),
+                T("outlab", 252, 92, "output:", size=10, weight="bold"),
+                T("out1", 252, 112, "", size=10, mono=True),
+                T("out2", 252, 130, "", size=10, mono=True),
+                T("out3", 252, 148, "", size=10, mono=True),
+                T("note", 170, 322, "", anchor="middle", size=10, weight="bold"),
             ]
-            h = 340
+            h = 344
         return {"title": "pthread_create and pthread_join: running the program",
                 "height": h,
                 "intro": "A complete POSIX program. Follow the current line: create T1, join it, create T2, join it, and watch the shared variable and the printed output.",
@@ -588,17 +611,17 @@ def pyq_2023():
 
     def build(W):
         wide = W > 400
-        rows = [["register / state", "saved on T1→T2 (same process)?"]] + [[r, ""] for r in rows_items]
+        rows = [["register / state", "saved T1→T2?"]] + [[r, ""] for r in rows_items]
         return {"title": "Context switch T1→T2 inside one process (GATE 2023 walkthrough)",
-                "height": 320 if wide else 350,
+                "height": 330 if wide else 356,
                 "intro": "Switching from thread T1 to thread T2 of the SAME process: the CPU state must be saved and restored; the memory state (address space) is identical, so it is NOT saved.",
                 "elements": [
                     {"id": "tbl", "type": "table", "x": 20 if wide else 12, "y": 36,
-                     "cellW": 240 if wide else 190, "cellH": 30 if wide else 28,
+                     "cellW": 260 if wide else 163, "cellH": 30 if wide else 28,
                      "rows": [r[:] for r in rows], "header": True},
-                    T("note", W / 2, 200 if wide else 216, "", anchor="middle", size=13 if wide else 12, weight="bold"),
-                    T("cmp", W / 2, 240 if wide else 262, "", anchor="middle", size=12 if wide else 11),
-                    T("ans", W / 2, 285 if wide else 315, "", anchor="middle", size=13 if wide else 12, weight="bold"),
+                    T("note", W / 2, 226 if wide else 240, "", anchor="middle", size=16 if wide else 11, weight="bold"),
+                    T("cmp", W / 2, 262 if wide else 280, "", anchor="middle", size=16 if wide else 11),
+                    T("ans", W / 2, 302 if wide else 320, "", anchor="middle", size=16 if wide else 11, weight="bold"),
                 ],
                 "steps": pyq_2023_steps(rows_items)}
     return responsive(build)
@@ -608,7 +631,7 @@ def pyq_2023_steps(rows_items):
     out = [step("The question (GATE 2023): which of these must be saved when switching from thread T1 to thread T2 of the same process? Fill the table.")]
     for i, item in enumerate(rows_items):
         saved = saves_on_thread_switch(item)
-        rows = [["register / state", "saved on T1→T2 (same process)?"]] + [[r, ""] for r in rows_items]
+        rows = [["register / state", "saved T1→T2?"]] + [[r, ""] for r in rows_items]
         for j, it in enumerate(rows_items[:i + 1]):
             rows[j + 1][1] = "yes" if saves_on_thread_switch(it) else "no"
         why = ("CPU state — each thread is at its own instruction with its own registers"
@@ -627,12 +650,12 @@ def pyq_2023_steps(rows_items):
 
 # ── 12. Two threads on a shared counter: the lost update ────────────────────
 RACE_LINES = [
-    "T1: r1 = shared   (load)",
-    "T1: r1 = r1 + 1   (add)",
-    "T1: shared = r1   (store)",
-    "T2: r2 = shared   (load)",
-    "T2: r2 = r2 + 1   (add)",
-    "T2: shared = r2   (store)",
+    "T1: r1 = shared  (load)",
+    "T1: r1 = r1 + 1  (add)",
+    "T1: shared = r1  (store)",
+    "T2: r2 = shared  (load)",
+    "T2: r2 = r2 + 1  (add)",
+    "T2: shared = r2  (store)",
 ]
 
 
@@ -644,26 +667,26 @@ def counter_race():
         wide = W > 400
         if wide:
             els = [
-                {"id": "code", "type": "code", "x": 20, "y": 36, "w": 300, "lineH": 24,
-                 "lines": RACE_LINES, "size": 12},
-                B("shr", 380, 44, 120, 44, "shared = 0", mono=True, tone="accent", size=13),
-                B("r1", 380, 110, 120, 36, "r1 = 0", mono=True, tone="muted", size=12),
-                B("r2", 380, 156, 120, 36, "r2 = 0", mono=True, tone="muted", size=12),
-                T("note", 320, 230, "", anchor="middle", size=13, weight="bold"),
-                T("res", 320, 268, "", anchor="middle", size=13, weight="bold"),
+                {"id": "code", "type": "code", "x": 16, "y": 36, "w": 340, "lineH": 26,
+                 "lines": RACE_LINES, "size": 18},
+                B("shr", 390, 44, 140, 44, "shared = 0", mono=True, tone="accent", size=16),
+                B("r1", 390, 112, 140, 38, "r1 = 0", mono=True, tone="muted", size=16),
+                B("r2", 390, 162, 140, 38, "r2 = 0", mono=True, tone="muted", size=16),
+                T("note", 320, 246, "", anchor="middle", size=16, weight="bold"),
+                T("res", 320, 282, "", anchor="middle", size=16, weight="bold"),
             ]
-            h = 300
+            h = 312
         else:
             els = [
-                {"id": "code", "type": "code", "x": 10, "y": 30, "w": 210, "lineH": 20,
-                 "lines": RACE_LINES, "size": 11},
-                B("shr", 230, 36, 100, 40, "shared = 0", mono=True, tone="accent", size=11),
-                B("r1", 230, 88, 100, 32, "r1 = 0", mono=True, tone="muted", size=11),
-                B("r2", 230, 130, 100, 32, "r2 = 0", mono=True, tone="muted", size=11),
-                T("note", 170, 205, "", anchor="middle", size=11, weight="bold"),
-                T("res", 170, 235, "", anchor="middle", size=11, weight="bold"),
+                {"id": "code", "type": "code", "x": 8, "y": 28, "w": 232, "lineH": 21,
+                 "lines": RACE_LINES, "size": 12},
+                B("shr", 248, 34, 88, 38, "shared = 0", mono=True, tone="accent", size=11),
+                B("r1", 248, 86, 88, 30, "r1 = 0", mono=True, tone="muted", size=11),
+                B("r2", 248, 128, 88, 30, "r2 = 0", mono=True, tone="muted", size=11),
+                T("note", 170, 208, "", anchor="middle", size=11, weight="bold"),
+                T("res", 170, 238, "", anchor="middle", size=11, weight="bold"),
             ]
-            h = 260
+            h = 262
         steps = []
         line_of = {("T1", "load"): 0, ("T1", "add"): 1, ("T1", "store"): 2,
                    ("T2", "load"): 3, ("T2", "add"): 4, ("T2", "store"): 5}
@@ -710,19 +733,19 @@ def counter_race():
 
 # ── 13–15. PYQ statement walkthroughs ───────────────────────────────────────
 def pyq_statements(name, title, intro, rows, verdicts, final_cap, ans_text):
-    """rows: list of statement strings; verdicts: list of (verdict, tone)."""
+    """rows: list of short statement strings; verdicts: list of (verdict, tone)."""
 
     def build(W):
         wide = W > 400
         table_rows = [["statement", "verdict"]] + [[f"stmt {i + 1}", ""] for i in range(len(rows))]
         return {"title": title,
-                "height": 322 if wide else 360,
+                "height": 326 if wide else 362,
                 "intro": intro,
                 "elements": [
                     {"id": "tbl", "type": "table", "x": 20 if wide else 10, "y": 32,
-                     "cellW": 230 if wide else 150, "cellH": 44 if wide else 52,
+                     "cellW": 250 if wide else 163, "cellH": 46 if wide else 54,
                      "rows": [r[:] for r in table_rows], "header": True},
-                    T("ans", W / 2, 282 if wide else 312, "", anchor="middle", size=13 if wide else 12, weight="bold"),
+                    T("ans", W / 2, 292 if wide else 322, "", anchor="middle", size=16 if wide else 11, weight="bold"),
                 ],
                 "steps": stmt_steps(rows, verdicts, final_cap, ans_text)}
     return responsive(build)
@@ -746,10 +769,10 @@ def stmt_steps(rows, verdicts, final_cap, ans_text):
 
 def pyq_2004():
     rows = [
-        "1. Context switch is FASTER with kernel threads",
-        "2. With user threads, a system call can block the whole process",
-        "3. Kernel threads can be scheduled independently",
-        "4. User threads are transparent to the kernel",
+        "1 kernel switch is FASTER",
+        "2 ULT: syscall blocks all",
+        "3 KLT scheduled alone",
+        "4 ULT hidden from kernel",
     ]
     verdicts = [("FALSE", "danger"), ("TRUE", "success"), ("TRUE", "success"), ("TRUE", "success")]
     return pyq_statements(
@@ -762,10 +785,10 @@ def pyq_2004():
 
 def pyq_2007():
     rows = [
-        "A. Kernel-thread context switch is LONGER than user-thread's",
-        "B. User threads need no hardware support",
-        "C. Kernel threads can run on different CPUs of a multiprocessor",
-        "D. Blocking one kernel thread blocks all related threads",
+        "A KLT switch longer than ULT",
+        "B ULT need no hw support",
+        "C KLT on several CPUs",
+        "D blocking one KLT blocks all",
     ]
     verdicts = [("TRUE", "success"), ("TRUE", "success"), ("TRUE", "success"), ("FALSE", "danger")]
     return pyq_statements(
@@ -778,10 +801,10 @@ def pyq_2007():
 
 def pyq_2024():
     rows = [
-        "A. Threads can only be implemented in kernel space",
-        "B. Each thread has its own file-descriptor table",
-        "C. All threads of a process share a common stack",
-        "D. Threads of a process are not protected from each other by default",
+        "A threads only in kernel space",
+        "B each thread own fd table",
+        "C all threads share one stack",
+        "D no protection by default",
     ]
     verdicts = [("FALSE", "danger"), ("FALSE", "danger"), ("FALSE", "danger"), ("TRUE", "success")]
     return pyq_statements(

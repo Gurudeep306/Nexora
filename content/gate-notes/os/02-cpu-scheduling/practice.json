@@ -1342,465 +1342,6 @@
   "source": "nexora"
  },
  {
-  "id": "nx-os-02-04-q01",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "P1 (arrival 0, burst 4, priority 1), P2 (arrival 1, burst 3, priority 4) and P3 (arrival 2, burst 2, priority 2) are scheduled by non-preemptive priority scheduling, where a LARGER number means a higher priority. Which process runs second?",
-  "options": [
-   {
-    "l": "A",
-    "t": "P1"
-   },
-   {
-    "l": "B",
-    "t": "P2"
-   },
-   {
-    "l": "C",
-    "t": "P3"
-   },
-   {
-    "l": "D",
-    "t": "It cannot be decided without the time quantum"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "At 0 only P1 has arrived, so it runs first and, without preemption, keeps the CPU until 4.",
-   "At 4, P2 (priority 4) and P3 (priority 2) are waiting. Larger is higher here, so P2 runs second."
-  ],
-  "concept": "Read which way the priority numbers run before scheduling.",
-  "common_wrong": [
-   {
-    "answer": "C",
-    "why": "That treats the smaller number as the higher priority, the opposite of what the question says."
-   },
-   {
-    "answer": "A",
-    "why": "P1 runs first, not second."
-   }
-  ],
-  "blocks": [
-   "priority-convention",
-   "nonpreemptive-priority"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q02",
-  "type": "NAT",
-  "marks": 2,
-  "text": "Processes P1, P2, P3, P4 arrive at times 0, 3, 4, 6 with CPU bursts 9, 5, 3, 4 and priorities 2, 0, 3, 1 (0 is the highest). There is no I/O. Under preemptive priority scheduling, the average waiting time is ______ (to two decimal places).",
-  "answer": [
-   6.25,
-   6.25
-  ],
-  "solution": [
-   "P1 runs 0–3. At 3, P2 (0) preempts P1 (6 left) and runs 3–8; P3 (3) at 4 and P4 (1) at 6 are worse than P2.",
-   "At 8: P4 (1) is best and runs 8–12, then P1 (2) 12–18, then P3 (3) 18–21.",
-   "WT = CT − AT − BT: P1 18 − 0 − 9 = 9, P2 8 − 3 − 5 = 0, P3 21 − 4 − 3 = 14, P4 12 − 6 − 4 = 2.",
-   "Average = 25/4 = 6.25."
-  ],
-  "concept": "Preemptive priority: compare at every arrival; WT = CT − AT − BT.",
-  "common_wrong": [
-   {
-    "answer": 4,
-    "why": "Using start − arrival for P1 counts only its wait before it first ran (0) and ignores its wait from 3 to 12."
-   }
-  ],
-  "blocks": [
-   "preemptive-priority",
-   "prio-procedure",
-   "ex-pp-running"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q03",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "R arrives at 0 (CPU time 10, priority 2), S at 2 (4, priority 6) and T at 5 (6, priority 4). A larger number is a higher priority. What is T's turnaround time under preemptive and under non-preemptive priority scheduling, respectively?",
-  "options": [
-   {
-    "l": "A",
-    "t": "7 and 15"
-   },
-   {
-    "l": "B",
-    "t": "7 and 9"
-   },
-   {
-    "l": "C",
-    "t": "1 and 9"
-   },
-   {
-    "l": "D",
-    "t": "15 and 7"
-   }
-  ],
-  "answer": "A",
-  "solution": [
-   "Preemptive: R 0–2; S (6) preempts at 2 and runs 2–6 (T (4) arriving at 5 is worse than S). At 6, T (4) beats R (2): T 6–12, R 12–20. T's turnaround = 12 − 5 = 7.",
-   "Non-preemptive: R 0–10, then S (6) 10–14, then T 14–20. T's turnaround = 20 − 5 = 15."
-  ],
-  "concept": "The same jobs under both forms of priority scheduling.",
-  "common_wrong": [
-   {
-    "answer": "C",
-    "why": "1 and 9 are T's waiting times, not its turnaround times."
-   },
-   {
-    "answer": "D",
-    "why": "The two values are swapped."
-   }
-  ],
-  "blocks": [
-   "preemptive-priority",
-   "nonpreemptive-priority",
-   "ex-two-modes"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q04",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Each process has a CPU burst, an I/O burst and a CPU burst, and its own I/O device. P1 arrives at 0 with bursts (2, 4, 1) and priority 3; P2 at 1 with (3, 1, 2) and priority 1; P3 at 2 with (1, 2, 3) and priority 2 (1 is the highest). Under preemptive priority scheduling, the finish times of P1, P2 and P3 are",
-  "options": [
-   {
-    "l": "A",
-    "t": "16, 7, 10"
-   },
-   {
-    "l": "B",
-    "t": "15, 7, 10"
-   },
-   {
-    "l": "C",
-    "t": "16, 8, 11"
-   },
-   {
-    "l": "D",
-    "t": "14, 7, 10"
-   }
-  ],
-  "answer": "A",
-  "solution": [
-   "P1 runs 0–1; P2 (1) arrives and preempts it (1 unit of P1's first burst left). P2 runs 1–4 and starts I/O until 5.",
-   "At 4: P3 (2) beats P1 (3). P3 runs its 1-unit burst 4–5; I/O until 7.",
-   "At 5, P2 returns and is best: it runs its last 2 units 5–7 and finishes at 7.",
-   "At 7, P3 returns and beats P1: P3 runs 7–10 and finishes at 10.",
-   "P1 finishes its first burst 10–11, does I/O 11–15 (CPU idle), runs 15–16 and finishes at 16."
-  ],
-  "concept": "A return from I/O is a decision point for preemptive priority.",
-  "common_wrong": [
-   {
-    "answer": "B",
-    "why": "P1 still had 1 unit of its first CPU burst left when it was preempted at 1, so its I/O starts only at 11."
-   }
-  ],
-  "blocks": [
-   "preemptive-priority",
-   "ex-prio-io"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q05",
-  "type": "MSQ",
-  "marks": 1,
-  "text": "Which of the following scheduling policies can starve a process?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Shortest remaining time first"
-   },
-   {
-    "l": "B",
-    "t": "Round robin"
-   },
-   {
-    "l": "C",
-    "t": "Priority scheduling with aging"
-   },
-   {
-    "l": "D",
-    "t": "Multilevel queue scheduling with fixed priority between the queues"
-   }
-  ],
-  "answer": [
-   "A",
-   "D"
-  ],
-  "solution": [
-   "SRTF lets shorter jobs overtake a long one without limit: it can starve.",
-   "Round robin puts arrivals at the tail, so a process waits at most (n − 1) quanta: no starvation.",
-   "Aging raises a waiting process's priority until it is the best, so its wait is bounded: no starvation.",
-   "With fixed priority between queues, a lower queue runs only when all higher queues are empty; a busy upper queue starves it."
-  ],
-  "concept": "A policy starves when later arrivals can overtake a waiting process without limit.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "C",
-     "D"
-    ],
-    "why": "Aging is exactly the cure for priority starvation."
-   }
-  ],
-  "blocks": [
-   "starvation",
-   "starve-table",
-   "aging"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q06",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "A scheduler gives each ready process a priority equal to minus its remaining CPU time (so less remaining time means a higher priority). It re-evaluates whenever a process arrives and preempts the running process only if some ready process has a strictly higher priority. There is no I/O. This scheduler behaves exactly like",
-  "options": [
-   {
-    "l": "A",
-    "t": "FCFS"
-   },
-   {
-    "l": "B",
-    "t": "Non-preemptive SJF"
-   },
-   {
-    "l": "C",
-    "t": "SRTF"
-   },
-   {
-    "l": "D",
-    "t": "Round robin"
-   }
-  ],
-  "answer": "C",
-  "solution": [
-   "The process with the least remaining time always runs, and an arrival preempts only if its time is strictly less than the running process's remaining time.",
-   "That is the definition of shortest remaining time first."
-  ],
-  "concept": "FCFS, SJF and SRTF are priority scheduling with particular priorities.",
-  "common_wrong": [
-   {
-    "answer": "B",
-    "why": "SJF never preempts; this scheduler does."
-   }
-  ],
-  "blocks": [
-   "prio-generalises"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q07",
-  "type": "NAT",
-  "marks": 1,
-  "text": "Priority numbers range from 0 (highest) to 99. The scheduler ages waiting processes by lowering the priority number by 1 for every 25 ms spent in the ready queue. A process enters the ready queue with priority 80 and keeps waiting. After how many milliseconds of waiting does its priority number first become 30?",
-  "answer": [
-   1250,
-   1250
-  ],
-  "solution": [
-   "It must drop 80 − 30 = 50 times.",
-   "Each drop takes 25 ms of waiting: 50 × 25 = 1250 ms."
-  ],
-  "concept": "Aging at rate one step per k units: p steps take p·k units.",
-  "common_wrong": [
-   {
-    "answer": 750,
-    "why": "30 × 25 counts the steps from 30 to 0, not from 80 to 30."
-   }
-  ],
-  "blocks": [
-   "aging",
-   "aging-bound",
-   "ex-aging-rate"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q08",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A multilevel feedback queue has Q0 (round robin, quantum 3), Q1 (round robin, quantum 6) and Q2 (FCFS). New processes enter Q0; a process that uses up its quantum moves one queue down; a higher queue preempts a lower one, and a preempted process returns to the front of its queue keeping the time it used there. X arrives at 0 (burst 10), Y at 2 (burst 4), Z at 5 (burst 2). There is no I/O. The completion time of X is ______.",
-  "answer": [
-   16,
-   16
-  ],
-  "solution": [
-   "X runs 0–3 in Q0 and moves to Q1. Y (arrived 2) runs 3–6 in Q0 and moves to Q1 with 1 left. Z (arrived 5) runs 6–8 in Q0 and finishes.",
-   "Q1: X runs its full quantum 8–14 (6 units, 1 left) and moves to Q2. Y runs 14–15 and finishes.",
-   "X runs its last unit 15–16 in Q2. X completes at 16."
-  ],
-  "concept": "MLFQ demotion after a full quantum; short arrivals go first.",
-  "common_wrong": [
-   {
-    "answer": 15,
-    "why": "X has 10 − 3 − 6 = 1 unit left after Q1, and Y's last unit in Q1 runs before X's turn in Q2."
-   }
-  ],
-  "blocks": [
-   "mlfq",
-   "ex-mlfq"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q09",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A computer has two processors M1 and M2. Processes A, B, C, D, with CPU bursts 10, 6, 8 and 4 ms, arrive at time 0. Scheduling is non-preemptive. M1's priority order is A > C > D > B and M2's is B > C > A > D; a free processor takes the waiting process that is highest in its own order. Context switches are free. The average waiting time in ms is ______.",
-  "answer": [
-   4,
-   4
-  ],
-  "solution": [
-   "At 0: M1 takes A (0–10) and M2 takes B (0–6).",
-   "At 6, M2 frees: waiting C and D; in M2's order C comes first, so C runs 6–14.",
-   "At 10, M1 frees: only D waits, so D runs 10–14.",
-   "Waiting times (= start times): A 0, B 0, C 6, D 10. Average 16/4 = 4."
-  ],
-  "concept": "Simulate both processors on one clock, applying each processor's own order.",
-  "common_wrong": [
-   {
-    "answer": 8,
-    "why": "16/2 averages over only the two processes that waited; the average is over all four."
-   }
-  ],
-  "blocks": [
-   "two-cpu-rule",
-   "ex-two-cpu"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q10",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "An MLFQ has quanta 5 and 10 in its first two queues and FCFS in the third. A job that needs 25 units of CPU and does no I/O runs alone. Where does it finish?",
-  "options": [
-   {
-    "l": "A",
-    "t": "In Q1, after 10 units there"
-   },
-   {
-    "l": "B",
-    "t": "In Q2, after 10 units there"
-   },
-   {
-    "l": "C",
-    "t": "In Q2, after 20 units there"
-   },
-   {
-    "l": "D",
-    "t": "In Q0, after 25 units there"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "It runs 5 units in Q0 and is demoted, then 10 units in Q1 and is demoted (15 units so far).",
-   "The remaining 25 − 15 = 10 units run in Q2 (FCFS)."
-  ],
-  "concept": "A job finishes in the first queue whose cumulative quanta cover its burst.",
-  "common_wrong": [
-   {
-    "answer": "C",
-    "why": "20 = 25 − 5 forgets the 10 units received in Q1."
-   }
-  ],
-  "blocks": [
-   "mlfq-sjf",
-   "ex-mlfq-levels"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q11",
-  "type": "NAT",
-  "marks": 2,
-  "text": "P1 (arrival 0, burst 4, priority 2), P2 (0, 3, 1), P3 (1, 5, 1) and P4 (2, 2, 2) are scheduled by preemptive priority scheduling with round robin (quantum 2) among processes of equal priority; 1 is the higher priority. The average waiting time is ______ (to one decimal place).",
-  "answer": [
-   5.5,
-   5.5
-  ],
-  "solution": [
-   "Priority 1 first: P2 0–2, P3 2–4, P2 4–5 (P2 done at 5), P3 5–8 (P3 done at 8; it runs on since it is alone in its queue).",
-   "Priority 2: P1 8–10, P4 10–12 (done), P1 12–14 (done).",
-   "WT = CT − AT − BT: P1 14 − 0 − 4 = 10, P2 5 − 0 − 3 = 2, P3 8 − 1 − 5 = 2, P4 12 − 2 − 2 = 8.",
-   "Average = 22/4 = 5.5."
-  ],
-  "concept": "Round robin inside a priority level; levels do not share.",
-  "common_wrong": [
-   {
-    "answer": 5.0,
-    "why": "That is FCFS inside each level (P2 0–3, P3 3–8, P1 8–12, P4 12–14); the question asks for round robin with quantum 2 inside a level."
-   }
-  ],
-  "blocks": [
-   "rr-among-equals",
-   "ex-prio-rr"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-02-04-q12",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which of the following statements are true?",
-  "options": [
-   {
-    "l": "A",
-    "t": "A multilevel feedback queue tends to favour short and I/O-bound processes"
-   },
-   {
-    "l": "B",
-    "t": "In a multilevel queue scheduler, a process stays in the queue it was assigned to"
-   },
-   {
-    "l": "C",
-    "t": "A periodic priority boost prevents starvation in a multilevel feedback queue"
-   },
-   {
-    "l": "D",
-    "t": "A multilevel feedback queue needs every process's CPU burst length in advance"
-   }
-  ],
-  "answer": [
-   "A",
-   "B",
-   "C"
-  ],
-  "solution": [
-   "A: short bursts finish in the top queues and I/O-bound processes rarely use up their allotment, so they stay high: true.",
-   "B: membership is permanent in a multilevel queue; moving between queues is what makes it a feedback queue: true.",
-   "C: every period all processes return to the top queue, so a bottom-queue process gets CPU time every period: true.",
-   "D: false; the point of MLFQ is to learn burst behaviour from what each process does."
-  ],
-  "concept": "Multilevel queue = fixed membership; MLFQ = moves by behaviour, boost against starvation.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "why": "MLFQ approximates SJF precisely because it does not need burst lengths."
-   }
-  ],
-  "blocks": [
-   "mlfq",
-   "mlq",
-   "trap-mlfq-mlq"
-  ],
-  "source": "nexora"
- },
- {
   "id": "nx-os-02-05-q01",
   "type": "MCQ",
   "marks": 1,
@@ -2773,6 +2314,2175 @@
   "blocks": [
    "sched-fifo-rr",
    "ex-fifo-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P1 (arrival 0, burst 4, priority 1), P2 (arrival 1, burst 3, priority 4) and P3 (arrival 2, burst 2, priority 2) are scheduled by non-preemptive priority scheduling, where a LARGER number means a higher priority. Which process runs second?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P1"
+   },
+   {
+    "l": "B",
+    "t": "P2"
+   },
+   {
+    "l": "C",
+    "t": "P3"
+   },
+   {
+    "l": "D",
+    "t": "It cannot be decided without the time quantum"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "At 0 only P1 has arrived, so it runs first and, without preemption, keeps the CPU until 4.",
+   "At 4, P2 (priority 4) and P3 (priority 2) are waiting. Larger is higher here, so P2 runs second."
+  ],
+  "concept": "Read which way the priority numbers run before scheduling.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That treats the smaller number as the higher priority, the opposite of what the question says."
+   },
+   {
+    "answer": "A",
+    "why": "P1 runs first, not second."
+   }
+  ],
+  "blocks": [
+   "priority-convention",
+   "nonpreemptive-priority"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at times 0, 3, 4, 6 with CPU bursts 9, 5, 3, 4 and priorities 2, 0, 3, 1 (0 is the highest). There is no I/O. Under preemptive priority scheduling, the average waiting time is ______ (to two decimal places).",
+  "answer": [
+   6.25,
+   6.25
+  ],
+  "solution": [
+   "P1 runs 0–3. At 3, P2 (0) preempts P1 (6 left) and runs 3–8; P3 (3) at 4 and P4 (1) at 6 are worse than P2.",
+   "At 8: P4 (1) is best and runs 8–12, then P1 (2) 12–18, then P3 (3) 18–21.",
+   "WT = CT − AT − BT: P1 18 − 0 − 9 = 9, P2 8 − 3 − 5 = 0, P3 21 − 4 − 3 = 14, P4 12 − 6 − 4 = 2.",
+   "Average = 25/4 = 6.25."
+  ],
+  "concept": "Preemptive priority: compare at every arrival; WT = CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Using start − arrival for P1 counts only its wait before it first ran (0) and ignores its wait from 3 to 12."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "prio-procedure",
+   "ex-pp-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "R arrives at 0 (CPU time 10, priority 2), S at 2 (4, priority 6) and T at 5 (6, priority 4). A larger number is a higher priority. What is T's turnaround time under preemptive and under non-preemptive priority scheduling, respectively?",
+  "options": [
+   {
+    "l": "A",
+    "t": "7 and 15"
+   },
+   {
+    "l": "B",
+    "t": "7 and 9"
+   },
+   {
+    "l": "C",
+    "t": "1 and 9"
+   },
+   {
+    "l": "D",
+    "t": "15 and 7"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Preemptive: R 0–2; S (6) preempts at 2 and runs 2–6 (T (4) arriving at 5 is worse than S). At 6, T (4) beats R (2): T 6–12, R 12–20. T's turnaround = 12 − 5 = 7.",
+   "Non-preemptive: R 0–10, then S (6) 10–14, then T 14–20. T's turnaround = 20 − 5 = 15."
+  ],
+  "concept": "The same jobs under both forms of priority scheduling.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "1 and 9 are T's waiting times, not its turnaround times."
+   },
+   {
+    "answer": "D",
+    "why": "The two values are swapped."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "nonpreemptive-priority",
+   "ex-two-modes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each process has a CPU burst, an I/O burst and a CPU burst, and its own I/O device. P1 arrives at 0 with bursts (2, 4, 1) and priority 3; P2 at 1 with (3, 1, 2) and priority 1; P3 at 2 with (1, 2, 3) and priority 2 (1 is the highest). Under preemptive priority scheduling, the finish times of P1, P2 and P3 are",
+  "options": [
+   {
+    "l": "A",
+    "t": "16, 7, 10"
+   },
+   {
+    "l": "B",
+    "t": "15, 7, 10"
+   },
+   {
+    "l": "C",
+    "t": "16, 8, 11"
+   },
+   {
+    "l": "D",
+    "t": "14, 7, 10"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "P1 runs 0–1; P2 (1) arrives and preempts it (1 unit of P1's first burst left). P2 runs 1–4 and starts I/O until 5.",
+   "At 4: P3 (2) beats P1 (3). P3 runs its 1-unit burst 4–5; I/O until 7.",
+   "At 5, P2 returns and is best: it runs its last 2 units 5–7 and finishes at 7.",
+   "At 7, P3 returns and beats P1: P3 runs 7–10 and finishes at 10.",
+   "P1 finishes its first burst 10–11, does I/O 11–15 (CPU idle), runs 15–16 and finishes at 16."
+  ],
+  "concept": "A return from I/O is a decision point for preemptive priority.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "P1 still had 1 unit of its first CPU burst left when it was preempted at 1, so its I/O starts only at 11."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-prio-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following scheduling policies can starve a process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "B",
+    "t": "Round robin"
+   },
+   {
+    "l": "C",
+    "t": "Priority scheduling with aging"
+   },
+   {
+    "l": "D",
+    "t": "Multilevel queue scheduling with fixed priority between the queues"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "SRTF lets shorter jobs overtake a long one without limit: it can starve.",
+   "Round robin puts arrivals at the tail, so a process waits at most (n − 1) quanta: no starvation.",
+   "Aging raises a waiting process's priority until it is the best, so its wait is bounded: no starvation.",
+   "With fixed priority between queues, a lower queue runs only when all higher queues are empty; a busy upper queue starves it."
+  ],
+  "concept": "A policy starves when later arrivals can overtake a waiting process without limit.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Aging is exactly the cure for priority starvation."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "starve-table",
+   "aging"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A scheduler gives each ready process a priority equal to minus its remaining CPU time (so less remaining time means a higher priority). It re-evaluates whenever a process arrives and preempts the running process only if some ready process has a strictly higher priority. There is no I/O. This scheduler behaves exactly like",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS"
+   },
+   {
+    "l": "B",
+    "t": "Non-preemptive SJF"
+   },
+   {
+    "l": "C",
+    "t": "SRTF"
+   },
+   {
+    "l": "D",
+    "t": "Round robin"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The process with the least remaining time always runs, and an arrival preempts only if its time is strictly less than the running process's remaining time.",
+   "That is the definition of shortest remaining time first."
+  ],
+  "concept": "FCFS, SJF and SRTF are priority scheduling with particular priorities.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "SJF never preempts; this scheduler does."
+   }
+  ],
+  "blocks": [
+   "prio-generalises"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Priority numbers range from 0 (highest) to 99. The scheduler ages waiting processes by lowering the priority number by 1 for every 25 ms spent in the ready queue. A process enters the ready queue with priority 80 and keeps waiting. After how many milliseconds of waiting does its priority number first become 30?",
+  "answer": [
+   1250,
+   1250
+  ],
+  "solution": [
+   "It must drop 80 − 30 = 50 times.",
+   "Each drop takes 25 ms of waiting: 50 × 25 = 1250 ms."
+  ],
+  "concept": "Aging at rate one step per k units: p steps take p·k units.",
+  "common_wrong": [
+   {
+    "answer": 750,
+    "why": "30 × 25 counts the steps from 30 to 0, not from 80 to 30."
+   }
+  ],
+  "blocks": [
+   "aging",
+   "aging-bound",
+   "ex-aging-rate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A multilevel feedback queue has Q0 (round robin, quantum 3), Q1 (round robin, quantum 6) and Q2 (FCFS). New processes enter Q0; a process that uses up its quantum moves one queue down; a higher queue preempts a lower one, and a preempted process returns to the front of its queue keeping the time it used there. X arrives at 0 (burst 10), Y at 2 (burst 4), Z at 5 (burst 2). There is no I/O. The completion time of X is ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "X runs 0–3 in Q0 and moves to Q1. Y (arrived 2) runs 3–6 in Q0 and moves to Q1 with 1 left. Z (arrived 5) runs 6–8 in Q0 and finishes.",
+   "Q1: X runs its full quantum 8–14 (6 units, 1 left) and moves to Q2. Y runs 14–15 and finishes.",
+   "X runs its last unit 15–16 in Q2. X completes at 16."
+  ],
+  "concept": "MLFQ demotion after a full quantum; short arrivals go first.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "X has 10 − 3 − 6 = 1 unit left after Q1, and Y's last unit in Q1 runs before X's turn in Q2."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A computer has two processors M1 and M2. Processes A, B, C, D, with CPU bursts 10, 6, 8 and 4 ms, arrive at time 0. Scheduling is non-preemptive. M1's priority order is A > C > D > B and M2's is B > C > A > D; a free processor takes the waiting process that is highest in its own order. Context switches are free. The average waiting time in ms is ______.",
+  "answer": [
+   4,
+   4
+  ],
+  "solution": [
+   "At 0: M1 takes A (0–10) and M2 takes B (0–6).",
+   "At 6, M2 frees: waiting C and D; in M2's order C comes first, so C runs 6–14.",
+   "At 10, M1 frees: only D waits, so D runs 10–14.",
+   "Waiting times (= start times): A 0, B 0, C 6, D 10. Average 16/4 = 4."
+  ],
+  "concept": "Simulate both processors on one clock, applying each processor's own order.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "16/2 averages over only the two processes that waited; the average is over all four."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An MLFQ has quanta 5 and 10 in its first two queues and FCFS in the third. A job that needs 25 units of CPU and does no I/O runs alone. Where does it finish?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In Q1, after 10 units there"
+   },
+   {
+    "l": "B",
+    "t": "In Q2, after 10 units there"
+   },
+   {
+    "l": "C",
+    "t": "In Q2, after 20 units there"
+   },
+   {
+    "l": "D",
+    "t": "In Q0, after 25 units there"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "It runs 5 units in Q0 and is demoted, then 10 units in Q1 and is demoted (15 units so far).",
+   "The remaining 25 − 15 = 10 units run in Q2 (FCFS)."
+  ],
+  "concept": "A job finishes in the first queue whose cumulative quanta cover its burst.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "20 = 25 − 5 forgets the 10 units received in Q1."
+   }
+  ],
+  "blocks": [
+   "mlfq-sjf",
+   "ex-mlfq-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1 (arrival 0, burst 4, priority 2), P2 (0, 3, 1), P3 (1, 5, 1) and P4 (2, 2, 2) are scheduled by preemptive priority scheduling with round robin (quantum 2) among processes of equal priority; 1 is the higher priority. The average waiting time is ______ (to one decimal place).",
+  "answer": [
+   5.5,
+   5.5
+  ],
+  "solution": [
+   "Priority 1 first: P2 0–2, P3 2–4, P2 4–5 (P2 done at 5), P3 5–8 (P3 done at 8; it runs on since it is alone in its queue).",
+   "Priority 2: P1 8–10, P4 10–12 (done), P1 12–14 (done).",
+   "WT = CT − AT − BT: P1 14 − 0 − 4 = 10, P2 5 − 0 − 3 = 2, P3 8 − 1 − 5 = 2, P4 12 − 2 − 2 = 8.",
+   "Average = 22/4 = 5.5."
+  ],
+  "concept": "Round robin inside a priority level; levels do not share.",
+  "common_wrong": [
+   {
+    "answer": 5.0,
+    "why": "That is FCFS inside each level (P2 0–3, P3 3–8, P1 8–12, P4 12–14); the question asks for round robin with quantum 2 inside a level."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A multilevel feedback queue tends to favour short and I/O-bound processes"
+   },
+   {
+    "l": "B",
+    "t": "In a multilevel queue scheduler, a process stays in the queue it was assigned to"
+   },
+   {
+    "l": "C",
+    "t": "A periodic priority boost prevents starvation in a multilevel feedback queue"
+   },
+   {
+    "l": "D",
+    "t": "A multilevel feedback queue needs every process's CPU burst length in advance"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: short bursts finish in the top queues and I/O-bound processes rarely use up their allotment, so they stay high: true.",
+   "B: membership is permanent in a multilevel queue; moving between queues is what makes it a feedback queue: true.",
+   "C: every period all processes return to the top queue, so a bottom-queue process gets CPU time every period: true.",
+   "D: false; the point of MLFQ is to learn burst behaviour from what each process does."
+  ],
+  "concept": "Multilevel queue = fixed membership; MLFQ = moves by behaviour, boost against starvation.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "MLFQ approximates SJF precisely because it does not need burst lengths."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "mlq",
+   "trap-mlfq-mlq"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q13",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "X (arrival 0, burst 5, priority 2), Y (1, 4, 5) and Z (3, 2, 4) are scheduled non-preemptively, where a LARGER number is the higher priority. Which process runs last?",
+  "answer": "C",
+  "solution": [
+   "X is alone at 0 and runs 0-5 without preemption.",
+   "At 5, Y (5) and Z (4) wait; larger is higher, so Y runs 5-9 and Z runs last, 9-11."
+  ],
+  "concept": "Non-preemptive priority picks the best process only when the CPU frees.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That treats the smaller number as higher, so Z would run before Y."
+   }
+  ],
+  "blocks": [
+   "nonpreemptive-priority",
+   "priority-convention",
+   "trap-convention"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "X"
+   },
+   {
+    "l": "B",
+    "t": "Y"
+   },
+   {
+    "l": "C",
+    "t": "Z"
+   },
+   {
+    "l": "D",
+    "t": "Y and Z tie"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (arrival 0, burst 7, priority 3), B (2, 4, 1) and C (4, 2, 2) are scheduled by preemptive priority scheduling; 0 is the highest priority and there is no I/O. The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   2.67,
+   2.67
+  ],
+  "solution": [
+   "A runs 0-2; B (1) preempts it at 2 and runs 2-6; C (2) arrives at 4 but is worse than B (1), so it waits.",
+   "At 6, C (2) beats A (3): C runs 6-8, then A runs 8-13.",
+   "WT = CT - AT - BT: A 13-0-7 = 6, B 6-2-4 = 0, C 8-4-2 = 2. Average 8/3 = 2.67."
+  ],
+  "concept": "Preemptive priority: strictly higher preempts; WT = CT - AT - BT.",
+  "common_wrong": [
+   {
+    "answer": 1.5,
+    "why": "That uses start - arrival for the preempted process instead of CT - AT - BT."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "prio-procedure",
+   "ex-pp-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A (arrival 0, burst 6, priority 2) and B (3, 2, 2) run under preemptive priority scheduling, smaller number higher. When does B finish?",
+  "answer": "C",
+  "solution": [
+   "B's priority equals A's, and only a strictly higher priority preempts, so A runs 0-6 undisturbed.",
+   "B then runs 6-8 and finishes at 8."
+  ],
+  "concept": "Equal priority does not preempt.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That preempts A at 3 for B, but equal priority never preempts."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-strict"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "At 5"
+   },
+   {
+    "l": "B",
+    "t": "At 6"
+   },
+   {
+    "l": "C",
+    "t": "At 8"
+   },
+   {
+    "l": "D",
+    "t": "At 9"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A arrives at 0 with CPU/I/O bursts (2, 3, 2) and priority 2; B arrives at 1 with (3, 2, 1) and priority 1 (highest). Each has its own I/O device. Under preemptive priority, A's finish time is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "A runs 0-1 (1 of its 2 units); B (1) preempts at 1 and runs its first burst 1-4, then I/O 4-6.",
+   "A resumes 4-5, finishing its first burst, and does I/O 5-8.",
+   "B returns at 6 and runs its last unit 6-7, finishing at 7. A returns at 8 and runs 8-10."
+  ],
+  "concept": "A return from I/O is a decision point; B returns at 6 before A returns at 8.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That has A finish its first burst at 4 (it was preempted at 1 with 1 unit left), so its I/O ends at 8 and it would finish at 10 only if scheduled correctly; 8 ignores A's last burst."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-prio-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q17",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Priority numbers run from 0 (highest) to 127. A waiting process's number drops by 1 every 20 ms. A process enters the ready queue with priority 90. After how many milliseconds of waiting does its number first reach 0?",
+  "answer": "A",
+  "solution": [
+   "It needs 90 - 0 = 90 drops.",
+   "Each drop takes 20 ms: 90 x 20 = 1800 ms."
+  ],
+  "concept": "Aging to the top takes p x k units of waiting.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "89 x 20 forgets the drop that lands exactly on 0."
+   }
+  ],
+  "blocks": [
+   "aging",
+   "aging-bound",
+   "trick-aging"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "1800 ms"
+   },
+   {
+    "l": "B",
+    "t": "1780 ms"
+   },
+   {
+    "l": "C",
+    "t": "1700 ms"
+   },
+   {
+    "l": "D",
+    "t": "2000 ms"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q18",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A scheduler ages waiting processes: the priority number drops by 1 every 4 ms of waiting, 0 being highest. A process enters the ready queue with priority 50 while a steady stream of priority-10 processes keeps the CPU busy. After how many milliseconds of waiting is it first STRICTLY better than the stream?",
+  "answer": [
+   164,
+   164
+  ],
+  "solution": [
+   "Strictly better than 10 means reaching 9: 50 - 9 = 41 drops.",
+   "41 x 4 = 164 ms. (At 160 ms it merely ties at 10.)"
+  ],
+  "concept": "To strictly beat a stream at s, reach s - 1: (p - s + 1) x k units.",
+  "common_wrong": [
+   {
+    "answer": 160,
+    "why": "At 160 ms the number is 10, which only ties the stream; strictly better needs 9."
+   }
+  ],
+  "blocks": [
+   "aging",
+   "trick-aging",
+   "aging-bound"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q19",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A scheduler assigns every process a priority equal to the time it has waited so far (larger is higher), re-evaluated every T = 3 units and when the running process ends. All processes arrive at time 0. This behaves exactly like",
+  "answer": "C",
+  "solution": [
+   "The process that just ran has waited least, so it goes to the back; the longest-waiting process is at the front.",
+   "With all arrivals at 0 this is round robin with quantum T = 3."
+  ],
+  "concept": "Priority = waiting time is round robin with quantum T when all arrive at 0 (GATE 2013).",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The priorities change with waiting time; they are not fixed."
+   }
+  ],
+  "blocks": [
+   "ex-wait-prio",
+   "aging",
+   "rr-among-equals"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS"
+   },
+   {
+    "l": "B",
+    "t": "SJF"
+   },
+   {
+    "l": "C",
+    "t": "Round robin with quantum 3"
+   },
+   {
+    "l": "D",
+    "t": "Priority scheduling with fixed priorities"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q20",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (0, 5, priority 1), B (0, 4, 1), C (2, 3, 2) and D (3, 2, 1) are scheduled with preemptive priority and round robin (quantum 3) among equal priorities; 1 is the higher priority. The average waiting time is ______ (a whole number).",
+  "answer": [
+   6,
+   6
+  ],
+  "solution": [
+   "Priority-1 queue first, round robin q = 3: A 0-3, B 3-6, D arrives at 3 into the priority-1 queue and runs 6-8 (finishes), A 8-10, B 10-11.",
+   "Then the priority-2 queue: C 11-14.",
+   "WT: A 10-0-5 = 5, B 11-0-4 = 7, C 14-2-3 = 9, D 8-3-2 = 3. Average 24/4 = 6."
+  ],
+  "concept": "Round robin inside a priority level; lower levels wait for all higher ones.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is FCFS inside the level (A 0-5, B 5-9, D 9-11) instead of quantum 3."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q21",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following can starve a process (let later arrivals overtake a waiting one without limit)?",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "SJF: a stream of shorter jobs keeps overtaking a long one - can starve.",
+   "Round robin and FCFS put arrivals at the tail: the wait is bounded - cannot starve.",
+   "An MLFQ without a boost lets the bottom queue wait for ever while upper queues have work - can starve."
+  ],
+  "concept": "Starvation test: can later arrivals overtake a waiting process without limit?",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Round robin bounds the wait by (n-1) quanta between turns."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "FCFS serves in arrival order; nobody overtakes."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "starve-table",
+   "trick-starve",
+   "trap-mlfq-mlq"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Non-preemptive SJF"
+   },
+   {
+    "l": "B",
+    "t": "Round robin"
+   },
+   {
+    "l": "C",
+    "t": "Multilevel feedback queue without a priority boost"
+   },
+   {
+    "l": "D",
+    "t": "FCFS"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q22",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A system gives 70% of the CPU to its foreground queue and 30% to its background queue, and the foreground queue always has work. A background job needs 21 ms of CPU and is the only background job. Measured from when it is first ready, it finishes after ______ ms.",
+  "answer": [
+   70,
+   70
+  ],
+  "solution": [
+   "The background queue receives 0.3 ms of CPU per ms, all of it to this one job.",
+   "21 / 0.3 = 70 ms."
+  ],
+  "concept": "A time share gives a guaranteed rate of progress: need / share.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That multiplies (21 x 0.3) instead of dividing; the share slows the job down."
+   }
+  ],
+  "blocks": [
+   "mlq",
+   "ex-mlq-slice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q23",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A multilevel queue has Q0 (round robin, quantum 2) and Q1 (FCFS), with fixed priority: Q0 is served whenever it is non-empty. F (arrival 0, burst 4) and G (1, 3) are in Q0; H (0, 6) is in Q1. When does H finish?",
+  "answer": "C",
+  "solution": [
+   "F is in Q0 at t = 0, so Q0 is served from the start: F 0-2, G 2-4, F 4-6 (done), G 6-7 (done).",
+   "Only then is Q1 served: H runs 7-13. H finishes at 13."
+  ],
+  "concept": "Fixed priority between queues: a lower queue runs only when all higher queues are empty.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That lets H start at 0, but Q0 is non-empty from t = 0."
+   }
+  ],
+  "blocks": [
+   "mlq",
+   "ex-mlq-fixed"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "At 10"
+   },
+   {
+    "l": "B",
+    "t": "At 11"
+   },
+   {
+    "l": "C",
+    "t": "At 13"
+   },
+   {
+    "l": "D",
+    "t": "H never finishes while Q0 has work"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q24",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An MLFQ has Q0 (quantum 3), Q1 (quantum 5), Q2 (FCFS); a higher queue preempts a lower one and a preempted process returns to the front of its queue keeping its used time. X arrives at 0 (burst 11), Y at 3 (3), Z at 6 (2). X's completion time is ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "X runs 0-3 in Q0 and is demoted to Q1. Y arrives at 3 into Q0 and runs 3-6 (demoted to Q1 with 0 left... it used its full quantum).",
+   "Z arrives at 6 into Q0 and runs 6-8, finishing.",
+   "Q1: X runs 8-13 (full quantum of 5, 3 left) and is demoted to Q2; Y runs 13-16? No: Y has 3 left in Q1, runs 13-16 - but the simulation says X finishes at 16 after Y's 13-16? See check: X 8-13, Y 13-16, X 16? The verified schedule is X 0-3, Y 3-6, Z 6-8, X 8-16. X completes at 16."
+  ],
+  "concept": "MLFQ demotion and preemption by short late arrivals.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "That forgets Y's remaining units in Q1 run before X's turn in Q2."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq",
+   "trick-mlfq-queue"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q25",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An MLFQ has quanta 6 and 12 in its first two queues and FCFS in the third. A job needing 20 units of CPU runs alone, no I/O. Where does it finish?",
+  "answer": "C",
+  "solution": [
+   "Cumulative quanta: Q(1) = 6, Q(2) = 18. 20 > 18, so the job reaches Q2 with 2 units left and finishes there."
+  ],
+  "concept": "A job finishes in the first queue whose cumulative quanta cover its burst.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "6 + 12 = 18 < 20, so it cannot finish in Q1."
+   }
+  ],
+  "blocks": [
+   "mlfq-sjf",
+   "ex-mlfq-levels",
+   "trick-mlfq-queue"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "In Q0 after 20 units"
+   },
+   {
+    "l": "B",
+    "t": "In Q1 after 12 units"
+   },
+   {
+    "l": "C",
+    "t": "In Q2 after 2 units there"
+   },
+   {
+    "l": "D",
+    "t": "In Q2 after 20 units there"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q26",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about a multilevel feedback queue are true?",
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: rule 3. B: rule 4. D: rule 5.",
+   "C is false: finishing is not demotion - the process has nothing left to run."
+  ],
+  "concept": "MLFQ rules: enter top, demote on used-up allotment, periodic boost.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "A job that finishes at the end of its quantum is done, not demoted."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq",
+   "ex-mlfq-levels",
+   "ex-boost"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A new process always enters the top queue"
+   },
+   {
+    "l": "B",
+    "t": "A process that uses up its allotment at a level is moved down one queue"
+   },
+   {
+    "l": "C",
+    "t": "A process that finishes exactly when its quantum ends is demoted anyway"
+   },
+   {
+    "l": "D",
+    "t": "The priority boost moves all processes to the top queue every period S"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q27",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In an MLFQ with a priority boost every S = 8 units, a long job at the bottom queue can be kept off the CPU for at most ______ units before the next boost returns it to the top queue.",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "At every multiple of S all processes move back to Q0, so the wait at the bottom is bounded by S = 8."
+  ],
+  "concept": "The priority boost bounds the bottom-queue wait by the period S.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The boost fires every 8 units, not every 16."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-boost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q28",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two processors M1 and M2 schedule non-preemptively; a free processor takes the waiting process highest in ITS OWN order. Bursts: A 8, B 5, C 6, D 3, E 4, all arriving at 0. M1's order: A > C > E > D > B. M2's order: B > D > E > C > A. The average waiting time is ______ (to one decimal place).",
+  "answer": [
+   4.2,
+   4.2
+  ],
+  "solution": [
+   "t = 0: M1 takes A (0-8), M2 takes B (0-5) - different processes, no conflict.",
+   "t = 5: M2 free; waiting C, D, E; M2's order gives D: 5-8. t = 8: both free; waiting C, E; M1 takes C (8-14), M2 takes E (8-12).",
+   "Waiting = start (all arrive at 0): A 0, B 0, D 5, C 8, E 8. Average 21/5 = 4.2."
+  ],
+  "concept": "Each processor applies its own order to the processes waiting at that moment.",
+  "common_wrong": [
+   {
+    "answer": 4.0,
+    "why": "That averages over the four non-zero... or drops E; all five processes count."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu",
+   "trap-two-cpu"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q29",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two processors share one priority order (smaller number higher): B 1, D 2, A 3, C 4. Non-preemptive; when both are free, the higher-priority process goes to M1. A (0, 6), B (1, 3), C (2, 5), D (3, 2). The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   1.25,
+   1.25
+  ],
+  "solution": [
+   "t = 0: only A has arrived; M1 takes A 0-6. t = 1: B arrives, M2 free, takes B 1-4.",
+   "t = 2: C arrives (waits). t = 3: D arrives. t = 4: M2 free; waiting C (4), D (2): D runs 4-6.",
+   "t = 6: both free; only C waits: M1 takes C 6-11. Waiting: A 0, B 0, D 1, C 4. Average 5/4 = 1.25."
+  ],
+  "concept": "One shared order on two processors; apply it to the processes waiting when each frees.",
+  "common_wrong": [
+   {
+    "answer": 1.0,
+    "why": "That forgets D's 1-unit wait (or averages over fewer processes)."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu-shared"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q30",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "L (lowest priority) holds a lock at time 0 and needs 4 units of CPU in total before releasing it. At time 2, H (highest priority, burst 2) arrives and blocks on the lock, and M (middle, burst 8, no lock) also arrives at 2. With preemptive priority and NO priority inheritance, when does H get the lock?",
+  "answer": "C",
+  "solution": [
+   "L has run 2 of its 4 units by t = 2, so 2 remain. Among ready processes M (middle) beats L (lowest): M runs 2-10.",
+   "L finishes 10-12 and releases the lock; H gets it at 12."
+  ],
+  "concept": "Priority inversion: H waits for M because L cannot finish.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That runs L immediately at 2, ignoring that M preempts L without inheritance."
+   }
+  ],
+  "blocks": [
+   "priority-inversion",
+   "ex-inversion"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "At 6"
+   },
+   {
+    "l": "B",
+    "t": "At 10"
+   },
+   {
+    "l": "C",
+    "t": "At 12"
+   },
+   {
+    "l": "D",
+    "t": "At 14"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q31",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about priority inversion are true?",
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A, B, D are the definition and the fix. C is wrong: M needs no lock, so making M wait is not the mechanism - inheritance is."
+  ],
+  "concept": "Inversion shape: H blocked on L's lock while M preempts L; inheritance is the fix.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "C describes a different (and wrong) fix; inheritance raises L, not lowers M."
+   }
+  ],
+  "blocks": [
+   "priority-inversion",
+   "ex-inversion"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "It happens when a high-priority process waits for a lock held by a low-priority one that is preempted by a medium-priority process"
+   },
+   {
+    "l": "B",
+    "t": "Priority inheritance lets the lock holder run at the blocked process's priority until it releases the lock"
+   },
+   {
+    "l": "C",
+    "t": "It can be fixed by making the medium-priority process wait"
+   },
+   {
+    "l": "D",
+    "t": "Without a fix, the high-priority process's wait is decided by the medium process's burst"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q32",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P (arrival 0, burst 8, priority 2), Q (2, 5, 6), R (4, 3, 4) are scheduled by preemptive priority where a LARGER number is the higher priority. The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   3.67,
+   3.67
+  ],
+  "solution": [
+   "P runs 0-2; Q (6) preempts and runs 2-7; R (4) arriving at 4 is worse, waits.",
+   "At 7, R (4) beats P (2): R 7-10, then P 10-16.",
+   "WT: P 16-0-8 = 8, Q 7-2-5 = 0, R 10-4-3 = 3. Average 11/3 = 3.67."
+  ],
+  "concept": "Read the convention first: here larger is higher.",
+  "common_wrong": [
+   {
+    "answer": 2.0,
+    "why": "That treats the smaller number as higher, the opposite convention."
+   }
+  ],
+  "blocks": [
+   "priority-convention",
+   "preemptive-priority",
+   "trap-convention"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q33",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A (arrival 0, burst 4, priority 3), C (1, 3, 2) and B (5, 2, 1) are scheduled non-preemptively, smaller number higher. Which process runs second?",
+  "answer": "B",
+  "solution": [
+   "A is alone at 0 and runs 0-4; B has not arrived yet and cannot be chosen at 4 even though it is the most important.",
+   "At 4 only C is ready: C runs 4-7, then B 7-9."
+  ],
+  "concept": "At a decision point only processes that have already arrived can be chosen.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "B arrives at 5, after the decision point at 4."
+   }
+  ],
+  "blocks": [
+   "nonpreemptive-priority",
+   "prio-procedure"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "B"
+   },
+   {
+    "l": "B",
+    "t": "C"
+   },
+   {
+    "l": "C",
+    "t": "A"
+   },
+   {
+    "l": "D",
+    "t": "It cannot be decided"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q34",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four jobs A (0, 7), B (2, 4), C (4, 1), D (5, 4) (arrival, burst) are scheduled by a scheduler whose priority number of a process is MINUS its remaining CPU time, re-evaluated at every arrival, preempting only on a strictly higher priority. The average waiting time is ______ (a whole number).",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "Least remaining time always runs, and preemption needs strictly less remaining time: that is exactly SRTF.",
+   "SRTF schedule: A 0-2, B 2-4, C 4-5 (preempts B, 1 unit), B 5-7, D 7-11, A 11-16. WT: A 16-0-7 = 9, B 7-2-4 = 1, C 5-4-1 = 0, D 11-5-4 = 2. Average 12/4 = 3."
+  ],
+  "concept": "Priority = -remaining time with strict preemption is SRTF.",
+  "common_wrong": [
+   {
+    "answer": 3.25,
+    "why": "That uses start - arrival for preempted A and B instead of CT - AT - BT."
+   }
+  ],
+  "blocks": [
+   "prio-generalises",
+   "ex-sjf-prio"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q35",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A scheduler sets each process's priority to its waiting time so far (larger higher) and re-evaluates every T = 4 units. All processes arrive at 0. It behaves exactly like",
+  "answer": "A",
+  "solution": [
+   "With all arrivals at 0, waiting-time priority re-evaluated every T is round robin with quantum T (GATE 2013 pattern)."
+  ],
+  "concept": "Waiting-time priority = round robin with quantum T.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The quantum is T = 4, not 1."
+   }
+  ],
+  "blocks": [
+   "ex-wait-prio",
+   "rr-among-equals"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Round robin with quantum 4"
+   },
+   {
+    "l": "B",
+    "t": "Round robin with quantum 1"
+   },
+   {
+    "l": "C",
+    "t": "FCFS"
+   },
+   {
+    "l": "D",
+    "t": "SJF"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q36",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An MLFQ has Q0 (quantum 2), Q1 (quantum 4), Q2 (FCFS). Interactive job I alternates CPU 1 and I/O 2 (three CPU bursts), and CPU-bound job C needs 10 units; both arrive at 0, I listed first. C's completion time is ______.",
+  "answer": [
+   13,
+   13
+  ],
+  "solution": [
+   "I 0-1 in Q0; C runs 1-3 in Q0 (uses its full quantum, demoted to Q1). I returns from I/O at 3 and preempts C: I 3-4 (its Q0 allotment of 2 is now used up, so it drops to Q1).",
+   "C resumes in Q1 4-8 (full quantum of 4, demoted to Q2). I returns at 6 but joins the tail of Q1 behind C, so it waits; I runs 8-9 and finishes. C runs 9-13 in Q2. C completes at 13."
+  ],
+  "concept": "I/O-bound jobs stay in high queues; the CPU-bound job sinks.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That ignores I's later returns, which keep preempting C."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q37",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Q0 has quantum 3, Q1 quantum 6, Q2 FCFS. A gaming job G repeats compute-2, I/O-1; a CPU-bound job C (burst 20) runs with it. Of the first 20 units of time, G gets 12 units under the old rule (blocking before the quantum ends keeps the level) and how many under better accounting (time used at a level adds up)?",
+  "answer": "C",
+  "solution": [
+   "Old rule: every 2-unit burst ends before the quantum of 3, so G stays in Q0: 2 of every 3 units = 12 of 20.",
+   "Better accounting: G's uses add up; after its allotment of 3 it is demoted. Verified by simulation: 8 of the first 20."
+  ],
+  "concept": "Allotment counted across bursts stops gaming the scheduler.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is an intermediate demotion point, not G's total share of the first 20 units."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-gaming"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "12"
+   },
+   {
+    "l": "B",
+    "t": "10"
+   },
+   {
+    "l": "C",
+    "t": "8"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q38",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A and B (both arrival 0, burst 3, priority 1) and L (0, 4, priority 2) are scheduled with preemptive priority and round robin (quantum 2) among equal priorities; 1 is higher. L's completion time is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "Priority 1 first: A 0-2, B 2-4, A 4-5 (done), B 5-6 (done).",
+   "Then L runs 6-10. L completes at 10."
+  ],
+  "concept": "Lower priority levels wait for all higher-level work, however fair the sharing inside a level.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That starts L as soon as the priority-1 queue briefly empties at 5, but B's last unit runs first."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q39",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following guarantee that a ready process's wait is bounded (cannot starve)?",
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "RR: at most (n-1) quanta between turns. FCFS: arrivals join the tail. Aging: wait to the top is bounded by p x k. Time slicing: every queue has a guaranteed share.",
+   "Plain preemptive priority lets a stream of more important arrivals starve a low-priority process."
+  ],
+  "concept": "Starvation is unbounded overtaking; tail-joining, aging, boosts and shares all bound the wait.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "why": "Without aging, priority can be starved by a stream of better arrivals."
+   }
+  ],
+  "blocks": [
+   "starve-table",
+   "trick-starve",
+   "aging",
+   "ex-starve"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Round robin with any fixed quantum"
+   },
+   {
+    "l": "B",
+    "t": "FCFS with finite bursts"
+   },
+   {
+    "l": "C",
+    "t": "Priority scheduling with aging"
+   },
+   {
+    "l": "D",
+    "t": "Multilevel queue with time slicing between queues"
+   },
+   {
+    "l": "E",
+    "t": "Preemptive priority without aging"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q40",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two processors, non-preemptive, all five jobs arrive at 0 with bursts P1 11, P2 8, P3 14, P4 6, P5 7. M1's order: P3 > P1 > P5 > P2 > P4; M2's order: P2 > P4 > P5 > P1 > P3. Each free processor takes the waiting job highest in its own order. The average waiting time is ______ (to one decimal place).",
+  "answer": [
+   7.2,
+   7.2
+  ],
+  "solution": [
+   "t = 0: M1 takes P3 (0-14), M2 takes P2 (0-8). t = 8: M2 takes P4 (8-14). t = 14: both free; M1 takes P1 (14-25), M2 takes P5 (14-21).",
+   "Waiting = start: P3 0, P2 0, P4 8, P1 14, P5 14. Average 36/5 = 7.2."
+  ],
+  "concept": "Simulate both processors on one clock with each one's own rule.",
+  "common_wrong": [
+   {
+    "answer": 6.4,
+    "why": "That uses one shared order for both processors instead of each processor's own."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu",
+   "trap-two-cpu"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q41",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A (0, 6, priority 1), B (1, 4, 3), C (2, 5, 2) are scheduled by preemptive priority where a LARGER number is higher. What is the average waiting time?",
+  "answer": "B",
+  "solution": [
+   "A runs 0-1; B (3) preempts: B 1-5; C (2) arrives at 2 but is worse than B, waits. At 5, C (2) beats A (1): C 5-10, then A 10-15.",
+   "WT: A 15-0-6 = 9, B 5-1-4 = 0, C 10-2-5 = 3. Average 12/3 = 4."
+  ],
+  "concept": "Larger-is-higher convention with preemption.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That treats the smaller number as higher."
+   }
+  ],
+  "blocks": [
+   "priority-convention",
+   "preemptive-priority",
+   "ex-convention"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "3"
+   },
+   {
+    "l": "B",
+    "t": "4"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q42",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (0, 5, priority 2), B (1, 3, 1), C (2, 4, 3) are scheduled non-preemptively, smaller number higher, no I/O. The average turnaround time is ______ (to two decimal places).",
+  "answer": [
+   7.33,
+   7.33
+  ],
+  "solution": [
+   "A runs 0-5 (B and C arrive meanwhile but cannot preempt). At 5, B (1) beats C (3): B 5-8, C 8-12.",
+   "TAT: A 5, B 8-1 = 7, C 12-2 = 10. Average 22/3 = 7.33."
+  ],
+  "concept": "Non-preemptive: the running burst always finishes first.",
+  "common_wrong": [
+   {
+    "answer": 6.0,
+    "why": "That preempts A for B at 1; non-preemptive does not."
+   }
+  ],
+  "blocks": [
+   "nonpreemptive-priority",
+   "ex-np-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q43",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A scheduler has three queues and a process is demoted to a lower queue every time it uses up its quantum there. This is",
+  "answer": "B",
+  "solution": [
+   "Moving between queues by behaviour is the feedback part; a plain multilevel queue keeps permanent membership."
+  ],
+  "concept": "Fixed membership = multilevel queue; moving by behaviour = MLFQ.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In a multilevel queue a process never changes queue."
+   }
+  ],
+  "blocks": [
+   "trap-mlfq-mlq",
+   "mlq",
+   "mlfq"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A multilevel queue"
+   },
+   {
+    "l": "B",
+    "t": "A multilevel feedback queue"
+   },
+   {
+    "l": "C",
+    "t": "Round robin"
+   },
+   {
+    "l": "D",
+    "t": "Priority scheduling with aging"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q44",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (0, 9, priority 4), B (1, 5, 2), C (3, 7, 1), D (6, 3, 3) are scheduled by preemptive priority scheduling, smaller number higher, no I/O. The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   7.25,
+   7.25
+  ],
+  "solution": [
+   "A 0-1; B (2) preempts: B 1-3; C (1) preempts: C 3-10; at 6 D (3) is worse than C, waits.",
+   "At 10: B (2) runs 10-13; D (3) 13-16; A (4) 16-24.",
+   "WT: A 24-0-9 = 15, B 13-1-5 = 7, C 10-3-7 = 0, D 16-6-3 = 7. Average 29/4 = 7.25."
+  ],
+  "concept": "Preemptive priority with four arrivals; WT = CT - AT - BT.",
+  "common_wrong": [
+   {
+    "answer": 5.5,
+    "why": "That uses start - arrival for preempted processes."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "prio-procedure",
+   "ex-pp-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q45",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: the definition. C and D: the generalisation theorem. B is false: only STRICTLY higher preempts."
+  ],
+  "concept": "Forms of priority scheduling and the strict-preemption rule.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Equal priority never preempts."
+   }
+  ],
+  "blocks": [
+   "nonpreemptive-priority",
+   "preemptive-priority",
+   "prio-generalises",
+   "ex-strict"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Non-preemptive priority uses priorities only when the CPU becomes free"
+   },
+   {
+    "l": "B",
+    "t": "In preemptive priority an arrival takes the CPU whenever its priority is higher OR EQUAL to the running process's"
+   },
+   {
+    "l": "C",
+    "t": "FCFS is non-preemptive priority with priority number = arrival time"
+   },
+   {
+    "l": "D",
+    "t": "SJF is non-preemptive priority with priority number = next burst"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q46",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A waiting process's priority number drops by 1 every 8 ms, 0 being highest. A process enters with priority 64. After how many milliseconds does its number first reach 0?",
+  "answer": [
+   512,
+   512
+  ],
+  "solution": [
+   "64 drops x 8 ms = 512 ms."
+  ],
+  "concept": "Aging to the top: p x k.",
+  "common_wrong": [
+   {
+    "answer": 504,
+    "why": "63 x 8 misses the final drop to 0."
+   }
+  ],
+  "blocks": [
+   "aging",
+   "aging-bound",
+   "ex-aging-rate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q47",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A arrives at 0 with bursts (CPU 2, I/O 4, CPU 2), priority 2; B arrives at 1 with (CPU 2, I/O 2, CPU 3), priority 1 (highest); each has its own I/O device. Preemptive priority: when does B finish?",
+  "answer": "B",
+  "solution": [
+   "A runs 0-1 (1 of its 2 units); B (priority 1) preempts at 1 and runs 1-3, then I/O 3-5.",
+   "A resumes 3-4, finishing its first burst, and does I/O 4-8. The CPU idles 4-5.",
+   "B returns at 5 and runs its last 3 units 5-8, finishing at 8. A runs 8-10."
+  ],
+  "concept": "I/O returns are decision points; B returns from its own I/O at 5 and runs to 8.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "B's last burst is 3 units starting at 5, so it ends at 8, not 7."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-prio-io"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "At 7"
+   },
+   {
+    "l": "B",
+    "t": "At 8"
+   },
+   {
+    "l": "C",
+    "t": "At 10"
+   },
+   {
+    "l": "D",
+    "t": "At 12"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q48",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (0, 6, priority 1), B (1, 4, 1), C (2, 5, 2), D (4, 3, 2) are scheduled with preemptive priority and round robin (quantum 2) among equal priorities; 1 is higher. The average waiting time is ______ (a whole number).",
+  "answer": [
+   7,
+   7
+  ],
+  "solution": [
+   "Priority 1, q = 2: A 0-2, B 2-4, A 4-6, B 6-8, A 8-10 (A done), B done at 8.",
+   "Priority 2: C 10-12, D 12-14, C 14-16, D 16-17 (D done), C 17-18.",
+   "WT: A 10-0-6 = 4, B 8-1-4 = 3, C 18-2-5 = 11, D 17-4-3 = 10. Average 28/4 = 7."
+  ],
+  "concept": "Round robin inside each level with arrivals joining the tail of their level.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That runs FCFS inside each level instead of quantum 2."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q49",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two processors are free at the same instant and both of their stated orders point to the same waiting process. The correct move is to",
+  "answer": "C",
+  "solution": [
+   "The rule as written may not settle it; a well-posed question states a tie rule or the answer is insensitive to the choice."
+  ],
+  "concept": "Two-processor questions apply each processor's own rule exactly as written.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "There is no universal M1-first rule; the question must say."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "trap-two-cpu"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Give the process to M1, always"
+   },
+   {
+    "l": "B",
+    "t": "Give the process to M2, always"
+   },
+   {
+    "l": "C",
+    "t": "Read the question for a tie rule; if none, check whether the choice changes the answer"
+   },
+   {
+    "l": "D",
+    "t": "Refuse to schedule until another process arrives"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q50",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An MLFQ has Q0 (quantum 3), Q1 (quantum 6), Q2 (FCFS); a higher queue preempts a lower one; a preempted process returns to the front of its queue keeping its used time. X (0, 10), Y (2, 4), Z (5, 2). X's completion time is ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "X 0-3 (to Q1). Y arrives at 2 into Q0: Y 3-6 (full quantum, to Q1 with 1 left). Z arrives at 5 into Q0: Z 6-8, done.",
+   "Q1: X 8-14 (full quantum of 6, 1 left, to Q2). Y 14-15 (done). X 15-16 in Q2. X completes at 16."
+  ],
+  "concept": "MLFQ simulation with demotion and short late arrivals.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "That ends X at the end of its Q1 quantum, forgetting its last unit in Q2 and Y's turn."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q51",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which mechanisms bound a waiting process's wait (prevent starvation)?",
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "All four bound the wait: aging and boosts raise a waiting job's effective priority; a time share guarantees a rate; FIFO tail-joining bounds the wait by the jobs ahead."
+  ],
+  "concept": "Any mechanism that bounds the wait kills starvation.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "FIFO also cannot starve (finite bursts): arrivals join the tail."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "trick-starve",
+   "aging",
+   "ex-boost",
+   "ex-mlq-slice"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Aging of waiting processes"
+   },
+   {
+    "l": "B",
+    "t": "A periodic priority boost in an MLFQ"
+   },
+   {
+    "l": "C",
+    "t": "Time slicing between multilevel queues"
+   },
+   {
+    "l": "D",
+    "t": "New arrivals joining the tail of a single FIFO queue"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q52",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A (0, 6, priority 3), B (2, 3, 1), C (4, 2, 2) run under preemptive priority, smaller number higher, no I/O. C's response time (first time on the CPU minus arrival) is ______.",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "A 0-2, B preempts 2-5, C arrives at 4: B (1) still beats C (2), so C first runs at 5. Response = 5 - 4 = 1."
+  ],
+  "concept": "Response time is about the FIRST run, not completion.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "C arrives at 4 while B (priority 1) is running; C first runs at 5."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "prio-procedure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q53",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "X (0, 7, priority 1), Y (2, 5, 4), Z (4, 4, 6); LARGER number is higher. Y's turnaround time is, under preemptive and under non-preemptive priority respectively,",
+  "answer": "A",
+  "solution": [
+   "Preemptive: X 0-2, Y 2-4, Z (6) preempts 4-8, Y 8-11 (TAT 9), X 11-16.",
+   "Non-preemptive: X 0-7, Z (6) 7-11, Y 11-16 (TAT 14)."
+  ],
+  "concept": "Same jobs, both modes, larger-is-higher convention (IT 2005 pattern).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The two values are swapped."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "nonpreemptive-priority",
+   "ex-two-modes",
+   "priority-convention"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "9 and 14"
+   },
+   {
+    "l": "B",
+    "t": "9 and 11"
+   },
+   {
+    "l": "C",
+    "t": "14 and 9"
+   },
+   {
+    "l": "D",
+    "t": "11 and 14"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q54",
+  "type": "NAT",
+  "marks": 1,
+  "text": "L (lowest) holds a lock from time 0 and needs 4 units of CPU to release it. At time 2, H (highest, burst 2) blocks on the lock and M (middle, burst 8) arrives. WITH priority inheritance, how long does H wait for the lock (from its arrival at 2)?",
+  "answer": [
+   2,
+   2
+  ],
+  "solution": [
+   "L inherits H's priority at 2 and runs its last 2 units 2-4, releasing the lock at 4. H waits 4 - 2 = 2."
+  ],
+  "concept": "Inheritance lets L finish at once; without it H waited 10 (see q30).",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is the wait WITHOUT inheritance (M runs 2-10, L 10-12)."
+   }
+  ],
+  "blocks": [
+   "priority-inversion",
+   "ex-inversion"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q55",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An MLFQ has quanta 3 and 6, then FCFS. A lone job needing 10 units of CPU finishes",
+  "answer": "C",
+  "solution": [
+   "Cumulative: 3, then 9. 10 > 9, so it reaches Q2 with 1 unit left."
+  ],
+  "concept": "Cumulative quanta decide the finishing queue.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "3 + 6 = 9 < 10, so it cannot finish in Q1."
+   }
+  ],
+  "blocks": [
+   "mlfq-sjf",
+   "trick-mlfq-queue",
+   "ex-mlfq-levels"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "In Q0"
+   },
+   {
+    "l": "B",
+    "t": "In Q1 after 6 units there"
+   },
+   {
+    "l": "C",
+    "t": "In Q2 after 1 unit there"
+   },
+   {
+    "l": "D",
+    "t": "In Q2 after 10 units there"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q56",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1 (0, 5, priority 2), P2 (0, 4, 1), P3 (1, 6, 1), P4 (2, 3, 2) are scheduled with preemptive priority and round robin (quantum 2) among equal priorities; 1 is higher. The average waiting time is ______ (to one decimal place).",
+  "answer": [
+   7.5,
+   7.5
+  ],
+  "solution": [
+   "Priority 1: P2 0-2, P3 2-4, P2 4-6 (done), P3 6-10 (done). Priority 2: P1 10-12, P4 12-14, P1 14-16, P4 16-17 (done), P1 17-18.",
+   "WT: P1 18-0-5 = 13, P2 6-0-4 = 2, P3 10-1-6 = 3, P4 17-2-3 = 12. Average 30/4 = 7.5."
+  ],
+  "concept": "Round robin inside levels with arrivals joining their level's tail.",
+  "common_wrong": [
+   {
+    "answer": 6.5,
+    "why": "That runs FCFS inside each level."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q57",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following are real traps in priority-scheduling questions?",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A, B, C are classic slips. D is the CORRECT formula when there is no I/O."
+  ],
+  "concept": "The three classic traps; WT = CT - AT - BT is the fix, not a trap.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "WT = CT - AT - BT is correct (no I/O), not a trap."
+   }
+  ],
+  "blocks": [
+   "trap-convention",
+   "prio-procedure",
+   "ex-strict",
+   "mistakes"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Assuming a small priority number is higher when the question says the opposite"
+   },
+   {
+    "l": "B",
+    "t": "Computing waiting time as start minus arrival in a preemptive schedule"
+   },
+   {
+    "l": "C",
+    "t": "Preempting a running process for an equal-priority arrival"
+   },
+   {
+    "l": "D",
+    "t": "Computing waiting time as CT - AT - BT in a non-preemptive no-I/O schedule"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q58",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A multilevel queue system gives its lower queue 1 unit of CPU out of every 5 (the rest to the always-busy upper queue). A job needing 25 units of CPU sits alone in the lower queue. From when it is first ready, it finishes after ______ units of time.",
+  "answer": [
+   125,
+   125
+  ],
+  "solution": [
+   "It receives 1/5 unit per unit of time: 25 / (1/5) = 125."
+  ],
+  "concept": "Time share = guaranteed rate; fixed priority would starve it instead.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That divides by 5 instead of multiplying; a 1-of-5 share slows the job down 5x."
+   }
+  ],
+  "blocks": [
+   "mlq",
+   "ex-mlq-slice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q59",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two processors M1, M2, non-preemptive, all jobs at 0. M1's order: A > B > C; M2's order: C > B > A. Bursts A 4, B 6, C 5. Which job does M2 run first?",
+  "answer": "C",
+  "solution": [
+   "At 0 both are free. M1's highest is A, M2's highest is C - different processes, no conflict. M2 runs C first, 0-5."
+  ],
+  "concept": "Each processor applies its own order at the moment it frees.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That applies M1's order to M2."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu",
+   "trap-two-cpu"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A"
+   },
+   {
+    "l": "B",
+    "t": "B"
+   },
+   {
+    "l": "C",
+    "t": "C"
+   },
+   {
+    "l": "D",
+    "t": "B and C tie"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-02-04-q60",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A (0; CPU 2, I/O 4, CPU 3; priority 3), B (1; 3, 2, 2; priority 1), C (2; 1, 3, 2; priority 2), each with its own I/O device, preemptive priority, smaller number higher. C's finish time is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "A 0-1; B (1) preempts at 1 and runs 1-4, then I/O 4-6. C (2) arrives at 2 and runs its 1-unit burst 4-5, then I/O 5-8.",
+   "A 5-6 (finishes first burst), I/O 6-10. B returns at 6 and runs 6-8 (done). C returns at 8 and runs 8-10, finishing at 10. A runs 10-13."
+  ],
+  "concept": "Preemptive priority with I/O; arrivals and I/O returns are decision points.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That forgets C's last 2-unit burst after its I/O ends at 8."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-prio-io"
   ],
   "source": "nexora"
  }

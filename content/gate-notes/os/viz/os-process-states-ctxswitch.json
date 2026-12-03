@@ -2,10 +2,10 @@
  "version": 1,
  "title": "A context switch from P1 to P2",
  "width": 640,
- "height": 520,
+ "height": 550,
  "narrow": {
   "width": 340,
-  "height": 570,
+  "height": 600,
   "below": 560
  },
  "intro": "P1 is running (PC 0x00401036) and the timer preempts it; P2 is ready (PC 0x00402A10). Follow the seven kernel steps while the two PCBs are saved and loaded.",
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 20,
    "y": 50,
-   "w": 300,
-   "lineH": 24,
+   "w": 340,
+   "lineH": 27,
    "lines": [
     "trap: CPU enters kernel mode",
     "save P1 PC+regs into PCB1",
@@ -28,15 +28,18 @@
    ],
    "current": 0,
    "numbers": true,
-   "size": 11
+   "size": 13,
+   "narrow": {
+    "w": 300
+   }
   },
   {
    "id": "p1",
    "type": "table",
-   "x": 350,
-   "y": 240,
-   "cellW": 120,
-   "cellH": 26,
+   "x": 380,
+   "y": 270,
+   "cellW": 125,
+   "cellH": 28,
    "rows": [
     [
      "PCB of P1",
@@ -59,17 +62,17 @@
    "mono": true,
    "narrow": {
     "x": 20,
-    "y": 250,
+    "y": 280,
     "cellW": 145
    }
   },
   {
    "id": "p2",
    "type": "table",
-   "x": 350,
-   "y": 380,
-   "cellW": 120,
-   "cellH": 26,
+   "x": 380,
+   "y": 400,
+   "cellW": 125,
+   "cellH": 28,
    "rows": [
     [
      "PCB of P2",
@@ -92,7 +95,7 @@
    "mono": true,
    "narrow": {
     "x": 20,
-    "y": 400,
+    "y": 420,
     "cellW": 145
    }
   },
@@ -100,12 +103,12 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 500,
+   "y": 530,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 540
+    "y": 570
    }
   }
  ],

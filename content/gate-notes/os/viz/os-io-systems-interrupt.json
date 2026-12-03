@@ -1,11 +1,11 @@
 {
  "version": 1,
- "title": "Interrupt-driven I/O: one short ISR instead of a 5 ms wait",
- "width": 640,
- "height": 316,
+ "title": "Interrupt-driven I/O: one short ISR instead of a long wait",
+ "width": 560,
+ "height": 318,
  "narrow": {
   "width": 340,
-  "height": 316,
+  "height": 318,
   "below": 560
  },
  "intro": "The CPU issues a command and works on something else. When the controller raises an interrupt, a short ISR copies the data and the interrupted program resumes. Watch the timeline.",
@@ -15,14 +15,29 @@
    "type": "text",
    "x": 20,
    "y": 40,
-   "text": "Interrupt-driven I/O: the CPU is free until the device says DONE",
-   "size": 13,
+   "text": "Interrupt-driven I/O: the CPU is free until DONE",
+   "size": 17,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 14
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 60,
+   "text": "one I/O request (ms)",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 12
    }
   },
   {
@@ -30,22 +45,21 @@
    "type": "gantt",
    "x": 20,
    "y": 76,
-   "w": 600,
+   "w": 520,
    "h": 34,
    "t0": 0,
    "t1": 12,
    "bars": [
     {
      "from": 0,
-     "to": 5,
+     "to": 4,
      "label": "device works",
      "tone": "info",
      "fill": "info"
     }
    ],
+   "size": 16,
    "cursor": 0,
-   "label": "one I/O request (ms)",
-   "size": 12,
    "narrow": {
     "x": 10,
     "w": 320
@@ -55,8 +69,8 @@
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 138,
-   "cellW": 200,
+   "y": 140,
+   "cellW": 173.3333,
    "cellH": 26,
    "rows": [
     [
@@ -66,17 +80,17 @@
     ],
     [
      "device prepares",
-     "0-5 ms",
+     "0-4 ms",
      "device+ctl"
     ],
     [
      "ISR copies data",
-     "0.5 ms",
+     "1.2 ms",
      "CPU briefly"
     ],
     [
      "CPU other work",
-     "6.5 ms",
+     "6.8 ms",
      "CPU, free"
     ]
    ],
@@ -90,22 +104,22 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 284,
+   "x": 280.0,
+   "y": 286,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "The CPU writes the command to the controller's CONTROL register and goes back to its own program. No asking, no waiting: the device works on its own for 5 ms.",
+   "caption": "The CPU writes the command to the controller's CONTROL register and goes back to its own program. No asking, no waiting: the device works on its own for 4 ms.",
    "patches": [
     {
      "id": "g",
@@ -113,13 +127,13 @@
       "bars": [
        {
         "from": 0,
-        "to": 5,
+        "to": 4,
         "label": "device works",
         "tone": "info",
         "fill": "info"
        }
       ],
-      "cursor": 5
+      "cursor": 4
      }
     },
     {
@@ -144,13 +158,13 @@
     {
      "id": "note",
      "set": {
-      "text": "command issued; CPU free for 5 ms"
+      "text": "command issued; CPU free for 4 ms"
      }
     }
    ]
   },
   {
-   "caption": "At t = 5 ms the controller sets DONE and raises an interrupt line on the bus. The CPU finishes its current instruction, saves its state (program counter, registers) and jumps to the interrupt vector.",
+   "caption": "At t = 4 ms the controller sets DONE and raises an interrupt line on the bus. The CPU finishes its current instruction, saves its state (program counter, registers) and jumps to the interrupt vector.",
    "patches": [
     {
      "id": "g",
@@ -158,20 +172,20 @@
       "bars": [
        {
         "from": 0,
-        "to": 5,
+        "to": 4,
         "label": "device works",
         "tone": "info",
         "fill": "info"
        },
        {
-        "from": 5,
-        "to": 5.5,
+        "from": 4,
+        "to": 5.2,
         "label": "ISR",
         "tone": "accent",
         "fill": "accent"
        }
       ],
-      "cursor": 5.5
+      "cursor": 5.2
      }
     },
     {
@@ -184,7 +198,7 @@
    ]
   },
   {
-   "caption": "The ISR (interrupt service routine) reads the STATUS register, copies the data from the DATA register to memory, and returns. Cost here: 0.5 ms for this chunk — the interrupt overhead plus the memory copy.",
+   "caption": "The ISR (interrupt service routine) reads the STATUS register, copies the data from the DATA register to memory, and returns. Cost here: 1.2 ms for this chunk — the interrupt overhead plus the memory copy.",
    "patches": [
     {
      "id": "g",
@@ -192,20 +206,20 @@
       "bars": [
        {
         "from": 0,
-        "to": 5,
+        "to": 4,
         "label": "device works",
         "tone": "info",
         "fill": "info"
        },
        {
-        "from": 5,
-        "to": 5.5,
+        "from": 4,
+        "to": 5.2,
         "label": "ISR",
         "tone": "accent",
         "fill": "accent"
        }
       ],
-      "cursor": 5.5
+      "cursor": 5.2
      }
     },
     {
@@ -230,7 +244,7 @@
     {
      "id": "note",
      "set": {
-      "text": "ISR: status + copy data (0.5 ms)",
+      "text": "ISR: status + copy data (1.2 ms)",
       "tone": "accent"
      }
     }
@@ -245,20 +259,20 @@
       "bars": [
        {
         "from": 0,
-        "to": 5,
+        "to": 4,
         "label": "device works",
         "tone": "info",
         "fill": "info"
        },
        {
-        "from": 5,
-        "to": 5.5,
+        "from": 4,
+        "to": 5.2,
         "label": "ISR",
         "tone": "accent",
         "fill": "accent"
        },
        {
-        "from": 5.5,
+        "from": 5.2,
         "to": 12,
         "label": "CPU: other work",
         "tone": "success",
@@ -277,7 +291,7 @@
    ]
   },
   {
-   "caption": "Compare with polling: the same 5 ms wait cost the CPU 100 % of its time; here it cost one 0.5 ms ISR. The price: every byte (or block) moved this way pays the interrupt overhead — GATE 2001-b-56-c counts exactly that: 0.4 us overhead + 0.1 us memory per byte.",
+   "caption": "Compare with polling: the same 4 ms wait cost the CPU 100 % of its time; here it cost one 1.2 ms ISR. The price: every byte (or block) moved this way pays the interrupt overhead — GATE 2001-b-56-c counts exactly that: 0.4 us overhead + 0.1 us memory per byte.",
    "patches": [
     {
      "id": "tb",
@@ -301,7 +315,7 @@
     {
      "id": "note",
      "set": {
-      "text": "CPU used 0.5 ms of 12 ms, not 5 ms of 5 ms"
+      "text": "CPU used 1.2 ms of 12 ms, not 4 ms of 4 ms"
      }
     }
    ]

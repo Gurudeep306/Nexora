@@ -154,12 +154,30 @@ def elapsed_single_buffer(n, access_ms, transfer_ms, process_ms):
     return step + (n - 1) * max(step, process_ms) + process_ms
 
 
+def simulate_buffers(n, read_ms, process_ms, nbuf):
+    """Event-by-event timeline of a device reading n items into nbuf buffers while the
+    CPU processes them in order. A buffer is free again once the CPU has copied its
+    item out (the copy is negligible, as GATE questions state), i.e. when processing
+    of that item starts. Returns the time the last item finishes processing."""
+    device_free = 0.0
+    buf_free = [0.0] * nbuf          # when each buffer can take the next read
+    cpu_free = 0.0
+    for i in range(n):
+        b = i % nbuf
+        start_read = max(device_free, buf_free[b])
+        done_read = start_read + read_ms
+        device_free = done_read
+        start_proc = max(done_read, cpu_free)
+        buf_free[b] = start_proc     # copied out: the buffer can be refilled
+        cpu_free = start_proc + process_ms
+    return cpu_free
+
+
 def elapsed_double_buffer(n, access_ms, transfer_ms, process_ms):
-    """Two buffers: the device always reads into the other buffer while the CPU
-    processes the current one, so device and CPU run fully in parallel after the
-    first read."""
-    step = access_ms + transfer_ms
-    return max(n * step, step + n * process_ms)
+    """Two buffers: the device reads into one while the CPU works on the other.
+    Simulated event by event; the last item still needs its processing after it
+    arrives, so a device-bound run takes n(a+t) + p, not n(a+t)."""
+    return simulate_buffers(n, access_ms + transfer_ms, process_ms, 2)
 
 
 def elapsed_blocked(n, blocking_factor, access_ms, record_transfer_ms, process_ms, nbuf=1):
@@ -173,7 +191,7 @@ def elapsed_blocked(n, blocking_factor, access_ms, record_transfer_ms, process_m
         last_process = blocking_factor * process_ms
         return step + (blocks - 1) * max(step, blocking_factor * process_ms) + last_process
     if nbuf == 2:
-        return max(blocks * step, step + n * process_ms)
+        return simulate_buffers(blocks, step, blocking_factor * process_ms, 2)
     return blocks * (step + blocking_factor * process_ms)
 
 
@@ -261,8 +279,8 @@ if __name__ == "__main__":
     assert polls_needed(10.0, 0.5) == 20
 
     assert blocking_factor(3200, 8192) == 2
-    assert elapsed_double_buffer(1000, 10.0, 4.0, 3.0) == 14000.0
-    assert elapsed_blocked(1000, 2, 10.0, 4.0, 3.0, nbuf=2) == 9000.0
+    assert elapsed_double_buffer(1000, 10.0, 4.0, 3.0) == 14003.0
+    assert elapsed_blocked(1000, 2, 10.0, 4.0, 3.0, nbuf=2) == 9006.0
     assert spool_elapsed_ms([100, 50, 200], 10.0) == 3500.0
     assert abs(cache_avg_access_ms(0.9, 0.1, 10.0) - 1.09) < 1e-9
     print("oslib_c7_04: ok")

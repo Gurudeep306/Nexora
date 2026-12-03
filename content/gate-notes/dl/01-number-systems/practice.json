@@ -12032,6 +12032,1420 @@
     "source": "nexora"
   },
   {
+    "id": "nx-dl-01-07-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x40A00000` + `0x3FC00000` in single precision. Enter the result's exponent field.",
+    "answer": 129,
+    "solution": [
+      "$5 + 1.5 = 6.5 = 1.101 \\times 2^2$; exponent field $= 2 + 127 = 129$.",
+      "Result `0x40D00000`, exponent field 129."
+    ],
+    "concept": "Addition of two floats.",
+    "common_wrong": [
+      {
+        "answer": 131,
+        "why": "The bias was added twice."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x40400000` × `0x40A00000` in single precision. Enter the decimal value of the result.",
+    "answer": 15,
+    "solution": [
+      "$3 \\times 5 = 15$; exponent field $128 + 129 - 127 = 130$, significand $1.1 \\times 1.01 = 1.111$.",
+      "Result $1.111 \\times 2^3 = 15$."
+    ],
+    "concept": "Multiplication.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "$e = 130$ was read as $2^4$ without subtracting the bias again."
+      }
+    ],
+    "blocks": [
+      "fp-mul",
+      "bias-subtract"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Round $1.1001_2$ to 3 fraction bits with round-to-nearest-even. Enter the result times 16.",
+    "answer": 24,
+    "solution": [
+      "Cut after 3 bits: $1.100\\,|\\,1$. G = 1, R = S = 0: a tie. LSB of $1.100$ is 0, so round down.",
+      "Result $1.100_2 = 1.5$; times 16 = 24."
+    ],
+    "concept": "Ties to even.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "The tie was rounded up instead of to even."
+      }
+    ],
+    "blocks": [
+      "rounding-modes",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q13",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Round $1.0111_2$ to 3 fraction bits with round-to-nearest-even. Enter the result times 16.",
+    "answer": 24,
+    "solution": [
+      "$1.011\\,|\\,1$: tie, LSB = 1 (odd), so round up to $1.100_2 = 1.5$. Times 16 = 24."
+    ],
+    "concept": "Ties to even.",
+    "common_wrong": [
+      {
+        "answer": 23,
+        "why": "Rounded down despite the odd LSB."
+      }
+    ],
+    "blocks": [
+      "rounding-modes",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q14",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Round $1.01101_2$ to 3 fraction bits. Enter the result times 16.",
+    "answer": 22,
+    "solution": [
+      "$1.011\\,|\\,01$: G = 0, below half an ulp: round down to $1.011_2 = 1.375$. Times 16 = 22."
+    ],
+    "concept": "G = 0 means round down.",
+    "common_wrong": [
+      {
+        "answer": 23,
+        "why": "Rounded up although G = 0."
+      }
+    ],
+    "blocks": [
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q15",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In single precision, find the smallest positive integer $y$ such that $2^{25} + y \\ne 2^{25}$.",
+    "answer": 3,
+    "solution": [
+      "Above $2^{25}$ the ulp is $2^{25-23} = 4$, so half an ulp is 2.",
+      "$y = 1$ is below half and absorbed; $y = 2$ is exactly half — a tie, and $2^{25}$ is even, so it rounds down too; $y = 3$ is above half and rounds up to $2^{25} + 4$.",
+      "Smallest $y = 3$."
+    ],
+    "concept": "Absorption threshold.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Half an ulp was forgotten: 1 and 2 (a tie to even) also round back to $2^{25}$."
+      }
+    ],
+    "blocks": [
+      "absorption"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q16",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In single precision, compute $(2^{24} + 1) + 1 - 2^{24} - 2$ with each operation rounded. Enter the result.",
+    "answer": -2,
+    "solution": [
+      "$2^{24}+1$ ties to $2^{24}$; $+1$ again ties to $2^{24}$; then $-2^{24} = 0$; $0 - 2 = -2$."
+    ],
+    "concept": "Non-associativity.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The additions were done exactly first: $(2^{24}+2) - 2^{24} - 2 = 0$."
+      }
+    ],
+    "blocks": [
+      "not-associative",
+      "absorption"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q17",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Multiply `0x3F000000` (0.5) by `0x3E800000` (0.25) in single precision. Enter the result's exponent field.",
+    "answer": 124,
+    "solution": [
+      "$0.5 \\times 0.25 = 0.125 = 2^{-3}$; field $= 127 - 3 = 124$.",
+      "Check via fields: $126 + 125 - 127 = 124$."
+    ],
+    "concept": "Multiplication exponent.",
+    "common_wrong": [
+      {
+        "answer": 251,
+        "why": "$126 + 125 = 251$ was used without subtracting the bias."
+      }
+    ],
+    "blocks": [
+      "fp-mul",
+      "trap-bias-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q18",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Divide `0x40800000` (4.0) by `0x40000000` (2.0). Enter the result's exponent field.",
+    "answer": 128,
+    "solution": [
+      "$e = 129 - 128 + 127 = 128$; result 2.0."
+    ],
+    "concept": "Division exponent.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "$129 - 128 = 1$ was used without adding the bias back."
+      }
+    ],
+    "blocks": [
+      "fp-div",
+      "bias-subtract"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q19",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Multiply `0x3F800000` (1.0) by $2^7$ by adding to the exponent field. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 1124073472,
+    "solution": [
+      "$e = 127 + 7 = 134 = 10000110_2$: word `0x43000000` = $1.0 \\times 2^7 = 128$."
+    ],
+    "concept": "×2^k on the hex word.",
+    "common_wrong": [
+      {
+        "answer": 1098907648,
+        "why": "Only $2^4$ was added."
+      }
+    ],
+    "blocks": [
+      "trick-pow2"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q20",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute $2^{127} \\times 4$ in single precision (round to nearest). Enter 1 if the result is +∞, else 0.",
+    "answer": 1,
+    "solution": [
+      "Exact $2^{129}$ exceeds the overflow threshold $(2 - 2^{-24})2^{127}$, so it rounds to +∞ (`0x7F800000`)."
+    ],
+    "concept": "Overflow.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The result was taken as the largest finite float; round-to-nearest gives +∞."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q21",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Compute $2^{-65} \\times 2^{-65}$ in single precision. Enter the result word's fraction field as an integer.",
+    "answer": 524288,
+    "solution": [
+      "Exact $2^{-130}$: exponent field 0 (denormal), fraction $= 2^{-130}/2^{-149} = 2^{19} = 524288$.",
+      "Word `0x00080000`, fraction field 524288."
+    ],
+    "concept": "Denormals.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Flush-to-zero was assumed instead of gradual underflow."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q22",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In single precision, compute $1 + 2^{-24}$. Enter the result's fraction field.",
+    "answer": 0,
+    "solution": [
+      "Tie (G = 1, R = S = 0); LSB of 1.000…0 is 0, so round down: result 1.0, fraction field 0."
+    ],
+    "concept": "Sticky/tie.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Rounded up on the tie."
+      }
+    ],
+    "blocks": [
+      "round-half-even",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q23",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In single precision, compute $1 + 2^{-24} + 2^{-47}$. Enter the result's fraction field.",
+    "answer": 1,
+    "solution": [
+      "G = 1 and S = 1 (the $2^{-47}$ is remembered by sticky): more than half an ulp, round up: `0x3F800001`, fraction field 1."
+    ],
+    "concept": "Sticky bit.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Without the sticky bit both cases would tie and round down."
+      }
+    ],
+    "blocks": [
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q24",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Round $-1.0101_2$ to 2 fraction bits in round-toward-$+\\infty$ mode. What is the result?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$-1.25$"
+      },
+      {
+        "l": "B",
+        "t": "$-1.5$"
+      },
+      {
+        "l": "C",
+        "t": "$-1.0$"
+      },
+      {
+        "l": "D",
+        "t": "$-1.75$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Neighbours: $-1.01_2 = -1.25$ and $-1.10_2 = -1.5$. Toward $+\\infty$ picks the larger value: $-1.25$.",
+      "Computed: -1.25."
+    ],
+    "concept": "Rounding modes on negatives.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "For negative numbers, toward $+\\infty$ decreases the magnitude; $-1.5 < -1.25$."
+      }
+    ],
+    "blocks": [
+      "rounding-modes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q25",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which equation holds for ALL single-precision floats $a, b, c$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$a + b = b + a$"
+      },
+      {
+        "l": "B",
+        "t": "$(a + b) + c = a + (b + c)$"
+      },
+      {
+        "l": "C",
+        "t": "$a \\times b = b \\times a$"
+      },
+      {
+        "l": "D",
+        "t": "Both A and C"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Addition and multiplication are commutative (both round the same exact result), but neither is associative: $(2^{24}+1)+1 \\ne 2^{24}+(1+1)$."
+    ],
+    "concept": "Commutative but not associative.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Non-associativity has explicit counterexamples."
+      }
+    ],
+    "blocks": [
+      "not-associative"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q26",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In single precision, what is ulp($2^{30}$)? Enter the exponent: ulp = $2^k$, give $k$.",
+    "answer": 7,
+    "solution": [
+      "ulp($2^{30}$) $= 2^{30-23} = 2^7 = 128$."
+    ],
+    "concept": "Ulp.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "The hidden bit was forgotten: ulp = 2^(E−23), not 2^E."
+      }
+    ],
+    "blocks": [
+      "relative-error"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q27",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In single precision, the largest $2^{-k}$ such that $1024 + 2^{-k}$ rounds back to 1024 is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{-13}$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{-14}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^{-15}$"
+      },
+      {
+        "l": "D",
+        "t": "$2^{-12}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ulp(1024) $= 2^-13$; half an ulp $2^-14$ is a tie and 1024 is even, so it rounds down too. Largest absorbed: $2^-14$. Computed: 1/16384."
+    ],
+    "concept": "Absorption.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$2^{-13}$ is a full ulp: $1024 + 2^{-13}$ is representable (the next float), so it does not round back."
+      }
+    ],
+    "blocks": [
+      "absorption"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q28",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Compute `0x41A00000` + `0xC1000000` in single precision. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 1094713344,
+    "solution": [
+      "$20 + (-8) = 12 = 1.1 \\times 2^3$: `0x41400000`."
+    ],
+    "concept": "Addition of words.",
+    "common_wrong": [
+      {
+        "answer": 3242196992,
+        "why": "The sign of the smaller-magnitude operand was kept."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q29",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Compute `0xC1800000` × `0x3F5C2EF4` in single precision. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 3244044020,
+    "solution": [
+      "$-16 \\times 0.36...$: product field computed exactly; result `0xC15C2EF4`."
+    ],
+    "concept": "Multiplication of words.",
+    "common_wrong": [
+      {
+        "answer": 1096560372,
+        "why": "Sign bit forgotten."
+      }
+    ],
+    "blocks": [
+      "fp-mul"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q30",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x42200000` ÷ `0xC1200000` in single precision. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 3229614080,
+    "solution": [
+      "$40 / (-10) = -4 = -1.0 \\times 2^2$: `0xC0800000`."
+    ],
+    "concept": "Division.",
+    "common_wrong": [
+      {
+        "answer": 1082130432,
+        "why": "Sign of the quotient wrong."
+      }
+    ],
+    "blocks": [
+      "fp-div"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q31",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In single precision, which additions are computed exactly (no rounding)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2.5 + 0.75$"
+      },
+      {
+        "l": "B",
+        "t": "$0.1 + 0.2$"
+      },
+      {
+        "l": "C",
+        "t": "$1.0 + 1/16777216$"
+      },
+      {
+        "l": "D",
+        "t": "$16.0 + 8.0$"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: $3.25$ exact ✓. B: $0.1+0.2 \\ne 0.3$ ✗. C: tie absorbed ✗. D: $24$ exact ✓."
+    ],
+    "concept": "Exactness.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "$0.1 + 0.2 = 0.30000001... \\ne 0.3$."
+      }
+    ],
+    "blocks": [
+      "rounding-modes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q32",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "With round to nearest and $p$ significand bits, the relative error of one operation is at most:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{-p}$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{1-p}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^{-p-1}$"
+      },
+      {
+        "l": "D",
+        "t": "$2^{1-p}$ only for truncation; nearest is $2^{-p-1}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Half an ulp over a value in $[2^E, 2^{E+1})$ is at most $2^{-p}$ relative; truncation can reach $2^{1-p}$."
+    ],
+    "concept": "Error bounds.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the truncation bound, twice as loose."
+      }
+    ],
+    "blocks": [
+      "relative-error"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q33",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the single-precision word nearest to $1/3$ as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 1051372203,
+    "solution": [
+      "$1/3 = 1.010101... \\times 2^{-2}$; G=1, S=1 rounds up: `0x3EAAAAAB`."
+    ],
+    "concept": "Encoding.",
+    "common_wrong": [
+      {
+        "answer": 1051372202,
+        "why": "Truncation instead of round-to-nearest."
+      }
+    ],
+    "blocks": [
+      "round-half-even"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q34",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Enter the single-precision word for $2^{-130}$ (gradual underflow) as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 524288,
+    "solution": [
+      "Denormal: exponent field 0, fraction $2^{19}$: `0x00080000`."
+    ],
+    "concept": "Denormals.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Flush to zero."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q35",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In IEEE-754 single precision, `0xFF800000` decodes to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$-\\infty$"
+      },
+      {
+        "l": "B",
+        "t": "NaN"
+      },
+      {
+        "l": "C",
+        "t": "$+\\infty$"
+      },
+      {
+        "l": "D",
+        "t": "the largest negative float"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Sign 1, exponent all ones, fraction 0: $-\\infty$. NaN has a non-zero fraction."
+    ],
+    "concept": "Special values.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Sign bit is 1."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q36",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In a toy format with 4 fraction bits, compute $7 + 1.625$. Enter the result times 8.",
+    "answer": 68,
+    "solution": [
+      "Exact sum $8.625$; stored with 4 fraction bits rounds to $8.5$ (G = 0). Times 8 = 68."
+    ],
+    "concept": "Toy add with rounding.",
+    "common_wrong": [
+      {
+        "answer": 69,
+        "why": "The exact sum was kept without rounding."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q37",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In a toy format with 2 fraction bits, compute $1.5 \\times 1.5$. Enter the result times 4.",
+    "answer": 8,
+    "solution": [
+      "Exact $2.25$; $1.001 \\times 2^1$ rounds (tie, LSB 0) to $1.00 \\times 2^1 = 2.0$. Times 4 = 8."
+    ],
+    "concept": "Toy multiply with rounding.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "Exact product kept."
+      }
+    ],
+    "blocks": [
+      "fp-mul",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q38",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In a toy format with 3 fraction bits, compute $1.0 \\div 1.5$. Enter the result times 16.",
+    "answer": 11,
+    "solution": [
+      "$1.0101... \\times 2^-1$ rounds up (G=1, R=1) to $1.011 \\times 2^-1 = 0.6875$. Times 16 = 11."
+    ],
+    "concept": "Toy divide.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "Rounded down."
+      }
+    ],
+    "blocks": [
+      "fp-div",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q39",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In round-toward-zero mode, an exact result of $2^{128}$ in single precision becomes:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$+\\infty$"
+      },
+      {
+        "l": "B",
+        "t": "the largest finite float $(2-2^{-23})2^{127}$"
+      },
+      {
+        "l": "C",
+        "t": "$0$"
+      },
+      {
+        "l": "D",
+        "t": "a denormal"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Toward zero saturates to $x_{max} = $ `0x7F7FFFFF`; round-to-nearest would give $+\\infty$."
+    ],
+    "concept": "Overflow modes.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is round-to-nearest behaviour."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q40",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In single precision, start at 0 and add the float nearest $0.1$ ten times. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 1065353217,
+    "solution": [
+      "The running sum ends at $1 + 2^{-23}$: `0x3F800001`."
+    ],
+    "concept": "Accumulated rounding.",
+    "common_wrong": [
+      {
+        "answer": 1065353216,
+        "why": "The exact decimal 1.0 was assumed."
+      }
+    ],
+    "blocks": [
+      "not-associative",
+      "rounding-modes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q41",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "For a significand $1.0110_2$ kept to 4 fraction bits, which extra-bit patterns round UP?",
+    "options": [
+      {
+        "l": "A",
+        "t": "G R S = 0 1 0"
+      },
+      {
+        "l": "B",
+        "t": "G R S = 1 1 0"
+      },
+      {
+        "l": "C",
+        "t": "G R S = 1 0 1"
+      },
+      {
+        "l": "D",
+        "t": "G R S = 1 0 0"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "G=1 and (R or S)=1 means more than half an ulp: 110 and 101 round up. 010 is below half (G=0). 100 is a tie (to even, LSB 0 → down)."
+    ],
+    "concept": "G/R/S decision.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "100 is an exact tie, not more than half."
+      }
+    ],
+    "blocks": [
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Multiply `0x40A00000` (5.0) by itself. Enter the result's exponent field.",
+    "answer": 131,
+    "solution": [
+      "$5 \\times 5 = 25 = 1.1001 \\times 2^4$: field $4 + 127 = 131$."
+    ],
+    "concept": "Multiplication.",
+    "common_wrong": [
+      {
+        "answer": 258,
+        "why": "Bias not removed."
+      }
+    ],
+    "blocks": [
+      "fp-mul",
+      "trap-bias-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q43",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x41A00000` + `0xC1A00000`. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 0,
+    "solution": [
+      "$20 + (-20) = +0$: `0x00000000`."
+    ],
+    "concept": "Cancellation to zero.",
+    "common_wrong": [
+      {
+        "answer": 2147483648,
+        "why": "Negative zero: same magnitudes but the sign rule for exact zero gives +0 here (larger magnitude sign); IEEE gives +0 in round-to-nearest."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q44",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which single-precision word decodes to 12.0?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`0x41400000`"
+      },
+      {
+        "l": "B",
+        "t": "`0x41500000`"
+      },
+      {
+        "l": "C",
+        "t": "`0x41C00000`"
+      },
+      {
+        "l": "D",
+        "t": "`0x41300000`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$12 = 1.1_2 \\times 2^3$: sign 0, field 130, fraction 1000…: `0x41400000`."
+    ],
+    "concept": "Decoding.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$1.01 \\times 2^3 = 10$, not 12."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q45",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The exact result $2^{-150}$ rounds to which single-precision value? Enter 0 if +0, 1 if $2^{-149}$.",
+    "answer": 0,
+    "solution": [
+      "Tie between 0 and $2^{-149}$; ties to even picks 0."
+    ],
+    "concept": "Underflow tie.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Tie rounded up."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow",
+      "round-half-even"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q46",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute $2^{24} + 2$ in single precision. Enter the result minus $2^{24}$.",
+    "answer": 2,
+    "solution": [
+      "Above $2^{24}$ the ulp is 2, so $2^{24}+2$ is representable exactly; result minus $2^{24}$ = 2."
+    ],
+    "concept": "Absorption boundary.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Thought to be absorbed like the 1."
+      }
+    ],
+    "blocks": [
+      "absorption"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In $1 + 2^{-24} + 2^{-47}$, the $2^{-47}$ bit is remembered by:",
+    "options": [
+      {
+        "l": "A",
+        "t": "the sticky bit S"
+      },
+      {
+        "l": "B",
+        "t": "the guard bit G"
+      },
+      {
+        "l": "C",
+        "t": "the round bit R"
+      },
+      {
+        "l": "D",
+        "t": "it is lost entirely"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "S = OR of all bits past R; once set it stays 1, making the tail more than half an ulp."
+    ],
+    "concept": "Sticky.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "R only holds the single next bit; $2^{-47}$ is far past it."
+      }
+    ],
+    "blocks": [
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q48",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In IEEE-754 single precision, $1.0 \\div 0.0$ gives:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$+\\infty$"
+      },
+      {
+        "l": "B",
+        "t": "NaN"
+      },
+      {
+        "l": "C",
+        "t": "$0$"
+      },
+      {
+        "l": "D",
+        "t": "an exception with no value"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Non-zero over zero is $\\pm\\infty$ with the sign XOR; $0/0$ would be NaN."
+    ],
+    "concept": "Special cases.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is $0/0$."
+      }
+    ],
+    "blocks": [
+      "fp-div"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q49",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about IEEE round-to-nearest-even are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A tie goes to the neighbour with last bit 0."
+      },
+      {
+        "l": "B",
+        "t": "Every tie rounds up."
+      },
+      {
+        "l": "C",
+        "t": "The result is the exactly-rounded value of the exact result."
+      },
+      {
+        "l": "D",
+        "t": "G = 0 always rounds up."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A ✓ (even neighbour). B ✗. C ✓ (the fundamental IEEE promise). D ✗ (G = 0 rounds down)."
+    ],
+    "concept": "Rounding modes.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Not every tie rounds up."
+      }
+    ],
+    "blocks": [
+      "rounding-modes",
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q50",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a toy format with a 4-bit exponent (bias 7) and 3 fraction bits, compute $64 \\times 64$. Enter 1 if it overflows to ∞, else the result times 8.",
+    "answer": 1,
+    "solution": [
+      "Exact $4096 = 2^{12}$; max normal exponent is $2^{7} = 128$, so it overflows to ∞ in this toy format."
+    ],
+    "concept": "Toy overflow.",
+    "common_wrong": [
+      {
+        "answer": 32768,
+        "why": "Range not checked."
+      }
+    ],
+    "blocks": [
+      "overflow-underflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q51",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the single-precision word for $0.5$ as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 1056964608,
+    "solution": [
+      "$0.5 = 1.0 \\times 2^{-1}$: field 126: `0x3F000000`."
+    ],
+    "concept": "Encoding.",
+    "common_wrong": [
+      {
+        "answer": 1065353216,
+        "why": "That is 1.0."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q52",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x42C80000` + `0xC2C80000` in single precision. Enter the result word as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 0,
+    "solution": [
+      "$100 + (-100) = +0$: `0x00000000`."
+    ],
+    "concept": "Cancellation.",
+    "common_wrong": [
+      {
+        "answer": 2147483648,
+        "why": "Wrong zero sign."
+      }
+    ],
+    "blocks": [
+      "fp-add-algorithm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q53",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In single precision, ulp(1.0) is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{-23}$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{-24}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^{-22}$"
+      },
+      {
+        "l": "D",
+        "t": "$1$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "In $[1, 2)$ the gap is $2^{-23}$."
+    ],
+    "concept": "Ulp.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Half an ulp is $2^{-24}$, not the ulp itself."
+      }
+    ],
+    "blocks": [
+      "relative-error"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q54",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Compute `0x3FC00000` × `0x3FC00000` in single precision. Enter the result's exponent field.",
+    "answer": 128,
+    "solution": [
+      "$1.5 \\times 1.5 = 2.25 = 1.001 \\times 2^1$: field 128."
+    ],
+    "concept": "Multiplication with normalising shift.",
+    "common_wrong": [
+      {
+        "answer": 127,
+        "why": "Forgot the +1 for the shift."
+      }
+    ],
+    "blocks": [
+      "fp-mul"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q55",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Divide `0x3F800000` (1.0) by `0x40000000` (2.0). Enter the result's exponent field.",
+    "answer": 126,
+    "solution": [
+      "$e = 127 - 128 + 127 = 126$; $1.0/1.0 = 1.0$, result $2^{-1}$: field 126."
+    ],
+    "concept": "Division.",
+    "common_wrong": [
+      {
+        "answer": 254,
+        "why": "Bias subtracted instead of added."
+      }
+    ],
+    "blocks": [
+      "fp-div",
+      "bias-subtract"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q56",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In single precision, which products need no rounding (the rounded result equals the exact product of the stored operands)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2.0 \\times 3.0$"
+      },
+      {
+        "l": "B",
+        "t": "$0.1 \\times 0.1$"
+      },
+      {
+        "l": "C",
+        "t": "$1.5 \\times 1.5$"
+      },
+      {
+        "l": "D",
+        "t": "$16777216.0 \\times 2.0$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: $2 \\times 3 = 6$ exact. B: float(0.1)^2 needs more than 24 bits, so it rounds. C: $1.5 \\times 1.5 = 2.25$ exact. D: $2^{24} \\times 2 = 2^{25}$ exact (only the exponent changes)."
+    ],
+    "concept": "Exact products.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B was wrongly assumed exact: the square of float(0.1)'s 24-bit significand has up to 48 bits and must round."
+      }
+    ],
+    "blocks": [
+      "fp-mul",
+      "rounding-modes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q57",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The single-precision value nearest $0.1$ has relative error about $2^{-k}$. Enter $k$ (round the log2 to the nearest integer).",
+    "answer": 26,
+    "solution": [
+      "float(0.1) is above 0.1 by $\\approx 1.49 \\times 10^-9$ absolute, relative $\\approx 1.49 \\times 10^-8 \\approx 2^-26$. Computed k = 26."
+    ],
+    "concept": "Relative error.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "Used the general bound $2^{-24}$ instead of the actual error."
+      }
+    ],
+    "blocks": [
+      "relative-error"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q58",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In single precision with $x = 10^{20}$ (as a float), which is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x + (-x)) + 3 = 3$ and $x + ((-x) + 3) = 0$"
+      },
+      {
+        "l": "B",
+        "t": "Both orders give 3"
+      },
+      {
+        "l": "C",
+        "t": "Both orders give 0"
+      },
+      {
+        "l": "D",
+        "t": "$(x+(-x))+3 = 0$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$x + (-x) = 0$ exactly, so first is 3. In $(-x) + 3$, 3 is below half ulp of $x$ (ulp ≈ $2^{43}$), so it is absorbed: result 0."
+    ],
+    "concept": "Order matters.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The absorption in the second order was missed."
+      }
+    ],
+    "blocks": [
+      "absorption",
+      "not-associative"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q59",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the single-precision word for $-21.0$ as an unsigned decimal integer (the 32-bit pattern read as a number).",
+    "answer": 3249012736,
+    "solution": [
+      "$-21 = -1.0101_2 \\times 2^4$: `0xC1A80000`."
+    ],
+    "concept": "Encoding.",
+    "common_wrong": [
+      {
+        "answer": 1101529088,
+        "why": "Sign bit forgotten."
+      }
+    ],
+    "blocks": [
+      "fp-mul"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-07-q60",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why are three bits (G, R, S) enough for correct rounding?",
+    "options": [
+      {
+        "l": "A",
+        "t": "They decide below / at / above half an ulp exactly"
+      },
+      {
+        "l": "B",
+        "t": "They store the whole discarded tail"
+      },
+      {
+        "l": "C",
+        "t": "Two bits would be enough"
+      },
+      {
+        "l": "D",
+        "t": "They approximate the tail to 3 bits"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "G compares with half; R∨S tells whether anything non-zero remains past half. The tail is never stored fully, but S remembers 'something was lost'."
+    ],
+    "concept": "G/R/S.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Only the sticky OR is kept, not the tail."
+      }
+    ],
+    "blocks": [
+      "grs"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-dl-01-08-q01",
     "type": "MCQ",
     "marks": 1,

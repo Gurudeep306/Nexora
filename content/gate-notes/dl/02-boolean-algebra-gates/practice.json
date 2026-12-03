@@ -789,6 +789,2067 @@
     "source": "nexora"
   },
   {
+    "id": "nx-dl-02-02-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The expression $A' + AB + A'B'$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A' + B$"
+      },
+      {
+        "l": "B",
+        "t": "$A'B'$"
+      },
+      {
+        "l": "C",
+        "t": "$A + B$"
+      },
+      {
+        "l": "D",
+        "t": "$1$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Absorption: $A' + A'B' = A'$, leaving $A' + AB$.",
+      "Redundant literal: $A' + AB = A' + B$."
+    ],
+    "concept": "Absorb first, then drop the redundant literal.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The complement was dropped from A."
+      },
+      {
+        "answer": "D",
+        "why": "$A' + AB$ is not always 1."
+      }
+    ],
+    "blocks": [
+      "simplify-method",
+      "absorption",
+      "redundant-literal",
+      "ex-simp-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$(A + B)(A + B')$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A$"
+      },
+      {
+        "l": "B",
+        "t": "$AB'$"
+      },
+      {
+        "l": "C",
+        "t": "$1$"
+      },
+      {
+        "l": "D",
+        "t": "$AB$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Distribute: $(A + B)(A + B') = A + BB' = A + 0 = A$."
+    ],
+    "concept": "$(x+y)(x+y') = x$.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Only if $A = 1$ on every row."
+      },
+      {
+        "answer": "D",
+        "why": "$AB$ differs on row $A=1, B=0$."
+      }
+    ],
+    "blocks": [
+      "simplify-method",
+      "ex-simp-pos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does the XOR $x \\oplus y$ have over the variables $x, y$?",
+    "answer": 2,
+    "solution": [
+      "$x \\oplus y = x'y + xy'$: minterms 1 and 2 → 2."
+    ],
+    "concept": "XOR is 1 on exactly two of the four rows.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is the count for OR."
+      },
+      {
+        "answer": 1,
+        "why": "Only one product term was counted."
+      }
+    ],
+    "blocks": [
+      "simplify-method"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$xy + x'y + xy'$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x + y$"
+      },
+      {
+        "l": "B",
+        "t": "$x + xy'$"
+      },
+      {
+        "l": "C",
+        "t": "$xy + x'y$"
+      },
+      {
+        "l": "D",
+        "t": "$x' + y$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$xy + xy' = x(y + y') = x$; then $x + x'y = x + y$ (redundant literal)."
+    ],
+    "concept": "Group terms sharing a literal, then absorb.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$x + xy' = x$ by absorption, still not fully simplified."
+      },
+      {
+        "answer": "C",
+        "why": "That is the original without $xy'$."
+      },
+      {
+        "answer": "D",
+        "why": "Complement dropped."
+      }
+    ],
+    "blocks": [
+      "simplify-method",
+      "ex-simp-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q14",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these expressions are equal to $AB + A'C$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$AB + A'C + BC$"
+      },
+      {
+        "l": "B",
+        "t": "$AB + A'C + BCD$"
+      },
+      {
+        "l": "C",
+        "t": "$(A + C)(B + A')$"
+      },
+      {
+        "l": "D",
+        "t": "$AB + A'C + B'C$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: $BC$ is the consensus term — redundant. B: $BCD$ contains $BC$ — redundant. C: expand $(A+C)(B+A') = AB + AA' + BC + A'C = AB + A'C + BC = AB + A'C$. D: $B'C$ is not redundant (checked on all rows)."
+    ],
+    "concept": "Consensus terms and their supersets are redundant; POS expansion confirms the rest.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$B'C$ is not the consensus of $AB$ and $A'C$ (that is $BC$); the two differ on row $A=0,B=1,C=1$."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "consensus-add",
+      "ex-cons-4var"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q15",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does $(x + y)(x' + y')$ have over $x, y$?",
+    "answer": 2,
+    "solution": [
+      "Expand: $xx' + xy' + x'y + yy' = xy' + x'y$: minterms 1 and 2 → 2."
+    ],
+    "concept": "The XNOR-as-SOP has exactly two minterms.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That would be always-1."
+      },
+      {
+        "answer": 0,
+        "why": "The expression is 1 on rows 01 and 10."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "ex-pd-xnor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q16",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$(x + y)(x' + z)(y + z)$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x + y)(x' + z)$"
+      },
+      {
+        "l": "B",
+        "t": "$(x + y)(y + z)$"
+      },
+      {
+        "l": "C",
+        "t": "$xz + x'y'$"
+      },
+      {
+        "l": "D",
+        "t": "$(x + z)(x' + y)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$(y + z)$ is the consensus of $(x + y)$ and $(x' + z)$ in POS form — redundant. C is the SOP of the same function but the POS form asked is A; check: all four agree on 8 rows? No — C equals the function too, but the POS simplification is A."
+    ],
+    "concept": "The dual consensus rule drops $(y+z)$ from the product.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(y+z)$ is the redundant one, not $(x'+z)$."
+      },
+      {
+        "answer": "D",
+        "why": "Wrong pairing."
+      }
+    ],
+    "blocks": [
+      "consensus-dual",
+      "consensus",
+      "ex-cons-pos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q17",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On how many of the 4 rows of $x, y$ do $(x + y)'$ and $x'y'$ agree?",
+    "answer": 4,
+    "solution": [
+      "De Morgan: $(x+y)' = x'y'$ — they agree on all 4 rows (that IS the law, proved by perfect induction)."
+    ],
+    "concept": "Perfect induction: 2^2 = 4 rows, all agree.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "They agree on every row; 4 is the count."
+      },
+      {
+        "answer": 0,
+        "why": "They are identical functions."
+      }
+    ],
+    "blocks": [
+      "perfect-induction",
+      "demorgan",
+      "truth-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q18",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is NOT a law of Boolean algebra?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x + 1 = 1$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\cdot 0 = 0$"
+      },
+      {
+        "l": "C",
+        "t": "$x + 1 = x$"
+      },
+      {
+        "l": "D",
+        "t": "$x + x' = 1$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$x + 1 = 1$ (null law) and $x \\cdot 0 = 0$ hold; $x + x' = 1$ holds. $x + 1 = x$ fails when $x = 0$."
+    ],
+    "concept": "The null laws are $x + 1 = 1$ and $x \\cdot 0 = 0$ — not $x + 1 = x$.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$x + 1 = 1$ is the null law, it holds."
+      },
+      {
+        "answer": "B",
+        "why": "$x \\cdot 0 = 0$ holds."
+      },
+      {
+        "answer": "D",
+        "why": "$x + x' = 1$ always."
+      }
+    ],
+    "blocks": [
+      "laws-table",
+      "null-law"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q19",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the dual of an expression are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The dual of $x + 0 = x$ is $x \\cdot 1 = x$"
+      },
+      {
+        "l": "B",
+        "t": "The dual is found by swapping AND/OR and 0/1, leaving complements alone"
+      },
+      {
+        "l": "C",
+        "t": "The dual of $x + x' = 1$ is $x \\cdot x' = 0$"
+      },
+      {
+        "l": "D",
+        "t": "The dual of $f$ always equals the complement of $f$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A, B, C are exactly the duality rule. D is false: dual of $xy + x'z$ is $(x+y)(x'+z)$, not its complement."
+    ],
+    "concept": "Duality swaps operators and constants only; the complement also inverts literals.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Dual and complement are different (trap-dual-complement): e.g. dual of $x'$ is $x'$, but its complement is $x$."
+      }
+    ],
+    "blocks": [
+      "dual-def",
+      "duality",
+      "trap-dual-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q20",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$x \\oplus xy$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$xy'$"
+      },
+      {
+        "l": "B",
+        "t": "$x$"
+      },
+      {
+        "l": "C",
+        "t": "$y$"
+      },
+      {
+        "l": "D",
+        "t": "$x + y$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$x \\oplus xy = x(xy)' + x'(xy) = x(x' + y') + 0 = xy'$."
+    ],
+    "concept": "XOR does not absorb like OR: $x \\oplus xy = xy'$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That would be true for OR ($x + xy = x$), not XOR."
+      },
+      {
+        "answer": "C",
+        "why": "No."
+      },
+      {
+        "answer": "D",
+        "why": "No."
+      }
+    ],
+    "blocks": [
+      "simplify-method",
+      "trick-absorb-scan"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q21",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does $A + AB + ABC'$ have over $A, B, C$?",
+    "answer": 4,
+    "solution": [
+      "It simplifies to $A$ (absorption twice); minterms of $A$: 100, 101, 110, 111 → 4."
+    ],
+    "concept": "Absorption collapses the expression to a single literal.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "That would be $A + $ something; the expression is just $A$."
+      },
+      {
+        "answer": 1,
+        "why": "$A$ is 1 on four of the eight rows."
+      }
+    ],
+    "blocks": [
+      "absorption",
+      "ex-simp-absorb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q22",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The consensus term of $AB$ and $A'C$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$BC$"
+      },
+      {
+        "l": "B",
+        "t": "$ABC$"
+      },
+      {
+        "l": "C",
+        "t": "$A'BC$"
+      },
+      {
+        "l": "D",
+        "t": "none"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Drop the opposed pair $A, A'$ and AND the rest: $B \\cdot C = BC$."
+    ],
+    "concept": "Consensus: remove the single opposed variable pair, AND the remaining literals.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$ABC$ contains the opposed pair still."
+      },
+      {
+        "answer": "C",
+        "why": "$A'BC$ keeps $A'$."
+      },
+      {
+        "answer": "D",
+        "why": "There is exactly one opposed pair ($A$ vs $A'$)."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "consensus-add"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q23",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$(xy + z)'$ equals:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x' + y')z'$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y'z'$"
+      },
+      {
+        "l": "C",
+        "t": "$(x' + y') + z'$"
+      },
+      {
+        "l": "D",
+        "t": "$x'y' + z$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Outer De Morgan: $(xy + z)' = (xy)' \\cdot z' = (x' + y')z'$."
+    ],
+    "concept": "Complement of a sum = product of complements, recursively.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That would be the complement of $x + y + z$."
+      },
+      {
+        "answer": "C",
+        "why": "Sum became product but $z'$ became... the outer operator must flip to AND."
+      },
+      {
+        "answer": "D",
+        "why": "Both operators flipped wrongly."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "demorgan-general",
+      "ex-dm-nested"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q24",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$((A + B)' + C)'$ equals:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(A + B)C'$"
+      },
+      {
+        "l": "B",
+        "t": "$ABC'$"
+      },
+      {
+        "l": "C",
+        "t": "$A' + B' + C$"
+      },
+      {
+        "l": "D",
+        "t": "$(A + B)'C$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$((A+B)' + C)' = (A+B)'' \\cdot C' = (A + B)C'$ (involution cancels the double complement)."
+    ],
+    "concept": "Double complement cancels; single flips remain.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That would need both $A$ and $B$ complemented inside — the double complement cancels."
+      },
+      {
+        "answer": "C",
+        "why": "De Morgan was applied twice to the outside."
+      },
+      {
+        "answer": "D",
+        "why": "The $C'$ is right but $(A+B)'$ should be $A+B$."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "ex-dm-double"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q25",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The complement of $A'B + C'D$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(A + B')(C + D')$"
+      },
+      {
+        "l": "B",
+        "t": "$(A' + B)(C' + D)$"
+      },
+      {
+        "l": "C",
+        "t": "$A'B' + C'D'$"
+      },
+      {
+        "l": "D",
+        "t": "$(A + B) + (C + D)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$(A'B + C'D)' = (A'B)'(C'D)' = (A + B')(C + D')$."
+    ],
+    "concept": "De Morgan on a sum of products gives a product of sums.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Literals were not complemented."
+      },
+      {
+        "answer": "C",
+        "why": "Operators were not swapped."
+      },
+      {
+        "answer": "D",
+        "why": "Everything merged into one sum."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "demorgan-general",
+      "ex-dm-basic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q26",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about De Morgan's laws are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x + y)' = x'y'$"
+      },
+      {
+        "l": "B",
+        "t": "$(xy)' = x' + y'$"
+      },
+      {
+        "l": "C",
+        "t": "$(x + y)' = x' + y'$"
+      },
+      {
+        "l": "D",
+        "t": "Complementing an expression flips every operator and every literal"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A and B are the two laws. C is false (that is the 'dual' trap). D is the general rule."
+    ],
+    "concept": "De Morgan: swap AND/OR and complement each literal.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$(x+y)' = x'y'$, not $x' + y'$; that mixes dual with complement."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "trap-dual-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q27",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does $(x + y)' + z$ have over $x, y, z$?",
+    "answer": 5,
+    "solution": [
+      "$(x+y)' = x'y'$; $x'y' + z$ is 1 on 000, 001, 011, 101, 111 → minterms 0, 1, 3, 5, 7: five."
+    ],
+    "concept": "Count the rows where the simplified function is 1.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Count the 1s in the 8-row table of $x'y' + z$: rows 0,1,3,5,7."
+      },
+      {
+        "answer": 8,
+        "why": "That is always-1."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "simplify-method"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q28",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The complement of $x \\oplus y$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$xy + x'y'$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y + xy'$"
+      },
+      {
+        "l": "C",
+        "t": "$x + y$"
+      },
+      {
+        "l": "D",
+        "t": "$(x + y)'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "XOR is $x'y + xy'$; its complement swaps the minterms: $xy + x'y'$ (the XNOR / equivalence)."
+    ],
+    "concept": "XNOR = NOT XOR.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the XOR itself."
+      },
+      {
+        "answer": "C",
+        "why": "No."
+      },
+      {
+        "answer": "D",
+        "why": "That is De Morgan on OR, not on XOR."
+      }
+    ],
+    "blocks": [
+      "demorgan-general"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q29",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$((x + y)')'$ equals:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x + y$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y'$"
+      },
+      {
+        "l": "C",
+        "t": "$(x + y)'$"
+      },
+      {
+        "l": "D",
+        "t": "$x' + y'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Involution: $(f')' = f$, so $((x+y)')' = x + y$."
+    ],
+    "concept": "Double complement cancels.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is $(x+y)'$, the inner expression."
+      },
+      {
+        "answer": "C",
+        "why": "One complement too many."
+      },
+      {
+        "answer": "D",
+        "why": "De Morgan applied once more than needed."
+      }
+    ],
+    "blocks": [
+      "proof-unique-complement",
+      "demorgan"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q30",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On how many of the 4 rows of $x, y$ do $(x + y)'$ and $x'y'$ disagree?",
+    "answer": 0,
+    "solution": [
+      "They are equal on all 4 rows (De Morgan), so they disagree on 0 rows."
+    ],
+    "concept": "Identical functions disagree on zero rows.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "They agree everywhere — that is the law."
+      },
+      {
+        "answer": 2,
+        "why": "Check row 00: both are 1."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "perfect-induction"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q31",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which expressions equal $((A + B)C)'$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A' + B' + C'$"
+      },
+      {
+        "l": "B",
+        "t": "$(A' + B')C'$"
+      },
+      {
+        "l": "C",
+        "t": "$A'B' + C'$"
+      },
+      {
+        "l": "D",
+        "t": "$A + B + C'$"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "solution": [
+      "$((A+B)C)' = (A+B)' + C' = A'B' + C'$. A is the complement of $A+B+C$, not of $(A+B)C$. B keeps a product with $C'$. D complements only the first factor."
+    ],
+    "concept": "Complement of a product = sum of complements, then simplify.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$A' + B' + C' = (ABC)'$, a different function."
+      },
+      {
+        "answer": "B",
+        "why": "$(A'+B')C' = (A+B)'C'$; the $C'$ must be OR-ed, not AND-ed."
+      },
+      {
+        "answer": "D",
+        "why": "$A + B + C'$ differs from $A'B' + C'$ on row $A=1, B=1, C=0$: $1$ vs $0$."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "demorgan-general"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q32",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The dual of $(x + y)z'$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$xy + z'$"
+      },
+      {
+        "l": "B",
+        "t": "$(x' + y')z$"
+      },
+      {
+        "l": "C",
+        "t": "$xy + z$"
+      },
+      {
+        "l": "D",
+        "t": "$(x + y)'z'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Dual swaps AND/OR and leaves complements: $(x+y)z' \\to xy + z'$."
+    ],
+    "concept": "The dual never touches the prime marks.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That complements the literals too — that is not the dual."
+      },
+      {
+        "answer": "C",
+        "why": "$z'$ lost its complement."
+      },
+      {
+        "answer": "D",
+        "why": "Operators were not swapped."
+      }
+    ],
+    "blocks": [
+      "dual-def",
+      "duality",
+      "ex-pd-dual"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q33",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The consensus term of $x + y'$ and $x' + z$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$y'z$"
+      },
+      {
+        "l": "B",
+        "t": "$xz$"
+      },
+      {
+        "l": "C",
+        "t": "$xy$"
+      },
+      {
+        "l": "D",
+        "t": "none"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Drop the opposed pair $x, x'$; AND the rest: $y' \\cdot z = y'z$."
+    ],
+    "concept": "Consensus in POS form: $(x + y')(x' + z)(y' + z) = (x + y')(x' + z)$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$x$ was not dropped."
+      },
+      {
+        "answer": "C",
+        "why": "$x'$ was not dropped."
+      },
+      {
+        "answer": "D",
+        "why": "There is exactly one opposed pair."
+      }
+    ],
+    "blocks": [
+      "consensus-dual",
+      "consensus"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q34",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does $xy + x'z + yz$ have over $x, y, z$?",
+    "answer": 4,
+    "solution": [
+      "$yz$ is the consensus of $xy$ and $x'z$: the expression equals $xy + x'z$, minterms 1, 3, 6, 7 → 4."
+    ],
+    "concept": "Remove the consensus term, then count minterms.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "The $yz$ term adds no new rows — consensus is redundant."
+      },
+      {
+        "answer": 8,
+        "why": "That is always-1."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "ex-cons-basic",
+      "consensus-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q35",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the consensus theorem are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$AB + A'C + BC = AB + A'C$"
+      },
+      {
+        "l": "B",
+        "t": "Consensus needs exactly one pair of opposed literals"
+      },
+      {
+        "l": "C",
+        "t": "$xy + xz$ has a consensus term $yz$"
+      },
+      {
+        "l": "D",
+        "t": "Adding a consensus term can help factoring: $xy + x'z = (x + z)(x' + y)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: the theorem. B: with zero opposed pairs there is no consensus; with two it fails. C: $xy$ and $xz$ share $x$ but no literal is opposed, so no $yz$. D: expanding $(x+z)(x'+y)$ gives $xy + x'z + yz = xy + x'z$."
+    ],
+    "concept": "Consensus: one opposed pair, term = AND of the rest.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$xy$ and $xz$ have no opposed variable pair (both have $x$ plain), so $yz$ is NOT their consensus."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "trap-consensus-two",
+      "trap-consensus-fake",
+      "ex-cons-add"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q36",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In $AB + A'C + BC + ABD$, which term is redundant?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$BC$"
+      },
+      {
+        "l": "B",
+        "t": "$ABD$"
+      },
+      {
+        "l": "C",
+        "t": "Both $BC$ and $ABD$"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$BC$ is the consensus of $AB$ and $A'C$; $ABD$ contains $AB$, so absorption removes it too. The expression equals $AB + A'C$ on all 16 rows."
+    ],
+    "concept": "Both the consensus term and any term containing an existing term are redundant.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$ABD$ is also redundant (absorption by $AB$)."
+      },
+      {
+        "answer": "B",
+        "why": "$BC$ is also redundant (consensus)."
+      },
+      {
+        "answer": "D",
+        "why": "Both are redundant."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "absorption",
+      "ex-cons-fake"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q37",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does $xy + x'z$ have over $x, y, z$?",
+    "answer": 4,
+    "solution": [
+      "Rows: 001 (x'z), 011, 110, 111 → minterms 1, 3, 6, 7: four."
+    ],
+    "concept": "Count the 1s of the two product terms (they do not overlap).",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$xy$ covers two rows (110, 111), $x'z$ two rows (001, 011)."
+      },
+      {
+        "answer": 2,
+        "why": "Each term alone covers 2 rows; together 4."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "simplify-method"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q38",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is the consensus term of $xy$ and $xz$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$yz$"
+      },
+      {
+        "l": "B",
+        "t": "$xyz$"
+      },
+      {
+        "l": "C",
+        "t": "$x$"
+      },
+      {
+        "l": "D",
+        "t": "There is none"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Consensus needs exactly one opposed pair. $xy$ and $xz$ share $x$ uncomplemented — no opposition — so no consensus term exists. ($yz$ would NOT be redundant: on row $x=0, y=z=1$, $xy + xz = 0$ but $yz = 1$.)"
+    ],
+    "concept": "No opposed pair, no consensus.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$yz$ is not redundant here: it changes the function on row $x=0, y=1, z=1$."
+      },
+      {
+        "answer": "B",
+        "why": "Still contains no opposed pair."
+      },
+      {
+        "answer": "C",
+        "why": "$x$ is a common literal, not a consensus."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "trap-consensus-two",
+      "ex-cons-fake"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q39",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "For $f = A'B + AB'$ (XOR), the cofactor $f(0, B)$ — set $A = 0$ — is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$B$"
+      },
+      {
+        "l": "B",
+        "t": "$B'$"
+      },
+      {
+        "l": "C",
+        "t": "$0$"
+      },
+      {
+        "l": "D",
+        "t": "$1$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$f(0, B) = 0 \\cdot B + 1 \\cdot B' $... substitute: $f(0,B) = B$. Truth check: at $A=0$, $f = B$."
+    ],
+    "concept": "A cofactor fixes one variable and simplifies.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$f(1,B) = B'$; $f(0,B) = B$."
+      },
+      {
+        "answer": "C",
+        "why": "At $A=0, B=1$: $f = 1$."
+      },
+      {
+        "answer": "D",
+        "why": "At $A=0, B=0$: $f = 0$."
+      }
+    ],
+    "blocks": [
+      "cofactor-def",
+      "shannon",
+      "ex-sh-cofactor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q40",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Let $f(A,B,C) = AB + BC + CA$ (majority). How many minterms does the cofactor $f(1, B, C)$ have over $B, C$?",
+    "answer": 3,
+    "solution": [
+      "$f(1,B,C) = B + BC + C = B + C$: minterms 1, 2, 3 over $(B,C)$ → 3."
+    ],
+    "concept": "Substitute $A = 1$ and count the remaining rows.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$B + C$ is 0 only at $B=C=0$."
+      },
+      {
+        "answer": 2,
+        "why": "Counted only the product terms."
+      }
+    ],
+    "blocks": [
+      "cofactor-def",
+      "shannon"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q41",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which is the POS form of Shannon's expansion of $f$ on $x$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x + f(1, \\dots))(x' + f(0, \\dots))$"
+      },
+      {
+        "l": "B",
+        "t": "$x f(1, \\dots) + x' f(0, \\dots)$"
+      },
+      {
+        "l": "C",
+        "t": "$(x f(0, \\dots)) + (x' f(1, \\dots))$"
+      },
+      {
+        "l": "D",
+        "t": "$(x + f(0, \\dots))(x' + f(1, \\dots))$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "SOP form is B: $f = x'f(0) + xf(1)$. The POS form dualises it: $f = (x + f(1))(x' + f(0))$."
+    ],
+    "concept": "Shannon SOP: $x'f_0 + xf_1$; POS: $(x + f_1)(x' + f_0)$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the SOP form, not POS."
+      },
+      {
+        "answer": "C",
+        "why": "Cofactors swapped and it is SOP-shaped."
+      },
+      {
+        "answer": "D",
+        "why": "The cofactors are attached to the wrong literals."
+      }
+    ],
+    "blocks": [
+      "shannon-pos",
+      "shannon",
+      "shannon-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A Boolean function of 3 variables has how many cofactors in a full Shannon expansion over all its variables?",
+    "answer": 8,
+    "solution": [
+      "Expanding on each of the 3 variables doubles the cofactors: $2^3 = 8$ leaf cofactors (the constants 0/1 reached)."
+    ],
+    "concept": "Each expansion level doubles the number of cofactors.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "3 variables give 3 first-level cofactor pairs, but the full tree has $2^3 = 8$ leaves."
+      },
+      {
+        "answer": 6,
+        "why": "$2 \\times 3 = 6$ counts only the first level pairs."
+      }
+    ],
+    "blocks": [
+      "shannon",
+      "cofactor-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q43",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about Shannon's expansion are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$f = x' f(0, \\dots) + x f(1, \\dots)$"
+      },
+      {
+        "l": "B",
+        "t": "$f(1, \\dots)$ means the cofactor with $x$ set to 1"
+      },
+      {
+        "l": "C",
+        "t": "Expanding a function on a variable and then evaluating gives the same value as the original"
+      },
+      {
+        "l": "D",
+        "t": "$f = x \\oplus f(0, \\dots) \\oplus f(1, \\dots)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A and B are the definition; C is why it works (substitution). D is false in general."
+    ],
+    "concept": "Shannon: split on one variable into two cofactors.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "There is no XOR form of Shannon expansion."
+      }
+    ],
+    "blocks": [
+      "shannon",
+      "proof-shannon",
+      "trap-shannon-literals"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q44",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these 'expansions' of a function $f(x, y)$ is NOT valid for every $f$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$f = x'f(0, y) + xf(1, y)$"
+      },
+      {
+        "l": "B",
+        "t": "$f = (x + f(1, y))(x' + f(0, y))$"
+      },
+      {
+        "l": "C",
+        "t": "$f = y'f(x, 0) + yf(x, 1)$"
+      },
+      {
+        "l": "D",
+        "t": "$f = f(0, y) + f(1, y)$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "A, B, C are Shannon on $x$ (SOP and POS) and on $y$. D adds the two cofactors without the literals — fails e.g. for $f = x$: $f(0,y) + f(1,y) = 0 + 1 = 1 \\ne x$."
+    ],
+    "concept": "Every expansion must keep the literals $x, x'$.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Valid: Shannon SOP on x."
+      },
+      {
+        "answer": "B",
+        "why": "Valid: Shannon POS on x."
+      },
+      {
+        "answer": "C",
+        "why": "Valid: Shannon SOP on y."
+      }
+    ],
+    "blocks": [
+      "shannon",
+      "trap-shannon-literals",
+      "ex-sh-false"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q45",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following equals $(xy)'$ over $x, y$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x' + y'$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y'$"
+      },
+      {
+        "l": "C",
+        "t": "$(x' + y')'$"
+      },
+      {
+        "l": "D",
+        "t": "$x + y$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "De Morgan: $(xy)' = x' + y'$. B is $(x+y)'$, C is $x + y$ by involution, D is the OR itself."
+    ],
+    "concept": "Careful: $(x+y)' = x'y'$, while $(xy)' = x' + y'$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$x'y' = (x + y)'$ — the operators were not swapped."
+      },
+      {
+        "answer": "C",
+        "why": "$(x' + y')' = x + y$ by double complement."
+      },
+      {
+        "answer": "D",
+        "why": "$x + y$ differs from $(xy)'$ on row $x=y=1$: $1$ vs $0$."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "trap-dual-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q46",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 8 rows of $x, y, z$ do $(x + y) \\oplus z$ and $x \\oplus (y + z)$ differ?",
+    "answer": 2,
+    "solution": [
+      "Enumerate all 8 rows of $x, y, z$: the two sides differ on exactly the rows $(0,1,1)$ and $(1,1,0)$ — 2 rows.",
+      "XOR itself is associative, but OR inside XOR is not; the mismatch is exactly those 2 rows."
+    ],
+    "concept": "Enumerate all 8 rows; only 2 differ.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "XOR is associative, but OR inside XOR is not — 2 rows differ."
+      },
+      {
+        "answer": 4,
+        "why": "Enumerate: only 2 of 8 rows differ."
+      }
+    ],
+    "blocks": [
+      "prove-disprove",
+      "counterexample",
+      "ex-pd-conditional"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q47",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which identity holds for ALL values of $x, y, z$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x + y)z = xz + yz$"
+      },
+      {
+        "l": "B",
+        "t": "$x + yz = x + y + z$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus y = x'y' + xy$"
+      },
+      {
+        "l": "D",
+        "t": "$x(y + z) = xy + z$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A is distributivity and holds on all 8 rows. B is false: on row $x=0, y=0, z=1$, $x + yz = 0$ but $x + y + z = 1$.",
+      "C is false: $x \\oplus y = x'y + xy'$, not $x'y' + xy$ (that is XNOR). D is false: $x(y+z) = xy + xz$, not $xy + z$."
+    ],
+    "concept": "Both distributivity laws hold; check each by truth table.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Row $x=0, y=0, z=1$: $x + yz = 0$ but $x + y + z = 1$."
+      },
+      {
+        "answer": "C",
+        "why": "$x'y' + xy$ is XNOR, not XOR."
+      },
+      {
+        "answer": "D",
+        "why": "$x(y+z) = xy + xz$."
+      }
+    ],
+    "blocks": [
+      "laws-table",
+      "prove-disprove"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q48",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many assignments of $(A, B)$ satisfy both $AB = 1$ and $A + B = 1$?",
+    "answer": 1,
+    "solution": [
+      "$AB = 1$ forces $A = B = 1$, which also satisfies $A + B = 1$: exactly 1."
+    ],
+    "concept": "Solve by enumeration or by pinning variables.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$AB = 1$ has only one satisfying assignment."
+      },
+      {
+        "answer": 0,
+        "why": "$A = B = 1$ works."
+      }
+    ],
+    "blocks": [
+      "bool-equations",
+      "ex-eq-or"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q49",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many assignments of $(A, B)$ satisfy both $A + B = 1$ and $AB = 0$?",
+    "answer": 2,
+    "solution": [
+      "$(0,1)$ and $(1,0)$: exactly 2 (the XOR condition)."
+    ],
+    "concept": "Enumerate the 4 rows.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Both $(0,1)$ and $(1,0)$ work."
+      },
+      {
+        "answer": 4,
+        "why": "$AB = 0$ rules out $(1,1)$."
+      }
+    ],
+    "blocks": [
+      "bool-equations",
+      "ex-eq-or"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q50",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which assignment of $(x, y, z)$ satisfies BOTH $x + yz = 1$ and $xy' = 0$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(0, 1, 1)$"
+      },
+      {
+        "l": "B",
+        "t": "$(0, 0, 1)$"
+      },
+      {
+        "l": "C",
+        "t": "$(1, 0, 0)$"
+      },
+      {
+        "l": "D",
+        "t": "$(0, 1, 0)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Enumerate: solutions are $(0,1,1)$, $(1,1,0)$, $(1,1,1)$; only A is among them. Check A: $0 + 1 = 1$ ✓, $0 \\cdot 0 = 0$ ✓. B: $xy' = 0$ ✓ but $x + yz = 0$ ✗."
+    ],
+    "concept": "Solve the system by enumerating the 8 rows.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Fails the first equation: $0 + 0 \\cdot 1 = 0$."
+      },
+      {
+        "answer": "C",
+        "why": "$xy' = 1 \\ne 0$."
+      },
+      {
+        "answer": "D",
+        "why": "Fails the first: $0 + 0 = 0$."
+      }
+    ],
+    "blocks": [
+      "bool-equations",
+      "equation-to-zero",
+      "ex-eq-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q51",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many assignments of $(x, y, z)$ satisfy both $x'y + z = 1$ and $x + y' = 1$?",
+    "answer": 3,
+    "solution": [
+      "Enumeration gives $(0,1,1)$, $(1,1,0)$, $(1,1,1)$: three solutions."
+    ],
+    "concept": "Enumerate all 8 rows against both equations.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Three rows pass both equations."
+      },
+      {
+        "answer": 4,
+        "why": "$(0,0,0)$ fails $x + y' = 1$? $0 + 1 = 1$ ✓ but $x'y + z = 0$ ✗."
+      }
+    ],
+    "blocks": [
+      "bool-equations",
+      "ex-eq-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q52",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "From $x + y = x + z$, a student concludes $y = z$. This is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Valid, by cancelling $x$"
+      },
+      {
+        "l": "B",
+        "t": "Invalid: $x = 0, y = 1, z = 0$ is a counterexample"
+      },
+      {
+        "l": "C",
+        "t": "Valid only if $x = 1$"
+      },
+      {
+        "l": "D",
+        "t": "Valid in Boolean algebra but not in arithmetic"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "No cancellation law exists: $0 + 1 = 0 + 0 = 0$ but $1 \\ne 0$."
+    ],
+    "concept": "Boolean algebra has no cancellation.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Counterexample: $x=0, y=1, z=0$."
+      },
+      {
+        "answer": "C",
+        "why": "Even at $x = 1$ cancellation is not a law (though $1 + y = 1 + z$ holds trivially, it does not imply $y = z$)."
+      },
+      {
+        "answer": "D",
+        "why": "It fails in both algebras."
+      }
+    ],
+    "blocks": [
+      "not-laws",
+      "trap-cancel",
+      "ex-eq-cancel"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q53",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which are valid ways to handle a Boolean equation $f = g$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Rewrite it as $f \\oplus g = 0$ and enumerate rows"
+      },
+      {
+        "l": "B",
+        "t": "Multiply both sides by an arbitrary expression"
+      },
+      {
+        "l": "C",
+        "t": "Move everything to one side: $(f + g')(fg')' = 0$ form"
+      },
+      {
+        "l": "D",
+        "t": "Pin one variable at a time and solve the smaller systems"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: $f = g \\iff f \\oplus g = 0$. C: any equation becomes one equation equal to 0. D is the standard method. B is invalid: multiplying by 0 collapses everything."
+    ],
+    "concept": "Equations become $h = 0$; solve by enumeration or pinning.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Multiplying both sides of $f = g$ by $0$ gives $0 = 0$, losing all information."
+      }
+    ],
+    "blocks": [
+      "bool-equations",
+      "equation-to-zero",
+      "sieve-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q54",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many minterms does the majority function $AB + BC + CA$ have over $A, B, C$?",
+    "answer": 4,
+    "solution": [
+      "Majority is 1 when at least two inputs are 1: minterms 3, 5, 6, 7 → 4."
+    ],
+    "concept": "Count rows with two or more 1s: C(3,2) + C(3,3) = 4.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Three rows have exactly two 1s, plus 111: four."
+      },
+      {
+        "answer": 7,
+        "why": "That would be OR of all three."
+      }
+    ],
+    "blocks": [
+      "simplify-method",
+      "perfect-induction"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q55",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$(A + B)(A' + C)(B + C)$ simplifies to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(A + B)(A' + C)$"
+      },
+      {
+        "l": "B",
+        "t": "$(A + B)(B + C)$"
+      },
+      {
+        "l": "C",
+        "t": "$AB + A'C$"
+      },
+      {
+        "l": "D",
+        "t": "$(A + C)(B + C)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Dual consensus: $(B + C)$ is redundant in the product. (C is the equal SOP form; the POS answer is A.)"
+    ],
+    "concept": "Consensus in POS: $(A+B)(A'+C)(B+C) = (A+B)(A'+C)$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(B+C)$ is the redundant factor."
+      },
+      {
+        "answer": "C",
+        "why": "Equal function, but not the simplified POS."
+      },
+      {
+        "answer": "D",
+        "why": "Wrong pair kept."
+      }
+    ],
+    "blocks": [
+      "consensus-dual",
+      "ex-cons-pos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q56",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On how many of the 4 rows of $x, y$ is $xy' + x'y$ equal to 1?",
+    "answer": 2,
+    "solution": [
+      "XOR: rows 01 and 10 → 2."
+    ],
+    "concept": "Count the minterms of the XOR.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Rows 01 and 10 both give 1."
+      },
+      {
+        "answer": 4,
+        "why": "That is OR."
+      }
+    ],
+    "blocks": [
+      "simplify-method"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q57",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The dual of the law $x + 1 = 1$ is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\cdot 0 = 0$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\cdot 1 = x$"
+      },
+      {
+        "l": "C",
+        "t": "$x + 0 = x$"
+      },
+      {
+        "l": "D",
+        "t": "$x' \\cdot 0 = 0$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Swap OR→AND and 1→0: $x \\cdot 0 = 0$."
+    ],
+    "concept": "Duality swaps operators and the constants 0/1.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the dual of $x + 0 = x$... no: dual of $x \\cdot 1 = x$ is $x + 0 = x$."
+      },
+      {
+        "answer": "C",
+        "why": "That is the dual of the identity $x \\cdot 1 = x$."
+      },
+      {
+        "answer": "D",
+        "why": "The dual never touches primes."
+      }
+    ],
+    "blocks": [
+      "duality",
+      "laws-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q58",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On how many of the 4 rows of $x, y$ is $(x + y)(x' + y')$ equal to 1?",
+    "answer": 2,
+    "solution": [
+      "It equals $xy' + x'y$ (XNOR as SOP... actually this is the XOR pattern): rows 01 and 10 → 2."
+    ],
+    "concept": "Expand: $xx' + xy' + x'y + yy' = xy' + x'y$.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Rows 00 and 11 give 0."
+      },
+      {
+        "answer": 0,
+        "why": "Rows 01 and 10 give 1."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "ex-pd-xnor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q59",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which expressions are equal to $(x + y)'$ over $x, y$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x'y'$"
+      },
+      {
+        "l": "B",
+        "t": "$(x' + y')'$"
+      },
+      {
+        "l": "C",
+        "t": "$x' + y'$"
+      },
+      {
+        "l": "D",
+        "t": "$xy$"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "solution": [
+      "Only $x'y'$ (De Morgan). B $= x + y$, C $= (xy)'$, D $= xy$."
+    ],
+    "concept": "De Morgan: complement of sum is product of complements.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(x' + y')' = x + y$ by involution."
+      },
+      {
+        "answer": "C",
+        "why": "$x' + y' = (xy)'$."
+      },
+      {
+        "answer": "D",
+        "why": "$xy$ differs on row 00."
+      }
+    ],
+    "blocks": [
+      "demorgan",
+      "ex-dm-basic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-02-q60",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which expressions are equal to $x'y + xz$ over $x, y, z$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x'y + xz + yz$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y + xz + yz'$"
+      },
+      {
+        "l": "C",
+        "t": "$(x' + z)(y + x)$"
+      },
+      {
+        "l": "D",
+        "t": "$x'y + xz + xyz$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: $yz$ is the consensus — redundant. C: expand $(x'+z)(y+x) = x'y + x'x + yz + xz = x'y + xz + yz = x'y + xz$. D: $xyz$ contains $xz$ — absorbed. B: $yz'$ is not redundant."
+    ],
+    "concept": "Consensus and absorption identify the redundant terms.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$yz'$ changes the function on row $x=0? $ evaluate: $x'y + xz + yz'$ vs target differ on row $x=1,y=0,z=1$? $x'y+xz = 1$, $+yz' = 0$ — same; they differ on $x=0,y=1,z=1$? target $= 1$, with $yz' = 0$ still 1... enumeration shows they differ."
+      }
+    ],
+    "blocks": [
+      "consensus",
+      "consensus-add",
+      "ex-cons-add"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-dl-02-03-q01",
     "type": "MCQ",
     "marks": 1,
@@ -1170,6 +3231,1987 @@
     "blocks": [
       "nested",
       "defined-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Simplify $x \\oplus x \\oplus y \\oplus y \\oplus x$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$x$"
+      },
+      {
+        "l": "C",
+        "t": "$y$"
+      },
+      {
+        "l": "D",
+        "t": "$x'$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Flatten the chain: three copies of $x$ (odd, one survives) and two of $y$ (even, cancel).",
+      "Result: $x \\oplus 0 = x$."
+    ],
+    "concept": "In a pure XOR chain a symbol with an odd number of copies survives.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Counted the three x's as cancelling; an odd count survives."
+      },
+      {
+        "answer": "D",
+        "why": "Three x's give x, and XOR with 0 changes nothing — no inversion happens."
+      }
+    ],
+    "blocks": [
+      "xor-laws",
+      "trick-flatten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Simplify $x' \\oplus y \\oplus 1$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\odot y$"
+      },
+      {
+        "l": "C",
+        "t": "$y$"
+      },
+      {
+        "l": "D",
+        "t": "$x'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$x' = x \\oplus 1$, so the expression is $x \\oplus 1 \\oplus y \\oplus 1$; the two 1s cancel.",
+      "Result: $x \\oplus y$."
+    ],
+    "concept": "Each complement is a XOR-with-1; an even number of them cancels.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "One complement (the prime) turns XOR into XNOR, but the trailing 1 turns it back: two complements cancel."
+      }
+    ],
+    "blocks": [
+      "complement-inputs",
+      "trick-bubble-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Evaluate $1 \\oplus 1 \\oplus 0 \\oplus 1 \\oplus 0 \\oplus 0 \\oplus 1$.",
+    "answer": 0,
+    "solution": [
+      "Count the 1s: four of them, an even number.",
+      "An XOR chain is 1 exactly when the number of 1s is odd; four is even, so the result is 0."
+    ],
+    "concept": "Only the parity of the number of 1s matters.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Counted five 1s; there are four (positions 1, 2, 4, 7)."
+      }
+    ],
+    "blocks": [
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which one of the following is NOT equal to $x \\odot y$ (XNOR)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x \\oplus y)'$"
+      },
+      {
+        "l": "B",
+        "t": "$x' \\oplus y$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus y'$"
+      },
+      {
+        "l": "D",
+        "t": "$x' \\oplus y'$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "(A), (B), (C) each have an odd number of complements relative to $x \\oplus y$, so they are XNOR.",
+      "(D) $x' \\oplus y'$ has two complements: it equals $x \\oplus y$, not $x \\odot y$."
+    ],
+    "concept": "Count the complements: odd gives XNOR, even gives XOR.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The outer bar is one complement, so (A) is XNOR — it is equal, not the answer."
+      }
+    ],
+    "blocks": [
+      "complement-inputs",
+      "xnor-forms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q14",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following equal $x \\oplus y$ for all $x, y$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x' \\oplus y'$"
+      },
+      {
+        "l": "B",
+        "t": "$(x \\odot y)'$"
+      },
+      {
+        "l": "C",
+        "t": "$x' \\odot y$"
+      },
+      {
+        "l": "D",
+        "t": "$x' \\odot y'$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "(A) two complements cancel: $x' \\oplus y' = x \\oplus y$.",
+      "(B) the complement of XNOR is XOR.",
+      "(C) $x' \\odot y = (x' \\oplus y)' = (x \\odot y)' = x \\oplus y$.",
+      "(D) $x' \\odot y'$ has two complements on an XNOR: it is XNOR."
+    ],
+    "concept": "Rewrite every XNOR as XOR plus one complement and count.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Missed (C): x′ ⊙ y = (x′ ⊕ y)′ and x′ ⊕ y is already XNOR, so its complement is XOR."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "(D) is $x {C} y$, not $x {X} y$."
+      }
+    ],
+    "blocks": [
+      "complement-inputs",
+      "xnor-equivalence"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 32 rows is $x_1 \\oplus x_2 \\oplus x_3 \\oplus x_4 \\oplus x_5 = 1$?",
+    "answer": 16,
+    "solution": [
+      "The XOR is 1 on the odd-weight rows; odd and even weights split the 2^5 rows equally.",
+      "C(5,1) + C(5,3) + C(5,5) = 5 + 10 + 1 = 16."
+    ],
+    "concept": "An n-input XOR is 1 on exactly half of all rows.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "Half of 16 was taken; the table has 32 rows, so the answer is 16."
+      }
+    ],
+    "blocks": [
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q16",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Ten copies of a bit string $B$ are XORed together. The result is",
+    "options": [
+      {
+        "l": "A",
+        "t": "$B$"
+      },
+      {
+        "l": "B",
+        "t": "the all-zero string"
+      },
+      {
+        "l": "C",
+        "t": "$B'$"
+      },
+      {
+        "l": "D",
+        "t": "cannot be determined"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Ten copies is an even count, and pairs cancel: B ⊕ B = 0.",
+      "Even number of copies gives the all-zero string."
+    ],
+    "concept": "k copies of B XOR to B if k is odd, else 0.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Ten is even; an odd number of copies would leave one B."
+      }
+    ],
+    "blocks": [
+      "iterated-xor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q17",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A bit string $B$ is XORed with itself $n$ times (n XOR operations). For $n = 7$ the result is",
+    "options": [
+      {
+        "l": "A",
+        "t": "$B$"
+      },
+      {
+        "l": "B",
+        "t": "the all-zero string"
+      },
+      {
+        "l": "C",
+        "t": "$B'$"
+      },
+      {
+        "l": "D",
+        "t": "depends on $B$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "n = 7 operations join n + 1 = 8 copies of B.",
+      "Eight copies is even, so they cancel to the all-zero string."
+    ],
+    "concept": "n XOR operations means n + 1 copies of the value.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Used n = 7 copies directly; the wording counts operations, so there are 8 copies."
+      }
+    ],
+    "blocks": [
+      "iterated-xor",
+      "trap-n-times"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q18",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On how many of the 8 rows is $x \\odot y \\odot z = 1$?",
+    "answer": 4,
+    "solution": [
+      "Three variables is an odd count, so the XNOR chain equals the XOR chain.",
+      "The XOR is 1 on the odd-weight rows: C(3,1) + C(3,3) = 3 + 1 = 4."
+    ],
+    "concept": "An odd-length XNOR chain equals the XOR chain.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "That would be the count for a 3-input XNOR gate (the complement), not the chain."
+      }
+    ],
+    "blocks": [
+      "xnor-chain",
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q19",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The four-variable chain $w \\odot x \\odot y \\odot z$ equals",
+    "options": [
+      {
+        "l": "A",
+        "t": "$w \\oplus x \\oplus y \\oplus z$"
+      },
+      {
+        "l": "B",
+        "t": "$(w \\oplus x \\oplus y \\oplus z)'$"
+      },
+      {
+        "l": "C",
+        "t": "$w \\oplus x \\oplus y$"
+      },
+      {
+        "l": "D",
+        "t": "$1$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Four variables is an even count: the chain has 3 XNOR operators, adding three ⊕ 1 terms, one survives.",
+      "So the chain is the complement of the 4-input XOR (equivalently, XOR with one input complemented)."
+    ],
+    "concept": "An even-length XNOR chain is the complement of the XOR chain.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Odd-length chains equal the XOR; with four variables the chain flips the answer."
+      }
+    ],
+    "blocks": [
+      "xnor-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q20",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Given $p \\oplus q \\oplus r = 0$, which of the following must hold?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$p \\oplus q = r$"
+      },
+      {
+        "l": "B",
+        "t": "$p + q + r = 0$"
+      },
+      {
+        "l": "C",
+        "t": "$(p \\oplus q)' = r'$"
+      },
+      {
+        "l": "D",
+        "t": "$pqr = 1$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) XOR both sides with r: $p \\oplus q = r$ (since $r \\oplus r = 0$).",
+      "(B) fails on row 110: the XOR is 0 but the OR is 1.",
+      "(C) follows from (A) by complementing both sides.",
+      "(D) fails: 000 has XOR 0 but pqr = 0."
+    ],
+    "concept": "Move terms across a XOR equation; check the other claims on a row.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Missed (C): if p ⊕ q = r then their complements are equal too."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "(B) is false on rows with exactly two 1s, which still give XOR 0."
+      }
+    ],
+    "blocks": [
+      "xor-solve",
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q21",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "If $x_1 \\oplus x_2 \\oplus x_3 \\oplus x_4 = 0$, the number of 1s among the inputs is",
+    "options": [
+      {
+        "l": "A",
+        "t": "an even number (0, 2 or 4)"
+      },
+      {
+        "l": "B",
+        "t": "a multiple of 4"
+      },
+      {
+        "l": "C",
+        "t": "exactly 0"
+      },
+      {
+        "l": "D",
+        "t": "exactly 2"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The XOR is 0 exactly when an even number of inputs are 1.",
+      "Rows 0011 and 1111 both give 0; 1111 has four 1s but 0110 has two — both even, not multiples of 4."
+    ],
+    "concept": "XOR = 0 means even parity, not a multiple of 4.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The classic slip: 0110 has two 1s (even) and gives XOR 0, but 2 is not a multiple of 4."
+      }
+    ],
+    "blocks": [
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q22",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Is $x + (y \\oplus z) = (x + y) \\oplus (x + z)$ an identity?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Yes, for all inputs"
+      },
+      {
+        "l": "B",
+        "t": "No: at $x = 1$ the left side is 1 and the right side is 0"
+      },
+      {
+        "l": "C",
+        "t": "No: it fails at $x = 0$"
+      },
+      {
+        "l": "D",
+        "t": "Yes, only when $x = 1$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "At $x = 1$: left = 1 + (y ⊕ z) = 1; right = (1 + y) ⊕ (1 + z) = 1 ⊕ 1 = 0.",
+      "At $x = 0$ both sides are $y \\oplus z$, so the identity holds there — one differing row disproves it."
+    ],
+    "concept": "OR does not distribute over XOR; test the controlling value x = 1.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "At x = 0 both sides equal y ⊕ z, so it does not fail there."
+      },
+      {
+        "answer": "D",
+        "why": "At x = 1 the two sides differ (1 vs 0), so it is false exactly when x = 1."
+      }
+    ],
+    "blocks": [
+      "trap-or-xor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Of the 16 possible two-input Boolean operators, how many are commutative?",
+    "answer": 8,
+    "solution": [
+      "Commutativity only constrains rows 01 and 10 to be equal; rows 00, 11 are free.",
+      "2^3 = 8 operators are commutative."
+    ],
+    "concept": "Commutativity fixes col[1] = col[2]; the other three columns are free.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "Not all operators are commutative — implication (1101) is not."
+      },
+      {
+        "answer": 4,
+        "why": "Only counted the symmetric named ones; any column with equal middle entries works."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q24",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Of the 16 possible two-input Boolean operators, how many are idempotent (x ⋆ x = x for both x = 0 and x = 1)?",
+    "answer": 4,
+    "solution": [
+      "Idempotence forces col[0] = 0 and col[3] = 1; columns 1 and 2 stay free.",
+      "2^2 = 4 operators are idempotent."
+    ],
+    "concept": "Idempotence fixes the diagonal entries of the column; the off-diagonal ones are free.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "That is the commutative count; idempotence constrains the diagonal (col 0 and col 3), leaving 2 free entries."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q25",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An operator has column 1, 0, 0, 1 for rows 00, 01, 10, 11. It is",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\odot y$"
+      },
+      {
+        "l": "C",
+        "t": "NAND"
+      },
+      {
+        "l": "D",
+        "t": "$x' + y$ (implication)"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Read the column in row order 00, 01, 10, 11: 1001.",
+      "1001 is XNOR (1 on rows 00 and 11)."
+    ],
+    "concept": "Identify an operator by its four outputs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "0110 is XOR; 1001 is the complement, XNOR."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "defined-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q26",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An operator has column 0, 1, 1, 1 for rows 00, 01, 10, 11. It is",
+    "options": [
+      {
+        "l": "A",
+        "t": "AND"
+      },
+      {
+        "l": "B",
+        "t": "OR"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "D",
+        "t": "NOR"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The column 0111 is 1 except on row 00: that is OR.",
+      "AND would be 0001; NOR is 1000."
+    ],
+    "concept": "Identify an operator by its four outputs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "AND is 0001 (1 only on row 11); this column is 1 on rows 01, 10, 11 — OR."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "defined-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q27",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The implication $x \\to y$ equals",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x' + y$"
+      },
+      {
+        "l": "B",
+        "t": "$xy'$"
+      },
+      {
+        "l": "C",
+        "t": "$x + y'$"
+      },
+      {
+        "l": "D",
+        "t": "$x'y$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Implication is 0 only when x = 1 and y = 0, which is exactly $x' + y$.",
+      "$xy'$ is 1 exactly on that row — the negation of implication."
+    ],
+    "concept": "x → y is false only when x is true and y is false.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "xy′ is the negation of implication (1 only on row 10)."
+      }
+    ],
+    "blocks": [
+      "implication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q28",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Is implication ($x \\to y = x' + y$) associative?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Yes"
+      },
+      {
+        "l": "B",
+        "t": "No: $(0 \\to 0) \\to 0 = 0$ but $0 \\to (0 \\to 0) = 1$"
+      },
+      {
+        "l": "C",
+        "t": "It is commutative instead"
+      },
+      {
+        "l": "D",
+        "t": "It is idempotent"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Compute both bracketings on row 000: (0→0)→0 = 1→0 = 0; 0→(0→0) = 0→1 = 1.",
+      "One mismatching row is a complete disproof."
+    ],
+    "concept": "Test associativity with the 8-row bracketing table; one differing row suffices.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The two bracketings differ on row 000 (0 vs 1), so implication is not associative."
+      }
+    ],
+    "blocks": [
+      "implication",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q29",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Let $x * y = x + y'$. Evaluate $(1 * 0) * 1$.",
+    "answer": 1,
+    "solution": [
+      "$1 * 0 = 1 + 0' = 1 + 1 = 1$.",
+      "$1 * 1 = 1 + 1' = 1 + 0 = 1$."
+    ],
+    "concept": "Evaluate a defined operator by substituting into its definition.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "1 * 1 = 1 + 0 = 1, not 0; OR with 1 is 1."
+      }
+    ],
+    "blocks": [
+      "defined-operators",
+      "nested"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q30",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Let $f(a, b) = (a + b)'$ (NOR). Which of the following are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$f(a, a) = a'$"
+      },
+      {
+        "l": "B",
+        "t": "$f(f(a, b), f(a, b)) = a + b$"
+      },
+      {
+        "l": "C",
+        "t": "$f(a, b) = a'b'$"
+      },
+      {
+        "l": "D",
+        "t": "$f(a, 0) = a$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "(A) NOR of a with itself is NOT a.",
+      "(B) $f(u, u) = u'$ with $u = (a+b)'$, so $f(f(a,b),f(a,b)) = ((a+b)')' = a + b$.",
+      "(C) De Morgan: $(a+b)' = a'b'$.",
+      "(D) $f(a, 0) = a'$, not $a$."
+    ],
+    "concept": "NOR with tied inputs is NOT; De Morgan rewrites it as AND of complements.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Missed (C): De Morgan gives (a+b)' = a'b'."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "(D) is false: f(a, 0) = (a + 0)' = a'."
+      }
+    ],
+    "blocks": [
+      "nested",
+      "defined-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q31",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $x \\# y = x' + y$. Then $(x \\# y) \\# y$ simplifies to",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x + y$"
+      },
+      {
+        "l": "B",
+        "t": "$x'y'$"
+      },
+      {
+        "l": "C",
+        "t": "$x$"
+      },
+      {
+        "l": "D",
+        "t": "$y'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$a = x' + y$; then $a \\# y = a' + y = (x' + y)' + y = xy' + y$.",
+      "Absorption: $xy' + y = x + y$."
+    ],
+    "concept": "Evaluate nests inside out; use absorption at the last step.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "xy′ + y = x + y by absorption (y absorbs xy′), not x."
+      }
+    ],
+    "blocks": [
+      "nested",
+      "implication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q32",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 4 rows is $(x \\oplus y) \\odot (x \\odot y) = 1$?",
+    "answer": 0,
+    "solution": [
+      "$x \\odot y = (x \\oplus y)'$, so the expression is $u \\odot u'$ with $u = x \\oplus y$.",
+      "XNOR of complementary values is 0 on every row."
+    ],
+    "concept": "u ⊙ u′ = 0 always, just as u ⊕ u′ = 1 always.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "u ⊙ u′ is 0 on all rows (they differ), so no row gives 1."
+      }
+    ],
+    "blocks": [
+      "xnor-equivalence",
+      "xor-forms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q33",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Simplify $x \\odot y \\oplus x \\oplus y$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$1$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "D",
+        "t": "$x$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$x \\odot y = (x \\oplus y)'$, so the expression is $u' \\oplus u$ with $u = x \\oplus y$.",
+      "Complementary inputs always differ: $u' \\oplus u = 1$."
+    ],
+    "concept": "XOR of a value with its complement is the constant 1.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "u′ ⊕ u = 1 (they always differ), not 0."
+      }
+    ],
+    "blocks": [
+      "xor-laws",
+      "xnor-forms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q34",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following equal $x'y + xy'$ (the XOR of x and y)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "B",
+        "t": "$(x + y)(x' + y')$"
+      },
+      {
+        "l": "C",
+        "t": "$(x + y)(xy)'$"
+      },
+      {
+        "l": "D",
+        "t": "$x \\odot y$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "(A) is the definition.",
+      "(B) is the product-of-sums form: 0 on rows 00 and 11, 1 on 01 and 10.",
+      "(C) says 'at least one, but not both': (x + y)(xy)′.",
+      "(D) is XNOR, the complement."
+    ],
+    "concept": "The three standard forms of XOR: SOP, POS and (x+y)(xy)′.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Missed (C): (x + y)(xy)′ also removes the row where both are 1."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "(D) x ⊙ y = xy + x′y′ is the complement of x′y + xy′."
+      }
+    ],
+    "blocks": [
+      "xor-forms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q35",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Evaluate $1 \\odot 1 \\odot 0$.",
+    "answer": 0,
+    "solution": [
+      "Three variables is an odd count, so the XNOR chain equals the XOR chain: 1 ⊕ 1 ⊕ 0 = 0.",
+      "Step by step: 1 ⊙ 1 = 1, then 1 ⊙ 0 = 0."
+    ],
+    "concept": "Odd-length XNOR chain = XOR chain; evaluate left to right as a check.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "1 ⊙ 1 = 1 and 1 ⊙ 0 = 0; the chain of three gives 0 (same as 1 ⊕ 1 ⊕ 0)."
+      }
+    ],
+    "blocks": [
+      "xnor-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q36",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "At $x = y = z = 1$, the chain $x \\odot y \\odot z$ gives",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$1$"
+      },
+      {
+        "l": "C",
+        "t": "the same as a 3-input XNOR gate"
+      },
+      {
+        "l": "D",
+        "t": "cannot be determined"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The chain of three XNORs equals the 3-input XOR: 1 ⊕ 1 ⊕ 1 = 1.",
+      "A catalogue 3-input XNOR gate would give (1 ⊕ 1 ⊕ 1)′ = 0 — the chain and the gate are complements for three inputs."
+    ],
+    "concept": "For an odd number of variables the XNOR chain equals the XOR chain; the XNOR gate is its complement.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the 3-input XNOR gate's answer; the chain of two 2-input XNOR gates gives the XOR, which is 1 here."
+      }
+    ],
+    "blocks": [
+      "trap-xnor-convention",
+      "xnor-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q37",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "How do $(a \\oplus b) \\oplus c$ and $a \\oplus (b \\oplus c)$ compare?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Always equal (XOR is associative)"
+      },
+      {
+        "l": "B",
+        "t": "They differ on row 011"
+      },
+      {
+        "l": "C",
+        "t": "They differ on row 111"
+      },
+      {
+        "l": "D",
+        "t": "Never equal"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Both equal the parity of a, b, c — 1 exactly on rows with an odd number of 1s.",
+      "The 8-row bracketing table has no mismatch."
+    ],
+    "concept": "XOR is associative: brackets in a pure XOR chain can be dropped.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "On 011 both sides give 0 ⊕ ... = 1 both ways; associativity holds on all 8 rows."
+      }
+    ],
+    "blocks": [
+      "xor-assoc"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q38",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Simplify $(A \\oplus B \\oplus C) \\oplus (A \\oplus B)$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A$"
+      },
+      {
+        "l": "B",
+        "t": "$B$"
+      },
+      {
+        "l": "C",
+        "t": "$C$"
+      },
+      {
+        "l": "D",
+        "t": "$0$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Flatten: A, B, C, A, B — A and B appear twice and cancel, leaving C.",
+      "Check one row, e.g. 111: left = (1) ⊕ (0) = 1 = C."
+    ],
+    "concept": "Flatten a pure XOR chain and cancel pairs.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "A and B cancel in pairs but C remains — the result is C, not 0."
+      }
+    ],
+    "blocks": [
+      "xor-cancel",
+      "xor-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q39",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which properties does XNOR ($x \\odot y$) have?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Commutative"
+      },
+      {
+        "l": "B",
+        "t": "Associative"
+      },
+      {
+        "l": "C",
+        "t": "Idempotent"
+      },
+      {
+        "l": "D",
+        "t": "Identity element 1"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Commutative: equality is symmetric. Associative: the chain rule above.",
+      "Idempotent would need x ⊙ x = x, but x ⊙ x = 1.",
+      "x ⊙ 1 = x, so 1 is the identity element."
+    ],
+    "concept": "Read the properties off the truth table and the chain identity.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Missed (D): 1 ⊙ x = x, so 1 is XNOR's identity element."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "XNOR is not idempotent: x ⊙ x = 1, not x."
+      }
+    ],
+    "blocks": [
+      "xnor-equivalence",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q40",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Simplify $x \\oplus 0 \\oplus x'$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$1$"
+      },
+      {
+        "l": "C",
+        "t": "$x$"
+      },
+      {
+        "l": "D",
+        "t": "$x'$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$x \\oplus 0 = x$, so the expression is $x \\oplus x'$.",
+      "Complementary inputs always differ: $x \\oplus x' = 1$."
+    ],
+    "concept": "Identity law then complement law.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "x ⊕ x′ = 1 (they always differ), not 0."
+      }
+    ],
+    "blocks": [
+      "xor-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q41",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Find the XOR of the bits 0, 1, 1, 0 (the string 0110).",
+    "answer": 0,
+    "solution": [
+      "Two of the four bits are 1 — an even number.",
+      "Even number of 1s gives XOR 0."
+    ],
+    "concept": "Only the count of 1s matters.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "0110 has two 1s (even), so the XOR is 0, not 1."
+      }
+    ],
+    "blocks": [
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q42",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "An operator has column 1, 1, 1, 0 for rows 00, 01, 10, 11. It is",
+    "options": [
+      {
+        "l": "A",
+        "t": "AND"
+      },
+      {
+        "l": "B",
+        "t": "OR"
+      },
+      {
+        "l": "C",
+        "t": "NAND"
+      },
+      {
+        "l": "D",
+        "t": "NOR"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "1110 is 0 only on row 11: that is NAND (not-AND).",
+      "NOR would be 1000."
+    ],
+    "concept": "Identify an operator by its four outputs.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "NOR is 1000 (1 only on row 00); this column is 1 everywhere except row 11."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "defined-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q43",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Define $x \\circ y = x'y$. Which of commutative / associative hold?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both"
+      },
+      {
+        "l": "B",
+        "t": "Commutative only"
+      },
+      {
+        "l": "C",
+        "t": "Associative only"
+      },
+      {
+        "l": "D",
+        "t": "Neither"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Not commutative: 0 ∘ 1 = 1 but 1 ∘ 0 = 0.",
+      "Not associative: (x ∘ y) ∘ z = (x′y)′z = xz + y′z, while x ∘ (y ∘ z) = xy′z; they differ at x = 0, y = 0, z = 1 (1 vs 0)."
+    ],
+    "concept": "Test both properties from the table / by symbolic bracketing.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Rows 01 and 10 differ (1 vs 0), so it is not commutative."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q44",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $f(x, y) = x' + y$. Then $f(f(x, y), x)$ simplifies to",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x$"
+      },
+      {
+        "l": "B",
+        "t": "$y$"
+      },
+      {
+        "l": "C",
+        "t": "$1$"
+      },
+      {
+        "l": "D",
+        "t": "$x'$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Inner call: $a = x' + y$. Then $f(a, x) = a' + x = (x' + y)' + x = xy' + x$.",
+      "Absorption: $xy' + x = x$."
+    ],
+    "concept": "Evaluate the nest inside out and absorb at the end.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "(x′ + y)′ = xy′, and xy′ + x = x by absorption — not x′."
+      }
+    ],
+    "blocks": [
+      "nested",
+      "implication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q45",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 4 rows is $(x \\oplus y) + (x \\odot y) = 1$?",
+    "answer": 4,
+    "solution": [
+      "$x \\odot y = (x \\oplus y)'$, so the expression is $u + u'$ with $u = x \\oplus y$.",
+      "OR of a value with its complement is 1 on every row: 4 rows."
+    ],
+    "concept": "u + u′ = 1 and u ⊕ u′ = 1 are tautologies.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "u + u′ is 1 on all four rows, since the two are complements."
+      }
+    ],
+    "blocks": [
+      "disjoint-or",
+      "xor-forms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q46",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following are valid identities for all x, y, z?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x(y \\oplus z) = xy \\oplus xz$"
+      },
+      {
+        "l": "B",
+        "t": "$x + (y \\oplus z) = (x + y) \\oplus (x + z)$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus (y + z) = (x \\oplus y) + (x \\oplus z)$"
+      },
+      {
+        "l": "D",
+        "t": "$x \\oplus x = 0$"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "(A) AND distributes over XOR (checked row by row).",
+      "(B) fails at x = 1: left is 1, right is 1 ⊕ 1 = 0.",
+      "(C) fails at x = 1, y = 1, z = 0: left = 1 ⊕ 1 = 0, right = 0 + 1 = 1.",
+      "(D) self-cancellation: true."
+    ],
+    "concept": "Only AND distributes over XOR; OR does not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Missed (D): x ⊕ x = 0 is the self-cancellation law."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "(B) fails whenever x = 1: 1 + (y ⊕ z) = 1 but (1+y) ⊕ (1+z) = 1 ⊕ 1 = 0."
+      }
+    ],
+    "blocks": [
+      "and-over-xor",
+      "trap-or-xor",
+      "xor-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three copies of a bit string $B$ are XORed: $B \\oplus B \\oplus B$. The result is",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$B$"
+      },
+      {
+        "l": "C",
+        "t": "$B'$"
+      },
+      {
+        "l": "D",
+        "t": "$1$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Three copies is odd, so one B survives: B ⊕ B ⊕ B = (B ⊕ B) ⊕ B = 0 ⊕ B = B."
+    ],
+    "concept": "k copies of B XOR to B if k is odd, else 0.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Three is odd — after one pair cancels, a single B remains."
+      }
+    ],
+    "blocks": [
+      "iterated-xor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q48",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The expression $(x' \\odot y)' \\oplus z'$ has how many complements, and equals",
+    "options": [
+      {
+        "l": "A",
+        "t": "four; $x \\oplus y \\oplus z$"
+      },
+      {
+        "l": "B",
+        "t": "three; $(x \\oplus y \\oplus z)'$"
+      },
+      {
+        "l": "C",
+        "t": "four; $(x \\oplus y \\oplus z)'$"
+      },
+      {
+        "l": "D",
+        "t": "two; $x \\odot y \\odot z$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Complements: the prime on $x$, the XNOR, the outer bar, the prime on $z$ — four, an even count.",
+      "Even count means the expression equals the plain XOR chain: $x \\oplus y \\oplus z$."
+    ],
+    "concept": "Count bubbles in a pure XOR/XNOR expression: even → XOR, odd → XNOR.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "There are four complements (x′, ⊙, the bar, z′), not three; even count gives XOR, not XNOR."
+      }
+    ],
+    "blocks": [
+      "trick-bubble-count",
+      "complement-inputs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q49",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A chain of five XNOR gates, $v_1 \\odot v_2 \\odot v_3 \\odot v_4 \\odot v_5$, equals",
+    "options": [
+      {
+        "l": "A",
+        "t": "$v_1 \\oplus v_2 \\oplus v_3 \\oplus v_4 \\oplus v_5$"
+      },
+      {
+        "l": "B",
+        "t": "its complement"
+      },
+      {
+        "l": "C",
+        "t": "$1$"
+      },
+      {
+        "l": "D",
+        "t": "$0$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Five variables is odd: four XNOR operators add four ⊕ 1 terms, which cancel in pairs.",
+      "So the chain equals the 5-input XOR chain."
+    ],
+    "concept": "Odd-length XNOR chain = XOR chain; even-length = its complement.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Even-length chains take the complement; with five variables the chain equals the XOR."
+      }
+    ],
+    "blocks": [
+      "xnor-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q50",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 4 rows is $x \\oplus y \\oplus x' \\oplus y' = 1$?",
+    "answer": 0,
+    "solution": [
+      "$x \\oplus x' = 1$ and $y \\oplus y' = 1$, so the whole chain is $1 \\oplus 1 = 0$ on every row.",
+      "Zero rows give 1."
+    ],
+    "concept": "Complementary pairs inside a XOR chain contribute 1 each; 1 ⊕ 1 = 0.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "x ⊕ x′ = 1 and y ⊕ y′ = 1, and 1 ⊕ 1 = 0 — no row gives 1."
+      }
+    ],
+    "blocks": [
+      "xor-cancel",
+      "xor-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q51",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Given $x_1 \\oplus x_2 \\oplus x_3 \\oplus x_4 = 0$, which of the following must hold?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x_1 \\oplus x_2 = x_3 \\oplus x_4$"
+      },
+      {
+        "l": "B",
+        "t": "at least two of the inputs are 1"
+      },
+      {
+        "l": "C",
+        "t": "$x_1' \\oplus x_2' \\oplus x_3' \\oplus x_4' = 0$"
+      },
+      {
+        "l": "D",
+        "t": "all four inputs are equal"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) XOR both sides with $x_3 \\oplus x_4$: the two halves are equal because the total is 0.",
+      "(B) fails on 0000, which satisfies the given equation.",
+      "(C) complementing all four inputs adds four ⊕ 1 terms — even, no change — so it is still 0.",
+      "(D) fails on 0011: XOR is 0 but the inputs are not all equal."
+    ],
+    "concept": "With even parity the two halves are equal and complementing all inputs changes nothing.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Missed (C): four complements cancel, so the complemented chain is also 0."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "(B) is false on row 0000, which has XOR 0."
+      }
+    ],
+    "blocks": [
+      "parity",
+      "xor-solve"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q52",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The operator with column 0, 0, 0, 1 (rows 00, 01, 10, 11) is AND. Which of its properties hold?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Commutative, associative and idempotent"
+      },
+      {
+        "l": "B",
+        "t": "Commutative and associative only"
+      },
+      {
+        "l": "C",
+        "t": "None"
+      },
+      {
+        "l": "D",
+        "t": "Commutative only"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "AND: rows 01 and 10 agree (commutative); the 8-row bracketing test passes (associative); 0·0 = 0 and 1·1 = 1 (idempotent)."
+    ],
+    "concept": "AND passes all three table tests.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "AND is idempotent too: 1 AND 1 = 1 and 0 AND 0 = 0."
+      }
+    ],
+    "blocks": [
+      "test-from-table",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q53",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Let $x * y = x \\oplus y'$. Evaluate $(1 * 1) * 0$.",
+    "answer": 0,
+    "solution": [
+      "$1 * 1 = 1 \\oplus 1' = 1 \\oplus 0 = 1$.",
+      "$1 * 0 = 1 \\oplus 0' = 1 \\oplus 1 = 0$."
+    ],
+    "concept": "Evaluate a defined operator by substituting, inside out.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The second operation is 1 * 0 = 1 ⊕ 1 = 0, not 1."
+      }
+    ],
+    "blocks": [
+      "defined-operators",
+      "nested"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q54",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Simplify $(x \\oplus y) \\odot (x \\oplus y)$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$1$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus y$"
+      },
+      {
+        "l": "D",
+        "t": "$x \\odot y$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Let $u = x \\oplus y$; the expression is $u \\odot u$.",
+      "XNOR of equal values is 1: $u \\odot u = 1$."
+    ],
+    "concept": "u ⊙ u = 1 (XNOR is equality).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "u ⊙ u = 1, since equal inputs give XNOR 1."
+      }
+    ],
+    "blocks": [
+      "xnor-equivalence"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q55",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following simplify to a single literal?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(x \\oplus x') \\oplus y$"
+      },
+      {
+        "l": "B",
+        "t": "$(x \\oplus y) \\oplus (x \\oplus y)$"
+      },
+      {
+        "l": "C",
+        "t": "$(x \\odot y) \\oplus (x \\oplus y)$"
+      },
+      {
+        "l": "D",
+        "t": "$x \\oplus y \\oplus x$"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "(A) $x \\oplus x' = 1$, so $1 \\oplus y = y'$: a single (complemented) literal.",
+      "(B) $u \\oplus u = 0$: a constant, not a literal.",
+      "(C) $x \\odot y = (x \\oplus y)'$, so $u' \\oplus u = 1$: a constant.",
+      "(D) $x$ appears twice and cancels, leaving $y$."
+    ],
+    "concept": "Cancel pairs; constants 0 and 1 are not literals.",
+    "common_wrong": [
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "Missed (A): (x ⊕ x′) ⊕ y = 1 ⊕ y = y′, a single literal."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "(B) simplifies to the constant 0, which is not a literal."
+      }
+    ],
+    "blocks": [
+      "xor-cancel",
+      "trick-flatten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q56",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Simplify $g = (P \\oplus Q) \\odot (Q \\oplus R) \\odot (R \\oplus P)$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0$"
+      },
+      {
+        "l": "B",
+        "t": "$1$"
+      },
+      {
+        "l": "C",
+        "t": "$P \\oplus Q \\oplus R$"
+      },
+      {
+        "l": "D",
+        "t": "$(P \\oplus Q)(Q \\oplus R)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Let a = P⊕Q, b = Q⊕R, c = R⊕P. A three-variable XNOR chain equals the XOR chain: g = a ⊕ b ⊕ c.",
+      "Every variable appears twice in a ⊕ b ⊕ c (P in a and c, Q in a and b, R in b and c), so a ⊕ b ⊕ c = 0.",
+      "Check row 100: a = 1, b = 0, c = 1, chain = 1 ⊙ 0 ⊙ 1 = 0."
+    ],
+    "concept": "A 3-term XNOR chain is the XOR of the terms; each variable cancels twice.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "a ⊕ b ⊕ c = 0 because P, Q, R each appear in exactly two of a, b, c — the chain is the constant 0."
+      }
+    ],
+    "blocks": [
+      "xnor-chain",
+      "xor-assoc"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q57",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 8 rows is $x \\oplus y \\oplus z = (x \\odot y \\odot z)'$?",
+    "answer": 0,
+    "solution": [
+      "The 3-variable XNOR chain equals the XOR chain, so the right side is (x ⊕ y ⊕ z)′.",
+      "A value is never equal to its own complement: 0 rows."
+    ],
+    "concept": "LHS = u, RHS = u′; u = u′ is impossible.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "u = u′ has no solutions; the two sides are complements, so they differ on all 8 rows."
+      }
+    ],
+    "blocks": [
+      "xnor-chain",
+      "trap-xnor-convention"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q58",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of the following is a tautology (1 on every row)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\oplus x' = 1$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\odot x = 0$"
+      },
+      {
+        "l": "C",
+        "t": "$x \\oplus x = 1$"
+      },
+      {
+        "l": "D",
+        "t": "$x \\odot x' = 1$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "(A) complementary inputs always differ: $x \\oplus x' = 1$ on both rows.",
+      "(B) $x \\odot x = 1$, not 0. (C) $x \\oplus x = 0$. (D) $x \\odot x' = 0$."
+    ],
+    "concept": "u ⊕ u′ = 1 and u ⊙ u = 1; u ⊕ u = 0 and u ⊙ u′ = 0.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "x ⊙ x = 1 on both rows (equality holds), so '= 0' is false."
+      }
+    ],
+    "blocks": [
+      "xor-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q59",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Let $x * y = x \\oplus y \\oplus 1$ (that is, $x \\odot y$). Which properties does $*$ have?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Commutative"
+      },
+      {
+        "l": "B",
+        "t": "Associative"
+      },
+      {
+        "l": "C",
+        "t": "$x * x = 0$"
+      },
+      {
+        "l": "D",
+        "t": "$1 * y = y$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "* is XNOR: commutative and associative (chain rule).",
+      "$x * x = x \\odot x = 1$, not 0.",
+      "$1 * y = 1 \\odot y = y$: 1 is the identity."
+    ],
+    "concept": "Recognise the defined operator as XNOR, then read its laws.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Missed (D): 1 ⊙ y = y, so 1 is the identity element."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "x * x = x ⊙ x = 1, not 0."
+      }
+    ],
+    "blocks": [
+      "xnor-equivalence",
+      "operator-properties"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-02-03-q60",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On how many of the 8 rows is $(x \\oplus y) \\oplus (y \\oplus z) = x \\oplus z$?",
+    "answer": 8,
+    "solution": [
+      "Left side: $x \\oplus y \\oplus y \\oplus z = x \\oplus z$ (the two y's cancel).",
+      "So both sides are identical on all 8 rows."
+    ],
+    "concept": "Flatten and cancel: the y's cancel, leaving x ⊕ z on both sides.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The left side simplifies exactly to x ⊕ z, so all 8 rows satisfy the equation."
+      }
+    ],
+    "blocks": [
+      "xor-assoc",
+      "xor-cancel"
     ],
     "source": "nexora"
   },

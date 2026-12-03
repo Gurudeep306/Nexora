@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "Polling (busy-wait): the CPU asks 'ready yet?' in a loop",
- "width": 640,
- "height": 282,
+ "width": 560,
+ "height": 300,
  "narrow": {
   "width": 340,
-  "height": 282,
+  "height": 300,
   "below": 560
  },
  "intro": "A device needs 10.0 ms to get ready. A polling CPU asks every 0.5 ms, each ask costing 50 us. Watch the CPU's timeline fill with amber poll slivers.",
@@ -16,24 +16,39 @@
    "x": 20,
    "y": 40,
    "text": "CPU busy-waits for a device that needs 10 ms",
-   "size": 13,
+   "size": 17,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 14
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 70,
+   "text": "CPU timeline (ms)",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 12
    }
   },
   {
    "id": "g",
    "type": "gantt",
    "x": 20,
-   "y": 70,
-   "w": 600,
+   "y": 86,
+   "w": 520,
    "h": 34,
    "t0": 0,
-   "t1": 14,
+   "t1": 20,
    "bars": [
     {
      "from": 0,
@@ -43,9 +58,8 @@
      "fill": "warning"
     }
    ],
+   "size": 16,
    "cursor": 0,
-   "label": "CPU timeline (ms)",
-   "size": 12,
    "narrow": {
     "x": 10,
     "w": 320
@@ -55,8 +69,8 @@
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 130,
-   "cellW": 200,
+   "y": 148,
+   "cellW": 173.3333,
    "cellH": 26,
    "rows": [
     [
@@ -85,16 +99,16 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 252,
+   "x": 280.0,
+   "y": 270,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],
@@ -2091,7 +2105,7 @@
        },
        {
         "from": 10,
-        "to": 14,
+        "to": 20,
         "label": "work",
         "tone": "success",
         "fill": "success"
@@ -2110,7 +2124,7 @@
    ]
   },
   {
-   "caption": "After the device is ready the CPU does 4 ms of real work (green). Total: 20 polls, 950 us of CPU burned asking 'ready?' — and the CPU was busy the whole 10 ms wait, so polling keeps 100 % of the CPU hostage.",
+   "caption": "After the device is ready the CPU does 10 ms of real work (green). Total: 20 polls, 950 us of CPU burned asking 'ready?' — and the CPU was busy the whole 10 ms wait, so polling keeps 100 % of the CPU hostage.",
    "patches": [
     {
      "id": "g",
@@ -2258,13 +2272,13 @@
        },
        {
         "from": 10,
-        "to": 14,
+        "to": 20,
         "label": "work",
         "tone": "success",
         "fill": "success"
        }
       ],
-      "cursor": 14.0
+      "cursor": 20.0
      }
     },
     {

@@ -425,6 +425,1835 @@
   "source": "nexora"
  },
  {
+  "id": "nx-dl-04-01-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A full adder has inputs $A = 0$, $B = 1$, $C_{in} = 1$. Compute $2C_{out} + S$.",
+  "answer": 2,
+  "solution": [
+   "$S = A \\oplus B \\oplus C_{in} = 0 \\oplus 1 \\oplus 1 = 0$.",
+   "$C_{out} = AB + BC_{in} + AC_{in} = 0 + 1 + 0 = 1$.",
+   "So $2C_{out} + S = 2$, matching $0 + 1 + 1 = 2$."
+  ],
+  "concept": "Full-adder outputs combine as $2C_{out} + S = A + B + C_{in}$.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Forgot the carry: that is $S$ alone."
+   },
+   {
+    "answer": 1,
+    "why": "Computed $S$ only, or read $C_{out} = 0$."
+   },
+   {
+    "answer": 3,
+    "why": "Added the three inputs as a plain OR/sum without weighting the carry by 2."
+   }
+  ],
+  "blocks": [
+   "full-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which expression equals the full adder's carry out $C_{out}$ for all inputs?",
+  "answer": "A",
+  "solution": [
+   "$C_{out} = AB + C_{in}(A \\oplus B)$, which also equals the majority $AB + BC_{in} + AC_{in}$.",
+   "Option B drops the AND with a carry source; option C is the sum, not the carry; option D is 1 only when all three are 1."
+  ],
+  "concept": "The carry is generate-or-propagate: $AB + C_{in}(A \\oplus B)$.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$AB + C_{in}$ is 1 whenever $C_{in} = 1$, even with $A = B = 0$."
+   },
+   {
+    "answer": "C",
+    "why": "That is the sum $S$, not the carry."
+   },
+   {
+    "answer": "D",
+    "why": "$AB \\cdot C_{in}$ misses rows 011, 101, 110."
+   }
+  ],
+  "blocks": [
+   "full-adder",
+   "fa-carry-forms"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + C_{in}(A \\oplus B)$"
+   },
+   {
+    "l": "B",
+    "t": "$AB + C_{in}$"
+   },
+   {
+    "l": "C",
+    "t": "$(A \\oplus B) \\oplus C_{in}$"
+   },
+   {
+    "l": "D",
+    "t": "$AB \\cdot C_{in}$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q13",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In the full adder built from two half adders (HA1 gives $p = A \\oplus B$, $g = AB$; HA2 gives $S = p \\oplus C_{in}$, $t = p C_{in}$; an OR merges $g$ and $t$), which statements are true?",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "$g = AB$ needs $A = B = 1$, which forces $p = 0$ and $t = 0$; conversely $t = 1$ needs $p = 1$, so $g = 0$. Hence $g$ and $t$ are never both 1.",
+   "OR and XOR agree on every pair except $(1,1)$, which never occurs, so the OR may be replaced by an XOR.",
+   "An AND would give 0 on $(0,1)$ and $(1,0)$, so it fails; HA2 computes $S$, not $p$."
+  ],
+  "concept": "The two inner carries are mutually exclusive, so the merging OR may be an XOR.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "An AND gives $C_{out} = 0$ on 011, 101, 110 — wrong."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "$p = A \\oplus B$ is computed by HA1, not HA2."
+   }
+  ],
+  "blocks": [
+   "or-not-xor",
+   "fa-from-ha"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$g$ and $t$ are never both 1."
+   },
+   {
+    "l": "B",
+    "t": "The final OR can be replaced by an XOR."
+   },
+   {
+    "l": "C",
+    "t": "The final OR can be replaced by an AND."
+   },
+   {
+    "l": "D",
+    "t": "$p$ is computed by HA2."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-bit ripple-carry adder with $c_0 = 0$ adds $A = 1101$ and $B = 0101$. Compute $16 c_4 + S$, where $S = s_3 s_2 s_1 s_0$.",
+  "answer": 18,
+  "solution": [
+   "$1101 + 0101 = 13 + 5 = 18 = 16 + 2$, so $c_4 = 1$ and $S = 0010$.",
+   "Stage by stage: $s_0 = 1$, $c_1 = 1$; $s_1 = 0$, $c_2 = 1$; $s_2 = 0$, $c_3 = 1$; $s_3 = 0$, $c_4 = 1$.",
+   "$16 c_4 + S = 16 + 2 = 18$."
+  ],
+  "concept": "The ripple adder's outputs satisfy $A + B + c_0 = 2^n c_n + S$.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Reported the sum bits only and dropped the carry out."
+   },
+   {
+    "answer": 16,
+    "why": "Weighted only the carry, dropping the sum."
+   }
+  ],
+  "blocks": [
+   "ripple-carry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A half subtractor gets $x = 0$, $y = 1$. What are $(D, B_o)$?",
+  "answer": "C",
+  "solution": [
+   "$D = x \\oplus y = 1$; $B_o = \\bar x y = 1$. Check: $D - 2B_o = 1 - 2 = -1 = 0 - 1$."
+  ],
+  "concept": "$0 - 1$ writes 1 and borrows one 2: $D - 2B_o = -1$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$D = 0$ would mean no difference bit; the parity of $0 - 1$ is 1."
+   },
+   {
+    "answer": "B",
+    "why": "$B_o = 0$ would give $0 - 1 = 1$, wrong."
+   },
+   {
+    "answer": "D",
+    "why": "Both outputs 0 cannot represent $-1$."
+   }
+  ],
+  "blocks": [
+   "half-subtractor"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(0, 1)$"
+   },
+   {
+    "l": "B",
+    "t": "$(1, 0)$"
+   },
+   {
+    "l": "C",
+    "t": "$(1, 1)$"
+   },
+   {
+    "l": "D",
+    "t": "$(0, 0)$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q16",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of 2-input NAND gates needed to build a half adder (outputs $S = A \\oplus B$ and $C = AB$, uncomplemented inputs available)?",
+  "answer": 5,
+  "solution": [
+   "The 4-NAND XOR needs $\\overline{AB}$ as its first gate; inverting that same NAND gives the carry, so 5 gates suffice.",
+   "An exhaustive search over all networks of at most 4 NANDs finds none producing both outputs, so 5 is minimal."
+  ],
+  "concept": "The half adder shares $\\overline{AB}$ between the XOR and the carry: 5 NANDs.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 NANDs make an XOR alone, but then no gate is left for the carry."
+   },
+   {
+    "answer": 6,
+    "why": "That is the gate-by-gate conversion (4 for the XOR + 2 for the AND); the shared first NAND saves one."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts",
+   "trap-ha-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q17",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of 2-input NOR gates needed to compute $A \\oplus B$ alone?",
+  "answer": 5,
+  "solution": [
+   "Four NORs in the NAND pattern's dual give XNOR, not XOR; a fifth NOR inverts it to XOR.",
+   "An exhaustive search confirms no 4-NOR network computes XOR."
+  ],
+  "concept": "With NORs, XOR costs 5 gates (4 NORs make XNOR); with NANDs it costs 4.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The 4-NOR pattern computes $A \\odot B$ (XNOR), the dual of XOR."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q18",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 16-bit ripple-carry adder is built with a carry in $c_0$, entirely from 2-input NAND gates. Each full adder takes 9 NANDs. How many NAND gates does the adder need?",
+  "answer": "B",
+  "solution": [
+   "With a carry in, all 16 stages are full adders: $16 \\times 9 = 144$."
+  ],
+  "concept": "With $c_0$: $n$ full adders, $9n$ NANDs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$16 \\times 5 = 80$ counts the AND/OR/XOR form, not the NAND form."
+   },
+   {
+    "answer": "C",
+    "why": "$145$ adds a gate that is not needed; no extra inverter is required."
+   },
+   {
+    "answer": "D",
+    "why": "$160$ assumes 10 NANDs per full adder."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts",
+   "ha-fa-count"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "80"
+   },
+   {
+    "l": "B",
+    "t": "144"
+   },
+   {
+    "l": "C",
+    "t": "145"
+   },
+   {
+    "l": "D",
+    "t": "160"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q19",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In the 5-NAND half adder ($n_1 = \\overline{AB}$, $n_2 = \\overline{A n_1}$, $n_3 = \\overline{B n_1}$, $S = \\overline{n_2 n_3}$, $C = \\overline{n_1 n_1}$), which statements are true?",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Simulating all four input rows gives $S = A \\oplus B$ and $C = AB$ with exactly 5 gates.",
+   "The fifth NAND is $n_1$ tied as an inverter: $C = \\overline{\\overline{AB}} = AB$.",
+   "4 NANDs cannot produce both outputs (exhaustive search), and converting gate by gate (6) is not minimal because the first NAND is shared."
+  ],
+  "concept": "The carry reuses the XOR's first NAND, inverted: 5 NANDs total.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "4 NANDs make an XOR but leave no gate for the AND carry."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Gate-by-gate conversion gives 6, not the minimum 5."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts",
+   "trap-ha-count"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Five NANDs suffice."
+   },
+   {
+    "l": "B",
+    "t": "Four NANDs suffice."
+   },
+   {
+    "l": "C",
+    "t": "The fifth NAND is $n_1$ used as an inverter for the carry."
+   },
+   {
+    "l": "D",
+    "t": "Converting each gate separately gives the minimum count."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q20",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following can build an $n$-bit ripple adder for $A + B$ with **no** carry in?",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "$n$ full adders work (stage 0 just gets $c_0 = 0$).",
+   "Column 0 adds only two bits, so 1 HA + $(n-1)$ FA works.",
+   "Since an FA is 2 HA + OR, $2n-1$ HAs + $(n-1)$ ORs also works.",
+   "$2n-1$ HAs alone cannot pass carries between columns: a HA has no third input."
+  ],
+  "concept": "Count the bits per column: two bits → HA, three → FA; extra ORs can replace FAs.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Half adders have no carry input, so carries cannot ripple without the OR gates."
+   }
+  ],
+  "blocks": [
+   "ha-fa-count",
+   "trick-ha-fa"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$n$ full adders"
+   },
+   {
+    "l": "B",
+    "t": "1 half adder and $n-1$ full adders"
+   },
+   {
+    "l": "C",
+    "t": "$2n-1$ half adders and $n-1$ OR gates"
+   },
+   {
+    "l": "D",
+    "t": "$2n-1$ half adders alone"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q21",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-bit ripple-carry adder adds $A = 1011$, $B = 0110$, $c_0 = 0$. Compute $16 c_4 + S$.",
+  "answer": 17,
+  "solution": [
+   "$1011 + 0110 = 11 + 6 = 17 = 16 + 1$, so $c_4 = 1$, $S = 0001$.",
+   "Carries: $c_1 = 0$, $c_2 = 1$, $c_3 = 1$, $c_4 = 1$; sums $s_0 s_1 s_2 s_3 = 1000$."
+  ],
+  "concept": "$A + B + c_0 = 2^n c_n + S$ for the ripple adder.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Only the sum bits were counted; the carry out was dropped."
+   },
+   {
+    "answer": 16,
+    "why": "Only the carry was weighted; the sum bits were dropped."
+   }
+  ],
+  "blocks": [
+   "ripple-carry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q22",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An 8-bit ripple adder always computes $A + 1$ (so $B = 0000\\,0001$, $c_0 = 0$). Which stages simplify, and to what?",
+  "answer": "A",
+  "solution": [
+   "Stages 1–7 have $b_i = 0$, so each full adder reduces to a half adder adding $a_i$ and $c_i$ ($S = a_i \\oplus c_i$, $C = a_i c_i$).",
+   "Stage 0 computes $a_0 + 1$ with no carry in: $S = \\bar a_0$, $C = a_0$ — just an inverter.",
+   "The carries still ripple: $c_{i+1} = a_0 a_1 \\cdots a_i$."
+  ],
+  "concept": "With $b_i = 0$, a full adder degenerates to a half adder; stage 0 of an incrementer is an inverter.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Stage 0 adds $a_0 + 1$ with two different inputs — it is an inverter, not a half adder."
+   },
+   {
+    "answer": "C",
+    "why": "Stage 0 cannot become a half adder because its inputs are $a_0$ and the constant 1."
+   },
+   {
+    "answer": "D",
+    "why": "The $b_i = 0$ stages clearly simplify; doing nothing wastes gates."
+   }
+  ],
+  "blocks": [
+   "ripple-carry",
+   "trick-ha-fa"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Stages 1–7 become half adders; stage 0 becomes an inverter."
+   },
+   {
+    "l": "B",
+    "t": "Stage 0 becomes a half adder; the rest stay full adders."
+   },
+   {
+    "l": "C",
+    "t": "All stages become half adders."
+   },
+   {
+    "l": "D",
+    "t": "No stage simplifies."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q23",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An 8-bit incrementer computes $A + 1$ with $A = 1111\\,1111$. What is the final carry out $c_8$?",
+  "answer": 1,
+  "solution": [
+   "$c_{i+1} = a_0 a_1 \\cdots a_i$; with every $a_i = 1$, $c_8 = 1$.",
+   "Indeed $255 + 1 = 256$, which is $1\\,0000\\,0000$: sum $0000\\,0000$, carry out 1."
+  ],
+  "concept": "The incrementer's carries are $c_{i+1} = a_0 \\cdots a_i$; all-ones A ripples through every stage.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Confused the sum bits (all 0) with the carry out; $255 + 1 = 256$ does carry out."
+   }
+  ],
+  "blocks": [
+   "ripple-carry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q24",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 12-bit ripple-carry adder is built from full adders of two half adders and an OR; every gate takes 1 unit. At what time is the carry $c_{12}$ ready (worst case)?",
+  "answer": 25,
+  "solution": [
+   "With unit gates, $c_i$ is ready at $2i + 1$, so $c_{12}$ is ready at $2 \\cdot 12 + 1 = 25$.",
+   "The static arrival-time analysis of the netlist confirms 25 for $n$ up to 16."
+  ],
+  "concept": "Unit-gate HA+OR ripple adder: $c_i$ at $2i+1$, total $2n+1$.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "That is the last sum $s_{11}$'s time ($2n$), not the carry out's."
+   },
+   {
+    "answer": 12,
+    "why": "Counted stages, not gate levels."
+   }
+  ],
+  "blocks": [
+   "ripple-delay",
+   "delay-models"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q25",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 16-bit ripple adder uses two-level AND-OR full adders (complements free, including each stage's $\\bar c_i$); every gate takes 1 unit. What is the adder's total delay?",
+  "answer": 32,
+  "solution": [
+   "Two-level logic: each stage's outputs are 2 gate levels after its latest input, so $c_i$ is ready at $2i$ and $s_{15}$ at $2 \\cdot 15 + 2 = 32$.",
+   "Total delay $2n = 32$."
+  ],
+  "concept": "Two-level full adders halve the per-stage carry cost: $2n$, not $2n+1$.",
+  "common_wrong": [
+   {
+    "answer": 33,
+    "why": "$2n+1$ is the HA+OR construction's bound, not the two-level one."
+   },
+   {
+    "answer": 16,
+    "why": "Counted stages only; each stage costs 2 gate levels."
+   }
+  ],
+  "blocks": [
+   "delay-models"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q26",
+  "type": "NAT",
+  "marks": 2,
+  "text": "XOR gates take 2.4 µs, AND and OR take 1.2 µs; a full adder is two half adders and an OR, so its slowest output takes 4.8 µs. A 4-bit ripple adder is implemented using four full adders, **each counted as one block**. What is the adder's total delay in µs (block model)?",
+  "answer": 19.2,
+  "solution": [
+   "One full adder block: max(sum XOR+XOR, carry XOR+AND+OR) = 4.8 µs.",
+   "Block model: the four blocks are in a chain, $4 \\times 4.8 = 19.2$ µs. This is the official GATE 2015 key."
+  ],
+  "concept": "Block model: $n \\cdot t_{FA}$; GATE 2015's key is $4 \\times 4.8 = 19.2$ µs.",
+  "common_wrong": [
+   {
+    "answer": 12.0,
+    "why": "That is the gate-level critical path (AND+OR per later stage), not the block model the question states."
+   },
+   {
+    "answer": 9.6,
+    "why": "That uses the carry-only cost for all four stages, including stage 0."
+   }
+  ],
+  "blocks": [
+   "trap-block-vs-gate",
+   "delay-models"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q27",
+  "type": "NAT",
+  "marks": 2,
+  "text": "XOR gates take 2.4 µs, AND and OR take 1.2 µs. A full adder is built from two half adders and an OR gate, and four of them form a 4-bit ripple-carry adder. At gate level, when is the carry $c_4$ ready, in µs?",
+  "answer": 12.0,
+  "solution": [
+   "Stage 0: $c_1$ needs XOR + AND + OR = 4.8 µs (it waits for $p_0$).",
+   "Later stages: $p_i$ was computed in parallel long ago, so each carry costs only AND + OR = 2.4 µs.",
+   "$c_4 = 4.8 + 3 \\times 2.4 = 12.0$ µs (and $s_3 = c_3 + $ XOR $= 9.6 + 2.4 = 12.0$ too)."
+  ],
+  "concept": "Gate level after stage 0 costs only AND+OR per carry: $t_{ab\\to c} + (n-1)t_{c\\to c}$.",
+  "common_wrong": [
+   {
+    "answer": 19.2,
+    "why": "That is the block model; at gate level the stages overlap."
+   },
+   {
+    "answer": 14.4,
+    "why": "That wrongly takes the XOR as 1.2 µs."
+   }
+  ],
+  "blocks": [
+   "trap-block-vs-gate",
+   "trick-first-rest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q28",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Gate delays: XOR 3, AND 2, OR 2 (units); full adder = 2 HA + OR; 8-bit ripple adder. When is $c_8$ ready?",
+  "answer": "D",
+  "solution": [
+   "$t_{ab\\to c} = 3+2+2 = 7$; $t_{c\\to c} = 2+2 = 4$; $c_8 = 7 + 7 \\times 4 = 35$."
+  ],
+  "concept": "First stage then carry-to-carry: $t_{ab\\to c} + (n-1)t_{c\\to c}$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$8 \\times 7 = 56$ charges the full stage-0 cost to every stage."
+   },
+   {
+    "answer": "B",
+    "why": "$7 + 7 \\times 2 = 21$ forgets the OR in the carry-to-carry path."
+   },
+   {
+    "answer": "C",
+    "why": "33 is the unit-gate bound $2n+1$, ignoring the given delays."
+   }
+  ],
+  "blocks": [
+   "delay-models",
+   "trick-first-rest"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "56"
+   },
+   {
+    "l": "B",
+    "t": "21"
+   },
+   {
+    "l": "C",
+    "t": "33"
+   },
+   {
+    "l": "D",
+    "t": "35"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q29",
+  "type": "NAT",
+  "marks": 1,
+  "text": "With every gate taking 1 unit and full adders built from 2 HAs + OR, what is the worst-case total delay of an $n = 10$ ripple-carry adder (all outputs settled)?",
+  "answer": 21,
+  "solution": [
+   "The last output is $c_{10}$, ready at $2 \\cdot 10 + 1 = 21$; the last sum $s_9$ is ready at 20.",
+   "The bound is reached, e.g. with $c_0 = 1$ and every stage propagating."
+  ],
+  "concept": "Worst case of the HA+OR ripple adder is $2n+1$ (the carry out).",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "20 is only the last sum's time; the carry out is one unit later."
+   },
+   {
+    "answer": 10,
+    "why": "Counted stages, not gate levels."
+   }
+  ],
+  "blocks": [
+   "ripple-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q30",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "To find when an $n$-bit ripple-carry adder has fully settled, which outputs must you compare?",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The carry out $c_n$ is ready at $t_{ab\\to c} + (n-1)t_{c\\to c}$.",
+   "The last sum $s_{n-1}$ is ready at $t_{ab\\to c} + (n-2)t_{c\\to c} + t_{c\\to s}$ (or $2t_{XOR}$ directly); with a slow XOR it can be later than $c_n$.",
+   "So the settling time is the max over both; $s_0$ settles early and is never the answer."
+  ],
+  "concept": "Compare the carry out with the last sum; take the larger.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "$c_n$ alone is not always enough: with a slow XOR the last sum settles later (see the 12 vs 11 example)."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "$s_0$ is ready after two gates and never decides."
+   }
+  ],
+  "blocks": [
+   "delay-models",
+   "ripple-delay"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The carry out $c_n$."
+   },
+   {
+    "l": "B",
+    "t": "The last sum bit $s_{n-1}$."
+   },
+   {
+    "l": "C",
+    "t": "$c_n$ alone is always sufficient."
+   },
+   {
+    "l": "D",
+    "t": "Only $s_0$ matters."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q31",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An 8-bit ripple-carry adder (unit gates, $c_0 = 0$) adds the two's-complement number $A = 1$ to $B$. Which value of $B$ makes the sum take the longest to stabilise?",
+  "answer": "B",
+  "solution": [
+   "Stage 0 generates only if $b_0 = 1$; bits 1–7 of $A$ are 0, so stage $k$ propagates iff $b_k = 1$.",
+   "The longest chain needs $b_0 = b_1 = \\dots = b_7 = 1$: $B = 1111\\,1111 = -1$.",
+   "The transport-delay simulation over all 256 values of $B$ confirms $B = -1$ is the unique slowest."
+  ],
+  "concept": "Generate at bit 0 and propagate everywhere: for $A = 1$ the slowest partner is $B = -1$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$B = 0$ generates no carry at all; the adder settles almost immediately."
+   },
+   {
+    "answer": "C",
+    "why": "$B = 127$ has $b_0 = 1$ but $b_7 = 0$, so the chain dies at bit 7."
+   },
+   {
+    "answer": "D",
+    "why": "$B = -128$ has only $b_7 = 1$; nothing generates, so no chain starts."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$B = 0$"
+   },
+   {
+    "l": "B",
+    "t": "$B = -1$"
+   },
+   {
+    "l": "C",
+    "t": "$B = 127$"
+   },
+   {
+    "l": "D",
+    "t": "$B = -128$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q32",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8-bit ripple-carry adder is built from unit-delay gates, with $c_0 = 0$. Its inputs change from all-zero to the two's-complement pair $A = 1$, $B = 255$. At what time does the sum fully settle?",
+  "answer": 16,
+  "solution": [
+   "Bit 0 generates, so $c_1$ leaves stage 0 through $g_0$ at $t = 2$; each propagating stage adds 2: $c_8$ at $16$.",
+   "The sums settle by then too, so the adder settles at $16 = 2n$."
+  ],
+  "concept": "With $c_0 = 0$ and bit 0 generating, the chain settles at $2n$, not $2n+1$.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "$2n+1 = 17$ needs the carry in to wait for $p_0$; here $c_0 = 0$ and the carry is generated."
+   },
+   {
+    "answer": 8,
+    "why": "Counted stages, not gate levels."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry",
+   "ripple-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q33",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8-bit ripple-carry adder (unit gates) has $A = 1111\\,1111$, $B = 0000\\,0000$ and carry in $c_0 = 1$. At what time does $c_8$ settle?",
+  "answer": 17,
+  "solution": [
+   "Every stage propagates ($a_i \\ne b_i$); the only carry is $c_0$, which must wait for $p_0$ (1), then AND (2), OR (3): $c_1$ at 3.",
+   "Each later stage adds 2: $c_8$ at $3 + 7 \\times 2 = 17 = 2n + 1$, the absolute worst case."
+  ],
+  "concept": "The absolute worst case $2n+1$ needs $c_0 = 1$ with every stage propagating.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "16 is the $c_0 = 0$ generated-carry time; here the carry in itself must be propagated through stage 0's XOR first."
+   },
+   {
+    "answer": 15,
+    "why": "Off by two: forgot the AND+OR pair in stage 0's carry path."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry",
+   "ripple-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q34",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "An 8-bit ripple-carry adder ($c_0 = 0$, unit gates) adds $A = 0100\\,0000$. Which bits of $B$ must be 1 for the carry chain to be as long as possible?",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "$A$ has a single 1 at bit 6, so a carry can only be generated there, and only if $b_6 = 1$.",
+   "Bit 7 has $a_7 = 0$, so it propagates iff $b_7 = 1$; with both set the carry crosses bits 6 and 7 and leaves as $c_8$.",
+   "Bits 0–5 of $A$ are 0 and can never generate, so $b_0 \\dots b_5$ do not affect the chain."
+  ],
+  "concept": "Generate at the lowest possible 1 of $A$; propagate above it: $b_6 = b_7 = 1$.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "$b_0 = 1$ cannot start a chain: bit 0 of $A$ is 0, so that column never generates."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Bit 5 cannot generate either, and the chain from bit 6 never reaches down to bit 5."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry",
+   "trick-slowest-partner"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$b_7 = 1$"
+   },
+   {
+    "l": "B",
+    "t": "$b_6 = 1$"
+   },
+   {
+    "l": "C",
+    "t": "$b_0 = 1$"
+   },
+   {
+    "l": "D",
+    "t": "$b_5 = 1$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q35",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An 8-bit ripple-carry adder ($c_0 = 0$) adds $A = 0000\\,0011$. For how many values of $B$ in $0 \\dots 255$ is the carry out $c_8$ equal to 1?",
+  "answer": 3,
+  "solution": [
+   "$A$ has 1s at bits 0 and 1 only, so a carry generates only at bit 0 ($b_0 = 1$) or bit 1 ($b_1 = 1$).",
+   "Bits 2–7 propagate iff $b_k = 1$; the carry reaches $c_8$ iff $b_2 \\dots b_7 = 1$ and (start at bit 0 with $b_1 = 0$, or start at bit 1 with $b_0$ free).",
+   "So $B \\in \\{1111\\,1101, 1111\\,1110, 1111\\,1111\\} = \\{253, 254, 255\\}$: 3 values. ($252 = 1111\\,1100$ generates nothing.)"
+  ],
+  "concept": "$c_8 = 1$ needs a generate at bit 0 or 1 and propagation through all higher bits.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$252 = 1111\\,1100$ was included, but its $b_0 = b_1 = 0$ so no carry is ever generated."
+   },
+   {
+    "answer": 8,
+    "why": "That counts all $B$ ending in six 1s, forgetting the generation condition at bits 0/1."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry",
+   "trick-slowest-partner"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q36",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-bit ripple-borrow subtractor computes $x - y$ for $x = 0101$ and $y = 0111$ with borrow in $b_0 = 0$. What is the difference pattern $D = d_3 d_2 d_1 d_0$ as a decimal number?",
+  "answer": 14,
+  "solution": [
+   "Bit 0: $1 - 1 = 0$, no borrow. Bit 1: $0 - 1$ borrows: $d_1 = 1$, $b_2 = 1$. Bit 2: $1 - 1 - 1$ borrows: $d_2 = 1$, $b_3 = 1$. Bit 3: $0 - 0 - 1$ borrows out: $d_3 = 1$, $b_4 = 1$.",
+   "$D = 1110 = 14$; check $14 - 16 \\cdot 1 = -2 = 5 - 7$."
+  ],
+  "concept": "The final borrow says $x < y$ unsigned; $D$ is the two's complement of $y - x$.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "$2 = 0010$ is $5 - 7$ modulo 16 read as a small positive number; the actual pattern is $1110$."
+   },
+   {
+    "answer": 15,
+    "why": "That is the pattern for $7 - 8$, not $5 - 7$."
+   }
+  ],
+  "blocks": [
+   "full-subtractor",
+   "trap-borrow-sign"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q37",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A full subtractor gets $x = 0$, $y = 0$, $b_{in} = 1$. What is $B_{out}$?",
+  "answer": 1,
+  "solution": [
+   "$B_{out} = \\text{maj}(\\bar x, y, b_{in}) = \\text{maj}(1, 0, 1) = 1$. Check: $D - 2B_{out} = 1 - 2 = -1 = 0 - 0 - 1$."
+  ],
+  "concept": "Borrow = majority of $\\bar x$, $y$, $b_{in}$.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Majority of (1, 0, 1) is 1, not 0 — two of the three bits are 1."
+   }
+  ],
+  "blocks": [
+   "full-subtractor",
+   "fs-from-fa"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q38",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "For 4-bit operands $x = 0111$ (7) and $y = 1000$ ($-8$ in two's complement), a ripple-borrow subtractor gives $D = 1111$ and $B_{out} = 1$. Which statement is correct?",
+  "answer": "B",
+  "solution": [
+   "Unsigned, $7 < 8$, so $B_{out} = 1$ and $D = 7 - 8 + 16 = 15 = 1111$.",
+   "Signed, the true answer is $7 - (-8) = 15$, which overflows 4-bit two's complement ($-8 \\dots 7$); the pattern $1111$ reads $-1$, which is wrong.",
+   "So the borrow only says $x < y$ unsigned; the overflow flag (next lesson) decides signed correctness."
+  ],
+  "concept": "The final borrow compares unsigned magnitudes; it is not the sign of the signed answer.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$D = 1111$ reads $-1$ only if you ignore that the signed result overflowed; $7 - (-8) = 15$ does not fit."
+   },
+   {
+    "answer": "C",
+    "why": "Signed 15 does NOT fit in 4 bits; that is exactly the overflow."
+   },
+   {
+    "answer": "D",
+    "why": "$1111$ as unsigned is 15, not $-15$ (that would need 5 bits' sign extension)."
+   }
+  ],
+  "blocks": [
+   "trap-borrow-sign",
+   "full-subtractor"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The signed result is $-1$, and it is correct."
+   },
+   {
+    "l": "B",
+    "t": "$B_{out} = 1$ only says $7 < 8$ unsigned; the signed result $15$ overflows and the pattern is misleading."
+   },
+   {
+    "l": "C",
+    "t": "The signed result is 15 and fits in 4 bits."
+   },
+   {
+    "l": "D",
+    "t": "$D = 1111$ means $-15$."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q39",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following expressions equal the full subtractor's $B_{out}$ for all inputs?",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "$B_{out} = \\text{maj}(\\bar x, y, b_{in}) = \\bar x y + \\bar x b_{in} + y b_{in}$.",
+   "Split by how the borrow is made: $B_{out} = \\bar x y + b_{in}\\,\\overline{(x \\oplus y)}$ — if exactly one of $x, y$ is 1, the incoming borrow propagates.",
+   "Option D lacks the complement on $(x \\oplus y)$ and is 1 on $x = y = 1$, where no borrow occurs."
+  ],
+  "concept": "$B_{out} = \\bar x y + b_{in}\\overline{(x\\oplus y)} = \\text{maj}(\\bar x, y, b_{in})$.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Without the overline, $x = y = 1$ would give $B_{out} = 1$, but $1 - 1 - b$ never borrows."
+   }
+  ],
+  "blocks": [
+   "fs-from-fa",
+   "full-subtractor"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\text{maj}(\\bar x, y, b_{in})$"
+   },
+   {
+    "l": "B",
+    "t": "$\\bar x y + \\bar x b_{in} + y b_{in}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\bar x y + b_{in}\\,\\overline{(x \\oplus y)}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\bar x y + b_{in}(x \\oplus y)$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q40",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8-bit ripple-borrow subtractor computes $200 - 100$ with $b_0 = 0$. What is the difference $D$ as a decimal number?",
+  "answer": 100,
+  "solution": [
+   "$200 - 100 = 100$, and since $200 \\ge 100$ no final borrow occurs: $D = 100$, $b_8 = 0$.",
+   "Check: $D - 2 b_8 \\cdot 128$? The word identity is $D - 256 b_8 = x - y = 100$."
+  ],
+  "concept": "When $x \\ge y$ unsigned, the subtractor's $D$ is exactly $x - y$ and the final borrow is 0.",
+  "common_wrong": [
+   {
+    "answer": 156,
+    "why": "Computed $100 - 200$ instead of $200 - 100$; that borrow pattern is $256 - 100 = 156$."
+   },
+   {
+    "answer": 99,
+    "why": "Off by one: miscounted a borrow in the middle columns."
+   }
+  ],
+  "blocks": [
+   "full-subtractor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q41",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 3-stage pipelined adder has 5 ns of logic per stage and 1 ns per register. How long do 10 back-to-back additions take, in ns?",
+  "answer": 72,
+  "solution": [
+   "Clock period $= 5 + 1 = 6$ ns.",
+   "$N$ additions take $(k + N - 1)$ clocks: $(3 + 10 - 1) \\times 6 = 72$ ns."
+  ],
+  "concept": "Pipelined total time $= (k + N - 1) \\times$ clock period.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "That is $10 \\times 6$: it forgets the 2 extra clocks of fill latency."
+   },
+   {
+    "answer": 180,
+    "why": "That is $10 \\times 18$: no overlap was assumed."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q42",
+  "type": "NAT",
+  "marks": 1,
+  "text": "For the same 3-stage pipelined adder (5 ns logic + 1 ns register per stage), what is the latency of a single addition, in ns?",
+  "answer": 18,
+  "solution": [
+   "Latency $= k$ clocks $= 3 \\times 6 = 18$ ns."
+  ],
+  "concept": "Latency is $k$ clock periods; pipelining never shortens it.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "That forgets the register overhead of the last stage (5×3 + 1×3 = 18)."
+   },
+   {
+    "answer": 6,
+    "why": "That is one clock period, i.e. the throughput, not the latency."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q43",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 16-bit adder is split into 4 pipeline stages of 4 bits each; a stage's logic takes 9 units and its register adds 1 unit. What is the pipeline's latency?",
+  "answer": "B",
+  "solution": [
+   "Clock period $= 9 + 1 = 10$; latency $= 4 \\times 10 = 40$ units (the unpipelined adder took 33)."
+  ],
+  "concept": "Latency $= k \\times$ (stage delay + register); it gets worse, not better.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "33 is the unpipelined delay; pipelining makes one addition slightly slower."
+   },
+   {
+    "answer": "C",
+    "why": "36 forgets the last register."
+   },
+   {
+    "answer": "D",
+    "why": "44 double-counts a register."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "33 units"
+   },
+   {
+    "l": "B",
+    "t": "40 units"
+   },
+   {
+    "l": "C",
+    "t": "36 units"
+   },
+   {
+    "l": "D",
+    "t": "44 units"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q44",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 3-stage pipelined adder of GATE 2002 (registers R0, R1, R2, one full adder per stage), $A = 111$, $B = 001$ are applied at clock 1 and zeros afterwards. What is $Z$ (as a decimal number) after clock 3?",
+  "answer": 8,
+  "solution": [
+   "Clock 1: R0 loads the pair, $Z = 0000$. Clock 2: the pair reaches R1, $Z = 0000$. Clock 3: it reaches R2 and the last FA finishes it: $111 + 001 = 1000$, so $Z = 1000 = 8$."
+  ],
+  "concept": "The output after clock $k$ is the sum of the pair applied at clock $k - 2$.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "After clock 3 the first result has appeared; zeros come out only after clock 4."
+   },
+   {
+    "answer": 7,
+    "why": "That is $A$ alone; $B = 1$ must be added too."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q45",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about a $k$-stage pipelined adder are true?",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Latency is $k$ clocks (plus register overhead); it never decreases — what improves is throughput.",
+   "Once the pipeline is full, one result leaves every clock.",
+   "The registers must also carry the not-yet-added high operand bits and the finished low sum bits along, so all bits of one result leave together.",
+   "A 1-stage pipeline is no pipeline: throughput stays one result per clock but latency is unchanged, not halved."
+  ],
+  "concept": "Pipelining trades latency for throughput; registers carry the travelling bits.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "A 1-stage pipeline changes nothing: throughput is still one per clock and latency is the same."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Latency never improves; throughput becomes one result per clock when full."
+   },
+   {
+    "l": "B",
+    "t": "After $k$ clocks of fill, a new sum appears every clock."
+   },
+   {
+    "l": "C",
+    "t": "Registers also delay the high operand bits and low sum bits so a pair's bits stay aligned."
+   },
+   {
+    "l": "D",
+    "t": "A 1-stage pipeline halves the latency."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q46",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 16-bit adder is split into a 2-stage pipeline; each stage has 4 units of logic and a 1-unit register. How long do 20 back-to-back additions take (the unpipelined adder takes 40 units per addition)?",
+  "answer": 105,
+  "solution": [
+   "Clock period $= 4 + 1 = 5$; 20 additions take $(2 + 20 - 1) \\times 5 = 105$ units.",
+   "Against $20 \\times 40 = 800$ unpipelined."
+  ],
+  "concept": "$(k + N - 1) \\times$ clock period vs $N \\times$ unpipelined delay.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "$20 \\times 5 = 100$ forgets the one fill clock."
+   },
+   {
+    "answer": 40,
+    "why": "That is a single unpipelined addition."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q47",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In delay model (b) (two-level AND-OR full adders, unit gates), why does the count assume each stage also produces $\\bar c_{i+1}$ alongside $c_{i+1}$?",
+  "answer": [
+   "A"
+  ],
+  "solution": [
+   "The next stage's two-level sum needs the complemented carry as an input (complements free only for the primary inputs, unless the stage makes both rails).",
+   "Without the dual rail you would add one inverter level per stage, making the per-stage cost 3, not 2."
+  ],
+  "concept": "Model (b) assumes dual-rail carries; otherwise add an inverter level per stage.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "XOR is not the issue; two-level AND-OR realises the odd function fine with free complements."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The block model is model (c), a different convention, not a restriction on (b)."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "It does happen: the next stage's SOP sum consumes $\\bar c_{i+1}$."
+   }
+  ],
+  "blocks": [
+   "delay-models"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Because the next stage's two-level sum needs $\\bar c_{i+1}$ as an input."
+   },
+   {
+    "l": "B",
+    "t": "Because XOR cannot be built from AND-OR logic."
+   },
+   {
+    "l": "C",
+    "t": "Because the block model forbids parallel gates."
+   },
+   {
+    "l": "D",
+    "t": "It never happens; complements of internal lines are always free."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q48",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Gate delays: XOR 2, AND 1, OR 3; full adder = 2 HA + OR; 6-bit ripple adder. When is $c_6$ ready?",
+  "answer": 26,
+  "solution": [
+   "$t_{ab\\to c} = 2+1+3 = 6$; $t_{c\\to c} = 1+3 = 4$; $c_6 = 6 + 5 \\times 4 = 26$."
+  ],
+  "concept": "First carry then per-stage carry cost: $t_{ab\\to c} + (n-1)t_{c\\to c}$.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "That is the last sum's time, not the carry out's."
+   },
+   {
+    "answer": 22,
+    "why": "That uses AND only for the carry-to-carry path, forgetting the OR."
+   }
+  ],
+  "blocks": [
+   "delay-models",
+   "trick-first-rest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q49",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the 9-NAND full adder, the ninth gate computes $\\overline{n_1 \\cdot m_1}$ where $n_1 = \\overline{AB}$ and $m_1 = \\overline{p C_{in}}$ with $p = A \\oplus B$. By De Morgan this equals:",
+  "answer": "A",
+  "solution": [
+   "$\\overline{\\overline{AB} \\cdot \\overline{pC_{in}}} = AB + pC_{in} = C_{out}$."
+  ],
+  "concept": "NAND of the two first-level NANDs = OR of the ANDs (De Morgan).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is the NAND itself before applying De Morgan, not its value."
+   },
+   {
+    "answer": "C",
+    "why": "$AB + p + C_{in}$ is 1 whenever $C_{in} = 1$, even with $A = B = 0$."
+   },
+   {
+    "answer": "D",
+    "why": "That mixes the sum into the carry."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts",
+   "fa-from-ha"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + p\\,C_{in}$"
+   },
+   {
+    "l": "B",
+    "t": "$(\\overline{AB})\\,(\\overline{pC_{in}})$"
+   },
+   {
+    "l": "C",
+    "t": "$AB + p + C_{in}$"
+   },
+   {
+    "l": "D",
+    "t": "$(A \\oplus B) + C_{in}$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q50",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Same GATE-2015 adder as before (XOR 2.4 µs, AND/OR 1.2 µs, FA = 2 HA + OR, 4-bit ripple, gate level). When is the last sum $s_3$ ready, in µs?",
+  "answer": 12.0,
+  "solution": [
+   "$c_3 = 4.8 + 2 \\times 2.4 = 9.6$ µs; $s_3 = p_3 \\oplus c_3$ adds one XOR: $9.6 + 2.4 = 12.0$ µs."
+  ],
+  "concept": "$s_{n-1} = c_{n-1} + t_{c\\to s}$; compare with $c_n$.",
+  "common_wrong": [
+   {
+    "answer": 9.6,
+    "why": "That is $c_3$'s time; the sum needs one more XOR."
+   },
+   {
+    "answer": 19.2,
+    "why": "That is the block model's total, not the gate-level sum time."
+   }
+  ],
+  "blocks": [
+   "trap-block-vs-gate",
+   "delay-models"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q51",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 6-bit ripple-carry adder (unit gates, FA = 2 HA + OR). At what time is the sum bit $s_5$ ready (worst case)?",
+  "answer": 12,
+  "solution": [
+   "$s_i$ is ready at $2i + 2$ for $i \\ge 1$: $s_5$ at $2 \\cdot 5 + 2 = 12$."
+  ],
+  "concept": "$c_i$ at $2i+1$, $s_i$ at $2i+2$.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "11 is $c_6$'s predecessor $c_5$? No: $c_5$ is at 11; $s_5$ needs the carry plus one XOR."
+   },
+   {
+    "answer": 13,
+    "why": "13 is $c_6$'s time, one unit after $s_5$."
+   }
+  ],
+  "blocks": [
+   "ripple-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q52",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about NOR-only adders are true?",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The half adder needs 5 NORs (exhaustive search: no 4-NOR network produces both $S$ and $C$).",
+   "The full adder (2 HA + OR, dualised) needs 9 NORs.",
+   "Four NORs in the dual of the 4-NAND XOR pattern compute XNOR, not XOR — so XOR alone costs 5 NORs."
+  ],
+  "concept": "NOR counts mirror NAND counts: HA 5, FA 9, but XOR costs 5 NORs vs 4 NANDs.",
+  "common_wrong": [
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "4 NORs give XNOR; inverting to XOR needs a fifth."
+   }
+  ],
+  "blocks": [
+   "adder-gate-counts"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A half adder needs 5 NOR gates."
+   },
+   {
+    "l": "B",
+    "t": "A full adder needs 9 NOR gates."
+   },
+   {
+    "l": "C",
+    "t": "Four NOR gates compute $A \\odot B$ (XNOR)."
+   },
+   {
+    "l": "D",
+    "t": "$A \\oplus B$ needs only 4 NOR gates."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q53",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A student builds the 2-half-adder full adder but replaces the final OR with a NAND. What is the resulting $C_{out}$?",
+  "answer": "B",
+  "solution": [
+   "The pairs $(g, t)$ that occur are $(0,0)$, $(0,1)$, $(1,0)$ (never $(1,1)$). NAND outputs 1 on all three, so $C_{out} = 1$ on every input row.",
+   "The true carry is 0 on rows 000, 001, 010, 100, so the NAND version is wrong exactly there."
+  ],
+  "concept": "NAND(0,0) = 1, unlike OR(0,0) = 0 — the mutual-exclusion argument works for XOR, not for NAND.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "OR and XOR agree on all occurring pairs; OR and NAND do not — NAND(0,0) = 1."
+   },
+   {
+    "answer": "C",
+    "why": "NAND outputs 1 on (0,0), (0,1) and (1,0), so it is 1 on every row."
+   },
+   {
+    "answer": "D",
+    "why": "The sum path is untouched; only $C_{out}$ changes."
+   }
+  ],
+  "blocks": [
+   "or-not-xor",
+   "fa-from-ha"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Still correct, since $g$ and $t$ are never both 1."
+   },
+   {
+    "l": "B",
+    "t": "$C_{out} = 1$ on every input row."
+   },
+   {
+    "l": "C",
+    "t": "$C_{out} = 0$ on every row."
+   },
+   {
+    "l": "D",
+    "t": "$S$ also changes."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q54",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-bit ripple-carry adder ($c_0 = 0$) adds $A = 1111$ and $B = 0001$. Compute $16 c_4 + S$.",
+  "answer": 16,
+  "solution": [
+   "$1111 + 0001 = 15 + 1 = 16 = 1\\,0000$: $c_4 = 1$, $S = 0000$. The carry ripples through all four stages."
+  ],
+  "concept": "$2^n c_n + S = A + B + c_0$.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Only the sum bits (0000) were counted; the carry out was dropped."
+   },
+   {
+    "answer": 15,
+    "why": "That is $A$ alone; the $+1$ generated the carry."
+   }
+  ],
+  "blocks": [
+   "ripple-carry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q55",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 4-bit ripple-carry adder adds $A = 1011$ and $B = 0110$, both read as 4-bit two's-complement numbers ($-5$ and $6$). The result is $c_4 S = 1\\,0001$. What is the correct signed reading?",
+  "answer": "C",
+  "solution": [
+   "$-5 + 6 = 1$, and $S = 0001 = 1$. Overflow needs $c_3 \\ne c_4$; here $c_3 = c_4 = 1$, so no overflow — the carry out is ignored for signed numbers."
+  ],
+  "concept": "Two's-complement addition uses the same circuit; ignore $c_n$, check $c_{n-1} \\ne c_n$ for overflow.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$-15$ would be $S = 0001$ read with a borrow — signed reading never uses $c_4$ as a sign."
+   },
+   {
+    "answer": "B",
+    "why": "$c_3 = c_4 = 1$, so $V = 0$; there is no overflow."
+   },
+   {
+    "answer": "D",
+    "why": "17 is the unsigned reading ($16 + 1$); signed, the answer is 1."
+   }
+  ],
+  "blocks": [
+   "ripple-signed",
+   "ripple-carry"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The signed result is $-15$."
+   },
+   {
+    "l": "B",
+    "t": "The addition overflows."
+   },
+   {
+    "l": "C",
+    "t": "The signed result is $1$, no overflow."
+   },
+   {
+    "l": "D",
+    "t": "The result is 17."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q56",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Gate delays: XOR 3, AND 1, OR 1 (a slow XOR); FA = 2 HA + OR; 4-bit ripple adder. What is the adder's total delay (slowest output)?",
+  "answer": 12,
+  "solution": [
+   "$c_4 = (3+1+1) + 3 \\times (1+1) = 11$.",
+   "$s_3 = c_3 + t_{XOR} = 9 + 3 = 12 > 11$. The last sum decides: total 12."
+  ],
+  "concept": "Always compare $c_n$ with $s_{n-1}$; a slow XOR makes the sum later.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "11 is only the carry out; the last sum is later with this slow XOR."
+   },
+   {
+    "answer": 9,
+    "why": "That is $c_3$'s time."
+   }
+  ],
+  "blocks": [
+   "delay-models",
+   "ripple-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q57",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "An 8-bit ripple-carry adder ($c_0 = 0$) adds $A = 0000\\,0011$. For which of these values of $B$ is the carry out $c_8$ equal to 1?",
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "$A$ generates only at bit 0 ($b_0 = 1$) or bit 1 ($b_1 = 1$); bits 2–7 propagate iff $b_k = 1$.",
+   "$254 = 1111\\,1110$ generates at bit 1 and propagates through 2–7; $255$ generates at both 0 and 1; both give $c_8 = 1$.",
+   "$251 = 1111\\,1011$ has $b_2 = 0$, and $252 = 1111\\,1100$ has $b_0 = b_1 = 0$ (no generation): both give $c_8 = 0$."
+  ],
+  "concept": "$c_8 = 1$ needs a generate at bit 0 or 1 and propagation through all higher bits.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "$251 = 1111\\,1011$ has $b_2 = 0$, so bit 2 kills the carry before $c_8$."
+   },
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "$252 = 1111\\,1100$ has $b_0 = b_1 = 0$: nothing generates, so no carry exists at all."
+   }
+  ],
+  "blocks": [
+   "worst-case-carry"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "$B = 251$"
+   },
+   {
+    "l": "B",
+    "t": "$B = 252$"
+   },
+   {
+    "l": "C",
+    "t": "$B = 254$"
+   },
+   {
+    "l": "D",
+    "t": "$B = 255$"
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q58",
+  "type": "NAT",
+  "marks": 1,
+  "text": "For random 32-bit operand pairs, the mean length of the longest carry (propagate) run in a 32-bit ripple adder lies in which range?",
+  "answer": [
+   4,
+   6
+  ],
+  "solution": [
+   "Each extra bit of a propagate run halves its probability, so the mean longest run is about $\\log_2 32 = 5$; simulation over 20000 random pairs gives ≈ 4.3."
+  ],
+  "concept": "Average carry chain ≈ $\\log_2 n$, far below the worst case $n$.",
+  "common_wrong": [
+   {
+    "answer": [
+     16,
+     32
+    ],
+    "why": "That is near the worst case $n$; random operands rarely sustain long propagate runs."
+   },
+   {
+    "answer": [
+     1,
+     2
+    ],
+    "why": "Runs of 3–5 are common; the mean is about $\\log_2 32 = 5$."
+   }
+  ],
+  "blocks": [
+   "data-dependent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-04-01-q59",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 4-bit ripple adder is stated to be 'implemented using four full adders', each full adder having delay 4.8 µs. A student computes the gate-level critical path 12 µs instead. What should the answer be?",
+  "answer": "D",
+  "solution": [
+   "The question's convention is the block model: $4 \\times 4.8 = 19.2$ µs (the official GATE 2015 key).",
+   "The gate-level 12 µs is a different convention; know both, give the one the question states."
+  ],
+  "concept": "Read the delay convention in the question; block model gives $n \\cdot t_{FA}$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "12 µs is the gate-level path, but the question counts each FA as a block."
+   },
+   {
+    "answer": "B",
+    "why": "9.6 misuses the carry-only cost for stage 0 as well."
+   },
+   {
+    "answer": "C",
+    "why": "4.8 is one block, not four."
+   }
+  ],
+  "blocks": [
+   "trap-block-vs-gate"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "12 µs, the gate-level critical path."
+   },
+   {
+    "l": "B",
+    "t": "9.6 µs."
+   },
+   {
+    "l": "C",
+    "t": "4.8 µs."
+   },
+   {
+    "l": "D",
+    "t": "19.2 µs, because the question counts full adders as blocks."
+   }
+  ]
+ },
+ {
+  "id": "nx-dl-04-01-q60",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 3-stage pipelined adder of GATE 2002, $A = 110$, $B = 101$ are applied at clock 1 and zeros afterwards. What is $Z$ (decimal) after clock 3?",
+  "answer": 11,
+  "solution": [
+   "$110 + 101 = 6 + 5 = 11 = 1011$; the pair reaches R2 at clock 3, so $Z = 1011 = 11$."
+  ],
+  "concept": "Latency 3: output after clock $k$ = sum of the pair from clock $k-2$.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The result appears exactly at clock 3; zeros appear only later."
+   },
+   {
+    "answer": 6,
+    "why": "That is $A$ alone; $B = 5$ must be added."
+   }
+  ],
+  "blocks": [
+   "pipelined-adder"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-dl-04-02-q01",
   "type": "MSQ",
   "marks": 1,

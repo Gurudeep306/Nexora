@@ -10,7 +10,7 @@ import { VizPlayer as SceneViz } from '@/viz/VizPlayer'
 import type { VizSpec } from '@/viz/schema'
 import '@/viz/viz.css'
 import { VizScene } from '@/viz/VizScene'
-import { buildFrames } from '@/viz/frames'
+import { buildFrames, pickLayout } from '@/viz/frames'
 
 // Notes scenes (content/gate-notes/<subject>/viz/<name>.json), loaded only here.
 const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', { import: 'default' })
@@ -27,11 +27,13 @@ const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', {
  *   /viz-lab?scene=os/fcfs-gantt  one notes scene
  *   /viz-lab?scene=os&frames=1    every frame of every scene, drawn at the
  *                                 lesson's real width (scripts/gate-notes/viz-audit.mjs reads it)
+ *   …&frames=1&w=328              the same at another figure width (328: a 360 px phone),
+ *                                 in the layout a lesson picks at that width
  */
 export default function VizLab() {
   const q = new URLSearchParams(window.location.search)
   const scene = q.get('scene')
-  if (scene && q.get('frames')) return <SceneFrames scene={scene} />
+  if (scene && q.get('frames')) return <SceneFrames scene={scene} width={Number(q.get('w')) || 598} />
   if (scene) return <SceneLab scene={scene} />
   return <AlgoLab q={q} />
 }
@@ -60,7 +62,7 @@ function SceneLab({ scene }: { scene: string }) {
 }
 
 /** Every frame of every scene, side by side, at the width a lesson gives a scene (for the audit). */
-function SceneFrames({ scene }: { scene: string }) {
+function SceneFrames({ scene, width }: { scene: string; width: number }) {
   const [specs, setSpecs] = useState<[string, VizSpec][] | null>(null)
   useEffect(() => {
     const [subject, name] = scene.split('/')
@@ -71,14 +73,15 @@ function SceneFrames({ scene }: { scene: string }) {
   return (
     <div className="p-4" data-ready={specs ? 'yes' : undefined}>
       {specs?.map(([name, spec]) => {
-        const frames = buildFrames(spec, 'wide')
+        const layout = pickLayout(spec, width)
+        const frames = buildFrames(spec, layout)
         return (
           <section key={name} data-scene={name} className="mb-6">
             <p className="font-mono text-xs">{name}</p>
             <div className="flex flex-wrap gap-3">
               {frames.map((f, k) => (
-                <div key={k} data-frame={k} style={{ width: 598 }}>
-                  <VizScene spec={spec} layout="wide" frame={f} frames={frames} sketch={null} titleId={`${name}-${k}-t`} descId={`${name}-${k}-d`} />
+                <div key={k} data-frame={k} style={{ width }}>
+                  <VizScene spec={spec} layout={layout} frame={f} frames={frames} sketch={null} titleId={`${name}-${k}-t`} descId={`${name}-${k}-d`} />
                 </div>
               ))}
             </div>

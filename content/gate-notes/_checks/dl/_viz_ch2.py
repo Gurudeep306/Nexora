@@ -656,16 +656,133 @@ def xnor_chain():
     V2 = ["x", "y"]
     assert bl.tt("x \\odot y", V2) == bl.complement_tt(bl.tt("x \\oplus y", V2))
     head = ["x", "y", "z", "x⊕y⊕z", "x⊙y⊙z", "XNOR₃"]
-    body = [[str(r["x"]), str(r["y"]), str(r["z"]), str(x3[i]), str(n3[i]), str(g3[i])] for i, r in enumerate(bl.rows(V))]
+    blank = [head] + [[str(r["x"]), str(r["y"]), str(r["z"]), " ", " ", " "] for r in bl.rows(V)]
+    full = [head] + [[str(r["x"]), str(r["y"]), str(r["z"]), str(x3[i]), str(n3[i]), str(g3[i])] for i, r in enumerate(bl.rows(V))]
+    bad = [i for i in range(8) if g3[i] != n3[i]]
+    assert bad == list(range(8))
     W, NW = 640, 360
     els = [*heads("Chains of XNOR vs XOR, three variables", "XNOR chain vs XOR", W),
-           tbl("t", 80, 56, 80, 28, [head] + body, {"x": 6, "y": 50, "cellW": 58, "cellH": 26},
-               highlight=[[i + 1, j] for i in range(8) for j in (3, 4)]),
-           text("n", W / 2, 330, "With three variables the XNOR chain equals the XOR chain; a 3-input XNOR gate (XNOR₃) is their complement.",
-                "wide", anchor="middle", size=13),
-           text("nn", NW / 2, 300, "Odd n: chain ⊙ = chain ⊕. XNOR₃ gate = complement.", "narrow", anchor="middle", size=12)]
-    return spec("XNOR chains and XOR chains agree for an odd number of variables", (W, 345), (NW, 315),
-                "Truth table of x ⊕ y ⊕ z, the chain x ⊙ y ⊙ z, and a 3-input XNOR gate (the complement of the 3-input XOR).", els, [])
+           tbl("t", 80, 56, 72, 28, blank, {"x": 6, "y": 50, "cellW": 52, "cellH": 26}),
+           text("n1", W / 2, 312, "Odd n: the ⊙ chain equals the ⊕ chain.", "wide", anchor="middle", size=14),
+           text("n2", W / 2, 334, "A 3-input XNOR gate is their complement.", "wide", anchor="middle", size=14),
+           text("nn", NW / 2, 296, "Odd n: chain ⊙ = chain ⊕.", "narrow", anchor="middle", size=14),
+           text("nn2", NW / 2, 318, "XNOR₃ gate = complement.", "narrow", anchor="middle", size=14)]
+    st = []
+    cur = [r[:] for r in blank]
+    for j, nm in ((3, "x⊕y⊕z"), (4, "x⊙y⊙z")):
+        for i in range(8):
+            cur[i + 1][j] = full[i + 1][j]
+        col = x3 if j == 3 else n3
+        st.append(step(f"Column {nm}: on every row it is {''.join(map(str, col))}. "
+                       + ("Three ⊕ gates in a chain count the 1s mod 2." if j == 3 else
+                          "Each ⊙ adds one extra ⊕ 1; with three variables two 1s cancel, so the chain is the XOR again."),
+                       ("t", {"rows": [r[:] for r in cur], "highlight": [[i + 1, j] for i in range(8)]})))
+    for i in range(8):
+        cur[i + 1][5] = full[i + 1][5]
+    st.append(step("A catalogue 3-input XNOR gate is the complement of the 3-input XOR, so it disagrees with the chain on all 8 rows. "
+                   "They agree only when the number of variables is even.",
+                   ("t", {"rows": [r[:] for r in cur], "highlight": [[i + 1, 5] for i in range(8)]})))
+    return spec("XNOR chains and XOR chains agree for an odd number of variables", (W, 360), (NW, 340),
+                "Truth table of x ⊕ y ⊕ z, the chain x ⊙ y ⊙ z, and a 3-input XNOR gate (the complement of the 3-input XOR).", els, st)
+
+
+@scene
+def xor_bubble_count():
+    V = ["x", "y"]
+    exprs = [("x \\oplus y", "x⊕y", 0), ("x' \\oplus y", "x′⊕y", 1), ("x \\oplus y'", "x⊕y′", 1),
+             ("(x \\oplus y)'", "(x⊕y)′", 1), ("x' \\oplus y'", "x′⊕y′", 2)]
+    cols = [bl.tt(e, V) for e, _, _ in exprs]
+    xor, xnor = bl.tt("x \\oplus y", V), bl.tt("x \\odot y", V)
+    assert cols[0] == xor and cols[4] == xor
+    assert cols[1] == cols[2] == cols[3] == xnor
+    head = ["x", "y"] + [nm for _, nm, _ in exprs]
+    blank = [head] + [[str(r["x"]), str(r["y"])] + [" "] * len(exprs) for r in bl.rows(V)]
+    W, NW = 640, 360
+    els = [*heads("Count the bubbles: each complement flips XOR ↔ XNOR", "Count the bubbles", W),
+           tbl("t", 8, 56, 64, 30, blank, {"x": 4, "y": 50, "cellW": 56, "cellH": 26}),
+           text("n", W / 2, 236, "", {"x": NW / 2, "y": 226, "size": 14}, anchor="middle", size=15, weight="bold")]
+    st, cur = [], [r[:] for r in blank]
+    for k, (e, nm, nb) in enumerate(exprs):
+        for i in range(4):
+            cur[i + 1][2 + k] = str(cols[k][i])
+        kind = "XOR" if nb % 2 == 0 else "XNOR"
+        st.append(step(f"{nm} has {nb} complement{'s' if nb != 1 else ''} (bubbles). "
+                       f"{'Even' if nb % 2 == 0 else 'Odd'} count → the column is {kind}: {''.join(map(str, cols[k]))}.",
+                       ("t", {"rows": [r[:] for r in cur], "highlight": [[i + 1, 2 + k] for i in range(4)]}),
+                       ("n", {"text": f"{nb} bubble{'s' if nb != 1 else ''} → {kind}"})))
+    st.append(step("So x′⊕y, x⊕y′ and (x⊕y)′ all equal x⊙y, while x′⊕y′ is back to x⊕y: two bubbles cancel. "
+                   "In any pure XOR/XNOR expression, count the complements — odd gives XNOR, even gives XOR.",
+                   ("t", {"highlight": [[i + 1, j] for i in range(4) for j in (3, 4, 5)]}),
+                   ("n", {"text": "odd bubbles → XNOR", "tone": "accent"})))
+    return spec("Each complement in an XOR/XNOR expression flips the result", (W, 260), (NW, 250),
+                "The five two-input XOR/XNOR forms of x and y, evaluated row by row, with their bubble (complement) counts.", els, st)
+
+
+@scene
+def xor_flatten():
+    terms = ["P", "Q", "1", "Q", "R", "R", "P", "0", "Q"]  # (P⊕Q⊕1)⊕(Q⊕R)⊕(R⊕P⊕0)⊕Q
+    G = "(P \\oplus Q \\oplus 1) \\oplus (Q \\oplus R) \\oplus (R \\oplus P \\oplus 0) \\oplus Q"
+    assert bl.equal(G, " \\oplus ".join(terms), ["P", "Q", "R"])
+    counts = {t: terms.count(t) for t in ("P", "Q", "R", "1")}
+    assert counts == {"P": 2, "Q": 3, "R": 2, "1": 1}
+    surv = {t: counts[t] % 2 for t in counts}
+    assert surv == {"P": 0, "Q": 1, "R": 0, "1": 1}
+    assert bl.equal(G, "Q'", ["P", "Q", "R"])
+    head = ["term", "copies", "mod 2", "survives"]
+    blank = [head] + [[t, " ", " ", " "] for t in ("P", "Q", "R", "1")]
+    W, NW = 640, 360
+    els = [*heads("Flatten a pure XOR chain and count copies", "Flatten and count", W),
+           text("e0", W / 2, 56, "G = (P⊕Q⊕1)⊕(Q⊕R)⊕(R⊕P⊕0)⊕Q", {"x": NW / 2, "y": 52, "size": 13}, anchor="middle", size=15, mono=True),
+           text("e1", W / 2, 84, "", {"x": NW / 2, "y": 80, "size": 13}, anchor="middle", size=15, mono=True),
+           tbl("t", 8, 116, 84, 30, blank, {"x": 30, "y": 108, "cellW": 76, "cellH": 26}),
+           text("r", W / 2, 272, "", {"x": NW / 2, "y": 252, "size": 14}, anchor="middle", size=16, weight="bold")]
+    st = [step("XOR is associative and commutative, so drop every bracket and write the terms in a row.",
+               ("e1", {"text": "P ⊕ Q ⊕ 1 ⊕ Q ⊕ R ⊕ R ⊕ P ⊕ 0 ⊕ Q"}))]
+    cur = [r[:] for r in blank]
+    for k, t in enumerate(("P", "Q", "R", "1")):
+        cur[k + 1] = [t, str(counts[t]), str(surv[t]), "yes" if surv[t] else "no"]
+        st.append(step(f"Count the copies of {t}: {counts[t]} of them, and {counts[t]} mod 2 = {surv[t]}, so "
+                       + ("one copy survives." if surv[t] else "they cancel in pairs."),
+                       ("t", {"rows": [r[:] for r in cur], "highlight": [[k + 1, j] for j in (1, 2, 3)]})))
+    st.append(step("Only Q (3 copies, odd) and the constant 1 survive: G = Q ⊕ 1. XOR with 1 inverts, so G = Q′.",
+                   ("e1", {"text": "G = Q ⊕ 1 = Q′", "tone": "accent"}), ("r", {"text": "G = Q′", "tone": "success"})))
+    return spec("Flattening G = (P⊕Q⊕1)⊕(Q⊕R)⊕(R⊕P⊕0)⊕Q by counting copies", (W, 300), (NW, 290),
+                "The bracket-free term list of G, the copy counts per symbol, and the surviving terms.", els, st)
+
+
+@scene
+def defined_operator():
+    V = ["x", "y"]
+    star = bl.tt("x \\oplus y \\oplus 1", V)  # x*0 = x′, x*1 = x  ⇒  column 1001
+    assert star == (1, 0, 0, 1) == bl.tt("x \\odot y", V)
+    gallery = [("XOR", "0110"), ("XNOR", "1001"), ("NAND", "1110"), ("x→y", "1101")]
+    head = ["x", "y", "x*y"]
+    blank = [head] + [[str(r["x"]), str(r["y"]), " "] for r in bl.rows(V)]
+    ghead = ["operator", "column"]
+    gblank = [ghead] + [[nm, "····"] for nm, _ in gallery]
+    W, NW = 640, 360
+    els = [*heads("A defined operator is an old friend in disguise", "Identify the operator", W),
+           text("gl", 8, 56, "x*0 = x′,  x*1 = x", {"x": 8, "y": 50, "size": 13}, size=15, weight="bold"),
+           tbl("t", 8, 80, 64, 30, blank, {"x": 4, "y": 74, "cellW": 58, "cellH": 26}),
+           text("gr", 250, 56, "the 16 functions, four of them:", {"x": 196, "y": 50, "size": 12}, size=14),
+           tbl("g", 250, 80, 100, 30, gblank, {"x": 196, "y": 74, "cellW": 92, "cellH": 26}),
+           text("r", W / 2, 240, "", {"x": NW / 2, "y": 236, "size": 14}, anchor="middle", size=15, weight="bold")]
+    st, cur, gcur = [], [r[:] for r in blank], [r[:] for r in gblank]
+    for i, r in enumerate(bl.rows(V)):
+        cur[i + 1][2] = str(star[i])
+        st.append(step(f"Row xy = {r['x']}{r['y']}: x*y = {star[i]}. "
+                       + ("x*0 = x′ gives the rows with y = 0." if r["y"] == 0 else "x*1 = x gives the rows with y = 1."),
+                       ("t", {"rows": [rr[:] for rr in cur], "highlight": [[i + 1, 2]]})))
+    colstr = "".join(map(str, star))
+    for k, (nm, col) in enumerate(gallery):
+        gcur[k + 1][1] = col
+        st.append(step(f"The column of x*y is {colstr} (rows 00, 01, 10, 11). Comparing with the gallery: "
+                       + (f"it matches {nm}." if col == colstr else f"{nm} is {col}, not it."),
+                       ("g", {"rows": [rr[:] for rr in gcur], "highlight": [[k + 1, 1]] if col == colstr else []})))
+    st.append(step("x*y is XNOR. Its laws now apply: commutative, associative, x*x = 1, 1*y = y — so (A*B)*B = A*(B*B) = A*1 = A.",
+                   ("g", {"highlight": [[2, 1]]}), ("r", {"text": "x*y = x ⊙ y (XNOR)", "tone": "success"})))
+    return spec("Identifying a defined operator from its truth-table column", (W, 270), (NW, 300),
+                "An operator * defined by x*0 = x′ and x*1 = x, its four outputs, and a small gallery of named 2-input functions.", els, st)
 
 
 # ── Lesson 4: canonical forms ───────────────────────────────────────────────
@@ -1237,6 +1354,73 @@ def xor_delay_timing():
     ]
     return spec("Timing diagram of two XOR edge-detector stages", (W, 345), (NW, 345),
                 "A circuit of two stages: P = A ⊕ A delayed by 1, then B = P ⊕ P delayed by 3. XOR gates and wires have no delay.", els, st)
+
+
+@scene
+def simplify_steps():
+    """Animate the GATE-2004-style simplification x'y' + xy + x'y → x' + y."""
+    XY = ["x", "y"]
+    chain = ["x'y' + xy + x'y", "x'y' + x'y + xy", "x'(y' + y) + xy", "x' + xy", "x' + y"]
+    for a, b in zip(chain, chain[1:]):
+        assert bl.equal(a, b, XY), (a, b)
+    assert bl.tt(chain[0], XY) == bl.tt("x' + y", XY)
+    W, NW = 640, 360
+    els = [*heads("Simplifying x′y′ + xy + x′y step by step", "Simplify x′y′+xy+x′y", W),
+           text("cap", W / 2, 58, "", {"x": NW / 2, "y": 56, "size": 14}, anchor="middle", size=15, tone="accent")]
+    ys = [100, 160, 220, 280, 340]
+    nys = [92, 146, 200, 254, 308]
+    for k, e in enumerate(chain):
+        els.append(text(f"s{k}", 60, ys[k], e, {"x": 40, "y": nys[k], "size": 15}, size=17, mono=True,
+                        tone="muted" if k else "ink"))
+        if k:
+            els.append(line(f"a{k}", [[W / 2, ys[k - 1] + 16], [W / 2, ys[k] - 16]], {"points": [[NW / 2, nys[k - 1] + 14], [NW / 2, nys[k] - 14]]},
+                            tone="muted", hidden=True))
+    els.append(text("verdict", W / 2, 392, "", {"x": NW / 2, "y": 352, "size": 14}, anchor="middle", size=15, weight="bold"))
+    why = ["start", "commutativity: reorder the terms", "factor x′ out of the first two terms (distributivity)",
+           "y′ + y = 1 (complement), so x′·1 = x′ (identity)", "redundant literal: x′ + xy = x′ + y"]
+    st = [step(f"Start: {chain[0]}. No single law applies yet — look for a pair of terms sharing a literal.", ("s0", {"tone": "accent"}), ("cap", {"text": why[0]}))]
+    for k in range(1, len(chain)):
+        st.append(step(f"Step {k}: {chain[k - 1]} → {chain[k]} — {why[k]}.",
+                       (f"a{k}", {"hidden": False}), (f"s{k - 1}", {"tone": "muted"}), (f"s{k}", {"tone": "accent"}),
+                       ("cap", {"text": why[k]})))
+    st.append(step("x′ + y is the simplest sum of products: a truth table over all 4 rows confirms every step was an identity.",
+                   *[(f"s{k}", {"tone": "success" if k == len(chain) - 1 else "muted"}) for k in range(len(chain))],
+                   ("verdict", {"text": "x′y′ + xy + x′y = x′ + y  ✓ (all 4 rows agree)", "tone": "success"})))
+    return spec("Simplifying an expression with the laws, one step at a time", (W, 420), (NW, 384),
+                "The expression x′y′ + xy + x′y will be rewritten step by step down to x′ + y, each step naming the law used.", els, st)
+
+
+@scene
+def truth_fill():
+    """Perfect induction: fill the truth table of (x + y)′ and x′y′ row by row."""
+    XY = ["x", "y"]
+    lhs, rhs = "(x + y)'", "x'y'"
+    assert bl.tt(lhs, XY) == bl.tt(rhs, XY) == bl.complement_tt(bl.tt("x + y", XY))
+    W, NW = 640, 360
+    heads_ = ["x", "y", "x + y", "(x + y)′", "x′", "y′", "x′y′"]
+    body = []
+    for r in bl.rows(XY):
+        s = bl.ev(bl.parse("x + y"), r)
+        body.append([str(r["x"]), str(r["y"]), str(s), str(1 - s), str(1 - r["x"]), str(1 - r["y"]), str((1 - r["x"]) & (1 - r["y"]))])
+    ncol = len(heads_)
+    cw, ncw, ch, nch = 82, 44, 30, 26
+    x0, nx0 = (W - ncol * cw) / 2, (NW - ncol * ncw) / 2
+    y0, ny0 = 90, 84
+    els = [*heads("Proving De Morgan by perfect induction: (x + y)′ = x′y′", "Prove (x+y)′ = x′y′", W)]
+    els.append(tbl("t", x0, y0, cw, ch, [heads_] + [[" "] * ncol for _ in body], {"x": nx0, "y": ny0, "cellW": ncw, "cellH": nch}))
+    els.append(text("verdict", W / 2, y0 + (1 + len(body)) * ch + 34, "", {"x": NW / 2, "y": ny0 + (1 + len(body)) * nch + 30, "size": 14},
+                    anchor="middle", size=15, weight="bold"))
+    st = [step("List all 2^2 = 4 rows of the variables x, y — a complete enumeration, no row can be missed.")]
+    for i, r in enumerate(body):
+        cols = [2, 3] if i == 0 else None
+        st.append(step(f"Row {i}: x = {r[0]}, y = {r[1]} → x + y = {r[2]}, (x + y)′ = {r[3]}; x′ = {r[4]}, y′ = {r[5]}, x′y′ = {r[6]}.",
+                       ("t", {"rows": [heads_] + body[: i + 1] + [[" "] * ncol for _ in body[i + 1:]],
+                               "highlight": [[i + 1, 3], [i + 1, 6]]})))
+    st.append(step("The columns (x + y)′ and x′y′ agree on every one of the 4 rows. With only 4 possible rows, that IS the proof: (x + y)′ = x′y′.",
+                   ("t", {"rows": [heads_] + body, "highlight": [[i + 1, 3] for i in range(4)] + [[i + 1, 6] for i in range(4)], }),
+                   ("verdict", {"text": "(x + y)′ = x′y′ on all 4 rows ✓", "tone": "success"})))
+    return spec("Perfect induction: the truth table of (x + y)′ = x′y′ filled row by row", (W, y0 + (1 + len(body)) * ch + 60), (NW, ny0 + (1 + len(body)) * nch + 56),
+                "An empty 4-row truth table for x, y with columns for x + y, its complement, x′, y′ and x′y′; the rows will be filled one by one.", els, st)
 
 
 def build_all():

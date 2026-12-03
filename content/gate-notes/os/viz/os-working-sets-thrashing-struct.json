@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Program structure in code: the same array, two loops, two fault counts",
  "width": 640,
- "height": 362,
+ "height": 360,
  "narrow": {
   "width": 340,
-  "height": 372,
+  "height": 360,
   "below": 560
  },
  "intro": "A[8][8] row-major, 6 frames. Run the row-major loop (8 faults), then the column-major loop (64 faults).",
@@ -14,85 +14,277 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "same array, two loops — watch the fault counters",
-   "size": 12,
+   "y": 30,
+   "text": "same array, two loops",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "code",
-   "type": "code",
+   "id": "n0",
+   "type": "text",
    "x": 20,
-   "y": 70,
-   "w": 600,
-   "lineH": 24,
-   "lines": [
-    "for (i = 0; i < 8; i++)  // row",
-    "  for (j = 0; j < 8; j++)",
-    "    A[i][j] *= 10;",
-    "",
-    "for (i = 0; i < 8; i++)  // col",
-    "  for (j = 0; j < 8; j++)",
-    "    A[j][i] *= 10;"
-   ],
-   "numbers": true,
+   "y": 62,
+   "text": "1",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
    "narrow": {
-    "x": 10,
-    "w": 320
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c0",
+   "type": "text",
+   "x": 46,
+   "y": 62,
+   "text": "for (i=0;i<8;i++)  // row",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 20,
+   "y": 88,
+   "text": "2",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "c1",
    "type": "text",
-   "x": 20,
-   "y": 252,
-   "text": "",
-   "size": 12,
+   "x": 46,
+   "y": 88,
+   "text": "  for (j=0;j<8;j++)",
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 262,
-    "size": 11
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 20,
+   "y": 114,
+   "text": "3",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "c2",
    "type": "text",
-   "x": 20,
-   "y": 278,
-   "text": "",
-   "size": 12,
+   "x": 46,
+   "y": 114,
+   "text": "    A[i][j] *= 10;",
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 288,
-    "size": 11
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 20,
+   "y": 140,
+   "text": "4",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c3",
+   "type": "text",
+   "x": 46,
+   "y": 140,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n4",
+   "type": "text",
+   "x": 20,
+   "y": 166,
+   "text": "5",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c4",
+   "type": "text",
+   "x": 46,
+   "y": 166,
+   "text": "for (i=0;i<8;i++)  // col",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n5",
+   "type": "text",
+   "x": 20,
+   "y": 192,
+   "text": "6",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c5",
+   "type": "text",
+   "x": 46,
+   "y": 192,
+   "text": "  for (j=0;j<8;j++)",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "n6",
+   "type": "text",
+   "x": 20,
+   "y": 218,
+   "text": "7",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "c6",
+   "type": "text",
+   "x": 46,
+   "y": 218,
+   "text": "    A[j][i] *= 10;",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "k1",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "k2",
+   "type": "text",
+   "x": 20,
+   "y": 296,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 322,
+   "x": 20,
+   "y": 330,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 332,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -103,22 +295,58 @@
     {
      "id": "note",
      "set": {
-      "text": "same work, different order — the order decides the faults"
+      "text": "same work, different order"
      }
     }
    ]
   },
   {
-   "caption": "Loop 1 starts (row-major): the outer loop fixes row i, the inner walks j. Line 1 highlighted.",
+   "caption": "Loop 1 starts (row-major): the outer loop fixes row i, the inner walks j.",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 0
+      "tone": "accent"
      }
     },
     {
      "id": "c1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "k1",
      "set": {
       "text": "row loop running..."
      }
@@ -126,7 +354,7 @@
     {
      "id": "note",
      "set": {
-      "text": "loop 1: for i: for j: A[i][j]"
+      "text": "loop 1: A[i][j], j inner"
      }
     }
    ]
@@ -135,13 +363,49 @@
    "caption": "A[i][j] with j inner walks memory in order: A[0][0..7] are all on page 0, then A[1][0..7] on page 1, etc. Each page is reused 8 times while resident — locality in the code itself.",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 2
+      "tone": "muted"
      }
     },
     {
      "id": "c1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "k1",
      "set": {
       "text": "row loop: 8 faults",
       "tone": "success"
@@ -150,7 +414,7 @@
     {
      "id": "note",
      "set": {
-      "text": "row-major loop: 8 faults (1 per page)"
+      "text": "row-major: 8 faults"
      }
     }
    ]
@@ -159,7 +423,7 @@
    "caption": "Loop 1 finishes: 8 faults for 64 multiplications.",
    "patches": [
     {
-     "id": "c1",
+     "id": "k1",
      "set": {
       "text": "row loop done: 8 faults",
       "tone": "success",
@@ -169,16 +433,52 @@
    ]
   },
   {
-   "caption": "Loop 2 starts (column-major): outer fixes column i, inner walks j over A[j][i]. Line 5 highlighted.",
+   "caption": "Loop 2 starts (column-major): outer fixes column i, inner walks j over A[j][i].",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 4
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted"
      }
     },
     {
      "id": "c2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "k2",
      "set": {
       "text": "col loop running..."
      }
@@ -186,7 +486,7 @@
     {
      "id": "note",
      "set": {
-      "text": "loop 2: for i: for j: A[j][i]"
+      "text": "loop 2: A[j][i], stride 8"
      }
     }
    ]
@@ -195,13 +495,49 @@
    "caption": "A[j][i] jumps 8 elements (= one page) per step: the page sequence is 0,1,2,…,7,0,1,… — and with 6 frames, by the time page 0 comes back it has been evicted. Every access faults.",
    "patches": [
     {
-     "id": "code",
+     "id": "c0",
      "set": {
-      "current": 6
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted"
      }
     },
     {
      "id": "c2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "k2",
      "set": {
       "text": "col loop: 64 faults",
       "tone": "danger"
@@ -210,7 +546,7 @@
     {
      "id": "note",
      "set": {
-      "text": "col-major loop: 64 faults — stride = 1 page"
+      "text": "col-major: 64 faults"
      }
     }
    ]
@@ -219,7 +555,7 @@
    "caption": "Loop 2 finishes: 64 faults for the SAME 64 multiplications — 8x worse.",
    "patches": [
     {
-     "id": "c2",
+     "id": "k2",
      "set": {
       "text": "col loop done: 64 faults",
       "tone": "danger",
@@ -234,7 +570,7 @@
     {
      "id": "note",
      "set": {
-      "text": "8 vs 64: traverse in storage order",
+      "text": "8 vs 64: use storage order",
       "weight": "bold",
       "tone": "success"
      }

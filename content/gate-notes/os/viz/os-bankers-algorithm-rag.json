@@ -2,142 +2,149 @@
  "version": 1,
  "title": "GATE 1994's RAG: not deadlocked, safe sequence p2 → p0 → p1 → p3",
  "width": 640,
- "height": 390,
+ "height": 440,
  "narrow": {
   "width": 340,
-  "height": 404,
+  "height": 460,
   "below": 560
  },
- "intro": "Resources T1, T2, T3 with 2, 3, 2 instances. Assignment edges (resource → process) show who holds an instance; claim edges (process → resource) show who is waiting. Free instances right now: T1 0, T2 0, T3 1.",
+ "intro": "Resources T1, T2, T3 with 2, 3, 2 instances (shown in brackets). Assignment edges (resource → process) show who holds an instance; claim edges (process → resource) show who is waiting. Free instances right now: T1 0, T2 0, T3 1.",
  "elements": [
   {
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "GATE 1994: the resource-allocation graph, reduced",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 52,
+   "y": 56,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "size": 12
+    "size": 14
    }
   },
   {
    "id": "r_T1",
    "type": "box",
    "x": 20.0,
-   "y": 76,
-   "w": 92,
-   "h": 44,
-   "label": "T1: 2 inst.",
+   "y": 80,
+   "w": 150,
+   "h": 46,
+   "label": "T1 (2)",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14.0,
-    "w": 100
+    "w": 100,
+    "size": 15
    }
   },
   {
    "id": "r_T2",
    "type": "box",
-   "x": 274.0,
-   "y": 76,
-   "w": 92,
-   "h": 44,
-   "label": "T2: 3 inst.",
+   "x": 245.0,
+   "y": 80,
+   "w": 150,
+   "h": 46,
+   "label": "T2 (3)",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 120.0,
-    "w": 100
+    "w": 100,
+    "size": 15
    }
   },
   {
    "id": "r_T3",
    "type": "box",
-   "x": 528.0,
-   "y": 76,
-   "w": 92,
-   "h": 44,
-   "label": "T3: 2 inst.",
+   "x": 470.0,
+   "y": 80,
+   "w": 150,
+   "h": 46,
+   "label": "T3 (2)",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 226.0,
-    "w": 100
+    "w": 100,
+    "size": 15
    }
   },
   {
    "id": "p_p0",
    "type": "circle",
    "cx": 50.0,
-   "cy": 250,
-   "r": 17,
+   "cy": 280,
+   "r": 20,
    "label": "p0",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 44.0,
-    "cy": 264
+    "cy": 300,
+    "size": 15
    }
   },
   {
    "id": "p_p1",
    "type": "circle",
    "cx": 230.0,
-   "cy": 250,
-   "r": 17,
+   "cy": 280,
+   "r": 20,
    "label": "p1",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 128.0,
-    "cy": 264
+    "cy": 300,
+    "size": 15
    }
   },
   {
    "id": "p_p2",
    "type": "circle",
    "cx": 410.0,
-   "cy": 250,
-   "r": 17,
+   "cy": 280,
+   "r": 20,
    "label": "p2",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 212.0,
-    "cy": 264
+    "cy": 300,
+    "size": 15
    }
   },
   {
    "id": "p_p3",
    "type": "circle",
    "cx": 590.0,
-   "cy": 250,
-   "r": 17,
+   "cy": 280,
+   "r": 20,
    "label": "p3",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 296.0,
-    "cy": 264
+    "cy": 300,
+    "size": 15
    }
   },
   {
@@ -258,31 +265,33 @@
    "id": "free",
    "type": "box",
    "x": 20,
-   "y": 294,
-   "w": 220,
-   "h": 34,
+   "y": 330,
+   "w": 250,
+   "h": 40,
    "label": "free: T1 0, T2 0, T3 1",
    "tone": "info",
    "fill": "info",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 308,
-    "w": 200
+    "y": 350,
+    "w": 220,
+    "size": 15
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 350,
+   "y": 396,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 364
+    "y": 416,
+    "size": 14
    }
   }
  ],
@@ -377,7 +386,7 @@
     {
      "id": "status",
      "set": {
-      "text": "claims in; p2 is NOT blocked (T3 has 1 free)",
+      "text": "claims in; p2 NOT blocked (T3 free)",
       "tone": "accent"
      }
     }
@@ -389,7 +398,7 @@
     {
      "id": "status",
      "set": {
-      "text": "reduce: run whoever's claims fit the free instances",
+      "text": "reduce: run whoever's claims fit",
       "tone": "info"
      }
     }
@@ -496,12 +505,12 @@
    ]
   },
   {
-   "caption": "All four processes can finish in the order p2 → p0 → p1 → p3 (GATE Overflow's P2 → P0 → P1 → P3). The graph has cycles, but with multiple instances a cycle is not proof of deadlock — the reduction above is the proof: the system is NOT deadlocked, and the sequence is a safe sequence.",
+   "caption": "All four processes can finish in the order p2 → p0 → p1 → p3. The graph has cycles, but with multiple instances a cycle is not proof of deadlock — the reduction above is the proof: the system is NOT deadlocked, and the sequence is a safe sequence.",
    "patches": [
     {
      "id": "status",
      "set": {
-      "text": "NOT deadlocked — safe sequence p2→p0→p1→p3",
+      "text": "NOT deadlocked — safe seq p2→p0→p1→p3",
       "tone": "success"
      }
     },

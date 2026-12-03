@@ -11,6 +11,17 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import oslib_c3_02 as L  # noqa: E402
 from _vizkit import responsive, num  # noqa: E402
 
+# Canvas widths: the lesson reader gives a scene ~487 px, and viz-audit.mjs
+# renders the wide canvas into a 487 px box, so the wide canvas must stay at
+# or under that for engine-internal 12-13 px labels to render >= 12 px on
+# screen.  Text we draw ourselves is >= 15 units (labels 15-16, titles 16+).
+WIDE, NARROW = 430, 340
+
+
+def R(build):
+    return responsive(build, wide=WIDE, narrow=NARROW)
+
+
 P0L = ["flag0 = true", "turn = 1", "while f1 & t=1", "  critical", "flag0 = false", "remainder"]
 P1L = ["flag1 = true", "turn = 0", "while f0 & t=0", "  critical", "flag1 = false", "remainder"]
 
@@ -34,12 +45,12 @@ def ev_scene(name, title, intro, lines, events, varboxes, h=430, status0=""):
         wide = W > 400
         pad = 16 if wide else 8
         cw = (W - 3 * pad) / 2
-        lh = 19 if wide else 16
-        fs = 12 if wide else 10
+        lh = 21 if wide else 18
+        fs = 15 if wide else 11
         n = max(len(lines0), len(lines1))
         code_h = n * lh + 16
         vy = 30 + code_h + 14 if wide else 26 + code_h + 12
-        vw = 132 if wide else (W - 3 * pad) / 2
+        vw = 120 if wide else (W - 3 * pad) / 2
         vh = 44
         vpos = []
         for i in range(len(varboxes)):
@@ -48,7 +59,7 @@ def ev_scene(name, title, intro, lines, events, varboxes, h=430, status0=""):
             else:
                 vpos.append((pad + (i % 2) * (vw + pad), vy + (i // 2) * (vh + 10)))
         csy = (vy + vh + 12) if wide else (vy + 2 * (vh + 10) + 10)
-        cs_w = 132 if wide else (W - 3 * pad) / 2
+        cs_w = vw
         els = [
             {"id": "c0", "type": "code", "x": pad, "y": 30 if wide else 26, "w": cw, "lineH": lh,
              "lines": lines0, "current": 0, "size": fs, "marks": [i for i, l in enumerate(lines0) if "critical" in l]},
@@ -57,13 +68,13 @@ def ev_scene(name, title, intro, lines, events, varboxes, h=430, status0=""):
         ]
         for bid, (bx, by) in zip(varboxes, vpos):
             els.append({"id": bid, "type": "box", "x": bx, "y": by, "w": vw, "h": vh,
-                        "label": bid, "mono": True, "size": 13 if wide else 12})
-        els.append({"id": "cs0", "type": "box", "x": vpos[0][0], "y": csy, "w": cs_w, "h": 34,
-                    "label": "P0: outside", "size": 12 if wide else 11, "tone": "muted"})
-        els.append({"id": "cs1", "type": "box", "x": vpos[0][0] + cs_w + pad, "y": csy, "w": cs_w, "h": 34,
-                    "label": "P1: outside", "size": 12 if wide else 11, "tone": "muted"})
-        els.append({"id": "status", "type": "text", "x": W / 2, "y": csy + 62 if wide else csy + 58,
-                    "text": status0, "anchor": "middle", "size": 13 if wide else 11, "weight": "bold", "tone": "accent"})
+                        "label": bid, "mono": True, "size": 15 if wide else 12})
+        els.append({"id": "cs0", "type": "box", "x": vpos[0][0], "y": csy, "w": cs_w, "h": 36,
+                    "label": "P0: outside", "size": 15 if wide else 12, "tone": "muted"})
+        els.append({"id": "cs1", "type": "box", "x": vpos[0][0] + cs_w + pad, "y": csy, "w": cs_w, "h": 36,
+                    "label": "P1: outside", "size": 15 if wide else 12, "tone": "muted"})
+        els.append({"id": "status", "type": "text", "x": W / 2, "y": csy + 64 if wide else csy + 58,
+                    "text": status0, "anchor": "middle", "size": 15 if wide else 12, "weight": "bold", "tone": "accent"})
         steps = []
         for e in events:
             patches = [
@@ -83,7 +94,7 @@ def ev_scene(name, title, intro, lines, events, varboxes, h=430, status0=""):
         return {"title": title, "height": h if wide else h + 60, "intro": intro,
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return R(build)
 
 
 def run_order(progs, st0, order, cs_pc):
@@ -149,27 +160,32 @@ def peterson_proof():
     seen, trans = L.reachable(progs, L.initial(2, 0), [3, 3], [5, 5])
     assert not L.violates_me(seen, 2, [3, 3])
     lines = [
-        ("1. Assume both P0 and P1 are in the CS at once.", "assumption", "danger"),
-        ("2. Both passed their guard: flag[other] true,", "guards", "ink"),
-        ("   turn was the OTHER process at each check.", "guards", "ink"),
-        ("3. flag[i]=true is written BEFORE the guard;", "order of writes", "ink"),
-        ("   turn=j is written AFTER flag[i]=true.", "order of writes", "ink"),
+        ("1. Assume both P0 and P1 are in the CS.", "assumption", "danger"),
+        ("2. Both passed their guard, so at each", "guards", "ink"),
+        ("   check: flag[other] true AND turn was", "guards", "ink"),
+        ("   the OTHER process.", "guards", "ink"),
+        ("3. flag[i]=true is written BEFORE the", "order of writes", "ink"),
+        ("   guard; turn=j is written after it.", "order of writes", "ink"),
         ("4. Let P1 write turn LAST: turn stays 0.", "last write", "warning"),
         ("5. P0's guard ran after that: turn==0, so", "P0 passes", "accent"),
-        ("   'flag1 and turn==1' was false: P0 passes.", "P0 passes", "accent"),
-        ("6. P1's guard ran after its OWN write: turn==0,", "P1 spins", "danger"),
-        ("   so 'flag0 and turn==0' is TRUE: P1 spins.", "contradiction", "danger"),
-        ("7. Both in the CS is impossible. Symmetric if", "proved", "success"),
-        ("   P0 wrote last. Machine-checked: all " + str(len(seen)) + " states, none with both inside.", "proved", "success"),
+        ("   'flag1 and turn==1' was false:", "P0 passes", "accent"),
+        ("   P0 passes the guard.", "P0 passes", "accent"),
+        ("6. P1's guard ran after its OWN write:", "P1 spins", "danger"),
+        ("   turn==0, so 'flag0 and turn==0' is", "contradiction", "danger"),
+        ("   TRUE: P1 spins. Contradiction!", "contradiction", "danger"),
+        ("7. Not both can be inside. Symmetric if", "proved", "success"),
+        ("   P0 wrote last.", "proved", "success"),
+        ("8. Machine-checked: all " + str(len(seen)) + " reachable", "proved", "success"),
+        ("   states; none has both inside.", "proved", "success"),
     ]
 
     def build(W):
         wide = W > 400
-        els = [{"id": "tag", "type": "text", "x": W / 2, "y": 36, "text": "", "anchor": "middle",
-                "size": 15 if wide else 12, "weight": "bold"}]
+        els = [{"id": "tag", "type": "text", "x": W / 2, "y": 38, "text": "", "anchor": "middle",
+                "size": 16 if wide else 13, "weight": "bold"}]
         for i, (txt, _tag, _tone) in enumerate(lines):
-            els.append({"id": f"l{i}", "type": "text", "x": 20 if wide else 10, "y": 66 + i * 26,
-                        "text": txt, "size": 13 if wide else 10, "tone": "muted"})
+            els.append({"id": f"l{i}", "type": "text", "x": 20 if wide else 10, "y": 72 + i * 28,
+                        "text": txt, "size": 15 if wide else 12, "tone": "muted"})
         steps = []
         for i, (txt, tag, tone) in enumerate(lines):
             steps.append({"caption": txt, "patches": [
@@ -177,9 +193,9 @@ def peterson_proof():
                 {"id": f"l{i}", "set": {"tone": tone}},
             ] + ([{"id": f"l{j}", "set": {"tone": "success"}} for j in range(i) if j not in (i,)] )})
         return {"title": "Why Peterson's algorithm guarantees mutual exclusion",
-                "height": 66 + len(lines) * 26 + 30, "intro": "", "elements": els, "steps": steps}
+                "height": 72 + len(lines) * 28 + 30, "intro": "", "elements": els, "steps": steps}
 
-    spec = responsive(build)
+    spec = R(build)
     spec["intro"] = ("Assume, for contradiction, that both processes are inside the critical section at once. "
                      "Each line derives one fact; lines 5–6 contradict each other. The claim is also machine-checked "
                      "in oslib_c3_02.py by enumerating every reachable state of the algorithm.")
@@ -291,21 +307,21 @@ def alternation():
              ["while turn!=1", "  critical", "turn = 0", "remainder"])
     events = [
         {"p": 1, "pcs": (3, 0), "cs": [], "caption": "turn = 0. P0 is in its remainder section — it does not want the CS right now. P1 arrives at its entry and wants in.",
-         "status": "P1 wants in", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: not competing", "muted")}},
+         "status": "P1 wants in", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: idle", "muted")}},
         {"p": 1, "pcs": (3, 0), "cs": [], "caption": "P1 checks its guard: while (turn != 1) — turn is 0, so P1 spins.",
-         "status": "P1 spins", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: not competing", "muted")}},
+         "status": "P1 spins", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: idle", "muted")}},
         {"p": 1, "pcs": (3, 0), "cs": [], "caption": "P1 re-checks its guard once more: turn is still 0. The guard only clears when turn becomes 1.",
-         "status": "P1 spins again", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: not competing", "muted")}},
+         "status": "P1 spins again", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: idle", "muted")}},
         {"p": 1, "pcs": (3, 0), "cs": [], "caption": "P1 re-checks: turn is still 0 — still spinning. Only P0's exit statement (turn = 1) could free it.",
-         "status": "P1 spins again", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: not competing", "muted")}},
+         "status": "P1 spins again", "vars": {"b_t": _b("turn = 0", "warning", "warning"), "b_w": _b("P0: idle", "muted")}},
         {"p": 1, "pcs": (3, 0), "cs": [], "caption": "P1 spins forever: P0 is not competing and never runs its exit. Progress is violated — this is GATE 2016-2's construct (key: violates progress).",
-         "status": "P1 stuck forever", "vars": {"b_t": _b("turn = 0", "danger", "danger"), "b_w": _b("P0: not competing", "muted")}},
+         "status": "P1 stuck forever", "vars": {"b_t": _b("turn = 0", "danger", "danger"), "b_w": _b("P0: idle", "muted")}},
         {"p": 0, "pcs": (0, 0), "cs": [], "caption": "If P0 later wants in, it passes at once (turn == 0) and enters — mutual exclusion holds.",
-         "status": "P0 can enter", "vars": {"b_t": _b("turn = 0", "success", "success"), "b_w": _b("P0: competing", "ink")}},
+         "status": "P0 can enter", "vars": {"b_t": _b("turn = 0", "success", "success"), "b_w": _b("P0: wants in", "ink")}},
         {"p": 0, "pcs": (1, 0), "cs": [0], "caption": "P0 is in the CS. P1 still waits: after P0 exits it will set turn = 1, and only then can P1 go — strict alternation.",
-         "status": "P0 in CS", "vars": {"b_t": _b("turn = 0", "ink"), "b_w": _b("P1 waiting", "warning", "warning")}},
+         "status": "P0 in CS", "vars": {"b_t": _b("turn = 0", "ink"), "b_w": _b("P1: waits", "warning", "warning")}},
         {"p": 0, "pcs": (2, 0), "cs": [], "caption": "P0 exits and sets turn = 1 — now P1 may enter. The lock works, but only in strict alternation: ME holds, progress fails (option C of GATE 2016-2).",
-         "status": "ME holds, progress fails", "vars": {"b_t": _b("turn = 1", "success", "success"), "b_w": _b("P1 can go now", "success", "success")}},
+         "status": "ME holds, progress fails", "vars": {"b_t": _b("turn = 1", "success", "success"), "b_w": _b("P1: can go", "success", "success")}},
     ]
     return ev_scene("os-peterson-and-locks-alt", "Strict alternation: progress fails",
                     "The turn variable alone: each process waits while it is not its turn. With turn = 0 and P0 not competing, P1 can never enter — the strict-alternation lock violates progress.",
@@ -493,17 +509,17 @@ def ticket_lock():
     def build(W):
         wide = W > 400
         pad = 16 if wide else 8
-        bw = 190 if wide else (W - 3 * pad) / 2
+        bw = (W - 3 * pad) / 2
         els = [
-            {"id": "b_next", "type": "box", "x": pad, "y": 40, "w": bw, "h": 46, "label": "next", "mono": True, "size": 13},
-            {"id": "b_now", "type": "box", "x": pad + bw + pad, "y": 40, "w": bw, "h": 46, "label": "now_serving", "mono": True, "size": 13},
-            {"id": "b_t", "type": "box", "x": pad, "y": 100, "w": W - 2 * pad, "h": 40, "label": "ticket", "mono": True, "size": 13},
+            {"id": "b_next", "type": "box", "x": pad, "y": 40, "w": bw, "h": 50, "label": "next", "mono": True, "size": 15},
+            {"id": "b_now", "type": "box", "x": pad + bw + pad, "y": 40, "w": bw, "h": 50, "label": "now_serving", "mono": True, "size": 15},
+            {"id": "b_t", "type": "box", "x": pad, "y": 106, "w": W - 2 * pad, "h": 44, "label": "ticket", "mono": True, "size": 15},
         ]
         cw = (W - 2 * pad - 2 * (10 if wide else 8)) / 3
         for i, p in enumerate(procs):
             els.append({"id": f"cs{i}", "type": "box", "x": pad + i * (cw + (10 if wide else 8)),
-                        "y": 160, "w": cw, "h": 36, "label": f"{p}: outside", "size": 12, "tone": "muted"})
-        els.append({"id": "status", "type": "text", "x": W / 2, "y": 226, "text": "", "anchor": "middle", "size": 13, "weight": "bold", "tone": "accent"})
+                        "y": 172, "w": cw, "h": 40, "label": f"{p}: outside", "size": 15 if wide else 12, "tone": "muted"})
+        els.append({"id": "status", "type": "text", "x": W / 2, "y": 246, "text": "", "anchor": "middle", "size": 15 if wide else 12, "weight": "bold", "tone": "accent"})
         steps = []
         for e in events:
             patches = [{"id": bid, "set": {"label": v[0], "tone": v[1], "fill": v[2]}} for bid, v in e["vars"].items()]
@@ -514,9 +530,9 @@ def ticket_lock():
                     patches.append({"id": f"cs{i}", "set": {"label": f"{procs[i]}: outside", "tone": "muted", "fill": "none"}})
             patches.append({"id": "status", "set": {"text": e["status"]}})
             steps.append({"caption": e["caption"], "patches": patches})
-        return {"title": "The ticket lock: bounded waiting via fetch-and-add", "height": 300 if wide else 340,
+        return {"title": "The ticket lock: bounded waiting via fetch-and-add", "height": 310 if wide else 380,
                 "intro": "", "elements": els, "steps": steps}
-    spec = responsive(build)
+    spec = R(build)
     spec["intro"] = ("Three processes share next_ticket and now_serving (both 0). To acquire: my = Fetch_And_Add(&next_ticket, 1), then spin while now_serving != my. "
                      "To release: Fetch_And_Add(&now_serving, 1). Tickets are served in the order they were taken, so waiting is bounded — first come, first served.")
     return spec
@@ -546,7 +562,7 @@ def busy_wait():
              "bars": [{"from": 0, "to": units, "label": "P1", "tone": "danger", "fill": "danger"},
                       {"from": units, "to": units + 1, "label": "P0", "tone": "accent", "fill": "accent"}],
              "cursor": 0, "label": "CPU"},
-            {"id": "know", "type": "text", "x": W / 2, "y": 292, "text": "", "anchor": "middle", "size": 13 if wide else 11, "weight": "bold"},
+            {"id": "know", "type": "text", "x": W / 2, "y": 292, "text": "", "anchor": "middle", "size": 15 if wide else 12, "weight": "bold"},
         ]
         steps = []
         for e in events:
@@ -559,7 +575,7 @@ def busy_wait():
                                       "tone": "success" if t == units else "warning"}},
             ]})
         return {"title": "Busy waiting burns CPU", "height": 350 if wide else 370, "intro": "", "elements": els, "steps": steps}
-    spec = responsive(build)
+    spec = R(build)
     spec["intro"] = ("P1 holds a TAS spinlock for 10 time units. P0 wants in and calls TAS once per unit — every call returns 1 and costs a full unit of CPU. "
                      "Watch the spinning bars pile up, then P0 enter the instant P1 releases.")
     return spec
@@ -658,10 +674,10 @@ def mutex_lock():
     def build(W):
         wide = W > 400
         els = [
-            {"id": "c", "type": "code", "x": 16 if wide else 8, "y": 36, "w": W - 32 if wide else W - 16, "lineH": 20 if wide else 17,
-             "lines": lines, "current": 0, "size": 13 if wide else 11},
-            {"id": "status", "type": "text", "x": W / 2, "y": 170 if wide else 150, "text": "", "anchor": "middle", "size": 14 if wide else 12, "weight": "bold", "tone": "accent"},
-            {"id": "out", "type": "text", "x": W / 2, "y": 214 if wide else 192, "text": "", "anchor": "middle", "size": 15 if wide else 13, "mono": True},
+            {"id": "c", "type": "code", "x": 16 if wide else 8, "y": 36, "w": W - 32 if wide else W - 16, "lineH": 22 if wide else 18,
+             "lines": lines, "current": 0, "size": 15 if wide else 12},
+            {"id": "status", "type": "text", "x": W / 2, "y": 212 if wide else 176, "text": "", "anchor": "middle", "size": 16 if wide else 13, "weight": "bold", "tone": "accent"},
+            {"id": "out", "type": "text", "x": W / 2, "y": 254 if wide else 216, "text": "", "anchor": "middle", "size": 16 if wide else 13, "mono": True},
         ]
         steps = []
         for e in events:
@@ -670,8 +686,8 @@ def mutex_lock():
                 {"id": "status", "set": {"text": e["status"]}},
                 {"id": "out", "set": {"text": "counter=200000" if e["code"] == 6 else ""}},
             ]})
-        return {"title": "Mutex lock: block instead of spin", "height": 280 if wide else 300, "intro": "", "elements": els, "steps": steps}
-    spec = responsive(build)
+        return {"title": "Mutex lock: block instead of spin", "height": 300 if wide else 300, "intro": "", "elements": els, "steps": steps}
+    spec = R(build)
     spec["intro"] = ("The C program (compiled and run with gcc in the check): two threads, a shared counter, 100000 increments each, protected by a pthread mutex. "
                      "Follow the code lines; the last frame shows the real program output.")
     return spec
@@ -698,10 +714,10 @@ def priority_inversion():
         els = [
             {"id": "g", "type": "gantt", "x": pad, "y": 46, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": 9,
              "bars": [], "cursor": 0, "label": "CPU (one core)"},
-            {"id": "rq", "type": "queue", "x": pad, "y": 142, "cell": 52 if wide else 46, "items": [], "cap": 3, "label": "ready queue (H* = blocked, not ready)", "mono": True},
-            {"id": "blk", "type": "box", "x": pad, "y": 200, "w": (W - 2 * pad) / 2 - 6, "h": 40, "label": "H: blocked on lock", "tone": "danger", "fill": "danger", "size": 12},
-            {"id": "cs", "type": "box", "x": pad + (W - 2 * pad) / 2 + 6, "y": 200, "w": (W - 2 * pad) / 2 - 6, "h": 40, "label": "lock held by L", "tone": "warning", "fill": "warning", "size": 12},
-            {"id": "know", "type": "text", "x": W / 2, "y": 272, "text": "", "anchor": "middle", "size": 13 if wide else 11, "weight": "bold"},
+            {"id": "rq", "type": "queue", "x": pad, "y": 142, "cell": 52 if wide else 46, "items": [], "cap": 3, "label": "ready queue (H* = blocked)", "mono": True},
+            {"id": "blk", "type": "box", "x": pad, "y": 208, "w": (W - 2 * pad) / 2 - 6, "h": 46, "label": "H: blocked on lock", "tone": "danger", "fill": "danger", "size": 15 if wide else 12},
+            {"id": "cs", "type": "box", "x": pad + (W - 2 * pad) / 2 + 6, "y": 208, "w": (W - 2 * pad) / 2 - 6, "h": 46, "label": "lock held by L", "tone": "warning", "fill": "warning", "size": 15 if wide else 12},
+            {"id": "know", "type": "text", "x": W / 2, "y": 292, "text": "", "anchor": "middle", "size": 15 if wide else 12, "weight": "bold"},
         ]
         steps = []
         for t, cap, rq, know in events:
@@ -713,8 +729,8 @@ def priority_inversion():
                 {"id": "cs", "set": {"hidden": t >= 7}},
                 {"id": "know", "set": {"text": know}},
             ]})
-        return {"title": "Priority inversion", "height": 330 if wide else 350, "intro": "", "elements": els, "steps": steps}
-    spec = responsive(build)
+        return {"title": "Priority inversion", "height": 350 if wide else 380, "intro": "", "elements": els, "steps": steps}
+    spec = R(build)
     spec["intro"] = ("Three processes on one core: L (low) holds a lock, H (high) arrives and blocks on it, M (medium, lock-free) then runs ahead of H. "
                      "The Gantt chart shows who actually runs; H* in the queue is blocked, not ready.")
     return spec
@@ -837,10 +853,10 @@ def pyq_2012():
         pad = 16 if wide else 10
         bw = 200 if wide else (W - 3 * pad) / 2
         els = [
-            {"id": "b_l", "type": "box", "x": pad, "y": 50, "w": bw, "h": 50, "label": "L = 1", "mono": True, "size": 15},
-            {"id": "b_note", "type": "text", "x": pad + bw + pad, "y": 82, "text": "", "size": 13 if wide else 11},
-            {"id": "log", "type": "stack", "x": pad, "y": 130, "w": W - 2 * pad, "cellH": 24, "items": [], "cap": 8, "label": "event log"},
-            {"id": "know", "type": "text", "x": W / 2, "y": 366, "text": "", "anchor": "middle", "size": 13, "weight": "bold"},
+            {"id": "b_l", "type": "box", "x": pad, "y": 50, "w": bw, "h": 50, "label": "L = 1", "mono": True, "size": 16},
+            {"id": "b_note", "type": "text", "x": pad + bw + pad, "y": 84, "text": "", "size": 15 if wide else 12},
+            {"id": "log", "type": "stack", "x": pad, "y": 126, "w": W - 2 * pad, "cellH": 30, "items": [], "cap": 8, "label": "event log"},
+            {"id": "know", "type": "text", "x": W / 2, "y": 420, "text": "", "anchor": "middle", "size": 15 if wide else 12, "weight": "bold"},
         ]
         steps = []
         for i, e in enumerate(ev):
@@ -853,8 +869,8 @@ def pyq_2012():
                 {"id": "log", "set": {"items": [str(j + 1) + ". " + ev[j]["op"] for j in range(i + 1)]}},
                 {"id": "know", "set": {"text": stats[i], "tone": "danger" if danger else "ink"}},
             ]})
-        return {"title": "GATE 2012: the fetch-and-add lock fails", "height": 398 if wide else 428, "intro": "", "elements": els, "steps": steps}
-    spec = responsive(build)
+        return {"title": "GATE 2012: the fetch-and-add lock fails", "height": 456 if wide else 486, "intro": "", "elements": els, "steps": steps}
+    spec = R(build)
     spec["intro"] = ("AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } ReleaseLock(L){ L = 0; }. The waiter's loop body can land AFTER the holder's release, "
                      "leaving L non-zero while the lock is actually free — no one can ever acquire again. That is option B of GATE 2012.")
     return spec

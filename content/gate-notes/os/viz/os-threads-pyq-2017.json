@@ -2,7 +2,7 @@
  "version": 1,
  "title": "What all threads of a process share (GATE 2017 walkthrough)",
  "width": 640,
- "height": 470,
+ "height": 486,
  "narrow": {
   "width": 340,
   "height": 500,
@@ -15,7 +15,7 @@
    "type": "table",
    "x": 20,
    "y": 36,
-   "cellW": 250,
+   "cellW": 260,
    "cellH": 26,
    "rows": [
     [
@@ -23,11 +23,11 @@
      "shared?"
     ],
     [
-     "code (text) segment",
+     "code segment",
      ""
     ],
     [
-     "data segment (global variables)",
+     "globals (data)",
      ""
     ],
     [
@@ -35,19 +35,19 @@
      ""
     ],
     [
-     "open files (file-descriptor table)",
+     "open files",
      ""
     ],
     [
-     "address space / page table",
+     "address space",
      ""
     ],
     [
-     "process id and signal handlers",
+     "pid, handlers",
      ""
     ],
     [
-     "child processes",
+     "children",
      ""
     ],
     [
@@ -71,11 +71,11 @@
      ""
     ],
     [
-     "thread-local storage",
+     "TLS",
      ""
     ],
     [
-     "per-thread signal mask (POSIX)",
+     "signal mask",
      ""
     ]
    ],
@@ -83,7 +83,7 @@
    "highlight": [],
    "narrow": {
     "x": 12,
-    "cellW": 200,
+    "cellW": 163,
     "cellH": 25
    }
   },
@@ -91,14 +91,14 @@
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 440,
+   "y": 456,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 480,
+    "y": 482,
     "size": 12
    }
   }
@@ -120,11 +120,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         ""
        ],
        [
@@ -132,19 +132,19 @@
         ""
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         ""
        ],
        [
-        "address space / page table",
+        "address space",
         ""
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         ""
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -168,11 +168,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -198,11 +198,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -210,19 +210,19 @@
         ""
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         ""
        ],
        [
-        "address space / page table",
+        "address space",
         ""
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         ""
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -246,11 +246,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -276,11 +276,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -288,19 +288,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         ""
        ],
        [
-        "address space / page table",
+        "address space",
         ""
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         ""
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -324,11 +324,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -354,11 +354,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -366,19 +366,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         ""
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         ""
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -402,11 +402,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -432,11 +432,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -444,19 +444,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         ""
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -480,11 +480,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -510,11 +510,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -522,19 +522,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         ""
        ],
        [
@@ -558,11 +558,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -588,11 +588,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -600,19 +600,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -636,11 +636,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -666,11 +666,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -678,19 +678,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -714,11 +714,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -744,11 +744,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -756,19 +756,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -792,11 +792,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -822,11 +822,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -834,19 +834,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -870,11 +870,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -900,11 +900,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -912,19 +912,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -948,11 +948,11 @@
         ""
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -978,11 +978,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -990,19 +990,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -1026,11 +1026,11 @@
         "no"
        ],
        [
-        "thread-local storage",
+        "TLS",
         ""
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -1056,11 +1056,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -1068,19 +1068,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -1104,11 +1104,11 @@
         "no"
        ],
        [
-        "thread-local storage",
+        "TLS",
         "no"
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         ""
        ]
       ],
@@ -1134,11 +1134,11 @@
         "shared?"
        ],
        [
-        "code (text) segment",
+        "code segment",
         "yes"
        ],
        [
-        "data segment (global variables)",
+        "globals (data)",
         "yes"
        ],
        [
@@ -1146,19 +1146,19 @@
         "yes"
        ],
        [
-        "open files (file-descriptor table)",
+        "open files",
         "yes"
        ],
        [
-        "address space / page table",
+        "address space",
         "yes"
        ],
        [
-        "process id and signal handlers",
+        "pid, handlers",
         "yes"
        ],
        [
-        "child processes",
+        "children",
         "yes"
        ],
        [
@@ -1182,11 +1182,11 @@
         "no"
        ],
        [
-        "thread-local storage",
+        "TLS",
         "no"
        ],
        [
-        "per-thread signal mask (POSIX)",
+        "signal mask",
         "no"
        ]
       ],

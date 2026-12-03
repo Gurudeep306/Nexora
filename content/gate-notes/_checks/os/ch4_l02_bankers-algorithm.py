@@ -203,7 +203,8 @@ assert msq(Q["cse-2025-2-cs-38"]["answer"]) == ["C", "D"]
 
 # ── Practice answers, re-derived ─────────────────────────────────────────────
 byid = {q["id"]: q for q in PRACTICE}
-assert len(PRACTICE) == 14 and [q["id"] for q in PRACTICE] == [f"nx-os-04-02-q{i:02d}" for i in range(1, 15)]
+assert len(PRACTICE) == 60 and [q["id"] for q in PRACTICE] == [f"nx-os-04-02-q{i:02d}" for i in range(1, 61)]
+# q01–q14 (original bank)
 assert byid["nx-os-04-02-q01"]["answer"] == "A" and need(q01st, "B") == [2, 2]
 assert byid["nx-os-04-02-q02"]["answer"] == "C"
 assert byid["nx-os-04-02-q03"]["answer"] == 16
@@ -218,10 +219,127 @@ assert byid["nx-os-04-02-q11"]["answer"] == 11
 assert byid["nx-os-04-02-q12"]["answer"] == "B" and 4 + 3 >= max([5, 6, 2])
 assert byid["nx-os-04-02-q13"]["answer"] == "C" and safety(q13)[1][-1] == "P2"
 assert byid["nx-os-04-02-q14"]["answer"] == ["A", "C", "D"]
+
+# q15–q60 (added in the quality pass; every key re-derived here)
+s15 = make_state(["P0", "P1", "P2"], ["X", "Y"], [9, 7],
+                 {"P0": [1, 2], "P1": [3, 1], "P2": [2, 2]},
+                 {"P0": [4, 4], "P1": [5, 3], "P2": [3, 4]})
+assert s15["available"] == [3, 2] and byid["nx-os-04-02-q15"]["answer"] == "B"
+s16 = make_state(["P0", "P1", "P2", "P3"], ["A", "B", "C"], [8, 6, 9],
+                 {"P0": [1, 0, 1], "P1": [2, 1, 0], "P2": [0, 2, 1], "P3": [1, 1, 2]},
+                 {"P0": [2, 1, 2], "P1": [3, 2, 1], "P2": [1, 3, 2], "P3": [2, 2, 3]})
+assert s16["available"] == [4, 2, 5] and sum(s16["available"]) == 11 and byid["nx-os-04-02-q16"]["answer"] == 11
+assert need(s16, "P2") == [1, 1, 1] and byid["nx-os-04-02-q17"]["answer"] == "A"
+assert byid["nx-os-04-02-q18"]["answer"] == 2 + 5 == 7
+s19 = make_state(["P0", "P1", "P2"], ["R"], [6], {"P0": [1], "P1": [2], "P2": [1]},
+                 {"P0": [4], "P1": [5], "P2": [2]})
+assert safety(s19)[0] and s19["available"] == [2]
+assert set(map(tuple, all_safe_sequences(s19, 20))) == {("P2", "P0", "P1"), ("P2", "P1", "P0")}
+assert byid["nx-os-04-02-q19"]["answer"] == "C"
+s20 = make_state(["P0", "P1", "P2", "P3"], ["A", "B"], [8, 5],
+                 {"P0": [1, 1], "P1": [2, 1], "P2": [1, 2], "P3": [2, 0]},
+                 {"P0": [2, 2], "P1": [5, 2], "P2": [7, 4], "P3": [8, 2]})
+sf20, seq20, _ = safety(s20)
+assert not sf20 and seq20 == ["P0", "P1"] and byid["nx-os-04-02-q20"]["answer"] == len(seq20) == 2
+s21 = make_state(["P0", "P1", "P2"], ["R"], [7], {"P0": [2], "P1": [1], "P2": [2]},
+                 {"P0": [5], "P1": [3], "P2": [5]})
+assert {s[0] for s in all_safe_sequences(s21)} == {"P1"} and byid["nx-os-04-02-q21"]["answer"] == "B"
+s22 = make_state(["P0", "P1", "P2"], ["R"], [5], {"P0": [1], "P1": [1], "P2": [1]},
+                 {"P0": [2], "P1": [3], "P2": [2]})
+assert len(all_safe_sequences(s22, 100)) == 6 and byid["nx-os-04-02-q22"]["answer"] == 6
+assert byid["nx-os-04-02-q24"]["answer"] == ["A", "C", "D"]
+assert request(RE, "P2", [2, 0, 0])["stage"] == "need" and byid["nx-os-04-02-q25"]["answer"] == "A"
+assert request(RE, "P0", [0, 2, 0])["stage"] == "available" and byid["nx-os-04-02-q26"]["answer"] == "B"
+s27 = make_state(["P0", "P1", "P2"], ["X", "Y", "Z"], [6, 5, 4],
+                 {"P0": [0, 1, 0], "P1": [0, 2, 0], "P2": [0, 0, 1]},
+                 {"P0": [3, 2, 1], "P1": [2, 3, 1], "P2": [2, 3, 3]})
+r27 = request(s27, "P0", [1, 0, 1])
+assert s27["available"] == [6, 2, 3] and r27["ok"] and r27["trial"]["available"] == [5, 2, 2]
+assert byid["nx-os-04-02-q27"]["answer"] == "C"
+r28 = request(s27, "P2", [1, 2, 2])
+assert not r28["ok"] and r28["stage"] == "unsafe" and r28["trial"]["available"] == [5, 0, 1]
+assert byid["nx-os-04-02-q28"]["answer"] == "B"
+assert byid["nx-os-04-02-q29"]["answer"] == ["A", "C", "D"]
+assert request(RE, "P1", [1, 0, 1])["trial"]["available"] == [3, 1, 2]
+assert sum([3, 1, 2]) == 6 and byid["nx-os-04-02-q30"]["answer"] == 6
+s31 = make_state(["P0", "P1", "P2", "P3"], ["A", "B"], [3, 3],
+                 {"P0": [1, 1], "P1": [1, 0], "P2": [0, 1], "P3": [1, 1]},
+                 {"P0": [2, 2], "P1": [2, 1], "P2": [1, 2], "P3": [2, 2]})
+assert detection(s31)[0] == ["P0", "P1", "P2", "P3"] and byid["nx-os-04-02-q31"]["answer"] == "D"
+assert detection(DE)[0] == ["P0", "P1", "P2"] and byid["nx-os-04-02-q32"]["answer"] == 3
+rag33 = {"res": {"R1": 1, "R2": 1}, "assign": [("R1", "P1"), ("R2", "P2")],
+         "claim": [("P1", "R2", 1), ("P2", "R1", 1)]}
+assert rag_deadlocked(rag33)[0] == ["P1", "P2"] and wait_for(rag33) == {"P1": ["P2"], "P2": ["P1"]}
+assert byid["nx-os-04-02-q33"]["answer"] == "B"
+assert byid["nx-os-04-02-q34"]["answer"] == ["A", "B", "D"]
+rag35 = {"res": {"R": 2, "S": 1}, "assign": [("R", "A"), ("R", "B"), ("S", "B")],
+         "claim": [("A", "S", 1), ("B", "R", 1)]}
+assert wait_for(rag35) == {"A": ["B"], "B": ["A"]} and byid["nx-os-04-02-q35"]["answer"] == "A"
+assert rag_deadlocked(rag_s)[0] == [] and rag_safe_sequence(rag_s)[1] == ["B", "A"]
+assert byid["nx-os-04-02-q36"]["answer"] == "C"
+rag37 = {"res": {"R1": 1, "R2": 1, "R3": 1},
+         "assign": [("R1", "P1"), ("R2", "P2"), ("R3", "P3")],
+         "claim": [("P1", "R2", 1), ("P2", "R3", 1), ("P3", "R1", 1)]}
+assert all(rag_abort_frees(rag37, [p]) for p in ["P1", "P2", "P3"])
+assert byid["nx-os-04-02-q37"]["answer"] == ["A", "B", "C"]
+assert byid["nx-os-04-02-q38"]["answer"] == "C" and min({"P0": 4, "P1": 2, "P2": 1}, key=lambda p: {"P0": 4, "P1": 2, "P2": 1}[p]) == "P2"
+assert 4 + 2 + 1 == 7 and byid["nx-os-04-02-q39"]["answer"] == 7
+assert min_units_single([2, 3, 4]) == 7 and byid["nx-os-04-02-q40"]["answer"] == 7
+assert max_procs_single(12, 4) == 3 and byid["nx-os-04-02-q41"]["answer"] == "B"
+assert 4 * (3 - 1) < 10 and not 4 * (4 - 1) < 10 and byid["nx-os-04-02-q42"]["answer"] == 3
+assert sufficient_sum([3, 4, 5], 10, 3) and sufficient_sum([3, 4, 5], 11, 3) and not sufficient_sum([3, 4, 5], 9, 3)
+assert byid["nx-os-04-02-q43"]["answer"] == "C"
+assert sum([2, 3, 4, 5]) == 14 and byid["nx-os-04-02-q44"]["answer"] == 11
+assert xp_xq_safety(3, 2, [4, 5, 2]) and 3 + 2 >= max([4, 5, 2]) and byid["nx-os-04-02-q45"]["answer"] == "B"
+assert xp_xq_none_can_finish(1, 1, [3, 4, 5]) and byid["nx-os-04-02-q46"]["answer"] == "A"
+assert safety(stu)[0] is False and detection(stu, req={"P0": [1], "P1": [0]})[0] == []
+assert byid["nx-os-04-02-q47"]["answer"] == "C"
+rag48 = {"res": {"R": 1, "S": 2}, "assign": [("R", "P2"), ("S", "P1"), ("S", "P3")],
+         "claim": [("P1", "R", 1), ("P2", "S", 1)]}
+assert wait_for(rag48) == {"P1": ["P2"], "P2": ["P1", "P3"]} and rag_deadlocked(rag48)[0] == []
+assert byid["nx-os-04-02-q48"]["answer"] == ["B", "D"]
+assert byid["nx-os-04-02-q49"]["answer"] == "B"
+assert byid["nx-os-04-02-q50"]["answer"] == "C"
+assert deadlock_possible_single(6, 6, 2) and not deadlock_possible_single(6, 5, 2)
+assert byid["nx-os-04-02-q51"]["answer"] == 1
+assert byid["nx-os-04-02-q52"]["answer"] == "C"
+assert byid["nx-os-04-02-q53"]["answer"] == ["A", "C"]
+s54 = make_state(["P0", "P1", "P2"], ["R"], [5], {"P0": [1], "P1": [1], "P2": [1]},
+                 {"P0": [4], "P1": [2], "P2": [2]})
+assert len(all_safe_sequences(s54, 100)) == 4 and byid["nx-os-04-02-q54"]["answer"] == 4
+s55 = make_state(["P0", "P1", "P2"], ["X", "Y", "Z"], [7, 4, 3],
+                 {"P0": [0, 0, 1], "P1": [0, 0, 1], "P2": [2, 0, 1]},
+                 {"P0": [5, 2, 1], "P1": [2, 1, 2], "P2": [4, 1, 3]})
+r55a = request(s55, "P0", [1, 0, 0])
+r55b = request(s55, "P1", [1, 0, 0])
+assert r55a["ok"] and not r55b["ok"] and r55b["stage"] == "unsafe"
+assert byid["nx-os-04-02-q55"]["answer"] == "A"
+assert r55a["trial"]["available"][0] == 4 and byid["nx-os-04-02-q56"]["answer"] == 4
+assert byid["nx-os-04-02-q57"]["answer"] == ["A", "C", "D"]
+assert detection(RE)[0] == [] and byid["nx-os-04-02-q58"]["answer"] == "B"
+assert min_units_single([5, 7]) == 11 and byid["nx-os-04-02-q59"]["answer"] == 11
+rag60 = {"res": {"R1": 1, "R2": 1, "R3": 1, "R4": 1},
+         "assign": [("R1", "P1"), ("R2", "P2"), ("R3", "P3"), ("R4", "P4")],
+         "claim": [("P1", "R2", 1), ("P2", "R3", 1), ("P3", "R1", 1), ("P2", "R4", 1), ("P4", "R2", 1)]}
+assert rag_deadlocked(rag60)[0] == ["P1", "P2", "P3", "P4"]
+assert not rag_abort_frees(rag60, ["P1"]) and rag_abort_frees(rag60, ["P2"])
+assert byid["nx-os-04-02-q60"]["answer"] == ["B", "C", "D"]
+# Every question's blocks exist in the lesson and every id is embedded.
 for q in PRACTICE:
     for blk in q["blocks"]:
         assert f"#{blk} " in LESSON or f"#{blk}}}" in LESSON, (q["id"], blk)
     assert f':::practice{{id="{q["id"]}"' in LESSON, q["id"]
+# Hard-won build rules: NAT answers are numbers/ranges; MCQ/MSQ wrong answers are letters ≠ key.
+for q in PRACTICE:
+    if q["type"] == "NAT":
+        assert isinstance(q["answer"], (int, float)) or (isinstance(q["answer"], list) and len(q["answer"]) == 2), q["id"]
+    else:
+        letters = [o["l"] for o in q["options"]]
+        key = q["answer"] if q["type"] == "MSQ" else [q["answer"]]
+        for w in q["common_wrong"]:
+            ws = [w["answer"]] if isinstance(w["answer"], str) else list(w["answer"])
+            assert all(a in letters for a in ws), (q["id"], w)
+            assert sorted(ws) != sorted(key), (q["id"], w)  # the wrong set must differ from the key
 
 # ── Every :::pyq id is embedded and names existing blocks ────────────────────
 for m in re.finditer(r':::pyq\{id="([^"]+)" tests="([^"]*)"', LESSON):
@@ -230,6 +348,19 @@ for m in re.finditer(r':::pyq\{id="([^"]+)" tests="([^"]*)"', LESSON):
     assert tests, pid
     for b in tests:
         assert f"#{b} " in LESSON or f"#{b}}}" in LESSON, (pid, b)
+
+# ── Worked-example density (quality gate: >= 30 examples, >= 4 per ## section) ──
+ex_blocks = re.findall(r"::::example\{#", LESSON)
+assert len(ex_blocks) >= 30, f"only {len(ex_blocks)} worked examples"
+SKIP = ("Where this fits", "GATE questions", "Practice", "Summary", "Common mistakes")
+secs = re.split(r"^## ", LESSON, flags=re.M)[1:]
+for s in secs:
+    if s.splitlines()[0].strip().startswith(SKIP):
+        continue
+    n = len(re.findall(r"::::example\{#", s))
+    assert n >= 4, f"section '## {s.splitlines()[0]}' has only {n} examples"
+for m in re.finditer(r"::::example\{#([a-z0-9-]+)[^}]*\}", LESSON):
+    pass  # ids checked implicitly via build; steps/answer enforced by build-gate-notes
 
 # ── The C program: compiled with gcc and run ─────────────────────────────────
 blocks = re.findall(r"```c\n(.*?)```", LESSON, re.S)

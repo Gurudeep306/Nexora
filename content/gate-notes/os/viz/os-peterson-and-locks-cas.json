@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Compare-and-swap lock",
- "width": 640,
+ "width": 430,
  "height": 390,
  "narrow": {
   "width": 340,
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 16,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "while !CAS(lock,0,1)",
     "  spin",
@@ -25,7 +25,7 @@
     "remainder"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     2
    ],
@@ -33,17 +33,17 @@
     "x": 8,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "c1",
    "type": "code",
-   "x": 328.0,
+   "x": 223.0,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "while !CAS(lock,0,1)",
     "  spin",
@@ -52,7 +52,7 @@
     "remainder"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     2
    ],
@@ -60,23 +60,23 @@
     "x": 174.0,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "b_l",
    "type": "box",
    "x": 16,
-   "y": 155,
-   "w": 132,
+   "y": 165,
+   "w": 120,
    "h": 44,
    "label": "b_l",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 134,
+    "y": 144,
     "w": 158.0,
     "size": 12
    }
@@ -84,16 +84,16 @@
   {
    "id": "b_r",
    "type": "box",
-   "x": 160,
-   "y": 155,
-   "w": 132,
+   "x": 148,
+   "y": 165,
+   "w": 120,
    "h": 44,
    "label": "b_r",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 174.0,
-    "y": 134,
+    "y": 144,
     "w": 158.0,
     "size": 12
    }
@@ -102,50 +102,50 @@
    "id": "cs0",
    "type": "box",
    "x": 16,
-   "y": 211,
-   "w": 132,
-   "h": 34,
+   "y": 221,
+   "w": 120,
+   "h": 36,
    "label": "P0: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 8.0,
-    "y": 252,
+    "y": 262,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "cs1",
    "type": "box",
-   "x": 164,
-   "y": 211,
-   "w": 132,
-   "h": 34,
+   "x": 152,
+   "y": 221,
+   "w": 120,
+   "h": 36,
    "label": "P1: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 174.0,
-    "y": 252,
+    "y": 262,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 273,
+   "x": 215.0,
+   "y": 285,
    "text": "lock = 0",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
     "x": 170.0,
-    "y": 310,
-    "size": 11
+    "y": 320,
+    "size": 12
    }
   }
  ],

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2007: which process finishes last?",
  "width": 640,
- "height": 400,
+ "height": 539.0,
  "narrow": {
   "width": 340,
-  "height": 516,
+  "height": 894.0,
   "below": 560
  },
  "intro": "Three resource types X, Y, Z with 5 units each. The table shows alloc and the request needed to complete; Max = alloc + request. Available = (5,5,5) − (5,4,3) = (0,1,2). Run the safety algorithm to see who can finish, and in what order.",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "GATE 2007: which process finishes last?",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (0, 1, 2)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (0, 1, 2)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 216,
+   "y": 405.0,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 342,
-    "size": 12
+    "y": 768.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 90,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 4,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "X",
@@ -116,34 +120,35 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 327.0,
-   "y": 90,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 218
+    "y": 434.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 327.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 4,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "X",
@@ -169,41 +174,41 @@
      "0"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 224,
-    "cellW": 78.0
+    "y": 442.0,
+    "cell": 78.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 250,
+   "y": 435.0,
+   "rows": 1,
+   "cols": 3,
    "cell": 56,
-   "items": [],
-   "cap": 3,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 376,
-    "cell": 48
+    "y": 798.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 338,
+   "y": 497.0,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 458
+    "y": 854.0,
+    "size": 14
    }
   }
  ],
@@ -214,7 +219,7 @@
     {
      "id": "status",
      "set": {
-      "text": "Avail (0,1,2); needs P0 (1,0,3), P1 (0,1,2), P2 (1,2,0)",
+      "text": "Avail (0,1,2); needs P0,P1,P2 known",
       "tone": "info"
      }
     }
@@ -284,8 +289,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1"
+      "values": [
+       [
+        "P1"
+       ]
       ]
      }
     },
@@ -362,9 +369,11 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P0"
+      "values": [
+       [
+        "P1",
+        "P0"
+       ]
       ]
      }
     },
@@ -441,10 +450,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P0",
-       "P2"
+      "values": [
+       [
+        "P1",
+        "P0",
+        "P2"
+       ]
       ]
      }
     },
@@ -477,10 +488,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P0",
-       "P2"
+      "values": [
+       [
+        "P1",
+        "P0",
+        "P2"
+       ]
       ]
      }
     }

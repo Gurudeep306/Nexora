@@ -32,23 +32,23 @@ def setp(eid, **kw):
 
 
 # ── shared diagram helpers ───────────────────────────────────────────────────
-def state_nodes(pos, short, full, r=32, label_below=True, hide_captions=False):
-    """pos: {id: (cx, cy)} in insertion order; short/full: {id: label}.
-    hide_captions: park the caption under each node offscreen (narrow canvas)."""
+def state_nodes(pos, labels, r=32, rmap=None):
+    """pos: {id: (cx, cy)} in insertion order; labels: {id: full state name}.
+    The full name is the node's own label, sized to fit inside the circle, so no
+    arrow (which snaps to the circle outline) can cross it. rmap overrides r per id."""
     els = []
     for sid, (cx, cy) in pos.items():
-        els.append({"id": sid, "type": "node", "cx": cx, "cy": cy, "r": r,
-                    "label": short[sid], "size": 11, "tone": "muted"})
-        if label_below:
-            els.append({"id": sid + "-t", "type": "text", "x": cx,
-                        "y": -100 if hide_captions else cy + r + 13,
-                        "text": full[sid], "anchor": "middle", "size": 11, "tone": "muted"})
+        rr = rmap[sid] if rmap and sid in rmap else r
+        els.append({"id": sid, "type": "node", "cx": cx, "cy": cy, "r": rr,
+                    "label": labels[sid], "size": 13, "tone": "muted"})
     return els
 
 
 def state_edges(edges, pos, hide_labels=False):
     """edges: [(eid, from, to, label, curve)] — arrows start hidden; labels are text
-    elements placed beside each edge, parked offscreen when hide_labels (narrow)."""
+    elements placed beside each edge on the bulge side, clear of the arc (engine
+    formula: bezier midpoint pushed past the max bulge), anchored to grow away
+    from the line. Parked offscreen when hide_labels (narrow canvas)."""
     els = []
     for eid, frm, to, label, curve in edges:
         e = {"id": eid, "type": "arrow", "from": frm, "to": to, "head": "end", "hidden": True}
@@ -62,20 +62,19 @@ def state_edges(edges, pos, hide_labels=False):
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             dx, dy = x2 - x1, y2 - y1
             ln = max((dx * dx + dy * dy) ** 0.5, 1)
+            nx, ny = -dy / ln, dx / ln
             s = 1 if curve >= 0 else -1
-            off = 17 * s
+            off = abs(curve) * ln * 0.25 + 19
+            anchor = "start" if nx * s > 0.3 else ("end" if nx * s < -0.3 else "middle")
             els.append({"id": eid + "-l", "type": "text",
-                        "x": 0 if hide_labels else mx - dy / ln * off,
-                        "y": -100 if hide_labels else my + dx / ln * off + 4,
-                        "text": label, "anchor": "middle", "size": 11, "tone": "muted"})
+                        "x": 0 if hide_labels else mx + nx * off * s,
+                        "y": -100 if hide_labels else my + ny * off * s + 4,
+                        "text": label, "anchor": anchor, "size": 13, "tone": "muted"})
     return els
 
 
 def reveal_nodes(pos):
-    out = []
-    for sid in pos:
-        out += [setp(sid, tone="ink"), setp(sid + "-t", tone="ink")]
-    return out
+    return [setp(sid, tone="ink") for sid in pos]
 
 
 def reveal_edge(eid):
@@ -87,16 +86,16 @@ def done_edges(eids):
 
 
 # Five-state diagram geometry, wide and narrow.
-POS5_W = {"new": (70, 90), "ready": (245, 80), "run": (425, 90), "wait": (245, 245), "term": (430, 245)}
-POS5_N = {"new": (170, 50), "ready": (170, 145), "run": (170, 240), "wait": (170, 335), "term": (170, 430)}
-SHORT5 = {"new": "new", "ready": "ready", "run": "run", "wait": "wait", "term": "exit"}
+POS5_W = {"new": (70, 115), "ready": (235, 115), "run": (400, 115), "wait": (400, 270), "term": (565, 115)}
+POS5_N = {"new": (170, 50), "ready": (170, 140), "run": (170, 230), "wait": (170, 320), "term": (170, 410)}
 FULL5 = {"new": "new", "ready": "ready", "run": "running", "wait": "waiting", "term": "terminated"}
+R5 = {"term": 40}
 EDGES5 = [
     ("e-admit", "new", "ready", "admit", 0),
     ("e-disp", "ready", "run", "dispatch", 0.22),
     ("e-pre", "run", "ready", "preempt", -0.32),
-    ("e-io", "run", "wait", "I/O wait", 0.15),
-    ("e-ev", "wait", "ready", "event done", -0.2),
+    ("e-io", "run", "wait", "I/O wait", -0.15),
+    ("e-ev", "wait", "ready", "event done", 0.25),
     ("e-exit", "run", "term", "exit", 0),
 ]
 EDGES5_N = [
@@ -122,10 +121,10 @@ def five_state():
         wide = W > 400
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
-        H = 350 if wide else 510
-        els = state_nodes(pos, SHORT5, FULL5, r=32 if wide else 27, hide_captions=not wide)
+        H = 330 if wide else 470
+        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "The five-state process model", "height": H,
                 "intro": "Every process is always in exactly one of five states. Watch the six valid transitions appear one by one, each with its cause.",
                 "elements": els, "steps": five_steps()}
@@ -147,14 +146,14 @@ def lifecycle():
     def build(W):
         wide = W > 400
         g = {"id": "g", "type": "gantt", "x": 20, "y": 56, "w": 600 if wide else 300, "h": 46,
-             "t0": 0, "t1": LIFE_T1, "bars": [], "cursor": 0, "label": "P's states over time"}
+             "t0": 0, "t1": LIFE_T1, "bars": [], "cursor": 0, "label": "P's states over time", "size": 15}
         els = [g,
-               {"id": "st", "type": "text", "x": 20, "y": 136, "text": "P: new", "size": 13, "tone": "accent"},
-               {"id": "rq", "type": "queue", "x": 20, "y": 170 if wide else 172, "cell": 42 if wide else 40, "cap": 6,
+               {"id": "st", "type": "text", "x": 20, "y": 140, "text": "P: new", "size": 13, "tone": "accent"},
+               {"id": "rq", "type": "queue", "x": 20, "y": 174 if wide else 176, "cell": 42 if wide else 40, "cap": 6,
                 "items": [], "label": "ready queue"},
-               {"id": "dq", "type": "queue", "x": 20, "y": 234 if wide else 240, "cell": 42 if wide else 40, "cap": 4,
+               {"id": "dq", "type": "queue", "x": 20, "y": 238 if wide else 244, "cell": 42 if wide else 40, "cap": 4,
                 "items": [], "label": "disk queue"},
-               {"id": "note", "type": "text", "x": 20, "y": 296 if wide else 304, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 298 if wide else 306, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "One process through its states", "height": 330,
                 "intro": "Follow process P from creation to exit: the timeline shows its state, the queues show who else is waiting. Each event is one state transition.",
                 "elements": els, "steps": life_steps()}
@@ -212,7 +211,7 @@ def transitions():
             rows.append(row)
         els = [{"id": "tb", "type": "table", "x": 20, "y": 56, "cellW": 100 if wide else 52,
                 "cellH": 30, "rows": rows, "header": True, "mono": True},
-               {"id": "note", "type": "text", "x": 20, "y": 280 if wide else 262, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 282 if wide else 264, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "Which state transitions are valid?", "height": 300 if wide else 290,
                 "intro": "Every ordered pair of the five states, tested against the model: green path = a real transition, no = impossible. Rows light up one at a time.",
                 "elements": els, "steps": trans_steps(rows)}
@@ -246,36 +245,38 @@ def preempt():
     def build(W):
         wide = W > 400
         if wide:
-            L = {"new": (40, 80), "ready": (125, 70), "run": (220, 80), "wait": (125, 200), "term": (225, 200)}
-            R = {("r-" + k): (v[0] + 330, v[1]) for k, v in L.items()}
-            H = 300
+            L = {"new": (70, 120), "ready": (235, 120), "run": (400, 120), "wait": (400, 235), "term": (565, 120)}
+            R = {("r-" + k): (v[0], v[1] + 190) for k, v in L.items()}
+            H = 480
         else:
-            L = {"new": (55, 60), "ready": (170, 55), "run": (285, 60), "wait": (170, 155), "term": (285, 155)}
-            R = {("r-" + k): (v[0], v[1] + 210) for k, v in L.items()}
-            H = 500
-        shortR = {("r-" + k): v for k, v in SHORT5.items()}
+            L = {"new": (170, 60), "ready": (170, 150), "run": (170, 240), "wait": (170, 330), "term": (170, 420)}
+            R = {("r-" + k): (v[0], v[1] + 500) for k, v in L.items()}
+            H = 990
         fullR = {("r-" + k): v for k, v in FULL5.items()}
-        els = (state_nodes(L, SHORT5, FULL5, r=22, label_below=False)
-               + state_nodes(R, shortR, fullR, r=22, label_below=False))
+        els = (state_nodes(L, FULL5, r=30, rmap=R5)
+               + state_nodes(R, fullR, r=26, rmap={"r-term": 36}))
         def ed(prefix, frm, to, label, curve=0):
+            # the right diagram is the same drawing, so only its extra edge is labelled
+            if prefix == "r-":
+                label = None
             return (prefix + frm + "-" + to, ("r-" + frm) if prefix == "r-" else frm,
                     ("r-" + to) if prefix == "r-" else to, label, curve)
         base = [("new", "ready", "admit", 0), ("ready", "run", "dispatch", 0),
-                ("run", "wait", "I/O wait", 0.15), ("wait", "ready", "event done", -0.2),
+                ("run", "wait", "I/O wait", -0.15), ("wait", "ready", "event done", 0.25),
                 ("run", "term", "exit", 0)]
         edges = [ed("l-", *b) for b in base] + [ed("r-", *b) for b in base] + \
                 [("r-pre", "r-run", "r-ready", "preempt", -0.35)]
         for e in edges:
             if e[0] == "r-ready-run":
-                edges[edges.index(e)] = ("r-ready-run", "r-ready", "r-run", "dispatch", 0.45 if not wide else 0.25)
+                edges[edges.index(e)] = ("r-ready-run", "r-ready", "r-run", None, 0.45 if not wide else 0.25)
             if e[0] == "r-pre":
                 edges[edges.index(e)] = ("r-pre", "r-run", "r-ready", "preempt", -0.45 if not wide else -0.35)
         els += state_edges(edges, {**L, **R}, hide_labels=not wide)
-        els.append({"id": "t1", "type": "text", "x": 130 if wide else 170, "y": 34 if wide else 24,
-                    "text": "non-preemptive", "anchor": "middle", "size": 12, "tone": "muted"})
-        els.append({"id": "t2", "type": "text", "x": 460 if wide else 170, "y": 34 if wide else 234,
-                    "text": "preemptive", "anchor": "middle", "size": 12, "tone": "muted"})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "t1", "type": "text", "x": 170 if wide else 170, "y": 60 if wide else 30,
+                    "text": "non-preemptive", "anchor": "middle", "size": 14, "tone": "muted"})
+        els.append({"id": "t2", "type": "text", "x": 170, "y": 250 if wide else 530,
+                    "text": "preemptive", "anchor": "middle", "size": 14, "tone": "muted"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "Preemptive vs non-preemptive: one arrow", "height": H,
                 "intro": "Both diagrams have the same five states. The only difference is the single running -> ready arrow: with it the OS is preemptive, without it non-preemptive.",
                 "elements": els, "steps": preempt_steps()}
@@ -304,20 +305,19 @@ def preempt_steps():
 
 
 # ── 5. The seven-state (suspended) model ─────────────────────────────────────
-POS7_W = {"new": (60, 70), "ready": (235, 60), "run": (415, 70), "wait": (235, 215),
-          "term": (430, 215), "rsusp": (60, 215), "wsusp": (60, 340)}
+POS7_W = {"new": (80, 80), "ready": (265, 75), "run": (450, 80), "wait": (265, 225),
+          "term": (480, 225), "rsusp": (80, 225), "wsusp": (80, 370)}
 POS7_N = {"new": (170, 45), "ready": (170, 125), "run": (170, 205), "wait": (170, 285),
           "term": (170, 365), "rsusp": (170, 445), "wsusp": (170, 525)}
-SHORT7 = {"new": "new", "ready": "ready", "run": "run", "wait": "wait", "term": "exit",
-          "rsusp": "r-susp", "wsusp": "w-susp"}
 FULL7 = {"new": "new", "ready": "ready", "run": "running", "wait": "waiting", "term": "terminated",
          "rsusp": "ready suspend", "wsusp": "waiting suspend"}
+R7 = {"term": 40, "rsusp": 48, "wsusp": 56}
 EDGES7_W = EDGES5 + [
     ("e-s1", "ready", "rsusp", "suspend", 0.3),
     ("e-a1", "rsusp", "ready", "activate", -0.3),
-    ("e-s2", "wait", "wsusp", "suspend", 0.3),
-    ("e-a2", "wsusp", "wait", "activate", -0.3),
-    ("e-es", "wsusp", "rsusp", "event done", 0.25),
+    ("e-s2", "wait", "wsusp", "suspend", 0.35),
+    ("e-a2", "wsusp", "wait", "activate", -0.35),
+    ("e-es", "wsusp", "rsusp", "event done", 0.5),
 ]
 EDGES7_N = EDGES5_N + [
     ("e-s1", "ready", "rsusp", "suspend", 0.45),
@@ -333,10 +333,10 @@ def seven_state():
         wide = W > 400
         pos = POS7_W if wide else POS7_N
         edges = EDGES7_W if wide else EDGES7_N
-        H = 440 if wide else 610
-        els = state_nodes(pos, SHORT7, FULL7, r=30 if wide else 24, hide_captions=not wide)
+        H = 450 if wide else 610
+        els = state_nodes(pos, FULL7, r=30 if wide else 24, rmap=R7 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "The seven-state model with suspend", "height": H,
                 "intro": "Under memory pressure the medium-term scheduler swaps a process out entirely. Two more states appear: ready-suspend and waiting-suspend. Watch all eleven transitions.",
                 "elements": els, "steps": seven_steps()}
@@ -364,37 +364,33 @@ def seven_steps():
 def suspend_io():
     """P runs, requests disk I/O, is swapped out while waiting, the I/O finishes on
     disk, then P is swapped back in and runs again."""
-    chain = ["running", "waiting", "waiting suspend", "ready suspend", "ready", "running"]
-    times = ["t=8: read()", "t=8", "t=9: swap out", "t=13: I/O done", "t=15: swap in", "t=15"]
+    chain = ["running", "waiting", "w-suspend", "r-suspend", "ready", "running"]
+    times = ["t=8 read()", "t=8", "t=9 swap out", "t=13 I/O done", "t=15 swap in", "t=15"]
 
     def build(W):
         wide = W > 400
         if wide:
             xs = [20 + i * 102 for i in range(6)]
-            y = 90
-            H = 300
+            y = 80
+            H = 200
         else:
-            xs = [110] * 6
+            xs = [95] * 6
             y = 0
-            H = 430
+            H = 460
         els = []
         for i, (name, t) in enumerate(zip(chain, times)):
             if wide:
                 x, yy = xs[i], y
             else:
-                x, yy = xs[i], 40 + i * 62
-            els.append({"id": f"b{i}", "type": "box", "x": x, "y": yy, "w": 92 if wide else 150, "h": 40,
-                        "label": name, "size": 11, "tone": "muted"})
-            if wide:
-                els.append({"id": f"tt{i}", "type": "text", "x": x + 46, "y": yy + 56,
-                            "text": t, "anchor": "middle", "size": 10, "tone": "muted"})
-            else:
-                els.append({"id": f"tt{i}", "type": "text", "x": x + 158, "y": yy + 24,
-                            "text": t, "anchor": "start", "size": 10, "tone": "muted"})
+                x, yy = xs[i], 40 + i * 66
+            els.append({"id": f"b{i}", "type": "box", "x": x, "y": yy, "w": 94 if wide else 150, "h": 56,
+                        "label": name, "size": 13, "tone": "muted"})
+            els.append({"id": f"tt{i}", "type": "text", "x": (x + 47) if wide else (x + 75), "y": yy + 46,
+                        "text": t, "anchor": "middle", "size": 13, "tone": "muted"})
             if i:
                 els.append({"id": f"a{i}", "type": "arrow", "from": f"b{i-1}", "to": f"b{i}",
                             "hidden": True, "head": "end"})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "Suspended while its I/O is pending (worked example)", "height": H,
                 "intro": "P asks the disk for data, is swapped out while waiting, the disk finishes meanwhile, and P is swapped back in. Follow the six boxes.",
                 "elements": els, "steps": susp_steps()}
@@ -436,12 +432,12 @@ def queues():
             {"id": "dq", "type": "queue", "x": 20, "y": 262 if wide else 262, "cell": 42 if wide else 34, "cap": 4, "items": [],
              "label": "disk queue"},
             {"id": "cpu", "type": "box", "x": 420 if wide else 225, "y": 140 if wide else 145,
-             "w": 190 if wide else 100, "h": 64, "label": "CPU: idle", "size": 12, "tone": "muted"},
+             "w": 190 if wide else 100, "h": 64, "label": "CPU: idle", "size": 13, "tone": "muted"},
             {"id": "a1", "type": "arrow", "from": "jq", "to": "rq", "label": "admit", "head": "end", "hidden": True},
             {"id": "a2", "type": "arrow", "from": "rq", "to": "cpu", "label": "dispatch", "head": "end", "hidden": True},
             {"id": "a3", "type": "arrow", "from": "cpu", "to": "dq", "label": "I/O req", "head": "end", "hidden": True},
             {"id": "a4", "type": "arrow", "from": "dq", "to": "rq", "label": "I/O done", "head": "end", "hidden": True},
-            {"id": "note", "type": "text", "x": 20, "y": (310 if wide else 412), "text": "", "size": 12, "tone": "accent"},
+            {"id": "note", "type": "text", "x": 20, "y": (310 if wide else 412), "text": "", "size": 13, "tone": "accent"},
         ]
         return {"title": "Job, ready and device queues", "height": 340 if wide else 470,
                 "intro": "Every queue holds PCBs, not processes themselves. Jobs wait on disk, ready processes wait in memory for the CPU, blocked processes wait in a device queue. Watch J1 flow through the system.",
@@ -474,32 +470,32 @@ def schedulers():
         wide = W > 400
         if wide:
             els = [
-                {"id": "jobq", "type": "box", "x": 20, "y": 60, "w": 130, "h": 54, "label": "job queue", "size": 12, "tone": "muted"},
-                {"id": "readyq", "type": "box", "x": 240, "y": 60, "w": 130, "h": 54, "label": "ready queue", "size": 12, "tone": "muted"},
-                {"id": "cpu", "type": "box", "x": 470, "y": 60, "w": 150, "h": 54, "label": "CPU", "size": 12, "tone": "muted"},
-                {"id": "susp", "type": "box", "x": 240, "y": 220, "w": 130, "h": 54, "label": "suspended (swap)", "size": 11, "tone": "muted", "dashed": True},
+                {"id": "jobq", "type": "box", "x": 20, "y": 60, "w": 130, "h": 54, "label": "job queue", "size": 13, "tone": "muted"},
+                {"id": "readyq", "type": "box", "x": 240, "y": 60, "w": 130, "h": 54, "label": "ready queue", "size": 13, "tone": "muted"},
+                {"id": "cpu", "type": "box", "x": 470, "y": 60, "w": 150, "h": 54, "label": "CPU", "size": 13, "tone": "muted"},
+                {"id": "susp", "type": "box", "x": 225, "y": 220, "w": 160, "h": 54, "label": "suspended (swap)", "size": 13, "tone": "muted", "dashed": True},
                 {"id": "a-long", "type": "arrow", "from": "jobq", "to": "readyq", "label": "long-term", "head": "end", "hidden": True},
                 {"id": "a-short", "type": "arrow", "from": "readyq", "to": "cpu", "label": "short-term", "head": "end", "hidden": True},
                 {"id": "a-swapout", "type": "arrow", "from": "readyq", "to": "susp", "head": "end", "hidden": True, "curve": 0.3},
                 {"id": "a-swapin", "type": "arrow", "from": "susp", "to": "readyq", "head": "end", "hidden": True, "curve": -0.3},
-                {"id": "so-t", "type": "text", "x": 330, "y": 140, "text": "swap out", "anchor": "start", "size": 11, "tone": "muted"},
-                {"id": "si-t", "type": "text", "x": 330, "y": 170, "text": "swap in", "anchor": "start", "size": 11, "tone": "muted"},
-                {"id": "note", "type": "text", "x": 20, "y": 320, "text": "", "size": 12, "tone": "accent"},
+                {"id": "so-t", "type": "text", "x": 400, "y": 150, "text": "swap out", "anchor": "start", "size": 13, "tone": "muted"},
+                {"id": "si-t", "type": "text", "x": 400, "y": 182, "text": "swap in", "anchor": "start", "size": 13, "tone": "muted"},
+                {"id": "note", "type": "text", "x": 20, "y": 320, "text": "", "size": 13, "tone": "accent"},
             ]
             H = 350
         else:
             els = [
-                {"id": "jobq", "type": "box", "x": 20, "y": 50, "w": 130, "h": 50, "label": "job queue", "size": 12, "tone": "muted"},
-                {"id": "readyq", "type": "box", "x": 190, "y": 50, "w": 130, "h": 50, "label": "ready queue", "size": 12, "tone": "muted"},
-                {"id": "cpu", "type": "box", "x": 105, "y": 150, "w": 130, "h": 50, "label": "CPU", "size": 12, "tone": "muted"},
-                {"id": "susp", "type": "box", "x": 105, "y": 280, "w": 150, "h": 50, "label": "suspended (swap)", "size": 11, "tone": "muted", "dashed": True},
+                {"id": "jobq", "type": "box", "x": 20, "y": 50, "w": 130, "h": 50, "label": "job queue", "size": 13, "tone": "muted"},
+                {"id": "readyq", "type": "box", "x": 190, "y": 50, "w": 130, "h": 50, "label": "ready queue", "size": 13, "tone": "muted"},
+                {"id": "cpu", "type": "box", "x": 105, "y": 150, "w": 130, "h": 50, "label": "CPU", "size": 13, "tone": "muted"},
+                {"id": "susp", "type": "box", "x": 95, "y": 280, "w": 150, "h": 50, "label": "suspended (swap)", "size": 13, "tone": "muted", "dashed": True},
                 {"id": "a-long", "type": "arrow", "from": "jobq", "to": "readyq", "label": "long-term", "head": "end", "hidden": True},
                 {"id": "a-short", "type": "arrow", "from": "readyq", "to": "cpu", "label": "short-term", "head": "end", "hidden": True, "curve": 0.2},
                 {"id": "a-swapout", "type": "arrow", "from": "cpu", "to": "susp", "head": "end", "hidden": True, "curve": 0.3},
                 {"id": "a-swapin", "type": "arrow", "from": "susp", "to": "readyq", "head": "end", "hidden": True, "curve": -0.3},
-                {"id": "so-t", "type": "text", "x": 0, "y": -100, "text": "swap out", "anchor": "start", "size": 11, "tone": "muted"},
-                {"id": "si-t", "type": "text", "x": 0, "y": -100, "text": "swap in", "anchor": "start", "size": 11, "tone": "muted"},
-                {"id": "note", "type": "text", "x": 20, "y": 380, "text": "", "size": 12, "tone": "accent"},
+                {"id": "so-t", "type": "text", "x": 0, "y": -100, "text": "swap out", "anchor": "start", "size": 13, "tone": "muted"},
+                {"id": "si-t", "type": "text", "x": 0, "y": -100, "text": "swap in", "anchor": "start", "size": 13, "tone": "muted"},
+                {"id": "note", "type": "text", "x": 20, "y": 380, "text": "", "size": 13, "tone": "accent"},
             ]
             H = 420
         return {"title": "Long-, short- and medium-term schedulers", "height": H,
@@ -551,7 +547,7 @@ def pcb():
                 "cellW": 150 if wide else 112, "cellH": 26, "rows": [rows_all[0]], "header": True},
                {"id": "st", "type": "text", "x": 20, "y": 410, "text": "state: (none)",
                 "size": 13, "tone": "accent"},
-               {"id": "note", "type": "text", "x": 20, "y": 440, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 440, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "The PCB: the kernel's record of one process", "height": 470,
                 "intro": "The process control block holds everything the kernel knows about a process. The table fills in as P is created; then watch the state field change through P's life.",
                 "elements": els, "steps": pcb_steps(rows_all)}
@@ -594,15 +590,15 @@ def ctxswitch():
         p1 = [["PCB of P1", ""], ["PC", "0x00401036"], ["regs", "eax=7, ebx=2"], ["state", "running"]]
         p2 = [["PCB of P2", ""], ["PC", "0x00402A10"], ["regs", "eax=1, ecx=9"], ["state", "ready"]]
         els = [
-            {"id": "code", "type": "code", "x": 20, "y": 50, "w": 300 if wide else 300, "lineH": 24,
-             "lines": CS_LINES, "current": 0, "numbers": True, "size": 11},
-            {"id": "p1", "type": "table", "x": 350 if wide else 20, "y": 240 if wide else 250,
-             "cellW": 120 if wide else 145, "cellH": 26, "rows": p1, "header": True, "mono": True},
-            {"id": "p2", "type": "table", "x": 350 if wide else 20, "y": 380 if wide else 400,
-             "cellW": 120 if wide else 145, "cellH": 26, "rows": p2, "header": True, "mono": True},
-            {"id": "note", "type": "text", "x": 20, "y": (500 if wide else 540), "text": "", "size": 12, "tone": "accent"},
+            {"id": "code", "type": "code", "x": 20, "y": 50, "w": 340 if wide else 300, "lineH": 27,
+             "lines": CS_LINES, "current": 0, "numbers": True, "size": 13},
+            {"id": "p1", "type": "table", "x": 380 if wide else 20, "y": 270 if wide else 280,
+             "cellW": 125 if wide else 145, "cellH": 28, "rows": p1, "header": True, "mono": True},
+            {"id": "p2", "type": "table", "x": 380 if wide else 20, "y": 400 if wide else 420,
+             "cellW": 125 if wide else 145, "cellH": 28, "rows": p2, "header": True, "mono": True},
+            {"id": "note", "type": "text", "x": 20, "y": (530 if wide else 570), "text": "", "size": 13, "tone": "accent"},
         ]
-        return {"title": "A context switch from P1 to P2", "height": 520 if wide else 570,
+        return {"title": "A context switch from P1 to P2", "height": 550 if wide else 600,
                 "intro": "P1 is running (PC 0x00401036) and the timer preempts it; P2 is ready (PC 0x00402A10). Follow the seven kernel steps while the two PCBs are saved and loaded.",
                 "elements": els, "steps": ctx_steps()}
     return responsive(build)
@@ -641,7 +637,7 @@ def ctx_cost():
     def build(W):
         wide = W > 400
         g = {"id": "g", "type": "gantt", "x": 20, "y": 56, "w": 600, "h": 46, "t0": 0, "t1": 44,
-             "bars": [], "cursor": 0, "label": "quanta and switches (q=20, s=2)", "only": "wide"}
+             "bars": [], "cursor": 0, "label": "quanta and switches (q=20, s=2)", "size": 15, "only": "wide"}
         bars = [{"from": 0, "to": 20, "label": "P1", "tone": "accent", "fill": "accent"},
                 {"from": 20, "to": 22, "label": "cs", "tone": "warning", "fill": "warning"},
                 {"from": 22, "to": 42, "label": "P2", "tone": "info", "fill": "info"},
@@ -650,7 +646,7 @@ def ctx_cost():
                  "h": 130, "bars": [{"label": f"{OVERHEAD_QS[0]}ms", "value": OVERHEADS[0], "tone": "warning"}],
                  "max": 10, "unit": "%", "label": "overhead s/(q+s) vs q, s=0.5ms"}
         els = [g, chart,
-               {"id": "note", "type": "text", "x": 20, "y": 340 if wide else 310, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 340 if wide else 310, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "What a context switch costs", "height": 370 if wide else 340,
                 "intro": "Top: the CPU alternates quanta of work with switch gaps — the gaps are pure overhead. Bottom: how that overhead shrinks as the quantum grows.",
                 "elements": els, "steps": cost_steps(bars)}
@@ -681,9 +677,9 @@ def pyq_1996_scene():
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
         H = 350 if wide else 510
-        els = state_nodes(pos, SHORT5, FULL5, r=32 if wide else 27, hide_captions=not wide)
+        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 1996: reading the diagram", "height": H,
                 "intro": "The figure shows NEW, READY, RUNNING, BLOCKED, TERMINATED with six arrows. Identify the running -> ready arrow: it decides the answer.",
                 "elements": els, "steps": pyq96_steps()}
@@ -709,12 +705,12 @@ def pyq_2002_scene():
         pos = POS5_W if wide else POS5_N
         edges = [e for e in (EDGES5 if wide else EDGES5_N) if e[0] != "e-pre"]
         H = 350 if wide else 510
-        els = state_nodes(pos, SHORT5, FULL5, r=32 if wide else 27, hide_captions=not wide)
+        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
         els.append({"id": "ghost", "type": "arrow", "from": "run", "to": "ready", "label": "no such edge",
                      "head": "end", "hidden": True, "dashed": True, "tone": "danger",
                      "curve": -0.3 if wide else 0.3})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 2002: the non-preemptive five-state diagram", "height": H,
                 "intro": "Draw the five states of a NON-preemptive OS: created, ready, running, blocked, terminated — with no running -> ready transition.",
                 "elements": els, "steps": pyq02_steps()}
@@ -745,7 +741,7 @@ def pyq_2009_scene():
         lab = {"e-admit": "A", "e-disp": "B", "e-pre": "C", "e-io": "F", "e-ev": "E", "e-exit": "D"}
         edges = [(eid, f, t, lab[eid], c) for eid, f, t, _l, c in (EDGES5 if wide else EDGES5_N)]
         H = 350 if wide else 510
-        els = state_nodes(pos, SHORT5, FULL5, r=32 if wide else 27, hide_captions=not wide)
+        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
         st = statements_2009()
         rows = [["statement", "verdict"],
@@ -755,7 +751,7 @@ def pyq_2009_scene():
                 ["IV: non-preempt?", "FALSE"]]
         els.append({"id": "tb", "type": "table", "x": 20, "y": H + 10, "cellW": 260 if wide else 165,
                     "cellH": 24, "rows": [rows[0]], "header": True})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 2009: statements about the transitions", "height": H + 150 if wide else H + 170,
                 "intro": "The figure labels the transitions A (start->ready), B (ready->running), C (running->ready), D (running->terminated), E (blocked->ready), F (running->blocked). Judge the four statements.",
                 "elements": els, "steps": pyq09_steps(rows)}
@@ -786,7 +782,7 @@ def pyq_2020_scene():
         pos = POS5_W if wide else POS5_N
         edges = EDGES5 if wide else EDGES5_N
         H = 350 if wide else 510
-        els = state_nodes(pos, SHORT5, FULL5, r=32 if wide else 27, hide_captions=not wide)
+        els = state_nodes(pos, FULL5, r=30 if wide else 26, rmap=R5 if wide else None)
         els += state_edges(edges, pos, hide_labels=not wide)
         rows = [["statement", "transition", "true?"],
                 ["I: run->ready", "preempt", "yes"],
@@ -795,7 +791,7 @@ def pyq_2020_scene():
                 ["IV: wait->ready", "event done", "yes"]]
         els.append({"id": "tb", "type": "table", "x": 20, "y": H + 10,
                     "cellW": 200 if wide else 105, "cellH": 24, "rows": [rows[0]], "header": True})
-        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 12, "tone": "accent"})
+        els.append({"id": "note", "type": "text", "x": 20, "y": H - 22, "text": "", "size": 13, "tone": "accent"})
         return {"title": "GATE 2020: which transitions are TRUE?", "height": H + 150 if wide else H + 170,
                 "intro": "With preemptive scheduling, check each claimed transition against the five-state model. The blocked -> running claim is the trap.",
                 "elements": els, "steps": pyq20_steps(rows)}
@@ -834,7 +830,7 @@ def pyq_2024_scene():
                 ["D", "running -> terminated", "yes"]]
         els = [{"id": "tb", "type": "table", "x": 20, "y": 60, "cellW": 170 if wide else 100,
                 "cellH": 30, "rows": [rows[0]], "header": True},
-               {"id": "note", "type": "text", "x": 20, "y": 280, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 280, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "GATE 2024: transitions NOT possible", "height": 310,
                 "intro": "GATE 2024 Set 1 Q15 asks which process state transitions are NOT possible. Test each option against the model.",
                 "elements": els, "steps": pyq24_steps(rows)}
@@ -875,13 +871,13 @@ def pyq_2025_scene():
         wide = W > 400
         els = [
             {"id": "code", "type": "code", "x": 20, "y": 50, "w": 300, "lineH": 22,
-             "lines": PYQ25_CODE, "current": 0, "numbers": True, "size": 11},
+             "lines": PYQ25_CODE, "current": 0, "numbers": True, "size": 13},
             {"id": "cnt", "type": "text", "x": 350 if wide else 20, "y": 70 if wide else 300,
              "text": "ready-queue entries: 0", "size": 14, "tone": "accent", "mono": True},
             {"id": "io", "type": "text", "x": 350 if wide else 20, "y": 105 if wide else 335,
-             "text": "I/O operations so far: 0", "size": 12, "tone": "info", "mono": True},
+             "text": "I/O operations so far: 0", "size": 13, "tone": "info", "mono": True},
             {"id": "note", "type": "text", "x": 350 if wide else 20, "y": 150 if wide else 380,
-             "text": "", "size": 12, "tone": "accent"},
+             "text": "", "size": 13, "tone": "accent"},
         ]
         return {"title": "GATE 2025: counting ready-queue entries (NAT)", "height": 300 if wide else 430,
                 "intro": "Every I/O request is a context switch into the I/O queue and every return from I/O is a context switch back into the ready queue. Count them for this program.",
@@ -915,7 +911,7 @@ def pyq_2015_scene():
                 "cellH": 30, "rows": [rows[0]], "header": True},
                {"id": "rq", "type": "queue", "x": 20, "y": 250 if wide else 270, "cell": 40 if wide else 30, "cap": 10,
                 "items": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"], "label": "ready queue"},
-               {"id": "note", "type": "text", "x": 20, "y": 320 if wide else 360, "text": "", "size": 12, "tone": "accent"}]
+               {"id": "note", "type": "text", "x": 20, "y": 320 if wide else 360, "text": "", "size": 13, "tone": "accent"}]
         return {"title": "GATE 2015: how many processes can be Ready with n CPUs?", "height": 350 if wide else 400,
                 "intro": "GATE 2015 Set 3 Q1: the maximum number of processes in the Ready state on a system with n CPUs. Watch the ready queue stay full whatever n is.",
                 "elements": els, "steps": pyq15_steps(rows)}

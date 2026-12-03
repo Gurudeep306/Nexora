@@ -123,6 +123,26 @@ new, ready, running, waiting. State names are bookkeeping for the kernel — the
 :::
 ::::
 
+::::example{#ex-states-2 level="easy" title="Six moments of one process" depth="standard"}
+Process P: (1) the shell calls fork-like creation, setup not finished; (2) loaded into memory, Q is on the CPU; (3) dispatched and executing; (4) the timer fires; (5) P calls read() for the disk; (6) P's last instruction runs. Name the state after each moment.
+
+:::step{why="Setup not finished = new; loaded but CPU busy = ready; executing = running."}
+(1) new, (2) ready, (3) running.
+:::
+
+:::step{why="Timer preempt sends running → ready; read() sends running → waiting."}
+(4) ready, (5) waiting.
+:::
+
+:::step{why="The last instruction is the exit transition."}
+(6) terminated.
+:::
+
+:::answer
+new, ready, running, ready, waiting, terminated — five different states, six moments, every change one of the six transitions.
+:::
+::::
+
 :::note{#trans-gate title="Why it matters in GATE" depth="quick"}
 GATE 2020 and GATE 2024 ask exactly "which of these transitions are true/possible". The answer is always read off this table. **Common mistake:** saying "a blocked process can go to running when its I/O completes" — it goes to *ready*; the scheduler may then dispatch it, which is a separate transition.
 :::
@@ -156,6 +176,38 @@ A five-state OS. Which of the following can happen: (a) ready → waiting, (b) w
 
 :::answer
 Only (c) and (e). This is the whole of GATE 2020 (answer: I, II, IV true) and GATE 2024 (answer: B, C not possible).
+:::
+::::
+
+::::example{#ex-valid-2 level="medium" title="Who acts in each transition?" depth="standard"}
+Classify the six transitions of the five-state model: which ones are caused by the process itself, and which by the kernel?
+
+:::step{why="The process itself can only do one thing: execute instructions. While running it may request I/O — that is the only transition it causes itself."}
+Only running → waiting (I/O / event wait) is caused by the process (a system call or an explicit wait).
+:::
+
+:::step{why="Admit, dispatch, preempt, event done and exit all happen without the process asking: the kernel moves its PCB."}
+new → ready (admit), ready → running (dispatch), running → ready (preempt), waiting → ready (event done) and running → terminated (exit) are all kernel actions.
+:::
+
+:::answer
+One transition is the process's own (running → waiting); the other five are the kernel's. Corollary: a process that is not running cannot cause any transition at all — which is exactly why ready → waiting and waiting → running are impossible.
+:::
+::::
+
+::::example{#ex-trans-count level="easy" title="Counting transitions and impossible pairs (NAT)" depth="standard"}
+In the seven-state model: (a) how many valid transitions are there? (b) how many ordered pairs of distinct states are NOT transitions?
+
+:::step{why="The seven states add five transitions to the six of the five-state model: suspend/activate for ready, suspend/activate for waiting, and waiting-suspend → ready-suspend."}
+(a) 6 + 5 = 11 valid transitions.
+:::
+
+:::step{why="There are 7·6 = 42 ordered pairs of distinct states; subtract the 11 valid ones."}
+(b) 42 − 11 = 31 impossible pairs.
+:::
+
+:::answer
+(a) 11, (b) 31. General formula: a model with n states and t transitions has n·(n−1) − t impossible ordered pairs (five-state: 20 − 6 = 14).
 :::
 ::::
 
@@ -202,6 +254,22 @@ Preemptive (GATE 1996's option B). If that arrow were absent, as in IT 2006's di
 :::
 ::::
 
+::::example{#ex-preempt-2 level="medium" title="A diagram with a bogus edge" depth="standard"}
+A state diagram for some OS shows the five states and these edges: new→ready, ready→running, running→ready, running→waiting, waiting→ready, running→terminated, and also waiting→running. Which statements are true: (i) the OS is preemptive; (ii) the waiting→running edge is a real transition of the five-state model?
+
+:::step{why="The running→ready edge is present, so the scheduler can take the CPU away: preemptive."}
+(i) TRUE.
+:::
+
+:::step{why="waiting→running is NOT one of the six transitions — no real OS has it. If a figure shows it, the figure is wrong (or it is a different model); the five-state model forbids it."}
+(ii) FALSE.
+:::
+
+:::answer
+(i) true, (ii) false. Read preemption from running→ready only; never trust an invented edge like waiting→running.
+:::
+::::
+
 ## The seven-state model: suspend and resume
 
 Picture the same clinic, but the building is being renovated and some rooms must be vacated. A patient in the waiting room can be told to go home and come back later (**ready suspend**); a patient waiting for an X-ray can also be sent home (**waiting suspend**). Going home is **swapping out**; coming back is **swapping in**. A patient sent home while waiting for the X-ray who gets the results by phone does not come straight into the consulting room — they come back to the waiting room first.
@@ -243,6 +311,46 @@ waiting suspend → ready suspend → (swap in) → ready → (dispatch) → run
 :::
 ::::
 
+::::example{#ex-suspend-2 level="medium" title="Order the suspended life of P" depth="standard"}
+P is ready, gets swapped out, swapped back in, dispatched, then preempted. List the states in order.
+
+:::step{why="ready → ready suspend is the suspend (swap-out) transition done by the medium-term scheduler."}
+ready → ready suspend.
+:::
+
+:::step{why="ready suspend → ready is activate (swap-in); ready → running is dispatch."}
+ready suspend → ready → running.
+:::
+
+:::step{why="The timer preempt sends running → ready (P is in memory, so no suspend)."}
+running → ready.
+:::
+
+:::answer
+ready → ready suspend → ready → running → ready. Five states, four transitions; note the swap pair goes through the *suspended* twin, the preempt does not.
+:::
+::::
+
+::::example{#ex-suspend-3 level="gate" title="I/O completes while swapped out (trap)" depth="standard"}
+P calls read() (running → waiting), is then swapped out (waiting → waiting suspend). While P is on disk the disk interrupt fires. Then memory frees up and P is swapped in, and finally dispatched. Give the state after each of the five events.
+
+:::step{why="read() blocks P: running → waiting; the medium-term scheduler swaps the blocked process out: waiting → waiting suspend."}
+After read(): waiting. After swap-out: waiting suspend.
+:::
+
+:::step{why="The classic trap: the event completed while P was suspended, so P moves to the suspended twin — ready suspend, NOT ready (ready means in memory)."}
+After the disk interrupt: ready suspend.
+:::
+
+:::step{why="Swap-in is activate for the ready twin: ready suspend → ready; only then can dispatch happen: ready → running."}
+After swap-in: ready. After dispatch: running.
+:::
+
+:::answer
+waiting → waiting suspend → ready suspend → ready → running. The impossible answers "waiting suspend → ready" and "ready suspend → running" are the two traps.
+:::
+::::
+
 ## The queues: job, ready and device
 
 Picture three waiting areas of a big office: the **in-tray on the director's desk** (jobs on disk waiting to be started — the **job queue**), the **seats outside the worker's cabin** (processes in memory waiting for the CPU — the **ready queue**), and the **queue at the printer** (processes waiting for one device — a **device queue**, one per device).
@@ -280,6 +388,26 @@ Ready queue, then the disk device queue. Queues hold PCBs — P's memory image s
 :::
 ::::
 
+::::example{#ex-queue-2 level="medium" title="Trace J1 through the queues" depth="standard"}
+Job J1 is on disk. It is admitted, dispatched, requests disk I/O, the I/O completes, and it is dispatched again. Name the queue (or slot) J1's PCB is in after each of the five events.
+
+:::step{why="Before admission J1 sits in the job queue on disk; admit moves it to the ready queue."}
+After creation: job queue. After admit: ready queue.
+:::
+
+:::step{why="Dispatch takes it out of the ready queue into the running slot — the only PCB not in any queue."}
+After dispatch: running (CPU slot).
+:::
+
+:::step{why="The I/O request moves it to that device's queue; the interrupt moves it back to the ready queue."}
+After read(): disk device queue. After I/O done: ready queue.
+:::
+
+:::answer
+job queue → ready queue → running → disk queue → ready queue. Five homes, all of them PCB lists except the running slot.
+:::
+::::
+
 ::::example{#ex-ncpu-1 level="easy" title="Ready with n CPUs (GATE 2015 pattern)" depth="quick"}
 A computer has n CPUs and 10 processes in memory, none blocked. What is the maximum number of processes in the Ready state, as a function of n?
 
@@ -289,6 +417,18 @@ The ready count is 10 − n when n < 10, and 0 otherwise; nothing in the questio
 
 :::answer
 Independent of n — GATE 2015's option D. The ready queue is limited by memory and the process table, never by the number of CPUs (that bounds the *running* count).
+:::
+::::
+
+::::example{#ex-ncpu-2 level="medium" title="Ready count with blocked processes (NAT)" depth="standard"}
+A 3-CPU system has 10 processes in memory; at some instant 2 are blocked on I/O and exactly 3 are running. How many are ready at that instant?
+
+:::step{why="Every process in memory is in exactly one of running, ready, waiting: 10 = 3 + ready + 2."}
+ready = 10 − 3 − 2 = 5.
+:::
+
+:::answer
+5. The CPUs bound only the running count; the rest of the accounting is running + ready + waiting = in-memory total.
 :::
 ::::
 
@@ -327,6 +467,42 @@ The long-term (job) scheduler enforces it.
 :::
 ::::
 
+::::example{#ex-sched-1 level="easy" title="Match the scheduler to the job" depth="standard"}
+Match each decision to its scheduler: (i) which job from disk gets loaded into memory; (ii) which ready process gets the CPU right now; (iii) which in-memory process gets swapped out to free memory.
+
+:::step{why="Loading jobs from the job queue into memory is the long-term scheduler's admit decision."}
+(i) long-term (job) scheduler.
+:::
+
+:::step{why="Picking the next process for the CPU from the ready queue is the short-term scheduler — it runs every few milliseconds."}
+(ii) short-term (CPU) scheduler.
+:::
+
+:::step{why="Swapping out under memory pressure is the medium-term scheduler."}
+(iii) medium-term scheduler.
+:::
+
+:::answer
+(i) long-term, (ii) short-term, (iii) medium-term. The dispatcher does none of these — it only performs the hand-over after (ii).
+:::
+::::
+
+::::example{#ex-sched-2 level="medium" title="Degree of multiprogramming after a swap-out (NAT)" depth="standard"}
+The long-term scheduler admits jobs until 8 processes are in memory (degree of multiprogramming 8). 20 jobs still wait on disk. Then the medium-term scheduler swaps out 2 processes. How many processes are in memory now, and how many jobs still wait on disk?
+
+:::step{why="The degree of multiprogramming counts processes in memory; swapping out removes them from memory."}
+In memory: 8 − 2 = 6.
+:::
+
+:::step{why="The swap-out does not touch the job queue; the long-term scheduler would admit more only if it decided to."}
+On disk: 20 (the swapped-out images are not jobs waiting for admission).
+:::
+
+:::answer
+6 in memory, 20 jobs still in the job queue. The medium-term scheduler changes how many are in memory *right now*; only the long-term scheduler changes the admitted set.
+:::
+::::
+
 ::::example{#ex-dispatch-1 level="easy" title="What the dispatcher does" depth="quick"}
 The short-term scheduler has chosen P2 to run next; P1 is running. List what the dispatcher does, in order.
 
@@ -340,6 +516,22 @@ Switch the page-table base register to P2's table (TLB flushed/tagged); load P2'
 
 :::answer
 Save old → switch address space → load new → jump. All of it is dispatch latency: overhead, not useful work.
+:::
+::::
+
+::::example{#ex-ctx-2 level="easy" title="Cost of one context switch (NAT)" depth="standard"}
+In our cost model a context switch = save PC+registers (4 µs) + address-space switch with TLB flush (2 µs) + load PC+registers (4 µs). A mode switch alone costs 3 µs. Compute (a) the context-switch cost, (b) how many times a mode switch fits in one context switch.
+
+:::step{why="Add the three parts of the switch."}
+(a) 4 + 2 + 4 = 10 µs.
+:::
+
+:::step{why="Divide: a mode switch keeps the same process and address space, so it does less work."}
+(b) 10 / 3 ≈ 3.33 — a context switch is more than three mode switches' worth of work.
+:::
+
+:::answer
+(a) 10 µs, (b) 10/3 ≈ 3.33. Always t1 < t2: the mode switch is a strict part of the context switch.
 :::
 ::::
 
@@ -375,6 +567,22 @@ The page-table base (already in the PCB; the switch just loads it into the regis
 
 :::answer
 PC, registers, state, queue pointers — the processor-state and scheduling parts of the PCB. The memory image never moves; the TLB is flushed, not saved.
+:::
+::::
+
+::::example{#ex-pcb-2 level="medium" title="What belongs to the PCB — and what must NOT be saved" depth="standard"}
+Which of these are fields of the PCB: PID, program counter, CPU registers, process state, priority, open files? And which of these must NOT be saved into the PCB at a context switch: TLB contents, cache line contents?
+
+:::step{why="All six listed items are classic PCB fields: identification, processor state, scheduling, I/O status."}
+PID, PC, registers, state, priority and open files are all PCB fields.
+:::
+
+:::step{why="The TLB and caches are hardware; on an address-space switch they are flushed or tagged. Saving them would be wrong — they belong to the old address space."}
+TLB contents and cache lines must NOT be saved; they are invalidated, not stored.
+:::
+
+:::answer
+PCB holds PID, PC, registers, state, priority, open files (and more: queue pointers, memory info, accounting). The switch saves only the processor state; TLB/caches are flushed.
 :::
 ::::
 
@@ -432,6 +640,18 @@ Trap → save A → pick B → switch address space → load B → resume B. Any
 :::
 ::::
 
+::::example{#ex-ctx-3 level="medium" title="Counting switches in a timeline with idle time (NAT)" depth="standard"}
+On one CPU: P1 runs 0–5, the CPU idles 5–7, P2 runs 7–9, P3 runs 9–14. Count the context switches, counting only handovers of the CPU between two processes (the boot and the idle entry/exit are not process switches).
+
+:::step{why="The running process changes at t = 7 (idle → P2) and at t = 9 (P2 → P3); the 5→7 idle entry involves no other process."}
+Handovers between processes: at 7 and at 9 → 2.
+:::
+
+:::answer
+2 context switches. (If the question counts every dispatch including from idle, it would say so; the rule is to count changes of the running process and read the question's definition.)
+:::
+::::
+
 ::::example{#ex-cost-1 level="medium" title="Overhead of switching" depth="standard"}
 A switch costs $s = 0.5$ ms. What fraction of CPU time is overhead when the quantum is (a) 10 ms, (b) 50 ms?
 
@@ -444,6 +664,22 @@ A switch costs $s = 0.5$ ms. What fraction of CPU time is overhead when the quan
 :::
 ::::
 
+::::example{#ex-cost-2 level="gate" title="Choosing the quantum against the switch cost (NAT)" depth="standard"}
+A switch costs s = 0.5 ms. (a) What is the overhead at q = 5 ms? (b) What is the smallest quantum among 5, 10, 20, 50, 100 ms whose overhead is at most 1%?
+
+:::step{why="overhead = s/(q+s) = 0.5/5.5."}
+(a) 0.5/5.5 = 9.09%.
+:::
+
+:::step{why="Compute each: 5→9.09%, 10→4.76%, 20→2.44%, 50→0.99%, 100→0.5%. The first at or under 1% is 50 ms."}
+(b) q = 50 ms (0.99%).
+:::
+
+:::answer
+(a) 9.09%, (b) 50 ms. Rule: the quantum must be large against the switch cost and small against the response-time target — 50 ms is the smallest offered that beats 1% here.
+:::
+::::
+
 ::::example{#ex-cscount-1 level="easy" title="Counting context switches" depth="quick"}
 On one CPU the timeline is: P1 0–3, P2 3–6, P1 6–9, P3 9–12. How many context switches occurred (not counting the initial dispatch)?
 
@@ -453,6 +689,18 @@ Boundaries at 3 (P1→P2), 6 (P2→P1), 9 (P1→P3).
 
 :::answer
 3 switches. Rule: count the CPU changes in the timeline, not the number of processes.
+:::
+::::
+
+::::example{#ex-life-2 level="easy" title="A short life without preemption (NAT)" depth="standard"}
+A process is admitted, dispatched, blocks on I/O, is woken by the interrupt, dispatched again, and exits. How many transitions, and which?
+
+:::step{why="List the events as transitions: new→ready, ready→running, running→waiting, waiting→ready, ready→running, running→terminated."}
+Six transitions in that order.
+:::
+
+:::answer
+6: admit, dispatch, I/O wait, event done, dispatch, exit. No preempt in this life — compare with the 8-transition life in the animation.
 :::
 ::::
 
@@ -487,6 +735,22 @@ A process runs: one `scanf`, then a loop of 20 `printf` calls, then exits. Each 
 
 :::answer
 21 — exactly GATE 2025's NAT answer. The counting rule: ready-queue entries = number of I/O operations; the creation-time entry is excluded.
+:::
+::::
+
+::::example{#ex-readycount-2 level="gate" title="Ready-queue entries of a mixed program (NAT)" depth="standard"}
+A process runs: one scanf, then a loop of 5 printf calls, then one getchar, then exits. Every I/O request and every return from I/O is a context switch; each return from I/O adds one ready-queue entry. How many ready-queue entries (excluding the initial entry at creation)?
+
+:::step{why="Count I/O operations: 1 scanf + 5 printf + 1 getchar = 7."}
+7 I/O operations.
+:::
+
+:::step{why="Each return from I/O is one ready-queue entry; the initial entry is not counted."}
+7 ready-queue entries.
+:::
+
+:::answer
+7. The rule generalises: ready-queue entries = total I/O operations, whatever mixes scanf/printf/getchar.
 :::
 ::::
 
@@ -644,6 +908,143 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::
 
 :::practice{id="nx-os-01-04-q14" depth="standard"}
+:::
+:::practice{id="nx-os-01-04-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q60" depth="standard"}
 :::
 
 ## Summary

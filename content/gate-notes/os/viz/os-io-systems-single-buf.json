@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "Single buffering with read-ahead (GATE 1997-b-74b)",
- "width": 640,
- "height": 262,
+ "width": 560,
+ "height": 264,
  "narrow": {
   "width": 340,
-  "height": 262,
+  "height": 264,
   "below": 560
  },
  "intro": "Record 3200 B, access 10 ms, transfer 4 ms, process 3 ms, 1000 records, ONE buffer that always reads ahead. First 3 records shown; the pattern repeats 1000 times.",
@@ -16,28 +16,28 @@
    "x": 20,
    "y": 40,
    "text": "1997-b-74(b): one read-ahead buffer, first 3 records",
-   "size": 13,
+   "size": 17,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 14
    }
   },
   {
    "id": "l1",
    "type": "text",
    "x": 20,
-   "y": 62,
+   "y": 64,
    "text": "device",
-   "size": 12,
+   "size": 15,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 12
    }
   },
   {
@@ -45,7 +45,7 @@
    "type": "gantt",
    "x": 20,
    "y": 80,
-   "w": 600,
+   "w": 520,
    "h": 30,
    "t0": 0,
    "t1": 45,
@@ -58,8 +58,8 @@
      "fill": "info"
     }
    ],
+   "size": 16,
    "cursor": 0,
-   "size": 12,
    "narrow": {
     "x": 10,
     "w": 320
@@ -71,27 +71,27 @@
    "x": 20,
    "y": 142,
    "text": "CPU",
-   "size": 12,
+   "size": 15,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "gc",
    "type": "gantt",
    "x": 20,
-   "y": 160,
-   "w": 600,
+   "y": 164,
+   "w": 520,
    "h": 30,
    "t0": 0,
    "t1": 45,
    "bars": [],
+   "size": 16,
    "cursor": 0,
-   "size": 12,
    "narrow": {
     "x": 10,
     "w": 320
@@ -100,16 +100,16 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 224,
+   "x": 280.0,
+   "y": 232,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],
