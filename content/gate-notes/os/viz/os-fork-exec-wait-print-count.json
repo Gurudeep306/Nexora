@@ -1,0 +1,264 @@
+{
+ "version": 1,
+ "title": "fork(); fork(); printf(…): how many lines?",
+ "width": 640,
+ "height": 450,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Two fork() calls then one printf. Every process that exists after the forks runs the printf once: the stack collects the printed lines, 1 → 2 → 4.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "fork();",
+    "fork();",
+    "printf(\"hello\\n\");"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "stk",
+   "type": "stack",
+   "x": 400,
+   "y": 290,
+   "w": 200,
+   "cellH": 26,
+   "items": [],
+   "cap": 4,
+   "label": "lines printed",
+   "mono": true,
+   "narrow": {
+    "x": 200,
+    "y": 240,
+    "w": 120
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "text",
+   "x": 400,
+   "y": 250,
+   "text": "processes at printf: 1",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 200
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 420,
+   "text": "",
+   "size": 12,
+   "tone": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One process is about to run fork(); fork(); printf(\"hello\");. How many times does the printf execute? Track the number of processes that reach line 3.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 process starts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First fork() (line 1): 2 processes now exist, and BOTH continue to line 2 — a child resumes at the statement after fork(), running the same code.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "processes at printf: 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after fork #1: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both processes reach line 2 and each runs fork() — children again continue after it.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "processes at printf: 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "both fork again at line 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second fork() done: each of the 2 processes created a child, so 4 processes now reach line 3, the printf.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "processes at printf: 4"
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "items": [
+       "hello 1",
+       "hello 2"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after fork #2: 4 processes at printf"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The printf executes once per process: the stack collects the lines — first 2 appear, then all 4. n fork() calls in a row → 2^n processes → the next statement runs 2^n times.",
+   "patches": [
+    {
+     "id": "stk",
+     "set": {
+      "items": [
+       "hello 1",
+       "hello 2",
+       "hello 3",
+       "hello 4"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 × hello"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each process runs printf exactly once — but the four lines can interleave in any order, and each process's copy of the program is independent from here on.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one printf per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: printf writes into a stdio BUFFER, and fork() copies that buffer too. If output goes to a pipe (fully buffered) and nothing is flushed between fork and exit, every child re-flushes the inherited buffer — you can see MORE than 2^n lines. GATE counts executions of the statement (2^n); flush with fflush(stdout) before forking to make the output match.",
+   "patches": [
+    {
+     "id": "stk",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "buffering trap: flush before fork"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: k consecutive fork() calls → 2^k processes → any statement after them executes 2^k times. Here 2^2 = 4 hellos.",
+   "patches": [
+    {
+     "id": "stk",
+     "set": {
+      "items": [
+       "hello 1",
+       "hello 2",
+       "hello 3",
+       "hello 4"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^k prints = 4"
+     }
+    }
+   ]
+  }
+ ]
+}

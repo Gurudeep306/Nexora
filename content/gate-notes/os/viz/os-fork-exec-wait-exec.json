@@ -1,0 +1,308 @@
+{
+ "version": 1,
+ "title": "exec replaces the program image, not the process",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 630,
+  "below": 560
+ },
+ "intro": "In the child after fork, execl(\"/bin/ls\", …) loads a brand-new program over the old image. Watch what changes — code, memory — and what does not: the pid and the open files.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "pid_t p = fork();",
+    "if (p == 0) {",
+    "    execl(\"/bin/ls\", \"ls\", \"-l\", NULL);",
+    "    perror(\"exec failed\");",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "before",
+   "type": "box",
+   "x": 20,
+   "y": 260,
+   "w": 285,
+   "h": 150,
+   "label": "child image BEFORE exec",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "y": 240
+   }
+  },
+  {
+   "id": "after",
+   "type": "box",
+   "x": 335,
+   "y": 260,
+   "w": 285,
+   "h": 150,
+   "label": "child image AFTER exec",
+   "tone": "muted",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 410
+   }
+  },
+  {
+   "id": "b1",
+   "type": "text",
+   "x": 35,
+   "y": 300,
+   "text": "pid 101 · code: parent program",
+   "size": 11,
+   "tone": "ink",
+   "narrow": {
+    "y": 280
+   }
+  },
+  {
+   "id": "b2",
+   "type": "text",
+   "x": 35,
+   "y": 322,
+   "text": "a = 0 · heap · stack · open fds",
+   "size": 11,
+   "tone": "ink",
+   "narrow": {
+    "y": 302
+   }
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 350,
+   "y": 300,
+   "text": "pid 101 (UNCHANGED) · code: /bin/ls",
+   "size": 11,
+   "tone": "ink",
+   "hidden": true,
+   "narrow": {
+    "x": 35,
+    "y": 450
+   }
+  },
+  {
+   "id": "a2",
+   "type": "text",
+   "x": 350,
+   "y": 322,
+   "text": "fresh text/data/heap/stack · open fds KEPT",
+   "size": 11,
+   "tone": "ink",
+   "hidden": true,
+   "narrow": {
+    "x": 35,
+    "y": 472
+   }
+  },
+  {
+   "id": "ar",
+   "type": "arrow",
+   "from": "before",
+   "to": "after",
+   "hidden": true,
+   "label": "exec"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 440,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 590
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The parent calls fork() (line 1). The parent gets the child's pid and skips the if; the child gets 0 and enters the branch.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork: parent skips, child enters"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child (p == 0) is a copy of the parent and would run the parent's code forever. exec is how it becomes a DIFFERENT program.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child branch: p == 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "execl(\"/bin/ls\", \"ls\", \"-l\", NULL) is a library wrapper over the execve system call. It takes the path and the argument list (NULL-terminated): argv = {\"ls\", \"-l\"}.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "execl → execve syscall"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel loads /bin/ls over the child's address space: the old text, data, heap and stack are DISCARDED and replaced by the new program's image. The exec call itself never returns on success.",
+   "patches": [
+    {
+     "id": "after",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "image replaced"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But the PROCESS is not replaced: the pid stays 101, the PCB stays, and the open file descriptors (stdin/stdout/stderr, sockets) survive — that is why the new program can still print to the same terminal.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "pid 101 unchanged, fds kept"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only if exec FAILS (bad path) does it return −1, and then line 4 runs: perror prints the error. That is why the error check sits right after the exec call.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exec returns only on failure"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The family: execl/execle take an argument list; execv/execvp take an argv vector; the p-suffixed ones (execlp, execvp) search PATH like the shell does.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "execl/execv/execlp/execvp"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Underneath them all is one system call: execve(path, argv, envp) — the only exec that is a syscall; the other five are C-library wrappers that build argv/envp and call it.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one syscall: execve"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: fork makes the copy, exec replaces the copy's image (same pid, same open files), and the parent's wait collects it. fork + exec + wait = every new program on Unix.",
+   "patches": [
+    {
+     "id": "before",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "after",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork + exec + wait"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,486 @@
+{
+ "version": 1,
+ "title": "Copy-on-write: fork copies nothing until someone writes",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "After fork(), all 16 data pages are shared read-only. Watch the child write 5 pages: each write copies exactly that one page. The chart compares pages copied with and without COW.",
+ "elements": [
+  {
+   "id": "grid",
+   "type": "grid",
+   "x": 20,
+   "y": 70,
+   "rows": 4,
+   "cols": 4,
+   "cell": 34,
+   "values": [
+    [
+     "p0",
+     "p1",
+     "p2",
+     "p3"
+    ],
+    [
+     "p4",
+     "p5",
+     "p6",
+     "p7"
+    ],
+    [
+     "p8",
+     "p9",
+     "p10",
+     "p11"
+    ],
+    [
+     "p12",
+     "p13",
+     "p14",
+     "p15"
+    ]
+   ],
+   "highlight": [],
+   "mono": true,
+   "narrow": {
+    "cell": 30
+   }
+  },
+  {
+   "id": "gt",
+   "type": "text",
+   "x": 20,
+   "y": 50,
+   "text": "16 data pages after fork()",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold"
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 220,
+   "y": 240,
+   "w": 200,
+   "h": 110,
+   "max": 16,
+   "unit": " pages",
+   "bars": [
+    {
+     "label": "no COW",
+     "value": 16,
+     "tone": "danger"
+    },
+    {
+     "label": "with COW",
+     "value": 0,
+     "tone": "success"
+    }
+   ],
+   "label": "pages copied at fork",
+   "narrow": {
+    "x": 20,
+    "y": 250,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "text": "",
+   "size": 12,
+   "tone": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "fork() without copy-on-write would copy all 16 data pages at once — the red bar. Modern kernels instead mark every page SHARED read-only in both processes and copy the page table only.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "all 16 pages shared (read-only)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes page p0: the write faults (page is read-only), and NOW the kernel copies just that one page — p0 turns private to the child. Pages written so far: 1.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p0 copied on write (1 of 16)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes page p1: the write faults (page is read-only), and NOW the kernel copies just that one page — p1 turns private to the child. Pages written so far: 2.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 2,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p1 copied on write (2 of 16)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes page p2: the write faults (page is read-only), and NOW the kernel copies just that one page — p2 turns private to the child. Pages written so far: 3.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 3,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p2 copied on write (3 of 16)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes page p3: the write faults (page is read-only), and NOW the kernel copies just that one page — p3 turns private to the child. Pages written so far: 4.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 4,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p3 copied on write (4 of 16)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes page p4: the write faults (page is read-only), and NOW the kernel copies just that one page — p4 turns private to the child. Pages written so far: 5.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 5,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p4 copied on write (5 of 16)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After 5 writes: only 5 of 16 pages were copied; 11 stay shared. fork() is cheap because the child usually execs immediately (exec throws the copy away) or writes little.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no COW",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "with COW",
+        "value": 5,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "COW copied 5, shared 11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: fork() + COW copies the page table and NO data pages; each page is copied only when one side writes it. That is why fork is fast enough to run for every shell command.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "COW: copy only on write"
+     }
+    }
+   ]
+  }
+ ]
+}

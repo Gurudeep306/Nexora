@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "title": "fork() in a loop: the count doubles every iteration",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "for (i = 0; i < 3; i++) fork(); — every process that exists runs every iteration, so the number of processes doubles each time: 1, 2, 4, 8. The chart counts live processes after each iteration.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "int i;",
+    "for (i = 0; i < 3; i++)",
+    "    fork();",
+    "printf(\"done\\n\");"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 380,
+   "y": 280,
+   "w": 240,
+   "h": 120,
+   "max": 8,
+   "unit": "",
+   "bars": [
+    {
+     "label": "start",
+     "value": 1,
+     "tone": "muted"
+    },
+    {
+     "label": "i=0",
+     "value": 2,
+     "tone": "accent"
+    },
+    {
+     "label": "i=1",
+     "value": 4,
+     "tone": "accent"
+    },
+    {
+     "label": "i=2",
+     "value": 8,
+     "tone": "accent"
+    }
+   ],
+   "label": "processes alive",
+   "narrow": {
+    "x": 20,
+    "y": 250,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 430,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The loop will run fork() three times (i = 0, 1, 2). Crucially, EVERY process that exists runs the whole loop again — children included. Start: 1 process.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 process at start"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0: the loop condition 0 < 3 is true for the only process, so it reaches line 3.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=0: condition true"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0: the only process calls fork(). It is now 2 processes, both with i = 0 done and moving to i = 1.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=1",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "i=2",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=0: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1: BOTH processes evaluate the condition (each has its own i = 1) and both reach the fork line.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=1: 2 processes pass the condition"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1: both processes execute fork() — each creates one child. 2 × 2 = 4 processes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "i=2",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=1: 4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2: all 4 processes pass the condition and reach the fork line.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=2: 4 processes pass the condition"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2: all 4 processes fork again. 4 × 2 = 8 processes, and the loop ends for everyone (i = 3 fails the condition).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=2: 8 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So 3 fork calls in a loop made 2^3 = 8 processes: the original plus 2^3 − 1 = 7 CHILDREN. The printf after the loop would run 8 times, once per process.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 processes → 7 children, 8 printfs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General closed form: `for (i = 0; i < n; i++) fork();` creates 2^n processes in total, i.e. 2^n − 1 children. n = 10 gives 1023 children; n = 20 gives over a million. This is the single most asked fork pattern in GATE (2008, 2012, IT 2004).",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "children = 2^n − 1 = 7"
+     }
+    }
+   ]
+  }
+ ]
+}

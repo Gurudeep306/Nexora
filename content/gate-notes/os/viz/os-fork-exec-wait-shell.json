@@ -1,0 +1,469 @@
+{
+ "version": 1,
+ "title": "How a shell runs your command: fork → exec → wait",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "The shell's main loop, step by step: read a command, fork, the child execs the command, the parent waits for it, then the loop repeats.",
+ "elements": [
+  {
+   "id": "n-read",
+   "type": "node",
+   "cx": 110,
+   "cy": 90,
+   "r": 24,
+   "label": "read",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 70,
+    "r": 20
+   }
+  },
+  {
+   "id": "t-read",
+   "type": "text",
+   "x": 110,
+   "y": 96,
+   "text": "read cmd",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 200,
+    "y": 76,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "n-fork",
+   "type": "node",
+   "cx": 330,
+   "cy": 90,
+   "r": 24,
+   "label": "fork",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 160,
+    "r": 20
+   }
+  },
+  {
+   "id": "t-fork",
+   "type": "text",
+   "x": 330,
+   "y": 96,
+   "text": "fork()",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 200,
+    "y": 166,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "n-exec",
+   "type": "node",
+   "cx": 520,
+   "cy": 190,
+   "r": 24,
+   "label": "exec",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 250,
+    "r": 20
+   }
+  },
+  {
+   "id": "t-exec",
+   "type": "text",
+   "x": 520,
+   "y": 196,
+   "text": "exec(cmd)",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 200,
+    "y": 256,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "n-wait",
+   "type": "node",
+   "cx": 330,
+   "cy": 290,
+   "r": 24,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 340,
+    "r": 20
+   }
+  },
+  {
+   "id": "t-wait",
+   "type": "text",
+   "x": 330,
+   "y": 296,
+   "text": "wait()",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 200,
+    "y": 346,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "n-child",
+   "type": "node",
+   "cx": 520,
+   "cy": 90,
+   "r": 24,
+   "label": "C",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 60,
+    "cy": 160,
+    "r": 20
+   }
+  },
+  {
+   "id": "t-child",
+   "type": "text",
+   "x": 520,
+   "y": 96,
+   "text": "child",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90,
+    "y": 166,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "n-read",
+   "to": "n-fork",
+   "curve": 0,
+   "hidden": false
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "n-fork",
+   "to": "n-child",
+   "curve": 0,
+   "hidden": false
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "n-child",
+   "to": "n-exec",
+   "curve": 0,
+   "hidden": false
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "n-fork",
+   "to": "n-wait",
+   "curve": 0.15,
+   "hidden": false
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "n-wait",
+   "to": "n-read",
+   "curve": 0.2,
+   "hidden": false
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "n-exec",
+   "to": "n-read",
+   "curve": -0.25,
+   "hidden": false
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 380,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 440
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every command you type at a shell is run by this loop. The shell reads a command line (here: ls -l).",
+   "patches": [
+    {
+     "id": "n-read",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-read",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1. read command"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The shell calls fork(). Now there are two copies of the shell, both at the same point.",
+   "patches": [
+    {
+     "id": "n-read",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n-fork",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-fork",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2. fork()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() splits the shell: both copies continue after it, but the return value sends them different ways — child gets 0, parent gets the child's pid.",
+   "patches": [
+    {
+     "id": "n-fork",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2b. return value splits the paths"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CHILD calls exec(cmd): its image is replaced by the command's program. The child never returns to the shell loop — if exec fails, the child prints an error and exits instead.",
+   "patches": [
+    {
+     "id": "n-child",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-child",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n-exec",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-exec",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3. child: exec(cmd)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The PARENT calls wait(): it blocks until the child terminates, collects its exit status, and reaps it — so no zombie is left behind.",
+   "patches": [
+    {
+     "id": "n-child",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "n-wait",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4. parent: wait()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child's exit status travels back through wait(): the shell can tell whether the command succeeded (status 0) or failed — that is the $? you see after a command.",
+   "patches": [
+    {
+     "id": "n-wait",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit status → $?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When wait returns, the child is gone (reaped, no zombie). The shell prints the next prompt and reads the next command — the cycle repeats.",
+   "patches": [
+    {
+     "id": "n-exec",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n-wait",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5. loop back: read next command"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a shell is exactly: loop { read; fork; child execs; parent waits }. fork+exec+wait together are how every new program starts on Unix.",
+   "patches": [
+    {
+     "id": "n-read",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-read",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork + exec + wait = new program"
+     }
+    }
+   ]
+  }
+ ]
+}

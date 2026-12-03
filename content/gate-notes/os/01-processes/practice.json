@@ -2182,5 +2182,516 @@
         "t": "Nothing changes, because LWPs never block"
       }
     ]
+  },
+  {
+    "id": "nx-os-01-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process executes `for (i = 0; i < 3; i++) fork();`. The total number of child processes created is",
+    "options": [
+      {
+        "l": "A",
+        "t": "3"
+      },
+      {
+        "l": "B",
+        "t": "7"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "6"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each iteration doubles the number of processes: 1 → 2 → 4 → 8, because children also run the remaining iterations.",
+      "Children = 2^3 − 1 = 7 (the original process is not a child)."
+    ],
+    "concept": "fork in a loop: 2^n processes, 2^n − 1 children.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "8 counts the original process too; the question asks for children."
+      },
+      {
+        "answer": "A",
+        "why": "3 would be right only if the original process alone ran the loop."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "ex-loop-n"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the return value of a successful fork() call are TRUE? (One or more options may be correct.)\n\n(A) The parent receives the child's pid, a positive integer.\n(B) The child receives the parent's pid.\n(C) The child receives 0.\n(D) On failure fork() returns −1 and no child is created.",
+    "options": [
+      {
+        "l": "A",
+        "t": "The parent receives the child's pid, a positive integer"
+      },
+      {
+        "l": "B",
+        "t": "The child receives the parent's pid"
+      },
+      {
+        "l": "C",
+        "t": "The child receives 0"
+      },
+      {
+        "l": "D",
+        "t": "On failure fork() returns −1 and no child is created"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The parent gets the child's pid (so it can wait for or signal the child); the child gets 0 — that is what `if (fork() == 0)` tests.",
+      "On failure (e.g. process table full, EAGAIN) fork() returns −1 and creates nothing."
+    ],
+    "concept": "fork returns pid to parent, 0 to child, −1 on failure.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The child never receives the parent's pid; it receives 0."
+      }
+    ],
+    "blocks": [
+      "fork-returns",
+      "trap-fork-return"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `for (i = 0; i < 10; i++) if (i % 2 == 0) fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      31,
+      31
+    ],
+    "solution": [
+      "fork runs only for even i: i = 0, 2, 4, 6, 8 — five iterations.",
+      "Each such iteration doubles the population (children run the loop too): 2^5 = 32 processes → 2^5 − 1 = 31 children."
+    ],
+    "concept": "Conditional fork in a loop: 2^ceil(n/k) − 1.",
+    "common_wrong": [
+      {
+        "answer": [
+          1023,
+          1023
+        ],
+        "why": "1023 = 2^10 − 1 counts all ten iterations forking; only the five even ones do."
+      }
+    ],
+    "blocks": [
+      "cond-count-def",
+      "ex-cond-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process executes `for (i = 0; i < 4; i++) fork();` and then every process prints one line. How many child processes are created in total? (Answer in integer)",
+    "answer": [
+      15,
+      15
+    ],
+    "solution": [
+      "Four iterations, each doubling: 2^4 = 16 processes.",
+      "Children = 16 − 1 = 15; the printf afterwards runs 16 times."
+    ],
+    "concept": "2^n − 1 children; a statement after the loop runs 2^n times.",
+    "common_wrong": [
+      {
+        "answer": [
+          16,
+          16
+        ],
+        "why": "16 is the total process count including the original; children are 15."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "trick-loop-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Consider: `int a = 0; if (fork() == 0) { a = a + 7; printf(\"%d %p\", a, &a); } else { a = a - 3; printf(\"%d %p\", a, &a); }`. Let u, v be the parent's printed value and address, x, y the child's. Which is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "u = x + 10 and v = y"
+      },
+      {
+        "l": "B",
+        "t": "u + 10 = x and v ≠ y"
+      },
+      {
+        "l": "C",
+        "t": "u + 10 = x and v = y"
+      },
+      {
+        "l": "D",
+        "t": "u = x + 10 and v ≠ y"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Child: x = 0 + 7 = 7. Parent: u = 0 − 3 = −3. So u + 10 = 7 = x (the difference is 7 − (−3) = 10).",
+      "fork copied the address space layout, so &a has the same VIRTUAL address in both: v = y."
+    ],
+    "concept": "Values diverge by the branch difference; virtual addresses stay equal after fork.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "u = x + 10 would need u = 17; actually u = −3 = x − 10, so u + 10 = x."
+      },
+      {
+        "answer": "B",
+        "why": "v = y: the copied address space keeps virtual addresses identical."
+      }
+    ],
+    "blocks": [
+      "fork-def",
+      "ex-fork-values"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider: `int x = 2; while (x > 0) { fork(); printf(\"hello\"); wait(NULL); x--; }`. The total number of times the printf statement is executed is ________. (Answer in integer)",
+    "answer": [
+      6,
+      6
+    ],
+    "solution": [
+      "Iteration 1: 1 process forks → 2 processes, both print: 2. Iteration 2: both (x = 1) fork → 4 processes, all print: 4.",
+      "Total = 2 + 4 = 6. (wait reaps one child per process and does not change the count.)"
+    ],
+    "concept": "Prints per while-iteration double: 2 + 4 + … = 2^(x0+1) − 2 for x0 iterations.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 would count one print per iteration by the original process only; children print too."
+      },
+      {
+        "answer": [
+          4,
+          4
+        ],
+        "why": "4 = 2^2 counts processes at the end, not printed lines."
+      }
+    ],
+    "blocks": [
+      "print-count-def",
+      "ex-while-print"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Consider: `for (i = 0; i < 3; i++) { if (fork() == 0) continue; break; } printf(\"Hello!\");`. The total number of times printf is executed is ________. (Answer in integer)",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Each iteration the surviving process forks; the child (0) continues, the parent (pid) breaks and prints.",
+      "After 3 iterations: 3 parents printed, plus the final child (i = 3, loop ends) prints → 4."
+    ],
+    "concept": "fork==0 continue / break: n iterations → n + 1 printers.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 counts only the parents that broke out; the last child also reaches the printf."
+      }
+    ],
+    "blocks": [
+      "cond-count-def",
+      "ex-cond-2026"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `fork(); fork(); fork(); printf(\"x\\n\");`. How many lines does the program print in total? (Answer in integer)",
+    "answer": [
+      8,
+      8
+    ],
+    "solution": [
+      "Three doublings: 2^3 = 8 processes all reach the printf.",
+      "8 lines."
+    ],
+    "concept": "A statement after k consecutive fork() calls executes 2^k times.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 would be right if only the original process printed."
+      }
+    ],
+    "blocks": [
+      "print-count-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the child after fork(), `execl(\"/bin/ls\", \"ls\", NULL);` is called and the file exists. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "execl never returns; the child's image is replaced by /bin/ls"
+      },
+      {
+        "l": "B",
+        "t": "execl returns 0 and the child continues with the old program"
+      },
+      {
+        "l": "C",
+        "t": "execl returns the new program's pid"
+      },
+      {
+        "l": "D",
+        "t": "execl returns −1 because exec cannot run in a child"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "On success exec replaces the whole image and never returns — execution continues in /bin/ls.",
+      "It returns −1 only on failure (file missing, no permission)."
+    ],
+    "concept": "exec returns only on failure.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "exec does not return 0 on success; it does not return at all."
+      }
+    ],
+    "blocks": [
+      "exec-def",
+      "trap-exec-return"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A process with pid 500 and an open file descriptor calls a successful exec. Which of the following survive the exec? (One or more options may be correct.)\n\n(A) The contents of its address space (variables, heap).\n(B) Its process id.\n(C) Its open file descriptors.\n(D) Its parent process id.",
+    "options": [
+      {
+        "l": "A",
+        "t": "The contents of its address space (variables, heap)"
+      },
+      {
+        "l": "B",
+        "t": "Its process id"
+      },
+      {
+        "l": "C",
+        "t": "Its open file descriptors"
+      },
+      {
+        "l": "D",
+        "t": "Its parent process id"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "exec rebuilds the address space from the new file — old variables and heap are gone (A false).",
+      "The process itself is not replaced: pid (500) and parent pid stay, and open file descriptors survive, so the new program inherits stdin/stdout."
+    ],
+    "concept": "exec keeps pid, ppid and open fds; it discards the memory image.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "Open file descriptors DO survive exec — forgetting them misses option C."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The address space contents do NOT survive; exec rebuilds the image from the new file."
+      }
+    ],
+    "blocks": [
+      "exec-preserves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process with 16 data pages calls fork() with copy-on-write enabled. The child then writes exactly 5 of the pages and nothing else. How many data pages were physically copied because of the fork? (Answer in integer)",
+    "answer": [
+      5,
+      5
+    ],
+    "solution": [
+      "With COW, fork copies only the page table; each data page is copied on the first write to it.",
+      "The child wrote 5 pages → 5 pages copied; the other 11 stay shared."
+    ],
+    "concept": "COW: pages copied = pages written; unwritten pages stay shared.",
+    "common_wrong": [
+      {
+        "answer": [
+          16,
+          16
+        ],
+        "why": "16 is the no-COW cost; with COW only written pages are copied."
+      }
+    ],
+    "blocks": [
+      "cow-def",
+      "ex-cow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `fork(); fork(); fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "2^3 = 8 processes in total; children = 8 − 1 = 7."
+    ],
+    "concept": "n straight fork() calls → 2^n − 1 children.",
+    "common_wrong": [
+      {
+        "answer": [
+          8,
+          8
+        ],
+        "why": "8 includes the original process."
+      }
+    ],
+    "blocks": [
+      "tree-def",
+      "ex-tree-3"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process with no children calls `wait(NULL)`. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It blocks forever"
+      },
+      {
+        "l": "B",
+        "t": "It returns 0 immediately"
+      },
+      {
+        "l": "C",
+        "t": "It returns the pid of a child"
+      },
+      {
+        "l": "D",
+        "t": "It returns −1 immediately and sets errno to ECHILD"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "With no children there is nothing to wait for: wait returns −1 at once with errno = ECHILD (it does not block).",
+      "With children it blocks until one exits and returns that child's pid."
+    ],
+    "concept": "wait with no children → −1 / ECHILD, non-blocking.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "wait only blocks when children exist; with none it fails immediately."
+      }
+    ],
+    "blocks": [
+      "wait-rules"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process executes `for (i = 0; i < 6; i++) fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      63,
+      63
+    ],
+    "solution": [
+      "Six doublings: 2^6 = 64 processes; children = 64 − 1 = 63."
+    ],
+    "concept": "2^n − 1 for a loop of n forks.",
+    "common_wrong": [
+      {
+        "answer": [
+          64,
+          64
+        ],
+        "why": "64 is the total process count including the original."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "ex-loop-big"
+    ],
+    "source": "nexora"
   }
 ]

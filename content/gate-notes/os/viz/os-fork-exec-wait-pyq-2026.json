@@ -1,0 +1,471 @@
+{
+ "version": 1,
+ "title": "PYQ 2026-1 walkthrough: fork==0 continue / break → 4 printfs",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "GATE 2026-1 (NAT): the loop forks every iteration; the child continues, the parent breaks and prints. The chain on the right shows the 4 processes that reach the printf.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "int i;",
+    "for (i = 0; i < 3; i++) {",
+    "    if (fork() == 0)",
+    "        continue;",
+    "    break;",
+    "}",
+    "printf(\"Hello!\");"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "c0",
+   "type": "node",
+   "cx": 430,
+   "cy": 90,
+   "r": 18,
+   "label": "P0",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 60,
+    "cy": 250
+   }
+  },
+  {
+   "id": "ca0",
+   "type": "text",
+   "x": 430,
+   "y": 118,
+   "text": "prints",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 60,
+    "y": 278
+   }
+  },
+  {
+   "id": "c1",
+   "type": "node",
+   "cx": 500,
+   "cy": 90,
+   "r": 18,
+   "label": "P1",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 140,
+    "cy": 250
+   }
+  },
+  {
+   "id": "ca1",
+   "type": "text",
+   "x": 500,
+   "y": 118,
+   "text": "prints",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 140,
+    "y": 278
+   }
+  },
+  {
+   "id": "ar1",
+   "type": "arrow",
+   "from": "c0",
+   "to": "c1",
+   "hidden": true
+  },
+  {
+   "id": "c2",
+   "type": "node",
+   "cx": 570,
+   "cy": 90,
+   "r": 18,
+   "label": "P2",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 220,
+    "cy": 250
+   }
+  },
+  {
+   "id": "ca2",
+   "type": "text",
+   "x": 570,
+   "y": 118,
+   "text": "prints",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 278
+   }
+  },
+  {
+   "id": "ar2",
+   "type": "arrow",
+   "from": "c1",
+   "to": "c2",
+   "hidden": true
+  },
+  {
+   "id": "c3",
+   "type": "node",
+   "cx": 620,
+   "cy": 90,
+   "r": 18,
+   "label": "P3",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 300,
+    "cy": 250
+   }
+  },
+  {
+   "id": "ca3",
+   "type": "text",
+   "x": 620,
+   "y": 118,
+   "text": "prints",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 300,
+    "y": 278
+   }
+  },
+  {
+   "id": "ar3",
+   "type": "arrow",
+   "from": "c2",
+   "to": "c3",
+   "hidden": true
+  },
+  {
+   "id": "cnt",
+   "type": "text",
+   "x": 430,
+   "y": 150,
+   "text": "printers so far: 0",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 215
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 310
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2026-1 (NAT): for (i = 0; i < 3; i++) { if (fork() == 0) continue; break; } printf(\"Hello!\"); — how many printfs? The child continues the loop; the parent breaks out and prints.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child continues, parent breaks+prints"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0: the surviving process calls fork(). The CHILD (return 0) takes continue → next iteration. The PARENT (return pid) takes break → straight to the printf.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ca0",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "printers so far: 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=0: child continues, parent prints"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1: the surviving process calls fork(). The CHILD (return 0) takes continue → next iteration. The PARENT (return pid) takes break → straight to the printf.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ca1",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "printers so far: 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=1: child continues, parent prints"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2: the surviving process calls fork(). The CHILD (return 0) takes continue → next iteration. The PARENT (return pid) takes break → straight to the printf.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ca2",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "printers so far: 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=2: child continues, parent prints"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After i = 2 the chain's last child increments to i = 3: the condition 3 < 3 fails, so it falls out of the loop and reaches the printf too.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=3: loop ends for the last child"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Printers: the 3 parents that broke out (P0, P1, P2) plus the final child = 4 processes → 4 printfs. Children created: 3 = 3. Answer: 4 (NAT).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ca3",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "printers so far: 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 printfs = 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trace the return values: every fork() gives the child 0 (→ continue) and the parent a pid (→ break). So exactly one chain of children survives the loop; everyone else has already printed.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child: 0 → continue; parent: pid → break"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pattern: each iteration one process survives the loop (the chain of children) and one leaves to print. n iterations → n + 1 printers. Here n = 3 → 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "n iterations → n+1 printers = 4"
+     }
+    }
+   ]
+  }
+ ]
+}
