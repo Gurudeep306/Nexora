@@ -1356,6 +1356,73 @@ def xor_delay_timing():
                 "A circuit of two stages: P = A ⊕ A delayed by 1, then B = P ⊕ P delayed by 3. XOR gates and wires have no delay.", els, st)
 
 
+@scene
+def simplify_steps():
+    """Animate the GATE-2004-style simplification x'y' + xy + x'y → x' + y."""
+    XY = ["x", "y"]
+    chain = ["x'y' + xy + x'y", "x'y' + x'y + xy", "x'(y' + y) + xy", "x' + xy", "x' + y"]
+    for a, b in zip(chain, chain[1:]):
+        assert bl.equal(a, b, XY), (a, b)
+    assert bl.tt(chain[0], XY) == bl.tt("x' + y", XY)
+    W, NW = 640, 360
+    els = [*heads("Simplifying x′y′ + xy + x′y step by step", "Simplify x′y′+xy+x′y", W),
+           text("cap", W / 2, 58, "", {"x": NW / 2, "y": 56, "size": 14}, anchor="middle", size=15, tone="accent")]
+    ys = [100, 160, 220, 280, 340]
+    nys = [92, 146, 200, 254, 308]
+    for k, e in enumerate(chain):
+        els.append(text(f"s{k}", 60, ys[k], e, {"x": 40, "y": nys[k], "size": 15}, size=17, mono=True,
+                        tone="muted" if k else "ink"))
+        if k:
+            els.append(line(f"a{k}", [[W / 2, ys[k - 1] + 16], [W / 2, ys[k] - 16]], {"points": [[NW / 2, nys[k - 1] + 14], [NW / 2, nys[k] - 14]]},
+                            tone="muted", hidden=True))
+    els.append(text("verdict", W / 2, 392, "", {"x": NW / 2, "y": 352, "size": 14}, anchor="middle", size=15, weight="bold"))
+    why = ["start", "commutativity: reorder the terms", "factor x′ out of the first two terms (distributivity)",
+           "y′ + y = 1 (complement), so x′·1 = x′ (identity)", "redundant literal: x′ + xy = x′ + y"]
+    st = [step(f"Start: {chain[0]}. No single law applies yet — look for a pair of terms sharing a literal.", ("s0", {"tone": "accent"}), ("cap", {"text": why[0]}))]
+    for k in range(1, len(chain)):
+        st.append(step(f"Step {k}: {chain[k - 1]} → {chain[k]} — {why[k]}.",
+                       (f"a{k}", {"hidden": False}), (f"s{k - 1}", {"tone": "muted"}), (f"s{k}", {"tone": "accent"}),
+                       ("cap", {"text": why[k]})))
+    st.append(step("x′ + y is the simplest sum of products: a truth table over all 4 rows confirms every step was an identity.",
+                   *[(f"s{k}", {"tone": "success" if k == len(chain) - 1 else "muted"}) for k in range(len(chain))],
+                   ("verdict", {"text": "x′y′ + xy + x′y = x′ + y  ✓ (all 4 rows agree)", "tone": "success"})))
+    return spec("Simplifying an expression with the laws, one step at a time", (W, 420), (NW, 384),
+                "The expression x′y′ + xy + x′y will be rewritten step by step down to x′ + y, each step naming the law used.", els, st)
+
+
+@scene
+def truth_fill():
+    """Perfect induction: fill the truth table of (x + y)′ and x′y′ row by row."""
+    XY = ["x", "y"]
+    lhs, rhs = "(x + y)'", "x'y'"
+    assert bl.tt(lhs, XY) == bl.tt(rhs, XY) == bl.complement_tt(bl.tt("x + y", XY))
+    W, NW = 640, 360
+    heads_ = ["x", "y", "x + y", "(x + y)′", "x′", "y′", "x′y′"]
+    body = []
+    for r in bl.rows(XY):
+        s = bl.ev(bl.parse("x + y"), r)
+        body.append([str(r["x"]), str(r["y"]), str(s), str(1 - s), str(1 - r["x"]), str(1 - r["y"]), str((1 - r["x"]) & (1 - r["y"]))])
+    ncol = len(heads_)
+    cw, ncw, ch, nch = 82, 44, 30, 26
+    x0, nx0 = (W - ncol * cw) / 2, (NW - ncol * ncw) / 2
+    y0, ny0 = 90, 84
+    els = [*heads("Proving De Morgan by perfect induction: (x + y)′ = x′y′", "Prove (x+y)′ = x′y′", W)]
+    els.append(tbl("t", x0, y0, cw, ch, [heads_] + [[" "] * ncol for _ in body], {"x": nx0, "y": ny0, "cellW": ncw, "cellH": nch}))
+    els.append(text("verdict", W / 2, y0 + (1 + len(body)) * ch + 34, "", {"x": NW / 2, "y": ny0 + (1 + len(body)) * nch + 30, "size": 14},
+                    anchor="middle", size=15, weight="bold"))
+    st = [step("List all 2^2 = 4 rows of the variables x, y — a complete enumeration, no row can be missed.")]
+    for i, r in enumerate(body):
+        cols = [2, 3] if i == 0 else None
+        st.append(step(f"Row {i}: x = {r[0]}, y = {r[1]} → x + y = {r[2]}, (x + y)′ = {r[3]}; x′ = {r[4]}, y′ = {r[5]}, x′y′ = {r[6]}.",
+                       ("t", {"rows": [heads_] + body[: i + 1] + [[" "] * ncol for _ in body[i + 1:]],
+                               "highlight": [[i + 1, 3], [i + 1, 6]]})))
+    st.append(step("The columns (x + y)′ and x′y′ agree on every one of the 4 rows. With only 4 possible rows, that IS the proof: (x + y)′ = x′y′.",
+                   ("t", {"rows": [heads_] + body, "highlight": [[i + 1, 3] for i in range(4)] + [[i + 1, 6] for i in range(4)], }),
+                   ("verdict", {"text": "(x + y)′ = x′y′ on all 4 rows ✓", "tone": "success"})))
+    return spec("Perfect induction: the truth table of (x + y)′ = x′y′ filled row by row", (W, y0 + (1 + len(body)) * ch + 60), (NW, ny0 + (1 + len(body)) * nch + 56),
+                "An empty 4-row truth table for x, y with columns for x + y, its complement, x′, y′ and x′y′; the rows will be filled one by one.", els, st)
+
+
 def build_all():
     return {name: fn() for name, fn in SPECS.items()}
 

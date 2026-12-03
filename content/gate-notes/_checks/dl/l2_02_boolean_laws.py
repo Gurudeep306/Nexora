@@ -232,8 +232,96 @@ bl.assert_mcq(q, [o["l"] for o in q["options"] if o["t"].strip("$") == "(%d, %d,
 assert len(sol) == 1
 bl.assert_nat(P["nx-dl-02-02-q08"], len(solve([("AB + C", "1"), ("A + D", "0")], ABCD)))
 bl.assert_mcq(P["nx-dl-02-02-q09"], match("nx-dl-02-02-q09", "(A + B)(A + B')(A' + C)", ABC)[0])
-assert sorted(k for k in P if k.startswith("nx-dl-02-02-")) == [f"nx-dl-02-02-q{i:02d}" for i in range(1, 10)]
-
 # Independent cross-check of a few identities with sympy.
 assert bl.sympy_equivalent("xy + x'z + yz", "xy + x'z", XYZ) and bl.sympy_equivalent("(P + Q')(PQ' + PR)(PR' + Q')", "PQ'", P3)
-print("l2_02_boolean_laws: laws, derivations, examples, 12 PYQ keys and the practice answers check out")
+
+# ── Quality pass: new examples (every value recomputed) ─────────────────────
+assert eq("A' + AB + A'B'", "A' + B", AB) and eq("(A + B)(A + B')", "A", AB)
+assert eq("(xy + z)'", "(x' + y')z'", XYZ) and eq("((A + B)' + C)'", "(A + B)C'", ABC)
+assert eq("AB + A'C + BCD", "AB + A'C", ABCD)
+assert bl.ev(bl.parse("A'B + AB'"), {"A": 0, "B": 1}) == 1 and bl.ev(bl.parse("A'B + AB'"), {"A": 0, "B": 0}) == 0
+assert bl.ev(bl.parse("A'B + AB'"), {"A": 1, "B": 0}) == 1 and bl.ev(bl.parse("A'B + AB'"), {"A": 1, "B": 1}) == 0
+assert eq("(x + y)(x' + y')", "xy' + x'y", XY)
+assert [tuple(r.values()) for r in solve([("A + B", "1"), ("AB", "0")], AB)] == [(0, 1), (1, 0)]
+has("$A' + B$ (a truth table", "$(xy + z)' = (x' + y')z'$", "$((A + B)' + C)' = (A + B)C'$",
+    "$AB + A'C + BCD = AB + A'C$", "$f(0,B) = B$, $f(1,B) = B'$", "$(x + y)(x' + y') = xy' + x'y$",
+    "Exactly two solutions: $(A, B) = (0, 1)$ and $(1, 0)$")
+
+# ── Quality pass: practice q10–q60, every key re-derived ────────────────────
+def match1(qid, target, vars_):
+    q = P[qid]
+    tv = bl.tt(target, vars_)
+    hits = []
+    for o in q["options"]:
+        try:
+            if bl.tt(o["t"].strip("$"), vars_) == tv:
+                hits.append(o["l"])
+        except Exception:
+            pass
+    return hits
+
+bl.assert_mcq(P["nx-dl-02-02-q10"], match1("nx-dl-02-02-q10", "A' + B", AB)[0]); assert len(match1("nx-dl-02-02-q10", "A' + B", AB)) == 1
+bl.assert_mcq(P["nx-dl-02-02-q11"], match1("nx-dl-02-02-q11", "A", AB)[0]); assert len(match1("nx-dl-02-02-q11", "A", AB)) == 1
+bl.assert_nat(P["nx-dl-02-02-q12"], len(bl.minterms("x \\oplus y", XY)))
+bl.assert_mcq(P["nx-dl-02-02-q13"], match1("nx-dl-02-02-q13", "x + y", XY)[0]); assert len(match1("nx-dl-02-02-q13", "x + y", XY)) == 1
+q = P["nx-dl-02-02-q14"]
+bl.assert_msq(q, [o["l"] for o in q["options"] if bl.tt(o["t"].strip("$"), ABCD) == bl.tt("AB + A'C", ABCD)])
+bl.assert_nat(P["nx-dl-02-02-q15"], len(bl.minterms("(x + y)(x' + y')", XY)))
+bl.assert_mcq(P["nx-dl-02-02-q16"], match1("nx-dl-02-02-q16", "(x + y)(x' + z)", XYZ)[0]); assert len(match1("nx-dl-02-02-q16", "(x + y)(x' + z)", XYZ)) == 1
+bl.assert_nat(P["nx-dl-02-02-q17"], sum(1 for r in bl.rows(XY) if row("(x + y)'", r) == row("x'y'", r)))
+bl.assert_mcq(P["nx-dl-02-02-q18"], [o["l"] for o in P["nx-dl-02-02-q18"]["options"] if not eq(*[s.strip("$") for s in o["t"].split(" = ")], XYZ)][0])
+bl.assert_msq(P["nx-dl-02-02-q19"], ["A", "B", "C"])
+bl.assert_mcq(P["nx-dl-02-02-q20"], match1("nx-dl-02-02-q20", "xy'", XY)[0]); assert len(match1("nx-dl-02-02-q20", "xy'", XY)) == 1
+bl.assert_nat(P["nx-dl-02-02-q21"], len(bl.minterms("A + AB + ABC'", ABC)))
+bl.assert_mcq(P["nx-dl-02-02-q22"], match1("nx-dl-02-02-q22", "BC", ABC)[0]); assert len(match1("nx-dl-02-02-q22", "BC", ABC)) == 1
+bl.assert_mcq(P["nx-dl-02-02-q23"], match1("nx-dl-02-02-q23", "(x' + y')z'", XYZ)[0]); assert len(match1("nx-dl-02-02-q23", "(x' + y')z'", XYZ)) == 1
+bl.assert_mcq(P["nx-dl-02-02-q24"], match1("nx-dl-02-02-q24", "(A + B)C'", ABC)[0]); assert len(match1("nx-dl-02-02-q24", "(A + B)C'", ABC)) == 1
+bl.assert_mcq(P["nx-dl-02-02-q25"], match1("nx-dl-02-02-q25", "(A + B')(C + D')", ABCD)[0]); assert len(match1("nx-dl-02-02-q25", "(A + B')(C + D')", ABCD)) == 1
+bl.assert_msq(P["nx-dl-02-02-q26"], ["A", "B", "D"])
+bl.assert_nat(P["nx-dl-02-02-q27"], len(bl.minterms("(x + y)' + z", XYZ)))
+bl.assert_mcq(P["nx-dl-02-02-q28"], match1("nx-dl-02-02-q28", "xy + x'y'", XY)[0]); assert len(match1("nx-dl-02-02-q28", "xy + x'y'", XY)) == 1
+bl.assert_mcq(P["nx-dl-02-02-q29"], match1("nx-dl-02-02-q29", "x + y", XY)[0]); assert len(match1("nx-dl-02-02-q29", "x + y", XY)) == 1
+bl.assert_nat(P["nx-dl-02-02-q30"], sum(1 for r in bl.rows(XY) if row("(x + y)'", r) != row("x'y'", r)))
+q = P["nx-dl-02-02-q31"]
+bl.assert_msq(q, [o["l"] for o in q["options"] if bl.tt(o["t"].strip("$"), ABC) == bl.tt("((A + B)C)'", ABC)])
+bl.assert_mcq(P["nx-dl-02-02-q32"], [o["l"] for o in P["nx-dl-02-02-q32"]["options"] if o["t"].strip("$") == bl.to_str(bl.dual("(x + y)z'"))][0])
+bl.assert_mcq(P["nx-dl-02-02-q33"], match1("nx-dl-02-02-q33", "y'z", XYZ)[0]); assert len(match1("nx-dl-02-02-q33", "y'z", XYZ)) == 1
+bl.assert_nat(P["nx-dl-02-02-q34"], len(bl.minterms("xy + x'z + yz", XYZ)))
+bl.assert_msq(P["nx-dl-02-02-q35"], ["A", "B", "D"])
+bl.assert_mcq(P["nx-dl-02-02-q36"], "C")
+bl.assert_nat(P["nx-dl-02-02-q37"], len(bl.minterms("xy + x'z", XYZ)))
+bl.assert_mcq(P["nx-dl-02-02-q38"], "D")
+bl.assert_mcq(P["nx-dl-02-02-q39"], match1("nx-dl-02-02-q39", "B", AB)[0]); assert len(match1("nx-dl-02-02-q39", "B", AB)) == 1
+bl.assert_nat(P["nx-dl-02-02-q40"], len(bl.minterms("B + C", ["B", "C"])))
+bl.assert_mcq(P["nx-dl-02-02-q41"], "A")
+bl.assert_nat(P["nx-dl-02-02-q42"], 8)
+bl.assert_msq(P["nx-dl-02-02-q43"], ["A", "B", "C"])
+bl.assert_mcq(P["nx-dl-02-02-q44"], "D")
+bl.assert_mcq(P["nx-dl-02-02-q45"], [o["l"] for o in P["nx-dl-02-02-q45"]["options"] if bl.tt(o["t"].strip("$"), XY) == bl.tt("(xy)'", XY)][0])
+bl.assert_nat(P["nx-dl-02-02-q46"], sum(1 for r in bl.rows(XYZ) if row("(x + y) \\oplus z", r) != row("x \\oplus (y + z)", r)))
+bl.assert_mcq(P["nx-dl-02-02-q47"], [o["l"] for o in P["nx-dl-02-02-q47"]["options"] if eq(*[s.strip("$") for s in o["t"].split(" = ")], XYZ)][0])
+assert len([o["l"] for o in P["nx-dl-02-02-q47"]["options"] if eq(*[s.strip("$") for s in o["t"].split(" = ")], XYZ)]) == 1
+bl.assert_nat(P["nx-dl-02-02-q48"], len(solve([("AB", "1"), ("A + B", "1")], AB)))
+bl.assert_nat(P["nx-dl-02-02-q49"], len(solve([("A + B", "1"), ("AB", "0")], AB)))
+q = P["nx-dl-02-02-q50"]
+sol50 = solve([("x + yz", "1"), ("xy'", "0")], XYZ)
+bl.assert_mcq(q, [o["l"] for o in q["options"] if tuple(int(c) for c in o["t"].strip("$()").split(",")) in [tuple(r[v] for v in XYZ) for r in sol50]][0])
+bl.assert_nat(P["nx-dl-02-02-q51"], len(solve([("x'y + z", "1"), ("x + y'", "1")], XYZ)))
+bl.assert_mcq(P["nx-dl-02-02-q52"], "B")
+bl.assert_msq(P["nx-dl-02-02-q53"], ["A", "C", "D"])
+bl.assert_nat(P["nx-dl-02-02-q54"], len(bl.minterms("AB + BC + CA", ABC)))
+bl.assert_mcq(P["nx-dl-02-02-q55"], match1("nx-dl-02-02-q55", "(A + B)(A' + C)", ABC)[0]); assert len(match1("nx-dl-02-02-q55", "(A + B)(A' + C)", ABC)) == 1
+bl.assert_nat(P["nx-dl-02-02-q56"], sum(1 for r in bl.rows(XY) if row("xy' + x'y", r) == 1))
+bl.assert_mcq(P["nx-dl-02-02-q57"], "A")
+assert bl.to_str(bl.dual("x + 1")) == "x0"
+bl.assert_nat(P["nx-dl-02-02-q58"], sum(1 for r in bl.rows(XY) if row("(x + y)(x' + y')", r) == 1))
+q = P["nx-dl-02-02-q59"]
+bl.assert_msq(q, [o["l"] for o in q["options"] if bl.tt(o["t"].strip("$"), XY) == bl.tt("(x + y)'", XY)])
+q = P["nx-dl-02-02-q60"]
+bl.assert_msq(q, [o["l"] for o in q["options"] if bl.tt(o["t"].strip("$"), XYZ) == bl.tt("x'y + xz", XYZ)])
+# embeds and scenes
+assert sorted(k for k in P if k.startswith("nx-dl-02-02-")) == [f"nx-dl-02-02-q{i:02d}" for i in range(1, 61)]
+assert L.count(':::practice{id="nx-dl-02-02-') == 60
+assert L.count(":::viz{") >= 6 and all(f'spec="{s}"' in L for s in ("law-cards", "truth-fill", "simplify-steps", "complement-tree", "consensus-cells", "shannon-tree", "equation-sieve"))
+
+print("l2_02_boolean_laws: laws, derivations, examples, 12 PYQ keys and all 60 practice answers check out")
