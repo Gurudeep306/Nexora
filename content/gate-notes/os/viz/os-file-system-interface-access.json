@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "title": "Sequential, direct and indexed access",
+ "width": 640,
+ "height": 356,
+ "narrow": {
+  "width": 340,
+  "height": 344,
+  "below": 560
+ },
+ "intro": "The same file, 12 blocks, records of 100 bytes in 512-byte blocks. Sequential access walks block by block; direct access jumps straight to the block of record 20; indexed access probes an index first.",
+ "elements": [
+  {
+   "id": "ft",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "a file of 12 disk blocks",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 60,
+   "rows": 2,
+   "cols": 6,
+   "cell": 56,
+   "values": [
+    [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5"
+    ],
+    [
+     "b6",
+     "b7",
+     "b8",
+     "b9",
+     "b10",
+     "b11"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 50
+   }
+  },
+  {
+   "id": "mode",
+   "type": "text",
+   "x": 20,
+   "y": 198,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 186,
+    "size": 11
+   }
+  },
+  {
+   "id": "idx",
+   "type": "table",
+   "x": 386,
+   "y": 222,
+   "cellW": 117,
+   "cellH": 26,
+   "rows": [
+    [
+     "key",
+     "block"
+    ],
+    [
+     "report",
+     "9"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 210,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 318,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SEQUENTIAL access: the read head moves through the file in order. To reach any record you must first pass all earlier ones — like reading a cassette tape.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "sequential access"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read b0, then b1, then b2, ..."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2 of sequential: highlight moves to b1. Each read advances the current-file-position pointer by one record; there is no jumping.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "b1 next — every block before the target was read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: b2. To read record 50 under sequential access you would read records 0..49 first — the cost is the number of records skipped.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "b2 — position pointer advances record by record"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DIRECT access: record 20 starts at byte 2000 = 2000. Block = floor(2000/512) = 3, offset inside the block = 2000 mod 512 = 464. The head JUMPS straight to b3.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "direct access: record 20 -> block 3"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "record 20: byte 2000 -> b3+464 — one seek, no scan"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check with the formula: block = floor(record x record_size / block_size). Record 7: byte 700 -> block 1, offset 188. Direct access turns 'find record k' into O(1) arithmetic instead of a scan.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "record 7: byte 700 -> b1+188; formula is O(1)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price of direct access: the caller must KNOW the record number (or key) in advance — random access into the middle of a file. Sequential access needs no such knowledge, which is why logs and tapes are read sequentially.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "direct needs the record number up front"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "INDEXED access: keep a small index (key -> block) in memory. To find 'report', probe the index once — it says block 9 — then read block 9 directly. Cost: one index probe + one block read, regardless of file size.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "indexed access: probe the index"
+     }
+    },
+    {
+     "id": "idx",
+     "set": {
+      "rows": [
+       [
+        "key",
+        "block"
+       ],
+       [
+        "report",
+        "9"
+       ],
+       [
+        "data",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "index: 'report' -> b9, then read b9"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the index itself is too big to keep in memory it can be multi-level (an index of the index) — the same idea as multilevel page tables. GATE tests the one-level cost: index probe + one block read.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "big index -> multi-level index, like page tables"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: sequential = scan in order (cheap per step, must pass everything before the target); direct = block 3 for record 20 via floor(record x 100 / 512); indexed = index probe + one block. All three give the same bytes — only the path differs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "sequential: scan | direct: jump | indexed: probe+read",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

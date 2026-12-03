@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "title": "Sharing subdirectories: from tree to graph",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "A tree gives every subdirectory exactly one parent. Let two parents point at the same subdirectory and the structure becomes an acyclic graph (DAG) — sharing. Add a back edge and it is a general graph with cycles.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 60,
+   "r": 24,
+   "label": "/",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "alice",
+   "type": "node",
+   "cx": 190.0,
+   "cy": 140,
+   "r": 24,
+   "label": "alice",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 75.0
+   }
+  },
+  {
+   "id": "bob",
+   "type": "node",
+   "cx": 450.0,
+   "cy": 140,
+   "r": 24,
+   "label": "bob",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 265.0
+   }
+  },
+  {
+   "id": "shared",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 220,
+   "r": 26,
+   "label": "shared",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "proj",
+   "type": "node",
+   "cx": 190.0,
+   "cy": 300,
+   "r": 24,
+   "label": "proj",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 75.0,
+    "cy": 290
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "root",
+   "to": "alice",
+   "head": "end"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "root",
+   "to": "bob",
+   "head": "end"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "alice",
+   "to": "shared",
+   "head": "end",
+   "label": "shares"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "bob",
+   "to": "shared",
+   "head": "end",
+   "label": "shares"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "alice",
+   "to": "proj",
+   "head": "end"
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "shared",
+   "to": "proj",
+   "head": "end",
+   "label": "cycle!",
+   "tone": "danger",
+   "curve": 0.25
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 380,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 370,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A pure TREE: / has alice and bob; alice has proj. Every node has exactly one parent, so no file can be reached by two paths.",
+   "patches": [
+    {
+     "id": "a5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "proj",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "tree: one parent per node"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ACYCLIC graph (a DAG): let alice and bob both point to the same 'shared' directory. The name /alice/shared and /bob/shared now refer to the SAME directory — that is sharing.",
+   "patches": [
+    {
+     "id": "shared",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/alice/shared == /bob/shared: one directory, two paths"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Still ACYCLIC: you can never walk in a circle — every path strictly descends. Deletion needs care though: deleting via one path must not free blocks the other path still uses (link counts handle this).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "DAG: no cycles, but shared nodes need ref counts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GENERAL GRAPH: add an edge shared -> proj (red). Now proj is reachable from alice directly AND via shared, and a walk can loop forever: alice -> shared -> proj -> … if proj could point back up.",
+   "patches": [
+    {
+     "id": "a6",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cycle possible: traversal must track visited nodes",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why allow cycles at all? Because of LINKS: a hard or symbolic link can point 'up' or 'across' the tree, creating a cycle. The file system therefore never traverses blindly — it keeps a count of links per inode and refuses operations that would loop.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "links create cycles; ref counts + visited sets keep it safe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE-level summary: tree = one parent, one path per file; acyclic graph = shared subdirectories, several paths per file, still no loops; general graph = links can make cycles, so algorithms must detect them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "tree < DAG < general graph: sharing vs cycles",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "title": "open(): a file descriptor into the open-file tables",
+ "width": 640,
+ "height": 296,
+ "narrow": {
+  "width": 340,
+  "height": 292,
+  "below": 560
+ },
+ "intro": "Process 100 opens report.pdf (FCB/inode #7). Each open() call creates its own entry in the system-wide table with its own file offset; fork() shares entries. Watch the tables fill.",
+ "elements": [
+  {
+   "id": "pl",
+   "type": "text",
+   "x": 20,
+   "y": 72,
+   "text": "per-process table (pid 100)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 68,
+    "size": 11
+   }
+  },
+  {
+   "id": "sl",
+   "type": "text",
+   "x": 300,
+   "y": 72,
+   "text": "system-wide open-file table",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 150,
+    "y": 68,
+    "size": 11
+   }
+  },
+  {
+   "id": "fd3",
+   "type": "box",
+   "x": 20,
+   "y": 96,
+   "w": 96,
+   "h": 34,
+   "label": "fd 3",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 92,
+    "w": 84
+   }
+  },
+  {
+   "id": "fd4",
+   "type": "box",
+   "x": 20,
+   "y": 138,
+   "w": 96,
+   "h": 34,
+   "label": "fd 4",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 134,
+    "w": 84
+   }
+  },
+  {
+   "id": "fdc",
+   "type": "box",
+   "x": 20,
+   "y": 180,
+   "w": 96,
+   "h": 34,
+   "label": "kid fd 3",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 176,
+    "w": 84
+   }
+  },
+  {
+   "id": "e0",
+   "type": "box",
+   "x": 300,
+   "y": 96,
+   "w": 210,
+   "h": 52,
+   "label": "FCB #7  off 0  count 1",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 150,
+    "y": 92,
+    "w": 180,
+    "size": 10
+   }
+  },
+  {
+   "id": "e1",
+   "type": "box",
+   "x": 300,
+   "y": 162,
+   "w": 210,
+   "h": 52,
+   "label": "FCB #7  off 0  count 1",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 150,
+    "y": 158,
+    "w": 180,
+    "size": 10
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "fd3",
+   "to": "e0",
+   "head": "end"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "fd4",
+   "to": "e1",
+   "head": "end"
+  },
+  {
+   "id": "ac",
+   "type": "arrow",
+   "from": "fdc",
+   "to": "e0",
+   "head": "end"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 256,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 252,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "open(\"report.pdf\") translates the name to inode #7, creates a NEW system-wide entry (FCB pointer, offset 0, open count 1) and returns the smallest free fd: 3. The per-process table maps fd 3 to that entry.",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "label": "FCB #7  off 0  count 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "fd3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "open -> fd 3 -> new entry (offset 0)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "read(fd 3, 30) moves THE ENTRY'S offset to 30. The offset belongs to the open-file description, not to the process or the fd.",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "label": "FCB #7  off 30  count 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read 30 bytes: offset 0 -> 30"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A second open() of the SAME file makes a SECOND entry with its own offset 0 — fd 4. Two opens, two independent positions: reading one does not move the other.",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "label": "FCB #7  off 0  count 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "fd4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "second open -> fd 4 -> its own offset"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork(): the child's fd table is a COPY of the parent's, and its fd 3 points to the SAME entry — so the open count becomes 2. Parent and child now share the offset.",
+   "patches": [
+    {
+     "id": "fdc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ac",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "e0",
+     "set": {
+      "label": "FCB #7  off 30  count 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork: child shares entry, count 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child reads 10 bytes from fd 3: the shared entry's offset goes 30 -> 40. A read by the parent afterwards would continue from 40, not 30 — fork shares the position.",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "label": "FCB #7  off 40  count 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child reads 10: shared offset 30 -> 40"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent reads from fd 4 instead: entry 1's offset moves 0 -> 20, completely independent of entry 0. That independence is exactly why two opens differ from fork.",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "label": "FCB #7  off 20  count 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fd 4 has its own offset: 0 -> 20"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "close() in the child drops the count of entry 0 to 1; the entry survives while any fd still points to it. When the last fd closes, the entry is removed and the in-memory FCB copy is written back if modified.",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "label": "FCB #7  off 40  count 1"
+     }
+    },
+    {
+     "id": "fdc",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "closed"
+     }
+    },
+    {
+     "id": "ac",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "close: count 2 -> 1, entry kept"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: per-process table fd -> open-file description; system-wide table holds the FCB pointer, offset and open count. New open = new description (own offset); fork/dup = shared description (shared offset, count up).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "open: new offset each time; fork: shared offset",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

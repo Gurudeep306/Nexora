@@ -39,3 +39,14 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   lines) **and** the available secondary storage (swap space). The re-derivation
   supports options A and B together; the stored key lists A only. Kept as stored;
   flagged here for review through `src/gate/fixes`.
+
+## Chapter 7 (files, disks and I/O)
+
+- **it-2005-cs-17** (stored key B, `needsReview: true`): the question assumes
+  `ln -s file1 file2` creates the link under the name `file2`, replacing the existing
+  entry (so friends/courses are lost and the key is B, "(II) and (III) only"). Our
+  re-derivation under that exam model agrees with B
+  (`content/gate-notes/_checks/os/oslib_c7_01.py` LinkFS). Note for real Linux: current
+  GNU coreutils `ln -s` refuses to overwrite an existing name unless `-f` is given, so a
+  literal run today loses nothing; the exam's overwrite model is the intended reading.
+  The stored key B is kept.
