@@ -52,8 +52,10 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   const last = frames.length - 1
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(false)
-  // Plays by itself once in view; holds while hovered or focused or off-screen;
-  // once the reader takes the controls, only the controls move it.
+  // Plays by itself whenever it comes into view (from the start again if it had
+  // finished) and pauses off-screen; holds while focused by keyboard. Hovering
+  // never holds it: the pointer usually rests over the figure as the page scrolls.
+  // Once the reader takes the controls, only the controls move it.
   const [hold, setHold] = useState(false)
   const [touched, setTouched] = useState(false)
   const sketch = useSketcher(!cleanLines)
@@ -100,10 +102,17 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   useEffect(() => {
     const el = figRef.current
     if (!el || isStatic || touched || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.45 })
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const inView = e.isIntersecting && e.intersectionRatio >= 0.35
+        if (inView) setI((n) => (n >= last ? 0 : n))
+        setPlaying(inView)
+      },
+      { threshold: [0, 0.35, 0.7] },
+    )
     io.observe(el)
     return () => io.disconnect()
-  }, [isStatic, touched])
+  }, [isStatic, touched, last])
   useEffect(() => {
     if (!running) return
     const t = window.setTimeout(() => setI((n) => Math.min(last, n + 1)), STEP_MS)
@@ -148,9 +157,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       aria-roledescription={isStatic ? undefined : 'step-by-step diagram'}
       aria-label={spec.title}
       onKeyDown={onKey}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="nxv-stage">
