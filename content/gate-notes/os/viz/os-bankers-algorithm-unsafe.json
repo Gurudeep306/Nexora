@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "title": "An UNSAFE state: the scan gets stuck",
+ "width": 640,
+ "height": 426,
+ "narrow": {
+  "width": 340,
+  "height": 568,
+  "below": 560
+ },
+ "intro": "4 processes, resources A and B with 7 and 6 instances. Available is (1,1). Two processes can run, but after them nobody's Need fits in Work — the state is unsafe: some future request sequence could deadlock.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "An UNSAFE state: the scan gets stuck",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Avail (1, 1)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 146
+   }
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 190,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Work (1, 1)",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 172,
+    "w": 146
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 242,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 394,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 90,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 96,
+   "cellW": 97.66666666666667,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B"
+    ],
+    [
+     "P0",
+     "1",
+     "1"
+    ],
+    [
+     "P1",
+     "1",
+     "1"
+    ],
+    [
+     "P2",
+     "2",
+     "2"
+    ],
+    [
+     "P3",
+     "2",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 104.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 327.0,
+   "y": 90,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 244
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 327.0,
+   "y": 96,
+   "cellW": 97.66666666666667,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B"
+    ],
+    [
+     "P0",
+     "1",
+     "1"
+    ],
+    [
+     "P1",
+     "2",
+     "1"
+    ],
+    [
+     "P2",
+     "4",
+     "2"
+    ],
+    [
+     "P3",
+     "4",
+     "2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 250,
+    "cellW": 104.0
+   }
+  },
+  {
+   "id": "seq",
+   "type": "queue",
+   "x": 20,
+   "y": 276,
+   "cell": 56,
+   "items": [],
+   "cap": 4,
+   "label": "safe sequence",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 428,
+    "cell": 48
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 364,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 510
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Σ Allocation = (1+1+2+2, 1+1+2+1) = (6,5), so Available = (7,6) − (6,5) = (1,1). Only one A and one B are free.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "Available = (1,1) — very scarce",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 0: with Work = (1, 1), the processes whose Need fits are P0. Not yet: P1, P2, P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (1, 1) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's Need (1, 1) ≤ Work (1, 1), so P0 can run to completion and release its allocation (1, 1). Work becomes (2, 2).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (2, 2)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 picked, releases (1, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 1: with Work = (2, 2), the processes whose Need fits are P1. Not yet: P2, P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (2, 2) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's Need (2, 1) ≤ Work (2, 2), so P1 can run to completion and release its allocation (1, 1). Work becomes (3, 3).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (3, 3)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 picked, releases (1, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 cannot run: its Need (4, 2) does not fit in Work (3, 3) (some resource is exhausted).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 blocked: needs (4, 2) > Work (3, 3)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 cannot run: its Need (4, 2) does not fit in Work (3, 3) (some resource is exhausted).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P3 blocked: needs (4, 2) > Work (3, 3)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No unfinished process has Need ≤ Work (3, 3). The scan fails, so no safe sequence exists: the state is UNSAFE.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "UNSAFE: no process can run",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,802 @@
+{
+ "version": 1,
+ "title": "The four tables of a Banker's state",
+ "width": 640,
+ "height": 342,
+ "narrow": {
+  "width": 340,
+  "height": 702,
+  "below": 560
+ },
+ "intro": "A system with 5 processes P0–P4 and 3 resource types A, B, C (10, 6 and 8 instances in total). The kernel keeps Allocation (what each process holds) and Max (what each declared it may ever need); Available = Total − all allocations, and Need = Max − Allocation is computed on the fly, never stored.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "The Banker's tables: Allocation, Max, Available, Need",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 170,
+   "h": 34,
+   "label": "Total (10, 6, 8)",
+   "tone": "muted",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 152
+   }
+  },
+  {
+   "id": "avail2",
+   "type": "box",
+   "x": 202,
+   "y": 42,
+   "w": 170,
+   "h": 34,
+   "label": "Available (4, 1, 3)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 178,
+    "w": 152
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 272,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 632,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 94,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 100,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "1",
+     "0",
+     "2"
+    ],
+    [
+     "P1",
+     "2",
+     "1",
+     "0"
+    ],
+    [
+     "P2",
+     "2",
+     "2",
+     "0"
+    ],
+    [
+     "P3",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "P4",
+     "0",
+     "1",
+     "2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_max",
+   "type": "text",
+   "x": 224.66666666666666,
+   "y": 94,
+   "text": "Max",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 276
+   }
+  },
+  {
+   "id": "t_max",
+   "type": "table",
+   "x": 224.66666666666666,
+   "y": 100,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "5",
+     "2",
+     "4"
+    ],
+    [
+     "P1",
+     "4",
+     "3",
+     "2"
+    ],
+    [
+     "P2",
+     "3",
+     "4",
+     "2"
+    ],
+    [
+     "P3",
+     "4",
+     "2",
+     "3"
+    ],
+    [
+     "P4",
+     "2",
+     "4",
+     "5"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 282,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 429.3333333333333,
+   "y": 94,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 458
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 429.3333333333333,
+   "y": 100,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "?",
+     "?",
+     "?"
+    ],
+    [
+     "P1",
+     "?",
+     "?",
+     "?"
+    ],
+    [
+     "P2",
+     "?",
+     "?",
+     "?"
+    ],
+    [
+     "P3",
+     "?",
+     "?",
+     "?"
+    ],
+    [
+     "P4",
+     "?",
+     "?",
+     "?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 464,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 302,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 662
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Add up the Allocation column: A 1+2+2+1+0 = 6, B 0+1+2+1+1 = 5, C 2+0+0+1+2 = 5. So (6,5,5) instances are held in total.",
+   "patches": [
+    {
+     "id": "t_alloc",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Σ Allocation = (6, 5, 5)",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Available = Total − Σ Allocation = (10,6,8) − (6,5,5) = (4,1,3). These are the only free instances; every request must be paid from them.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "Available = Total − all allocations = (4, 1, 3)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[P0] = Max − Allocation = (5, 2, 4) − (1, 0, 2) = (4, 2, 2). This is all P0 can still ask for — a request beyond it is an error, not a wait.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P2",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P3",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P4",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need[P0] = (4, 2, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[P1] = Max − Allocation = (4, 3, 2) − (2, 1, 0) = (2, 2, 2). This is all P1 can still ask for — a request beyond it is an error, not a wait.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "P2",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P3",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P4",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need[P1] = (2, 2, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[P2] = Max − Allocation = (3, 4, 2) − (2, 2, 0) = (1, 2, 2). This is all P2 can still ask for — a request beyond it is an error, not a wait.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "P3",
+        "?",
+        "?",
+        "?"
+       ],
+       [
+        "P4",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need[P2] = (1, 2, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[P3] = Max − Allocation = (4, 2, 3) − (1, 1, 1) = (3, 1, 2). This is all P3 can still ask for — a request beyond it is an error, not a wait.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "P3",
+        "3",
+        "1",
+        "2"
+       ],
+       [
+        "P4",
+        "?",
+        "?",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need[P3] = (3, 1, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[P4] = Max − Allocation = (2, 4, 5) − (0, 1, 2) = (2, 3, 3). This is all P4 can still ask for — a request beyond it is an error, not a wait.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "P3",
+        "3",
+        "1",
+        "2"
+       ],
+       [
+        "P4",
+        "2",
+        "3",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need[P4] = (2, 3, 3)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four tables are now known: Allocation (held), Max (declared), Available (4,1,3) (free) and Need (still askable). The safety question is answered from Need and Available alone — Max is already baked into Need.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "A",
+        "B",
+        "C"
+       ],
+       [
+        "P0",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "P1",
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "P3",
+        "3",
+        "1",
+        "2"
+       ],
+       [
+        "P4",
+        "2",
+        "3",
+        "3"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Need = Max − Allocation, row by row",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Need: P0 (4,2,2), P1 (2,2,2), P2 (1,2,2), P3 (3,1,2), P4 (2,3,3)"
+     }
+    }
+   ]
+  }
+ ]
+}
