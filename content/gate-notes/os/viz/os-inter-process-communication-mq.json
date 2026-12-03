@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "title": "Message queues keep boundaries and priorities",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Two messages with priorities 1 and 9; the receiver takes the higher priority first, whole.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "POSIX mq: highest priority first",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 40,
+   "y": 70,
+   "cell": 70,
+   "items": [
+    "low (p1)",
+    "urgent (p9)"
+   ],
+   "mono": true,
+   "cap": 4,
+   "label": "queue",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 40,
+   "y": 150,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "received",
+     "priority"
+    ],
+    [
+     "…",
+     "…"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 240
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "mq_open() creates the queue with mq_maxmsg = 4 messages and mq_msgsize = 32 bytes each — a BOUNDED buffer of whole messages.",
+   "patches": []
+  },
+  {
+   "caption": "mq_send(mq, \"low\", 4, 1): message 'low' enters with priority 1.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "low (p1)"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sent: low, prio 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "mq_send(mq, \"urgent\", 7, 9): 'urgent' enters with priority 9. The queue is ordered by priority, not arrival.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "low (p1)",
+       "urgent (p9)"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sent: urgent, prio 9"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First mq_receive: the numerically highest priority wins — 'urgent' (p9) comes out before 'low', even though 'low' arrived first.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "low (p1)"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "received",
+        "priority"
+       ],
+       [
+        "urgent",
+        "9"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "receive → urgent (p9) first!"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second mq_receive: only 'low' remains, so it is delivered with priority 1.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "received",
+        "priority"
+       ],
+       [
+        "urgent",
+        "9"
+       ],
+       [
+        "low",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "receive → low (p1)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Unlike a pipe, each message arrives WHOLE — mq_receive returns one complete message of up to mq_msgsize bytes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "messages stay whole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A send blocks when mq_maxmsg messages are queued; O_NONBLOCK makes it fail with EAGAIN instead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "blocks when full (4)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The lesson's C program prints 'priority 9: urgent' then 'priority 1: low' — asserted with gcc in the check.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "[gcc verified output]"
+     }
+    }
+   ]
+  }
+ ]
+}

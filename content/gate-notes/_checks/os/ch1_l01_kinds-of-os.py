@@ -102,7 +102,8 @@ for pid in ("cse-1993-ii-a-7-7", "cse-1996-a-20", "cse-1997-a-23", "cse-1998-a-2
     assert f':::pyq{{id="{pid}"' in LESSON, pid
 
 # ── Practice answers ────────────────────────────────────────────────────────
-P = {q["id"][-3:]: q for q in json.loads((CONTENT / "01-processes" / "practice.json").read_text()) if q["id"].startswith("nx-os-01-01-")}
+P = {q["id"][-3:]: q for q in json.loads((CONTENT / "01-processes" / "practice.json").read_text())
+     if q["id"].startswith("nx-os-01-01-")}  # practice.json is shared by the whole chapter
 assert len(P) == 14
 assert P["q01"]["answer"] == "D" and P["q02"]["answer"] == "B"
 assert P["q03"]["answer"] == ["A", "B"]

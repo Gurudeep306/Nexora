@@ -1,0 +1,346 @@
+{
+ "version": 1,
+ "title": "A pipe between parent and child",
+ "width": 640,
+ "height": 372,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "Code on the left, the two processes and the kernel pipe buffer on the right; watch the five bytes cross.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 26,
+   "text": "One pipe, two processes: child writes, parent reads",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 46,
+   "w": 330,
+   "lineH": 18,
+   "lines": [
+    "int fd[2]; pipe(fd);      // fd[0] read, fd[1] write",
+    "pid = fork();",
+    "child: close(fd[0]);",
+    "child: write(fd[1], \"hello\", 5);",
+    "child: close(fd[1]); _exit(0);",
+    "parent: close(fd[1]);",
+    "parent: read(fd[0], buf, 63);",
+    "parent: waitpid(pid);",
+    "parent: printf(\"parent received: %s\", buf);"
+   ],
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "x": 8,
+    "w": 324
+   }
+  },
+  {
+   "id": "chi",
+   "type": "box",
+   "x": 370,
+   "y": 46,
+   "w": 110,
+   "h": 40,
+   "label": "child",
+   "tone": "ink",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 250,
+    "w": 100
+   }
+  },
+  {
+   "id": "par",
+   "type": "box",
+   "x": 370,
+   "y": 160,
+   "w": 110,
+   "h": 40,
+   "label": "parent",
+   "tone": "ink",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 230,
+    "y": 250,
+    "w": 100
+   }
+  },
+  {
+   "id": "pp",
+   "type": "box",
+   "x": 370,
+   "y": 103,
+   "w": 110,
+   "h": 40,
+   "label": "pipe buffer",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 120,
+    "y": 250,
+    "w": 100
+   }
+  },
+  {
+   "id": "w",
+   "type": "arrow",
+   "from": "chi",
+   "to": "pp",
+   "label": "write",
+   "tone": "muted",
+   "curve": 0.3
+  },
+  {
+   "id": "r",
+   "type": "arrow",
+   "from": "pp",
+   "to": "par",
+   "label": "read",
+   "tone": "muted",
+   "curve": -0.3
+  },
+  {
+   "id": "bytes",
+   "type": "queue",
+   "x": 120,
+   "y": 300,
+   "cell": 40,
+   "items": [],
+   "mono": true,
+   "cap": 5,
+   "label": "bytes in pipe",
+   "narrow": {
+    "x": 10,
+    "y": 320
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 350,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 378
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "pipe(fd) asks the kernel for a one-way channel: fd[0] is the read end, fd[1] the write end. The pipe is a byte buffer in kernel memory.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() copies both file descriptors into the child — now TWO processes hold each end.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "chi",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "par",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child closes its read end: it will only write. Convention: each process closes the end it does not use.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes 5 bytes: h e l l o enter the pipe buffer. This is a blocking write — it waits if the buffer is full.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bytes",
+     "set": {
+      "items": [
+       "h",
+       "e",
+       "l1",
+       "l2",
+       "o"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "pp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child closes its write end and exits. Closing the LAST write end is what signals EOF to the reader.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent closes its copy of the write end — otherwise the pipe would never look empty.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent reads: it gets whatever is in the pipe, up to 63 bytes — here all 5 bytes in one read.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bytes",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "pp",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The read returned 5 bytes; a later read would return 0 (EOF) because every write end is now closed.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "read returns 5 now; 0 (EOF) after"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "waitpid() collects the child so it does not become a zombie.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent prints 'parent received: hello' — the exact output the lesson's C program produces when re-run with gcc.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "parent received: hello"
+     }
+    }
+   ]
+  }
+ ]
+}

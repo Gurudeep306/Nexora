@@ -1,0 +1,364 @@
+{
+ "version": 1,
+ "title": "A bounded buffer with blocking operations",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 340,
+  "height": 246,
+  "below": 560
+ },
+ "intro": "Capacity-2 buffer; sends M1, M2, M3 (blocking) then one receive. Watch the third send block and then complete.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 30,
+   "text": "Bounded buffer, capacity 2 — blocking ops",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 40,
+   "y": 80,
+   "cell": 60,
+   "items": [],
+   "mono": true,
+   "cap": 2,
+   "label": "buffer (cap 2)",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "ev",
+   "type": "text",
+   "x": 40,
+   "y": 150,
+   "text": "",
+   "anchor": "start",
+   "size": 12,
+   "tone": "accent",
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 40,
+   "y": 178,
+   "text": "",
+   "anchor": "start",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "pd",
+   "type": "text",
+   "x": 320.0,
+   "y": 230,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "warning",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 226
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "1. send \"M1\". M1 fits: the buffer had room (1 of 2).",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M1"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "1. send \"M1\"",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "message stored",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2. send \"M2\". M2 fits too — now the buffer is full (2 of 2).",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M1",
+       "M2"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "2. send \"M2\"",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "message stored",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3. send \"M3\". M3 has no room: a blocking send sleeps until a receive makes space. A non-blocking send would fail with EAGAIN instead.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M1",
+       "M2"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "3. send \"M3\"",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "blocks: buffer full — the sender waits",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": "pending send: \"M3\""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4. receive. The receive takes M1 and, because a sender is pending, the kernel moves M3 into the freed slot — one receive releases exactly one blocked sender.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M2",
+       "M3"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "4. receive",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "receive frees a slot — the blocked send completes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5. send \"M4\". M4 with O_NONBLOCK on a full buffer: fails immediately with EAGAIN — no waiting, the error is reported at once.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M2",
+       "M3"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "5. send \"M4\" → EAGAIN",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "EAGAIN: full buffer, non-blocking — fails at once",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "6. receive. A non-blocking receive takes M2 right away; the buffer now holds only M3.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "M3"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "6. receive",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "received \"M2\"",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7. receive. The next non-blocking receive takes M3; the buffer is empty again.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "7. receive",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "received \"M3\"",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8. receive. A blocking receive on an EMPTY buffer sleeps until a sender arrives — the mirror image of a blocked send.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "8. receive",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "blocks: buffer empty — the receiver waits",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "pd",
+     "set": {
+      "text": "pending receive"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final state: the buffer is empty and the last receive is blocked waiting for a sender. Blocking turns 'full'/'empty' into a wait; non-blocking turns it into EAGAIN.",
+   "patches": []
+  }
+ ]
+}

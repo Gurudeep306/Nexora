@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "title": "Signal delivery: Ctrl-C",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "The chain from keypress to handler: terminal, kernel, user stack, handler in user mode.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 26,
+   "text": "What happens on Ctrl-C (a signal)",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "n0",
+   "type": "box",
+   "x": 40,
+   "y": 50,
+   "w": 240,
+   "h": 34,
+   "label": "terminal: Ctrl-C typed",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "n1",
+   "type": "box",
+   "x": 40,
+   "y": 95,
+   "w": 240,
+   "h": 34,
+   "label": "kernel: SIGINT sent",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "n0",
+   "to": "n1",
+   "tone": "muted"
+  },
+  {
+   "id": "n2",
+   "type": "box",
+   "x": 40,
+   "y": 140,
+   "w": 240,
+   "h": 34,
+   "label": "user stack: frame pushed",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n2",
+   "tone": "muted"
+  },
+  {
+   "id": "n3",
+   "type": "box",
+   "x": 40,
+   "y": 185,
+   "w": 240,
+   "h": 34,
+   "label": "handler: handler runs",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n3",
+   "tone": "muted"
+  },
+  {
+   "id": "n4",
+   "type": "box",
+   "x": 40,
+   "y": 230,
+   "w": 240,
+   "h": 34,
+   "label": "process: exits as designed",
+   "tone": "muted",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n4",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 300
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You press Ctrl-C at the terminal. The terminal driver turns the keypress into a signal for the foreground process group.",
+   "patches": [
+    {
+     "id": "n0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel delivers SIGINT to the process — this is the 'software interrupt' half: hardware interrupts come from devices, signals from software.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the process installed a handler with sigaction(), the kernel prepares a signal frame on the USER stack and redirects the return to the handler.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "frame on user stack"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The handler runs IN USER MODE — it is ordinary user code, not kernel code (GATE IT 2005). It saves files here.",
+   "patches": [
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "handler: USER mode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the handler returns, the kernel restores the interrupted context and the process continues — or exits as designed.",
+   "patches": [
+    {
+     "id": "n4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Signals carry no data payload — they are a notification mechanism (a number, 1..64). For data, use pipes, queues or shared memory.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "signals = notification only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SIGKILL and SIGSTOP cannot be caught or ignored; every other signal can have a handler, be blocked, or take its default action.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "SIGKILL uncatchable"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The lesson's C program raises SIGUSR1 to itself and prints 'handler: user code' then 'main: resumed' — verified with gcc.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "[gcc verified]"
+     }
+    }
+   ]
+  }
+ ]
+}

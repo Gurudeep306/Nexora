@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "title": "Direct and indirect communication",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Top: P sends straight to Q by name. Bottom: P and Q communicate through a mailbox M.",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 30,
+   "y": 30,
+   "text": "Direct: send(Q, m) names the receiver",
+   "anchor": "start",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold"
+  },
+  {
+   "id": "p1",
+   "type": "node",
+   "cx": 70,
+   "cy": 80,
+   "r": 26,
+   "label": "P",
+   "size": 13
+  },
+  {
+   "id": "q1",
+   "type": "node",
+   "cx": 250,
+   "cy": 80,
+   "r": 26,
+   "label": "Q",
+   "size": 13
+  },
+  {
+   "id": "d1",
+   "type": "arrow",
+   "from": "p1",
+   "to": "q1",
+   "label": "send(Q, m)",
+   "tone": "accent"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 30,
+   "y": 160,
+   "text": "Indirect: send(M, m) names a mailbox",
+   "anchor": "start",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 250
+   }
+  },
+  {
+   "id": "p2",
+   "type": "node",
+   "cx": 70,
+   "cy": 210,
+   "r": 26,
+   "label": "P",
+   "size": 13,
+   "narrow": {
+    "cx": 40,
+    "cy": 300
+   }
+  },
+  {
+   "id": "m2",
+   "type": "node",
+   "cx": 190,
+   "cy": 210,
+   "r": 26,
+   "label": "M",
+   "size": 13,
+   "narrow": {
+    "cx": 160,
+    "cy": 300
+   }
+  },
+  {
+   "id": "q2",
+   "type": "node",
+   "cx": 330,
+   "cy": 210,
+   "r": 26,
+   "label": "Q",
+   "size": 13,
+   "narrow": {
+    "cx": 280,
+    "cy": 300
+   }
+  },
+  {
+   "id": "i1",
+   "type": "arrow",
+   "from": "p2",
+   "to": "m2",
+   "label": "send",
+   "tone": "accent"
+  },
+  {
+   "id": "i2",
+   "type": "arrow",
+   "from": "m2",
+   "to": "q2",
+   "label": "receive",
+   "tone": "accent"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 370
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "In direct communication every process names the other explicitly: P calls send(Q, message).",
+   "patches": []
+  },
+  {
+   "caption": "The link is automatic and exactly between P and Q — but renaming Q means changing P's code.",
+   "patches": [
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "link P–Q automatic"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Indirect communication names a mailbox M instead: P calls send(M, message).",
+   "patches": []
+  },
+  {
+   "caption": "The kernel holds the messages in M; any process with permission can receive from it.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q calls receive(M, message). One message is delivered to exactly ONE receiver.",
+   "patches": [
+    {
+     "id": "i2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one receiver per message"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mailbox delivery: a message sent to M is removed by whichever receiver takes it — it is not copied to all.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "removed, not copied"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE wording: direct = link between exactly two processes; indirect = via a shared mailbox/port.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "direct: 2 procs; indirect: mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With three receivers R, S, T on one mailbox, a single message lands with exactly one of them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 of 3 receivers gets it"
+     }
+    }
+   ]
+  }
+ ]
+}
