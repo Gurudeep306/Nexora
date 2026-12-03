@@ -1,0 +1,393 @@
+{
+ "version": 1,
+ "title": "From the RAG to the wait-for graph",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Left: the RAG — P1 holds R1 and wants R2, P2 holds R2 and wants R3, P3 holds R3 and wants R1. Right (wide screens): the wait-for graph, where P_i→P_j means P_i waits for a resource held by P_j.",
+ "elements": [
+  {
+   "id": "res_R1",
+   "type": "box",
+   "x": 33.3333,
+   "y": 60,
+   "w": 76,
+   "h": 40,
+   "label": "R1 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 22.6667
+   }
+  },
+  {
+   "id": "free_R1",
+   "type": "text",
+   "x": 71.3333,
+   "y": 118,
+   "text": "free 0",
+   "size": 10,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 60.6667
+   }
+  },
+  {
+   "id": "res_R2",
+   "type": "box",
+   "x": 136,
+   "y": 60,
+   "w": 76,
+   "h": 40,
+   "label": "R2 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 120
+   }
+  },
+  {
+   "id": "free_R2",
+   "type": "text",
+   "x": 174,
+   "y": 118,
+   "text": "free 0",
+   "size": 10,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 158
+   }
+  },
+  {
+   "id": "res_R3",
+   "type": "box",
+   "x": 238.6667,
+   "y": 60,
+   "w": 76,
+   "h": 40,
+   "label": "R3 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 217.3333
+   }
+  },
+  {
+   "id": "free_R3",
+   "type": "text",
+   "x": 276.6667,
+   "y": 118,
+   "text": "free 0",
+   "size": 10,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 255.3333
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 71.3333,
+   "cy": 180,
+   "r": 17,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "narrow": {
+    "cx": 60.6667
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 174,
+   "cy": 180,
+   "r": 17,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "narrow": {
+    "cx": 158
+   }
+  },
+  {
+   "id": "prc_P3",
+   "type": "node",
+   "cx": 276.6667,
+   "cy": 180,
+   "r": 17,
+   "label": "P3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "narrow": {
+    "cx": 255.3333
+   }
+  },
+  {
+   "id": "asg0",
+   "type": "arrow",
+   "from": "res_R1",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_R2",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg2",
+   "type": "arrow",
+   "from": "res_R3",
+   "to": "prc_P3",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "req3",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req4",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req5",
+   "type": "arrow",
+   "from": "prc_P3",
+   "to": "res_R1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "wtitle",
+   "type": "text",
+   "x": 535,
+   "y": 40,
+   "text": "wait-for graph",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "w_P1",
+   "type": "node",
+   "cx": 480,
+   "cy": 120,
+   "r": 18,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 11,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "w_P2",
+   "type": "node",
+   "cx": 590,
+   "cy": 120,
+   "r": 18,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 11,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "w_P3",
+   "type": "node",
+   "cx": 535,
+   "cy": 205,
+   "r": 18,
+   "label": "P3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 11,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "w_P1_P2",
+   "type": "arrow",
+   "from": "w_P1",
+   "to": "w_P2",
+   "head": "end",
+   "tone": "muted",
+   "curve": 0.25,
+   "only": "wide"
+  },
+  {
+   "id": "w_P2_P3",
+   "type": "arrow",
+   "from": "w_P2",
+   "to": "w_P3",
+   "head": "end",
+   "tone": "muted",
+   "curve": 0.25,
+   "only": "wide"
+  },
+  {
+   "id": "w_P3_P1",
+   "type": "arrow",
+   "from": "w_P3",
+   "to": "w_P1",
+   "head": "end",
+   "tone": "muted",
+   "curve": 0.25,
+   "only": "wide"
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "In the RAG, each dashed request P→R meets a solid assignment R→Q: P is waiting for a resource that Q holds. Collapse every such pair into a single edge P→Q — that is the wait-for graph (WFG).",
+   "patches": []
+  },
+  {
+   "caption": "P1 wants R2, held by P2, so WFG edge P1→P2. P2 wants R3, held by P3: edge P2→P3. P3 wants R1, held by P1: edge P3→P1.",
+   "patches": [
+    {
+     "id": "w_P1_P2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w_P2_P3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w_P3_P1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The WFG has the cycle P1→P2→P3→P1. With SINGLE-instance resources this cycle is exactly a deadlock: each process waits for the next and the circle can never open.",
+   "patches": [
+    {
+     "id": "w_P1_P2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w_P2_P3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w_P3_P1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "WFG cycle (single instance) = deadlock",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why bother collapsing? The WFG is smaller (only processes) and is what deadlock-detection algorithms actually search — one DFS for a cycle.",
+   "patches": []
+  },
+  {
+   "caption": "Equivalence (single instance): cycle in RAG ⇔ cycle in WFG ⇔ deadlock. The resource nodes carry no extra information when each resource has one instance.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "RAG cycle <=> WFG cycle <=> deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Caveat for multi-instance resources: a WFG cycle is still only NECESSARY, not sufficient. Example: if R2 had 2 instances and one were free, P1→P2 would exist but P1 could be granted — no deadlock despite the WFG edge.",
+   "patches": []
+  },
+  {
+   "caption": "So the safe recipe: build the RAG, write free counts, run the reduction. Use the WFG for the single-instance case, where a cycle settles it immediately.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "single: cycle decides; multi: reduction decides"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2025-2 used a WFG-style reading of a RAG with single-instance resources: aborting a process on every cycle is what makes the system deadlock-free.",
+   "patches": []
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "title": "Multiple instances: a cycle is not yet a deadlock",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "Resource R has THREE identical instances. P1 and P2 each hold one and each wait for one more. The graph has a cycle P1→R→P2→R→P1 — but is the system deadlocked? Check the free instances.",
+ "elements": [
+  {
+   "id": "res_R",
+   "type": "box",
+   "x": 272,
+   "y": 70,
+   "w": 96,
+   "h": 40,
+   "label": "R ×3",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 132,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R",
+   "type": "text",
+   "x": 320,
+   "y": 128,
+   "text": "free 1",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 170,
+   "cy": 220,
+   "r": 20,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 91,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 470,
+   "cy": 220,
+   "r": 20,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 249,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "asg0",
+   "type": "arrow",
+   "from": "res_R",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_R",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "req2",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req3",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "pool",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "R has 3 instances; two are assigned (solid arrows to P1 and P2), so ONE instance is still free. Both processes request one more (dashed arrows).",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "text": "instances 3, held 2, free 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A cycle P1→R→P2→R→P1 exists in the drawing — but with 1 instance free, P1's request CAN be granted. Grant it: P1 finishes and releases both instances it holds (the granted one and its own).",
+   "patches": [
+    {
+     "id": "req2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pool",
+     "set": {
+      "text": "grant P1 -> it finishes, releases 2: free 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 2 instances free, P2's request is granted too; P2 finishes and releases. The reduction cleared every process: NO deadlock, although the graph had a cycle.",
+   "patches": [
+    {
+     "id": "req3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "cycle + free instance -> NOT deadlocked",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now suppose a third process P3 had taken the last instance and also waits for one more. Then held = 3, free = 0: every process waits, nobody can be granted anything.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "text": "held 3, free 0"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "no free instance -> stuck"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The reduction algorithm: repeatedly let any process whose requests can ALL be met from the free instances finish (grant, then release its holdings). If it clears everyone, no deadlock; if it gets stuck with processes left, those are deadlocked.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "deadlock = reduction gets stuck"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Multi-instance rule: a cycle in the RAG is NECESSARY but NOT SUFFICIENT for deadlock. Deadlock ⇔ cycle AND the reduction cannot start/finish. Single instance: cycle ⇔ deadlock (the free count is always 0 inside a cycle).",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "multi-instance: cycle necessary, not sufficient",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2022 tested exactly this: 'in a multi-instance system, a cycle in the wait-for graph indicates deadlock' is FALSE — a cycle is only necessary there.",
+   "patches": []
+  },
+  {
+   "caption": "Practical habit: whenever you draw a RAG with ×k instances, write the free count under each resource first. The free counts decide deadlock; the cycle alone does not.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "always compute free counts first"
+     }
+    }
+   ]
+  }
+ ]
+}

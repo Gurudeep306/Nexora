@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "title": "How many resources guarantee no deadlock?",
+ "width": 640,
+ "height": 259.6667,
+ "narrow": {
+  "width": 340,
+  "height": 284.11109999999996,
+  "below": 560
+ },
+ "intro": "n = 4 processes, each may need at most k = 3 tape drives of the single type in the pool. What is the smallest pool size m that makes deadlock IMPOSSIBLE no matter what the processes do?",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 32,
+   "text": "the pool (tape drives)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "pool",
+   "type": "grid",
+   "x": 20,
+   "y": 42,
+   "rows": 1,
+   "cols": 9,
+   "cell": 63.6667,
+   "values": [
+    [
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 32.1111
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 20,
+   "y": 119.66669999999999,
+   "text": "processes, each may need up to k = 3",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 88.1111,
+    "size": 10
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 20,
+   "y": 131.6667,
+   "w": 142,
+   "h": 40,
+   "label": "P1: needs ≤ 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 12,
+    "y": 100.1111,
+    "w": 153
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 170,
+   "y": 131.6667,
+   "w": 142,
+   "h": 40,
+   "label": "P2: needs ≤ 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 175,
+    "y": 100.1111,
+    "w": 153
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 320,
+   "y": 131.6667,
+   "w": 142,
+   "h": 40,
+   "label": "P3: needs ≤ 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 12,
+    "y": 148.1111,
+    "w": 153
+   }
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 470,
+   "y": 131.6667,
+   "w": 142,
+   "h": 40,
+   "label": "P4: needs ≤ 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 175,
+    "y": 148.1111,
+    "w": 153
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 185.6667,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 210.1111,
+    "size": 11
+   }
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 320.0,
+   "y": 229.6667,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 254.1111,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The worst case: every process grabs as much as it can WITHOUT finishing — k−1 = 2 drives each. That is 4×2 = 8 drives held, and every process still wants one more.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "values": [
+       [
+        "●",
+        "●",
+        "●",
+        "●",
+        "●",
+        "●",
+        "●",
+        "●",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "label": "P1: holds 2, wants 1"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "label": "P2: holds 2, wants 1"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "label": "P3: holds 2, wants 1"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "label": "P4: holds 2, wants 1"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "held 8, free 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If at least ONE drive is free (free = 1 ≥ 1), some waiting process gets it, reaches its maximum k = 3, finishes, and releases all its drives. Then the next can finish, and so on — the system drains. No deadlock is possible.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "highlight": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "free 1 ≥ 1: someone always finishes",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the pool were one smaller (m = 8), the same worst case leaves free = 0: every process holds 2 and waits for one more, nothing is free. All 4 processes blocked — that IS a deadlock.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "m = 8 deadlocks in the worst case",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the guarantee is m ≥ n(k−1) + 1 = 4·(3−1) + 1 = 9. Rearranged: deadlock is POSSIBLE exactly when n(k−1) ≥ m. One formula covers the whole family of GATE 'minimum resources' questions.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "m ≥ n(k−1)+1 = 4·2+1 = 9"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity check with small numbers: 2 processes needing 2 each need only 3 drives (2·1+1) — with 3, one gets both and finishes; with 2, each holding 1 and wanting 1 more deadlocks.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "check: n=2,k=2 -> m=3 (m=2 deadlocks)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same formula with roles swapped: given m drives and need k, the maximum number of processes that is GUARANTEED deadlock-free is n ≤ (m−1)/(k−1). Given n processes and m drives, the largest per-process need K that stays safe is K ≤ (m−1)/n + 1.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "n ≤ (m−1)/(k−1);  K ≤ (m−1)/n + 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With DECLARED peak demands s_i (not all equal), the guarantee generalises to m ≥ Σ(s_i − 1) + 1: in the worst case each process holds s_i − 1 and one resource stays free for someone to complete.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "peaks: m ≥ Σ(sᵢ−1) + 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bottom line for this scene: with n = 4, k = 3, the minimum pool is m = 9. Any smaller pool can deadlock; 9 or more can never deadlock, whatever the processes do.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: m = 9 guarantees no deadlock",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

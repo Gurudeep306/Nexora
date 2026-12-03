@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "IT 2008: release-all-before-requesting — what can still happen?",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 340,
+  "height": 306,
+  "below": 560
+ },
+ "intro": "A policy forces every process to release ALL its resources before requesting another. Which statement is TRUE?",
+ "elements": [
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st0_0",
+   "type": "text",
+   "x": 30,
+   "y": 66,
+   "text": "Both starvation and deadlock can occur.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv0",
+   "type": "text",
+   "x": 610,
+   "y": 66,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 20,
+   "y": 102,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st1_0",
+   "type": "text",
+   "x": 30,
+   "y": 122,
+   "text": "Starvation can occur but deadlock cannot.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv1",
+   "type": "text",
+   "x": 610,
+   "y": 122,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 20,
+   "y": 158,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st2_0",
+   "type": "text",
+   "x": 30,
+   "y": 178,
+   "text": "Starvation cannot occur but deadlock can.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv2",
+   "type": "text",
+   "x": 610,
+   "y": 178,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 20,
+   "y": 214,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st3_0",
+   "type": "text",
+   "x": 30,
+   "y": 234,
+   "text": "Neither starvation nor deadlock can occur.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv3",
+   "type": "text",
+   "x": 610,
+   "y": 234,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Evaluate each statement against the rules of this lesson; the question asks for the TRUE ones.",
+   "patches": []
+  },
+  {
+   "caption": "Statement 1: “Both starvation and deadlock can occur.” — it is FALSE. Releasing everything before a new request removes hold-and-wait, so deadlock cannot occur.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv0",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 2: “Starvation can occur but deadlock cannot.” — it is TRUE. No hold-and-wait breaks the circle (no deadlock), but a process may still keep losing its turn to others (starvation).",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sv1",
+     "set": {
+      "text": "TRUE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 3: “Starvation cannot occur but deadlock can.” — it is FALSE. Deadlock is the one that is ruled out here, not starvation.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv2",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 4: “Neither starvation nor deadlock can occur.” — it is FALSE. Starvation needs no circular wait; a perpetually unlucky process still starves.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv3",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TRUE statements are 2. Double-check each FALSE one against the exact rule — GATE's wrong options are usually one word off.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: 2",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the options literally: 'necessary' vs 'sufficient', 'assignment edge' direction (resource→process, never process→resource), 'prevent' vs 'avoid' — these single words decide MSQs like this one.",
+   "patches": []
+  },
+  {
+   "caption": "Recap of the rules used: deadlock ⇔ all four Coffman conditions; single-instance cycle ⇔ deadlock; multi-instance cycle only necessary; no request edges ⇒ no deadlock; unsafe ≠ deadlocked; assignment edges run resource→process.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "the six rules, in one line"
+     }
+    }
+   ]
+  }
+ ]
+}

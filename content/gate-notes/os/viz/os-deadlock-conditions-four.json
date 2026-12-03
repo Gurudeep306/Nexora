@@ -1,0 +1,364 @@
+{
+ "version": 1,
+ "title": "The four Coffman conditions",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "A deadlock needs four specific conditions at the same time (Coffman, Elphick, Levy 1971). Light them up one by one, then see what happens when all four are present.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 20,
+   "y": 52,
+   "w": 293,
+   "h": 78,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 48,
+    "w": 316,
+    "h": 62
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 30,
+   "y": 74,
+   "text": "1. Mutual exclusion",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 22,
+    "y": 70,
+    "size": 11
+   }
+  },
+  {
+   "id": "cd0",
+   "type": "text",
+   "x": 30,
+   "y": 100,
+   "text": "one process per resource at a time (a lock, a printer)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 88,
+    "size": 9
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 327,
+   "y": 52,
+   "w": 293,
+   "h": 78,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 120,
+    "w": 316,
+    "h": 62
+   }
+  },
+  {
+   "id": "ct1",
+   "type": "text",
+   "x": 337,
+   "y": 74,
+   "text": "2. Hold and wait",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 22,
+    "y": 142,
+    "size": 11
+   }
+  },
+  {
+   "id": "cd1",
+   "type": "text",
+   "x": 337,
+   "y": 100,
+   "text": "hold what you have while asking for more",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 160,
+    "size": 9
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 20,
+   "y": 142,
+   "w": 293,
+   "h": 78,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 192,
+    "w": 316,
+    "h": 62
+   }
+  },
+  {
+   "id": "ct2",
+   "type": "text",
+   "x": 30,
+   "y": 164,
+   "text": "3. No preemption",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 22,
+    "y": 214,
+    "size": 11
+   }
+  },
+  {
+   "id": "cd2",
+   "type": "text",
+   "x": 30,
+   "y": 190,
+   "text": "resources are released only voluntarily",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 232,
+    "size": 9
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 327,
+   "y": 142,
+   "w": 293,
+   "h": 78,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 264,
+    "w": 316,
+    "h": 62
+   }
+  },
+  {
+   "id": "ct3",
+   "type": "text",
+   "x": 337,
+   "y": 164,
+   "text": "4. Circular wait",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 22,
+    "y": 286,
+    "size": 11
+   }
+  },
+  {
+   "id": "cd3",
+   "type": "text",
+   "x": 337,
+   "y": 190,
+   "text": "a closed chain, each waiting for the next's resource",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "y": 304,
+    "size": 9
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 256,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 354,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "CONDITION 1 — mutual exclusion: some resources can be used by only one process at a time. A mutex is held by one thread; a printer prints one job. For these resources the condition is the resource itself and cannot be removed.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CONDITION 2 — hold and wait: a process keeps what it holds while asking for more. The car keeps its lane while asking for the crossing. It can be removed by asking for ALL resources before starting.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "subject",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CONDITION 3 — no preemption: a held resource cannot be taken away; it is released only when the holder is done. If the OS could seize the lane, the jam would clear — but locks are not seizable.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "subject",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CONDITION 4 — circular wait: a closed chain of processes exists, each holding a resource the next one waits for. This is the condition you can SEE in a graph — a cycle.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "subject",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four together: every process in the chain waits forever for a resource held by the next. Deadlock is then unavoidable — the processes can never finish.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The theorem cuts both ways: deadlock implies all four conditions (if any one is missing, deadlock cannot happen), and all four together imply deadlock. So prevention = breaking at least one condition, always.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "all four <=> deadlock (Coffman)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tests this as: 'circular wait is a NECESSARY condition for deadlock' (true), and as prevention schemes that each break exactly one condition (next lessons).",
+   "patches": []
+  },
+  {
+   "caption": "Note the difference from starvation: deadlock needs the circle; starvation can happen without it (a process may be skipped forever while others run). Keep the two apart — GATE 2008 IT did.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "deadlock needs all four; starvation does not"
+     }
+    }
+   ]
+  }
+ ]
+}
