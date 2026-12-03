@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "title": "GATE 1996: tracing an LRU list over four hex addresses",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "16-bit virtual addresses, 256-byte pages, 1 KB main memory = 4 frames. The LRU list starts [17, 1, 63] (17 is the LRU page). Each address is split, then applied to the list.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 1996 · LRU list · 4 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "va",
+   "type": "text",
+   "x": 20,
+   "y": 66,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "bits",
+   "type": "bits",
+   "x": 20,
+   "y": 78,
+   "bits": "0000000000000000",
+   "cell": 37.5,
+   "narrow": {
+    "x": 10,
+    "cell": 20
+   }
+  },
+  {
+   "id": "sk",
+   "type": "stack",
+   "x": 80,
+   "y": 210,
+   "w": 110,
+   "cellH": 26,
+   "items": [
+    "17",
+    "1",
+    "63"
+   ],
+   "label": "LRU list (top = MRU)",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 190,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 268,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Address 0x00FF in binary. Page size 256 B = 2^8, so the low 8 bits are the offset and the HIGH 8 bits are the page number: page = 0x00FF >> 8 = 0.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "0x00FF  (page 0, offset 0xFF)"
+     }
+    },
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0000000011111111",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "below": [
+       "page",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0x00FF -> page 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page 0: FAULT, but a free frame exists (4 frames, only 4 used) — no replacement. List top-first: [0, 63, 1, 17].",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "items": [
+       "17",
+       "1",
+       "63",
+       "0"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAULT, evict None · MRU-first [0, 63, 1, 17]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Address 0x010D in binary. Page size 256 B = 2^8, so the low 8 bits are the offset and the HIGH 8 bits are the page number: page = 0x010D >> 8 = 1.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "0x010D  (page 1, offset 0x0D)"
+     }
+    },
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0000000100001101",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "below": [
+       "page",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0x010D -> page 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page 1 is already in the LRU list: HIT. It moves to the MRU (top) end: list becomes top-first [1, 0, 63, 17]. No fault, no replacement.",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "items": [
+       "17",
+       "63",
+       "0",
+       "1"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HIT · MRU-first [1, 0, 63, 17]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Address 0x10FF in binary. Page size 256 B = 2^8, so the low 8 bits are the offset and the HIGH 8 bits are the page number: page = 0x10FF >> 8 = 16.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "0x10FF  (page 16, offset 0xFF)"
+     }
+    },
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0001000011111111",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "below": [
+       "page",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0x10FF -> page 16"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page 16: FAULT. The LRU (bottom) entry 17 is replaced: list top-first becomes [16, 1, 0, 63].",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "items": [
+       "63",
+       "0",
+       "1",
+       "16"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAULT, evict 17 · MRU-first [16, 1, 0, 63]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Address 0x11B0 in binary. Page size 256 B = 2^8, so the low 8 bits are the offset and the HIGH 8 bits are the page number: page = 0x11B0 >> 8 = 17.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "0x11B0  (page 17, offset 0xB0)"
+     }
+    },
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0001000110110000",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "below": [
+       "page",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0x11B0 -> page 17"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page 17: FAULT. The LRU (bottom) entry 63 is replaced: list top-first becomes [17, 16, 1, 0].",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "items": [
+       "0",
+       "1",
+       "16",
+       "17"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAULT, evict 63 · MRU-first [17, 16, 1, 0]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1996: page 0 faults (list [17,1,63,0] bottom-first); page 1 hits; page 16 faults, evicts 17; page 17 faults, evicts 63 — 3 faults (page 1 hits), 2 replacements.",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "items": [
+       "0",
+       "1",
+       "16",
+       "17"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 faults, 2 replacements",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1502 @@
+{
+ "version": 1,
+ "title": "FIFO replacement on the running example",
+ "width": 640,
+ "height": 248,
+ "narrow": {
+  "width": 340,
+  "height": 256,
+  "below": 560
+ },
+ "intro": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5 against 3 empty frames under FIFO. Watch the frames row: hits turn green, faults load the new page (accent) in the evicted page's slot.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "FIFO · 3 frames · string 1..5 twice",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 46.1538,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "4",
+     "1",
+     "2",
+     "5",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "F/H",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 24.6154
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "FIFO · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 222,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 230,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Reference 1 is page 1: FAULT, but a free frame exists, so page 1 is loaded into it. No victim yet.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/12: page 1 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 2 is page 2: FAULT, but a free frame exists, so page 2 is loaded into it. No victim yet.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/12: page 2 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 3 is page 3: FAULT, but a free frame exists, so page 3 is loaded into it. No victim yet.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/12: page 3 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 4 is page 4: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 1, and loads 4 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/12: page 4 FAULT evict 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 5 is page 1: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 2, and loads 1 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/12: page 1 FAULT evict 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 6 is page 2: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 3, and loads 2 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/12: page 2 FAULT evict 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 7 is page 5: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 4, and loads 5 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/12: page 5 FAULT evict 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 8 is page 1: already in a frame — a HIT, no fault, and FIFO order does not change. Faults stay 7.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/12: page 1 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 9 is page 2: already in a frame — a HIT, no fault, and FIFO order does not change. Faults stay 7.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/12: page 2 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 10 is page 3: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 1, and loads 3 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/12: page 3 FAULT evict 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 11 is page 4: FAULT. All 3 frames are full, so FIFO evicts the OLDEST loaded page, 2, and loads 4 in its slot.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/12: page 4 FAULT evict 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 12 is page 5: already in a frame — a HIT, no fault, and FIFO order does not change. Faults stay 9.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        2,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/12: page 5 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FIFO on 1 2 3 4 1 2 5 1 2 3 4 5 with 3 frames: 9 faults out of 12 references (fault rate 0.75). The queue order is the load order; hits never refresh it.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "FIFO · 3 frames: 9 faults / 12 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FIFO 9F/12",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

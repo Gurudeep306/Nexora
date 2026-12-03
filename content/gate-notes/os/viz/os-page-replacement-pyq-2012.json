@@ -1,0 +1,1833 @@
+{
+ "version": 1,
+ "title": "GATE 2012: OPT vs FIFO vs LRU counts",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 424,
+  "below": 560
+ },
+ "intro": "Reference string [1, 2, 3, 2, 4, 1, 3, 2, 4, 1] with 3 empty frames, run under all three policies in parallel rows. Count the faults in each row at the end.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 2012 · OPT/FIFO/LRU · 3 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 54.5455,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "2",
+     "4",
+     "1",
+     "3",
+     "2",
+     "4",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 29.0909
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "OPT · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "rl1",
+   "type": "text",
+   "x": 20,
+   "y": 238.0,
+   "text": "FIFO · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 214,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_0",
+   "type": "box",
+   "x": 86,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_1",
+   "type": "box",
+   "x": 180,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_2",
+   "type": "box",
+   "x": 274,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct1",
+   "type": "text",
+   "x": 86,
+   "y": 270,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 278,
+    "size": 11
+   }
+  },
+  {
+   "id": "rl2",
+   "type": "text",
+   "x": 20,
+   "y": 324.0,
+   "text": "LRU · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 298,
+    "size": 11
+   }
+  },
+  {
+   "id": "f2_0",
+   "type": "box",
+   "x": 86,
+   "y": 300,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 306,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f2_1",
+   "type": "box",
+   "x": 180,
+   "y": 300,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 306,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f2_2",
+   "type": "box",
+   "x": 274,
+   "y": 300,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 306,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct2",
+   "type": "text",
+   "x": 86,
+   "y": 356,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 362,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 394,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 398,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 1: OPT fault (evict None); FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/10: OPT3:F FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 2: OPT fault (evict None); FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/10: OPT3:F FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 3: OPT fault (evict None); FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/10: OPT3:F FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 2: OPT hit; FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 3 · hits 1"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 3 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/10: OPT3:H FIFO3:H LRU3:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 4: OPT fault (evict 2); FIFO fault (evict 1); LRU fault (evict 1).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/10: OPT3:F FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 1: OPT hit; FIFO fault (evict 2); LRU fault (evict 3).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 2"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 5 · hits 1"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 5 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/10: OPT3:H FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 3: OPT hit; FIFO hit; LRU fault (evict 2).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 3"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 5 · hits 2"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 6 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/10: OPT3:H FIFO3:H LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 2: OPT fault (evict 3); FIFO fault (evict 3); LRU fault (evict 4).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 3"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 2"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 7 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/10: OPT3:F FIFO3:F LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 4: OPT hit; FIFO hit; LRU fault (evict 1).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 4"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 3"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 8 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/10: OPT3:H FIFO3:H LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 1: OPT hit; FIFO hit; LRU fault (evict 3).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "2",
+        "4",
+        "1",
+        "3",
+        "2",
+        "4",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 5"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 4"
+     }
+    },
+    {
+     "id": "f2_0",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2_1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "faults 9 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/10: OPT3:H FIFO3:H LRU3:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2012: OPT 5 < FIFO 6 < LRU 9 — answer 'OPTIMAL < FIFO < LRU' (option B). OPT is always the minimum; here FIFO beats LRU because LRU's recency refresh backfires on this string.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "OPT · 3 frames: 5 faults / 10 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "FIFO · 3 frames: 6 faults / 10 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ct2",
+     "set": {
+      "text": "LRU · 3 frames: 9 faults / 10 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OPT 5F/10 · FIFO 6F/10 · LRU 9F/10",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

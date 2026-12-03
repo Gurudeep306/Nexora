@@ -1,0 +1,285 @@
+[
+ {
+  "id": "nx-os-06-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which page replacement policy evicts the resident page whose next use is furthest away in the future?",
+  "options": [
+   {"l": "A", "t": "LRU"},
+   {"l": "B", "t": "FIFO"},
+   {"l": "C", "t": "Optimal (OPT)"},
+   {"l": "D", "t": "Clock"}
+  ],
+  "answer": "C",
+  "solution": [
+   "OPT looks ahead in the reference string and evicts the page whose next reference is furthest in the future; a page never used again is the first choice.",
+   "LRU uses the past (least recently used), FIFO uses load order, clock uses reference bits — none of them looks at the future."
+  ],
+  "concept": "OPT's selection rule uses the future, not the past.",
+  "common_wrong": [
+   {"answer": "A", "why": "LRU evicts the page not used for the longest time in the PAST — the opposite direction in time."}
+  ],
+  "blocks": ["opt-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "For some reference strings, increasing the number of allocated frames increases the page fault count. This phenomenon is called ______, and among OPT, LRU, FIFO and clock, it can occur in ______.",
+  "options": [
+   {"l": "A", "t": "Belady's anomaly, FIFO only"},
+   {"l": "B", "t": "Belady's anomaly, LRU only"},
+   {"l": "C", "t": "the inclusion property, OPT only"},
+   {"l": "D", "t": "thrashing, FIFO only"}
+  ],
+  "answer": "A",
+  "solution": [
+   "More frames giving MORE faults is Belady's anomaly.",
+   "FIFO is not a stack algorithm, so it can show the anomaly (e.g. 9 faults with 3 frames vs 10 with 4 on 1 2 3 4 1 2 5 1 2 3 4 5). OPT and LRU are stack algorithms and never do; clock behaves like FIFO and can too, but among the listed pairings only FIFO is correct."
+  ],
+  "concept": "Belady's anomaly; stack algorithms (OPT, LRU) are immune.",
+  "common_wrong": [
+   {"answer": "B", "why": "LRU satisfies the inclusion property, so its fault count never rises with more frames."}
+  ],
+  "blocks": ["belady-def", "stack-algo"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A system uses FIFO page replacement with 3 frames, initially empty. The reference string is 2, 3, 1, 2, 4, 3, 5. The number of page faults is ________.",
+  "answer": 5,
+  "solution": [
+   "Refs 2, 3, 1 fill the frames (3 faults).",
+   "Ref 2 hits. Ref 4 faults, evicts 2 (oldest) — frames 4, 3, 1.",
+   "Ref 3 hits. Ref 5 faults, evicts 3 — frames 4, 5, 1.",
+   "Faults: refs 1, 2, 3, 5, 7 = 5."
+  ],
+  "concept": "FIFO trace on a small string.",
+  "common_wrong": [
+   {"answer": 6, "why": "Counting the ref-4 fault twice or refreshing the queue on the ref-2 hit."}
+  ],
+  "blocks": ["fifo-def", "trick-table"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same reference string 2, 3, 1, 2, 4, 3, 5 with 3 initially empty frames is run under LRU. The number of page faults is ________.",
+  "answer": 6,
+  "solution": [
+   "Refs 2, 3, 1 fill frames (3 faults). Ref 2 hits (recency: 2, 1, 3).",
+   "Ref 4 faults, evicts LRU = 3 (frames 2, 1, 4). Ref 3 faults, evicts 1 (frames 2, 4, 3). Ref 5 faults, evicts 2 (frames 4, 3, 5).",
+   "Faults: refs 1, 2, 3, 4, 5, 6, 7 = 6."
+  ],
+  "concept": "LRU trace; hits refresh recency.",
+  "common_wrong": [
+   {"answer": 5, "why": "Forgetting to refresh page 2's recency on the ref-4 hit, so the wrong victim is chosen at ref 6."}
+  ],
+  "blocks": ["lru-def", "trick-table"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same reference string 2, 3, 1, 2, 4, 3, 5 with 3 initially empty frames is run under OPT. The number of page faults is ________.",
+  "answer": 5,
+  "solution": [
+   "Refs 2, 3, 1 fill frames (3 faults). Ref 2 hits.",
+   "Ref 4 faults: next uses 2→never, 3→6, 1→never — evict 2 (or 1; both never). Frames 4, 3, 1.",
+   "Ref 3 hits. Ref 5 (page 5) faults: next uses 4→never, 3→never, 1→never — evict any. Faults at refs 1, 2, 3, 5, 7 = 5."
+  ],
+  "concept": "OPT count; never-used pages are evicted first.",
+  "common_wrong": [
+   {"answer": 6, "why": "Evicting by past use (LRU-like) instead of next use."}
+  ],
+  "blocks": ["opt-def", "trick-table"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following page replacement algorithms are stack algorithms (their n-frame resident set is always a subset of their (n+1)-frame resident set, so they never show Belady's anomaly)?",
+  "options": [
+   {"l": "A", "t": "OPT"},
+   {"l": "B", "t": "LRU"},
+   {"l": "C", "t": "FIFO"},
+   {"l": "D", "t": "Clock (second chance)"}
+  ],
+  "answer": ["A", "B"],
+  "solution": [
+   "OPT and LRU are stack algorithms: their resident set with n frames is always contained in the set with n+1 frames, so more frames never increase their faults.",
+   "FIFO is not (Belady's anomaly); clock degenerates to FIFO when all reference bits are 1, so it is not a stack algorithm either."
+  ],
+  "concept": "Stack algorithms and the inclusion property.",
+  "common_wrong": [
+   {"answer": "C", "why": "FIFO famously shows Belady's anomaly — its resident sets do not nest."}
+  ],
+  "blocks": ["stack-algo", "belady-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A system uses FIFO with 4 frames. It first accesses 10 distinct pages in some order and then accesses the same 10 pages in reverse order. The number of page faults is ________.",
+  "answer": 16,
+  "solution": [
+   "Forward pass: 10 distinct pages, all fault. Frames hold the last 4 loaded.",
+   "Reverse pass: the first 4 references hit (they are exactly the last-loaded pages), the remaining 10 − 4 = 6 fault.",
+   "Total = 10 + 6 = 16 = 2n − f with n = 10, f = 4."
+  ],
+  "concept": "Forward+reverse shortcut 2n − f (here 2·10 − 4 = 16).",
+  "common_wrong": [
+   {"answer": 20, "why": "Forgetting that the last f pages loaded on the forward pass are still resident at the start of the reverse pass."}
+  ],
+  "blocks": ["trick-fwdrev", "fifo-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A page containing a heavily used variable that was initialized very early and is in constant use is most likely to be evicted under which policy?",
+  "options": [
+   {"l": "A", "t": "LRU"},
+   {"l": "B", "t": "FIFO"},
+   {"l": "C", "t": "OPT"},
+   {"l": "D", "t": "Clock with all reference bits 0"}
+  ],
+  "answer": "B",
+  "solution": [
+   "FIFO evicts by load order only: an early-loaded page is the first out, no matter how often it is used.",
+   "LRU keeps it (constant use makes it MRU), OPT keeps it (used constantly in the future), and clock with all bits 0 behaves like FIFO but the canonical answer is FIFO."
+  ],
+  "concept": "FIFO ignores usage; this is why it can evict hot pages.",
+  "common_wrong": [
+   {"answer": "A", "why": "LRU protects frequently used pages — a constantly used page is always the MRU."}
+  ],
+  "blocks": ["fifo-def", "trap-fifo-queue"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A system with 3 initially empty frames uses the clock (second-chance) policy. The reference string is 6, 6, 2, 3, 5, 2, 4, 5, 4, 2. The number of page faults is ________.",
+  "answer": 5,
+  "solution": [
+   "Refs 1 (6), 3 (2), 4 (3) fill frames, all R = 1. Ref 2 (6) hits.",
+   "Ref 5 (5) faults: hand clears R of 6, 2, 3 and evicts 6 (first with R = 0 after the pass).",
+   "Ref 6 (2) hits, sets R(2) = 1. Ref 7 (4) faults: clears R(2), evicts 3. Refs 8, 9, 10 hit.",
+   "Faults at refs 1, 3, 4, 5, 7 = 5."
+  ],
+  "concept": "Clock second-chance: R=1 frames are skipped once.",
+  "common_wrong": [
+   {"answer": 6, "why": "Evicting the oldest regardless of the reference bit — that is FIFO, which gives 6 here."}
+  ],
+  "blocks": ["clock-def", "refbit"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 is run with 3 initially empty frames under LFU (ties broken by least recent use). The number of page faults is ________.",
+  "answer": 10,
+  "solution": [
+   "Refs 1–3 fill frames, counts all 1. Ref 4 faults: tie, evict least recent = 1 (count 1).",
+   "Refs 5, 6 fault (evict 2, then 3 by count/recency), ref 7 faults (evict 4), refs 8, 9 hit, refs 10, 11, 12 fault.",
+   "Faults at refs 1, 2, 3, 4, 5, 6, 7, 10, 11, 12 = 10."
+  ],
+  "concept": "LFU with use counters.",
+  "common_wrong": [
+   {"answer": 9, "why": "9 is FIFO's count on this string — ignoring usage entirely. LFU's counters give 10."}
+  ],
+  "blocks": ["lfu-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "For the reference string 2, 3, 1, 2, 4, 3, 5 with 3 initially empty frames, let OPT, FIFO and LRU be the fault counts of the three policies. Which is true?",
+  "options": [
+   {"l": "A", "t": "OPT < FIFO < LRU"},
+   {"l": "B", "t": "OPT = FIFO < LRU"},
+   {"l": "C", "t": "FIFO < OPT < LRU"},
+   {"l": "D", "t": "OPT < LRU < FIFO"}
+  ],
+  "answer": "B",
+  "solution": [
+   "OPT gives 5, FIFO gives 5, LRU gives 6 on this string.",
+   "So OPT = FIFO < LRU: LRU's recency refresh hurts here (it evicts a page that FIFO's blind order keeps)."
+  ],
+  "concept": "Comparing policies on one string; LRU is not always best.",
+  "common_wrong": [
+   {"answer": "A", "why": "Assuming OPT < FIFO always; on this string they tie at 5."}
+  ],
+  "blocks": ["compare-table", "opt-def", "fifo-def", "lru-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 2-D array `int D[8][8]` is stored row-major and each physical frame holds 2 elements. A process with 6 frames runs `for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) D[j][i] *= 10;` under LRU. The number of page faults is ________.",
+  "answer": 64,
+  "solution": [
+   "Element D[j][i] has index 8j + i; page = (8j + i) / 2. For a fixed column i, j = 0..7 gives 8 distinct pages (stride 8 with 2 elements per frame).",
+   "6 frames < 8 pages per column, so every page's first access in each column faults (LRU thrashes inside the column): 8 faults per column.",
+   "8 columns × 8 = 64 faults."
+  ],
+  "concept": "Array sweep: pages per column vs frames; LRU thrashing.",
+  "common_wrong": [
+   {"answer": 32, "why": "Using row-wise access (one page per row of 8) instead of the actual column-wise loop order."}
+  ],
+  "blocks": ["trick-cyclic", "lru-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q13",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 with 3 initially empty frames, which pairs of policies have EQUAL page fault counts?",
+  "options": [
+   {"l": "A", "t": "FIFO and clock (both 9)"},
+   {"l": "B", "t": "OPT and LRU"},
+   {"l": "C", "t": "FIFO and LRU"},
+   {"l": "D", "t": "OPT and clock"}
+  ],
+  "answer": ["A"],
+  "solution": [
+   "Fault counts: OPT 7, FIFO 9, LRU 10, clock 9.",
+   "Only FIFO and clock tie (9 each). On this string every frame's reference bit is cleared before the hand reaches a victim, so clock degenerates to FIFO."
+  ],
+  "concept": "Clock degenerates to FIFO when all R bits get cleared in the scan.",
+  "common_wrong": [
+   {"answer": "C", "why": "FIFO 9 vs LRU 10 — they differ because LRU refreshes recency on hits."}
+  ],
+  "blocks": ["compare-table", "clock-def", "fifo-def"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-02-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A demand paging system has 3 frames, initially empty, and uses LRU. For the reference string 4, 7, 6, 1, 7, 6, 1, 2, 7, 2 the page fault rate (faults / references, rounded to one decimal place) is ________.",
+  "answer": 0.6,
+  "solution": [
+   "LRU faults on refs 1, 2, 3, 4, 8 = 6 faults out of 10 references.",
+   "Rate = 6/10 = 0.6."
+  ],
+  "concept": "Fault rate = faults / references, rounded.",
+  "common_wrong": [
+   {"answer": 0.5, "why": "Miscounting 5 faults (forgetting the ref-8 fault) gives 0.5."}
+  ],
+  "blocks": ["fault-rate", "lru-def"],
+  "source": "nexora"
+ }
+]
