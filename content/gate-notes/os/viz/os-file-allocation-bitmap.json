@@ -1,0 +1,227 @@
+{
+ "version": 1,
+ "title": "Free space as a bit vector",
+ "width": 640,
+ "height": 196,
+ "narrow": {
+  "width": 340,
+  "height": 196,
+  "below": 560
+ },
+ "intro": "One bit per disk block: 1 = used, 0 = free. Watch the 16-bit vector change as blocks are allocated and freed.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "free-space management: the bit vector (bit map)",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "bits",
+   "type": "bits",
+   "x": 40,
+   "y": 110,
+   "bits": "0000000000000000",
+   "cell": 35,
+   "below": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "narrow": {
+    "x": 14,
+    "cell": 19.5
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 170,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A disk of 16 blocks is represented by ONE bit per block: 1 = allocated, 0 = free. All 16 bits together are the bit vector — here 16 bits = 2 bytes.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0000000000000000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "16 bits = 2 bytes for 16 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initially every block is free: the whole vector is zeros.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "0000000000000000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "all free: all zeros"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Allocate blocks 0-3 to a file: flip their bits to 1. Finding a free block is a scan for a 0 — fast in memory.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1111000000000000",
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "allocate 0-3: bits -> 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Allocate blocks 8 and 9: two more bits flip.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1111000011000000",
+      "highlight": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "allocate 8,9 too"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Free block 1 (the file shrank): its bit flips back to 0. Allocation and freeing are O(1) bit operations once the vector is in memory.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1011000011000000",
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "free block 1: bit -> 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The vector is usually kept in memory (it is small: one bit per block) and written back to disk periodically — so free-space queries cost no disk access at all.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1011000011000000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector kept in memory: no disk access"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Space cost: exactly 16 bits for 16 blocks, no matter how many are free. The alternative, a linked free list, stores one ADDRESS per free block instead — the comparison is GATE 1998's question.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1011000011000000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cost: exactly 16 bits regardless of free count"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: bit vector = 1 bit per block (16 bits here), O(1) allocate/free in memory, and finding k consecutive free blocks is a scan of the vector.",
+   "patches": [
+    {
+     "id": "bits",
+     "set": {
+      "bits": "1011000011000000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bit vector: 16 bits, O(1) ops in memory",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

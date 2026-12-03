@@ -1,0 +1,410 @@
+{
+ "version": 1,
+ "title": "Linked allocation: following the chain",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "One file stored in 5 scattered blocks chained by pointers inside the blocks. Watch how many disk accesses it takes to reach each block of the file.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "one file in 5 scattered blocks, chained by pointers",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "n7",
+   "type": "node",
+   "cx": 60,
+   "cy": 90,
+   "r": 24,
+   "label": "b7",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 45,
+    "cy": 78
+   }
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 240,
+   "cy": 80,
+   "r": 24,
+   "label": "b3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 150,
+    "cy": 66
+   }
+  },
+  {
+   "id": "n19",
+   "type": "node",
+   "cx": 420,
+   "cy": 95,
+   "r": 24,
+   "label": "b19",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 255,
+    "cy": 82
+   }
+  },
+  {
+   "id": "n42",
+   "type": "node",
+   "cx": 150,
+   "cy": 200,
+   "r": 24,
+   "label": "b42",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 60,
+    "cy": 195
+   }
+  },
+  {
+   "id": "n8",
+   "type": "node",
+   "cx": 370,
+   "cy": 210,
+   "r": 24,
+   "label": "b8",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 250,
+    "cy": 195
+   }
+  },
+  {
+   "id": "a7",
+   "type": "arrow",
+   "from": "n7",
+   "to": "n3",
+   "head": "end"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n19",
+   "head": "end"
+  },
+  {
+   "id": "a19",
+   "type": "arrow",
+   "from": "n19",
+   "to": "n42",
+   "head": "end"
+  },
+  {
+   "id": "a42",
+   "type": "arrow",
+   "from": "n42",
+   "to": "n8",
+   "head": "end"
+  },
+  {
+   "id": "fcb",
+   "type": "box",
+   "x": 245.0,
+   "y": 268,
+   "w": 150,
+   "h": 34,
+   "label": "FCB: head = b7",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 95.0,
+    "y": 250,
+    "size": 11
+   }
+  },
+  {
+   "id": "ah",
+   "type": "arrow",
+   "from": "fcb",
+   "to": "n7",
+   "head": "end",
+   "label": "head"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The file's 5 data blocks are scattered anywhere on the disk: 7, 3, 19, 42, 8. The directory entry (FCB) stores only the HEAD block, b7.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "FCB -> head b7; blocks scattered: 7,3,19,42,8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each data block stores its data plus a pointer to the next block. To follow the file you read a block, take its pointer, read the next block, and so on.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "each block: data + next pointer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To READ the 1st data block (b7) you need 1 disk access — just read b7.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 2: 2 reads"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 2: 2 reads",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To reach the 2nd block (b3) you must first read b7 to learn the pointer: 2 accesses.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n19",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 3: 3 reads"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 3: 3 reads",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3rd block (b19): read b7, b3, then b19 — 3 accesses. The k-th block costs k accesses: random access is O(k), there is no jumping.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n19",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n42",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 4: 4 reads"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 4: 4 reads",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4th block (b42): 4 accesses. 5th block (b8): 5 accesses — the whole chain was read to get the last block.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n19",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n42",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 5: 5 reads"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "accesses to block 5: 5 reads",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Linked allocation has NO external fragmentation: any free block can be used, so free space is one big scattered set, never split runs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "any free block usable: no external fragmentation",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price is inside the blocks: each block reserves space for the pointer (e.g. 4 bytes), and the last block is usually partly empty — internal fragmentation.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "pointer space inside blocks: internal fragmentation",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: linked = FCB holds head only; block k costs k+1 accesses; no external fragmentation, but internal fragmentation and no direct access.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "block k costs k+1 accesses; no direct access",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "version": 1,
+ "title": "The inode: which pointer reaches block k?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "A Unix inode has 10 direct pointers and single/double/triple indirect pointers (1 KiB blocks, 4 B addresses -> 256 per block). Watch which range each block index falls into.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "a Unix inode: 10 direct + single + double + triple indirect",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 20,
+   "y": 84,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "block k range",
+     "kind",
+     "reads"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ino",
+   "type": "box",
+   "x": 225.0,
+   "y": 248,
+   "w": 190,
+   "h": 36,
+   "label": "inode (in memory)",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 75.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Unix does not choose one scheme: the inode (FCB) holds 10 DIRECT block pointers, plus one SINGLE-indirect, one DOUBLE-indirect and one TRIPLE-indirect pointer.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 direct + 3 indirect pointers in the inode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Direct pointers point straight at data blocks: block k (k < 10) is reached with ONE disk read.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "k < 10: direct -> 1 read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The single-indirect pointer addresses a block that holds 256 more data-block pointers (1 KiB block, 4 B address): blocks 10..265 cost 2 reads (indirect block, then data).",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10..265: single indirect -> 2 reads"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The double-indirect pointer addresses a block of 256 pointers to indirect blocks: blocks 266..65801 cost 3 reads.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ],
+       [
+        "65802..",
+        "triple",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "266..65801: double -> 3 reads"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The triple-indirect adds one more level: blocks 65802 and beyond cost 4 reads — the most any block of the file can cost.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ],
+       [
+        "65802..",
+        "triple",
+        "4"
+       ],
+       [
+        "total",
+        "Σ",
+        "16843018"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "65802+: triple -> 4 reads max"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the number of disk accesses to reach a block is 1, 2, 3 or 4 depending on which pointer range the block index falls in — never more than 4, no matter the file size.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ],
+       [
+        "65802..",
+        "triple",
+        "4"
+       ],
+       [
+        "total",
+        "Σ",
+        "16843018"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1-4 reads depending on the range, never more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The maximum file size is the sum of all ranges: 10 + 256 + 256^2 + 256^3 = 16,843,018 blocks = 16,843,018 KiB ≈ 16.06 GiB — just over 2^34 bytes.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ],
+       [
+        "65802..",
+        "triple",
+        "4"
+       ],
+       [
+        "total",
+        "Σ",
+        "16843018"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "max = 10+256+65536+16777216 blocks ~ 2^34 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the inode mixes the schemes — small files stay in the direct pointers (1 read), huge files pay at most 4 reads. Max size = direct + apb + apb^2 + apb^3 blocks.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block k range",
+        "kind",
+        "reads"
+       ],
+       [
+        "0..9",
+        "direct",
+        "1"
+       ],
+       [
+        "10..265",
+        "single",
+        "2"
+       ],
+       [
+        "266..65801",
+        "double",
+        "3"
+       ],
+       [
+        "65802..",
+        "triple",
+        "4"
+       ],
+       [
+        "total",
+        "Σ",
+        "16843018"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "inode: small files 1 read, huge files at most 4",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

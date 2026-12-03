@@ -1,0 +1,679 @@
+{
+ "version": 1,
+ "title": "PYQ 2004: inode maximum file size = 2^34 bytes",
+ "width": 640,
+ "height": 526,
+ "narrow": {
+  "width": 340,
+  "height": 526,
+  "below": 560
+ },
+ "intro": "GATE 2004 Q49: 10 direct + single + double + triple indirect pointers, 1 KiB blocks, 32-bit block addresses. Find the maximum file size.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "direct pointers",
+     "10"
+    ],
+    [
+     "indirect",
+     "1 single, 1 double, 1 triple"
+    ],
+    [
+     "block size",
+     "1 KiB = 1024 B"
+    ],
+    [
+     "address",
+     "32 bits = 4 B -> 256/block"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "level",
+     "blocks",
+     "working"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 502,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2004 Q49: a Unix-style inode has 10 direct pointers, one single, one double and one triple indirect pointer. Block = 1 KiB, block address = 32 bits, 48-bit integers are used. What is the maximum possible file size?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "256 addresses per block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 32-bit address is 4 bytes, so one 1 KiB block holds 1024/4 = 256 addresses. (The 48-bit integers are a distractor — the disk address is 32 bits.)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "direct 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Direct pointers address 10 blocks — they sit in the inode itself.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "single +256"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The single indirect pointer addresses one block of 256 pointers: +256 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "double: 256^2 = 65536"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The double indirect block points to 256 indirect blocks, each with 256 pointers: 256^2 = 65,536 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ],
+       [
+        "triple",
+        "16777216",
+        "256^3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "triple: 256^3 = 16777216"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The triple indirect: 256^3 = 16,777,216 blocks — it dominates the total.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ],
+       [
+        "triple",
+        "16777216",
+        "256^3"
+       ],
+       [
+        "total",
+        "16843018",
+        "10+256+65536+16777216"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total 16843018 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total blocks = 10 + 256 + 65,536 + 16,777,216 = 16843018. In bytes: x 1024 = 17247250432 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ],
+       [
+        "triple",
+        "16777216",
+        "256^3"
+       ],
+       [
+        "total",
+        "16843018",
+        "10+256+65536+16777216"
+       ],
+       [
+        "bytes",
+        "17247250432",
+        "blocks x 1024"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "17247250432 bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare with the options: 2^32 = 4.29e9, 2^34 = 17.18e9, 2^48 = 2.8e14. The total 17247250432 = 1.7247e10 lies between 2^34 and 2^35, so the maximum file size is 2^34 bytes — option C.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ],
+       [
+        "triple",
+        "16777216",
+        "256^3"
+       ],
+       [
+        "total",
+        "16843018",
+        "10+256+65536+16777216"
+       ],
+       [
+        "bytes",
+        "17247250432",
+        "blocks x 1024"
+       ],
+       [
+        "power of two",
+        "2^34",
+        "2^34 <= total < 2^35"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "between 2^34 and 2^35 -> C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: option C, 2^34 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "256",
+        "1024/4"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers in the inode"
+       ],
+       [
+        "single",
+        "256",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "65536",
+        "256^2"
+       ],
+       [
+        "triple",
+        "16777216",
+        "256^3"
+       ],
+       [
+        "total",
+        "16843018",
+        "10+256+65536+16777216"
+       ],
+       [
+        "bytes",
+        "17247250432",
+        "blocks x 1024"
+       ],
+       [
+        "power of two",
+        "2^34",
+        "2^34 <= total < 2^35"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
