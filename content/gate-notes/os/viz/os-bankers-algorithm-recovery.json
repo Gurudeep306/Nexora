@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Recovery from deadlock on the detection example",
  "width": 640,
- "height": 360,
+ "height": 300,
  "narrow": {
   "width": 340,
-  "height": 380,
+  "height": 320,
   "below": 560
  },
  "intro": "Detection found P0, P1, P2 deadlocked (P3 finished). Recovery by termination aborts one or more victims and takes back their resources. The victim is chosen by cost: aborting P2 costs 1, P1 costs 2, P0 costs 4.",
@@ -14,88 +14,122 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "Recovery: abort the cheapest victim, or roll one back",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 52,
+   "y": 56,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "size": 12
+    "size": 14
    }
   },
   {
-   "id": "chart",
-   "type": "chart",
+   "id": "lab",
+   "type": "text",
    "x": 20,
-   "y": 76,
-   "w": 600,
-   "h": 150,
-   "bars": [
-    {
-     "label": "P0",
-     "value": 4,
-     "tone": "muted"
-    },
-    {
-     "label": "P1",
-     "value": 2,
-     "tone": "muted"
-    },
-    {
-     "label": "P2",
-     "value": 1,
-     "tone": "muted"
-    }
-   ],
-   "max": 5,
-   "unit": " cost",
-   "label": "abort cost of each deadlocked process",
+   "y": 84,
+   "text": "abort cost of each deadlocked process",
+   "size": 16,
+   "tone": "muted",
    "narrow": {
     "x": 14,
-    "w": 312
+    "size": 15
+   }
+  },
+  {
+   "id": "cost_P0",
+   "type": "box",
+   "x": 20.0,
+   "y": 96,
+   "w": 130,
+   "h": 46,
+   "label": "P0: cost 4",
+   "tone": "muted",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 14.0,
+    "w": 96,
+    "size": 15
+   }
+  },
+  {
+   "id": "cost_P1",
+   "type": "box",
+   "x": 255.0,
+   "y": 96,
+   "w": 130,
+   "h": 46,
+   "label": "P1: cost 2",
+   "tone": "muted",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 122.0,
+    "w": 96,
+    "size": 15
+   }
+  },
+  {
+   "id": "cost_P2",
+   "type": "box",
+   "x": 490.0,
+   "y": 96,
+   "w": 130,
+   "h": 46,
+   "label": "P2: cost 1",
+   "tone": "muted",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 230.0,
+    "w": 96,
+    "size": 15
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 246,
-   "w": 190,
-   "h": 34,
+   "y": 176,
+   "w": 200,
+   "h": 40,
    "label": "Avail (0, 1, 1)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 170
+    "w": 176,
+    "size": 15
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 300,
+   "y": 236,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 296
+    "y": 232,
+    "size": 14
    }
   }
  ],
@@ -116,28 +150,6 @@
    "caption": "Recovery by termination compares the abort cost of each victim: P0 costs 4, P1 costs 2, P2 costs 1.",
    "patches": [
     {
-     "id": "chart",
-     "set": {
-      "bars": [
-       {
-        "label": "P0",
-        "value": 4,
-        "tone": "muted"
-       },
-       {
-        "label": "P1",
-        "value": 2,
-        "tone": "muted"
-       },
-       {
-        "label": "P2",
-        "value": 1,
-        "tone": "muted"
-       }
-      ]
-     }
-    },
-    {
      "id": "status",
      "set": {
       "text": "victim costs: P0 4, P1 2, P2 1",
@@ -150,25 +162,10 @@
    "caption": "Pick the cheapest victim: P2 (cost 1). Aborting P2 kills it and releases everything it held: (0,1,1).",
    "patches": [
     {
-     "id": "chart",
+     "id": "cost_P2",
      "set": {
-      "bars": [
-       {
-        "label": "P0",
-        "value": 4,
-        "tone": "muted"
-       },
-       {
-        "label": "P1",
-        "value": 2,
-        "tone": "muted"
-       },
-       {
-        "label": "P2",
-        "value": 1,
-        "tone": "accent"
-       }
-      ]
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -194,7 +191,7 @@
     {
      "id": "status",
      "set": {
-      "text": "after abort: P3 can finish (Work (1,2,2))",
+      "text": "after abort: P3 can finish",
       "tone": "accent"
      }
     }
@@ -226,7 +223,7 @@
     {
      "id": "status",
      "set": {
-      "text": "after aborting P2: no deadlock remains",
+      "text": "after aborting P2: no deadlock",
       "tone": "success"
      }
     }
@@ -246,7 +243,7 @@
     {
      "id": "status",
      "set": {
-      "text": "rollback of P1 to its checkpoint also frees the system",
+      "text": "rollback of P1 also frees system",
       "tone": "info"
      }
     }
@@ -258,7 +255,7 @@
     {
      "id": "note",
      "set": {
-      "text": "recovery: termination (abort), preemption (snatch), rollback (checkpoint)"
+      "text": "recovery: abort, preempt, or roll back"
      }
     }
    ]

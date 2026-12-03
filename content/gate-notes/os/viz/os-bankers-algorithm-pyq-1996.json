@@ -1,11 +1,11 @@
 {
  "version": 1,
- "title": "GATE 1996: is this state safe, and what about P0's request?",
+ "title": "GATE 1996: safe? and P0's request (0,1,0)?",
  "width": 640,
- "height": 400,
+ "height": 436.66666666666663,
  "narrow": {
   "width": 340,
-  "height": 644,
+  "height": 1236.0,
   "below": 560
  },
  "intro": "Given Maximum, Allocation and Available (2,2,0). Part (a): run the safety algorithm. Part (b): P0 requests one more unit of R1 — grant or refuse?",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
-   "text": "GATE 1996: is this state safe, and what about P0's request?",
-   "size": 15,
+   "y": 26,
+   "text": "GATE 1996: safe? and P0's request (0,1,0)?",
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (2, 2, 0)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (2, 2, 0)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 216,
+   "y": 302.66666666666663,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 470,
-    "size": 12
+    "y": 1110.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 90,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 4,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "R0",
@@ -116,34 +120,35 @@
      "2"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_max",
    "type": "text",
    "x": 224.66666666666666,
-   "y": 90,
+   "y": 92,
    "text": "Max",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 218
+    "y": 434.0,
+    "size": 15
    }
   },
   {
    "id": "t_max",
-   "type": "table",
+   "type": "grid",
    "x": 224.66666666666666,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 4,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "R0",
@@ -169,35 +174,36 @@
      "3"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 224,
-    "cellW": 78.0
+    "y": 442.0,
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 429.3333333333333,
-   "y": 90,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 346
+    "y": 776.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 429.3333333333333,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 4,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "R0",
@@ -223,41 +229,41 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 352,
-    "cellW": 78.0
+    "y": 784.0,
+    "cell": 78.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 250,
+   "y": 332.66666666666663,
+   "rows": 1,
+   "cols": 3,
    "cell": 56,
-   "items": [],
-   "cap": 3,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 504,
-    "cell": 48
+    "y": 1140.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 338,
+   "y": 394.66666666666663,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 586
+    "y": 1196.0,
+    "size": 14
    }
   }
  ],
@@ -268,7 +274,7 @@
     {
      "id": "status",
      "set": {
-      "text": "Need: P0 (3,1,0), P1 (1,2,0), P2 (0,2,1)",
+      "text": "Needs: P0 (3,1,0), P1 (1,2,0), P2 (0,2,1)",
       "tone": "info"
      }
     }
@@ -338,8 +344,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1"
+      "values": [
+       [
+        "P1"
+       ]
       ]
      }
     },
@@ -416,9 +424,11 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P2"
+      "values": [
+       [
+        "P1",
+        "P2"
+       ]
       ]
      }
     },
@@ -495,10 +505,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P2",
-       "P0"
+      "values": [
+       [
+        "P1",
+        "P2",
+        "P0"
+       ]
       ]
      }
     },
@@ -531,10 +543,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P1",
-       "P2",
-       "P0"
+      "values": [
+       [
+        "P1",
+        "P2",
+        "P0"
+       ]
       ]
      }
     }
@@ -546,7 +560,7 @@
     {
      "id": "status",
      "set": {
-      "text": "(a) SAFE: P1→P2→P0. (b) checks 1,2 pass for (0,1,0)",
+      "text": "(a) SAFE: P1→P2→P0; (b) checks pass",
       "tone": "accent"
      }
     }
@@ -558,7 +572,7 @@
     {
      "id": "t_alloc",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "R0",
@@ -589,7 +603,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "R0",
@@ -636,7 +650,7 @@
     {
      "id": "status",
      "set": {
-      "text": "trial state: Work (2,1,0) — nobody fits",
+      "text": "trial Work (2,1,0): nobody fits",
       "tone": "danger"
      }
     }
@@ -667,7 +681,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P0 blocked: needs (3, 0, 0) > Work (2, 1, 0)",
+      "text": "P0 blocked: needs (3, 0, 0) > Work",
       "tone": "danger"
      }
     }
@@ -698,7 +712,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P1 blocked: needs (1, 2, 0) > Work (2, 1, 0)",
+      "text": "P1 blocked: needs (1, 2, 0) > Work",
       "tone": "danger"
      }
     }
@@ -729,7 +743,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P2 blocked: needs (0, 2, 1) > Work (2, 1, 0)",
+      "text": "P2 blocked: needs (0, 2, 1) > Work",
       "tone": "danger"
      }
     }
@@ -760,7 +774,7 @@
     {
      "id": "t_alloc",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "R0",
@@ -791,7 +805,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "R0",
