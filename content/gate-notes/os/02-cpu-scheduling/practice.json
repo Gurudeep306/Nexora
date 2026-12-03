@@ -325,5 +325,426 @@
   ],
   "common_wrong": [],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a round-robin scheduler, the time quantum is made longer than the longest CPU burst of any process. The resulting schedule is the same as that of",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest job first"
+   },
+   {
+    "l": "B",
+    "t": "First-come, first-served"
+   },
+   {
+    "l": "C",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "D",
+    "t": "Non-preemptive priority scheduling"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With q at least every burst, the timer never expires before a burst ends, so no process is ever preempted.",
+   "Processes are taken from the front of a FIFO queue in arrival order and run to the end of their bursts: that is FCFS."
+  ],
+  "concept": "A quantum that never expires turns round robin into FCFS.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Round robin never reorders the queue by burst length; only SJF does."
+   }
+  ],
+  "blocks": [
+   "rr-large-q",
+   "ex-rr-fcfs-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Jobs a, b, c, d, e are in the ready queue at time 0 in that order, with CPU bursts 3, 2, 6, 1 and 4. They are scheduled round robin with a time quantum of 1 and no switching cost. The completion time of job e is ______.",
+  "answer": [
+   14,
+   14
+  ],
+  "solution": [
+   "e has burst 4, so it finishes in round 4; every job before it has received min(b, 4) units by then.",
+   "a: 3, b: 2, c: min(6, 4) = 4, d: 1; e itself: 4.",
+   "C_e = 3 + 2 + 4 + 1 + 4 = 14 (no job comes after e)."
+  ],
+  "concept": "With q = 1 and everyone present, count the units every other job received before the job's last unit.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "16 is the completion of c, the last job to finish; e finishes in round 4."
+   },
+   {
+    "answer": 4,
+    "why": "4 is e's burst, its completion only if it ran alone."
+   }
+  ],
+  "blocks": [
+   "rr-q1-shortcut",
+   "ex-rr-q1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match each job in List I with the discipline in List II that suits it.\n\n| List I | List II |\n|---|---|\n| P. Time-sharing terminals | 1. SCAN |\n| Q. Batch jobs of similar length | 2. LIFO (a stack) |\n| R. Nested interrupt handling | 3. Round robin |\n| S. Disk arm movement | 4. FIFO |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3, Q-4, R-2, S-1"
+   },
+   {
+    "l": "B",
+    "t": "P-4, Q-3, R-2, S-1"
+   },
+   {
+    "l": "C",
+    "t": "P-3, Q-4, R-1, S-2"
+   },
+   {
+    "l": "D",
+    "t": "P-1, Q-4, R-2, S-3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Time-sharing gives every user a turn every few tens of ms: round robin (3).",
+   "Batch jobs with no user waiting are run in order of arrival: FIFO (4).",
+   "The most recent interrupt is finished first, then the one it interrupted: LIFO (2).",
+   "The disk arm sweeps across the cylinders like an elevator: SCAN (1)."
+  ],
+  "concept": "Round robin is the policy of time-sharing systems.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "FIFO gives no bounded response time, so it does not suit time-sharing."
+   }
+  ],
+  "blocks": [
+   "policy-matching",
+   "rr-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five processes share a CPU under round robin. Each context switch takes 1 ms. Every process must get the CPU again within 45 ms after its turn ends, and the quantum should be as large as possible to keep switching overhead low. The largest quantum, in ms, is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "After a process's turn ends, the other n − 1 = 4 processes each run one quantum, and n = 5 switches happen (into each of them and back).",
+   "(n − 1)q + ns ≤ t: 4q + 5 ≤ 45.",
+   "q ≤ 40/4 = 10 ms."
+  ],
+  "concept": "Response bound with switching cost: (n − 1)q + ns ≤ t.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Using n quanta, 5q + 5 ≤ 45, counts the process's own turn inside the gap."
+   },
+   {
+    "answer": 11.25,
+    "why": "Ignoring the switches gives 4q ≤ 45."
+   }
+  ],
+  "blocks": [
+   "rr-response-bound",
+   "ex-rr-bound-switch",
+   "trap-bound-reading"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "P1 arrives at time 0 with burst 6, P2 at time 2 with burst 8 and P3 at time 4 with burst 3. What are the completion orders under FCFS and under round robin with a quantum of 3?",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS: P1, P2, P3; RR: P1, P2, P3"
+   },
+   {
+    "l": "B",
+    "t": "FCFS: P1, P3, P2; RR: P1, P3, P2"
+   },
+   {
+    "l": "C",
+    "t": "FCFS: P1, P2, P3; RR: P1, P3, P2"
+   },
+   {
+    "l": "D",
+    "t": "FCFS: P1, P3, P2; RR: P3, P1, P2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "FCFS: P1 0–6, P2 6–14, P3 14–17: order P1, P2, P3.",
+   "RR: P1 0–3; P2 arrived at 2, so the queue is P2, P1. P2 3–6; P3 arrived at 4, so the queue is P1, P3, P2.",
+   "P1 6–9 (done), P3 9–12 (done), P2 12–17 (done): order P1, P3, P2."
+  ],
+  "concept": "Round robin lets a short later arrival overtake a long earlier one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Under RR, P3 (burst 3) finishes in its first turn, long before P2 (burst 8)."
+   }
+  ],
+  "blocks": [
+   "rr-procedure",
+   "ex-rr-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes A, B and C each repeat a loop: compute, then one I/O operation of 40 ms on a device of their own. A computes 30 ms, B 20 ms and C 40 ms per iteration. They start at 0, 5 and 10 ms in a round-robin system with a 10 ms quantum and negligible switching cost. The time, in ms, at which C completes its first I/O operation is ______.",
+  "answer": [
+   130,
+   130
+  ],
+  "solution": [
+   "A 0–10, B 10–20, C 20–30, A 30–40, B 40–50: B has had 20 ms and starts I/O at 50.",
+   "C 50–60, A 60–70: A has had 30 ms and starts I/O at 70.",
+   "Only C is ready: C 70–80 and 80–90, completing its 40 ms at 90.",
+   "C's I/O runs 90–130."
+  ],
+  "concept": "A process in I/O leaves the circle; the I/O completes at burst end + t_io.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "90 is when C's first I/O starts, not when it completes."
+   }
+  ],
+  "blocks": [
+   "rr-io",
+   "ex-rr-io",
+   "trap-io-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at time 0 with bursts 5, 9, 3 and 6 ms. For round robin they are queued in the order P1, P2, P3, P4 with a quantum of 4 ms. The absolute difference between the average turnaround times (in ms) of SJF and of round robin is ______.",
+  "answer": [
+   6,
+   6
+  ],
+  "solution": [
+   "SJF: P3 0–3, P1 3–8, P4 8–14, P2 14–23: average (3 + 8 + 14 + 23)/4 = 12.",
+   "RR: P1 0–4, P2 4–8, P3 8–11 (done), P4 11–15, P1 15–16 (done), P2 16–20, P4 20–22 (done), P2 22–23 (done).",
+   "RR completions 16, 23, 11, 22: average 72/4 = 18.",
+   "|12 − 18| = 6."
+  ],
+  "concept": "All arrive at 0, so turnaround = completion time; draw both charts.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "18 is round robin's average turnaround on its own; the question asks for the difference from SJF's 12."
+   }
+  ],
+  "blocks": [
+   "ex-rr-vs-sjf",
+   "rr-compare-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A, B and C arrive at time 0 in that order and run under round robin with a quantum of 2. Switching to another process after one finishes also counts as a context switch. There are exactly two context switches from B to C and exactly one from C to B. Which of the following CANNOT be the CPU bursts of A, B and C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A = 2, B = 3, C = 5"
+   },
+   {
+    "l": "B",
+    "t": "A = 1, B = 4, C = 4"
+   },
+   {
+    "l": "C",
+    "t": "A = 2, B = 5, C = 3"
+   },
+   {
+    "l": "D",
+    "t": "A = 1, B = 3, C = 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Two B → C switches and one C → B switch means the turns go A, B, C, B, C and B never runs again.",
+   "So B needs exactly two turns, 2 < B ≤ 4, and C needs a second turn, C > 2 (any further C turns merge).",
+   "Option C has B = 5, which needs a third turn: the order becomes A B C B C B, with two C → B switches."
+  ],
+  "concept": "Turn switch counts into the order of turns, then into inequalities on the bursts.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "C = 5 needs three turns, but the last one follows its second with no switch, so the counts still hold."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "ex-rr-reverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A round-robin scheduler uses a 12 ms quantum and every context switch takes 0.5 ms. If every process always uses its full quantum, the percentage of CPU time spent on useful work is ______.",
+  "answer": [
+   96,
+   96
+  ],
+  "solution": [
+   "Each 12 ms of work is followed by one 0.5 ms switch.",
+   "Useful share = 12/12.5 = 0.96, that is 96 %."
+  ],
+  "concept": "Useful share = q/(q + s).",
+  "common_wrong": [
+   {
+    "answer": 95.8,
+    "why": "0.5/12 ≈ 4.2 % is the switch time over the quantum, not over the whole cycle."
+   }
+  ],
+  "blocks": [
+   "rr-utilisation",
+   "ex-rr-util"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1, P2, P3, P4 are in the ready queue at time 0 in that order, with bursts 7, 4, 9 and 3. Round robin with a quantum of 3. A context switch is counted every time the CPU moves to a different process, including after a process finishes, but not the first dispatch. The number of context switches is ______.",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "Chart: P1 0–3, P2 3–6, P3 6–9, P4 9–12 (done), P1 12–15, P2 15–16 (done), P3 16–19, P1 19–20 (done), P3 20–23 (done).",
+   "Nine pieces, no two neighbours the same: 8 switches.",
+   "Check: ⌈7/3⌉ + ⌈4/3⌉ + ⌈9/3⌉ + ⌈3/3⌉ = 3 + 2 + 3 + 1 = 9 pieces."
+  ],
+  "concept": "Switches = changes of process in the chart; a burst b needs ⌈b/q⌉ turns.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "9 counts the first dispatch too."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "ex-rr-count-cs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q11",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following statements about round-robin scheduling with quantum q are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With n processes always ready and free switching, a process gets the CPU again within (n − 1)q after its turn ends."
+   },
+   {
+    "l": "B",
+    "t": "Increasing q never increases the average turnaround time."
+   },
+   {
+    "l": "C",
+    "t": "Round robin needs to know the CPU burst lengths in advance."
+   },
+   {
+    "l": "D",
+    "t": "No ready process can starve under round robin."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: every other process runs at most one quantum before the process's next turn. True.",
+   "B: false; average turnaround can go up as q grows (11 at q = 1 but 11.5 at q = 2 in the lesson's running example).",
+   "C: false; round robin only needs a timer.",
+   "D: true; the FIFO queue guarantees a turn within a bounded time."
+  ],
+  "concept": "Round robin: bounded wait, no burst knowledge, turnaround not monotonic in q.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "Turnaround is not monotonic in the quantum."
+   }
+  ],
+  "blocks": [
+   "rr-response-bound",
+   "trap-small-q",
+   "sweep-table",
+   "rr-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1 arrives at time 0 with burst 3, P2 at time 1 with burst 4, and P3 at time 2 with burst 2. Round robin with a quantum of 2; a process arriving at the instant a quantum expires is queued before the preempted process. The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   3.33,
+   3.34
+  ],
+  "solution": [
+   "P1 0–2. At 2 P1 expires as P3 arrives: P3 joins first, so the queue is P2, P3, P1.",
+   "P2 2–4 (2 left), P3 4–6 (done), P1 6–7 (done), P2 7–9 (done).",
+   "Waiting = CT − AT − BT: P1 7 − 0 − 3 = 4, P2 9 − 1 − 4 = 4, P3 6 − 2 − 2 = 2.",
+   "Average = 10/3 ≈ 3.33."
+  ],
+  "concept": "The same-instant rule: newcomer first.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Queuing the preempted P1 before P3 gives P1 4–5, P3 5–7 and an average of 3."
+   }
+  ],
+  "blocks": [
+   "tie-rule",
+   "ex-rr-tie"
+  ],
+  "source": "nexora"
  }
 ]

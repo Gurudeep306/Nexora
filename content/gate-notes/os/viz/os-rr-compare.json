@@ -1,0 +1,581 @@
+{
+ "version": 1,
+ "title": "Round robin against FCFS, SJF and SRTF",
+ "width": 640,
+ "height": 540,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "The running example under four policies. Round robin needs no burst lengths; SJF and SRTF need to know them in advance.",
+ "elements": [
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 26,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "label": "FCFS",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 112,
+   "w": 600,
+   "h": 26,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "label": "SJF",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 188,
+   "w": 600,
+   "h": 26,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "label": "SRTF",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "g3",
+   "type": "gantt",
+   "x": 20,
+   "y": 264,
+   "w": 600,
+   "h": 26,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "label": "RR q=2",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "cw",
+   "type": "chart",
+   "x": 20,
+   "y": 340,
+   "w": 285.0,
+   "h": 180,
+   "bars": [
+    {
+     "label": "FCFS",
+     "value": 0
+    },
+    {
+     "label": "SJF",
+     "value": 0
+    },
+    {
+     "label": "SRTF",
+     "value": 0
+    },
+    {
+     "label": "RR",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "average waiting",
+   "narrow": {
+    "x": 12,
+    "w": 153.0
+   }
+  },
+  {
+   "id": "cr",
+   "type": "chart",
+   "x": 335.0,
+   "y": 340,
+   "w": 285.0,
+   "h": 180,
+   "bars": [
+    {
+     "label": "FCFS",
+     "value": 0
+    },
+    {
+     "label": "SJF",
+     "value": 0
+    },
+    {
+     "label": "SRTF",
+     "value": 0
+    },
+    {
+     "label": "RR",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "average response",
+   "narrow": {
+    "x": 175.0,
+    "w": 153.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "FCFS: average waiting 5.5, average turnaround 10, average response 5.5.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 16,
+        "label": "P3"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "P4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cw",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "accent"
+       },
+       {
+        "label": "SJF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cr",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "accent"
+       },
+       {
+        "label": "SJF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF: average waiting 3.75, average turnaround 8.25, average response 3.75.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 18,
+        "label": "P3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cw",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "accent"
+       },
+       {
+        "label": "SRTF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cr",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "accent"
+       },
+       {
+        "label": "SRTF",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: average waiting 3.25, average turnaround 7.75, average response 2.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P4"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 18,
+        "label": "P3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cw",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 3.25,
+        "tone": "accent"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cr",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "RR",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q=2: average waiting 7, average turnaround 11.5, average response 1.75.",
+   "patches": [
+    {
+     "id": "g3",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P4"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "P3"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "P1"
+       },
+       {
+        "from": 14,
+        "to": 18,
+        "label": "P3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cw",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 3.25,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 7,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cr",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 2,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 1.75,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Round robin has the worst average waiting (7) but the best average response (1.75). SRTF minimises waiting but must know every burst. That trade is the whole story of round robin: quick first answers, later finishes.",
+   "patches": [
+    {
+     "id": "cw",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 3.25,
+        "tone": "success"
+       },
+       {
+        "label": "RR",
+        "value": 7,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cr",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 5.5,
+        "tone": "info"
+       },
+       {
+        "label": "SJF",
+        "value": 3.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 2,
+        "tone": "info"
+       },
+       {
+        "label": "RR",
+        "value": 1.75,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

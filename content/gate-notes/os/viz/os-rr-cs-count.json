@@ -1,0 +1,770 @@
+{
+ "version": 1,
+ "title": "Counting context switches from the chart",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "P, Q, R, S arrive at 0 in that order with bursts 4, 7, 3, 5; q = 3. We count each change of process, and record who switched to whom.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 19,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 130,
+   "cellW": 70,
+   "cellH": 30,
+   "rows": [
+    [
+     "from \\ to",
+     "P",
+     "Q",
+     "R",
+     "S"
+    ],
+    [
+     "P",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Q",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "R",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "S",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 60
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "text",
+   "x": 400,
+   "y": 200,
+   "text": "switches: 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 15,
+   "narrow": {
+    "x": 20,
+    "y": 300
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P runs first, 0 to 3. Whether this first dispatch counts as a switch is a convention; here it does not.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 1: P → Q at 3 (the quantum of P expired). Q runs 3 to 6.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "S",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 2: Q → R at 6 (the quantum of Q expired). R runs 6 to 9.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "S",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 3: R → S at 9 (R had finished). S runs 9 to 12.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "S"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 4: S → P at 12 (the quantum of S expired). P runs 12 to 13.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "S"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "1",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 5: P → Q at 13 (P had finished). Q runs 13 to 16.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "S"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P"
+       },
+       {
+        "from": 13,
+        "to": 16,
+        "label": "Q"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "1",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 6: Q → S at 16 (the quantum of Q expired). S runs 16 to 18.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "S"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P"
+       },
+       {
+        "from": 13,
+        "to": 16,
+        "label": "Q"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        "1"
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "1",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switch 7: S → Q at 18 (S had finished). Q runs 18 to 19.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "Q"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "R"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "S"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P"
+       },
+       {
+        "from": 13,
+        "to": 16,
+        "label": "Q"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S"
+       },
+       {
+        "from": 18,
+        "to": 19,
+        "label": "Q"
+       }
+      ],
+      "cursor": 19
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from \\ to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "1",
+        "1"
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "1",
+        "1",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "switches: 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total: 7 switches (one fewer than the 8 pieces of the chart). The table answers questions like GATE 2022's: Q → R happened once, S → Q once, S → P once. Counting the first dispatch too would give 8.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}
