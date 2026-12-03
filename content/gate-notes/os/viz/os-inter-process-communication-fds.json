@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "title": "File descriptors and EOF",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 282,
+  "below": 560
+ },
+ "intro": "Reference counts of the pipe's write end as the dup2 example runs; EOF arrives only at zero.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "Who holds the write end? (dup2 shell pipeline)",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 30,
+   "y": 56,
+   "cellW": 130,
+   "cellH": 26,
+   "rows": [
+    [
+     "action",
+     "parent",
+     "child",
+     "wr ends"
+    ],
+    [
+     "…",
+     "…",
+     "…",
+     "…"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 262
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every process has a file-descriptor table; entries point at open file descriptions in the kernel. A pipe's write end is 'open' once per reference.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "count REFERENCES, not pipes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pipe: parent holds 1, child 0 — 1 write end(s) open. pipe() creates the pipe; both ends live in the parent for now: 1 write end open.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork: parent holds 1, child 1 — 2 write end(s) open. fork() duplicates the descriptor table: the child holds copies — 2 write ends open.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "fork",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "dup2: parent holds 1, child 2 — 3 write end(s) open. dup2(fd[1], STDOUT_FILENO) makes fd 1 point at the pipe's write end: 3 references to one open file description.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "fork",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "dup2",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "parent close: parent holds 0, child 2 — 2 write end(s) open. The parent closes its write end: it will only read. Still 2 open write ends.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "fork",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "dup2",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "par close",
+        "0",
+        "2",
+        "2"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "child close old: parent holds 0, child 1 — 1 write end(s) open. The child closes the original fd[1]; stdout still refers to the pipe: 1 write end left.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "fork",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "dup2",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "par close",
+        "0",
+        "2",
+        "2"
+       ],
+       [
+        "ch close",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "…",
+        "…",
+        "…",
+        "…"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "child exit: parent holds 0, child 0 — 0 write end(s) open. The child execs /bin/echo, which writes to stdout → into the pipe, then exits, closing the last write end: the parent's read then sees EOF.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "action",
+        "parent",
+        "child",
+        "wr ends"
+       ],
+       [
+        "pipe",
+        "1",
+        "0",
+        "1"
+       ],
+       [
+        "fork",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "dup2",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "par close",
+        "0",
+        "2",
+        "2"
+       ],
+       [
+        "ch close",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "ch exit",
+        "0",
+        "0",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EOF needs ZERO open write ends"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A pipe reports EOF (read returns 0) only when every write end is closed — that is why each side closes the end it does not use.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EOF ⇔ zero write ends"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "waitpid() in the parent reaps the child; without it the child would linger as a zombie. Closing ends and reaping are both parts of clean IPC teardown.",
+   "patches": []
+  }
+ ]
+}

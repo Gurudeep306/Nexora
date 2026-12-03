@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2005 walkthrough: handler mode",
+ "width": 640,
+ "height": 240,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "Kernel delivers the signal, then drops to user mode where the handler itself runs.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "GATE IT 2005: in which mode does the signal handler run?",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "kern",
+   "type": "box",
+   "x": 40,
+   "y": 60,
+   "w": 250,
+   "h": 44,
+   "label": "kernel mode: delivers SIGINT",
+   "tone": "warning",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "user",
+   "type": "box",
+   "x": 40,
+   "y": 140,
+   "w": 250,
+   "h": 44,
+   "label": "user mode: handler saves files",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 200
+   }
+  },
+  {
+   "id": "a",
+   "type": "arrow",
+   "from": "kern",
+   "to": "user",
+   "label": "switch to user mode",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 220,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ctrl-C makes the kernel send SIGINT. So far the kernel is in kernel mode — but it only DELIVERS the signal.",
+   "patches": [
+    {
+     "id": "kern",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The process installed a handler with a trap-like mechanism; the kernel builds a frame on the user stack and returns to USER mode.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The handler — the routine that saves the files — executes as ordinary user code: USER MODE.",
+   "patches": [
+    {
+     "id": "user",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "handler runs in user mode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "'Super user mode' and 'privileged mode' are not real separate modes — the CPU has user and kernel mode only.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "only user/kernel exist"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Kernel mode is entered for system calls, interrupts and signal DELIVERY — never to run the handler itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel delivers, never runs it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: D (user mode). A handler is user code; the kernel only arranges for it to run.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D — user mode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same fact in the lesson's own program: raise(SIGUSR1) runs on_usr1 in user mode, printing 'handler: user code' (gcc-verified).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "[gcc verified in lesson]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So: delivery is kernel work; the handler is user work. That is the whole question.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "delivery=kernel, handler=user"
+     }
+    }
+   ]
+  }
+ ]
+}

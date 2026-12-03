@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "title": "Pipes are byte streams",
+ "width": 640,
+ "height": 288,
+ "narrow": {
+  "width": 340,
+  "height": 278,
+  "below": 560
+ },
+ "intro": "Writes of sizes 2 and 3; reads of size 4. Watch the read split the second write across two reads.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "Stream: writes of 2+3 bytes, reads of 4",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 40,
+   "y": 70,
+   "text": "write(\"ab\", 2)   write(\"cde\", 3)",
+   "anchor": "start",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 40,
+   "y": 110,
+   "cell": 36,
+   "items": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "mono": true,
+   "cap": 8,
+   "label": "pipe bytes (in order)",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 40,
+   "y": 190,
+   "text": "",
+   "anchor": "start",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 40,
+   "y": 216,
+   "text": "",
+   "anchor": "start",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 268,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "warning",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 258
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two writes: \"ab\" (2 bytes) and \"cde\" (3 bytes). The pipe keeps only the byte order — it forgets the write boundaries.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A read of 4 bytes returns the first 4 bytes of the stream: 'abcd' — spanning BOTH writes.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "text": "read(4) → \"abcd\"",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "e"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read crosses write boundary!"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next read of 4 gets only 1 byte: 'e'. A read returns min(requested, available) — never more.",
+   "patches": [
+    {
+     "id": "r2",
+     "set": {
+      "text": "read(4) → \"e\" (1 byte)",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "short read: 1 of 4 bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So on a pipe, message boundaries are NOT preserved: the reader must know its own framing (or use a message queue).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "pipes: no message boundaries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same trace drives the socket scene: SOCK_STREAM sockets behave identically.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "SOCK_STREAM same rule"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If each message must arrive whole, use SOCK_DGRAM or a POSIX message queue — they preserve boundaries.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "use queues for messages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lesson rule: read in a loop until you have the bytes you need; a single read may return fewer.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "loop reads until enough"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is why the C programs in this lesson read in a while loop — verified by gcc in the check.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "gcc-verified read loops"
+     }
+    }
+   ]
+  }
+ ]
+}

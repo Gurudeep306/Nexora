@@ -494,5 +494,555 @@
    "ex-mobile"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In which IPC model does the kernel copy every message from the sender's buffer into the channel and then into the receiver's buffer?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shared memory"
+   },
+   {
+    "l": "B",
+    "t": "Message passing"
+   },
+   {
+    "l": "C",
+    "t": "Signals"
+   },
+   {
+    "l": "D",
+    "t": "Sockets only, never message passing"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Shared memory uses plain loads/stores on shared pages — no copy per message.",
+   "Message passing works through send/receive primitives: the kernel copies the message in on send and out on receive, which is also what makes it race-free.",
+   "Signals carry no data at all, and sockets are one concrete message-passing mechanism, not the model itself."
+  ],
+  "concept": "Message passing copies data through the kernel; shared memory does not.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Shared memory is exactly the model with no per-message copy — the processes address the same pages."
+   },
+   {
+    "answer": "C",
+    "why": "Signals are notifications (a number), not a data-copying channel."
+   }
+  ],
+  "blocks": [
+   "models-def",
+   "message-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "After fork(), the child writes 42 into an ordinary global variable. What does the parent read from that variable?",
+  "options": [
+   {
+    "l": "A",
+    "t": "42, because fork shares memory"
+   },
+   {
+    "l": "B",
+    "t": "The parent's original value, because fork copies the address space"
+   },
+   {
+    "l": "C",
+    "t": "0 always"
+   },
+   {
+    "l": "D",
+    "t": "Undefined behaviour"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "fork() gives the child copy-on-write copies of the parent's pages; a write in one process is not visible in the other.",
+   "Only regions explicitly mapped with mmap(MAP_SHARED) are truly shared between processes."
+  ],
+  "concept": "fork copies; MAP_SHARED shares.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "fork() never shares ordinary variables — the child gets copies (copy-on-write)."
+   }
+  ],
+  "blocks": [
+   "shared-def",
+   "trap-fork-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A message transfer costs 8 units (kernel copies plus overhead). Shared memory costs 40 units of one-time setup plus 1 unit per access. The smallest number of transfers n for which shared memory becomes cheaper than message passing is ______ (integer).",
+  "answer": [
+   6,
+   6
+  ],
+  "solution": [
+   "Shared is cheaper when 40 + n < 8n, i.e. 40 < 7n, i.e. n > 40/7 ≈ 5.71.",
+   "Check: n = 5 gives 45 vs 40 (message passing cheaper); n = 6 gives 46 vs 48 (shared cheaper).",
+   "So the first integer where shared wins is 6."
+  ],
+  "concept": "Crossover: setup + per-access·n vs per-message·n.",
+  "common_wrong": [
+   {
+    "answer": "5",
+    "why": "At n = 5 shared costs 45 and message passing 40 — message passing is still cheaper; the inequality needs n > 5.71."
+   },
+   {
+    "answer": "8",
+    "why": "That solves 40 = 8n − n incorrectly; the correct comparison is 40 + n < 8n."
+   }
+  ],
+  "blocks": [
+   "models-def",
+   "ex-cost-1",
+   "trick-model"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process installs a handler for SIGTERM with sigaction(). When the signal is delivered, the handler routine executes in which mode?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Kernel mode"
+   },
+   {
+    "l": "B",
+    "t": "User mode"
+   },
+   {
+    "l": "C",
+    "t": "A special signal mode"
+   },
+   {
+    "l": "D",
+    "t": "Supervisor mode"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The kernel delivers the signal and builds a frame on the user stack, but the handler itself is ordinary user code.",
+   "Only two modes exist — user and kernel; 'signal mode' and 'supervisor mode' are not real CPU modes."
+  ],
+  "concept": "Signal handlers run in user mode.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The kernel only delivers the signal; it never runs the handler itself — the handler is user code (GATE IT 2005)."
+   }
+  ],
+  "blocks": [
+   "signal-def",
+   "ex-signal-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement best describes a signal in an operating system?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A block of shared memory used for data exchange"
+   },
+   {
+    "l": "B",
+    "t": "A software interrupt — an asynchronous notification carrying a number"
+   },
+   {
+    "l": "C",
+    "t": "A synchronous message queue entry"
+   },
+   {
+    "l": "D",
+    "t": "A hardware timer tick"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A signal is the software counterpart of a hardware interrupt: the kernel delivers a small number to a process asynchronously.",
+   "It carries no data payload, so it is not a message or a memory block; a hardware timer tick is an interrupt source, not a signal."
+  ],
+  "concept": "Signal = software interrupt (GATE 1999 abstraction match).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A message queue entry carries data and is synchronous by default; a signal carries only its number."
+   }
+  ],
+  "blocks": [
+   "signal-def",
+   "ipc-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following are properties that every communication link in message passing fixes?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Naming: direct (process names) or indirect (mailbox)"
+   },
+   {
+    "l": "B",
+    "t": "Direction: simplex, half-duplex or full-duplex"
+   },
+   {
+    "l": "C",
+    "t": "Synchronisation: blocking or non-blocking operations"
+   },
+   {
+    "l": "D",
+    "t": "Buffer capacity: zero, bounded or unbounded"
+   },
+   {
+    "l": "E",
+    "t": "The page size of the virtual memory system"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "The four link properties are naming, direction, synchronisation (blocking) and capacity — every mechanism (pipe, queue, socket) is one combination.",
+   "Page size belongs to virtual memory, not to the link."
+  ],
+  "concept": "Link properties: naming, direction, sync, capacity.",
+  "common_wrong": [
+   {
+    "answer": "E",
+    "why": "Page size is a virtual-memory parameter; it has nothing to do with the communication link."
+   }
+  ],
+  "blocks": [
+   "message-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process writes the 2 bytes \"ab\" with one write() to a pipe, then the 3 bytes \"cde\" with another write(). The reader then calls read(fd, buf, 4) twice. The number of bytes returned by the SECOND read is ______ (integer).",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "The pipe stores the byte stream 'abcde' and forgets the write boundaries.",
+   "First read(4) returns 'abcd' (4 bytes), spanning both writes.",
+   "Second read(4) returns min(4, 1) = 1 byte: 'e'."
+  ],
+  "concept": "Pipes are byte streams: reads can span writes and may be short.",
+  "common_wrong": [
+   {
+    "answer": "4",
+    "why": "A stream read returns min(requested, available); only 1 byte remained, so the read is short — streams have no message boundaries."
+   },
+   {
+    "answer": "3",
+    "why": "That assumes the second read resumes the second write as a unit; the pipe does not remember write boundaries."
+   }
+  ],
+  "blocks": [
+   "pipe-stream",
+   "ex-stream-1",
+   "pipe-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three processes share one pipe, each writing a single 400-byte record with one write(). PIPE_BUF is 512 bytes. How many distinct byte orders of the three records can appear in the pipe? ______ (integer).",
+  "answer": [
+   6,
+   6
+  ],
+  "solution": [
+   "A write of at most PIPE_BUF bytes is atomic: each 400-byte record stays contiguous and is never interleaved.",
+   "Only the order of the three whole records can vary: 3! = 6."
+  ],
+  "concept": "Writes ≤ PIPE_BUF are atomic; only whole-record order varies.",
+  "common_wrong": [
+   {
+    "answer": "3",
+    "why": "3 is the number of records, not the orders; the records can be permuted 3! = 6 ways."
+   },
+   {
+    "answer": "1",
+    "why": "That would hold only if the pipe were single-writer; with three writers any permutation of the atomic records is possible."
+   }
+  ],
+  "blocks": [
+   "pipe-def",
+   "ex-atomic-1",
+   "trap-pipebuf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process calls read() on a pipe and gets 0 (EOF). This means:",
+  "options": [
+   {
+    "l": "A",
+    "t": "The pipe buffer was momentarily empty"
+   },
+   {
+    "l": "B",
+    "t": "The write end was closed in the reading process only"
+   },
+   {
+    "l": "C",
+    "t": "Every write end of the pipe is closed and the buffer is empty"
+   },
+   {
+    "l": "D",
+    "t": "The read was non-blocking"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "read returns 0 only when the buffer is empty AND the reference count of the write end is zero in all processes.",
+   "An empty buffer with any open write end makes a blocking read wait, not return 0."
+  ],
+  "concept": "EOF ⇔ all write ends closed and buffer empty.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Closing only your own write end is necessary but not sufficient — the child's copy also keeps the pipe open."
+   }
+  ],
+  "blocks": [
+   "eof-def",
+   "trap-eof"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A POSIX message queue holds two messages: \"x\" posted with priority 3 and \"y\" posted with priority 7 (x posted first). The next mq_receive() returns:",
+  "options": [
+   {
+    "l": "A",
+    "t": "\"x\", because it arrived first"
+   },
+   {
+    "l": "B",
+    "t": "\"y\", because 7 > 3"
+   },
+   {
+    "l": "C",
+    "t": "Whichever the scheduler picks"
+   },
+   {
+    "l": "D",
+    "t": "Both messages concatenated"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "mq_receive removes the oldest message among those with the numerically highest priority — priority beats arrival order.",
+   "Each receive returns exactly one whole message."
+  ],
+  "concept": "mq_receive: highest priority first, FIFO within a priority.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Arrival order only breaks ties within the same priority; here 7 > 3 so \"y\" goes first."
+   }
+  ],
+  "blocks": [
+   "mq-def",
+   "ex-mq-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A bounded mailbox has capacity 2. Operations in order: send A (blocking), send B (blocking), send C (blocking), receive (blocking). How many of these four operations block at the moment they are issued? ______ (integer).",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "send A: buffer [A] — ok. send B: [A, B] full — ok. send C: buffer full, so the blocking send sleeps — 1 blocked operation.",
+   "The receive takes A and the kernel moves the pending C into the freed slot; the receive itself does not block (buffer non-empty)."
+  ],
+  "concept": "Blocking send blocks only when the bounded buffer is full.",
+  "common_wrong": [
+   {
+    "answer": "0",
+    "why": "The third send finds the buffer full (2 of 2) and blocks until the receive frees a slot."
+   },
+   {
+    "answer": "2",
+    "why": "The receive does not block: the buffer holds A and B when it is issued."
+   }
+  ],
+  "blocks": [
+   "buffering-def",
+   "ex-buffer-1",
+   "trick-blocking"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about named pipes (FIFOs) are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "mkfifo() creates an entry visible in the file system, so unrelated processes can open it"
+   },
+   {
+    "l": "B",
+    "t": "Opening a FIFO for writing blocks until a reader opens it"
+   },
+   {
+    "l": "C",
+    "t": "Data in a FIFO keeps message boundaries from the writers' write() calls"
+   },
+   {
+    "l": "D",
+    "t": "A FIFO disappears automatically when the last process using it exits"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A FIFO is a file-system entry with a path — no common ancestor (fork) needed, so unrelated processes can use it.",
+   "The open-for-write blocks until a reader opens — the kernel rendezvous.",
+   "A FIFO is a byte stream like an anonymous pipe: write boundaries are NOT preserved.",
+   "A FIFO persists until unlink(), regardless of which processes are running."
+  ],
+  "concept": "FIFO: named, rendezvous on open, byte stream, persists until unlink.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "FIFOs are byte streams — a read can span two writes, exactly like an anonymous pipe."
+   },
+   {
+    "answer": "D",
+    "why": "The file-system entry survives the processes; only unlink() removes it."
+   }
+  ],
+  "blocks": [
+   "fifo-def",
+   "ex-fifo-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q13",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a shell pipeline child, dup2(fd[1], STDOUT_FILENO) is called before exec. Its effect is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "fd[1] now refers to the same open pipe write end as stdout (fd 1)"
+   },
+   {
+    "l": "B",
+    "t": "It closes fd[1]"
+   },
+   {
+    "l": "C",
+    "t": "It duplicates the pipe into kernel memory twice"
+   },
+   {
+    "l": "D",
+    "t": "It makes fd 1 read-only"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "dup2(oldfd, newfd) makes newfd a copy of the old descriptor — both numbers refer to the same open file description.",
+   "So writes to stdout (fd 1) go into the pipe; this is how 'cmd1 | cmd2' connects the commands."
+  ],
+  "concept": "dup2 wires a descriptor (stdout) into the pipe.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "dup2 does not close anything by itself; the program closes the original fd[1] separately afterwards."
+   }
+  ],
+  "blocks": [
+   "dup2-analogy",
+   "ex-dup2-1",
+   "pipe-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-07-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Message passing costs 10 units per message. Shared memory costs 50 units of setup plus 2 units per shared access. The smallest number of transfers n for which shared memory is cheaper is ______ (integer).",
+  "answer": [
+   7,
+   7
+  ],
+  "solution": [
+   "Shared is cheaper when 50 + 2n < 10n, i.e. 50 < 8n, i.e. n > 6.25.",
+   "Check: n = 6 gives 62 vs 60 (message passing cheaper); n = 7 gives 64 vs 70 (shared cheaper).",
+   "First integer: 7."
+  ],
+  "concept": "Crossover with different constants: 50 + 2n < 10n.",
+  "common_wrong": [
+   {
+    "answer": "6",
+    "why": "At n = 6 shared costs 62 and message passing 60 — still more expensive; the inequality needs n > 6.25."
+   },
+   {
+    "answer": "5",
+    "why": "That solves 50 = 10n wrongly; compare 50 + 2n with 10n, not 50 with 10n."
+   }
+  ],
+  "blocks": [
+   "models-def",
+   "ex-cost-2",
+   "trick-model"
+  ],
+  "source": "nexora"
  }
 ]

@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "title": "The two IPC models",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "Two panels: shared memory (processes address the same pages) versus message passing (the kernel owns the channel).",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 30,
+   "y": 30,
+   "text": "Shared memory",
+   "anchor": "start",
+   "size": 14,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 350,
+   "y": 30,
+   "text": "Message passing",
+   "anchor": "start",
+   "size": 14,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 235
+   }
+  },
+  {
+   "id": "pa",
+   "type": "box",
+   "x": 30,
+   "y": 60,
+   "w": 110,
+   "h": 40,
+   "label": "Process A",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "pb",
+   "type": "box",
+   "x": 30,
+   "y": 150,
+   "w": 110,
+   "h": 40,
+   "label": "Process B",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 180,
+   "y": 100,
+   "w": 140,
+   "h": 44,
+   "label": "shared region",
+   "tone": "accent",
+   "size": 12,
+   "mono": true,
+   "fill": "accent",
+   "narrow": {
+    "x": 150,
+    "y": 95
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "pa",
+   "to": "mem",
+   "label": "write"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "mem",
+   "to": "pb",
+   "label": "read"
+  },
+  {
+   "id": "ka",
+   "type": "box",
+   "x": 350,
+   "y": 90,
+   "w": 110,
+   "h": 40,
+   "label": "Process A",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 265
+   }
+  },
+  {
+   "id": "kb",
+   "type": "box",
+   "x": 350,
+   "y": 180,
+   "w": 110,
+   "h": 40,
+   "label": "Process B",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 355
+   }
+  },
+  {
+   "id": "kern",
+   "type": "box",
+   "x": 500,
+   "y": 130,
+   "w": 140,
+   "h": 44,
+   "label": "kernel channel",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "fill": "info",
+   "narrow": {
+    "x": 150,
+    "y": 300
+   }
+  },
+  {
+   "id": "b1",
+   "type": "arrow",
+   "from": "ka",
+   "to": "kern",
+   "label": "send",
+   "tone": "accent"
+  },
+  {
+   "id": "b2",
+   "type": "arrow",
+   "from": "kern",
+   "to": "kb",
+   "label": "receive",
+   "tone": "accent"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 440
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two processes want to exchange data. The OS offers two families of channels: a region of memory both can address, or a channel through the kernel.",
+   "patches": []
+  },
+  {
+   "caption": "In the shared-memory model the OS maps the same physical pages into both processes' address spaces.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A writes into the region with an ordinary store — no system call, no copy. That is why it is fast.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "store: no syscall"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B reads the same location with an ordinary load and sees the new value.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "load: sees the value"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: both processes now share data, so they must synchronise themselves — that is Chapter 3's problem.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "needs locks/semaphores"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the message-passing model the kernel owns the channel: send() copies the message into kernel memory.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "kern",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "send: copy into kernel"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "receive() copies it out into the receiver's buffer. Two copies per message — the cost of safety.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "receive: copy out"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No shared data means no race conditions: the kernel serialises access to the channel.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel serialises"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule of thumb: big or frequent local data → shared memory plus synchronisation; small messages or remote hosts → message passing.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "rule of thumb"
+     }
+    }
+   ]
+  }
+ ]
+}

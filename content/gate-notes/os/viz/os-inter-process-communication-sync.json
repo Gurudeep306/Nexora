@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "title": "Synchronous vs asynchronous sends",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Top: a zero-capacity link forces a rendezvous. Bottom: an asynchronous send parks messages in a buffer.",
+ "elements": [
+  {
+   "id": "ts",
+   "type": "text",
+   "x": 30,
+   "y": 30,
+   "text": "Synchronous send (zero-capacity link): a rendezvous",
+   "anchor": "start",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "s",
+   "type": "box",
+   "x": 30,
+   "y": 60,
+   "w": 120,
+   "h": 40,
+   "label": "sender: ready",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "r",
+   "type": "box",
+   "x": 260,
+   "y": 60,
+   "w": 120,
+   "h": 40,
+   "label": "receiver: away",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 200
+   }
+  },
+  {
+   "id": "ch",
+   "type": "box",
+   "x": 145,
+   "y": 130,
+   "w": 110,
+   "h": 40,
+   "label": "channel: empty",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 106
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "s",
+   "to": "ch",
+   "tone": "muted"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "ch",
+   "to": "r",
+   "tone": "muted"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 30,
+   "y": 210,
+   "text": "Asynchronous send: returns at once",
+   "anchor": "start",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 240
+   }
+  },
+  {
+   "id": "buf",
+   "type": "queue",
+   "x": 30,
+   "y": 250,
+   "cell": 44,
+   "items": [],
+   "mono": true,
+   "cap": 3,
+   "label": "buffer",
+   "narrow": {
+    "x": 12,
+    "y": 280
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 370
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A synchronous (blocking) send does not return until the receiver takes the message — with zero capacity that is a rendezvous.",
+   "patches": []
+  },
+  {
+   "caption": "t = 1: the receiver has not arrived, so the sender blocks. Nothing is stored; the sender simply waits.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "label": "sender: blocked",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "t=1 sender blocked"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: the receiver arrives and takes the message — the handoff happens directly between them.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "label": "sender: handoff",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "label": "receiver: arrived",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "label": "channel: M",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "t=2 handoff"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: both run on; the channel is empty again. Zero capacity means the sender was slowed to the receiver's pace.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "label": "sender: running",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "label": "receiver: running",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "label": "channel: empty",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "t=3 both running"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An asynchronous (non-blocking) send copies the message into a buffer and returns immediately.",
+   "patches": [
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "M1"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "async: send returns at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next message joins the buffer: M2. The sender never waits for the receiver.",
+   "patches": [
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "M1",
+       "M2"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "buffer holds M1, M2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a bounded buffer the send blocks only when the buffer is FULL; with zero capacity it blocks always (rendezvous).",
+   "patches": [
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "M1",
+       "M2",
+       "M3"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "bounded: blocks only when full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Synchronous = sender and receiver wait for each other; asynchronous = messages wait in a buffer. GATE calls these blocking and non-blocking.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "sync=rendezvous, async=buffered"
+     }
+    }
+   ]
+  }
+ ]
+}
