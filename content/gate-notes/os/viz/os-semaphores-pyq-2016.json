@@ -1,0 +1,628 @@
+{
+ "version": 1,
+ "title": "GATE 2016: largest initial S so that some P(S) stays blocked",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "20 P(S) and 12 V(S) operations are issued in some order. For at least one P to remain blocked in every order, even the best order (all V first) must drive S negative. Try each initial value.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 44,
+   "cellW": 150,
+   "cellH": 28,
+   "rows": [
+    [
+     "init S",
+     "min S",
+     "blocked?"
+    ],
+    [
+     "4",
+     "-4",
+     "blocked"
+    ],
+    [
+     "5",
+     "-3",
+     "blocked"
+    ],
+    [
+     "6",
+     "-2",
+     "blocked"
+    ],
+    [
+     "7",
+     "-1",
+     "blocked"
+    ],
+    [
+     "8",
+     "0",
+     "no block"
+    ],
+    [
+     "9",
+     "1",
+     "no block"
+    ],
+    [
+     "10",
+     "2",
+     "no block"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 96
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 310,
+    "size": 12
+   }
+  },
+  {
+   "id": "exp",
+   "type": "text",
+   "x": 20,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 350,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Initial S = 4. Even in the kindest order (all 12 V operations first), S reaches 4 + 12 − 20 = -4. Negative, so some P(S) must block — this initial value guarantees a blocked P.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 4: min S = -4 -> blocked"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✓ S + 12 − 20 = -4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 5. Even in the kindest order (all 12 V operations first), S reaches 5 + 12 − 20 = -3. Negative, so some P(S) must block — this initial value guarantees a blocked P.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 5: min S = -3 -> blocked"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✓ S + 12 − 20 = -3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 6. Even in the kindest order (all 12 V operations first), S reaches 6 + 12 − 20 = -2. Negative, so some P(S) must block — this initial value guarantees a blocked P.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 6: min S = -2 -> blocked"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✓ S + 12 − 20 = -2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 7. Even in the kindest order (all 12 V operations first), S reaches 7 + 12 − 20 = -1. Negative, so some P(S) must block — this initial value guarantees a blocked P.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 7: min S = -1 -> blocked"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✓ S + 12 − 20 = -1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 8. Even in the kindest order (all 12 V operations first), S reaches 8 + 12 − 20 = 0. Non-negative, so no P is ever forced to block.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 8: min S = 0 -> free"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✗ S + 12 − 20 = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 9. Even in the kindest order (all 12 V operations first), S reaches 9 + 12 − 20 = 1. Non-negative, so no P is ever forced to block.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 9: min S = 1 -> free"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✗ S + 12 − 20 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Initial S = 10. Even in the kindest order (all 12 V operations first), S reaches 10 + 12 − 20 = 2. Non-negative, so no P is ever forced to block.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ],
+      "rows": [
+       [
+        "init S",
+        "min S",
+        "blocked?"
+       ],
+       [
+        "4",
+        "-4",
+        "blocked"
+       ],
+       [
+        "5",
+        "-3",
+        "blocked"
+       ],
+       [
+        "6",
+        "-2",
+        "blocked"
+       ],
+       [
+        "7",
+        "-1",
+        "blocked"
+       ],
+       [
+        "8",
+        "0",
+        "no block"
+       ],
+       [
+        "9",
+        "1",
+        "no block"
+       ],
+       [
+        "10",
+        "2",
+        "no block"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init 10: min S = 2 -> free"
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "text": "✗ S + 12 − 20 = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The largest initial value with a guaranteed blocked P is 7: S + 12 − 20 < 0 requires S ≤ 7. Answer: 7. (GATE 2016-2-cs-49.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 7"
+     }
+    }
+   ]
+  }
+ ]
+}

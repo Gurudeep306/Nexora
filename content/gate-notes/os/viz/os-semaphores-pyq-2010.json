@@ -1,0 +1,1416 @@
+{
+ "version": 1,
+ "title": "GATE 2010: how many times does P0 print '0'?",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 340,
+  "height": 316,
+  "below": 560
+ },
+ "intro": "S0 = 1, S1 = S2 = 0. P0 loops: wait(S0), print '0', signal(S1), signal(S2). P1: wait(S1), signal(S0) — once. P2: wait(S2), signal(S0) — once.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S0 = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "w": 98
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S0 wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 180,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S1 = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 120,
+    "w": 98
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 180,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S1 wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 120
+   }
+  },
+  {
+   "id": "sem2",
+   "type": "box",
+   "x": 340,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S2 = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 228,
+    "w": 98
+   }
+  },
+  {
+   "id": "q2",
+   "type": "queue",
+   "x": 340,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S2 wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 228
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "wait(S0)",
+    "print '0'",
+    "signal(S1)",
+    "signal(S2)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 223.33333333333334,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "wait(S1)",
+    "signal(S0)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code2",
+   "type": "code",
+   "x": 426.6666666666667,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "wait(S2)",
+    "signal(S0)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(S0) ok. Now S0=0, S1=0, S2=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S0) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S0=0, S1=0, S2=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S1). Now S0=0, S1=1, S2=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S1)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S2). Now S0=0, S1=1, S2=1. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S2)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(S1) ok. Now S0=0, S1=0, S2=1. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(S1) ok"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S0). Now S0=1, S1=0, S2=1. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S0)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(S2) ok. Now S0=1, S1=0, S2=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(S2) ok"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes V(S0). Now S0=2, S1=0, S2=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: V(S0)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(S0) ok. Now S0=1, S1=0, S2=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S0) ok"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S0=1, S1=0, S2=0. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S1). Now S0=1, S1=1, S2=0. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S1)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S2). Now S0=1, S1=1, S2=1. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S2)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(S0) ok. Now S0=0, S1=1, S2=1. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S0) ok"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S0=0, S1=1, S2=1. Output so far: 000.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 000"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S1). Now S0=0, S1=2, S2=1. Output so far: 000.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S1)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 000"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S2). Now S0=0, S1=2, S2=2. Output so far: 000.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S0 = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "S1 = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "S2 = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S2)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 000"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S0 is released three times in total (its initial 1, plus one V(S0) from P1 and one from P2), so P0 prints '0' exactly 3 times — 'at least twice', option A. (GATE 2010-cs-45.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "version": 1,
+ "title": "Worked trace: two processes, one mutex, interleaved",
+ "width": 640,
+ "height": 339,
+ "narrow": {
+  "width": 340,
+  "height": 339,
+  "below": 560
+ },
+ "intro": "m = 1. P1 runs P(m) and enters the CS; P2's P(m) blocks because m would go to −1; P1 finishes and V(m) wakes P2; P2 enters. The prints can never interleave inside the CS.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "m = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "m wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "P(m)",
+    "CS: print 'A'",
+    "V(m)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "P(m)",
+    "CS: print 'B'",
+    "V(m)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 235,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 261,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "cs",
+   "type": "box",
+   "x": 20,
+   "y": 285,
+   "w": 118,
+   "h": 34,
+   "label": "in CS: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(m) ok. Now m=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(m) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes enter CS. Now m=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print 'A'. Now m=0. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print 'A'"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes leave CS. Now m=0. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(m). Now m=1. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(m)"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(m) ok. Now m=0. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(m) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes enter CS. Now m=0. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print 'B'. Now m=0. Output so far: AB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print 'B'"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: AB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes leave CS. Now m=0. Output so far: AB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: AB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(m). Now m=1. Output so far: AB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "m = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(m)"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: AB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Output AB or BA, never interleaved: at most one process in the CS at any time, and the blocked one is woken FIFO. This P(m)…V(m) bracket is the mutex pattern.",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

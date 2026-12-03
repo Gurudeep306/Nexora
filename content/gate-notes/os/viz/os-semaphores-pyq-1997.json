@@ -1,0 +1,908 @@
+{
+ "version": 1,
+ "title": "GATE 1997: what if one process runs V(mutex) instead of P(mutex)?",
+ "width": 640,
+ "height": 339,
+ "narrow": {
+  "width": 340,
+  "height": 339,
+  "below": 560
+ },
+ "intro": "mutex starts at 1. P1–P3 do P(mutex); CS; V(mutex) — but P4's code mistakenly has V(mutex) where P(mutex) should be. V never blocks and only increases mutex, so P4 always enters, and each of its V's lets another process in too.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "mutex = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "mutex wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 172.5,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code2",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code3",
+   "type": "code",
+   "x": 477.5,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "V(mutex) wrong!",
+    "critical section",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 235,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 261,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "cs",
+   "type": "box",
+   "x": 20,
+   "y": 285,
+   "w": 118,
+   "h": 34,
+   "label": "in CS: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P4 executes V(mutex). Now mutex=2.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P4 runs: V(mutex)"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(mutex) ok. Now mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(mutex) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(mutex) ok. Now mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(mutex) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(mutex) -> blocks. Now mutex=-1 (waiting: P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(mutex) -> blocks"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 executes enter CS. Now mutex=-1 (waiting: P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P4 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 executes leave CS. Now mutex=-1 (waiting: P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P4 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes enter CS. Now mutex=-1 (waiting: P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes enter CS. Now mutex=-1 (waiting: P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 executes V(mutex) -> wakes P3. Now mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P4 runs: V(mutex) -> wakes P3"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 executes V(mutex). Now mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P4 runs: V(mutex)"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes leave CS. Now mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes leave CS. Now mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes enter CS. Now mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "mutex grows without bound and every process can be inside the critical section at once — with 9 well-behaved processes plus P10 the maximum is 10, so the answer is 'none of the above' (option D). (GATE 1997-a-48.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

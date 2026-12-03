@@ -1,0 +1,304 @@
+{
+ "version": 1,
+ "title": "Busy-waiting vs blocking: what P(s) does when s ≤ 0",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 550,
+  "below": 560
+ },
+ "intro": "Two implementations of P(s) when s = 0. Left: spin in a loop (busy-waiting) — the CPU is wasted and on one CPU nobody can ever change s. Right: decrement, and if the result is negative, put the caller to sleep in the wait queue and yield the CPU.",
+ "elements": [
+  {
+   "id": "tspin",
+   "type": "text",
+   "x": 20,
+   "y": 32,
+   "text": "busy-waiting P (spinlock)",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "cspin",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 295.0,
+   "lineH": 20,
+   "lines": [
+    "P(s):",
+    "  while s <= 0:",
+    "    spin (busy wait)",
+    "  s = s - 1"
+   ],
+   "current": 0,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 153.0
+   }
+  },
+  {
+   "id": "cblock",
+   "type": "code",
+   "x": 325.0,
+   "y": 44,
+   "w": 295.0,
+   "lineH": 20,
+   "lines": [
+    "P(s):",
+    "  s = s - 1",
+    "  if s < 0:",
+    "    block self (sleep)",
+    "    yield CPU"
+   ],
+   "current": 0,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 168,
+    "w": 153.0
+   }
+  },
+  {
+   "id": "tblock",
+   "type": "text",
+   "x": 325.0,
+   "y": 32,
+   "text": "blocking P (sleep/wakeup)",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 156
+   }
+  },
+  {
+   "id": "sem",
+   "type": "box",
+   "x": 20,
+   "y": 160,
+   "w": 120,
+   "h": 40,
+   "label": "s = 0",
+   "tone": "info",
+   "size": 15,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 300
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 20,
+   "y": 216,
+   "cell": 40,
+   "cap": 3,
+   "items": [],
+   "label": "wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 356
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 170,
+   "y": 160,
+   "w": 170,
+   "h": 40,
+   "label": "CPU: P2 running",
+   "tone": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 440
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 510,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "s = 0 and P1 calls P(s). Two implementations are possible. Busy-waiting (left): P1 tests s in a loop — but s cannot change while P1 holds the CPU, so on a single CPU this spins forever.",
+   "patches": [
+    {
+     "id": "cspin",
+     "set": {
+      "current": 1,
+      "marks": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1 spinning",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The busy-waiting P keeps looping on 'while s <= 0' — the CPU does nothing but re-read s. This is a spinlock: correct only with special hardware support and on multi-CPU systems, never with plain loads on one CPU.",
+   "patches": [
+    {
+     "id": "cspin",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The blocking P (right) instead does s = s − 1 first: s becomes −1. Because the result is negative, P1 knows somebody holds the resource.",
+   "patches": [
+    {
+     "id": "cblock",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "sem",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 then blocks itself: it is put in the semaphore's wait queue and the CPU is yielded, so P2 can run. s = −1 now means 'one process is blocked'.",
+   "patches": [
+    {
+     "id": "cblock",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2 running",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 also calls P(s): s goes to −2 and P2 sleeps behind P1 in the FIFO queue. The CPU stays free for other work — this is why real kernels block instead of spinning.",
+   "patches": [
+    {
+     "id": "cblock",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "sem",
+     "set": {
+      "label": "s = -2"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Later someone runs V(s): s goes from −2 to −1, which is still ≤ 0, so the head of the queue, P1, is woken and becomes runnable.",
+   "patches": [
+    {
+     "id": "sem",
+     "set": {
+      "label": "s = -1",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A second V(s) raises s to 0 and wakes P2 as well. Queue empty, s = 0: every P has been matched by a V and both processes are runnable again.",
+   "patches": [
+    {
+     "id": "sem",
+     "set": {
+      "label": "s = 0",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: busy-waiting burns the CPU testing a variable that cannot change; blocking parks the caller in the wait queue and frees the CPU. That is the whole difference between a spinlock and a real semaphore.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "blocking: the CPU is never wasted spinning"
+     }
+    }
+   ]
+  }
+ ]
+}
