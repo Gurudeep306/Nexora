@@ -168,8 +168,13 @@ interface Clip {
   stretch?: number
 }
 
-/** The student's speaking speed (Teacher studio): 1 = the voice's own pace. */
-const rate = () => getVoicePrefs().rate || 1
+/** The student's speaking speed (Teacher studio): 1 = the voice's own pace. A lecture may set its own. */
+let rateOverride: number | null = null
+const rate = () => rateOverride ?? (getVoicePrefs().rate || 1)
+/** A lecture's speed (0.5–2), or null to go back to the student's usual speed. */
+export function setSpeechRate(r: number | null) {
+  rateOverride = r === null ? null : Math.min(2, Math.max(0.5, r))
+}
 
 /** Word and mouth times of a clip played `k` times as fast. */
 function faster(t: VoiceTiming | null | undefined, k: number): VoiceTiming | null | undefined {

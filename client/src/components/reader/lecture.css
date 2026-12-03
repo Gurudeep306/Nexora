@@ -1,0 +1,240 @@
+/* The lecture (docs/lecture/DESIGN.md): a bar at the bottom of the reader, the subtitles above it,
+   and the part being explained marked in the lesson. Tokens only; no glows. */
+.nr-lecture-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.nr-lecture-btn:hover {
+  background: var(--color-bg-surface-2);
+}
+.nr-lecture-btn:focus-visible,
+.lec-btn:focus-visible,
+.lec-lang:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+body:has(.lec-bar) {
+  padding-bottom: calc(var(--lec-h, 9rem) + 2rem);
+}
+/* The floating assistant waits above the bar's right end while a lecture plays (it is dragged by inline left/top). */
+body:has(.lec-bar) .ai-fab:not([data-dragging]) {
+  top: auto !important;
+  left: auto !important;
+  right: 1rem !important;
+  bottom: calc(var(--lec-h, 9rem) + 1.5rem) !important;
+}
+.lec-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 70;
+  width: min(46rem, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+  border: 1px solid var(--ed-line, var(--color-border));
+  border-radius: 14px;
+  background: var(--ed-card, var(--color-bg-surface));
+  box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--color-text-primary) 55%, transparent);
+  overflow: hidden;
+}
+.lec-subs {
+  margin: 0;
+  padding: 0.7rem 1rem 0.55rem;
+  max-height: 7.5rem;
+  overflow-y: auto;
+  font-family: var(--font-reading, var(--font-body));
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+.lec-track {
+  height: 2px;
+  background: var(--color-border);
+}
+.lec-track span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-brand);
+  transition: width 0.3s ease;
+}
+.lec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.5rem;
+}
+.lec-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+}
+.lec-btn:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface-2);
+}
+.lec-btn:disabled {
+  opacity: 0.4;
+}
+.lec-btn.is-on {
+  color: var(--color-text-primary);
+}
+.lec-main {
+  color: var(--color-bg-app);
+  background: var(--color-accent-brand);
+}
+.lec-main:hover:not(:disabled) {
+  color: var(--color-bg-app);
+  background: color-mix(in oklab, var(--color-accent-brand) 88%, var(--color-text-primary));
+}
+.lec-where {
+  margin-left: 0.4rem;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.lec-gap {
+  flex: 1;
+}
+.lec-langs {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.lec-lang {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+.lec-lang.is-on {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+/* The part being explained: a rule in the margin and a quiet wash; the rest of the lesson stays readable. */
+[data-lecture] [data-lecture-on] {
+  scroll-margin-top: 6rem;
+  border-radius: 6px;
+  box-shadow: -10px 0 0 -6px var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 6%, transparent);
+  transition: background 0.3s ease;
+}
+@media (max-width: 640px) {
+  .lec-subs {
+    font-size: 14.5px;
+    max-height: 6rem;
+  }
+  .lec-langs {
+    order: 10;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lec-track span,
+  [data-lecture] [data-lecture-on] {
+    transition: none;
+  }
+}
+
+.lec-track {
+  position: relative;
+  height: 4px;
+  cursor: pointer;
+}
+.lec-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.lec-tick {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--color-bg-app);
+}
+.lec-speed {
+  width: auto;
+  padding: 0 0.55rem;
+  gap: 0.3rem;
+  display: inline-flex;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.lec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--color-text-primary);
+}
+.lec-note {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+.lec-note button {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lec-menu {
+  display: grid;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+.lec-speeds {
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+}
+.lec-menu-opt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--color-text-secondary);
+}
+.lec-menu-opt:hover {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+}
+.lec-menu-opt.is-on {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.lec-menu-n {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+.lec-menu-opt:focus-visible,
+.lec-chip:focus-visible,
+.lec-note button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+::highlight(nr-lecture-quote) {
+  background-color: color-mix(in oklab, var(--color-accent-brand) 22%, transparent);
+  color: inherit;
+}

@@ -42,6 +42,7 @@ import { EndOfLesson } from '@/components/reader/EndOfLesson'
 import { ReadAloud } from '@/components/reader/ReadAloud'
 import { ReaderTools } from '@/components/reader/ReaderTools'
 import { LanguageMenu } from '@/components/reader/LanguageMenu'
+import { LectureButton } from '@/components/reader/LecturePlayer'
 import { langInfo, useNotesLang } from '@/gate/notes/lang'
 import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useAuth } from '@/context/AuthContext'
@@ -346,6 +347,14 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                     <Icon name="bookmark" className="size-4" aria-hidden="true" />
                   </button>
                   <LessonHighlights target={article} subject={subject.id} lesson={lesson.id} enabled={!!user} />
+                  <LectureButton
+                    subject={subject.id}
+                    lesson={lesson.id}
+                    title={lesson.title}
+                    // The reading language first, when the lesson has a lecture in it.
+                    available={[...(data.lectures ?? [])].sort((a, b) => Number(b === data.lang) - Number(a === data.lang))}
+                    article={article}
+                  />
                   <ReadAloud target={article} />
                   <LanguageMenu available={data.languages ?? ['en']} />
                   <ReaderTools />

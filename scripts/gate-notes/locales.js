@@ -101,6 +101,26 @@ function sceneText(file, raw, spec, report) {
   return { title: v.title, ...(v.intro ? { intro: v.intro } : {}), captions: v.captions };
 }
 
+/**
+ * Hindi is written in Devanagari: technical words may stay in Roman letters
+ * (process, queue, quantum), but a paragraph that is mostly Roman is Hinglish.
+ */
+function hindiScript(text, file, report, label = "paragraph") {
+  const paras = text.split(/\n\s*\n/);
+  let bad = 0;
+  let first = null;
+  for (const p of paras) {
+    const deva = (p.match(/[\u0900-\u097F]/g) || []).length;
+    const latin = (p.match(/[A-Za-z]/g) || []).length;
+    if (deva + latin < 40) continue;
+    if (deva < latin * 0.5) {
+      bad++;
+      first ??= p.trim().slice(0, 80);
+    }
+  }
+  if (bad) report.error(file, 1, `${bad} ${label}${bad === 1 ? " is" : "s are"} not in Hindi script (for example "${first}…"): write Hindi in Devanagari; only technical terms stay in Roman letters`);
+}
+
 function checkLecture(file, raw, lang, lesson, scenes, report) {
   let v;
   try {
@@ -163,6 +183,7 @@ function checkLecture(file, raw, lang, lesson, scenes, report) {
       if (got < steps) (ok = false), err(`the animation "${o.id}" is taught to step ${got} of ${steps}: teach every step`);
     }
   }
+  if (lang === "hi") hindiScript(v.parts.map((p) => p.say).join("\n\n"), file, report, "part");
   return ok ? { version: 1, lesson: v.lesson, lang, parts: v.parts } : null;
 }
 
@@ -232,6 +253,9 @@ function buildLocales(s, tools) {
         }
         const englishSrc = fs.readFileSync(english.file, "utf8");
         if (fm.source !== sha1(englishSrc)) report.warn(file, 1, `the English lesson changed since this translation (source hash differs): update it`);
+        // Headings take the English ids in order; a written {#id} on a heading is dropped.
+        split.body = split.body.replace(/^(#{2,6} .*?)\s*\{#[a-z0-9-]+\}\s*$/gm, "$1");
+        if (lang === "hi") hindiScript(split.body.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$|```[\s\S]*?```|`[^`\n]*`|\([^)]*\)|:::[^\n]*|\{[^}\n]*\}/g, " "), file, report);
         const c = new Compiler({ file, src: split.body, report, katex, headingIds: english.c.allHeadingIds });
         let tree;
         try {
