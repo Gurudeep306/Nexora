@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Page-fault frequency control: upper and lower bounds on the fault rate",
  "width": 640,
- "height": 380,
+ "height": 262,
  "narrow": {
   "width": 340,
-  "height": 400,
+  "height": 262,
   "below": 560
  },
  "intro": "A process's page-fault frequency is steered into the band [0.1, 0.4] by giving it more frames above the upper bound and taking one back below the lower bound.",
@@ -14,157 +14,255 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "page-fault frequency (PFF) control",
-   "size": 13,
+   "y": 30,
+   "text": "PFF control band",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 11
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
-   "x": 20,
-   "y": 90,
-   "w": 600,
-   "h": 170,
-   "bars": [
-    {
-     "label": "PFF",
-     "value": 0
-    }
-   ],
-   "max": 0.6,
-   "unit": "",
-   "label": "page-fault frequency",
+   "id": "band",
+   "type": "box",
+   "x": 125.33333333333334,
+   "y": 86.0,
+   "w": 292.0,
+   "h": 20,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
    "narrow": {
-    "x": 10,
-    "y": 100,
-    "w": 320
+    "x": 70.0,
+    "w": 150.0,
+    "size": 14
    }
   },
   {
-   "id": "up",
+   "id": "axis",
    "type": "line",
    "points": [
     [
-     20,
-     146.6667
+     28,
+     118
     ],
     [
-     620,
-     146.6667
+     612,
+     118
     ]
    ],
-   "tone": "danger",
-   "dashed": true,
+   "tone": "muted",
+   "dashed": false,
    "narrow": {
     "points": [
      [
-      10,
-      156.6667
+      20,
+      118
      ],
      [
-      330,
-      156.6667
+      320,
+      118
      ]
     ]
    }
   },
   {
-   "id": "lo",
-   "type": "line",
-   "points": [
-    [
-     20,
-     231.6667
-    ],
-    [
-     620,
-     231.6667
-    ]
-   ],
-   "tone": "success",
-   "dashed": true,
+   "id": "z0",
+   "type": "text",
+   "x": 28,
+   "y": 136,
+   "text": "0",
+   "size": 16,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
    "narrow": {
-    "points": [
-     [
-      10,
-      241.6667
-     ],
-     [
-      330,
-      241.6667
-     ]
-    ]
+    "x": 20,
+    "size": 14
    }
   },
   {
-   "id": "uplab",
+   "id": "z1",
    "type": "text",
-   "x": 26,
-   "y": 134.66666666666666,
-   "text": "upper 0.4",
-   "size": 11,
-   "anchor": "start",
+   "x": 612,
+   "y": 136,
+   "text": "0.6",
+   "size": 16,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 320,
+    "size": 14
+   }
+  },
+  {
+   "id": "ul",
+   "type": "text",
+   "x": 417.33333333333337,
+   "y": 70,
+   "text": "U 0.40",
+   "size": 16,
+   "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "tone": "danger",
    "narrow": {
-    "x": 16,
-    "y": 144.66666666666666
+    "x": 220.0,
+    "size": 14
    }
   },
   {
-   "id": "lolab",
+   "id": "ll",
    "type": "text",
-   "x": 26,
-   "y": 219.66666666666666,
-   "text": "lower 0.1",
-   "size": 11,
-   "anchor": "start",
+   "x": 125.33333333333334,
+   "y": 154,
+   "text": "L 0.10",
+   "size": 16,
+   "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "tone": "success",
    "narrow": {
-    "x": 16,
-    "y": 229.66666666666666
+    "x": 70.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m0",
+   "type": "box",
+   "x": 43.46666666666667,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 26.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m1",
+   "type": "box",
+   "x": 72.66666666666667,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 41.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m2",
+   "type": "box",
+   "x": 140.8,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 76.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m3",
+   "type": "box",
+   "x": 316.0,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 166.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m4",
+   "type": "box",
+   "x": 559.3333333333335,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 291.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "m5",
+   "type": "box",
+   "x": 218.66666666666669,
+   "y": 81,
+   "w": 8,
+   "h": 30,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 116.0,
+    "size": 14
    }
   },
   {
    "id": "fr",
    "type": "text",
    "x": 20,
-   "y": 300,
+   "y": 196,
    "text": "",
-   "size": 13,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "y": 310,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 340,
+   "x": 20,
+   "y": 228,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 360,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -175,7 +273,7 @@
     {
      "id": "note",
      "set": {
-      "text": "PFF bounds: lower 0.1 < PFF < upper 0.4; start with 5 frames"
+      "text": "band [0.1, 0.4]; start 5 frames"
      }
     }
    ]
@@ -184,21 +282,16 @@
    "caption": "Measured PFF = 0.02. Below the lower bound 0.1: it has spare frames — give one back: 5 -> 4.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m0",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.02",
-        "value": 0.02,
-        "tone": "info"
-       }
-      ]
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.02 -> frames 5 -> 4  (can give one back)",
+      "text": "PFF 0.02: 5->4 fr can give one back",
       "tone": "info"
      }
     },
@@ -214,21 +307,16 @@
    "caption": "Measured PFF = 0.05. Below the lower bound 0.1: it has spare frames — give one back: 4 -> 3.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m1",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.05",
-        "value": 0.05,
-        "tone": "info"
-       }
-      ]
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.05 -> frames 4 -> 3  (can give one back)",
+      "text": "PFF 0.05: 4->3 fr can give one back",
       "tone": "info"
      }
     },
@@ -244,21 +332,16 @@
    "caption": "Measured PFF = 0.12. Inside [0.1, 0.4]: keep 3 frames.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m2",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.12",
-        "value": 0.12,
-        "tone": "success"
-       }
-      ]
+      "tone": "success",
+      "fill": "success"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.12 -> frames 3 -> 3  (keep)",
+      "text": "PFF 0.12: 3->3 fr keep",
       "tone": "success"
      }
     },
@@ -274,21 +357,16 @@
    "caption": "Measured PFF = 0.30. Inside [0.1, 0.4]: keep 3 frames.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m3",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.30",
-        "value": 0.3,
-        "tone": "success"
-       }
-      ]
+      "tone": "success",
+      "fill": "success"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.30 -> frames 3 -> 3  (keep)",
+      "text": "PFF 0.30: 3->3 fr keep",
       "tone": "success"
      }
     },
@@ -304,21 +382,16 @@
    "caption": "Measured PFF = 0.55. Above the upper bound 0.4: the process is thrashing — it needs MORE frames: 3 -> 4.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m4",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.55",
-        "value": 0.55,
-        "tone": "danger"
-       }
-      ]
+      "tone": "danger",
+      "fill": "danger"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.55 -> frames 3 -> 4  (needs more frames)",
+      "text": "PFF 0.55: 3->4 fr needs more frames",
       "tone": "danger"
      }
     },
@@ -334,21 +407,16 @@
    "caption": "Measured PFF = 0.20. Inside [0.1, 0.4]: keep 4 frames.",
    "patches": [
     {
-     "id": "ch",
+     "id": "m5",
      "set": {
-      "bars": [
-       {
-        "label": "PFF 0.20",
-        "value": 0.2,
-        "tone": "success"
-       }
-      ]
+      "tone": "success",
+      "fill": "success"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "PFF 0.20 -> frames 4 -> 4  (keep)",
+      "text": "PFF 0.20: 4->4 fr keep",
       "tone": "success"
      }
     },
@@ -366,7 +434,7 @@
     {
      "id": "note",
      "set": {
-      "text": "PFF in band -> stable; no free frame -> suspend (working-set strategy)",
+      "text": "in band -> stable; no free frame -> suspend",
       "weight": "bold",
       "tone": "success"
      }

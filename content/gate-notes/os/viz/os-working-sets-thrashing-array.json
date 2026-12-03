@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Program structure: row-major vs column-major traversal of the same array",
  "width": 640,
- "height": 560,
+ "height": 536,
  "narrow": {
   "width": 340,
-  "height": 560,
+  "height": 504,
   "below": 560
  },
  "intro": "int A[8][8] stored row-major, one row per page, 6 frames with LRU. Row traversal vs column traversal: count the faults of each.",
@@ -14,25 +14,25 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "int A[8][8], row-major; 1 row = 1 page; 6 frames, LRU",
-   "size": 12,
+   "y": 30,
+   "text": "A[8][8], 1 row = 1 page, 6 frames",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
    "id": "grid",
    "type": "grid",
    "x": 20,
-   "y": 80,
+   "y": 64,
    "rows": 8,
    "cols": 8,
-   "cell": 34,
+   "cell": 40,
    "mono": true,
    "values": [
     [
@@ -117,69 +117,146 @@
     ]
    ],
    "narrow": {
-    "x": 10,
-    "y": 76,
-    "cell": 30
+    "x": 12,
+    "cell": 36
    }
   },
   {
    "id": "path",
    "type": "text",
    "x": 20,
-   "y": 382,
+   "y": 410,
    "text": "",
-   "size": 12,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 346,
-    "size": 11
+    "x": 12,
+    "y": 378,
+    "size": 14
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
+   "id": "br-lab",
+   "type": "text",
    "x": 20,
-   "y": 412,
-   "w": 600,
-   "h": 110,
-   "bars": [
-    {
-     "label": "row-major",
-     "value": 0,
-     "tone": "success"
-    },
-    {
-     "label": "col-major",
-     "value": 0,
-     "tone": "danger"
-    }
-   ],
-   "max": 64,
-   "unit": " faults",
-   "label": "page faults",
+   "y": 436,
+   "text": "row-major",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
    "narrow": {
-    "x": 10,
-    "y": 372,
-    "w": 320
+    "x": 12,
+    "y": 404,
+    "size": 14
+   }
+  },
+  {
+   "id": "br-bar",
+   "type": "box",
+   "x": 96,
+   "y": 427.0,
+   "w": 58.5,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 88,
+    "y": 395.0,
+    "w": 23.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "br-val",
+   "type": "text",
+   "x": 620,
+   "y": 436,
+   "text": "8 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "y": 404,
+    "size": 14
+   }
+  },
+  {
+   "id": "bc-lab",
+   "type": "text",
+   "x": 20,
+   "y": 466,
+   "text": "col-major",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 434,
+    "size": 14
+   }
+  },
+  {
+   "id": "bc-bar",
+   "type": "box",
+   "x": 96,
+   "y": 457.0,
+   "w": 468.0,
+   "h": 18,
+   "label": "",
+   "tone": "danger",
+   "fill": "danger",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 88,
+    "y": 425.0,
+    "w": 184.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "bc-val",
+   "type": "text",
+   "x": 620,
+   "y": 466,
+   "text": "64 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "y": 434,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 552,
+   "x": 20,
+   "y": 502,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 512,
-    "size": 11
+    "x": 12,
+    "y": 470,
+    "size": 14
    }
   }
  ],
@@ -190,7 +267,7 @@
     {
      "id": "note",
      "set": {
-      "text": "cell (r,c) lives on page r — number in cell = page"
+      "text": "cell (r,c) lives on page r"
      }
     }
    ]
@@ -240,13 +317,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 0: page 0 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 0: page 0 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 0 = page 0: reused while resident"
+      "text": "row 0 = page 0: reused"
      }
     }
    ]
@@ -296,13 +373,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 1: page 1 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 1: page 1 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 1 = page 1: reused while resident"
+      "text": "row 1 = page 1: reused"
      }
     }
    ]
@@ -352,13 +429,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 2: page 2 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 2: page 2 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 2 = page 2: reused while resident"
+      "text": "row 2 = page 2: reused"
      }
     }
    ]
@@ -408,13 +485,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 3: page 3 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 3: page 3 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 3 = page 3: reused while resident"
+      "text": "row 3 = page 3: reused"
      }
     }
    ]
@@ -464,13 +541,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 4: page 4 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 4: page 4 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 4 = page 4: reused while resident"
+      "text": "row 4 = page 4: reused"
      }
     }
    ]
@@ -520,13 +597,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 5: page 5 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 5: page 5 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 5 = page 5: reused while resident"
+      "text": "row 5 = page 5: reused"
      }
     }
    ]
@@ -576,13 +653,13 @@
     {
      "id": "path",
      "set": {
-      "text": "row 6: page 6 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 6: page 6 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 6 = page 6: reused while resident"
+      "text": "row 6 = page 6: reused"
      }
     }
    ]
@@ -632,47 +709,42 @@
     {
      "id": "path",
      "set": {
-      "text": "row 7: page 7 ×8 accesses (1 fault + 7 hits)"
+      "text": "row 7: page 7 x8 (1 fault)"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "traversing row 7 = page 7: reused while resident"
+      "text": "row 7 = page 7: reused"
      }
     }
    ]
   },
   {
-   "caption": "Row-major total: pages 0…7 touched in order, 8 accesses each -> 8 faults (one per page, with 6 frames the early pages may be evicted late but each page is finished before moving on).",
+   "caption": "Row-major total: pages 0…7 touched in order, 8 accesses each -> 8 faults (one per page).",
    "patches": [
     {
-     "id": "path",
+     "id": "br-bar",
      "set": {
-      "text": "row order pages: 0×8, 1×8, …, 7×8  ->  8 faults"
+      "hidden": false
      }
     },
     {
-     "id": "ch",
+     "id": "br-val",
      "set": {
-      "bars": [
-       {
-        "label": "row-major",
-        "value": 8,
-        "tone": "success"
-       },
-       {
-        "label": "col-major",
-        "value": 0,
-        "tone": "danger"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row order -> 8 faults"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "row-major: 8 faults — each page reused 8 times while resident"
+      "text": "row-major: 8 faults"
      }
     }
    ]
@@ -722,14 +794,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 0: pages 0,1,…,7 (8 faults)",
+      "text": "col 0: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 0 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 0: all 8 pages fault"
      }
     }
    ]
@@ -779,14 +851,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 1: pages 0,1,…,7 (8 faults)",
+      "text": "col 1: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 1 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 1: all 8 pages fault"
      }
     }
    ]
@@ -836,14 +908,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 2: pages 0,1,…,7 (8 faults)",
+      "text": "col 2: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 2 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 2: all 8 pages fault"
      }
     }
    ]
@@ -893,14 +965,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 3: pages 0,1,…,7 (8 faults)",
+      "text": "col 3: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 3 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 3: all 8 pages fault"
      }
     }
    ]
@@ -950,14 +1022,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 4: pages 0,1,…,7 (8 faults)",
+      "text": "col 4: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 4 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 4: all 8 pages fault"
      }
     }
    ]
@@ -1007,14 +1079,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 5: pages 0,1,…,7 (8 faults)",
+      "text": "col 5: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 5 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 5: all 8 pages fault"
      }
     }
    ]
@@ -1064,14 +1136,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 6: pages 0,1,…,7 (8 faults)",
+      "text": "col 6: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 6 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 6: all 8 pages fault"
      }
     }
    ]
@@ -1121,14 +1193,14 @@
     {
      "id": "path",
      "set": {
-      "text": "col 7: pages 0,1,…,7 (8 faults)",
+      "text": "col 7: pages 0..7 (8 faults)",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "column 7 touches all 8 pages; 6 frames -> every one faults"
+      "text": "col 7: all 8 pages fault"
      }
     }
    ]
@@ -1137,44 +1209,39 @@
    "caption": "Column-major total: every column touches all 8 pages and 6 < 8 frames, so every access faults: 64 faults.",
    "patches": [
     {
-     "id": "path",
+     "id": "bc-bar",
      "set": {
-      "text": "col order pages: 0,1,…,7,0,1,…  ->  64 faults",
-      "tone": "danger"
+      "hidden": false
      }
     },
     {
-     "id": "ch",
+     "id": "bc-val",
      "set": {
-      "bars": [
-       {
-        "label": "row-major",
-        "value": 8,
-        "tone": "success"
-       },
-       {
-        "label": "col-major",
-        "value": 64,
-        "tone": "danger"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col order -> 64 faults",
+      "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "col-major: 64 faults — stride = page size, nothing stays resident"
+      "text": "col-major: 64 faults"
      }
     }
    ]
   },
   {
-   "caption": "Same array, same 6 frames, same LRU: 8 faults vs 64 faults — an 8x difference made purely by program structure. This is why 'program structure affects page faults' is a real GATE topic: traverse arrays in their storage order, keep data structures compact, and the working set shrinks.",
+   "caption": "Same array, same 6 frames, same LRU: 8 faults vs 64 faults — an 8x difference made purely by program structure. Traverse arrays in their storage order and the working set shrinks.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "8 vs 64 faults — structure alone changes faults 8x",
+      "text": "8 vs 64 faults: 8x apart",
       "weight": "bold",
       "tone": "success"
      }

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "TLB reach vs the working set: resident pages can still miss the TLB",
  "width": 640,
- "height": 330,
+ "height": 264,
  "narrow": {
   "width": 340,
-  "height": 350,
+  "height": 264,
   "below": 560
  },
  "intro": "TLB with 128 entries, 4096 B pages: reach = 524288 B. A working set of 200 pages needs 819200 B. Compare.",
@@ -14,58 +14,191 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
+   "y": 30,
    "text": "TLB reach vs working set",
-   "size": 13,
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 11
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
+   "id": "b0-lab",
+   "type": "text",
    "x": 20,
-   "y": 70,
-   "w": 600,
-   "h": 170,
-   "bars": [
-    {
-     "label": "TLB reach",
-     "value": 0,
-     "tone": "accent"
-    },
-    {
-     "label": "working set",
-     "value": 0,
-     "tone": "warning"
-    }
-   ],
-   "max": 819200,
-   "unit": " B",
-   "label": "bytes covered",
+   "y": 72,
+   "text": "TLB reach",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
    "narrow": {
-    "x": 10,
-    "w": 320
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-bar",
+   "type": "box",
+   "x": 112,
+   "y": 62.0,
+   "w": 223.0,
+   "h": 20,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 104,
+    "w": 81.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-val",
+   "type": "text",
+   "x": 620,
+   "y": 72,
+   "text": "524288 B",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-lab",
+   "type": "text",
+   "x": 20,
+   "y": 104,
+   "text": "working set",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-bar",
+   "type": "box",
+   "x": 112,
+   "y": 94.0,
+   "w": 348.4375,
+   "h": 20,
+   "label": "",
+   "tone": "warning",
+   "fill": "warning",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 104,
+    "w": 126.5625,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-val",
+   "type": "text",
+   "x": 620,
+   "y": 104,
+   "text": "819200 B",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-lab",
+   "type": "text",
+   "x": 20,
+   "y": 136,
+   "text": "256 entries",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-bar",
+   "type": "box",
+   "x": 112,
+   "y": 126.0,
+   "w": 446.0,
+   "h": 20,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 104,
+    "w": 162.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-val",
+   "type": "text",
+   "x": 620,
+   "y": 136,
+   "text": "1048576 B",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 290,
+   "x": 20,
+   "y": 198,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 300,
-    "size": 11
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 20,
+   "y": 226,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -76,7 +209,7 @@
     {
      "id": "note",
      "set": {
-      "text": "TLB: 128 entries × 4 KB pages"
+      "text": "TLB: 128 entries x 4 KB"
      }
     }
    ]
@@ -85,26 +218,9 @@
    "caption": "TLB reach = entries × page size = 128 × 4096 = 524288 B = 0.5 MB. That is the total memory whose translations can be cached: exactly 128 pages.",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "TLB reach",
-        "value": 524288,
-        "tone": "accent"
-       },
-       {
-        "label": "working set",
-        "value": 0,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "reach = 128 × 4096 B = 0.5 MB = 128 pages"
+      "text": "reach = 0.5 MB = 128 pages"
      }
     }
    ]
@@ -112,23 +228,6 @@
   {
    "caption": "The process's working set is 200 pages, i.e. 200 × 4096 B = 819200 B = 0.7812 MB of address space.",
    "patches": [
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "TLB reach",
-        "value": 524288,
-        "tone": "accent"
-       },
-       {
-        "label": "working set",
-        "value": 819200,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
     {
      "id": "note",
      "set": {
@@ -143,7 +242,7 @@
     {
      "id": "note",
      "set": {
-      "text": "WS 0.7812 MB > reach 0.5 MB: TLB cannot cover the WS"
+      "text": "WS bigger than reach: no full cover"
      }
     }
    ]
@@ -154,18 +253,18 @@
     {
      "id": "note",
      "set": {
-      "text": "72 pages resident but never TLB-cached: miss + walk, NO fault"
+      "text": "72 pages: miss+walk, no fault"
      }
     }
    ]
   },
   {
-   "caption": "Locality keeps the FAULT rate low, but the TLB HIT rate is capped by reach = entries × page size. These are two different caches with two different sizes — do not confuse them.",
+   "caption": "Locality keeps the FAULT rate low, but the TLB HIT rate is capped by reach = entries × page size. Two different caches with two different sizes — do not confuse them.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "fault rate capped by frames; TLB hit rate capped by reach"
+      "text": "faults capped by frames; hits by reach"
      }
     }
    ]
@@ -174,26 +273,27 @@
    "caption": "What if the TLB had 256 entries instead? Reach = 256 × 4096 = 1048576 B = 1 MB ≥ the working set 0.7812 MB — now tlb_covers_ws(256, 4096, 200) = True and every working-set page can stay cached: full hit rate, still zero faults.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b2-bar",
      "set": {
-      "bars": [
-       {
-        "label": "TLB reach",
-        "value": 1048576,
-        "tone": "success"
-       },
-       {
-        "label": "working set",
-        "value": 819200,
-        "tone": "warning"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "256 entries: reach 1 MB >= WS -> full TLB coverage"
+      "text": "256 entries: reach 1 MB"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "covers WS -> full TLB hit rate"
      }
     }
    ]
@@ -204,7 +304,7 @@
     {
      "id": "note",
      "set": {
-      "text": "hit => present; present =/> hit. reach 0.5 MB < WS 0.7812 MB",
+      "text": "hit => present; present =/> hit",
       "weight": "bold",
       "tone": "warning"
      }

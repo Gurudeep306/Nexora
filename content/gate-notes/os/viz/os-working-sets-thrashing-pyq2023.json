@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ walkthrough: GATE 2023 — column traversal of D[128][128] gives 4096 faults",
  "width": 640,
- "height": 390,
+ "height": 158,
  "narrow": {
   "width": 340,
-  "height": 370,
+  "height": 158,
   "below": 560
  },
  "intro": "D[128][128] row-major, 512 elements per frame (32 pages), 30 frames, LRU, loop `for i: for j: D[j][i] *= 10`. Walk column 0, then multiply by 128 columns.",
@@ -14,99 +14,60 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "GATE 2023: D[128][128], 512/frame, 30 frames, LRU",
-   "size": 12,
+   "y": 30,
+   "text": "GATE 2023: D[128][128], 30 frames",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
    "id": "code",
    "type": "text",
    "x": 20,
-   "y": 70,
-   "text": "for i: for j: D[j][i] *= 10;  (col order)",
-   "size": 12,
+   "y": 60,
+   "text": "for i: for j: D[j][i] *= 10",
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "size": 11
-   }
-  },
-  {
-   "id": "pg",
-   "type": "queue",
-   "x": 20,
-   "y": 100,
-   "cell": 30,
-   "items": [],
-   "cap": 12,
-   "label": "pages touched in column i",
-   "narrow": {
-    "x": 10,
-    "y": 96,
-    "cell": 24
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "fr",
    "type": "text",
    "x": 20,
-   "y": 160,
+   "y": 92,
    "text": "",
-   "size": 12,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 150,
-    "size": 11
-   }
-  },
-  {
-   "id": "ch",
-   "type": "chart",
-   "x": 20,
-   "y": 200,
-   "w": 600,
-   "h": 110,
-   "bars": [
-    {
-     "label": "faults/col",
-     "value": 0
-    }
-   ],
-   "max": 32,
-   "unit": "",
-   "label": "faults in one column",
-   "narrow": {
-    "x": 10,
-    "y": 185,
-    "w": 320
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 350,
+   "x": 20,
+   "y": 124,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 330,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -117,7 +78,7 @@
     {
      "id": "note",
      "set": {
-      "text": "array = 32 pages; 30 frames; column stride 128 elems = ¼ page"
+      "text": "array 32 pages > 30 frames"
      }
     }
    ]
@@ -126,36 +87,16 @@
    "caption": "column 0, access 1: D[0][0] -> index 0 -> page 0. New page in this column -> with 30 frames and 1 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 1 distinct pages so far, 1 faults",
+      "text": "col0: 1 pages, 1 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 1,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 1: page 0 FAULT"
+      "text": "access 1: page 0 F"
      }
     }
    ]
@@ -164,37 +105,16 @@
    "caption": "column 0, access 5: D[4][0] -> index 512 -> page 1. New page in this column -> with 30 frames and 2 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 2 distinct pages so far, 2 faults",
+      "text": "col0: 2 pages, 2 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 2,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 5: page 1 FAULT"
+      "text": "access 5: page 1 F"
      }
     }
    ]
@@ -203,38 +123,16 @@
    "caption": "column 0, access 9: D[8][0] -> index 1024 -> page 2. New page in this column -> with 30 frames and 3 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 3 distinct pages so far, 3 faults",
+      "text": "col0: 3 pages, 3 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 3,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 9: page 2 FAULT"
+      "text": "access 9: page 2 F"
      }
     }
    ]
@@ -243,39 +141,16 @@
    "caption": "column 0, access 13: D[12][0] -> index 1536 -> page 3. New page in this column -> with 30 frames and 4 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 4 distinct pages so far, 4 faults",
+      "text": "col0: 4 pages, 4 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 4,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 13: page 3 FAULT"
+      "text": "access 13: page 3 F"
      }
     }
    ]
@@ -284,40 +159,16 @@
    "caption": "column 0, access 17: D[16][0] -> index 2048 -> page 4. New page in this column -> with 30 frames and 5 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 5 distinct pages so far, 5 faults",
+      "text": "col0: 5 pages, 5 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 5,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 17: page 4 FAULT"
+      "text": "access 17: page 4 F"
      }
     }
    ]
@@ -326,41 +177,16 @@
    "caption": "column 0, access 21: D[20][0] -> index 2560 -> page 5. New page in this column -> with 30 frames and 6 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 6 distinct pages so far, 6 faults",
+      "text": "col0: 6 pages, 6 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 6,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 21: page 5 FAULT"
+      "text": "access 21: page 5 F"
      }
     }
    ]
@@ -369,42 +195,16 @@
    "caption": "column 0, access 25: D[24][0] -> index 3072 -> page 6. New page in this column -> with 30 frames and 7 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 7 distinct pages so far, 7 faults",
+      "text": "col0: 7 pages, 7 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 7,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 25: page 6 FAULT"
+      "text": "access 25: page 6 F"
      }
     }
    ]
@@ -413,43 +213,16 @@
    "caption": "column 0, access 29: D[28][0] -> index 3584 -> page 7. New page in this column -> with 30 frames and 8 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 8 distinct pages so far, 8 faults",
+      "text": "col0: 8 pages, 8 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 8,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 29: page 7 FAULT"
+      "text": "access 29: page 7 F"
      }
     }
    ]
@@ -458,44 +231,16 @@
    "caption": "column 0, access 33: D[32][0] -> index 4096 -> page 8. New page in this column -> with 30 frames and 9 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 9 distinct pages so far, 9 faults",
+      "text": "col0: 9 pages, 9 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 9,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 33: page 8 FAULT"
+      "text": "access 33: page 8 F"
      }
     }
    ]
@@ -504,45 +249,16 @@
    "caption": "column 0, access 37: D[36][0] -> index 4608 -> page 9. New page in this column -> with 30 frames and 10 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 10 distinct pages so far, 10 faults",
+      "text": "col0: 10 pages, 10 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 10,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 37: page 9 FAULT"
+      "text": "access 37: page 9 F"
      }
     }
    ]
@@ -551,46 +267,16 @@
    "caption": "column 0, access 41: D[40][0] -> index 5120 -> page 10. New page in this column -> with 30 frames and 11 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 11 distinct pages so far, 11 faults",
+      "text": "col0: 11 pages, 11 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 11,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 41: page 10 FAULT"
+      "text": "access 41: page 10 F"
      }
     }
    ]
@@ -599,47 +285,16 @@
    "caption": "column 0, access 45: D[44][0] -> index 5632 -> page 11. New page in this column -> with 30 frames and 12 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "0",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 12 distinct pages so far, 12 faults",
+      "text": "col0: 12 pages, 12 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 12,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 45: page 11 FAULT"
+      "text": "access 45: page 11 F"
      }
     }
    ]
@@ -648,47 +303,16 @@
    "caption": "column 0, access 49: D[48][0] -> index 6144 -> page 12. New page in this column -> with 30 frames and 13 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 13 distinct pages so far, 13 faults",
+      "text": "col0: 13 pages, 13 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 13,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 49: page 12 FAULT"
+      "text": "access 49: page 12 F"
      }
     }
    ]
@@ -697,47 +321,16 @@
    "caption": "column 0, access 53: D[52][0] -> index 6656 -> page 13. New page in this column -> with 30 frames and 14 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 14 distinct pages so far, 14 faults",
+      "text": "col0: 14 pages, 14 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 14,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 53: page 13 FAULT"
+      "text": "access 53: page 13 F"
      }
     }
    ]
@@ -746,47 +339,16 @@
    "caption": "column 0, access 57: D[56][0] -> index 7168 -> page 14. New page in this column -> with 30 frames and 15 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 15 distinct pages so far, 15 faults",
+      "text": "col0: 15 pages, 15 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 15,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 57: page 14 FAULT"
+      "text": "access 57: page 14 F"
      }
     }
    ]
@@ -795,47 +357,16 @@
    "caption": "column 0, access 61: D[60][0] -> index 7680 -> page 15. New page in this column -> with 30 frames and 16 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 16 distinct pages so far, 16 faults",
+      "text": "col0: 16 pages, 16 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 16,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 61: page 15 FAULT"
+      "text": "access 61: page 15 F"
      }
     }
    ]
@@ -844,47 +375,16 @@
    "caption": "column 0, access 65: D[64][0] -> index 8192 -> page 16. New page in this column -> with 30 frames and 17 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "5",
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 17 distinct pages so far, 17 faults",
+      "text": "col0: 17 pages, 17 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 17,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 65: page 16 FAULT"
+      "text": "access 65: page 16 F"
      }
     }
    ]
@@ -893,47 +393,16 @@
    "caption": "column 0, access 69: D[68][0] -> index 8704 -> page 17. New page in this column -> with 30 frames and 18 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "6",
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 18 distinct pages so far, 18 faults",
+      "text": "col0: 18 pages, 18 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 18,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 69: page 17 FAULT"
+      "text": "access 69: page 17 F"
      }
     }
    ]
@@ -942,47 +411,16 @@
    "caption": "column 0, access 73: D[72][0] -> index 9216 -> page 18. New page in this column -> with 30 frames and 19 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "7",
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 19 distinct pages so far, 19 faults",
+      "text": "col0: 19 pages, 19 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 19,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 73: page 18 FAULT"
+      "text": "access 73: page 18 F"
      }
     }
    ]
@@ -991,47 +429,16 @@
    "caption": "column 0, access 77: D[76][0] -> index 9728 -> page 19. New page in this column -> with 30 frames and 20 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "8",
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 20 distinct pages so far, 20 faults",
+      "text": "col0: 20 pages, 20 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 20,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 77: page 19 FAULT"
+      "text": "access 77: page 19 F"
      }
     }
    ]
@@ -1040,47 +447,16 @@
    "caption": "column 0, access 81: D[80][0] -> index 10240 -> page 20. New page in this column -> with 30 frames and 21 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "9",
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 21 distinct pages so far, 21 faults",
+      "text": "col0: 21 pages, 21 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 21,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 81: page 20 FAULT"
+      "text": "access 81: page 20 F"
      }
     }
    ]
@@ -1089,47 +465,16 @@
    "caption": "column 0, access 85: D[84][0] -> index 10752 -> page 21. New page in this column -> with 30 frames and 22 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "10",
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 22 distinct pages so far, 22 faults",
+      "text": "col0: 22 pages, 22 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 22,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 85: page 21 FAULT"
+      "text": "access 85: page 21 F"
      }
     }
    ]
@@ -1138,47 +483,16 @@
    "caption": "column 0, access 89: D[88][0] -> index 11264 -> page 22. New page in this column -> with 30 frames and 23 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "11",
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 23 distinct pages so far, 23 faults",
+      "text": "col0: 23 pages, 23 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 23,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 89: page 22 FAULT"
+      "text": "access 89: page 22 F"
      }
     }
    ]
@@ -1187,47 +501,16 @@
    "caption": "column 0, access 93: D[92][0] -> index 11776 -> page 23. New page in this column -> with 30 frames and 24 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "12",
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 24 distinct pages so far, 24 faults",
+      "text": "col0: 24 pages, 24 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 24,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 93: page 23 FAULT"
+      "text": "access 93: page 23 F"
      }
     }
    ]
@@ -1236,47 +519,16 @@
    "caption": "column 0, access 97: D[96][0] -> index 12288 -> page 24. New page in this column -> with 30 frames and 25 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "13",
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 25 distinct pages so far, 25 faults",
+      "text": "col0: 25 pages, 25 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 25,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 97: page 24 FAULT"
+      "text": "access 97: page 24 F"
      }
     }
    ]
@@ -1285,47 +537,16 @@
    "caption": "column 0, access 101: D[100][0] -> index 12800 -> page 25. New page in this column -> with 30 frames and 26 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "14",
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 26 distinct pages so far, 26 faults",
+      "text": "col0: 26 pages, 26 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 26,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 101: page 25 FAULT"
+      "text": "access 101: page 25 F"
      }
     }
    ]
@@ -1334,47 +555,16 @@
    "caption": "column 0, access 105: D[104][0] -> index 13312 -> page 26. New page in this column -> with 30 frames and 27 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "15",
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 27 distinct pages so far, 27 faults",
+      "text": "col0: 27 pages, 27 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 27,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 105: page 26 FAULT"
+      "text": "access 105: page 26 F"
      }
     }
    ]
@@ -1383,47 +573,16 @@
    "caption": "column 0, access 109: D[108][0] -> index 13824 -> page 27. New page in this column -> with 30 frames and 28 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "16",
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 28 distinct pages so far, 28 faults",
+      "text": "col0: 28 pages, 28 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 28,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 109: page 27 FAULT"
+      "text": "access 109: page 27 F"
      }
     }
    ]
@@ -1432,47 +591,16 @@
    "caption": "column 0, access 113: D[112][0] -> index 14336 -> page 28. New page in this column -> with 30 frames and 29 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "17",
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27",
-       "28"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 29 distinct pages so far, 29 faults",
+      "text": "col0: 29 pages, 29 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 29,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 113: page 28 FAULT"
+      "text": "access 113: page 28 F"
      }
     }
    ]
@@ -1481,47 +609,16 @@
    "caption": "column 0, access 117: D[116][0] -> index 14848 -> page 29. New page in this column -> with 30 frames and 30 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "18",
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27",
-       "28",
-       "29"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 30 distinct pages so far, 30 faults",
+      "text": "col0: 30 pages, 30 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 30,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 117: page 29 FAULT"
+      "text": "access 117: page 29 F"
      }
     }
    ]
@@ -1530,47 +627,16 @@
    "caption": "column 0, access 121: D[120][0] -> index 15360 -> page 30. New page in this column -> with 30 frames and 31 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "19",
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27",
-       "28",
-       "29",
-       "30"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 31 distinct pages so far, 31 faults",
+      "text": "col0: 31 pages, 31 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 31,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 121: page 30 FAULT"
+      "text": "access 121: page 30 F"
      }
     }
    ]
@@ -1579,47 +645,16 @@
    "caption": "column 0, access 125: D[124][0] -> index 15872 -> page 31. New page in this column -> with 30 frames and 32 pages already touched, it faults (evicting the LRU page).",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27",
-       "28",
-       "29",
-       "30",
-       "31"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 32 distinct pages so far, 32 faults",
+      "text": "col0: 32 pages, 32 faults",
       "tone": "danger"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 32,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "access 125: page 31 FAULT"
+      "text": "access 125: page 31 F"
      }
     }
    ]
@@ -1628,41 +663,10 @@
    "caption": "column 0, access 128: D[127][0] -> index 16256 -> page 31. Same page as the previous 3 accesses -> hit.",
    "patches": [
     {
-     "id": "pg",
-     "set": {
-      "items": [
-       "20",
-       "21",
-       "22",
-       "23",
-       "24",
-       "25",
-       "26",
-       "27",
-       "28",
-       "29",
-       "30",
-       "31"
-      ]
-     }
-    },
-    {
      "id": "fr",
      "set": {
-      "text": "col 0: 32 distinct pages so far, 32 faults",
+      "text": "col0: 32 pages, 32 faults",
       "tone": "success"
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 32,
-        "tone": "danger"
-       }
-      ]
      }
     },
     {
@@ -1679,13 +683,13 @@
     {
      "id": "fr",
      "set": {
-      "text": "each of the 128 columns: 32 faults"
+      "text": "each column: 32 faults"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "32 pages > 30 frames -> all 32 fault, every column"
+      "text": "32 pages > 30 frames -> all fault"
      }
     }
    ]
@@ -1694,21 +698,9 @@
    "caption": "Total = 128 columns × 32 faults = 4096. GATE 2023's answer: 4096. For comparison, the row-major loop (for i: for j: D[i][j]) touches pages 0…31 in order, 512 accesses each: only 32 faults.",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "faults/col",
-        "value": 32,
-        "tone": "danger"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "128 × 32 = 4096 faults (col) vs 32 (row) — answer 4096",
+      "text": "128 x 32 = 4096 (col) vs 32 (row)",
       "weight": "bold",
       "tone": "success"
      }
