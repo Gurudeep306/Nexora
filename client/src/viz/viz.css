@@ -318,3 +318,45 @@
     display: none !important;
   }
 }
+
+/* ── Full screen (F): the drawing as large as the screen allows ── */
+.nxv-key--full {
+  margin-left: auto;
+}
+.nxv.nxv.nxv.nxv--full {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 4vw, 4rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  overflow: auto;
+}
+.nxv.nxv.nxv.nxv--cover {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.nxv.nxv.nxv.nxv--full .nxv-stage {
+  max-width: none;
+  width: 100%;
+}
+.nxv.nxv.nxv.nxv--full .nxv-svg {
+  max-width: min(100%, 1500px);
+  max-height: calc(100dvh - 15rem);
+}
+.nxv.nxv.nxv.nxv--full .nxv-deck {
+  width: min(100%, 60rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--ed-line, var(--color-border));
+}
+.nxv.nxv.nxv.nxv--full .nxv-caption {
+  font-size: 1.15rem;
+}
+.nxv.nxv.nxv.nxv--full .nxv-figcaption {
+  display: none;
+}

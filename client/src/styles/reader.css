@@ -1355,3 +1355,144 @@
     display: none;
   }
 }
+
+/* ═══ Reading width (2026-12): Standard · Wide · Full ════════════════════════
+   The reader chooses how much of the window the lesson takes (ReaderTools,
+   remembered with the panels). Wide is the default: text and figures share
+   one generous column, so animations line up with the text instead of
+   standing out past it. Standard keeps the classic book measure above;
+   Full uses the whole reading area. Higher specificity than the column rules
+   above and the journal kit's (theme/styles.css), on purpose. */
+.nr-layout[data-width='wide'] .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, 60rem);
+  --nr-wide: min(100%, 60rem);
+}
+.nr-layout[data-width='wide']:is(.is-tree-hidden, .is-toc-hidden) .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, 66rem);
+  --nr-wide: min(100%, 66rem);
+}
+.nr-layout[data-width='wide'].is-tree-hidden.is-toc-hidden .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, 72rem);
+  --nr-wide: min(100%, 72rem);
+}
+.nr-layout[data-width='full'] .nr-main.nr-main.nr-main,
+.nr-layout[data-width='full']:is(.is-tree-hidden, .is-toc-hidden) .nr-main.nr-main.nr-main {
+  --nr-col: 100%;
+  --nr-wide: 100%;
+}
+/* Wider lines read better a touch larger. */
+@media (min-width: 1440px) {
+  .nr-layout:is([data-width='wide'], [data-width='full']) .nr-main.nr-main.nr-main {
+    --read-size: 1.25rem;
+  }
+}
+@media (min-width: 1800px) {
+  .nr-layout:is([data-width='wide'], [data-width='full']) .nr-main.nr-main.nr-main {
+    --read-size: 1.3rem;
+  }
+}
+/* In wide and full, the reading area loses its 120rem cap. */
+.nr-page:has(.nr-layout[data-width='full']) {
+  max-width: none;
+}
+
+/* Reader tools: width menu and focus. */
+.nr-tools {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nr-tools-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 10.5rem;
+  padding: 4px;
+  border: 1px solid var(--ed-line, var(--color-border));
+  border-radius: 12px;
+  background: var(--ed-card, var(--color-bg-surface));
+  box-shadow: 0 12px 32px -18px color-mix(in oklab, var(--color-text-primary) 45%, transparent);
+  font-family: var(--font-body);
+}
+.nr-tools-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+.nr-tools-opt:hover {
+  background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+  color: var(--color-text-primary);
+}
+.nr-tools-opt.is-on {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.nr-tools-opt:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+/* Focus and width need the room only wide screens have. */
+@media (max-width: 1023px) {
+  .nr-tools {
+    display: none;
+  }
+}
+
+/* ═══ Animations beside their story (2026-12) ═══════════════════════════════
+   When a figure is wide, the drawing takes the left and the step's caption
+   and controls sit beside it, so a figure is about half as tall and its box
+   is filled with the lesson, not empty margin. Narrow figures keep the deck
+   under the drawing. */
+.nr-main .nr-figure {
+  container-type: inline-size;
+  container-name: nr-fig;
+}
+@container nr-fig (min-width: 760px) {
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 34%, 21rem);
+    grid-template-rows: 1fr auto;
+    padding: 0;
+  }
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) > .nxv-stage {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    padding: 1.5rem 1.25rem;
+  }
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) > .nxv-deck {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.5rem 1.25rem 1rem;
+    border-top: 0;
+    border-left: 1px solid var(--ed-line, var(--color-border));
+  }
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) .nxv-caption {
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 7.5em;
+    font-size: 1.02rem;
+  }
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) .nxv-transport {
+    margin-top: 0;
+  }
+  .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) > .nxv-figcaption {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding: 0 1.25rem 1rem;
+    border-left: 1px solid var(--ed-line, var(--color-border));
+  }
+}

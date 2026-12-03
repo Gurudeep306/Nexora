@@ -40,6 +40,7 @@ import { useScrollSpy, type OutlineItem } from '@/components/reader/outline'
 import { Outline } from '@/components/reader/Outline'
 import { EndOfLesson } from '@/components/reader/EndOfLesson'
 import { ReadAloud } from '@/components/reader/ReadAloud'
+import { ReaderTools } from '@/components/reader/ReaderTools'
 import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useAuth } from '@/context/AuthContext'
 
@@ -270,7 +271,7 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
         <div className="notes-progress" aria-hidden="true">
           <span style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
-        <div className={cn('nr-layout', panels.left && 'is-tree-hidden', panels.right && 'is-toc-hidden')}>
+        <div className={cn('nr-layout', panels.left && 'is-tree-hidden', panels.right && 'is-toc-hidden')} data-width={panels.width}>
           {/* Left: the subject's lessons */}
           <nav className="nr-tree" aria-label={`Lessons in ${subject.title}`}>
             {panels.left ? (
@@ -342,6 +343,7 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                   </button>
                   <LessonHighlights target={article} subject={subject.id} lesson={lesson.id} enabled={!!user} />
                   <ReadAloud target={article} />
+                  <ReaderTools />
                   {completeBtn()}
                 </span>
               </div>
