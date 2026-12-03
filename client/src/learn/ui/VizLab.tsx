@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import { LABS, type LabName } from '@/gate/notes/labs'
+import '@/gate/notes/notes.css'
 import { DSA_TOPICS } from '../content/dsa/syllabus'
 import { allAlgorithms, registerAlgorithms } from '../engine/registry'
 import { EXAMPLES } from '../engine/examples'
@@ -55,6 +57,7 @@ function SceneLab({ scene }: { scene: string }) {
 function AlgoLab({ q }: { q: URLSearchParams }) {
   const topicId = q.get('topic')
   const algoId = q.get('algo')
+  const labId = q.get('lab')
   const [, setTick] = useState(0)
   const [byTopic, setByTopic] = useState<Record<string, string[]>>({})
 
@@ -76,6 +79,22 @@ function AlgoLab({ q }: { q: URLSearchParams }) {
 
   const all = new Map(allAlgorithms().map((a) => [a.id, a]))
   const ids = algoId ? [algoId] : topicId ? (byTopic[topicId] ?? []) : Object.values(byTopic).flat()
+
+  if (labId) {
+    const Lab = LABS[labId as LabName]
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 p-4 sm:p-6">
+        <h1 className="font-display text-2xl">Viz lab · {labId}</h1>
+        {Lab ? (
+          <Suspense fallback={<p className="text-sm text-foreground-dim">Loading…</p>}>
+            <Lab tab={(q.get('tab') ?? undefined) as never} />
+          </Suspense>
+        ) : (
+          <p className="text-sm text-destructive">Unknown lab {labId}</p>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-6">
