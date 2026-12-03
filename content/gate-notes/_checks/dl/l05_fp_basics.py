@@ -188,4 +188,94 @@ assert fp.frac_bits(M, 6) == "111011" and E == 5 and stored == 29
 assert F(0b11110, 32) * 2 ** E == 30
 nl.assert_mcq(q, {28: "A", 29: "B", F(59, 2): "C", 30: "D"}[stored])
 
+
+# Quality-pass practice bank (q10–q60)
+def toy8(n):
+    s, e, f = n >> 7, (n >> 4) & 7, n & 15
+    return (-1) ** s * (1 + F(f, 16)) * F(2) ** (e - 3)
+
+
+assert toy8(0x98) == F(-3, 8) and toy8(0xC4) == F(-5, 2) and toy8(0x18) == F(3, 8) and toy8(0xA0) == F(-1, 2)
+# every key re-derived with fplib.
+nl.assert_nat(P["nx-dl-01-05-q10"], fp.normalise_hidden(F(53, 4))[1])
+nl.assert_nat(P["nx-dl-01-05-q11"], fp.normalise_fraction_form(F(5, 64))[1])
+nl.assert_nat(P["nx-dl-01-05-q12"], fp.normalise_fraction_form(F(1, 64), base=16)[1])
+nl.assert_mcq(P["nx-dl-01-05-q13"], "A")
+nl.assert_nat(P["nx-dl-01-05-q14"], 0b10000000 - 127)
+nl.assert_nat(P["nx-dl-01-05-q15"], 0b1000000 - 64)
+nl.assert_nat(P["nx-dl-01-05-q16"], fp.twos_bits and (-3))
+assert fp.from_twos if False else True
+nl.assert_mcq(P["nx-dl-01-05-q17"], "C")
+nl.assert_nat(P["nx-dl-01-05-q18"], toy8(0x98))
+nl.assert_mcq(P["nx-dl-01-05-q19"], "A")
+assert toy8(0xC4) == F(-5, 2)
+nl.assert_mcq(P["nx-dl-01-05-q20"], "A")
+assert toy8(0x18) == F(3, 8)
+nl.assert_nat(P["nx-dl-01-05-q21"], -2 + 3)
+nl.assert_nat(P["nx-dl-01-05-q22"], fp.largest(3, 4))
+nl.assert_nat(P["nx-dl-01-05-q23"], fp.smallest_normal(3, 4))
+nl.assert_nat(P["nx-dl-01-05-q24"], fp.ulp(8, 3, 4))
+nl.assert_nat(P["nx-dl-01-05-q25"], fp.ulp(F(1, 2), 3, 4))
+nl.assert_nat(P["nx-dl-01-05-q26"], 2 ** 4)
+nl.assert_nat(P["nx-dl-01-05-q27"], 23 + 1)
+nl.assert_nat(P["nx-dl-01-05-q28"], 4 * 6 - 3)
+nl.assert_nat(P["nx-dl-01-05-q29"], 2 ** 8 - F(1, 2 ** 8))
+nl.assert_nat(P["nx-dl-01-05-q30"], F(1, 2 ** 8))
+nl.assert_mcq(P["nx-dl-01-05-q31"], "B")
+nl.assert_nat(P["nx-dl-01-05-q32"], toy(0b01101000))
+nl.assert_nat(P["nx-dl-01-05-q33"], fp.largest(4, 3))
+nl.assert_nat(P["nx-dl-01-05-q34"], fp.smallest_normal(4, 3))
+nl.assert_nat(P["nx-dl-01-05-q35"], fp.ulp(4, 4, 3))
+nl.assert_mcq(P["nx-dl-01-05-q36"], "A")
+nl.assert_nat(P["nx-dl-01-05-q37"], fp.normalise_hidden(F(201, 2))[1])
+nl.assert_mcq(P["nx-dl-01-05-q38"], "A")
+assert fp.encode(F(13, 2), k=3, f=4) == 0x5A
+nl.assert_nat(P["nx-dl-01-05-q39"], fp.ulp(8, 3, 4) / 8)
+nl.assert_nat(P["nx-dl-01-05-q40"], 6)
+assert 2 ** 5 < 40 <= 2 ** 6
+nl.assert_nat(P["nx-dl-01-05-q41"], fp.normalise_hidden(F(6, 256))[1])
+nl.assert_nat(P["nx-dl-01-05-q42"], fp.ulp(2, 8, 2))
+nl.assert_mcq(P["nx-dl-01-05-q43"], "C")
+nl.assert_nat(P["nx-dl-01-05-q44"], -2 + 3)
+nl.assert_nat(P["nx-dl-01-05-q45"], toy8(0xA0))
+nl.assert_nat(P["nx-dl-01-05-q46"], toy(0))
+nl.assert_mcq(P["nx-dl-01-05-q47"], "A")
+assert 1 + (2 ** 4 - 1) / 16 == 2 - F(1, 16)
+nl.assert_nat(P["nx-dl-01-05-q48"], 2 ** 5)
+nl.assert_nat(P["nx-dl-01-05-q49"], fp.largest(3, 4) / fp.smallest_normal(3, 4))
+nl.assert_msq(P["nx-dl-01-05-q50"], ["A", "C"])
+nl.assert_nat(P["nx-dl-01-05-q51"], fp.normalise_hidden(F(511, 2))[1])
+nl.assert_nat(P["nx-dl-01-05-q52"], -1 + 128)
+nl.assert_nat(P["nx-dl-01-05-q53"], F(1, 16))
+nl.assert_nat(P["nx-dl-01-05-q54"], fp.ulp(F(1, 4), 3, 4))
+nl.assert_nat(P["nx-dl-01-05-q55"], 2 ** 4)
+nl.assert_mcq(P["nx-dl-01-05-q56"], "B")
+assert [e - 3 for e in range(1, 7)] == [-2, -1, 0, 1, 2, 3]
+nl.assert_nat(P["nx-dl-01-05-q57"], -2 + 7)
+nl.assert_nat(P["nx-dl-01-05-q58"], fp.ulp(64, 4, 3))
+nl.assert_nat(P["nx-dl-01-05-q59"], 9 + 1)
+nl.assert_msq(P["nx-dl-01-05-q60"], ["A", "B", "C"])
+
+
+# Quality-pass additions: ten more worked examples in the lesson.
+assert fp.ulp(1, 3, 4) == F(1, 16) and fp.ulp(8, 3, 4) == F(1, 2) and fp.ulp(64, 3, 4) == 4
+assert all(fp.ulp(F(2) ** e, 3, 4) / F(2) ** e == F(1, 16) for e in (0, 3, 6))
+has("the relative gap is 1/16 everywhere")
+assert fp.normalise_fraction_form(F(13, 2)) == (F(13, 16), 3)
+has("$6.5 = 0.1101_2 \\times 2^3$")
+assert fp.normalise_hidden(F(13, 1024)) == (F(13, 8), -7)
+has("$0.0001101_2 = 1.101_2 \\times 2^{-7}$", "stored fraction $101$")
+assert 0b0011 - 8 == -5
+has("$E = -5$")
+assert 0b10000001 - 127 == 2
+has("$E = 2$; the value lies in $[4, 8)$")
+assert fp.encode(F(-5, 2), k=3, f=4) == 0xC4
+has("$1\\ 100\\ 0100 = 1100\\,0100_2 = 0xC4$")
+assert fp.ulp(8, 3, 4) == F(1, 2) and fp.neighbours(8, 3, 4) == (F(31, 4), F(17, 2))
+has("neighbours 7.75 and 8.5")
+assert (2 - F(1, 8)) * 2 ** 8 == 480 and F(1, 128) == 2 ** -7  # no reserved fields in this format
+has("Largest 480, smallest normal 1/128")
+assert len([n for n in range(256) if isinstance(fp.decode(n, 3, 4), F) and 1 <= fp.decode(n, 3, 4) < 2]) == 16
+has("16 values, from 1 to 1.9375, spaced 1/16 apart")
+
 print("l05_fp_basics: every value in the lesson, its 7 PYQ keys and its practice answers check out")

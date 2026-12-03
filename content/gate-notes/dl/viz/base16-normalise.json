@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "title": "Base-16 normalisation: shift by hex digits, not bits",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 360,
+  "height": 320
+ },
+ "intro": "The significand 0.00AB in base 16 times 16 squared equals 171/256. The first hex digit is 0, so the value is not normalised; shifting by two hex digits fixes it and lowers the exponent by two.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Normalising in base 16: 0.00AB₁₆ × 16²",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Base-16 normalise: 0.00AB × 16²",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sig",
+   "type": "bits",
+   "x": 92,
+   "y": 90,
+   "bits": "0.00AB",
+   "cell": 52,
+   "labels": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "narrow": {
+    "x": 30,
+    "y": 90,
+    "cell": 40
+   }
+  },
+  {
+   "id": "exp",
+   "type": "text",
+   "x": 420,
+   "y": 113,
+   "text": "× 16²",
+   "size": 22,
+   "mono": true,
+   "narrow": {
+    "x": 240,
+    "y": 113,
+    "size": 20
+   }
+  },
+  {
+   "id": "val",
+   "type": "text",
+   "x": 320,
+   "y": 170,
+   "text": "value = 171/65536 × 256 = 171/256 ≈ 0.668",
+   "anchor": "middle",
+   "size": 17,
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 170,
+    "size": 15
+   }
+  },
+  {
+   "id": "form",
+   "type": "box",
+   "x": 150,
+   "y": 210,
+   "w": 340,
+   "h": 44,
+   "size": 16,
+   "narrow": {
+    "x": 20,
+    "y": 210,
+    "w": 320,
+    "h": 44,
+    "size": 15
+   },
+   "label": "not normalised: first hex digit is 0"
+  },
+  {
+   "id": "sig2",
+   "type": "bits",
+   "x": 92,
+   "y": 260,
+   "bits": "0.AB00",
+   "cell": 52,
+   "labels": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "y": 260,
+    "cell": 40
+   }
+  },
+  {
+   "id": "exp2",
+   "type": "text",
+   "x": 420,
+   "y": 283,
+   "text": "× 16⁰",
+   "size": 22,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 240,
+    "y": 283,
+    "size": 20
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "In base 16 normalisation is about the first hex digit, not the first bit: 0.00AB starts with two zero hex digits, which waste 8 bit positions.",
+   "patches": [
+    {
+     "id": "sig",
+     "set": {
+      "highlight": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "form",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shift the significand two hex digits (8 bits) left: 0.00AB → 0.AB00. Each hex-digit shift multiplies by 16, so the exponent drops by 2: 16² → 16⁰.",
+   "patches": [
+    {
+     "id": "sig2",
+     "set": {
+      "hidden": false,
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "exp2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "exp",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "form",
+     "set": {
+      "label": "two hex-digit shifts: exponent 2 → 0",
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check exactly: 0.AB00₁₆ × 16⁰ = 171/256 = 171/256 ✓. The first hex digit is now A ≠ 0, so 1/16 ≤ M < 1: normalised. In base 16 the stored fraction may still start with up to three 0 bits (A = 1010 starts with one), which is why base-16 formats guarantee fewer bits of precision.",
+   "patches": [
+    {
+     "id": "sig2",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "form",
+     "set": {
+      "label": "normalised: 0.AB × 16⁰, value 171/256 ✓",
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

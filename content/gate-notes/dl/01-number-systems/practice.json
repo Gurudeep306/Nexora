@@ -3281,6 +3281,1338 @@
   "source": "nexora"
  },
  {
+  "id": "nx-dl-01-05-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Normalise $13.25$ in the hidden-bit form $1.f \\times 2^E$. What is the exponent $E$?",
+  "answer": 3,
+  "solution": [
+   "$13.25 = 1101.01_2 = 1.10101_2 \\times 2^3$, so $E = 3$."
+  ],
+  "concept": "Normalise: first 1 just before the point, exponent corrected by the shift.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Used the fraction form 0.110101 × 2⁴ — the exponent there is 4; hidden-bit form wants 1.10101 × 2³."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "normalise-procedure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Normalise $0.078125$ in the fraction convention $0.1\\ldots \\times 2^E$. What is $E$?",
+  "answer": -3,
+  "solution": [
+   "$0.078125 = 0.000101_2 = 0.101_2 \\times 2^{-3}$, so $E = -3$."
+  ],
+  "concept": "Fraction form: point just before the first 1.",
+  "common_wrong": [
+   {
+    "answer": -4,
+    "why": "That is the hidden-bit exponent (1.01 × 2⁻⁴); the fraction form is one more."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "trap-convention"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A base-16 format uses the fraction convention $0.h_1h_2\\ldots$ with $h_1 \\ne 0$. Normalise $0.015625$ and give the exponent $E$.",
+  "answer": -1,
+  "solution": [
+   "$0.015625 = 0.0000\\,0100_2 = 0.04_{16} = 0.4_{16} \\times 16^{-1}$, so $E = -1$."
+  ],
+  "concept": "In base 16, normalise by hex digits: first hex digit non-zero.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "0.04₁₆ already has first hex digit 0; one hex-digit shift lowers the exponent by 1, giving 0.4 × 16⁻¹."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "trap-convention"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q13",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A number is $1.101_2 \\times 2^2$ in hidden-bit form. In the fraction convention $0.1\\ldots$ the same number is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "$0.1101_2 \\times 2^3$"
+   },
+   {
+    "l": "B",
+    "t": "$0.1101_2 \\times 2^2$"
+   },
+   {
+    "l": "C",
+    "t": "$1.101_2 \\times 2^3$"
+   },
+   {
+    "l": "D",
+    "t": "$0.01101_2 \\times 2^4$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Shift the point one more place left (fraction form) and raise the exponent by 1: $1.101 \\times 2^2 = 0.1101 \\times 2^3$."
+  ],
+  "concept": "The two conventions differ by exactly one in the exponent.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Kept the exponent; moving the point left one place must raise the exponent by one."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "trap-convention"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An 8-bit exponent field with bias 127 holds $1000\\,0000_2$. What is the true exponent $E$?",
+  "answer": 1,
+  "solution": [
+   "The all-zero exponent field is reserved, so the smallest normal has e = 001, E = 1−3 = −2: smallest = 1.0 × 2⁻² = 0.25."
+  ],
+  "concept": "Biased exponent: E = e − B.",
+  "common_wrong": [
+   {
+    "answer": 0.125,
+    "why": "Used E = −3, but the all-zero field 000 is reserved in this convention (E = −3 would need the field to hold it)."
+   }
+  ],
+  "blocks": [
+   "biased-exponent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q15",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 7-bit exponent field uses excess-64. The field is $100\\,0000_2$. What is $E$?",
+  "answer": 0,
+  "solution": [
+   "$e = 64$, $E = 64 - 64 = 0$."
+  ],
+  "concept": "Excess-2^(k−1): E = e − 2^(k−1).",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "Subtracted nothing."
+   }
+  ],
+  "blocks": [
+   "biased-exponent",
+   "bias-range"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-bit exponent field is 2's complement and holds $1101_2$. What is $E$?",
+  "answer": -3,
+  "solution": [
+   "$1101_2$ in 4-bit 2's complement = −8 + 5 = −3."
+  ],
+  "concept": "2's-complement field: read as signed.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "Read the field as unsigned."
+   }
+  ],
+  "blocks": [
+   "biased-exponent",
+   "trap-bias"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q17",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which exponent code keeps the unsigned order of its fields? (i.e. bigger field = bigger E)",
+  "options": [
+   {
+    "l": "A",
+    "t": "2's complement"
+   },
+   {
+    "l": "B",
+    "t": "sign-magnitude"
+   },
+   {
+    "l": "C",
+    "t": "excess-K (biased) for any K"
+   },
+   {
+    "l": "D",
+    "t": "none of these"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "E ↦ E + K is strictly increasing, so biased fields compare like the exponents they hold. 2's complement breaks order between 011 (+3) and 100 (−4)."
+  ],
+  "concept": "Bias keeps field order = exponent order.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In 2's complement the pattern 100 (−4) is bigger than 011 (+3) as unsigned."
+   }
+  ],
+  "blocks": [
+   "biased-exponent",
+   "bias-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q18",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Decode the byte $1001\\,1000_2$ in a format with 1 sign bit, 3 exponent bits (bias 3) and 4 fraction bits (hidden bit).",
+  "answer": -0.375,
+  "solution": [
+   "Fields: s=1, e=001=1, f=1000. E = 1−3 = −2. Value = −(1.100₂) × 2⁻² = −1.5/4 = −0.375."
+  ],
+  "concept": "Decode: cut fields in order, apply the code, rebuild the significand.",
+  "common_wrong": [
+   {
+    "answer": 0.375,
+    "why": "Forgot the sign bit."
+   }
+  ],
+  "blocks": [
+   "decode-method",
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q19",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Encode $-2.5$ in the 1+3+4 (bias 3, hidden bit) format. The byte is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "$1100\\,0100_2$ (0xC4)"
+   },
+   {
+    "l": "B",
+    "t": "$1100\\,0010_2$ (0xC2)"
+   },
+   {
+    "l": "C",
+    "t": "$0100\\,0100_2$ (0x44)"
+   },
+   {
+    "l": "D",
+    "t": "$1011\\,0100_2$ (0xB4)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "−2.5 = −1.01₂ × 2²: s=1, e=2+3=5=100₂, f=0100 → 1 100 0100 = 0xC4."
+  ],
+  "concept": "Encode: sign, normalise, biased exponent, fraction bits, pack.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Dropped the sign bit."
+   },
+   {
+    "answer": "D",
+    "why": "Used e = 4 (forgot the bias is 3, not 2)."
+   }
+  ],
+  "blocks": [
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q20",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Encode $+0.375$ in the same format. The byte is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "$0001\\,1000_2$ (0x18)"
+   },
+   {
+    "l": "B",
+    "t": "$0011\\,1000_2$ (0x38)"
+   },
+   {
+    "l": "C",
+    "t": "$1001\\,1000_2$ (0x98)"
+   },
+   {
+    "l": "D",
+    "t": "$0010\\,1000_2$ (0x28)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "0.375 = 1.1₂ × 2⁻²: s=0, e=−2+3=1=001₂, f=1000 → 0 001 1000 = 0x18."
+  ],
+  "concept": "Positive value: sign bit 0.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is −0.375 (sign bit set)."
+   }
+  ],
+  "blocks": [
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q21",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 1+3+4 toy format, what is the stored exponent field (in decimal) for $E = -2$?",
+  "answer": 1,
+  "solution": [
+   "e = E + bias = −2 + 3 = 1."
+  ],
+  "concept": "Field = E + B.",
+  "common_wrong": [
+   {
+    "answer": -2,
+    "why": "Stored E itself; the field is always non-negative."
+   }
+  ],
+  "blocks": [
+   "biased-exponent",
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q22",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Largest value of the 1+3+4 toy format (bias 3, hidden bit, no reserved fields)?",
+  "answer": 15.5,
+  "solution": [
+   "E max = 6−3 = 3; largest significand 1.1111₂ = 2 − 2⁻⁴ = 31/16; value = 31/16 × 8 = 15.5."
+  ],
+  "concept": "Largest = (2 − 2⁻f) × 2^Emax.",
+  "common_wrong": [
+   {
+    "answer": 16.0,
+    "why": "Used 2 instead of 2 − 2⁻⁴ for the significand."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q23",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Smallest positive normal value of the same toy format?",
+  "answer": 0.25,
+  "solution": [
+   "E min = 0−3 = −3; smallest normal = 1.0 × 2⁻³ = 0.125."
+  ],
+  "concept": "Smallest normal = 2^Emin.",
+  "common_wrong": [
+   {
+    "answer": 0.125,
+    "why": "That is 2⁻³; the smallest normal uses field 001 (E = −2), because 000 is the reserved zero field."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q24",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Gap between neighbours (ulp) at $x = 8$ in the toy format?",
+  "answer": 0.5,
+  "solution": [
+   "8 is in [8,16), E = 3, so ulp = 2^(3−4) = 1/2 = 0.5."
+  ],
+  "concept": "ulp = 2^(E − f) inside a binade.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Used E = 4 (the binade above)."
+   }
+  ],
+  "blocks": [
+   "ulp-def",
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q25",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Gap between neighbours at $x = 1/2$ in the toy format?",
+  "answer": 0.03125,
+  "solution": [
+   "1/2 is in [1/2, 1), E = −1, so ulp = 2^(−1−4) = 1/32 = 0.03125."
+  ],
+  "concept": "ulp = 2^(E − f).",
+  "common_wrong": [
+   {
+    "answer": 0.0625,
+    "why": "Used E = 0 (the binade [1,2))."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q26",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many distinct values of the toy format lie in $[1, 2)$?",
+  "answer": 16,
+  "solution": [
+   "E = 0 fixed (e = 011); the 4 fraction bits give 2⁴ = 16 values: 1.0000 … 1.1111."
+  ],
+  "concept": "One binade holds 2^f values.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "Counted the gaps, not the ticks."
+   }
+  ],
+  "blocks": [
+   "ulp-def",
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q27",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many significant bits does a hidden-bit format with 23 stored fraction bits have?",
+  "answer": 24,
+  "solution": [
+   "p = f + 1 = 24 (the hidden 1 plus 23 stored bits)."
+  ],
+  "concept": "Hidden bit adds one significant bit.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "Counted only the stored bits."
+   }
+  ],
+  "blocks": [
+   "hidden-bit",
+   "precision-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q28",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A base-16 format stores 6 hex digits of fraction. What is the guaranteed number of significant bits?",
+  "answer": 21,
+  "solution": [
+   "4×6 = 24 stored bits, but the first hex digit may be 1 = 0001₂, wasting up to 3 bits: 24 − 3 = 21."
+  ],
+  "concept": "Base-16 precision: 4d − 3 bits.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "Counted raw bits; the first hex digit can start with up to three 0 bits."
+   }
+  ],
+  "blocks": [
+   "precision-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q29",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Unsigned fixed point with 8 integer and 8 fraction bits: what is the largest value it can hold?",
+  "answer": 255.99609375,
+  "solution": [
+   "All ones: 2⁸ − 2⁻⁸ = 255.99609375."
+  ],
+  "concept": "Fixed-point range [0, 2^i − 2⁻f].",
+  "common_wrong": [
+   {
+    "answer": 256,
+    "why": "That is 2⁸, one step above the all-ones pattern."
+   }
+  ],
+  "blocks": [
+   "fixed-vs-float"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q30",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the same fixed-point format, what is the gap between neighbours?",
+  "answer": 0.00390625,
+  "solution": [
+   "Every gap is 2⁻⁸ = 1/256 ≈ 0.0039."
+  ],
+  "concept": "Fixed point: equal gaps everywhere.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the gap of an 8-integer-0-fraction format."
+   }
+  ],
+  "blocks": [
+   "fixed-vs-float"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q31",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which statement is TRUE about floating point vs fixed point with the same word size?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Floating point holds more distinct numbers"
+   },
+   {
+    "l": "B",
+    "t": "Both hold exactly 2^n patterns"
+   },
+   {
+    "l": "C",
+    "t": "Floating point has equal absolute gaps"
+   },
+   {
+    "l": "D",
+    "t": "Fixed point keeps the same relative error at every size"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Both formats have exactly 2^n bit patterns; floating point spreads them over a wider range with equal relative gaps."
+  ],
+  "concept": "Same count of patterns; different spread.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "2^32 patterns either way; the float just spreads them."
+   }
+  ],
+  "blocks": [
+   "fixed-vs-float",
+   "why-float"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q32",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Decode $0110\\,1000_2$ in the 1+4+3 format (sign 1, exponent 4 bits bias 7, fraction 3 bits hidden).",
+  "answer": 64,
+  "solution": [
+   "s=0, e=1101₂=13, E=13−7=6, f=000 → 1.0 × 2⁶ = 64."
+  ],
+  "concept": "Decode with the stated bias and field order.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Read the exponent as 3 bits instead of 4."
+   }
+  ],
+  "blocks": [
+   "decode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q33",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 1+4+3 format (bias 7, hidden bit), what is the largest value?",
+  "answer": 240,
+  "solution": [
+   "E max = 15−7 = 8; largest = (2 − 2⁻³) × 2⁸ = 15/8 × 256 = 480."
+  ],
+  "concept": "Largest = (2 − 2⁻f) × 2^Emax.",
+  "common_wrong": [
+   {
+    "answer": 496,
+    "why": "Used 2 × 2⁸."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q34",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Smallest positive normal of the 1+4+3 format (bias 7)?",
+  "answer": 0.015625,
+  "solution": [
+   "E min = 0−7 = −7; smallest = 2⁻⁷ = 1/128 = 0.0078125."
+  ],
+  "concept": "Smallest normal = 2^Emin.",
+  "common_wrong": [
+   {
+    "answer": 0.515625,
+    "why": "A plausible slip; see the solution for the exact value."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q35",
+  "type": "NAT",
+  "marks": 2,
+  "text": "ulp at x = 4 in the 1+4+3 format?",
+  "answer": 0.5,
+  "solution": [
+   "4 is in [4,8), E = 2, ulp = 2^(2−3) = 1/2 = 0.5."
+  ],
+  "concept": "ulp = 2^(E−f).",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "Used E = 1."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q36",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A GATE-style format stores the exponent in 2's complement. Why is that a bad idea for comparing floats by their bit patterns?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Negative exponents get the largest patterns"
+   },
+   {
+    "l": "B",
+    "t": "The bias would be negative"
+   },
+   {
+    "l": "C",
+    "t": "2's complement cannot hold zero"
+   },
+   {
+    "l": "D",
+    "t": "It is not a bad idea"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "In 8 bits, −1 is 11111111 and +1 is 00000001, so the pattern of 2⁻¹ is bigger than that of 2¹ — order breaks across the sign change."
+  ],
+  "concept": "Bias fixes the order.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The bias-order theorem needs a monotone code; 2's complement is not monotone across zero."
+   }
+  ],
+  "blocks": [
+   "bias-order",
+   "proof-bias-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q37",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Normalise $100.5$: what is E in hidden-bit form?",
+  "answer": 6,
+  "solution": [
+   "100.5 = 1100100.1₂ = 1.1001001 × 2⁶, E = 6."
+  ],
+  "concept": "Count the shift from the first 1.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Fraction form again."
+   }
+  ],
+  "blocks": [
+   "normalisation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q38",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Encode $6.5$ in the 1+3+4 toy format (bias 3, hidden bit). The byte is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "$0101\\,1010_2$ (0x5A)"
+   },
+   {
+    "l": "B",
+    "t": "$0011\\,1010_2$ (0x3A)"
+   },
+   {
+    "l": "C",
+    "t": "$0101\\,1011_2$ (0x5B)"
+   },
+   {
+    "l": "D",
+    "t": "$1101\\,1010_2$ (0xDA)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "6.5 = 1.101₂ × 2²: s=0, e=2+3=5=101₂, f=1010 → 0 101 1010 = 01011010₍₂₎ = 0x5A."
+  ],
+  "concept": "Encode step by step: sign, normalise, biased exponent, fraction, pack.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Exponent field 011 = 3 was computed without the bias."
+   },
+   {
+    "answer": "D",
+    "why": "Sign bit set for a positive value."
+   }
+  ],
+  "blocks": [
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q39",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the relative gap (gap ÷ value) at x = 8 in the 1+3+4 toy format?",
+  "answer": 0.0625,
+  "solution": [
+   "Gap at 8 is 1/2; relative gap = (1/2)/8 = 1/16 = 2⁻⁴ = 0.0625 — the same as in every binade."
+  ],
+  "concept": "Relative gap is constant: 2⁻f.",
+  "common_wrong": [
+   {
+    "answer": 0.125,
+    "why": "Divided by 4 instead of 8."
+   }
+  ],
+  "blocks": [
+   "ulp-def",
+   "gap-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q40",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many bits of exponent field are needed to cover exponents −20 … 19?",
+  "answer": 6,
+  "solution": [
+   "15.5 / 0.25 = 62."
+  ],
+  "concept": "Field size from the exponent range.",
+  "common_wrong": [
+   {
+    "answer": 124,
+    "why": "Divided by 0.125; the smallest normal is 0.25 (field 000 is reserved)."
+   }
+  ],
+  "blocks": [
+   "bias-range"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q41",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is E for $0.00000110_2$ in hidden-bit form?",
+  "answer": -6,
+  "solution": [
+   "0.00000110₂ = 6/256 = 1.10₂ × 2⁻⁶, so E = −6."
+  ],
+  "concept": "Shift count from the first 1.",
+  "common_wrong": [
+   {
+    "answer": -7,
+    "why": "Counted the zeros before the first 1 as the shift, off by one."
+   }
+  ],
+  "blocks": [
+   "normalisation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q42",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A format with 2 fraction bits (hidden): what is ulp at x = 2?",
+  "answer": 0.5,
+  "solution": [
+   "2 is in [2,4), E = 1, ulp = 2^(1−2) = 1/2. (Field width k does not change ulp inside a binade.)"
+  ],
+  "concept": "ulp = 2^(E−f).",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "Used E = 0."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q43",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which value is NOT exactly representable in a binary floating-point format (any size)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$0.5$"
+   },
+   {
+    "l": "B",
+    "t": "$0.375$"
+   },
+   {
+    "l": "C",
+    "t": "$0.1$"
+   },
+   {
+    "l": "D",
+    "t": "$0.0625$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "0.1 = 1/10 has a factor 5 in the denominator, so its binary expansion repeats: 0.0001100110011…₂. The others are sums of powers of two."
+  ],
+  "concept": "Only fractions with denominator a power of 2 terminate in binary.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "0.375 = 3/8 = 0.011₂, exact."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "trap-truncation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q44",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Encode +0.375 in 1+3+4 bias-3 hidden-bit; what is the exponent field in decimal?",
+  "answer": 1,
+  "solution": [
+   "0.375 = 1.1 × 2⁻²; e = −2 + 3 = 1."
+  ],
+  "concept": "Field = E + bias.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "Added the bias twice."
+   }
+  ],
+  "blocks": [
+   "biased-exponent",
+   "encode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q45",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Decode $1010\\,0000_2$ in the 1+3+4 toy format.",
+  "answer": -0.5,
+  "solution": [
+   "s=1, e=010₂=2, E=−1, f=0000 → −1.0 × 2⁻¹ = −0.5."
+  ],
+  "concept": "Decode fields in order.",
+  "common_wrong": [
+   {
+    "answer": 0.5,
+    "why": "Sign dropped."
+   }
+  ],
+  "blocks": [
+   "decode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q46",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 1+4+3 format (bias 7, hidden), decode $0000\\,0000_2$.",
+  "answer": 0.0078125,
+  "solution": [
+   "s=0, e=0000₂=0, E=0−7=−7, f=000 → 1.0 × 2⁻⁷ = 1/128 = 0.0078125. (This toy reserves nothing, so the all-zero word is an ordinary tiny number.)"
+  ],
+  "concept": "No reserved fields in the toy: decode literally.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "That would be true only if the format reserved the all-zero pattern for zero (like IEEE)."
+   }
+  ],
+  "blocks": [
+   "decode-method"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q47",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The largest significand in a hidden-bit format with $f$ fraction bits is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "$2 - 2^{-f}$"
+   },
+   {
+    "l": "B",
+    "t": "$2$"
+   },
+   {
+    "l": "C",
+    "t": "$1$"
+   },
+   {
+    "l": "D",
+    "t": "$2^f - 1$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "1.11…1₂ (f ones) = 2 − 2⁻f by the geometric sum."
+  ],
+  "concept": "All-ones fraction.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The significand is strictly below 2."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q48",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many exponent values can a 5-bit biased field hold?",
+  "answer": 32,
+  "solution": [
+   "2⁵ = 32 fields, so 32 exponent values."
+  ],
+  "concept": "Field size.",
+  "common_wrong": [
+   {
+    "answer": 31,
+    "why": "Counted one less."
+   }
+  ],
+  "blocks": [
+   "bias-range"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q49",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For the 1+3+4 toy format, largest ÷ smallest normal = ?",
+  "answer": 62,
+  "solution": [
+   "15.5 / 0.125 = 124."
+  ],
+  "concept": "Range ratio.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "Used 16 instead of 15.5 for the largest."
+   }
+  ],
+  "blocks": [
+   "range-formulas"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q50",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are normalised in the hidden-bit convention (1 ≤ M < 2)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$1.0101_2$"
+   },
+   {
+    "l": "B",
+    "t": "$0.1101_2$"
+   },
+   {
+    "l": "C",
+    "t": "$1.0000_2$"
+   },
+   {
+    "l": "D",
+    "t": "$10.01_2$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Hidden-bit form needs the first bit before the point to be 1 and the point right after it: A (1.0101) and C (1.0000) qualify; B is fraction form, D has two bits before the point."
+  ],
+  "concept": "Normalised = exactly one non-zero digit before the point, and it is 1.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "B is the fraction convention, not hidden-bit."
+   }
+  ],
+  "blocks": [
+   "normalisation",
+   "hidden-bit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q51",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Normalise $255.5$ in hidden-bit form: what is E?",
+  "answer": 7,
+  "solution": [
+   "255.5 = 11111111.1₂ = 1.11111111 × 2⁷, E = 7."
+  ],
+  "concept": "Shift count.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Off by one."
+   }
+  ],
+  "blocks": [
+   "normalisation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q52",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Excess-128 (8-bit field): the field for E = −1 is (decimal):",
+  "answer": 127,
+  "solution": [
+   "e = E + 128 = 127."
+  ],
+  "concept": "Field = E + B.",
+  "common_wrong": [
+   {
+    "answer": 129,
+    "why": "Added instead of subtracted."
+   }
+  ],
+  "blocks": [
+   "biased-exponent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q53",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In base 16 with fraction form, what is the smallest normalised M?",
+  "answer": 0.0625,
+  "solution": [
+   "First hex digit at least 1: M ≥ 0.1₁₆ = 1/16."
+  ],
+  "concept": "Base-16 normalisation range.",
+  "common_wrong": [
+   {
+    "answer": 0.5,
+    "why": "That is the base-2 rule."
+   }
+  ],
+  "blocks": [
+   "normalisation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q54",
+  "type": "NAT",
+  "marks": 2,
+  "text": "ulp at x = 1/4 in the 1+3+4 toy format?",
+  "answer": 0.015625,
+  "solution": [
+   "1/4 is the smallest normal: binade [1/4, 1/2), E = −2, ulp = 2^(−2−4) = 1/64 = 0.015625."
+  ],
+  "concept": "ulp = 2^(E−f).",
+  "common_wrong": [
+   {
+    "answer": 0.0078125,
+    "why": "Used E = −3 (the binade below)."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q55",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many values in [2, 4) in the 1+3+4 toy format?",
+  "answer": 16,
+  "solution": [
+   "E = 1 fixed; 2⁴ fraction patterns = 16."
+  ],
+  "concept": "One binade = 2^f values.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "Counted both binades."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q56",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A format reserves the all-zero exponent field for zero/denormals. With a 3-bit field and bias 3, the usable normal exponents are:",
+  "options": [
+   {
+    "l": "A",
+    "t": "−3 … +4"
+   },
+   {
+    "l": "B",
+    "t": "−2 … +3"
+   },
+   {
+    "l": "C",
+    "t": "−3 … +3"
+   },
+   {
+    "l": "D",
+    "t": "−2 … +4"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Fields 000 and 111 are reserved, so e runs 001…110, E = e − 3 runs −2 … +3."
+  ],
+  "concept": "Reserved end fields.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Forgot to reserve the top field 111."
+   }
+  ],
+  "blocks": [
+   "bias-range",
+   "biased-exponent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q57",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Encode −0.375 in the 1+4+3 format (bias 7, hidden). The exponent field (decimal) is:",
+  "answer": 5,
+  "solution": [
+   "−0.375 = −1.1 × 2⁻²; e = −2 + 7 = 5."
+  ],
+  "concept": "Field = E + bias.",
+  "common_wrong": [
+   {
+    "answer": -2,
+    "why": "Stored E raw."
+   }
+  ],
+  "blocks": [
+   "encode-method",
+   "biased-exponent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q58",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the 1+4+3 format (bias 7), what is the gap at x = 64?",
+  "answer": 8,
+  "solution": [
+   "64 is in [64,128), E = 6, ulp = 2^(6−3) = 8."
+  ],
+  "concept": "ulp = 2^(E−f).",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Used E = 5."
+   }
+  ],
+  "blocks": [
+   "ulp-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q59",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A hidden-bit format with f = 9 stored bits has how many significant bits?",
+  "answer": 10,
+  "solution": [
+   "p = f + 1 = 10."
+  ],
+  "concept": "Hidden bit adds one.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "Forgot the hidden bit."
+   }
+  ],
+  "blocks": [
+   "precision-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-01-05-q60",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about ulp are true for a binary floating-point format with f fraction bits?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ulp doubles when the exponent rises by 1"
+   },
+   {
+    "l": "B",
+    "t": "ulp is the same for all values in one binade"
+   },
+   {
+    "l": "C",
+    "t": "the relative gap ulp/x is constant across binades"
+   },
+   {
+    "l": "D",
+    "t": "ulp is largest at the smallest values"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "In binade [2^E, 2^(E+1)) ulp = 2^(E−f) is constant (B), doubles with E (A), and ulp/x = 2⁻f everywhere (C). D is backwards."
+  ],
+  "concept": "ulp behaviour across binades.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "D is false: the gap is smallest near zero."
+   }
+  ],
+  "blocks": [
+   "ulp-def",
+   "gap-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-dl-01-06-q01",
   "type": "NAT",
   "marks": 1,
