@@ -57,7 +57,7 @@ faulted) and **page replacement** on top of the page table defined here.
 | Pattern 3 | PTE bit budget: frame number vs valid/dirty/protection/spare bits: 1999, 2004, 2015-2 |
 | Pattern 4 | True/false or MSQ on what paging does (fragmentation, overhead, MMU duties): 1995, 1997, 2009, 2021, 2024-2 |
 | What examiners test | offset bits = log2(page size); entries = 2^(VA bits - offset bits); table = entries x PTE size; PA = frame x page size + offset; the page number is the index, the frame number is stored |
-| Animated walkthroughs | os-mem-split, os-mem-translate, os-mem-mmu-flow, os-mem-traps, os-mem-pte, os-mem-pt-size, os-mem-frames-frag, os-mem-shared, os-mem-ptbr, os-mem-emat, plus one os-mem-pyq-* scene per numeric PYQ |
+| Animated walkthroughs | os-mem-split, os-mem-translate, os-mem-mmu-flow, os-mem-traps, os-mem-pte, os-mem-pt-size, os-mem-frames-frag, os-mem-shared, os-mem-ptbr, os-mem-paging-emat, plus one os-mem-pyq-* scene per numeric PYQ |
 :::
 
 ## Logical and physical address spaces
@@ -854,7 +854,7 @@ A **TLB** (translation lookaside buffer, next lesson) is a small hardware cache 
 that removes the extra access on a hit.
 :::
 
-:::viz{#emat-viz spec="os-mem-emat" mode="animate" depth="standard"}
+:::viz{#emat-viz spec="os-mem-paging-emat" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-emat level="medium" title="EMAT with the page table in memory" depth="standard"}
@@ -963,7 +963,7 @@ and "Page-table size"; watch the walkthrough.
 segment's table, not the whole space, and find the minimum page size that fits one page. Revise
 "Page-table size"; watch the walkthrough.
 
-:::viz{#pyq-1999a-viz spec="os-mem-pyq-1999a" mode="animate" depth="standard"}
+:::viz{#pyq-1999a-viz spec="os-mem-paging-pyq-1999a" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1999-b-67-a" tests="pt-size" depth="standard"}
@@ -972,7 +972,7 @@ segment's table, not the whole space, and find the minimum page size that fits o
 **GATE 1999-67(c) (2 marks, DESC).** Tests Pattern 3: frame bits minus the five flag bits leaves the
 spare bits in a 16-bit PTE. Revise "What a page-table entry holds"; watch the walkthrough.
 
-:::viz{#pyq-1999c-viz spec="os-mem-pyq-1999c" mode="animate" depth="standard"}
+:::viz{#pyq-1999c-viz spec="os-mem-paging-pyq-1999c" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1999-b-67-c" tests="pte-contents" depth="standard"}

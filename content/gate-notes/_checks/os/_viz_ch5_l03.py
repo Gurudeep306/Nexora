@@ -891,7 +891,7 @@ SCENES = {
     "os-mem-frames-frag": frames_frag,
     "os-mem-shared": shared_pages,
     "os-mem-ptbr": ptbr_switch,
-    "os-mem-emat": emat_scene,
+    "os-mem-paging-emat": emat_scene,
     "os-mem-pyq-2024": pyq_2024,
     "os-mem-pyq-2025": pyq_2025,
     "os-mem-pyq-2015": pyq_2015,
@@ -899,8 +899,8 @@ SCENES = {
     "os-mem-pyq-2001": pyq_2001,
     "os-mem-pyq-2003": pyq_2003,
     "os-mem-pyq-2015b": pyq_2015b,
-    "os-mem-pyq-1999a": pyq_1999a,
-    "os-mem-pyq-1999c": pyq_1999c,
+    "os-mem-paging-pyq-1999a": pyq_1999a,
+    "os-mem-paging-pyq-1999c": pyq_1999c,
     "os-mem-pyq-2004": pyq_2004,
 }
 
