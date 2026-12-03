@@ -1061,7 +1061,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-05-05-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A single-level page table has $2^{v-o}$ entries of $e$ bytes: $2^{v-o}\cdot e$ bytes, contiguous, per
   process, sized by the **virtual** space (32-bit/4 KB/4 B already means 4 MB).
 - A **k-level page table** splits the page number into $k$ fields; each table is one page and holds

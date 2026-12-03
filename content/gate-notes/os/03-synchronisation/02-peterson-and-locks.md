@@ -963,7 +963,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-03-02-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A correct critical-section solution needs **mutual exclusion**, **progress** and **bounded waiting**.
   GATE lock-code questions are answered by finding the breaking interleaving for each requirement.
 - **Lock 1 (strict alternation)**: ME yes, progress no. **Lock 2 (flags only)**: ME yes, deadlock

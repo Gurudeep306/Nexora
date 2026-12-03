@@ -1299,7 +1299,9 @@ Our own questions in GATE formats.
 :::
 
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **real-time** system must meet **deadlines**. **Hard**: a miss is a failure, so deadlines are
   guaranteed in advance. **Soft**: real-time work is only preferred.
 - **Event latency** = interrupt latency + ISR + dispatch latency (conflict phase + dispatch phase). A

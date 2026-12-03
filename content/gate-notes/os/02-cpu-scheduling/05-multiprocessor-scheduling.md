@@ -1277,7 +1277,9 @@ Our own questions in GATE formats, from definitions to multi-CPU schedules.
 :::practice{id="nx-os-02-05-q15" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **AMP**: one master CPU runs the kernel and schedules for all (a bottleneck). **SMP**: every CPU
   schedules itself; all modern systems.
 - **One shared ready queue**: never idles a CPU while work waits, but its lock and poor cache affinity

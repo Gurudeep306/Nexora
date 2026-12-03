@@ -735,7 +735,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-06-03-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **Locality of reference**: references cluster in a small set of pages over a short window — likely, never
   guaranteed. It is what makes demand paging work.
 - **Working set** $W(t, \\Delta)$ = distinct pages among the last $\\Delta$ references. GATE's rule: a reference at

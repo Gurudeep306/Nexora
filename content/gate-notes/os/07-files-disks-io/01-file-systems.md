@@ -930,7 +930,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-07-01-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **file** is named bytes; its **attributes** (name, identifier, type, location, size, protection,
   timestamps, owner) live in its **FCB** — the inode on disk, an in-memory copy while open.
 - Operations: create, write, read, reposition (seek), delete (unlink), truncate, open/close. I/O

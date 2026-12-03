@@ -1012,7 +1012,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-02-03-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **Round robin** is FCFS with a timer: the front process runs for at most one **quantum** $q$; if it is
   not done it goes to the **tail**. A process that finishes early leaves at once; unused quantum is lost.
 - **Same-instant rule:** if a process arrives (or returns from I/O) exactly when a quantum expires, GATE's

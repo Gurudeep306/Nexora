@@ -947,7 +947,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-02-01-q10" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - Processes alternate **CPU bursts** and **I/O bursts**; multiprogramming fills one process's I/O time
   with another's computing. Most bursts are short; I/O-bound processes have many short bursts.
 - The **scheduler** picks the next process from the ready queue (the policy); the **dispatcher** performs

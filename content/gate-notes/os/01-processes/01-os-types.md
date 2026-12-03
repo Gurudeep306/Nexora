@@ -623,18 +623,6 @@ Power on → POST → bootloader → kernel → init → login prompt. If the bo
 :::
 ::::
 
-## Summary
-
-:::summary{#wrap-up title="Summary" depth="quick"}
-- An **operating system** sits between programs and hardware as **resource manager** (allocates CPU, memory, devices) and **extended machine** (files, processes, sockets hide the hardware). Abstractions map: thread→CPU, virtual address space→memory, file system→disk, signal→interrupt.
-- **Batch**: jobs run one at a time; the **resident monitor / loader** must always be in memory; goal is throughput.
-- **Spooling**: slow-device I/O is buffered on disk so the CPU never blocks on it — the line printer is the classic spooled device, not a terminal or the swap area.
-- **Multiprogramming**: several jobs in memory; when one blocks for I/O another runs immediately — features (a)+(b) of GATE 2002. CPU utilisation model: $U(n) = 1 - p^n$.
-- **Time sharing**: many interactive users get small slices via timer interrupts; worst first reply $(n-1)q$. **Multiprocessing**: several CPUs in one box, sub-linear speedup. **Distributed**: many computers cooperating by messages. **Real-time**: deadlines are hard constraints; rate-monotonic bound $n(2^{1/n}-1)$. **Embedded**: one fixed loop that must meet its period. **Mobile**: full OS optimised for battery life.
-- **Interrupt**: device raises a line → CPU finishes the instruction, saves PC/status, enters kernel mode, vectors to the ISR, then resumes (or the OS schedules another process). Devices, timer, power failure and traps interrupt a process; the scheduler process does not.
-- **Boot**: power on → ROM firmware/POST → bootloader → kernel → init (PID 1) → login.
-:::
-
 ## Practice
 
 Our own questions in GATE formats: warm-ups first, then exam-level questions.
@@ -679,4 +667,16 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::
 
 :::practice{id="nx-os-01-01-q14" depth="standard"}
+:::
+
+## Summary
+
+:::summary{#wrap-up title="Summary" depth="quick"}
+- An **operating system** sits between programs and hardware as **resource manager** (allocates CPU, memory, devices) and **extended machine** (files, processes, sockets hide the hardware). Abstractions map: thread→CPU, virtual address space→memory, file system→disk, signal→interrupt.
+- **Batch**: jobs run one at a time; the **resident monitor / loader** must always be in memory; goal is throughput.
+- **Spooling**: slow-device I/O is buffered on disk so the CPU never blocks on it — the line printer is the classic spooled device, not a terminal or the swap area.
+- **Multiprogramming**: several jobs in memory; when one blocks for I/O another runs immediately — features (a)+(b) of GATE 2002. CPU utilisation model: $U(n) = 1 - p^n$.
+- **Time sharing**: many interactive users get small slices via timer interrupts; worst first reply $(n-1)q$. **Multiprocessing**: several CPUs in one box, sub-linear speedup. **Distributed**: many computers cooperating by messages. **Real-time**: deadlines are hard constraints; rate-monotonic bound $n(2^{1/n}-1)$. **Embedded**: one fixed loop that must meet its period. **Mobile**: full OS optimised for battery life.
+- **Interrupt**: device raises a line → CPU finishes the instruction, saves PC/status, enters kernel mode, vectors to the ISR, then resumes (or the OS schedules another process). Devices, timer, power failure and traps interrupt a process; the scheduler process does not.
+- **Boot**: power on → ROM firmware/POST → bootloader → kernel → init (PID 1) → login.
 :::

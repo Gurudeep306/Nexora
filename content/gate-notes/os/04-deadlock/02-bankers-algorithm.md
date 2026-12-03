@@ -682,7 +682,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-04-02-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - The Banker's state keeps **Allocation**, **Max**, **Available** (= total − Σ allocation); **Need = Max − Allocation** is derived, never stored.
 - A **safe sequence** lets every process finish in order (each Need fits in Work = Available + allocations released so far). A state with one is **safe**; otherwise **unsafe**. Safe ⇒ deadlock impossible; unsafe ⇏ deadlocked.
 - **Safety algorithm:** Work = Available; repeatedly pick an unfinished process with Need ≤ Work, add its Allocation to Work. All finish ⇒ safe.

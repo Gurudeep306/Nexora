@@ -905,7 +905,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-07-02-q16" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A file occupies $\lceil S/B \rceil$ blocks of size $B$. **Allocation** decides which blocks and where
   the list is recorded (FCB/inode). Internal fragmentation lives inside a file's blocks; external
   fragmentation is scattered free space that only contiguous allocation suffers.
