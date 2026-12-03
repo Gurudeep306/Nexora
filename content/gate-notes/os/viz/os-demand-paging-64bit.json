@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "title": "The 64-bit case: a flat page table would be exabytes",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A 64-bit address space with 4 KB pages has 2^52 pages. Even at 8 bytes per entry, one flat page table per process would need 2^55 bytes — more than all storage on Earth. This is why real systems page the page table and demand-load it.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "64-bit VA, 4 KB pages (32 | 32 bits)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "x": 20,
+   "y": 58,
+   "bits": "00000000000000000000000000000000",
+   "cell": 18.75,
+   "narrow": {
+    "x": 10,
+    "cell": 10
+   }
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "x": 20,
+   "y": 96,
+   "bits": "00000000000000000000111111111111",
+   "cell": 18.75,
+   "narrow": {
+    "x": 10,
+    "cell": 10
+   }
+  },
+  {
+   "id": "lab",
+   "type": "text",
+   "x": 20,
+   "y": 140,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 180,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "32-bit",
+     "value": 0.0078125,
+     "tone": "success"
+    },
+    {
+     "label": "48-bit",
+     "value": 512.0,
+     "tone": "warning"
+    },
+    {
+     "label": "64-bit",
+     "value": 33554432.0,
+     "tone": "danger"
+    }
+   ],
+   "max": 33554432.0,
+   "unit": " GB",
+   "label": "size of ONE flat page table (8 B entries)",
+   "narrow": {
+    "x": 10,
+    "y": 190,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 370,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 380,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Why the 64-bit case matters: GATE asks what limits a virtual address space. Answer: the address lines / MAR (the CPU's VA width) and the swap space on disk — NOT the RAM size. A 64-bit CPU can address 2^64 bytes even with 16 GB of RAM, because most pages live on disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA space limited by MAR + swap space, not by RAM"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4 KB = 2^12, so the low 12 bits (shown as 1s) are the offset; the high 52 bits of a 64-bit address are the VPN — 2^52 possible pages per process.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "below": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ]
+     }
+    },
+    {
+     "id": "lab",
+     "set": {
+      "text": "offset = low 12 b;  VPN = high 52 b = 2^52 pages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "32-bit space: 2^20 entries x 8 B = 8388608 B = 8 MB per process — big but survivable (and GATE's page-table-size questions live here).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "32-bit: 2^20 entries = 8 MB flat table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "48-bit space (what x86-64 actually uses): 2^36 entries x 8 B = 549755813888 = 512 GB per process. No machine has that much RAM — a flat table is impossible.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit",
+        "value": 0.0078125,
+        "tone": "success"
+       },
+       {
+        "label": "48-bit",
+        "value": 512.0,
+        "tone": "warning"
+       },
+       {
+        "label": "64-bit",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "48-bit: 2^36 entries = 549755813888 B = 512 GB — impossible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Full 64-bit: 2^52 entries x 8 B = 2^55 B = 32 PB (petabytes) for ONE process's table. The address space is limited by the MAR/address lines and by swap space on disk — not by RAM — but the table must be sparse and demand-paged.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit",
+        "value": 0.0078125,
+        "tone": "success"
+       },
+       {
+        "label": "48-bit",
+        "value": 512.0,
+        "tone": "warning"
+       },
+       {
+        "label": "64-bit",
+        "value": 33554432.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "64-bit: 2^52 entries x 8 B = 2^55 B = 32 PB — table must be sparse + demand-paged",
+      "weight": "bold",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: the PHYSICAL address space is limited by the RAM installed (e.g. 48-bit physical = 256 TB of RAM addressable). The VIRTUAL space is limited by the CPU's address lines and swap space. Virtual is always the larger of the two — that gap is exactly what demand paging bridges.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "physical space ~ RAM; virtual space ~ address lines + swap; VM bridges the gap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap space sizing: to back a 2^64 B VA space you would need 2^64 - RAM bytes of disk in the worst case — in practice the swap area is sized to hold the resident-set excess (VA - RAM). The address space must be larger than physical memory and smaller than the secondary storage — GATE 1995's ordering.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA space > RAM and < disk (swap); swap backs the difference"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So virtual memory is not optional on 64-bit machines: the OS keeps only the used parts of the page table (multilevel/sparse), and demand paging loads page-table pages themselves only when a region is touched. The VA space is limited by the address bus (MAR) and the swap space on disk, never by RAM.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "sparse, demand-paged page tables make 64-bit practical",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

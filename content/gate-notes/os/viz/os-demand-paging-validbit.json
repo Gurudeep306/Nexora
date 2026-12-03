@@ -1,0 +1,604 @@
+{
+ "version": 1,
+ "title": "The valid/invalid bit: one bit decides hit or page fault",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "A page table with 8 entries; pages 0, 1, 3 and 5 are in memory (V=1), the rest are not (V=0). Six references arrive; watch the V bit decide each one. D is the dirty bit.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "page table (lives in memory)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 58,
+   "cellW": 120,
+   "cellH": 24,
+   "rows": [
+    [
+     "VPN",
+     "V",
+     "D",
+     "frame",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "ref",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 320,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 380,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each PTE has: V (valid — is the page in a frame?), D (dirty — was it written?), protection bits, and the frame number (meaningful only when V=1). Pages 0,1,3,5 are resident; 2,4,6,7 are not.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        ""
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        ""
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "-",
+        ""
+       ],
+       [
+        "3",
+        "1",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "4",
+        "0",
+        "0",
+        "-",
+        ""
+       ],
+       [
+        "5",
+        "1",
+        "0",
+        "8",
+        ""
+       ],
+       [
+        "6",
+        "0",
+        "0",
+        "-",
+        ""
+       ],
+       [
+        "7",
+        "0",
+        "0",
+        "-",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "V=1 for pages 0,1,3,5; D=1 only for page 3 (written)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The valid bit is set by the page-fault handler when a page is loaded, and cleared when the page is evicted. A reference to a V=0 page traps — the hardware never touches disk itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "handler sets V=1 on load, V=0 on eviction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 0: the MMU reads its PTE — valid bit 1, frame 3. Translation proceeds at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 0   ->   hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 0: valid=1, frame 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 1: the MMU reads its PTE — valid bit 1, frame 5. Translation proceeds at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 1   ->   hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 1: valid=1, frame 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 2: the MMU reads its PTE — valid bit 0 — the page is NOT in memory. The MMU raises a page-fault trap; the OS handler will load the page and set valid = 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        "hit"
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "-",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 2   ->   FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 2: valid=0 -> trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 3: the MMU reads its PTE — valid bit 1, frame 1. Translation proceeds at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        "hit"
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "-",
+        "FAULT"
+       ],
+       [
+        "3",
+        "1",
+        "1",
+        "1",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 3   ->   hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 3: valid=1, frame 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 5: the MMU reads its PTE — valid bit 1, frame 8. Translation proceeds at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        "hit"
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "-",
+        "FAULT"
+       ],
+       [
+        "3",
+        "1",
+        "1",
+        "1",
+        "hit"
+       ],
+       [
+        "5",
+        "1",
+        "0",
+        "8",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 5   ->   hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 5: valid=1, frame 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to VPN 4: the MMU reads its PTE — valid bit 0 — the page is NOT in memory. The MMU raises a page-fault trap; the OS handler will load the page and set valid = 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "VPN",
+        "V",
+        "D",
+        "frame",
+        "result"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "3",
+        "hit"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "5",
+        "hit"
+       ],
+       [
+        "2",
+        "0",
+        "0",
+        "-",
+        "FAULT"
+       ],
+       [
+        "3",
+        "1",
+        "1",
+        "1",
+        "hit"
+       ],
+       [
+        "5",
+        "1",
+        "0",
+        "8",
+        "hit"
+       ],
+       [
+        "4",
+        "0",
+        "0",
+        "-",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ref",
+     "set": {
+      "text": "incoming VPN = 4   ->   FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 4: valid=0 -> trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Of the 6 references, 4 hit and 2 fault. The valid bit is the whole difference between a nanosecond access and a millisecond detour — demand paging sets it only for pages actually in frames.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4 hits, 2 faults — the V bit decides",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

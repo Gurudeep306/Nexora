@@ -1,0 +1,246 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough: GATE 1998 — i + j/k",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "An instruction takes i = 2 µs; a page fault takes an ADDITIONAL j = 10000 µs (= 10 ms); on average one fault occurs every k = 100 instructions. Effective instruction time = ?",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "GATE 1998: effective instruction time with faults",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 58,
+   "cellW": 300,
+   "cellH": 24,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "instruction time i",
+     "2 µs"
+    ],
+    [
+     "fault adds j",
+     "10000 µs = 10 ms"
+    ],
+    [
+     "1 fault per k instr",
+     "k = 100"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 190,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "i only",
+     "value": 2,
+     "tone": "success"
+    },
+    {
+     "label": "j/k",
+     "value": 100.0,
+     "tone": "warning"
+    },
+    {
+     "label": "i + j/k",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 10000,
+   "unit": " µs",
+   "label": "effective time per instruction",
+   "narrow": {
+    "x": 10,
+    "y": 200,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 360,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 380,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question's words carefully: 'an instruction takes i microseconds and a page fault takes an ADDITIONAL j microseconds' — the fault cost is on top of the instruction, and 'on average a page fault occurs every k instructions' gives the rate 1/k.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "i per instruction; fault adds j; rate 1/k per instruction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Concrete view over 100 instructions: they cost 2 µs each = 200 µs total, and ONE of them also pays a fault of 10000 µs. Average per instruction = (200 + 10000) / 100 = 2 + 10000/100 = 102 µs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "over 100 instr: (200+10000)/100 = 102 µs each"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every instruction pays its own 2 µs. Additionally, faults occur at rate 1/k = 0.01 per instruction, each costing 10000 µs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "base 2 µs + fault rate 0.01 x 10000 µs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Expected fault cost per instruction = j/k = 10000/100 = 100 µs — a fault every 100 instructions adds 100 µs to EACH instruction on average, not 10000 µs to one in every 100.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "i only",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "j/k",
+        "value": 100.0,
+        "tone": "warning"
+       },
+       {
+        "label": "i + j/k",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "j/k = 10000/100 = 100 µs per instruction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Unit check: i = 2 µs, j = 10000 µs = 10 ms = 10^4 µs, k = 100. j/k = 10000/100 = 100 µs. Mixing ms into the µs sum is the trap here — 10 ms is 10,000 µs, not 10 µs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "j = 10 ms = 10^4 µs; keep µs throughout"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the wrong options fail: i + j*k would charge EVERY instruction a full fault ({fmt(i + j*k)} µs — absurd); (i+j)/k divides the instruction time too ({fmt((i+j)/k)} µs); (i+j)*k multiplies everything. Only i + j/k puts the single fault's cost j shared over k instructions.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "i+j*k=1000002, (i+j)/k=100, (i+j)*k=1000200 — all wrong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General formula to remember: effective time = base + rate x cost-of-event. The same shape gives EMAT = (1-p) t_m + p t_f for accesses — one weighted average, two contexts.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "base + rate x event-cost: i + (1/k) j here; (1-p) t_m + p t_f for accesses"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Effective instruction time = i + j/k = 2 + 100 = 102 µs. Answer: i + j/k (option A). Wrong options multiply (i+j)*k or divide everything by k — the fault cost is shared across all k instructions.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "i only",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "j/k",
+        "value": 100.0,
+        "tone": "warning"
+       },
+       {
+        "label": "i + j/k",
+        "value": 102.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i + j/k = 102 µs — option A",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "title": "Servicing a page fault: the handler line by line",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "When the MMU traps on valid = 0, the OS runs its page-fault handler. Follow the eight steps; the highlighted line is the one executing.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "OS page-fault handler (runs in kernel mode)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 58,
+   "w": 600,
+   "lineH": 24,
+   "lines": [
+    "page_fault_handler(vpn):",
+    "  save process state",
+    "  if !legal(vpn): kill()",
+    "  frame = free or victim()",
+    "  if victim dirty: write back",
+    "  read page from disk  # SLOW",
+    "  pt[vpn] = {valid:1, frame}",
+    "  restore; retry instruction"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 330,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 400,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Step 1 of 8: trap to the OS (hardware raises the page-fault interrupt).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 1: page_fault_handler(vpn):"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trap to the OS (hardware raises the page-fault interrupt)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2 of 8: save the state of the interrupted process (registers, PC).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 2:   save process state"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "save the state of the interrupted process (registers, PC)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3 of 8: check the page table: the access is legal but the page is not in memory.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 3:   if !legal(vpn): kill()"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "check the page table: the access is legal but the page is not in memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4 of 8: find a free frame, or choose a victim frame and write it back if dirty.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 4:   frame = free or victim()"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "find a free frame, or choose a victim frame and write it back if dirty"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 5 of 8: schedule the disk read: bring the missing page into the frame.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 5:   if victim dirty: write back"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "schedule the disk read: bring the missing page into the frame"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 6 of 8: wait for the disk I/O (the process is blocked; the CPU runs others).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 6:   read page from disk  # SLOW"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wait for the disk I/O (the process is blocked; the CPU runs others)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 7 of 8: update the page table: set valid = 1, store the frame number.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 7:   pt[vpn] = {valid:1, frame}"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "update the page table: set valid = 1, store the frame number"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 8 of 8: restore the process state and retry the faulting instruction.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "line 8:   restore; retry instruction"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "restore the process state and retry the faulting instruction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the retry, the same instruction runs again and this time finds valid = 1: the access completes. Total cost: one trap + one disk read (typically 1–10 ms) versus ~100 ns for a normal access — about 10,000 to 100,000 times slower, which is why fault rates must stay tiny.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fault ~ms vs normal access ~100 ns: keep faults rare",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

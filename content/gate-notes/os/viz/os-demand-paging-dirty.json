@@ -1,0 +1,1025 @@
+{
+ "version": 1,
+ "title": "The dirty bit: evicting a written page costs an extra write",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Eight references (some writes) through 3 frames. Writes set the dirty bit; evicting a dirty page forces a write-back to disk before the new page can be read.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "3 frames; evicting a DIRTY page costs a write",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 58,
+   "cellW": 150,
+   "cellH": 22,
+   "rows": [
+    [
+     "ref",
+     "write?",
+     "event",
+     "write-back?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "fr",
+   "type": "text",
+   "x": 20,
+   "y": 380,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 420,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 430,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Reference to page 7: it faults; a victim is evicted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 7: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 2: it faults; a victim is evicted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 2: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 7 (a WRITE): it hits; the dirty bit is set because this was a write.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 7: HIT (write set dirty)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 3: it faults; a victim is evicted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 3: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 2 (a WRITE): it hits; the dirty bit is set because this was a write.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 2: HIT (write set dirty)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 9: it faults; a victim is evicted and written back to disk first because it is dirty (extra I/O).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 9: FAULT + write-back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 7: it faults; a victim is evicted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 7: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference to page 3 (a WRITE): it hits; the dirty bit is set because this was a write.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "ref",
+        "write?",
+        "event",
+        "write-back?"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "7",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "3",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "2",
+        "yes",
+        "HIT",
+        "-"
+       ],
+       [
+        "9",
+        "no",
+        "FAULT",
+        "yes"
+       ],
+       [
+        "7",
+        "no",
+        "FAULT",
+        "-"
+       ],
+       [
+        "3",
+        "yes",
+        "HIT",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "frames: [7(c) 2(D) 3(D)]  (D=dirty, c=clean)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 3: HIT (write set dirty)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Result: 5 faults, of which 1 evicted a dirty page and paid a write-back first. The dirty bit exists so clean pages can be evicted for free — only modified pages cost the extra disk write (GATE: 'helps avoid unnecessary writes on a paging device').",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "5 faults, 1 with write-back — dirty bit saves the clean evictions",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

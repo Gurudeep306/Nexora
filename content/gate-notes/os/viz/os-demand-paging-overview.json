@@ -1,0 +1,489 @@
+{
+ "version": 1,
+ "title": "Demand paging: the whole path of one reference",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "One virtual address travels CPU -> MMU -> page table. If the entry's valid bit is 1, the frame number gives the physical address in one memory access. If it is 0, a page-fault trap starts the OS handler, which reads the page from disk, sets valid, and retries.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 56,
+   "w": 118,
+   "h": 40,
+   "label": "CPU: issues VA",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 50,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "mmu",
+   "type": "box",
+   "x": 170,
+   "y": 56,
+   "w": 118,
+   "h": 40,
+   "label": "MMU: VPN + off",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 50,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "pt",
+   "type": "box",
+   "x": 320,
+   "y": 56,
+   "w": 118,
+   "h": 40,
+   "label": "page table (mem)",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 118,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 470,
+   "y": 56,
+   "w": 118,
+   "h": 40,
+   "label": "main memory",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 118,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "pa",
+   "type": "box",
+   "x": 470,
+   "y": 150,
+   "w": 118,
+   "h": 40,
+   "label": "physical addr",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 186,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "os",
+   "type": "box",
+   "x": 320,
+   "y": 150,
+   "w": 118,
+   "h": 40,
+   "label": "OS fault handler",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 186,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "disk",
+   "type": "box",
+   "x": 170,
+   "y": 150,
+   "w": 118,
+   "h": 40,
+   "label": "disk (swap space)",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 95,
+    "y": 254,
+    "w": 150,
+    "h": 38,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "mmu"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "mmu",
+   "to": "pt",
+   "label": "VPN"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "pt",
+   "to": "mem",
+   "label": "valid=1: frame",
+   "tone": "muted"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "mem",
+   "to": "pa",
+   "tone": "muted"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "pt",
+   "to": "os",
+   "label": "V=0: trap",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "os",
+   "to": "disk",
+   "label": "read page",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "a7",
+   "type": "arrow",
+   "from": "disk",
+   "to": "mem",
+   "tone": "muted",
+   "dashed": true,
+   "curve": -0.25
+  },
+  {
+   "id": "a8",
+   "type": "arrow",
+   "from": "os",
+   "to": "pt",
+   "tone": "muted",
+   "dashed": true,
+   "curve": 0.3
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 340,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU issues a virtual address. The MMU splits it into VPN and offset (the offset is never translated). Every reference goes through the page table, which lives in main memory.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "mmu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First reference: VPN 5. The page-table entry for VPN 5 has valid = 1 and frame 12. The physical address is frame 12 + the same offset — one memory access, no disk.",
+   "patches": [
+    {
+     "id": "pt",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "label": "PA f12+off",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 5: valid -> frame 12, one access"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second reference: VPN 9. Its PTE has valid = 0 — the page is not in memory. The MMU raises a page-fault trap (red): the hardware cannot fix this, the OS must.",
+   "patches": [
+    {
+     "id": "pt",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "danger",
+      "dashed": false
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 9: valid=0 -> page-fault trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The OS handler checks that the access is legal (VPN 9 is inside the process's address space), finds a free frame — say frame 7 — and starts a disk read of page 9 from swap space.",
+   "patches": [
+    {
+     "id": "a6",
+     "set": {
+      "tone": "warning",
+      "dashed": false
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "handler: legal access, free frame 7, disk read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The disk I/O is slow (milliseconds). The process is blocked meanwhile and the CPU switches to another process — this is why paging does not freeze the machine.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "process blocked; CPU runs another process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The page arrives from disk into frame 7 (green). The handler updates the PTE: valid = 1, frame = 7, and marks the reference bit.",
+   "patches": [
+    {
+     "id": "a7",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a8",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "pt",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "PTE 9: valid, f7"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 9 loaded into frame 7; PTE updated"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The handler restores the process state and RETRIES the same instruction. This time VPN 9 is valid: frame 7 + offset, one memory access, done.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "label": "PA f7+off",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "OS fault handler"
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "a7",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "a8",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "retry: VPN 9 now hits in frame 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The whole detour — trap, handler, disk read, retry — is ONE page fault. It costs milliseconds; a normal access costs nanoseconds. Demand paging works because faults are rare (locality) and the CPU is not idle while the disk works.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 fault = ms; 1 normal access = ns; locality keeps faults rare",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

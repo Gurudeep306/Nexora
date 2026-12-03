@@ -1,0 +1,272 @@
+{
+ "version": 1,
+ "title": "Swap space: where the missing pages live",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Swap space is a region of the DISK reserved for paging (it holds process pages, not files). Servicing one fault: trap, evict victim (write it out if dirty), read the missing page in, update the PTE, retry — about 10 ms here, all of it disk I/O.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 130,
+   "h": 44,
+   "label": "main memory",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "disk",
+   "type": "box",
+   "x": 190,
+   "y": 150,
+   "w": 130,
+   "h": 44,
+   "label": "disk: swap space",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 130
+   }
+  },
+  {
+   "id": "out",
+   "type": "arrow",
+   "from": "mem",
+   "to": "disk",
+   "label": "page out",
+   "tone": "warning"
+  },
+  {
+   "id": "inn",
+   "type": "arrow",
+   "from": "disk",
+   "to": "mem",
+   "label": "page in",
+   "tone": "success"
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 240,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 10.0,
+   "bars": [
+    {
+     "from": 0.0,
+     "to": 1.0,
+     "label": "trap"
+    },
+    {
+     "from": 1.0,
+     "to": 3.0,
+     "label": "write"
+    },
+    {
+     "from": 3.0,
+     "to": 9.0,
+     "label": "read"
+    },
+    {
+     "from": 9.0,
+     "to": 10.0,
+     "label": "retry"
+    }
+   ],
+   "label": "one page-fault service, ms",
+   "narrow": {
+    "x": 10,
+    "y": 220,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Swap space is a dedicated disk region used for SAVING PROCESS DATA (paged-out pages) — not for files, HTML, drivers or the super-block. It exists so the OS can move pages between RAM and disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "swap = disk area for process pages, not files"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap space resides on the disk — never in RAM or ROM. The OS reserves a swap area at boot; every evicted page goes there and every faulted page comes back from there.",
+   "patches": [
+    {
+     "id": "disk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "swap space = disk region for process pages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Timeline of one fault (10 ms total): first the trap and OS bookkeeping (1.0 ms) — cheap.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "cursor": 1.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trap + save state: 1.0 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the victim frame is dirty, it is written out to swap first (2.0 ms). A clean victim is dropped for free — the dirty bit again decides.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 3.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "write dirty victim to swap: 2.0 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The missing page is read from swap into the free frame (6.0 ms) — the dominant cost. Disk seeks dominate; this is why fault service is ~ms while memory is ~ns.",
+   "patches": [
+    {
+     "id": "inn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 9.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read page from swap: 6.0 ms — the dominant cost"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pages come back from swap ONLY on a page fault — the OS never prefetches from swap in the basic demand-paging model (some systems prefetch neighbours, but GATE's model is pure demand). Each fault brings in exactly the one page that was touched.",
+   "patches": [
+    {
+     "id": "inn",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page-in happens only on fault; no swap prefetch in the basic model"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If a FREE frame exists, there is no victim and no page-out — the fault costs only the read. Write-backs happen only when all frames are occupied AND the chosen victim is dirty. The free-frame list is checked first on every fault.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "free frame available -> skip the write-back entirely"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "PTE updated (valid=1, frame set), state restored, instruction retried (1.0 ms). Total 10 ms — about 100,000x a 100 ns memory access. More RAM shrinks the fault rate, which is why adding RAM speeds up a paging machine.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "cursor": 10.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total fault service 10 ms vs ~100 ns per access — RAM cuts faults",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

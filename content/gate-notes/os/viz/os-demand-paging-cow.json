@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "title": "Copy-on-write: fork shares pages until someone writes",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "fork() copies the page table, not the pages: both processes point at the same frames, marked read-only with refcount 2. The first write traps and copies just that page.",
+ "elements": [
+  {
+   "id": "par",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 130,
+   "h": 38,
+   "label": "parent PTEs",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 46,
+    "w": 150,
+    "h": 36
+   }
+  },
+  {
+   "id": "child",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 130,
+   "h": 38,
+   "label": "child PTEs",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 106,
+    "w": 150,
+    "h": 36
+   }
+  },
+  {
+   "id": "fr1",
+   "type": "box",
+   "x": 230,
+   "y": 46,
+   "w": 190,
+   "h": 36,
+   "label": "f10: page 1",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 175,
+    "y": 40,
+    "w": 155,
+    "h": 34
+   }
+  },
+  {
+   "id": "fr2",
+   "type": "box",
+   "x": 230,
+   "y": 104,
+   "w": 190,
+   "h": 36,
+   "label": "f11: page 2",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 175,
+    "y": 96,
+    "w": 155,
+    "h": 34
+   }
+  },
+  {
+   "id": "fr3",
+   "type": "box",
+   "x": 230,
+   "y": 162,
+   "w": 190,
+   "h": 36,
+   "label": "f12: page 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 175,
+    "y": 152,
+    "w": 155,
+    "h": 34
+   }
+  },
+  {
+   "id": "fr4",
+   "type": "box",
+   "x": 230,
+   "y": 220,
+   "w": 190,
+   "h": 36,
+   "label": "f13: copy of 2",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 175,
+    "y": 208,
+    "w": 155,
+    "h": 34
+   }
+  },
+  {
+   "id": "p1",
+   "type": "arrow",
+   "from": "par",
+   "to": "fr1"
+  },
+  {
+   "id": "p2",
+   "type": "arrow",
+   "from": "par",
+   "to": "fr2"
+  },
+  {
+   "id": "p3",
+   "type": "arrow",
+   "from": "par",
+   "to": "fr3"
+  },
+  {
+   "id": "c1",
+   "type": "arrow",
+   "from": "child",
+   "to": "fr1"
+  },
+  {
+   "id": "c2",
+   "type": "arrow",
+   "from": "child",
+   "to": "fr2"
+  },
+  {
+   "id": "c3",
+   "type": "arrow",
+   "from": "child",
+   "to": "fr3"
+  },
+  {
+   "id": "c4",
+   "type": "arrow",
+   "from": "child",
+   "to": "fr4",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "rc",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 290,
+    "size": 10
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Why fork needs CoW: a shell runs fork() then exec() thousands of times. Copying the whole address space on every fork would make process creation enormously expensive; most children exec immediately and never write the old pages.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fork+exec is everywhere; copying all pages each time would be wasteful"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Before fork: the parent has pages 1, 2, 3 in frames 10, 11, 12. Each frame has refcount 1 and is writable.",
+   "patches": [
+    {
+     "id": "rc",
+     "set": {
+      "text": "refcounts: p1=1 p2=1 p3=1, all writable"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() with copy-on-write: the child gets a COPY of the page table, but the PTEs point to the SAME frames. Refcounts become 2 and every page is marked read-only (CoW). No page is copied yet — fork is nearly free.",
+   "patches": [
+    {
+     "id": "child",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fr1",
+     "set": {
+      "label": "f10: p1 rc=2 RO",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "fr2",
+     "set": {
+      "label": "f11: p2 rc=2 RO",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "fr3",
+     "set": {
+      "label": "f12: p3 rc=2 RO",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "text": "refcounts: p1=2 p2=2 p3=2, all CoW read-only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes to page 2. The MMU sees a write to a read-only page and traps — a copy-on-write fault. The handler allocates a fresh frame (13) and copies page 2 into it.",
+   "patches": [
+    {
+     "id": "fr4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "f13: copy of 2"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "warning",
+      "dashed": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child writes page 2 -> CoW trap -> frame 13 = copy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The handler updates the child's PTE for page 2 to frame 13, sets both pages writable again, and decrements the old frame's refcount to 1. Now parent and child have independent copies of page 2.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "fr2",
+     "set": {
+      "label": "f11: p2 rc=1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "fr4",
+     "set": {
+      "label": "f13: p2' rc=1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "text": "refcounts: p1=2, p2=1+1 (two frames), p3=2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the PARENT writes page 1 instead, the same thing happens symmetrically: the parent's PTE is redirected to a fresh copy, refcounts drop to 1 on both sides. Whoever writes first gets the copy; the other keeps the original.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "symmetric: whoever writes first triggers the copy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If a third process had forked from the same parent, refcount would be 3; the first write drops it to 2 and copies, the second write drops it to 1. The refcount is exactly what tells the handler 'still shared' vs 'safe to write in place'.",
+   "patches": [
+    {
+     "id": "rc",
+     "set": {
+      "text": "refcount>1 means shared; first writer copies"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "refcount 3 -> two CoW faults possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only the pages actually written are copied (here 1 of 3). fork() + exec() — the common shell pattern — pays almost nothing: the child usually execs immediately and discards its copies. Without CoW, fork would copy the whole address space on every call.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 of 3 pages copied — CoW copies only what is written",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
