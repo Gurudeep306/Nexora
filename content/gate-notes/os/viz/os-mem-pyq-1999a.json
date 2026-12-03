@@ -1,0 +1,235 @@
+{
+ "version": 1,
+ "title": "PYQ 1999(a): minimum page size so one segment's page table fits in one page",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "GATE 1999: a byte-addressable system with 2^16-byte virtual and physical spaces, split into 8 equal segments; page-table entries are 2 bytes. Find the minimum page size (power of 2) so that one segment's page table occupies at most one page.",
+ "elements": [
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "lineH": 26,
+   "lines": [
+    "S = 2^16 / 8 = 8192 B   # one segment",
+    "need  (S/P)*B <= P",
+    "P^2 >= S*B = 16384",
+    "P >= sqrt(16384) = 128",
+    "check P=64: 128*2 = 256 > 64  NO",
+    "check P=128: 64*2 = 128 <= 128  YES"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 220,
+   "cellW": 100,
+   "cellH": 24,
+   "rows": [
+    [
+     "page size",
+     "table B",
+     "fits?"
+    ],
+    [
+     "64",
+     "256",
+     "no"
+    ],
+    [
+     "128",
+     "128",
+     "yes"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 330,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The virtual space is 2^16 = 65536 bytes, split into 8 equal segments: each segment is S = 65536/8 = 8192 = 2^13 bytes.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A segment of S bytes with page size P has S/P pages, so its page table needs (S/P)*B bytes with B = 2-byte entries. We require that to fit in one page: (S/P)*B <= P.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Multiply through by P: P^2 >= S*B = 8192*2 = 16384 = 2^14. The page size must be big enough that its square beats the table size.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So P >= sqrt(16384) = 128. Since P must be a power of two, the smallest candidate is 128 bytes.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verify the failure below it: at P = 64 the segment has 8192/64 = 128 pages, needing 128*2 = 256 bytes of table — more than one 64-byte page. Not allowed.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P=64: table 256 B > 64 B page -> spills"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verify the answer: at P = 128 the segment has 8192/128 = 64 pages, needing 64*2 = 128 bytes — exactly one page. Fits.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P=128: table 128 B = one page -> fits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the question cares: if the segment's page table spilled into several pages, translating one address could itself need extra page-table lookups — keeping it to one page keeps the walk short.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one-page table keeps the address walk short"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: minimum page size = 128 bytes (the stored key: '128 bytes'). The trap is guessing from '8 segments' alone instead of computing P^2 >= S*B; another trap is answering 64, which spills to two pages.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 128 bytes"
+     }
+    }
+   ]
+  }
+ ]
+}

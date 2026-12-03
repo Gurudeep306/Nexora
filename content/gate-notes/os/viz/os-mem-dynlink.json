@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "title": "Static vs dynamic linking of a shared library",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "A 10 KB program uses a 4 KB library. Statically linked, each executable carries its own copy of the library. Dynamically linked, one copy of the library sits in memory and both programs map to it.",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "static linking: each program embeds the library",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 20,
+   "y": 50,
+   "w": 150,
+   "h": 38,
+   "label": "P1 exe: 14 KB",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "w": 120
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 20,
+   "y": 98,
+   "w": 150,
+   "h": 38,
+   "label": "P2 exe: 14 KB",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "w": 120
+   }
+  },
+  {
+   "id": "m1",
+   "type": "box",
+   "x": 210,
+   "y": 74,
+   "w": 190,
+   "h": 38,
+   "label": "memory: 28 KB",
+   "tone": "warning",
+   "fill": "warning",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 162,
+    "w": 158
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 20,
+   "y": 176,
+   "text": "dynamic linking: one shared copy",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 186,
+    "size": 11
+   }
+  },
+  {
+   "id": "q1",
+   "type": "box",
+   "x": 20,
+   "y": 190,
+   "w": 150,
+   "h": 38,
+   "label": "P1 exe: 10 KB",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 200,
+    "w": 120
+   }
+  },
+  {
+   "id": "q2",
+   "type": "box",
+   "x": 20,
+   "y": 238,
+   "w": 150,
+   "h": 38,
+   "label": "P2 exe: 10 KB",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 248,
+    "w": 120
+   }
+  },
+  {
+   "id": "m2",
+   "type": "box",
+   "x": 210,
+   "y": 214,
+   "w": 190,
+   "h": 38,
+   "label": "memory: 24 KB",
+   "tone": "success",
+   "fill": "success",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 162,
+    "y": 224,
+    "w": 158
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 320,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Static linking: the linker copies the 4 KB library into EACH executable at link time. P1 becomes 14 KB.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 = 10 + 4 = 14 KB (library embedded)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 also embeds its own copy: another 14 KB. The same 4 KB of library code now exists twice in memory.",
+   "patches": [
+    {
+     "id": "p2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 = 14 KB too; library duplicated"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Running both needs 14 + 14 = 28 KB — and every page of the duplicated library can fault in separately.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "static total: 28 KB in memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dynamic linking: each executable keeps only a reference to the library and stays 10 KB.",
+   "patches": [
+    {
+     "id": "q1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dynamic: exes stay 10 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At load time the loader maps the ONE shared 4 KB copy into both processes' address spaces (same physical pages, via the sharing mechanism).",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one 4 KB copy mapped into both"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total memory: 10 + 10 + 4 = 24 KB instead of 28 KB. Smaller executables and fewer page faults (one copy paged in, not two). A library update needs no re-linking of the programs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "24 KB; fewer faults; no re-link on update"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The trade-offs: startup is SLOWER (linking happens at load/run time), and the library search path is resolved at run time — the security concern of GATE 2002.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "but: slower startup + run-time search path (security)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: static 28 KB in memory with two library copies; dynamic 24 KB with one shared copy — smaller exes, fewer faults, no re-link on update, at the price of slower startup and a run-time search path.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "static 28 KB vs dynamic 24 KB, one shared copy"
+     }
+    }
+   ]
+  }
+ ]
+}
