@@ -1,0 +1,858 @@
+{
+ "version": 1,
+ "title": "PYQ 2020: TLB + faults + dirty write-backs",
+ "width": 640,
+ "height": 720,
+ "narrow": {
+  "width": 340,
+  "height": 720,
+  "below": 560
+ },
+ "intro": "GATE 2020: memory 100 ns, TLB 20 ns, hit 95%, fault rate 10% (of misses), 20% dirty write-backs, disk 5000 ns. Average memory access time?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "memory access",
+     "100 ns"
+    ],
+    [
+     "TLB lookup",
+     "20 ns"
+    ],
+    [
+     "TLB hit ratio",
+     "95%"
+    ],
+    [
+     "fault rate",
+     "10% of misses"
+    ],
+    [
+     "disk transfer",
+     "5000 ns"
+    ],
+    [
+     "dirty faults",
+     "20%"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 266,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 286,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "path",
+     "prob",
+     "cost/ns"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 520,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "hit",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "miss",
+     "value": 0,
+     "tone": "warning"
+    },
+    {
+     "label": "fault",
+     "value": 0.0,
+     "tone": "danger"
+    },
+    {
+     "label": "EMAT",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 6220.0,
+   "unit": " ns",
+   "label": "cost per path (ns)",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 696,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2020: one-level page table in memory, TLB hit 95%, page fault rate 10%, 20% of faults need a dirty write-back first; memory 100 ns, TLB 20 ns, disk transfer 5000 ns. Three paths, not two.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 paths"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 0,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "fault",
+        "value": 0.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path 1 — TLB hit, probability 0.95: TLB 20 + memory 100 = 120 ns. A hit proves the page is present, so no fault is possible on this path.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit: 120 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 114.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "fault",
+        "value": 0.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path 2 — TLB miss, no fault (probability 0.05 x 0.9): TLB 20 + PTE 100 + word 100 = 220 ns. Faults are only DISCOVERED on the miss path, where the page table is read.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss: 220 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 114.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault",
+        "value": 0.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path 3 — TLB miss + fault (probability 0.05 x 0.1): 220 ns plus the disk read 5000 ns, plus a write-back 5000 ns for the 20% dirty share: 220 + 5000 + 0.2 x 5000 = 6220 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ],
+       [
+        "hit contrib",
+        "0.95 x 120",
+        "114"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fault: 6220 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 114.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault",
+        "value": 31.100000000000005,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Weight them: hit 0.95 x 120 = 114 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ],
+       [
+        "hit contrib",
+        "0.95 x 120",
+        "114"
+       ],
+       [
+        "miss part",
+        "0.045 x 220",
+        "9.9"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0.95*120 = 114"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit 114",
+        "value": 114,
+        "tone": "success"
+       },
+       {
+        "label": "miss 9.9",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault 31.1",
+        "value": 31.1,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 155.00000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss without fault: 0.05 x 0.9 x 220 = 9.9 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ],
+       [
+        "hit contrib",
+        "0.95 x 120",
+        "114"
+       ],
+       [
+        "miss part",
+        "0.045 x 220",
+        "9.9"
+       ],
+       [
+        "fault part",
+        "0.005 x 6220",
+        "31.1"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0.045*220 = 9.9"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit 114",
+        "value": 114,
+        "tone": "success"
+       },
+       {
+        "label": "miss 9.9",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault 31.1",
+        "value": 31.1,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 155.00000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss with fault: 0.05 x 0.1 x 6220 = 31.1 ns. Faults are only 0.5% of all references but 20% of the total time — rare x huge again.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ],
+       [
+        "hit contrib",
+        "0.95 x 120",
+        "114"
+       ],
+       [
+        "miss part",
+        "0.045 x 220",
+        "9.9"
+       ],
+       [
+        "fault part",
+        "0.005 x 6220",
+        "31.1"
+       ],
+       [
+        "EMAT",
+        "114+9.9+31.1",
+        "155"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0.005*6220 = 31.1"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit 114",
+        "value": 114,
+        "tone": "success"
+       },
+       {
+        "label": "miss 9.9",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault 31.1",
+        "value": 31.1,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 155.00000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 114 + 9.9 + 31.1 = 155 ns. Answer: 155 ns. Formula: EMAT_TLB + (1-h) p (t_r + q t_w).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "path",
+        "prob",
+        "cost/ns"
+       ],
+       [
+        "hit",
+        "0.95",
+        "120"
+       ],
+       [
+        "miss ok",
+        "0.05 x 0.9",
+        "220"
+       ],
+       [
+        "miss+fault",
+        "0.05 x 0.1",
+        "6220"
+       ],
+       [
+        "hit contrib",
+        "0.95 x 120",
+        "114"
+       ],
+       [
+        "miss part",
+        "0.045 x 220",
+        "9.9"
+       ],
+       [
+        "fault part",
+        "0.005 x 6220",
+        "31.1"
+       ],
+       [
+        "EMAT",
+        "114+9.9+31.1",
+        "155"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 155 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit 114",
+        "value": 114,
+        "tone": "success"
+       },
+       {
+        "label": "miss 9.9",
+        "value": 9.9,
+        "tone": "warning"
+       },
+       {
+        "label": "fault 31.1",
+        "value": 31.1,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 155.00000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 155 ns",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

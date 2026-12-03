@@ -66,7 +66,7 @@ holding the few catalogue cards you use constantly.
 
 With paging, the MMU splits every virtual address into a **virtual page number (VPN)** and an
 **offset**, looks the VPN up in the page table, gets a **frame number**, and appends the unchanged
-offset to form the physical address.
+offset to form the physical address. Watch the split happen on real addresses:
 
 :::viz{#address-split-viz spec="os-mem-address-split" mode="animate" depth="standard"}
 :::
@@ -83,16 +83,20 @@ $k$ for the walk plus 1 for the word. A 100 ns memory then makes every access co
 or 300 ns (two levels) — the CPU and the memory bus are doing twice or three times the work for the
 same program.
 
+**Why it matters in GATE:** almost every EMAT question starts from exactly this — "page table in
+memory" means one extra memory access on every miss path. *Common mistake:* forgetting that the walk
+cost is paid **per level**, not once.
+
 ::::example{#ex-no-tlb level="easy" title="Access cost without a TLB" depth="quick"}
 Main memory access takes 80 ns. A process uses a single-level page table stored in memory. How long
 does one virtual memory access take? And with a two-level table?
 
 :::step{why="Without a TLB the page table must be read first: one access for the PTE, one for the word."}
-Single level: $2 \times 80 = 160$ ns.
+Single level: $2 \\times 80 = 160$ ns.
 :::
 
 :::step{why="Two levels means two PTE accesses (level 1, then level 2) plus the word itself."}
-Two levels: $3 \times 80 = 240$ ns.
+Two levels: $3 \\times 80 = 240$ ns.
 :::
 
 :::answer
@@ -106,11 +110,11 @@ A machine has 16-bit virtual addresses and 1 KB pages. For virtual address 0x3A2
 the offset.
 
 :::step{why="1 KB = 2^10, so the low 10 bits are the offset and the high 6 bits are the VPN."}
-Offset $= 0x3A2F \bmod 2^{10} = 0x22F = 559$. VPN $= \lfloor 0x3A2F / 2^{10} \rfloor = 0x0E = 14$.
+Offset $= 0x3A2F \\bmod 2^{10} = 0x22F = 559$. VPN $= \\lfloor 0x3A2F / 2^{10} \\rfloor = 0x0E = 14$.
 :::
 
 :::answer
-VPN 14, offset 559 (0x22F). Check: $14 \times 1024 + 559 = 14336 + 559 = 14895 = 0x3A2F$.
+VPN 14, offset 559 (0x22F). Check: $14 \\times 1024 + 559 = 14336 + 559 = 14895 = 0x3A2F$.
 :::
 ::::
 
@@ -119,13 +123,21 @@ A 32-bit virtual address space, 4 KB pages, two-level page table with the 20 VPN
 Split 0x00403ABC into its three fields.
 
 :::step{why="4 KB = 2^12: offset is the low 12 bits; the 20 VPN bits split 10 + 10."}
-Offset $= 0x00403ABC \bmod 2^{12} = 0xABC$. Level-2 index $= \lfloor VPN / 2^{10} \rfloor \bmod 2^{10} = 0x03$. Level-1 index $= VPN \gg 10 = 0x1$. (VPN $= 0x00403ABC \gg 12 = 0x403$.)
+Offset $= 0x00403ABC \\bmod 2^{12} = 0xABC$. Level-2 index $= \\lfloor VPN / 2^{10} \\rfloor \\bmod 2^{10} = 0x03$. Level-1 index $= VPN \\gg 10 = 0x1$. (VPN $= 0x00403ABC \\gg 12 = 0x403$.)
 :::
 
 :::answer
-Level-1 index 0x001, level-2 index 0x003, offset 0xABC. Check: $1 \cdot 2^{22} + 3 \cdot 2^{12} + 0xABC = 0x400000 + 0x3000 + 0xABC = 0x403ABC$. The walk reads entry 1 of the level-1 table, then entry 3 of that level-2 table.
+Level-1 index 0x001, level-2 index 0x003, offset 0xABC. Check: $1 \\cdot 2^{22} + 3 \\cdot 2^{12} + 0xABC = 0x400000 + 0x3000 + 0xABC = 0x403ABC$. The walk reads entry 1 of the level-1 table, then entry 3 of that level-2 table.
 :::
 ::::
+
+:::trick{#trick-split title="Shortcut: split the address from the page size up" depth="standard"}
+Never memorise bit positions — derive them in three moves: (1) offset bits = $\\log_2(\\text{page
+size})$; (2) VPN bits = address bits − offset bits; (3) for a $k$-level table, split the VPN bits into
+$k$ equal fields, most significant first. *Worked use:* GATE 2003's address is 32 bits with 4 KB pages:
+$\\log_2 4096 = 12$ offset bits, $32-12 = 20$ VPN bits, split $10|10|12$ — exactly the split the
+question gives, now derived, not remembered.
+:::
 
 :::note{#recap-slow title="Recap" depth="quick"}
 A virtual address = VPN + offset. With the page table in memory, every access needs a page-table walk
@@ -134,6 +146,13 @@ biggest speedup available in paging.
 :::
 
 ## The TLB: a cache of translations
+
+:::intuition{#tlb-analogy title="The shopkeeper's counter tray" depth="standard"}
+A busy shopkeeper does not walk to the back ledger for every price. She keeps the twenty most-asked
+prices on a tray by the counter and reads them at a glance; only the rare item sends her to the ledger.
+The TLB is that counter tray: a few hundred recent VPN→frame translations the MMU can read in one
+parallel glance, instead of walking to the page table in memory every time.
+:::
 
 :::definition{#tlb term="Translation look-aside buffer (TLB)" depth="standard"}
 The **TLB** is a small hardware cache, part of the MMU, that stores recently used
@@ -154,23 +173,33 @@ lookup, by contrast, reads one location addressed by an index.
 
 :::definition{#tlb-hit-miss term="TLB hit and TLB miss" depth="standard"}
 A **TLB hit** is a reference whose VPN is found among the valid TLB entries; the translation costs one
-TLB cycle and no page-table access. A **TLB miss** is a reference whose VPN is absent; the MMU walks
-the page table in memory (one access per level) to get the frame, then performs the data access, and
+TLB cycle and no page-table access. A **TLB miss** is a reference whose VPN is absent; the MMU walks the
+page table in memory (one access per level) to get the frame, then performs the data access, and
 normally loads the translation into the TLB. The **hit ratio** $h$ is the fraction of references that
 hit.
 :::
 
+Watch a run of references that all hit — one memory access each, page table untouched:
+
 :::viz{#tlb-hit-viz spec="os-mem-tlb-hit" mode="animate" depth="standard"}
 :::
+
+And the miss path — the expensive detour through the page table, and the fill that makes the next
+reference cheap:
 
 :::viz{#tlb-miss-viz spec="os-mem-tlb-miss" mode="animate" depth="standard"}
 :::
 
 :::definition{#hit-ratio term="Hit ratio" depth="standard"}
-The **hit ratio** $h$ of the TLB is $\text{hits} / \text{total references}$. Because of locality of
+The **hit ratio** $h$ of the TLB is $\\text{hits} / \\text{total references}$. Because of locality of
 reference (a process reuses the same few pages over and over), even a small TLB has a high hit ratio
 in practice — typical values are above 90 %, and GATE questions use values from 0.6 to 0.9999.
 :::
+
+**Why it matters in GATE:** the hit ratio is the single number that weights the two EMAT branches —
+get $h$ wrong (or confuse it with the page-fault rate) and every EMAT answer is wrong. *Common
+mistake:* treating "TLB hit" and "page present" as independent — a TLB hit always implies the page
+is in memory.
 
 ::::example{#ex-hit-cost level="easy" title="Cost of a hit" depth="quick"}
 TLB search takes 10 ns, a memory access takes 50 ns. If every reference hits, what is the access time?
@@ -189,11 +218,11 @@ TLB access 10 ns, main memory access 50 ns, TLB hit ratio 0.9, no page faults. F
 memory access time.
 
 :::step{why="Hit path: TLB 10 ns + one memory access 50 ns = 60 ns, with probability 0.9."}
-$0.9 \times 60 = 54$ ns.
+$0.9 \\times 60 = 54$ ns.
 :::
 
 :::step{why="Miss path: TLB 10 ns + page-table access 50 ns + data access 50 ns = 110 ns, with probability 0.1."}
-$0.1 \times 110 = 11$ ns.
+$0.1 \\times 110 = 11$ ns.
 :::
 
 :::step{why="EMAT is the weighted average of the two paths."}
@@ -201,7 +230,7 @@ $54 + 11 = 65$ ns.
 :::
 
 :::answer
-65 ns. Formula: $\text{EMAT} = h(t_{tlb} + t_m) + (1-h)(t_{tlb} + 2 t_m)$ with one-level paging.
+65 ns. Formula: $\\text{EMAT} = h(t_{tlb} + t_m) + (1-h)(t_{tlb} + 2 t_m)$ with one-level paging.
 :::
 ::::
 
@@ -210,17 +239,25 @@ TLB search 10 ms, physical memory access 80 ms, TLB hit ratio 0.6, page table en
 the EMAT.
 
 :::step{why="Hit: 10 + 80 = 90 ms with probability 0.6."}
-$0.6 \times 90 = 54$.
+$0.6 \\times 90 = 54$.
 :::
 
 :::step{why="Miss: 10 + 80 (PTE) + 80 (word) = 170 ms with probability 0.4."}
-$0.4 \times 170 = 68$.
+$0.4 \\times 170 = 68$.
 :::
 
 :::answer
 $54 + 68 = 122$ ms. Watch the units: TLB in ms, memory in ms — never mix ms with ns in one sum.
 :::
 ::::
+
+:::trick{#trick-emat title="Shortcut: the one-line EMAT" depth="standard"}
+With a one-level page table in memory:
+$\\text{EMAT} = t_{tlb} + t_m + (1-h)\\,t_m$ — the TLB search, the one data access, plus the miss
+share of the extra page-table access. *Worked use (IT 2008):* $10 + 50 + 0.1 \\times 50 = 65$ ns in
+one line, instead of computing both branches. With $k$ levels, replace the last term by
+$(1-h)\\,k\\,t_m$.
+:::
 
 :::note{#recap-tlb title="Recap" depth="quick"}
 The TLB caches VPN→frame pairs and is searched in parallel (associative memory) in one cycle. Hit: TLB
@@ -240,7 +277,7 @@ not the exception mechanism, unless they say so explicitly.
 
 :::theorem{#tlb-miss-cost name="A TLB miss costs one memory access per page-table level plus the data access" depth="standard"}
 In a system with a $k$-level page table stored in memory, a TLB miss on a single reference costs
-$t_{tlb} + (k+1)\, t_m$: one TLB search, $k$ accesses to walk the levels, one access for the word.
+$t_{tlb} + (k+1)\\, t_m$: one TLB search, $k$ accesses to walk the levels, one access for the word.
 :::
 
 :::proof{#tlb-miss-cost-proof of="tlb-miss-cost" depth="standard"}
@@ -282,6 +319,13 @@ flushed.
 
 ## Inside a TLB entry: valid, dirty, tag, ASID
 
+:::intuition{#entry-analogy title="The cloakroom stub" depth="standard"}
+At a cloakroom you get a stub with a number. The stub is only useful if it is punched (valid), and the
+number on it must match the tag the attendant compares — the rest of the coat's description just tells
+you which rail it hangs on. A TLB entry is the same: a valid bit, a tag to compare, and the frame the
+page hangs on.
+:::
+
 :::definition{#tlb-entry term="TLB entry fields" depth="standard"}
 Each TLB entry stores at least: the **VPN** (or its **tag** part), the **frame number**, a **valid
 bit** (is this entry usable?), and usually a **dirty bit** (has the page been modified through this
@@ -292,22 +336,29 @@ TLB.
 
 :::definition{#tlb-organization term="TLB organisation and tag bits" depth="standard"}
 A TLB with $E$ entries and associativity $w$ (ways) has $E/w$ **sets**; the low
-$\log_2(E/w)$ bits of the VPN choose the set (the **index**), the remaining VPN bits are the **tag**
-stored in each entry. Minimum tag bits $= (\text{VA bits} - \text{offset bits}) - \log_2(E/w)$. A
+$\\log_2(E/w)$ bits of the VPN choose the set (the **index**), the remaining VPN bits are the **tag**
+stored in each entry. Minimum tag bits $= (\\text{VA bits} - \\text{offset bits}) - \\log_2(E/w)$. A
 fully associative TLB is the special case $w = E$: no index bits, the whole VPN is the tag, and any
 entry can hold any page.
 :::
+
+See one lookup happen — the incoming VPN splits into set index and tag, and all ways of the set are
+compared in parallel:
 
 :::viz{#tlb-structure-viz spec="os-mem-tlb-structure" mode="animate" depth="standard"}
 :::
 
 :::derivation{#tlb-tag-bits of="tlb-organization" depth="standard"}
 Page size $2^p$ bytes → offset is $p$ bits → VPN has $V - p$ bits in a $V$-bit virtual address. With
-$E$ entries in $w$ ways there are $E/w$ sets, needing $\log_2(E/w)$ index bits. The tag must
-distinguish between all VPNs that share a set, so it needs the remaining $\text{tag} = V - p -
-\log_2(E/w)$ bits. Sanity check: a fully associative TLB ($w = E$) has $\log_2 1 = 0$ index bits, so
+$E$ entries in $w$ ways there are $E/w$ sets, needing $\\log_2(E/w)$ index bits. The tag must
+distinguish between all VPNs that share a set, so it needs the remaining $\\text{tag} = V - p -
+\\log_2(E/w)$ bits. Sanity check: a fully associative TLB ($w = E$) has $\\log_2 1 = 0$ index bits, so
 tag = the whole VPN — as it must be, since every VPN can land in every entry.
 :::
+
+**Why it matters in GATE:** tag-bit questions (1999, 2006, 2015) are pure arithmetic once you know the
+order: offset first, then index from the **set count**, then tag = the rest. *Common mistake:* counting
+the ways as index bits — 4-way means 32 sets, not 4 index bits.
 
 ::::example{#ex-tag-2006 level="medium" title="Tag bits for a 4-way TLB (GATE 2006 style)" depth="standard"}
 32-bit virtual addresses, 4 KB pages, TLB with 128 entries, 4-way set associative. Minimum tag size?
@@ -365,14 +416,28 @@ Tag $= 7 - 4 = 3$ bits.
 :::
 ::::
 
+:::trick{#trick-tag title="Shortcut: tag = VPN bits − log2(sets)" depth="standard"}
+Three moves, always in this order: (1) offset = $\\log_2$ page size; (2) VPN = VA bits − offset;
+(3) index = $\\log_2(E/w)$ where $E/w$ is the **number of sets**; tag = VPN − index. *Worked use
+(GATE 2006):* $4\\,$KB → 12 offset bits, VPN = 20, sets = $128/4 = 32$ → index 5, tag $= 20-5 = 15$
+bits. The two wrong answers in the options come from skipping step 1 (17) or using $\\log_2 4 = 2$
+instead of $\\log_2 32$ (18).
+:::
+
 :::trap{#trap-tag title="Tag-bit traps" depth="standard"}
 Two classic slips. (1) Forgetting to subtract the offset: the tag is computed from the **VPN bits**,
 not the full address bits. (2) Counting ways as index bits: 4-way means the 128 entries form **32
 sets**, so the index is 5 bits, not 7. Also: a fully associative TLB has index 0; a direct-mapped one
-has index $\log_2 E$.
+has index $\\log_2 E$.
 :::
 
 ## ASIDs and the context switch
+
+:::intuition{#asid-analogy title="Two shops with the same shelf number" depth="standard"}
+Two shops on the same street both have a "shelf 5". If you only shout "shelf 5" at the counter, you
+might get the other shop's goods. Writing the shop name on your order slip fixes it: now "shelf 5,
+shop B" is unambiguous. The ASID is the shop name stamped on each TLB entry.
+:::
 
 Two processes can use the **same VPN for different frames** — process 1's page 5 might be frame 105
 while process 2's page 5 is frame 205. If the TLB held only VPN→frame pairs, a context switch would
@@ -386,6 +451,8 @@ coexist in the TLB and **no flush is needed on a context switch**. Without ASIDs
 0 % hit ratio until its working set is re-cached.
 :::
 
+Watch both designs side by side — ASID-tagged entries coexisting, versus the flush:
+
 :::viz{#tlb-asid-viz spec="os-mem-tlb-asid" mode="animate" depth="standard"}
 :::
 
@@ -396,6 +463,11 @@ it. With ASIDs it need not even be flushed. What a context switch must save is t
 context switch" is **false**; "need not necessarily be saved" is the correct phrasing (GATE 2000 asked
 exactly this about the TLB among registers and PC).
 :::
+
+**Why it matters in GATE:** "the TLB must be saved on a context switch" is a classic false statement in
+MSQs (2000, and our practice set); the correct claim is "need not necessarily be saved". *Common
+mistake:* thinking a flush is the same as a save — a flush throws the cache away; a save would copy it
+into the PCB, which nobody does.
 
 ::::example{#ex-asid-flush level="easy" title="To flush or not to flush" depth="quick"}
 Process A's VPN 5 → frame 100 is in the TLB. A context switch to process B happens, where VPN 5 →
@@ -425,10 +497,17 @@ switch — at worst it is flushed.
 
 ## Effective memory access time: the formulas
 
+:::intuition{#emat-analogy title="Two lanes at the counter" depth="standard"}
+At a post office counter, 90 % of people only need a stamp (fast lane) and 10 % need a parcel form that
+takes ten times longer (slow lane). The average waiting time is not the fast time — it is 0.9 × fast +
+0.1 × slow. EMAT is exactly that average: every memory reference joins the TLB lane or the page-table
+lane, and the hit ratio decides how crowded each lane is.
+:::
+
 :::definition{#emat term="Effective memory access time (EMAT)" depth="standard"}
 The **EMAT** is the average time one memory reference takes, counting translation and (if the system
 demands pages) page faults. It is always a weighted average over the possible paths:
-$\text{EMAT} = \sum_i p_i \, t_i$, where $p_i$ is the probability of path $i$ and $t_i$ its total time
+$\\text{EMAT} = \\sum_i p_i \\, t_i$, where $p_i$ is the probability of path $i$ and $t_i$ its total time
 from issuing the virtual address to the word being read.
 :::
 
@@ -438,13 +517,15 @@ of two paths. Hit (probability $h$): search TLB, then access memory once:
 $t_{hit} = t_{tlb} + t_m$. Miss (probability $1-h$): search TLB, read the PTE from memory, access the
 word: $t_{miss} = t_{tlb} + 2 t_m$. Hence
 
-$$\text{EMAT} = h\,(t_{tlb} + t_m) + (1-h)\,(t_{tlb} + 2 t_m) = t_{tlb} + t_m + (1-h)\, t_m.$$
+$$\\text{EMAT} = h\\,(t_{tlb} + t_m) + (1-h)\\,(t_{tlb} + 2 t_m) = t_{tlb} + t_m + (1-h)\\,t_m.$$
 
 With a $k$-level table, replace $2 t_m$ by $(k+1) t_m$ in the miss path. Sanity checks: $h = 1$ gives
 $t_{tlb} + t_m$ (every access hits); $h = 0$ gives $t_{tlb} + (k+1) t_m$ (always walk, plus the wasted
 TLB search — real hardware sometimes skips the TLB search when it knows it will miss, but GATE
 questions always charge it).
 :::
+
+See both branches and the weighted average built up step by step:
 
 :::viz{#emat-branches-viz spec="os-mem-emat-branches" mode="animate" depth="standard"}
 :::
@@ -453,43 +534,54 @@ questions always charge it).
 The **TLB hit ratio** is about translations (is the VPN→frame pair cached?). The **page fault rate**
 is about whether the page is in memory at all. A TLB hit implies the page is in memory (the TLB only
 holds valid translations); a TLB miss may or may not fault. GATE 2000's "99.99 % hit ratio" is a page
-fault rate in disguise: EMAT $= 0.9999 \times 1\,\mu s + 0.0001 \times 10\,ms = 1.9999\,\mu s$, not
-$1\,\mu s$. The rare path's huge cost is multiplied by a tiny probability — but "tiny times huge" is
+fault rate in disguise: EMAT $= 0.9999 \\times 1\\,\\mu s + 0.0001 \\times 10\\,ms = 1.9999\\,\\mu s$, not
+$1\\,\\mu s$. The rare path's huge cost is multiplied by a tiny probability — but "tiny times huge" is
 frequently not tiny at all.
 :::
 
 ### EMAT with page faults
+
+:::intuition{#fault-analogy title="The missing book" depth="standard"}
+Back at the library: most books are on the shelf, but one in a million is at another branch. Fetching it
+costs a courier run of days. Your average wait is still dominated by the shelf — unless the courier run
+is long enough that even one-in-a-million adds up. Always multiply before you decide a rare event is
+negligible.
+:::
 
 :::derivation{#emat-page-fault of="emat" depth="standard"}
 In a demand-paging system a fraction $p$ of references fault (the page is not in memory). The usual
 GATE model: a non-faulting access costs the normal access time $t_m$; a faulting access costs the page
 fault service time $t_f$ (which includes bringing the page in and re-doing the access). So
 
-$$\text{EMAT} = (1-p)\, t_m + p\, t_f.$$
+$$\\text{EMAT} = (1-p)\\, t_m + p\\, t_f.$$
 
 If the fault service time is given *in addition to* the access (some questions say "service takes
 $t_f$ and the access is then repeated"), the formula becomes $(1-p) t_m + p (t_f + t_m)$; read the
 question's wording. With a TLB in the picture, the fault can only be discovered on the path that
 consults the page table — the TLB-miss path — because a hit already proves the page is present:
-$\text{EMAT} = \text{EMAT}_{tlb} + (1-h)\, p\, t_f$.
+$\\text{EMAT} = \\text{EMAT}_{tlb} + (1-h)\\, p\\, t_f$.
 :::
 
 :::viz{#emat-fault-viz spec="os-mem-emat-fault" mode="animate" depth="standard"}
 :::
 
+**Why it matters in GATE:** 2000, 2011, 2018 and IT-2007 all test the same reflex — convert units, then
+multiply the rare path's cost by its probability **before** deciding it is negligible. *Common mistake:*
+rounding $p$ to 0 because "10^-6 is basically zero" — here it adds 50 % to the average.
+
 ::::example{#ex-emat-2011 level="gate" title="One fault in a million (GATE 2011 style)" depth="standard"}
 Page fault service 10 ms, average memory access 20 ns, one fault per $10^6$ accesses. EMAT?
 
 :::step{why="Convert to one unit: 10 ms = 10^7 ns. p = 10^-6."}
-$p \, t_f = 10^{-6} \times 10^7 = 10$ ns.
+$p \\, t_f = 10^{-6} \\times 10^7 = 10$ ns.
 :::
 
 :::step{why="Non-faulting part: (1 − 10^-6) × 20 ≈ 20 ns."}
-$(1-p) t_m \approx 19.99998$ ns.
+$(1-p) t_m \\approx 19.99998$ ns.
 :::
 
 :::answer
-EMAT $\approx 20 + 10 = 30$ ns. The fault path is a million times rarer but a million times more
+EMAT $\\approx 20 + 10 = 30$ ns. The fault path is a million times rarer but a million times more
 expensive — it adds a full 50 % on top of the raw access time.
 :::
 ::::
@@ -498,21 +590,29 @@ expensive — it adds a full 50 % on top of the raw access time.
 Memory access 1 µs, page fault service 10 ms on average, hit ratio 99.99 %. Average memory access time?
 
 :::step{why="10 ms = 10^4 µs. p = 10^-4."}
-$\text{EMAT} = 0.9999 \times 1\,\mu s + 0.0001 \times 10^4\,\mu s$.
+$\\text{EMAT} = 0.9999 \\times 1\\,\\mu s + 0.0001 \\times 10^4\\,\\mu s$.
 :::
 
 :::answer
-$0.9999 + 1 = 1.9999\,\mu s$ — nearly **double** the 1 µs you would guess. Option "1 millisecond" and
+$0.9999 + 1 = 1.9999\\,\\mu s$ — nearly **double** the 1 µs you would guess. Option "1 millisecond" and
 "9.999 µs" are wrong because they mishandle the fault term; "1.9999 ms" is the right value in the wrong
 units.
 :::
 ::::
 
+:::trick{#trick-rare title="Shortcut: rare × huge — multiply first" depth="standard"}
+For any near-1 hit ratio or tiny fault rate, compute $p \\times t_{fault}$ first and compare it with
+$t_m$. If they are comparable, the rare path matters; if $p\\,t_f \\ll t_m$, ignore it. *Worked use
+(GATE 2011):* $p\\,t_f = 10^{-6} \\times 10^7\\,\\text{ns} = 10$ ns vs $t_m = 20$ ns — comparable, so
+EMAT $\\approx 20 + 10 = 30$ ns. (GATE 2000: $10^{-4} \\times 10^4\\,\\mu s = 1\\,\\mu s$ vs $1\\,\\mu s$ —
+exactly equal, average doubles.)
+:::
+
 :::derivation{#fault-rate of="emat-page-fault" depth="standard"}
 Sometimes the fault rate is the unknown. If an access costs $M$ when the page is present and $D$ when it
 faults, and the measured average is $X$, then $X = (1-p) M + p D$, so
 
-$$p = \frac{X - M}{D - M}.$$
+$$p = \\frac{X - M}{D - M}.$$
 
 Sanity check: $X = M$ gives $p = 0$; $X = D$ gives $p = 1$; $X$ between them gives $p$ between 0 and 1.
 :::
@@ -541,11 +641,11 @@ $3 = 1 - p + 100p + 300p^2 = 1 + 99p + 300p^2$.
 :::
 
 :::step{why="Solve 300p² + 99p − 2 = 0: p = (−99 + √(99² + 4·300·2)) / 600."}
-$p = (-99 + \sqrt{12201})/600 \approx (-99 + 110.458)/600 \approx 0.0191$.
+$p = (-99 + \\sqrt{12201})/600 \\approx (-99 + 110.458)/600 \\approx 0.0191$.
 :::
 
 :::answer
-$p \approx 0.019$ — about one fault in 52 accesses. Note: the option printed as 0.194 in the paper is a
+$p \\approx 0.019$ — about one fault in 52 accesses. Note: the option printed as 0.194 in the paper is a
 decimal misprint of 0.0194; the derived root is ≈ 0.019, and 0.194 is the closest option (recorded in
 `content/gate-notes/_errata/os.md`).
 :::
@@ -556,11 +656,15 @@ decimal misprint of 0.0194; the derived root is ≈ 0.019, and 0.194 is the clos
 :::derivation{#emat-dirty of="emat-page-fault" depth="standard"}
 When a faulting page must be evicted and it is **dirty** (written to), the OS first writes it back to
 disk ($t_w$) and then reads the needed page ($t_r$): the fault costs $t_r + t_w$. If a fraction $q$ of
-faults involve a dirty victim, the average fault cost is $t_r + q\, t_w$. Combined with a TLB of hit
+faults involve a dirty victim, the average fault cost is $t_r + q\\, t_w$. Combined with a TLB of hit
 ratio $h$ (faults are only discovered on the miss path):
 
-$$\text{EMAT} = \underbrace{h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m)}_{\text{no fault}} + (1-h)\, p\, (t_r + q\, t_w).$$
+$$\\text{EMAT} = \\underbrace{h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m)}_{\\text{no fault}} + (1-h)\\, p\\, (t_r + q\\, t_w).$$
 :::
+
+**Why it matters in GATE:** 2020 chains TLB hit/miss × fault/no-fault × dirty/clean into three paths —
+draw the tree first, then weight. *Common mistake:* adding the write-back to **every** fault instead of
+the dirty fraction $q$ of them.
 
 ::::example{#ex-emat-2020 level="gate" title="TLB + faults + dirty write-backs (GATE 2020 style)" depth="standard"}
 One-level page table in memory, TLB for translation. Memory access 100 ns, TLB lookup 20 ns, page
@@ -568,15 +672,15 @@ transfer to/from disk 5000 ns. TLB hit ratio 95 %, page fault rate 10 %, and 20 
 dirty write-back first. TLB update is free. Find the average memory access time.
 
 :::step{why="Hit (95 %): 20 + 100 = 120 ns."}
-$0.95 \times 120 = 114$.
+$0.95 \\times 120 = 114$.
 :::
 
 :::step{why="Miss (5 %), no fault (90 % of misses): 20 + 100 (PTE) + 100 (word) = 220 ns."}
-$0.05 \times 0.9 \times 220 = 9.9$.
+$0.05 \\times 0.9 \\times 220 = 9.9$.
 :::
 
 :::step{why="Miss + fault (10 % of misses): 220 ns plus the transfer 5000 ns, plus a write-back 5000 ns for 20 % of faults: 220 + 5000 + 0.2·5000 = 6220 ns."}
-$0.05 \times 0.1 \times 6220 = 31.1$.
+$0.05 \\times 0.1 \\times 6220 = 31.1$.
 :::
 
 :::answer
@@ -587,14 +691,22 @@ of all references (10 % of the 5 % misses) — again, rare × huge.
 
 ### Multilevel tables, caches and per-instruction time
 
+:::intuition{#multilevel-analogy title="The index at the front of a big book" depth="standard"}
+A big encyclopedia does not list every entry in one flat index. Chapter 4's index points to the section
+index, which points to the page — two lookups instead of one. Multilevel page tables do the same with
+memory: each level is one more memory read on a miss, which is exactly why the TLB exists.
+:::
+
 :::derivation{#emat-multilevel of="emat" depth="standard"}
 With a $k$-level page table the miss path pays $k$ memory accesses for the walk. If a **physically
 addressed cache** sits between the MMU and memory, the data access after a successful translation costs
 $t_c$ on a cache hit (probability $c$) and $t_m$ on a miss. Translation and data are sequential, so
 their expected times add:
 
-$$\text{EMAT} = \underbrace{t_{tlb} + (1-h)\, k\, t_m}_{\text{translation}} + \underbrace{c\, t_c + (1-c)\, t_m}_{\text{data}}.$$
+$$\\text{EMAT} = \\underbrace{t_{tlb} + (1-h)\\, k\\, t_m}_{\\text{translation}} + \\underbrace{c\\, t_c + (1-c)\\, t_m}_{\\text{data}}.$$
 :::
+
+Count every access on one reference through a two-level table, a TLB and a cache:
 
 :::viz{#multilevel-walk-viz spec="os-mem-multilevel-walk" mode="animate" depth="standard"}
 :::
@@ -627,7 +739,7 @@ EMAT per access $= 165$ ns.
 :::
 
 :::step{why="Per instruction: 100 ns CPU + 2 accesses × 165 ns + expected fault cost (1/10^4)·8 ms = 800 ns."}
-$100 + 2 \times 165 + 800 = 1230$ ns.
+$100 + 2 \\times 165 + 800 = 1230$ ns.
 :::
 
 :::answer
@@ -639,21 +751,38 @@ note the convention in the solution.
 
 :::derivation{#emat-instruction of="emat-page-fault" depth="standard"}
 When the question asks per **instruction** rather than per access: an instruction with $a$ memory
-accesses and CPU time $t_{cpu}$ costs $t_{cpu} + a \cdot \text{EMAT}_{access}$, plus the expected fault
-cost $p_{instr} \cdot t_f$ where $p_{instr}$ is the fault rate **per instruction** (an instruction can
+accesses and CPU time $t_{cpu}$ costs $t_{cpu} + a \\cdot \\text{EMAT}_{access}$, plus the expected fault
+cost $p_{instr} \\cdot t_f$ where $p_{instr}$ is the fault rate **per instruction** (an instruction can
 fault on any of its accesses; questions that say "one fault per $N$ instructions" hand you
 $p_{instr} = 1/N$ directly).
 :::
 
+:::trick{#trick-instr title="Shortcut: per-instruction EMAT" depth="standard"}
+$\\text{time} = t_{cpu} + a \\cdot \\text{EMAT}_{access} + p_{instr} \\cdot t_f$ — compute the per-ACCESS
+EMAT first, multiply by the number of accesses, then add the fault term **once per instruction**, not
+per access. *Worked use (GATE 2004):* $100 + 2 \\times 165 + 10^{-4} \\times 8\\,$ms $= 100 + 330 + 800 =
+1230$ ns.
+:::
+
 ### TLB reach and TLB size
+
+:::intuition{#reach-analogy title="How many trays fit on the counter" depth="standard"}
+The shopkeeper's counter tray holds 128 cards. Each card covers one whole shelf of books (one page).
+So the tray can vouch for 128 shelves at once — that total is the TLB reach. If a customer asks about
+a 129th shelf, someone has to walk to the ledger.
+:::
 
 :::definition{#tlb-reach term="TLB reach" depth="standard"}
 The **TLB reach** is the total amount of memory whose translations the TLB can hold at once:
-$\text{reach} = (\text{number of entries}) \times (\text{page size})$. If a process touches more distinct
+$\\text{reach} = (\\text{number of entries}) \\times (\\text{page size})$. If a process touches more distinct
 pages than the reach covers, every new page evicts a cached one and the hit ratio collapses. Entries may
 also be measured in **words** when the memory is word-addressable: divide the byte reach by the word
 size.
 :::
+
+**Why it matters in GATE:** reach questions (2019, 2026) are one multiplication — but check whether the
+question counts **bytes or words** before you answer. *Common mistake:* answering the byte reach when
+the memory is word-addressable (2019's trap).
 
 ::::example{#ex-reach-2019 level="medium" title="How many distinct virtual addresses? (GATE 2019 style)" depth="standard"}
 64-bit virtual addresses, 48-bit physical, **word**-addressable memory, 8 kB pages, 4-byte words, TLB
@@ -665,11 +794,11 @@ Words per page $= 2048 = 2^{11}$.
 :::
 
 :::step{why="Reach in words = 128 entries × 2048 words = 262 144 = 256 × 2^10."}
-$128 \times 2048 = 2^{18} = 256 \times 2^{10}$.
+$128 \\times 2048 = 2^{18} = 256 \\times 2^{10}$.
 :::
 
 :::answer
-$256 \times 2^{10}$ distinct virtual (word) addresses — one per word in the reach, since any word in a
+$256 \\times 2^{10}$ distinct virtual (word) addresses — one per word in the reach, since any word in a
 cached page translates without a miss.
 :::
 ::::
@@ -692,6 +821,12 @@ whether the question counts bytes or words.
 :::
 ::::
 
+:::trick{#trick-reach title="Shortcut: reach in one line" depth="standard"}
+$\\text{reach} = E \\times \\text{page size}$ (bytes); if the memory is word-addressable with word size
+$s$, divide by $s$ (or equivalently multiply entries by words-per-page). *Worked use (GATE 2019):*
+$128 \\times 8192 / 4 = 2^{18} = 256 \\times 2^{10}$ word addresses.
+:::
+
 ::::example{#ex-tlb-size-2026 level="gate" title="TLB storage with ASIDs (GATE 2026 style)" depth="standard"}
 TLB reach 1 MB, pages 4 KB, virtual space 64 GB, physical space 1 GB. Each entry stores a 4-bit
 process id, the page number, the frame number and a 2-bit control field. Size of the TLB in bytes?
@@ -705,7 +840,7 @@ VPN 24 b, frame 18 b.
 :::
 
 :::step{why="Entry = 4 (ASID) + 24 (VPN) + 18 (frame) + 2 (control) = 48 bits = 6 bytes."}
-$256 \times 6 = 1536$ bytes.
+$256 \\times 6 = 1536$ bytes.
 :::
 
 :::answer
@@ -714,6 +849,13 @@ $256 \times 6 = 1536$ bytes.
 ::::
 
 ## Caches vs the TLB: order matters
+
+:::intuition{#cache-analogy title="Translation before the till" depth="standard"}
+In a duty-free shop you first show your passport (translation to a physical identity), and only then
+can the till look up your purchase (the cache). The passport check must come first — and if the
+passport office says you are not allowed in at all (page-table miss), there is no way your purchase
+is already at the till.
+:::
 
 :::definition{#cache-vs-tlb term="Physically vs virtually addressed caches" depth="standard"}
 The TLB sits in the MMU, before the cache. A **physically addressed cache** (the common design) can
@@ -726,6 +868,15 @@ with the usual "invalidate cache blocks on page eviction" rule, because a page-t
 page is not in memory, and its cache blocks were invalidated when it left; (3) the TLB performs its
 associative search on the VPN of every incoming virtual address, hit or not.
 :::
+
+Walk the paths and see which combinations are impossible:
+
+:::viz{#cache-order-viz spec="os-mem-cache-order" mode="animate" depth="standard"}
+:::
+
+**Why it matters in GATE:** 2022 and 2026-1 ask exactly which TLB/page-table/cache sequences can never
+happen. *Common mistake:* thinking a TLB hit bypasses the cache — the cache is still searched for the
+data.
 
 ::::example{#ex-cache-combos level="medium" title="Which TLB/page-table/cache sequences can never happen?" depth="standard"}
 A system has a cache and an MMU with a TLB; the cache is physically addressed; when a page is evicted
@@ -763,50 +914,127 @@ bits. Physically addressed caches sit after the TLB.
 
 ## GATE questions on this lesson
 
+Each question below is preceded by one line on what it tests and which scene walks it through; the
+animated walkthrough solves it step by step before the verified solution.
+
+GATE 2014 tests pattern 1 (EMAT from a hit ratio, in milliseconds) — revise §EMAT formulas and the scene:
+
+:::viz{#pyq-2014-viz spec="os-mem-pyq-2014" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2014-3-cs-33" tests="emat-tlb,tlb-hit-miss" depth="standard"}
+:::
+
+IT 2008 tests the same two-branch EMAT in nanoseconds — revise §EMAT formulas and the scene:
+
+:::viz{#pyq-it2008-viz spec="os-mem-pyq-it2008" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="it-2008-it-16" tests="emat-tlb" depth="standard"}
 :::
 
+GATE 2000 tests pattern 2: a 99.99 % "hit ratio" that is really a fault rate — revise §EMAT with page faults:
+
+:::viz{#pyq-2000-viz spec="os-mem-pyq-2000" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2000-a-2-22" tests="emat-page-fault,hit-ratio" depth="standard"}
+:::
+
+GATE 2011 tests the same rare-×-huge arithmetic in ns — revise §EMAT with page faults and the trick:
+
+:::viz{#pyq-2011-viz spec="os-mem-pyq-2011" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2011-cs-20" tests="emat-page-fault" depth="standard"}
 :::
 
+GATE 2018 tests solving for the fault rate from a measured average — revise §fault rate:
+
+:::viz{#pyq-2018-viz spec="os-mem-pyq-2018" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2018-cs-10" tests="emat-page-fault,fault-rate" depth="standard"}
+:::
+
+IT 2007 tests a quadratic fault rate with a dirty-page term — revise §dirty pages:
+
+:::viz{#pyq-it2007-viz spec="os-mem-pyq-it2007" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="it-2007-cs-58" tests="emat-page-fault,emat-dirty" depth="standard"}
 :::
 
+GATE 2020 chains TLB hit/miss × fault × dirty into three paths — revise §dirty pages and the scene:
+
+:::viz{#pyq-2020-viz spec="os-mem-pyq-2020" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2020-cs-53" tests="emat-dirty,emat-page-fault,emat-tlb" depth="standard"}
+:::
+
+GATE 2006 tests pattern 4: tag bits, 128 entries 4-way — revise §TLB organisation and the scene:
+
+:::viz{#pyq-2006-viz spec="os-mem-pyq-2006" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2006-cs-62" tests="tlb-organization,tlb-tag-bits" depth="standard"}
 :::
 
+GATE 2015-2 tests tag bits with a 40-bit address and no ASID in the tag — revise §TLB organisation:
+
+:::viz{#pyq-2015-viz spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2015-2-cs-25" tests="tlb-organization,tlb-tag-bits,asid" depth="standard"}
+:::
+
+GATE 1999 tests tag bits in a direct-mapped TLB — revise §TLB organisation and the scene:
+
+:::viz{#pyq-1999-viz spec="os-mem-pyq-1999" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1999-b-67-b" tests="tlb-organization,tlb-tag-bits" depth="standard"}
 :::
 
+GATE 2019 tests pattern 5: TLB reach in words — revise §TLB reach and the scene:
+
+:::viz{#pyq-2019-viz spec="os-mem-pyq-2019" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2019-cs-33" tests="tlb-reach" depth="standard"}
+:::
+
+GATE 2026-2 tests TLB storage size with ASIDs — revise §TLB reach and the scene:
+
+:::viz{#pyq-2026-2-viz spec="os-mem-pyq-2026-2" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2026-2-cs-44" tests="tlb-reach,asid,tlb-entry" depth="standard"}
 :::
 
+GATE 2003 combines TLB + two-level tables + cache — revise §multilevel tables and the scene:
+
+:::viz{#pyq-2003-viz spec="os-mem-pyq-2003" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2003-cs-78" tests="emat-multilevel,cache-vs-tlb,emat-tlb" depth="standard"}
+:::
+
+GATE 2004 asks for per-instruction time — revise §per-instruction EMAT and the scene:
+
+:::viz{#pyq-2004-viz spec="os-mem-pyq-2004" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2004-cs-47" tests="emat-instruction,emat-page-fault,emat-multilevel" depth="standard"}
 :::
 
+GATE 2022 tests which event sequences can never happen — revise §caches vs the TLB and the os-mem-cache-order scene above:
+
 :::pyq{id="cse-2022-cs-28" tests="associative-search,cache-vs-tlb" depth="standard"}
 :::
+
+GATE 2026-1 tests the same ordering rules as true/false statements — revise §caches vs the TLB and the os-mem-cache-order scene above:
 
 :::pyq{id="cse-2026-1-cs-44" tests="cache-vs-tlb,tlb-hit-miss" depth="standard"}
 :::
@@ -858,9 +1086,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
   cycle**. **Hit**: $t_{tlb} + t_m$. **Miss**: $t_{tlb} + (k+1) t_m$, then the TLB is filled.
 - **EMAT** = hit-ratio-weighted average of the paths. With faults: $(1-p) t_m + p t_f$ (faults replace
   the access); dirty victims add a write-back; faults are discovered on the TLB-miss path. Per
-  instruction: $t_{cpu} + a \cdot \text{EMAT}_{access} + p_{instr} t_f$.
+  instruction: $t_{cpu} + a \\cdot \\text{EMAT}_{access} + p_{instr} t_f$.
 - TLB entries hold **valid/dirty bits**, the **tag**, the frame and often an **ASID**; tag bits =
-  VPN bits − $\log_2(\text{sets})$. **ASIDs** let processes share the TLB without a flush; otherwise
+  VPN bits − $\\log_2(\\text{sets})$. **ASIDs** let processes share the TLB without a flush; otherwise
   the TLB is flushed on a context switch (it is never *saved*).
 - **TLB reach** = entries × page size. Physically addressed **caches sit after the TLB**: a TLB hit +
   cache miss is normal; a page-table miss + cache hit is impossible when evicted pages' blocks are
@@ -877,3 +1105,4 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
   *replaces* the access (and vice versa) — read the wording.
 - Forgetting that multilevel tables make the TLB-miss path cost one memory access **per level**.
 - Saying the TLB is saved on a context switch: it is a cache — flushed at worst, never saved.
+- Forgetting to divide the TLB reach by the word size when the memory is word-addressable.

@@ -16,24 +16,27 @@
    "x": 20,
    "y": 46,
    "w": 130,
-   "h": 42,
+   "h": 40,
    "label": "VA 0x00403ABC",
    "tone": "accent",
    "fill": "accent",
    "mono": true,
-   "size": 12,
+   "size": 11,
    "narrow": {
-    "x": 10
+    "x": 10,
+    "w": 120
    }
   },
   {
    "id": "split",
    "type": "text",
    "x": 20,
-   "y": 100,
+   "y": 102,
    "text": "",
-   "size": 12,
+   "size": 11,
+   "anchor": "start",
    "mono": true,
+   "weight": "normal",
    "narrow": {
     "x": 10,
     "size": 10
@@ -45,12 +48,15 @@
    "x": 180,
    "y": 46,
    "w": 110,
-   "h": 42,
+   "h": 40,
    "label": "TLB",
+   "tone": "ink",
+   "fill": "none",
    "mono": true,
-   "size": 13,
+   "size": 12,
    "narrow": {
-    "x": 160
+    "x": 150,
+    "w": 100
    }
   },
   {
@@ -59,12 +65,16 @@
    "x": 180,
    "y": 120,
    "w": 110,
-   "h": 42,
+   "h": 40,
    "label": "level-1 table",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
-    "x": 160
+    "x": 150,
+    "y": 116,
+    "w": 100
    }
   },
   {
@@ -73,12 +83,16 @@
    "x": 180,
    "y": 194,
    "w": 110,
-   "h": 42,
+   "h": 40,
    "label": "level-2 table",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
-    "x": 160
+    "x": 150,
+    "y": 186,
+    "w": 100
    }
   },
   {
@@ -87,13 +101,15 @@
    "x": 320,
    "y": 46,
    "w": 120,
-   "h": 42,
+   "h": 40,
    "label": "main memory",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
     "x": 10,
-    "y": 120
+    "y": 116
    }
   },
   {
@@ -102,13 +118,15 @@
    "x": 320,
    "y": 120,
    "w": 120,
-   "h": 42,
+   "h": 40,
    "label": "cache (phys.)",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
     "x": 10,
-    "y": 46
+    "y": 186
    }
   },
   {
@@ -117,15 +135,13 @@
    "x": 470,
    "y": 46,
    "w": 150,
-   "h": 42,
+   "h": 40,
    "label": "PA / word",
    "tone": "muted",
+   "fill": "none",
    "mono": true,
-   "size": 12,
-   "narrow": {
-    "x": 160,
-    "w": 170
-   }
+   "size": 11,
+   "only": "wide"
   },
   {
    "id": "a1",
@@ -159,7 +175,8 @@
    "id": "a5",
    "type": "arrow",
    "from": "mem",
-   "to": "pa"
+   "to": "pa",
+   "only": "wide"
   },
   {
    "id": "a6",
@@ -170,13 +187,24 @@
    "tone": "muted"
   },
   {
+   "id": "a7",
+   "type": "arrow",
+   "from": "mem",
+   "to": "cache",
+   "label": "cache miss",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
    "id": "note",
    "type": "text",
    "x": 320.0,
    "y": 300,
    "text": "",
+   "size": 12,
    "anchor": "middle",
-   "size": 13,
+   "mono": false,
+   "weight": "normal",
    "narrow": {
     "x": 170.0,
     "size": 11
@@ -185,18 +213,18 @@
  ],
  "steps": [
   {
-   "caption": "The address 0x00403ABC splits as L1 index 1 (10 bits), L2 index 3 (10 bits), offset 0xABC (12 bits). First the TLB is searched (1 ns): with probability 0.96 it holds the frame.",
+   "caption": "The address 0x00403ABC splits as L1 index 1 (10 bits), L2 index 3 (10 bits), offset 0xABC (12 bits). First the TLB is searched (1 ns).",
    "patches": [
     {
      "id": "split",
      "set": {
-      "text": "L1 = 1, L2 = 3, offset = 0xABC"
+      "text": "L1=1, L2=3, off=0xABC"
      }
     }
    ]
   },
   {
-   "caption": "TLB hit (96 %): translation done in 1 ns. Then the DATA: the cache is physically addressed, so it is searched with the physical address — hit with probability 0.9 (1 ns), else main memory (10 ns). Expected data time = 0.9·1 + 0.1·10 = 1.9 ns.",
+   "caption": "TLB hit (96%): translation done in 1 ns, no memory access for it. Then the DATA: the cache is physically addressed, so it is searched with the physical address — hit with probability 0.9 (1 ns), else main memory (10 ns).",
    "patches": [
     {
      "id": "tlb",
@@ -222,13 +250,13 @@
     {
      "id": "note",
      "set": {
-      "text": "hit: 1 ns TLB + data (0.9·1 + 0.1·10 = 1.9 ns)"
+      "text": "hit: 1 ns TLB + data (0.9*1+0.1*10=1.9)"
      }
     }
    ]
   },
   {
-   "caption": "TLB miss (4 %): the level-1 table is in memory — access 1 (10 ns) fetches the level-2 table's address; access 2 (10 ns) fetches the PTE with the frame. Translation alone: 1 + 2·10 = 21 ns, then the data as before (1.9 ns).",
+   "caption": "TLB miss (4%): the level-1 table is in memory — access 1 (10 ns) fetches the level-2 table's address.",
    "patches": [
     {
      "id": "tlb",
@@ -256,7 +284,12 @@
      "set": {
       "tone": "warning"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "Access 2 (10 ns) fetches the PTE with the frame from the level-2 table. Translation alone on a miss: 1 + 2 x 10 = 21 ns — one memory access PER LEVEL, which is why multilevel tables make TLB misses expensive.",
+   "patches": [
     {
      "id": "l2t",
      "set": {
@@ -273,18 +306,92 @@
     {
      "id": "note",
      "set": {
-      "text": "miss: 1 + 2·10 = 21 ns translation + 1.9 ns data"
+      "text": "miss: 1 + 2*10 = 21 ns translation"
      }
     }
    ]
   },
   {
-   "caption": "EMAT = 0.96·(1 + 1.9) + 0.04·(1 + 20 + 1.9) = 2.784 + 0.916 = 3.7 ns ≈ 4 ns. Multilevel tables make misses expensive (one memory access per level), which is exactly why the TLB exists. (GATE 2003.)",
+   "caption": "After the walk the translation is filled into the TLB, and the data access proceeds as before: cache hit (0.9, 1 ns) or memory (0.1, 10 ns). Expected data time = 0.9 x 1 + 0.1 x 10 = 1.9 ns.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l2t",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1t",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data: 0.9*1 + 0.1*10 = 1.9 ns expected"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Expected translation time: always pay the TLB (1 ns); on a 4% miss pay 2 walk accesses: 1 + 0.04 x 2 x 10 = 1.8 ns. Translation and data are sequential, so their expected times ADD.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "EMAT = 0.96·2.9 + 0.04·22.9 = 3.7 ns ≈ 4 ns"
+      "text": "translation: 1 + 0.04*2*10 = 1.8 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the walk, the translation is filled into the TLB — the next reference to the same page hits and skips both memory reads. Misses pay once, then the page is cached.",
+   "patches": [
+    {
+     "id": "tlb",
+     "set": {
+      "label": "TLB: filled",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One-line form: EMAT = t_tlb + (1-h) k t_m + c t_c + (1-c) t_m = 1 + 0.04 x 2 x 10 + 0.9 x 1 + 0.1 x 10 = 3.7 ns. Translation and data add because they are sequential.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 + 0.04*2*10 + 0.9*1 + 0.1*10 = 3.7 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = translation + data = 1.8 + 1.9 = 3.7 ns, nearest option 4 ns (GATE 2003). The 4% miss share costs 0.8 ns of the total because each miss walks TWO levels.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 1.8 + 1.9 = 3.7 ns ≈ 4 ns",
+      "weight": "bold",
+      "tone": "success"
      }
     }
    ]

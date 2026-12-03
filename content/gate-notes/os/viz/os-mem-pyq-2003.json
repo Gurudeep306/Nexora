@@ -1,0 +1,789 @@
+{
+ "version": 1,
+ "title": "PYQ 2003: TLB + two-level tables + cache",
+ "width": 640,
+ "height": 668,
+ "narrow": {
+  "width": 340,
+  "height": 668,
+  "below": 560
+ },
+ "intro": "GATE 2003: 10|10|12 split, both levels in memory, TLB 96%, cache 90%, 1/1/10 ns. Average time per virtual access?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "VA split",
+     "10 | 10 | 12"
+    ],
+    [
+     "TLB hit",
+     "96%"
+    ],
+    [
+     "cache hit",
+     "90%"
+    ],
+    [
+     "TLB/cache/mem",
+     "1 / 1 / 10 ns"
+    ],
+    [
+     "PTEs",
+     "4 B, levels in mem"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 260,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 468,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "trans",
+     "value": 1,
+     "tone": "success"
+    },
+    {
+     "label": "data",
+     "value": 0
+    },
+    {
+     "label": "EMAT",
+     "value": 0
+    }
+   ],
+   "max": 4.700000000000001,
+   "unit": " ns",
+   "label": "translation + data",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 644,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2003: 32-bit VA split 10|10|12, both page-table levels in memory, TLB hit 96%, cache hit 90%, TLB 1 ns, cache 1 ns, memory 10 ns, no faults. Average time per virtual access?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB: 1 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translation always pays the TLB search: 1 ns. On a hit (96%) nothing more.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "walk: 0.04*2*10"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a miss (4%) the TWO levels are walked in memory: 2 x 10 ns = 20 ns, weighted 0.04 x 20 = 0.8 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trans = 1.8 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Expected translation = 1 + 0.8 = 1.8 ns. Translation and data are sequential, so their expected times add.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ],
+       [
+        "data",
+        "0.9*1+0.1*10",
+        "1.9 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data = 1.9 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The data comes from the physically addressed cache: 0.9 x 1 + 0.1 x 10 = 1.9 ns expected.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ],
+       [
+        "data",
+        "0.9*1+0.1*10",
+        "1.9 ns"
+       ],
+       [
+        "EMAT",
+        "1.8 + 1.9",
+        "3.7 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 3.7 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 1.9,
+        "tone": "warning"
+       },
+       {
+        "label": "EMAT",
+        "value": 3.7000000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 1.8 + 1.9 = 3.7 ns, nearest option 4 ns. The two-level walk is why the 4% miss share costs 0.8 ns of the total.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ],
+       [
+        "data",
+        "0.9*1+0.1*10",
+        "1.9 ns"
+       ],
+       [
+        "EMAT",
+        "1.8 + 1.9",
+        "3.7 ns"
+       ],
+       [
+        "nearest opt",
+        "3.7 -> 4",
+        "4 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option: 4 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 1.9,
+        "tone": "warning"
+       },
+       {
+        "label": "EMAT",
+        "value": 3.7000000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shortcut: EMAT = t_tlb + (1-h) k t_m + c t_c + (1-c) t_m with k = levels. Plug in: 1 + 0.04 x 2 x 10 + 0.9 x 1 + 0.1 x 10 = 3.7 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ],
+       [
+        "data",
+        "0.9*1+0.1*10",
+        "1.9 ns"
+       ],
+       [
+        "EMAT",
+        "1.8 + 1.9",
+        "3.7 ns"
+       ],
+       [
+        "nearest opt",
+        "3.7 -> 4",
+        "4 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "k=2 levels"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 1.9,
+        "tone": "warning"
+       },
+       {
+        "label": "EMAT",
+        "value": 3.7000000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2003 answer: 3.7 ns ≈ 4 ns. The PTE size (4 B) is a distractor here — it would matter for table sizing, not for this EMAT.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "TLB always",
+        "1 ns",
+        "1 ns"
+       ],
+       [
+        "miss walk",
+        "0.04*2*10",
+        "0.8 ns"
+       ],
+       [
+        "translation",
+        "1 + 0.8",
+        "1.8 ns"
+       ],
+       [
+        "data",
+        "0.9*1+0.1*10",
+        "1.9 ns"
+       ],
+       [
+        "EMAT",
+        "1.8 + 1.9",
+        "3.7 ns"
+       ],
+       [
+        "nearest opt",
+        "3.7 -> 4",
+        "4 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 3.7 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "trans",
+        "value": 1.8000000000000007,
+        "tone": "success"
+       },
+       {
+        "label": "data",
+        "value": 1.9,
+        "tone": "warning"
+       },
+       {
+        "label": "EMAT",
+        "value": 3.7000000000000006,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 3.7 ns",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

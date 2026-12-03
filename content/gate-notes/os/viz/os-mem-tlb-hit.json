@@ -2,13 +2,13 @@
  "version": 1,
  "title": "A TLB hit: one memory access instead of two",
  "width": 640,
- "height": 430,
+ "height": 450,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 450,
   "below": 560
  },
- "intro": "Six references to four pages (VPNs 5, 9, 12, 33), all present in the TLB. Each reference: search the TLB, get the frame, add the offset, access memory once.",
+ "intro": "Six references to four pages (VPNs 5, 9, 12, 33), all present in the TLB. Each reference: search the TLB in parallel, get the frame, add the offset, access memory once.",
  "elements": [
   {
    "id": "va",
@@ -23,7 +23,11 @@
    "mono": true,
    "size": 13,
    "narrow": {
-    "x": 10
+    "x": 10,
+    "y": 46,
+    "w": 95,
+    "h": 40,
+    "size": 11
    }
   },
   {
@@ -34,10 +38,16 @@
    "w": 120,
    "h": 44,
    "label": "TLB",
+   "tone": "ink",
+   "fill": "none",
    "mono": true,
    "size": 13,
    "narrow": {
-    "x": 140
+    "x": 115,
+    "y": 46,
+    "w": 105,
+    "h": 40,
+    "size": 11
    }
   },
   {
@@ -49,9 +59,14 @@
    "h": 44,
    "label": "page table (memory)",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
-    "x": 140
+    "y": 116,
+    "w": 160,
+    "h": 40,
+    "size": 10
    }
   },
   {
@@ -63,10 +78,14 @@
    "h": 44,
    "label": "main memory",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
     "x": 10,
-    "y": 130
+    "y": 116,
+    "w": 150,
+    "h": 40
    }
   },
   {
@@ -77,13 +96,16 @@
    "w": 120,
    "h": 44,
    "label": "PA",
-   "tone": "success",
-   "fill": "success",
+   "tone": "muted",
+   "fill": "none",
    "mono": true,
    "size": 13,
    "narrow": {
-    "x": 160,
-    "w": 170
+    "x": 230,
+    "y": 46,
+    "w": 100,
+    "h": 40,
+    "size": 11
    }
   },
   {
@@ -129,14 +151,14 @@
      "VPN",
      "TLB?",
      "frame",
-     "mem accesses"
+     "mem acc"
     ]
    ],
    "header": true,
    "mono": true,
    "narrow": {
     "x": 10,
-    "y": 210,
+    "y": 180,
     "cellW": 64
    }
   },
@@ -144,19 +166,21 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 400,
+   "y": 420,
    "text": "",
+   "size": 13,
    "anchor": "middle",
-   "size": 14,
+   "mono": false,
+   "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 11
    }
   }
  ],
  "steps": [
   {
-   "caption": "Reference 1 to VPN 5: the TLB is searched in parallel and entry VPN 5 → frame 105 matches (a HIT). Physical address = frame 105 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 1 to VPN 5: the TLB is searched in parallel and entry VPN 5 -> frame 105 matches — a HIT (green). Physical address = frame 105 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 60 ns.",
    "patches": [
     {
      "id": "va",
@@ -169,7 +193,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 105)",
+      "label": "TLB: hit 105",
       "tone": "success",
       "fill": "success"
      }
@@ -186,13 +210,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 105"
+      "label": "PA f105"
      }
     },
     {
@@ -216,7 +240,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -237,11 +261,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1: 10+50 ns; total 60 ns"
+     }
     }
    ]
   },
   {
-   "caption": "Reference 2 to VPN 9: the TLB is searched in parallel and entry VPN 9 → frame 109 matches (a HIT). Physical address = frame 109 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 2 to VPN 9: the TLB is searched in parallel and entry VPN 9 -> frame 109 matches — a HIT (green). Physical address = frame 109 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 120 ns.",
    "patches": [
     {
      "id": "va",
@@ -254,7 +284,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 109)",
+      "label": "TLB: hit 109",
       "tone": "success",
       "fill": "success"
      }
@@ -271,13 +301,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 109"
+      "label": "PA f109"
      }
     },
     {
@@ -301,7 +331,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -329,11 +359,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2: 10+50 ns; total 120 ns"
+     }
     }
    ]
   },
   {
-   "caption": "Reference 3 to VPN 5: the TLB is searched in parallel and entry VPN 5 → frame 105 matches (a HIT). Physical address = frame 105 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 3 to VPN 5: the TLB is searched in parallel and entry VPN 5 -> frame 105 matches — a HIT (green). Physical address = frame 105 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 180 ns.",
    "patches": [
     {
      "id": "va",
@@ -346,7 +382,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 105)",
+      "label": "TLB: hit 105",
       "tone": "success",
       "fill": "success"
      }
@@ -363,13 +399,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 105"
+      "label": "PA f105"
      }
     },
     {
@@ -393,7 +429,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -428,11 +464,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3: 10+50 ns; total 180 ns"
+     }
     }
    ]
   },
   {
-   "caption": "Reference 4 to VPN 12: the TLB is searched in parallel and entry VPN 12 → frame 112 matches (a HIT). Physical address = frame 112 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 4 to VPN 12: the TLB is searched in parallel and entry VPN 12 -> frame 112 matches — a HIT (green). Physical address = frame 112 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 240 ns.",
    "patches": [
     {
      "id": "va",
@@ -445,7 +487,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 112)",
+      "label": "TLB: hit 112",
       "tone": "success",
       "fill": "success"
      }
@@ -462,13 +504,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 112"
+      "label": "PA f112"
      }
     },
     {
@@ -492,7 +534,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -534,11 +576,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4: 10+50 ns; total 240 ns"
+     }
     }
    ]
   },
   {
-   "caption": "Reference 5 to VPN 33: the TLB is searched in parallel and entry VPN 33 → frame 133 matches (a HIT). Physical address = frame 133 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 5 to VPN 33: the TLB is searched in parallel and entry VPN 33 -> frame 133 matches — a HIT (green). Physical address = frame 133 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 300 ns.",
    "patches": [
     {
      "id": "va",
@@ -551,7 +599,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 133)",
+      "label": "TLB: hit 133",
       "tone": "success",
       "fill": "success"
      }
@@ -568,13 +616,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 133"
+      "label": "PA f133"
      }
     },
     {
@@ -598,7 +646,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -647,11 +695,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5: 10+50 ns; total 300 ns"
+     }
     }
    ]
   },
   {
-   "caption": "Reference 6 to VPN 9: the TLB is searched in parallel and entry VPN 9 → frame 109 matches (a HIT). Physical address = frame 109 with the same offset: only ONE main-memory access is needed. The page table in memory is not touched.",
+   "caption": "Reference 6 to VPN 9: the TLB is searched in parallel and entry VPN 9 -> frame 109 matches — a HIT (green). Physical address = frame 109 with the same offset: only ONE main-memory access. The page table in memory is not touched. Running total so far: 360 ns.",
    "patches": [
     {
      "id": "va",
@@ -664,7 +718,7 @@
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: hit (frame 109)",
+      "label": "TLB: hit 109",
       "tone": "success",
       "fill": "success"
      }
@@ -681,13 +735,13 @@
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: 1 access"
+      "label": "1 access"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 109"
+      "label": "PA f109"
      }
     },
     {
@@ -711,7 +765,7 @@
         "VPN",
         "TLB?",
         "frame",
-        "mem accesses"
+        "mem acc"
        ],
        [
         "1",
@@ -767,11 +821,17 @@
        ]
       ]
      }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6: 10+50 ns; total 360 ns"
+     }
     }
    ]
   },
   {
-   "caption": "All 6 references hit. Without a TLB each would cost two memory accesses (one for the page table, one for the word): 100 ns each. With the TLB (hit ratio 1 here) each costs TLB 10 ns + one access 50 ns = 60 ns. That is the entire point of the TLB.",
+   "caption": "All 6 references hit (hit ratio 1 here). Each cost TLB 10 ns + one memory access 50 ns = 60 ns, total 360 ns. Without a TLB each would cost two memory accesses: 100 ns each, 600 ns total. The TLB cut the cost in half even in this tiny example.",
    "patches": [
     {
      "id": "tlb",
@@ -792,7 +852,20 @@
     {
      "id": "note",
      "set": {
-      "text": "hit: 10 + 50 = 60 ns per access, vs 100 ns without a TLB"
+      "text": "6 hits: 360 ns vs 600 ns no TLB",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a real program the hit ratio is not 1 but stays high (typically above 90%) because of locality: a process loops over the same few pages, so a small TLB covers its working set. GATE questions hand you h between 0.6 and 0.9999 — the EMAT formula weights exactly these two paths by h and 1-h.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "real programs: h > 0.9 by locality"
      }
     }
    ]

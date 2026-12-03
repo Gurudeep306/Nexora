@@ -1,0 +1,568 @@
+{
+ "version": 1,
+ "title": "PYQ 2011: one fault in a million",
+ "width": 640,
+ "height": 422,
+ "narrow": {
+  "width": 340,
+  "height": 422,
+  "below": 560
+ },
+ "intro": "GATE 2011: page fault service 10 ms, average memory access 20 ns, one fault per 10^6 accesses. EMAT?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "memory access",
+     "20 ns"
+    ],
+    [
+     "page fault service",
+     "10 ms"
+    ],
+    [
+     "fault rate p",
+     "1 / 10^6"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 188,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 208,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 398,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2011: page fault service 10 ms, average memory access 20 ns, one fault per 10^6 accesses. One unit first: 10 ms = 10^7 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 ms = 10^7 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Non-faulting accesses (probability 1 - 10^-6) cost 20 ns: contribution about 20 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "normal: ~20 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Faulting accesses (p = 10^-6) cost 10^7 ns: contribution = 10^-6 x 10^7 = 10 ns. A million times rarer, a million times costlier — it adds HALF the normal path.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fault: 10 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = (1-p) x 20 + p x 10^7 = 20 + 10 = 30 ns. Answer: 30 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ],
+       [
+        "EMAT",
+        "20 + 10",
+        "30 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 30 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare with the raw 20 ns: the effective time is 50% worse. Never round a tiny probability to zero when the cost is huge — multiply first, then decide.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ],
+       [
+        "EMAT",
+        "20 + 10",
+        "30 ns"
+       ],
+       [
+        "vs raw",
+        "30 vs 20 ns",
+        "+50%"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "+50% over raw"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the rate were 10^-8, the fault term would be 0.1 ns and truly negligible. The product p x t_f is the only thing that matters.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ],
+       [
+        "EMAT",
+        "20 + 10",
+        "30 ns"
+       ],
+       [
+        "vs raw",
+        "30 vs 20 ns",
+        "+50%"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p*t_f = 10 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shortcut: EMAT ≈ t_m + p x t_f when p is tiny (the (1-p) factor barely changes t_m). Here 20 + 10 = 30 ns directly.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ],
+       [
+        "EMAT",
+        "20 + 10",
+        "30 ns"
+       ],
+       [
+        "vs raw",
+        "30 vs 20 ns",
+        "+50%"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shortcut t_m+p*t_f"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2011 answer: 30 ns. Same pattern as 2000 (1.9999 µs) and 2018 (finding p from a measured average).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "units",
+        "10 ms = 10^7 ns",
+        "10^7 ns"
+       ],
+       [
+        "normal part",
+        "(1-p) x 20",
+        "20 ns"
+       ],
+       [
+        "fault part",
+        "10^-6 x 10^7",
+        "10 ns"
+       ],
+       [
+        "EMAT",
+        "20 + 10",
+        "30 ns"
+       ],
+       [
+        "vs raw",
+        "30 vs 20 ns",
+        "+50%"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 30 ns"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 30 ns",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

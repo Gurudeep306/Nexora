@@ -2,87 +2,102 @@
  "version": 1,
  "title": "A TLB miss costs one extra memory access — and fills the TLB",
  "width": 640,
- "height": 430,
+ "height": 470,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 470,
   "below": 560
  },
- "intro": "A reference to VPN 7 when the TLB is empty. TLB lookup 10 ns, memory access 50 ns. First the miss path, then the same page again: now it hits.",
+ "intro": "A reference to VPN 7 when the TLB is empty. TLB lookup 10 ns, memory access 50 ns. The timeline shows the miss path; then the same page is referenced again and hits.",
  "elements": [
   {
    "id": "va",
    "type": "box",
    "x": 20,
-   "y": 50,
+   "y": 46,
    "w": 110,
-   "h": 44,
+   "h": 40,
    "label": "VA: VPN 7",
    "tone": "accent",
    "fill": "accent",
    "mono": true,
-   "size": 13,
+   "size": 12,
    "narrow": {
-    "x": 10
+    "x": 10,
+    "w": 95,
+    "size": 11
    }
   },
   {
    "id": "tlb",
    "type": "box",
    "x": 170,
-   "y": 50,
+   "y": 46,
    "w": 120,
-   "h": 44,
+   "h": 40,
    "label": "TLB: empty",
+   "tone": "ink",
+   "fill": "none",
    "mono": true,
-   "size": 13,
+   "size": 12,
    "narrow": {
-    "x": 140
+    "x": 115,
+    "w": 110,
+    "size": 11
    }
   },
   {
    "id": "pt",
    "type": "box",
    "x": 170,
-   "y": 130,
+   "y": 116,
    "w": 120,
-   "h": 44,
+   "h": 40,
    "label": "page table (memory)",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
-    "x": 140
+    "x": 160,
+    "w": 170,
+    "size": 10
    }
   },
   {
    "id": "mem",
    "type": "box",
    "x": 330,
-   "y": 50,
+   "y": 46,
    "w": 130,
-   "h": 44,
+   "h": 40,
    "label": "main memory",
    "tone": "muted",
-   "size": 12,
+   "fill": "none",
+   "mono": false,
+   "size": 11,
    "narrow": {
     "x": 10,
-    "y": 130
+    "y": 116,
+    "w": 140
    }
   },
   {
    "id": "pa",
    "type": "box",
    "x": 500,
-   "y": 50,
+   "y": 46,
    "w": 120,
-   "h": 44,
+   "h": 40,
    "label": "PA",
    "tone": "muted",
+   "fill": "none",
    "mono": true,
-   "size": 13,
+   "size": 12,
    "narrow": {
-    "x": 160,
-    "w": 170
+    "x": 235,
+    "w": 95,
+    "size": 11
    }
   },
   {
@@ -114,35 +129,71 @@
    "from": "pt",
    "to": "tlb",
    "label": "fill TLB",
-   "tone": "warning"
+   "tone": "muted"
   },
   {
    "id": "a5",
    "type": "arrow",
    "from": "mem",
-   "to": "pa"
+   "to": "pa",
+   "only": "wide"
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 190,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 110,
+   "label": "one reference, ns",
+   "bars": [
+    {
+     "from": 0,
+     "to": 10,
+     "label": "TLB"
+    },
+    {
+     "from": 10,
+     "to": 60,
+     "label": "PTE"
+    },
+    {
+     "from": 60,
+     "to": 110,
+     "label": "word"
+    }
+   ],
+   "narrow": {
+    "x": 10,
+    "y": 180,
+    "w": 320
+   }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 220,
+   "y": 290,
    "text": "",
+   "size": 13,
    "anchor": "middle",
-   "size": 14,
+   "mono": false,
+   "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 210,
-    "size": 12
+    "y": 280,
+    "size": 11
    }
   },
   {
    "id": "ch",
    "type": "chart",
    "x": 20,
-   "y": 260,
+   "y": 320,
    "w": 600,
-   "h": 150,
+   "h": 130,
    "bars": [
     {
      "label": "no TLB",
@@ -150,29 +201,29 @@
      "tone": "danger"
     },
     {
-     "label": "TLB, all hit",
+     "label": "all hit",
      "value": 60.0,
      "tone": "success"
     },
     {
-     "label": "TLB, hit 0.9",
+     "label": "h=0.9",
      "value": 65.0,
      "tone": "accent"
     }
    ],
    "max": 100,
    "unit": " ns",
-   "label": "EMAT per memory access",
+   "label": "EMAT per access",
    "narrow": {
     "x": 10,
-    "y": 250,
+    "y": 310,
     "w": 320
    }
   }
  ],
  "steps": [
   {
-   "caption": "The CPU issues a virtual address with VPN 7. The TLB is searched in parallel on all entries: no match — a MISS (red). The translation is not lost; it has to be fetched the slow way.",
+   "caption": "The CPU issues a virtual address with VPN 7. The TLB is searched in parallel on all entries: no match — a MISS (red). The translation must be fetched the slow way; nothing is lost, it just costs more.",
    "patches": [
     {
      "id": "tlb",
@@ -192,7 +243,7 @@
    ]
   },
   {
-   "caption": "Miss path: read the page-table entry from main memory — that is memory access 1 (50 ns). The page table always lives in memory; only the TLB is fast.",
+   "caption": "Miss path, part 1: read the page-table entry from main memory — memory access 1 (50 ns), the PTE bar on the timeline. The page table always lives in memory; only the TLB is fast.",
    "patches": [
     {
      "id": "pt",
@@ -205,18 +256,24 @@
     {
      "id": "a3",
      "set": {
-      "label": "read PTE (access 1)"
+      "label": "read PTE"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 60
      }
     }
    ]
   },
   {
-   "caption": "The kernel/hardware copies VPN 7 → frame 107 into the TLB (the fill). From now on this page translates without touching the page table.",
+   "caption": "The hardware copies VPN 7 -> frame 107 into the TLB (the fill). From now on this page translates without touching the page table — misses are an investment, not just a cost.",
    "patches": [
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: fill 7→107",
+      "label": "TLB: fill 7->107",
       "tone": "warning",
       "fill": "warning"
      }
@@ -231,20 +288,31 @@
    ]
   },
   {
-   "caption": "Then the actual word is read from memory — access 2 (50 ns) — and the physical address is frame 107 + the same offset. Total for the miss: 10 (TLB) + 50 (PTE) + 50 (word) = 110 ns.",
+   "caption": "GATE convention: the TLB fill itself is free — only the memory accesses are counted. (Some real hardware charges a little; questions that care say so explicitly.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB fill is free in GATE models"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss path, part 2: the actual word is read from memory — access 2 (50 ns). Total for the miss: 10 (TLB) + 50 (PTE) + 50 (word) = 110 ns, frame 107 + the same offset.",
    "patches": [
     {
      "id": "mem",
      "set": {
       "tone": "accent",
       "fill": "accent",
-      "label": "memory: access 2"
+      "label": "access 2"
      }
     },
     {
      "id": "pa",
      "set": {
-      "label": "PA: frame 107",
+      "label": "PA f107",
       "tone": "accent",
       "fill": "accent"
      }
@@ -256,26 +324,32 @@
      }
     },
     {
+     "id": "g",
+     "set": {
+      "cursor": 110
+     }
+    },
+    {
      "id": "note",
      "set": {
-      "text": "miss cost = 10 + 100 = 110 ns"
+      "text": "miss = 10+50+50 = 110 ns"
      }
     }
    ]
   },
   {
-   "caption": "The next reference to VPN 7 HITS: 10 + 50 = 60 ns. This is why the hit ratio matters more than the miss cost: a few misses are fine, a low hit ratio is not.",
+   "caption": "The next reference to VPN 7 HITS: only 10 + 50 = 60 ns. This is why the hit ratio matters more than the miss cost: a few misses are fine, a low hit ratio is not — and each miss warms the TLB for the future.",
    "patches": [
     {
      "id": "va",
      "set": {
-      "label": "VA: VPN 7 again"
+      "label": "VA: 7 again"
      }
     },
     {
      "id": "tlb",
      "set": {
-      "label": "TLB: HIT (frame 107)",
+      "label": "TLB: hit 107",
       "tone": "success",
       "fill": "success"
      }
@@ -301,20 +375,52 @@
      }
     },
     {
+     "id": "g",
+     "set": {
+      "t1": 60,
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "TLB"
+       },
+       {
+        "from": 10,
+        "to": 60,
+        "label": "word"
+       }
+      ],
+      "cursor": 60
+     }
+    },
+    {
      "id": "note",
      "set": {
-      "text": "hit cost = 10 + 50 = 60 ns — half the miss cost"
+      "text": "hit = 10+50 = 60 ns — half the miss"
      }
     }
    ]
   },
   {
-   "caption": "Effective access time with hit ratio h = 0.9: h·(10+50) + (1−h)·(10+100) = 65 ns, against 100 ns with no TLB at all and 60.0 ns if every access hit. The TLB more than halves the average even with 10 % misses.",
+   "caption": "Concrete run: 10 references to VPN 7 — the first misses and fills the TLB, the other 9 hit. Total = 110 + 9 x 60 = 650 ns, i.e. 65 ns per reference on average: exactly the weighted average with h = 0.9.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "EMAT = 0.9·60 + 0.1·110 = 65 ns (no TLB: 100 ns)"
+      "text": "10 refs: 110 + 9*60 = 650 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With hit ratio h = 0.9: EMAT = 0.9 x 60 + 0.1 x 110 = 65 ns, against 100 ns with no TLB at all and 60.0 ns if every access hit. The chart compares all three; the TLB more than halves the average even with 10% misses.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 0.9*60 + 0.1*110 = 65 ns",
+      "weight": "bold",
+      "tone": "success"
      }
     }
    ]

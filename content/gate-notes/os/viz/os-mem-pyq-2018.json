@@ -1,0 +1,593 @@
+{
+ "version": 1,
+ "title": "PYQ 2018: finding the fault rate from a measurement",
+ "width": 640,
+ "height": 474,
+ "narrow": {
+  "width": 340,
+  "height": 474,
+  "below": 560
+ },
+ "intro": "GATE 2018: access costs M=100 ns present, D=10 ms faulting, measured average X=200 ns. Fault rate p?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "present cost M",
+     "100 ns"
+    ],
+    [
+     "fault cost D",
+     "10 ms"
+    ],
+    [
+     "measured avg X",
+     "200 ns"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 188,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 208,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 450,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2018: in a demand-paging system an access costs M if the page is present and D if it faults; measured average is X. Which expression gives the fault rate p?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "X=(1-p)M+pD"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Model: X = (1-p) M + p D — a weighted average of the two costs.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "X-M=p(D-M)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rearrange: X - M = p D - p M = p (D - M).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p=(X-M)/(D-M)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So p = (X - M) / (D - M). The numerator must vanish when X = M (no faults) — that sanity check kills the inverted distractors.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ],
+       [
+        "D-M",
+        "10^7 - 100",
+        "9999900"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D-M=9999900"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With numbers M = 100 ns, D = 10 ms = 10^7 ns, X = 200 ns: D - M = 10^7 - 100 = 9 999 900.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ],
+       [
+        "D-M",
+        "10^7 - 100",
+        "9999900"
+       ],
+       [
+        "X-M",
+        "200 - 100",
+        "100"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "X-M=100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "X - M = 100, so p = 100 / 9 999 900 ≈ 1.0 x 10^-5 — one fault in about 10^5 accesses.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ],
+       [
+        "D-M",
+        "10^7 - 100",
+        "9999900"
+       ],
+       [
+        "X-M",
+        "200 - 100",
+        "100"
+       ],
+       [
+        "p",
+        "100/9999900",
+        "1.00e-05"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p ≈ 1e-5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Closest option: 10^-5. The distractors (D-M)/(X-M), (D-X)/(D-M), (X-M)/(D-X) invert or misplace the terms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ],
+       [
+        "D-M",
+        "10^7 - 100",
+        "9999900"
+       ],
+       [
+        "X-M",
+        "200 - 100",
+        "100"
+       ],
+       [
+        "p",
+        "100/9999900",
+        "1.00e-05"
+       ],
+       [
+        "closest opt",
+        "10^-5",
+        "A"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2018 answer: p = (X - M)/(D - M). Same weighted-average pattern as every EMAT question — solve for the unknown instead of guessing.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "model",
+        "X=(1-p)M+pD",
+        "-"
+       ],
+       [
+        "rearrange",
+        "X-M = p(D-M)",
+        "-"
+       ],
+       [
+        "solve",
+        "p=(X-M)/(D-M)",
+        "-"
+       ],
+       [
+        "D-M",
+        "10^7 - 100",
+        "9999900"
+       ],
+       [
+        "X-M",
+        "200 - 100",
+        "100"
+       ],
+       [
+        "p",
+        "100/9999900",
+        "1.00e-05"
+       ],
+       [
+        "closest opt",
+        "10^-5",
+        "A"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer (X-M)/(D-M)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer (X-M)/(D-M)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
