@@ -377,6 +377,119 @@ def base_carry_column():
                 "Two octal numbers lined up by place: 37 above 45. Carries will appear above the columns.", els, steps)
 
 
+@scene
+def fraction_group_pad():
+    b = "11"
+    hx = "1011"
+    v1 = nl.value("0." + b, 2)
+    v2 = nl.value("0." + hx, 2)
+    assert v1 == F(3, 4) and v2 == F(11, 16)
+    assert nl.value("0.110", 2) == v1 and nl.value("0.011", 2) == F(3, 8) and nl.value("0.B", 16) == v2
+    cw, ch = 48, 48
+    x0, y1, y2 = 200, 80, 230
+    els = [text("head", 280, 26, "Grouping fractions: pad on the right", anchor="middle", size=24, weight="bold")]
+    els.append(text("l1", 16, y1 + 32, "(0.11)₂", size=24, mono=True))
+    els.append(text("d1", 152, y1 + 34, "0.", size=26, mono=True, weight="bold"))
+    for i, c in enumerate(b):
+        els.append(box(f"c{i}", x0 + i * cw, y1, cw - 4, ch, c, mono=True, size=26, hidden=True))
+    els.append(box("p2", x0 + 2 * cw, y1, cw - 4, ch, "0", mono=True, size=26, hidden=True, dashed=True, tone="muted"))
+    els.append({"id": "g1", "type": "line", "points": [[x0 + 4, y1 + ch + 10], [x0 + 4, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 10]], "tone": "subject", "hidden": True})
+    els.append(text("g1t", x0 + 1.5 * cw - 2, y1 + ch + 50, "110 → 6", anchor="middle", size=22, mono=True, weight="bold", tone="subject", hidden=True))
+    els.append(text("a1", 552, y1 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
+    els.append(text("l2", 16, y2 + 32, "(0.1011)₂", size=24, mono=True))
+    els.append(text("d2", 152, y2 + 34, "0.", size=26, mono=True, weight="bold"))
+    for i, c in enumerate(hx):
+        els.append(box(f"h{i}", x0 + i * cw, y2, cw - 4, ch, c, mono=True, size=26, hidden=True))
+    els.append({"id": "g2", "type": "line", "points": [[x0 + 4, y2 + ch + 10], [x0 + 4, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 10]], "tone": "info", "hidden": True})
+    els.append(text("g2t", x0 + 2 * cw, y2 + ch + 50, "1011 → B", anchor="middle", size=22, mono=True, weight="bold", tone="info", hidden=True))
+    els.append(text("a2", 552, y2 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
+    els.append(text("trap", 280, 356, "", anchor="middle", size=20, tone="danger"))
+    steps = [
+        step("Fraction groups start at the radix point and run right. (0.11)₂ has two fraction bits — one short of an octal group of three.",
+             ("c0", {"hidden": False}), ("c1", {"hidden": False})),
+        step("Pad on the RIGHT, away from the point: .110. The added 0·2⁻³ term changes nothing, so the value stays 3/4.",
+             ("p2", {"hidden": False}), ("g1", {"hidden": False}), ("g1t", {"hidden": False})),
+        step("The full group 110 reads as the octal digit 6: (0.11)₂ = (0.6)₈ = 6/8 = 0.75.",
+             ("a1", {"text": "= (0.6)₈ = 0.75"})),
+        step("Hex groups are fours from the point: (0.1011)₂ already has one full group, 1011.",
+             *[(f"h{i}", {"hidden": False}) for i in range(4)]),
+        step("1011 = B, so (0.1011)₂ = (0.B)₁₆ = 11/16 = 0.6875.",
+             ("g2", {"hidden": False}), ("g2t", {"hidden": False}), ("a2", {"text": "= (0.B)₁₆"})),
+        step("Never pad toward the point: (0.011)₂ = 0.375 = (0.3)₈, not 0.75. Left-padding a fraction moves every bit one place right and shrinks the value.",
+             ("trap", {"text": "Left-padding .11 → .011 gives (0.3)₈ = 0.375, half the value. Pad away from the point."})),
+    ]
+    return spec("Grouping binary fractions: pad on the right", 560, 380,
+                "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.", els, steps)
+
+
+@scene
+def octal_multiply():
+    a, m = "26", "7"
+    n = nl.value(a, 8) * int(m, 8)
+    prod = nl.to_base(n, 8)
+    assert prod == "232" and n == 154 and 6 * 7 == 5 * 8 + 2 and 2 * 7 + 5 == 2 * 8 + 3
+    xs = [270, 340]   # columns: 8s, 1s
+    y = 90
+    els = [text("head", 280, 22, "Multiplying (26)₈ × (7)₈: carries can be bigger than 1", anchor="middle", size=17, weight="bold")]
+    els.append(text("a0", xs[0], y, a[0], anchor="middle", size=28, mono=True))
+    els.append(text("a1", xs[1], y, a[1], anchor="middle", size=28, mono=True))
+    els.append(text("b1", xs[1], y + 44, m, anchor="middle", size=28, mono=True))
+    els.append(text("plus", xs[0] - 44, y + 44, "×", anchor="middle", size=28, mono=True))
+    els.append({"id": "bar", "type": "line", "points": [[220, y + 68], [390, y + 68]]})
+    for k in range(2):
+        els.append(text(f"s{k}", xs[k], y + 102, "", anchor="middle", size=28, mono=True, tone="success", weight="bold"))
+        els.append(text(f"cy{k}", xs[k] - 20, y - 26, "", anchor="middle", size=18, mono=True, tone="warning"))
+    els.append(text("s2", xs[0] - 56, y + 102, "", anchor="middle", size=28, mono=True, tone="success", weight="bold"))
+    els.append(text("cy2", xs[0] - 56, y - 26, "", anchor="middle", size=18, mono=True, tone="warning"))
+    els.append(text("work", 280, y + 152, "", anchor="middle", size=16))
+    els.append(text("chk", 280, y + 184, "", anchor="middle", size=15, tone="muted"))
+    steps = [
+        step("Units: 6 × 7 = 42. In base 8, 42 = 5·8 + 2, so write 2 and carry 5 — the carry is bigger than 1.",
+             ("s1", {"text": "2"}), ("cy0", {"text": "5"}), ("work", {"text": "6 × 7 = 42 = 5·8 + 2"})),
+        step("Eights: 2 × 7 + the carry 5 = 19 = 2·8 + 3, so write 3 and carry 2.",
+             ("s0", {"text": "3"}), ("cy2", {"text": "2"}), ("work", {"text": "2 × 7 + 5 = 19 = 2·8 + 3"})),
+        step("The last carry becomes the leading digit: (26)₈ × (7)₈ = (232)₈.",
+             ("s2", {"text": "2"}), ("work", {"text": "(26)₈ × (7)₈ = (232)₈"})),
+        step("Check in decimal: 22 × 7 = 154, and (232)₈ = 2·64 + 3·8 + 2 = 154.", ("chk", {"text": "22 × 7 = 154 = 2·64 + 3·8 + 2 ✓"})),
+    ]
+    assert nl.value(a, 8) == 22
+    return spec("Column multiplication in base 8", 560, 320,
+                "The octal numbers 26 and 7 lined up for multiplication, with carries above the columns and the product below the bar.", els, steps)
+
+
+@scene
+def popcount_hex():
+    hx = "50C7"
+    bits = "".join(nl.to_base(nl.digit(c), 2, 4) for c in hx)
+    counts = [bin(int(c, 2)).count("1") for c in [bits[i:i + 4] for i in range(0, 16, 4)]]
+    total = bin(int(hx, 16)).count("1")
+    assert bits == "0101000011000111" and counts == [2, 0, 2, 3] and total == 7 and sum(counts) == total
+    cw, gap = 30, 16
+    x0, y0 = 56, 90
+    els = [text("head", 280, 22, "Counting the 1s of (50C7)₁₆ one hex digit at a time", anchor="middle", size=17, weight="bold")]
+    for gi, c in enumerate(hx):
+        gx = x0 + gi * (4 * cw + gap)
+        els.append(text(f"d{gi}", gx + 2 * cw, y0 - 28, c, anchor="middle", size=20, mono=True, weight="bold", tone="info", hidden=True))
+        for i in range(4):
+            els.append(box(f"b{gi}_{i}", gx + i * cw, y0, cw - 4, 44, bits[gi * 4 + i], mono=True, size=20, hidden=True))
+        els.append(text(f"n{gi}", gx + 2 * cw, y0 + 76, "", anchor="middle", size=17, mono=True, tone="subject", weight="bold"))
+    els.append(text("tot", 280, y0 + 118, "", anchor="middle", size=18, weight="bold", tone="success"))
+    steps = [
+        step("Each hex digit is its own 4-bit group. First digit 5 = 0101, which has two 1s.",
+             *[(f"b0_{i}", {"hidden": False}) for i in range(4)], ("d0", {"hidden": False}), ("n0", {"text": "5 → 2 ones"})),
+        step("Second digit 0 = 0000: zero 1s.",
+             *[(f"b1_{i}", {"hidden": False}) for i in range(4)], ("d1", {"hidden": False}), ("n1", {"text": "0 → 0 ones"})),
+        step("Third digit C = 1100: two 1s.",
+             *[(f"b2_{i}", {"hidden": False}) for i in range(4)], ("d2", {"hidden": False}), ("n2", {"text": "C → 2 ones"})),
+        step("Fourth digit 7 = 0111: three 1s.",
+             *[(f"b3_{i}", {"hidden": False}) for i in range(4)], ("d3", {"hidden": False}), ("n3", {"text": "7 → 3 ones"})),
+        step(f"Add the per-digit counts: 2 + 0 + 2 + 3 = {total}. So (50C7)₁₆ = {bits} in binary has {total} ones.",
+             ("tot", {"text": f"2 + 0 + 2 + 3 = {total} ones  ({bits})"})),
+    ]
+    return spec("Popcount: counting 1s hex digit by hex digit", 560, 250,
+                "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.", els, steps)
+
+
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 
 def _peel_rows(x, base, n):

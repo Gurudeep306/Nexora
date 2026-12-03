@@ -138,4 +138,83 @@ fr = fb.rjust(9, "0")
 assert "".join(str(int(fr[i:i + 3], 2)) for i in range(0, 9, 3)) == "205"
 assert "".join(str(int(fb.ljust(9, "0")[i:i + 3], 2)) for i in range(0, 9, 3)) == "412"
 
+
+# Polish pass: the ten added worked examples, every number re-derived.
+assert regroup("10110", 2, 4) == "112" and v("10110", 2) == 22 == v("112", 4)
+assert regroup("A5F3", 16, 8) == "122763" and v("A5F3", 16) == 42483 == v("122763", 8)
+assert 2 * 256 + 10 * 16 + 3 == 0x2A3 == 675
+assert pop(9 * 4096 + 9 * 256 + 9 * 16 + 9) == pop(0x9999) == 8
+assert regroup("0.74", 8, 16) == "0.F" and v("0.74", 8) == F(15, 16) == v("0.F", 16)
+assert regroup("0.5", 8, 16) == "0.A" and v("0.5", 8) == F(5, 8) == F(10, 16) == v("0.A", 16)
+assert nl.to_base(0x3A + 0x5F, 16) == "99" and 0x3A + 0x5F == 153 and 0xA + 0xF == 25 == 16 + 9
+assert nl.to_base(0x100 - 1, 16) == "FF" and 0x100 - 1 == 255
+assert float(v("2C.8", 16)) == 44.5 and regroup("2C.8", 16, 8) == "54.4" and v("54.4", 8) == F(89, 2)
+assert nl.to_base(v("14", 8) * 5, 8) == "74" and v("14", 8) * 5 == 60 and 4 * 5 == 2 * 8 + 4
+has("$(10110)_2 = (112)_4$", "$(A5F3)_{16} = (122763)_8$", "$(2A3)_{16} = 675$", "8 ones.",
+    "$(0.74)_8 = (0.F)_{16} = 0.9375$", "$(0.5)_8 = (0.A)_{16}$", "$(99)_{16}$", "$(FF)_{16}$",
+    "$(2C.8)_{16} = 44.5 = (54.4)_8$", "$(74)_8$")
+
+import re as _re
+def oval(t):
+    m = _re.match(r'^\$\(([^)]+)\)_\{(\d+)\}\$', t)
+    if m:
+        try:
+            return v(m.group(1), int(m.group(2)))
+        except AssertionError:
+            return None  # a distractor with digits >= base
+    m = _re.match(r'^([0-9]+(?:\.[0-9]+)?)$', t)
+    return F(m.group(1)) if m else None
+
+q = P["nx-dl-01-02-q10"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("110101101", 2)][0])
+q = P["nx-dl-01-02-q11"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("101110011", 2)][0])
+q = P["nx-dl-01-02-q12"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1110101", 2)][0])
+q = P["nx-dl-01-02-q13"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("10011110101", 2)][0])
+q = P["nx-dl-01-02-q14"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1011010", 2)][0])
+q = P["nx-dl-01-02-q15"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("725", 8)][0])
+q = P["nx-dl-01-02-q16"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("3F2C", 16)][0])
+q = P["nx-dl-01-02-q17"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1657", 8)][0])
+q = P["nx-dl-01-02-q18"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("9E4A", 16)][0])
+q = P["nx-dl-01-02-q19"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("10000", 8)][0])
+q = P["nx-dl-01-02-q20"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("10110", 2)][0])
+q = P["nx-dl-01-02-q21"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("B7", 16)][0])
+q = P["nx-dl-01-02-q22"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("3210", 4)][0])
+q = P["nx-dl-01-02-q23"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("0.11", 2)][0])
+q = P["nx-dl-01-02-q24"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("0.1011", 2)][0])
+q = P["nx-dl-01-02-q25"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("0.74", 8)][0])
+q = P["nx-dl-01-02-q26"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("0.101", 2)][0])
+q = P["nx-dl-01-02-q27"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("2D.6", 16)][0])
+q = P["nx-dl-01-02-q28"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("35.2", 8)][0])
+q = P["nx-dl-01-02-q29"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1C.F", 16)][0])
+nl.assert_nat(P["nx-dl-01-02-q30"], pop(32351))
+nl.assert_nat(P["nx-dl-01-02-q31"], pop(20679))
+nl.assert_nat(P["nx-dl-01-02-q32"], pop(39321))
+nl.assert_nat(P["nx-dl-01-02-q33"], pop(65535))
+nl.assert_nat(P["nx-dl-01-02-q34"], pop(1093))
+nl.assert_nat(P["nx-dl-01-02-q35"], int(v("37", 8) + v("45", 8)))
+nl.assert_nat(P["nx-dl-01-02-q36"], int(v("A9", 16) - v("3F", 16)))
+nl.assert_nat(P["nx-dl-01-02-q37"], int(v("26", 8) * v("7", 8)))
+nl.assert_nat(P["nx-dl-01-02-q38"], int(v("14", 8) * v("5", 8)))
+nl.assert_nat(P["nx-dl-01-02-q39"], int(v("3A", 16) + v("5F", 16)))
+nl.assert_nat(P["nx-dl-01-02-q40"], int(v("72", 8) + v("36", 8)))
+q = P["nx-dl-01-02-q41"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("4002", 8) - v("1765", 8)][0])
+q = P["nx-dl-01-02-q42"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("100", 16) - v("1", 16)][0])
+q = P["nx-dl-01-02-q43"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("5000", 8) - v("2467", 8)][0])
+q = P["nx-dl-01-02-q44"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1000", 8) - v("1", 8)][0])
+q = P["nx-dl-01-02-q45"]; vals = {"A": v("110101111", 2), "B": v("1AF", 16), "C": v("D78", 16), "D": v("431", 8)}; nl.assert_msq(q, [k for k, x in vals.items() if x == v("657", 8)])
+q = P["nx-dl-01-02-q46"]; vals = {"A": v("72.14", 8), "B": v("58.75", 10), "C": v("3AC", 16), "D": v("72.6", 8)}; nl.assert_msq(q, [k for k, x in vals.items() if x == v("3A.C", 16)])
+q = P["nx-dl-01-02-q47"]; vals = {"A": v("2D", 16), "B": v("45", 10), "C": v("101101", 2), "D": v("261", 8)}; nl.assert_msq(q, [k for k, x in vals.items() if x == v("231", 4)])
+q = P["nx-dl-01-02-q48"]; vals = {"A": v("0.6", 8), "B": v("0.75", 10), "C": v("0.3", 8), "D": v("0.B", 16)}; nl.assert_msq(q, [k for k, x in vals.items() if x == v("0.11", 2)])
+q = P["nx-dl-01-02-q49"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("657", 8)][0])
+q = P["nx-dl-01-02-q50"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("4321", 8)][0])
+q = P["nx-dl-01-02-q51"]; vals = {k: oval(t) for k, t in nl.option_values(q).items()}; nl.assert_mcq(q, [k for k, x in vals.items() if x == v("1010110", 2)][0])
+nl.assert_nat(P["nx-dl-01-02-q52"], pop(16**3 + 9 + 16**2 + 7 + 16 + 5 + 3))
+nl.assert_nat(P["nx-dl-01-02-q53"], len(nl.to_base(4294967295, 8)))
+nl.assert_nat(P["nx-dl-01-02-q54"], len(nl.to_base(4294967295, 16)))
+nl.assert_nat(P["nx-dl-01-02-q55"], len(nl.to_base(1048575, 8)))
+nl.assert_nat(P["nx-dl-01-02-q56"], len(nl.to_base(65536, 4)))
+nl.assert_nat(P["nx-dl-01-02-q57"], int(v("3F2C", 16)))
+nl.assert_nat(P["nx-dl-01-02-q58"], int(v("7354", 8)))
+nl.assert_nat(P["nx-dl-01-02-q59"], int(v("A5F3", 16)))
+nl.assert_nat(P["nx-dl-01-02-q60"], int(v("1657", 8)))
+
 print("l02_grouping: every value in the lesson, its PYQ keys and its practice answers check out")

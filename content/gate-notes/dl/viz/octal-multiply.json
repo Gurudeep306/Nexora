@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "title": "Column multiplication in base 8",
+ "width": 560,
+ "height": 320,
+ "intro": "The octal numbers 26 and 7 lined up for multiplication, with carries above the columns and the product below the bar.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "Multiplying (26)₈ × (7)₈: carries can be bigger than 1",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "a0",
+   "type": "text",
+   "x": 270,
+   "y": 90,
+   "text": "2",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 340,
+   "y": 90,
+   "text": "6",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true
+  },
+  {
+   "id": "b1",
+   "type": "text",
+   "x": 340,
+   "y": 134,
+   "text": "7",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true
+  },
+  {
+   "id": "plus",
+   "type": "text",
+   "x": 226,
+   "y": 134,
+   "text": "×",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true
+  },
+  {
+   "id": "bar",
+   "type": "line",
+   "points": [
+    [
+     220,
+     158
+    ],
+    [
+     390,
+     158
+    ]
+   ]
+  },
+  {
+   "id": "s0",
+   "type": "text",
+   "x": 270,
+   "y": 192,
+   "text": "",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "cy0",
+   "type": "text",
+   "x": 250,
+   "y": 64,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "mono": true,
+   "tone": "warning"
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 340,
+   "y": 192,
+   "text": "",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "cy1",
+   "type": "text",
+   "x": 320,
+   "y": 64,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "mono": true,
+   "tone": "warning"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 214,
+   "y": 192,
+   "text": "",
+   "anchor": "middle",
+   "size": 28,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "cy2",
+   "type": "text",
+   "x": 214,
+   "y": 64,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "mono": true,
+   "tone": "warning"
+  },
+  {
+   "id": "work",
+   "type": "text",
+   "x": 280,
+   "y": 242,
+   "text": "",
+   "anchor": "middle",
+   "size": 16
+  },
+  {
+   "id": "chk",
+   "type": "text",
+   "x": 280,
+   "y": 274,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "muted"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Units: 6 × 7 = 42. In base 8, 42 = 5·8 + 2, so write 2 and carry 5 — the carry is bigger than 1.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "cy0",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "text": "6 × 7 = 42 = 5·8 + 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Eights: 2 × 7 + the carry 5 = 19 = 2·8 + 3, so write 3 and carry 2.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "text": "3"
+     }
+    },
+    {
+     "id": "cy2",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "text": "2 × 7 + 5 = 19 = 2·8 + 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The last carry becomes the leading digit: (26)₈ × (7)₈ = (232)₈.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "text": "(26)₈ × (7)₈ = (232)₈"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check in decimal: 22 × 7 = 154, and (232)₈ = 2·64 + 3·8 + 2 = 154.",
+   "patches": [
+    {
+     "id": "chk",
+     "set": {
+      "text": "22 × 7 = 154 = 2·64 + 3·8 + 2 ✓"
+     }
+    }
+   ]
+  }
+ ]
+}
