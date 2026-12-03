@@ -125,7 +125,8 @@ with tempfile.TemporaryDirectory() as d:
 
 # ── Practice answers ─────────────────────────────────────────────────────────
 P = PRACTICE
-assert len(P) == 14 and all(q["id"].startswith("nx-os-07-01-") for q in P.values())
+P01 = {k: v for k, v in P.items() if k.startswith("nx-os-07-01-")}
+assert len(P01) == 14
 assert P["nx-os-07-01-q01"]["answer"] == "B"
 assert P["nx-os-07-01-q02"]["answer"] == "B"
 assert P["nx-os-07-01-q03"]["answer"] == [7, 7] and F.direct_block(37, 200, 1024)[0] == 7

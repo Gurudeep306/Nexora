@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "title": "Interrupt-driven I/O: one short ISR instead of a 5 ms wait",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 340,
+  "height": 316,
+  "below": 560
+ },
+ "intro": "The CPU issues a command and works on something else. When the controller raises an interrupt, a short ISR copies the data and the interrupted program resumes. Watch the timeline.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "Interrupt-driven I/O: the CPU is free until the device says DONE",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 76,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 12,
+   "bars": [
+    {
+     "from": 0,
+     "to": 5,
+     "label": "device works",
+     "tone": "info",
+     "fill": "info"
+    }
+   ],
+   "cursor": 0,
+   "label": "one I/O request (ms)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 138,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "phase",
+     "time",
+     "who works"
+    ],
+    [
+     "device prepares",
+     "0-5 ms",
+     "device+ctl"
+    ],
+    [
+     "ISR copies data",
+     "0.5 ms",
+     "CPU briefly"
+    ],
+    [
+     "CPU other work",
+     "6.5 ms",
+     "CPU, free"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 284,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU writes the command to the controller's CONTROL register and goes back to its own program. No asking, no waiting: the device works on its own for 5 ms.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "device works",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "command issued; CPU free for 5 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 5 ms the controller sets DONE and raises an interrupt line on the bus. The CPU finishes its current instruction, saves its state (program counter, registers) and jumps to the interrupt vector.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "device works",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 5,
+        "to": 5.5,
+        "label": "ISR",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 5.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "interrupt! CPU vectors to the ISR",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The ISR (interrupt service routine) reads the STATUS register, copies the data from the DATA register to memory, and returns. Cost here: 0.5 ms for this chunk — the interrupt overhead plus the memory copy.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "device works",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 5,
+        "to": 5.5,
+        "label": "ISR",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 5.5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ISR: status + copy data (0.5 ms)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The ISR executes a return-from-interrupt; the CPU's saved state is restored and the interrupted program continues exactly where it left off — it never knew it was interrupted.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "device works",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 5,
+        "to": 5.5,
+        "label": "ISR",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5.5,
+        "to": 12,
+        "label": "CPU: other work",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IRET: resume the interrupted program"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare with polling: the same 5 ms wait cost the CPU 100 % of its time; here it cost one 0.5 ms ISR. The price: every byte (or block) moved this way pays the interrupt overhead — GATE 2001-b-56-c counts exactly that: 0.4 us overhead + 0.1 us memory per byte.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU used 0.5 ms of 12 ms, not 5 ms of 5 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: command -> device works alone -> interrupt -> short ISR moves data -> resume. Interrupt-driven I/O frees the CPU during the wait and pays a fixed overhead per transfer (per byte if the ISR moves bytes, per block if it moves blocks).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "free during wait; overhead per ISR run",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

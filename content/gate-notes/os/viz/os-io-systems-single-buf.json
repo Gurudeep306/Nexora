@@ -1,0 +1,394 @@
+{
+ "version": 1,
+ "title": "Single buffering with read-ahead (GATE 1997-b-74b)",
+ "width": 640,
+ "height": 262,
+ "narrow": {
+  "width": 340,
+  "height": 262,
+  "below": 560
+ },
+ "intro": "Record 3200 B, access 10 ms, transfer 4 ms, process 3 ms, 1000 records, ONE buffer that always reads ahead. First 3 records shown; the pattern repeats 1000 times.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "1997-b-74(b): one read-ahead buffer, first 3 records",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 62,
+   "text": "device",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gd",
+   "type": "gantt",
+   "x": 20,
+   "y": 80,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 45,
+   "bars": [
+    {
+     "from": 0,
+     "to": 14,
+     "label": "read r1",
+     "tone": "info",
+     "fill": "info"
+    }
+   ],
+   "cursor": 0,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 142,
+   "text": "CPU",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gc",
+   "type": "gantt",
+   "x": 20,
+   "y": 160,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 45,
+   "bars": [],
+   "cursor": 0,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 224,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Record 1: the device spends 10 ms access + 4 ms transfer = 14 ms reading it into the buffer (blue).",
+   "patches": [
+    {
+     "id": "gd",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 14,
+        "label": "read r1",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 14.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read r1: 14 ms on the device",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While the CPU processes record 1 (green, 3 ms), the device is ALREADY reading record 2 into the buffer — that is the read-ahead.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 14,
+        "to": 17,
+        "label": "p1",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 17.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "proc r1 overlaps read r2",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record 2: the device spends 10 ms access + 4 ms transfer = 14 ms reading it into the buffer (blue).",
+   "patches": [
+    {
+     "id": "gd",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 14,
+        "label": "read r1",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 14,
+        "to": 28,
+        "label": "read r2",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 28.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read r2: 14 ms on the device",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While the CPU processes record 2 (green, 3 ms), the device is ALREADY reading record 3 into the buffer — that is the read-ahead.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 14,
+        "to": 17,
+        "label": "p1",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 28,
+        "to": 31,
+        "label": "p2",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 31.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "proc r2 overlaps read r3",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record 3: the device spends 10 ms access + 4 ms transfer = 14 ms reading it into the buffer (blue).",
+   "patches": [
+    {
+     "id": "gd",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 14,
+        "label": "read r1",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 14,
+        "to": 28,
+        "label": "read r2",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 28,
+        "to": 42,
+        "label": "read r3",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 42.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read r3: 14 ms on the device",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record 3 processed in 3 ms. Each device read (14 ms) is longer than the processing (3 ms), so the device is the bottleneck: total = 1000 x 14 + 3 = 14003 ms = 14.003 s.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 14,
+        "to": 17,
+        "label": "p1",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 28,
+        "to": 31,
+        "label": "p2",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 42,
+        "to": 45,
+        "label": "p3",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 45.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total = 14.003 s",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 1000 records: first read unoverlapped, each later read (14 ms) overlaps the previous processing (3 ms) because 14 > 3, and the last processing is unoverlapped: 14 + 999 x 14 + 3 = 14003 ms = 14.003 s. GATE's answer: 14.003 s.",
+   "patches": [
+    {
+     "id": "gd",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 14,
+        "label": "read r1",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 14,
+        "to": 28,
+        "label": "read r2",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 28,
+        "to": 42,
+        "label": "read r3",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 45.0
+     }
+    },
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 14,
+        "to": 17,
+        "label": "p1",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 28,
+        "to": 31,
+        "label": "p2",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 42,
+        "to": 45,
+        "label": "p3",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 45.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 14.003 s",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "version": 1,
+ "title": "DMA with cycle stealing: amber slivers, not a full ISR",
+ "width": 640,
+ "height": 246,
+ "narrow": {
+  "width": 340,
+  "height": 246,
+  "below": 560
+ },
+ "intro": "With DMA the controller moves a whole block to memory by itself. Each memory cycle it needs is stolen from the CPU (amber slivers); at the end one interrupt fires. Watch both timelines.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "DMA: the controller moves the block, stealing bus cycles",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 58,
+   "text": "CPU",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gc",
+   "type": "gantt",
+   "x": 20,
+   "y": 76,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 12,
+   "bars": [
+    {
+     "from": 0,
+     "to": 6,
+     "label": "CPU runs",
+     "tone": "success",
+     "fill": "success"
+    }
+   ],
+   "cursor": 0,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 128,
+   "text": "bus / device",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 146,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 12,
+   "bars": [
+    {
+     "from": 0,
+     "to": 6,
+     "label": "device->buffer",
+     "tone": "info",
+     "fill": "info"
+    }
+   ],
+   "cursor": 0,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 210,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "CPU writes command + buffer address into the controller, then runs its own program. The device reads the block into the controller's buffer (0-6 ms).",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "device->buffer",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "command + start DMA; CPU free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 6 ms the block is in the controller buffer. The DMA engine asks the bus for each memory cycle it needs — cycle stealing: the CPU is paused for one cycle per byte (or word) moved (amber, 6-8 ms).",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "device->buffer",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "DMA->memory",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMA steals cycles: CPU paused",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "More stolen cycles (amber, 8-10 ms) as the DMA writes the rest of the block to memory. The CPU is slowed, not stopped.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "device->buffer",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "DMA->memory",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cycle stealing continues",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 10 ms the whole block is in memory. The controller raises ONE interrupt; the ISR just notes completion. CPU cost for the whole block: only the stolen cycles + one ISR.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "device->buffer",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "DMA->memory",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one interrupt at the end"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the CPU paid two stolen chunks (amber), not a byte-by-byte ISR. For the GATE 2001 disk, stealing one 0.1 us memory cycle per byte holds the CPU up only 8.2 % of the transfer time — see the pyq-2001d walkthrough.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "steal",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "CPU runs",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "device->buffer",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "DMA->memory",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU held up only ~8.2 % here",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
