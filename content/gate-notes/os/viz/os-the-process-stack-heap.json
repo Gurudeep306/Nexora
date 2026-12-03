@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "title": "Stack grows down, heap grows up",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "Running sq(4): watch the current code line, the heap growing right on malloc, and the stack growing left on the call — both grow into the same memory from opposite ends.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 330,
+   "lineH": 22,
+   "lines": [
+    "int sq(int x) {",
+    "    int y = x * x;",
+    "    int *p = malloc(8);",
+    "    *p = y + 1;",
+    "    return *p;",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 310
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 20,
+   "y": 240,
+   "w": 600,
+   "h": 60,
+   "label": "memory: addresses grow left to right",
+   "tone": "muted",
+   "size": 11,
+   "narrow": {
+    "y": 250,
+    "w": 310,
+    "h": 112
+   }
+  },
+  {
+   "id": "heap",
+   "type": "box",
+   "x": 30,
+   "y": 250,
+   "w": 120,
+   "h": 40,
+   "label": "heap",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "y": 262,
+    "h": 36
+   }
+  },
+  {
+   "id": "stk",
+   "type": "box",
+   "x": 470,
+   "y": 250,
+   "w": 140,
+   "h": 40,
+   "label": "stack",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 205,
+    "y": 262,
+    "w": 115,
+    "h": 36
+   }
+  },
+  {
+   "id": "hEnd",
+   "type": "text",
+   "x": 150,
+   "y": 330,
+   "text": "heap end",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "info",
+   "narrow": {
+    "x": 90,
+    "y": 328
+   }
+  },
+  {
+   "id": "sp",
+   "type": "text",
+   "x": 470,
+   "y": 330,
+   "text": "sp",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "info",
+   "narrow": {
+    "x": 260,
+    "y": 328
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 360,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Program start: the heap is empty and the stack holds only the initial frame. The memory bar shows both ends of the free gap.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "start: empty heap, small stack"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 1: sq(4) is called. A stack frame is pushed — argument x and the return address — so the stack pointer moves DOWN (left, to lower addresses).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "x": 450,
+      "w": 170
+     }
+    },
+    {
+     "id": "sp",
+     "set": {
+      "text": "sp -= frame",
+      "x": 450
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "call: push frame"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 2: int y = x * x — a local variable, stored in the stack frame. The stack grows a bit more. Locals live on the stack, never in a global segment.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "x": 430,
+      "w": 190
+     }
+    },
+    {
+     "id": "sp",
+     "set": {
+      "x": 430
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "local y on the stack"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 3: malloc(8) — the heap allocates 8 bytes. The heap end moves UP (right, to higher addresses); the heap box grows. Dynamic memory lives on the heap.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "heap",
+     "set": {
+      "w": 160
+     }
+    },
+    {
+     "id": "hEnd",
+     "set": {
+      "x": 190,
+      "text": "heap end +8"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "malloc: heap +8 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 4: *p = y + 1 writes through the pointer into the heap cell just allocated — a value travels from the stack (y) to the heap (*p).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "*p = y + 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lines 5-6: sq returns. The frame is popped and sp moves back UP; the stack shrinks to its old size. The heap keeps its allocation until free().",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "x": 470,
+      "w": 140
+     }
+    },
+    {
+     "id": "sp",
+     "set": {
+      "text": "sp restored",
+      "x": 470
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "return: pop frame"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the programmer forgets free(p), the heap keeps growing on every call — a memory leak. The stack, by contrast, is reclaimed automatically on return.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "leak if no free()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "End state: heap grew by 8 bytes, stack is back to its old size. Heap and stack grew into the same free gap from opposite ends — if the gap runs out, the process fails.",
+   "patches": [
+    {
+     "id": "heap",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

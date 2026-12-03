@@ -1,0 +1,268 @@
+{
+ "version": 1,
+ "title": "Each process has its own address space",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Processes A and B both use virtual page 5 — but each process has its own page table, so the same virtual page maps to different physical frames.",
+ "elements": [
+  {
+   "id": "vA",
+   "type": "node",
+   "cx": 110,
+   "cy": 80,
+   "r": 42,
+   "label": "virt pg 5",
+   "size": 11,
+   "tone": "accent",
+   "narrow": {
+    "cx": 95,
+    "cy": 70,
+    "r": 36
+   }
+  },
+  {
+   "id": "pA",
+   "type": "node",
+   "cx": 330,
+   "cy": 80,
+   "r": 42,
+   "label": "frame 12",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 245,
+    "cy": 70,
+    "r": 36
+   }
+  },
+  {
+   "id": "arA",
+   "type": "arrow",
+   "from": "vA",
+   "to": "pA",
+   "label": "A's page table"
+  },
+  {
+   "id": "vB",
+   "type": "node",
+   "cx": 110,
+   "cy": 200,
+   "r": 42,
+   "label": "virt pg 5",
+   "size": 11,
+   "tone": "accent",
+   "narrow": {
+    "cx": 95,
+    "cy": 190,
+    "r": 36
+   }
+  },
+  {
+   "id": "pB",
+   "type": "node",
+   "cx": 330,
+   "cy": 200,
+   "r": 42,
+   "label": "frame 37",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 245,
+    "cy": 190,
+    "r": 36
+   }
+  },
+  {
+   "id": "arB",
+   "type": "arrow",
+   "from": "vB",
+   "to": "pB",
+   "label": "B's page table",
+   "hidden": true
+  },
+  {
+   "id": "tA",
+   "type": "text",
+   "x": 20,
+   "y": 20,
+   "text": "process A",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "y": 10
+   }
+  },
+  {
+   "id": "tB",
+   "type": "text",
+   "x": 20,
+   "y": 140,
+   "text": "process B",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "y": 130
+   }
+  },
+  {
+   "id": "addr",
+   "type": "text",
+   "x": 420,
+   "y": 80,
+   "text": "same virtual address 0x00005...",
+   "size": 11,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 250
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "tone": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every process has its OWN page table, kept in its PCB; the CPU's page-table base register says which one is active. Virtual addresses are per-process.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "own page table each"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Process A reads virtual page 5. A's page table maps it to physical frame 12. To A, memory at that address is its own.",
+   "patches": [
+    {
+     "id": "pA",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: virt 5 -> frame 12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Process B reads the very same virtual page number 5 — but B's page table maps it to physical frame 37, a completely different place in RAM.",
+   "patches": [
+    {
+     "id": "arB",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "pB",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vB",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: virt 5 -> frame 37"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same virtual address, different physical frames: this is what makes address spaces private. A write by A to page 5 can never be seen by B, because the page tables send them to different frames.",
+   "patches": [
+    {
+     "id": "pA",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "pB",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "private address spaces"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A writes to its page 5: the write lands in frame 12 only. B's frame 37 is untouched — B can never observe A's data. That is memory protection between processes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "writes stay private"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch changes the page-table base register, so the SAME virtual address now walks a DIFFERENT page table. Virtual addresses are per-process; physical memory is shared.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "base register switches tables"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without this indirection, two processes using the same address would overwrite each other's data. The page table is what makes '0x1000' mean a different thing in every process.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "why it matters"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: identical virtual addresses in A and B map to different physical frames because each process has its own page table. This is the hardware basis of the private address space.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "private address spaces"
+     }
+    }
+   ]
+  }
+ ]
+}

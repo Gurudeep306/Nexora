@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "title": "GATE 1999: what a context switch does NOT do",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "The four options of cse-1999-a-37, judged one by one against what a context switch really does.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 270,
+   "cellH": 34,
+   "rows": [
+    [
+     "option — action on a switch",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 168
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 360,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 480
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1999 asks which actions the OS typically does NOT perform when switching context from A to B. A context switch saves the PCB state and switches address space — but it does not move memory around.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read the options"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Key fact: swapping a process's whole image to disk is a separate, much heavier operation (swapping), done only under memory pressure — never as part of an ordinary context switch.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "switch != swap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: save a's regs, load b's. Verdict: yes — saved in PCB.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option A: performed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: switch page tables. Verdict: yes — base switch.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ],
+       [
+        "B — Switch page tables",
+        "yes — base switch"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option B: performed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: swap image to disk. Verdict: NO — never on a switch.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ],
+       [
+        "B — Switch page tables",
+        "yes — base switch"
+       ],
+       [
+        "C — Swap image to disk",
+        "NO — never on a switch"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option C: NOT performed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: invalidate the tlb. Verdict: yes — flushed.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ],
+       [
+        "B — Switch page tables",
+        "yes — base switch"
+       ],
+       [
+        "C — Swap image to disk",
+        "NO — never on a switch"
+       ],
+       [
+        "D — Invalidate the TLB",
+        "yes — flushed"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option D: performed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap of the routine parts: registers and PC are saved in the PCB (A), the page-table base is switched so B's translations are used (B), and the TLB is invalidated or tagged (D). All three happen on every switch.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — action on a switch",
+        "verdict"
+       ],
+       [
+        "A — Save A's regs, load B's",
+        "yes — saved in PCB"
+       ],
+       [
+        "B — Switch page tables",
+        "yes — base switch"
+       ],
+       [
+        "C — Swap image to disk",
+        "NO — never on a switch"
+       ],
+       [
+        "D — Invalidate the TLB",
+        "yes — flushed"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A, B, D are routine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only option C is not performed: a context switch never swaps the whole memory image to disk (that is swapping, a much heavier operation). A, B and D are all routine parts of a switch — so the answer is C.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    }
+   ]
+  }
+ ]
+}

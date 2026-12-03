@@ -1,0 +1,433 @@
+{
+ "version": 1,
+ "title": "Terminating a process",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "Termination is a kernel operation too: exit() frees the resources, leaves a zombie until the parent reaps it with wait(), then frees the PCB.",
+ "elements": [
+  {
+   "id": "n0",
+   "type": "node",
+   "cx": 50,
+   "cy": 70,
+   "r": 30,
+   "label": "1",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 60,
+    "r": 26
+   }
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 50,
+   "y": 118,
+   "text": "running",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 102
+   }
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 260,
+   "cy": 70,
+   "r": 30,
+   "label": "2",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 140,
+    "r": 26
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 260,
+   "y": 118,
+   "text": "exit(status)",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 182
+   }
+  },
+  {
+   "id": "ar1",
+   "type": "arrow",
+   "from": "n0",
+   "to": "n1",
+   "hidden": true
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 470,
+   "cy": 70,
+   "r": 30,
+   "label": "3",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 220,
+    "r": 26
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 470,
+   "y": 118,
+   "text": "zombie",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 262
+   }
+  },
+  {
+   "id": "ar2",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n2",
+   "hidden": true
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 50,
+   "cy": 200,
+   "r": 30,
+   "label": "4",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 300,
+    "r": 26
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 50,
+   "y": 248,
+   "text": "parent wait()",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 342
+   }
+  },
+  {
+   "id": "ar3",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n3",
+   "hidden": true
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "cx": 260,
+   "cy": 200,
+   "r": 30,
+   "label": "5",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 380,
+    "r": 26
+   }
+  },
+  {
+   "id": "t4",
+   "type": "text",
+   "x": 260,
+   "y": 248,
+   "text": "reaped, PCB freed",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 422
+   }
+  },
+  {
+   "id": "ar4",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n4",
+   "hidden": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 480
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The process is running and finishes its work (or is killed by a signal).",
+   "patches": [
+    {
+     "id": "n0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "running"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It calls exit(status) — a system call, so the kernel does the cleanup in kernel mode.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit(status)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel marks the PCB terminated and releases the address space, files and other resources. The exit status stays in the PCB.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "zombie"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The process is now a zombie: dead, but its PCB keeps the exit status for the parent to collect.",
+   "patches": [
+    {
+     "id": "n3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "parent wait()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent's wait() collects the status; the kernel reaps the zombie.",
+   "patches": [
+    {
+     "id": "n4",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t4",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "reaped, PCB freed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The PCB is freed and the PID can be reused.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "note"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The process is gone completely: no memory, no PCB, no files. If the parent never called wait(), the zombie would linger — so well-behaved programs always wait for their children.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "note"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done — the process r — so well-behaved programs always wait for their children",
+   "patches": [
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}
