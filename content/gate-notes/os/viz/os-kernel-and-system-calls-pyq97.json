@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "title": "PYQ 1997: when an interrupt occurs, an OS ...",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 340,
+  "height": 274,
+  "below": 560
+ },
+ "intro": "GATE 1997: after the hardware has handed control to the kernel, what may the OS do about the interrupted process? Evaluate each option.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 244,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "evaluate every option against the mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: ignoring is wrong — the hardware forced the CPU into the kernel precisely so the event gets handled; an ISR always runs first.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: false — ISR always runs",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: 'always blocks' is too strong. A quick device interrupt (e.g. a keypress) may just be recorded and the same process resumed — blocking is a decision, not a rule.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "always blocks + schedules",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: false — 'always' too strong",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: 'always resumes' is also too strong. A timer interrupt or an I/O-completion may make the kernel block the process or run the scheduler — resuming is a decision too.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "always blocks + schedules",
+        "no"
+       ],
+       [
+        "C",
+        "always resumes it after",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: false — 'always' too strong",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: 'may change to blocked and schedule another' — correct. After the ISR, the OS decides: resume the interrupted process, or block it / pick another. GATE 1997 answer: D.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "always blocks + schedules",
+        "no"
+       ],
+       [
+        "C",
+        "always resumes it after",
+        "no"
+       ],
+       [
+        "D",
+        "may block + schedule another",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: TRUE — answer D",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crossing out: the false options fail for the reason just given — usually an 'always/never' that the mechanism does not support. Only the options whose mechanism is unconditional survive.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "always blocks + schedules",
+        "no"
+       ],
+       [
+        "C",
+        "always resumes it after",
+        "no"
+       ],
+       [
+        "D",
+        "may block + schedule another",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "false options crossed out (verdict column)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer D. An interrupt transfers control to the kernel (mode bit -> 0, PC/PSW saved); what happens to the process afterwards is the OS's choice — it may block it and schedule another, or resume it.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "ignores the interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "always blocks + schedules",
+        "no"
+       ],
+       [
+        "C",
+        "always resumes it after",
+        "no"
+       ],
+       [
+        "D",
+        "may block + schedule another",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D — 'may' is the operative word",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tip: for mode/kernel questions, always ask two things — does the event transfer control to the kernel (a trap/interrupt), and does it change WHICH process runs (a context switch)? Most wrong options confuse the two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap vs context switch — keep them apart"
+     }
+    }
+   ]
+  }
+ ]
+}

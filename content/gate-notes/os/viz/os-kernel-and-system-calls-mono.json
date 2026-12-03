@@ -1,0 +1,514 @@
+{
+ "version": 1,
+ "title": "Monolithic vs layered kernel structures",
+ "width": 640,
+ "height": 486,
+ "narrow": {
+  "width": 340,
+  "height": 550,
+  "below": 560
+ },
+ "intro": "Monolithic: everything in one kernel, system calls are direct calls. Layered: strict layers, a call passes down layer by layer. Watch the path length differ.",
+ "elements": [
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "monolithic",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "mk",
+   "type": "box",
+   "x": 20,
+   "y": 56,
+   "w": 285.0,
+   "h": 190,
+   "label": "kernel: ALL services",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "h": 40,
+    "size": 10
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 32,
+   "y": 92,
+   "w": 81.66666666666667,
+   "h": 40,
+   "label": "file sys",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 18,
+    "y": 104,
+    "w": 96,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 117.66666666666667,
+   "y": 92,
+   "w": 81.66666666666667,
+   "h": 40,
+   "label": "drivers",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 122,
+    "y": 104,
+    "w": 96,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 203.33333333333334,
+   "y": 92,
+   "w": 81.66666666666667,
+   "h": 40,
+   "label": "VM/IPC",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 226,
+    "y": 104,
+    "w": 96,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "s4",
+   "type": "box",
+   "x": 32,
+   "y": 146,
+   "w": 261.0,
+   "h": 40,
+   "label": "scheduler + more",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 18,
+    "y": 136,
+    "w": 304,
+    "h": 24,
+    "size": 9
+   }
+  },
+  {
+   "id": "u1",
+   "type": "box",
+   "x": 20,
+   "y": 260,
+   "w": 285.0,
+   "h": 40,
+   "label": "user program",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 172,
+    "w": 320,
+    "h": 30,
+    "size": 10
+   }
+  },
+  {
+   "id": "t1",
+   "type": "arrow",
+   "from": "u1",
+   "to": "mk",
+   "tone": "accent",
+   "curve": 0.2
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 335.0,
+   "y": 40,
+   "text": "layered",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 224,
+    "size": 12
+   }
+  },
+  {
+   "id": "u2",
+   "type": "box",
+   "x": 335.0,
+   "y": 56,
+   "w": 285.0,
+   "h": 34,
+   "label": "user app",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 240,
+    "w": 320,
+    "h": 26,
+    "size": 10
+   }
+  },
+  {
+   "id": "l4",
+   "type": "box",
+   "x": 335.0,
+   "y": 100,
+   "w": 285.0,
+   "h": 30,
+   "label": "layer 4: user interface",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 10,
+    "y": 274,
+    "w": 320,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "l3",
+   "type": "box",
+   "x": 335.0,
+   "y": 140,
+   "w": 285.0,
+   "h": 30,
+   "label": "layer 3: file system",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 10,
+    "y": 302,
+    "w": 320,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "l2b",
+   "type": "box",
+   "x": 335.0,
+   "y": 180,
+   "w": 285.0,
+   "h": 30,
+   "label": "layer 2: memory mgmt",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 10,
+    "y": 330,
+    "w": 320,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "l0",
+   "type": "box",
+   "x": 335.0,
+   "y": 220,
+   "w": 285.0,
+   "h": 30,
+   "label": "layer 0: hardware/kernel",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 10,
+    "y": 358,
+    "w": 320,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "t2",
+   "type": "arrow",
+   "from": "u2",
+   "to": "l0",
+   "tone": "info",
+   "curve": 0.15
+  },
+  {
+   "id": "cmp",
+   "type": "table",
+   "x": 20,
+   "y": 320,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "structure",
+     "path",
+     "talk"
+    ],
+    [
+     "monolithic",
+     "4 steps",
+     "direct calls"
+    ],
+    [
+     "layered",
+     "6+ hops",
+     "next layer"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 396,
+    "cellW": 106.6667,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 456,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 520,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two classic OS structures side by side. Watch what a system call looks like in each: in the monolithic kernel it is one direct call; in the layered OS it walks down through every layer.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "watch the call path in each structure"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Monolithic: the whole OS — file system, drivers, memory management, IPC, scheduler — is one big kernel running in kernel mode. A system call is a direct function call inside that one address space: fastest possible, path length 4 (trap, dispatcher, service, return).",
+   "patches": [
+    {
+     "id": "mk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "monolithic: one kernel, direct calls, fast"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Monolithic cost: every service runs in kernel mode, so one buggy driver can crash or corrupt the whole system, and the kernel is huge and hard to maintain. Early UNIX and MS-DOS were like this; Linux is monolithic in spirit but loads modules (next scene).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "risk: one bad driver crashes everything"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Layered: the OS is split into layers; layer i may call only layer i-1. The user app sits on top, the hardware at the bottom. A request passes DOWN through every layer and the answer comes back UP — path length here is 6 hops down and back.",
+   "patches": [
+    {
+     "id": "u2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "layered: call only to the next lower layer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Layered benefit: clean design — each layer hides the one below and is easy to test in isolation (THE operating system by Dijkstra was built exactly this way). Cost: a request crosses many layers, and layers cannot call upward, which makes some operations awkward.",
+   "patches": [
+    {
+     "id": "l4",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "l2b",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "clean + testable, but slower and rigid"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare: monolithic = 4-step direct path, maximum speed, least isolation. Layered = 6-hop path, best structure, less flexible. GATE asks which is which and what a call path costs — count the hops in the diagram.",
+   "patches": [
+    {
+     "id": "cmp",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "monolithic path 4 steps vs layered 6",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap: monolithic = one kernel address space, direct calls, fastest but least isolated (one bug crashes all). Layered = strict downward-only calls, clean and testable, but every request crosses all layers. GATE names the structures and asks for the path or the rule (a layer may call only the layer directly below).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "monolithic: fast, fragile | layered: clean, slower"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Which real systems use which? Early UNIX and MS-DOS were monolithic; THE (Dijkstra) and early MULTICS were layered. Modern systems rarely pick one pure style — the next scene shows the compromises (microkernel, modules, hybrid).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "real systems mix these ideas — see next scene"
+     }
+    }
+   ]
+  }
+ ]
+}
