@@ -88,6 +88,9 @@ self-complementing: the code of $9 - d$ is the bitwise complement of the code of
 :::viz{#bcd-binary spec="bcd-vs-binary" mode="static" depth="standard"}
 :::
 
+:::viz{#pack spec="bcd-pack" mode="animate" depth="standard"}
+:::
+
 :::trap{#trap-bcd-binary title="Reading BCD as binary" depth="quick"}
 $0010\,0101$ is 25 in BCD but 37 in binary. Before reading any 8-bit pattern, ask which code it
 is in. In BCD, convert each nibble separately; nibbles above $1001$ mean the pattern is not BCD
@@ -157,6 +160,38 @@ Standard table: $0000, 0001, 0010, 0011, 0100, 1011, 1100, 1101, 1110, 1111$ for
 
 :::answer
 Digits 2 to 7 have two spellings; the standard 2421 table uses 0–4 = $0000$–$0100$ and 5–9 = $1011$–$1111$, which is self-complementing.
+:::
+::::
+
+::::example{#ex-bcd-dec level="easy" title="Decoding BCD and excess-3 back to decimal" depth="standard"}
+Decode $0100\,0111$ from BCD and $1000\,1100$ from excess-3.
+
+:::step{why="BCD: read each nibble as its digit."}
+$0100 = 4$, $0111 = 7$: the number is $47$.
+:::
+
+:::step{why="Excess-3: read each nibble as binary, then subtract 3 per digit."}
+$1000 = 8$, $1100 = 12$: digits $8 - 3 = 5$ and $12 - 3 = 9$: the number is $59$.
+:::
+
+:::answer
+BCD $0100\,0111$ is 47; excess-3 $1000\,1100$ is 59.
+:::
+::::
+
+::::example{#ex-bcd-count level="medium" title="How many 8-bit patterns are valid two-digit BCD?" depth="standard"}
+Of the 256 possible 8-bit patterns, how many are valid BCD for a two-digit number?
+
+:::step{why="A two-digit BCD number has two nibbles; each nibble must be 0000 to 1001."}
+Each nibble has 10 valid choices, so $10 \times 10 = 100$.
+:::
+
+:::step{why="Check by counting: patterns where both the high and the low nibble are ≤ 9."}
+$256 - 2 \times 6 \times 16 + 6 \times 6 = 100$ (the six invalid nibble values in either position, minus the double-counted both-invalid patterns).
+:::
+
+:::answer
+100 of the 256 patterns (about 39%).
 :::
 ::::
 
@@ -251,6 +286,45 @@ $\overline{0100} = 1011$. ✓
 Yes: $0 = 0000$, $9 = 1111$, and every pair $d$, $9-d$ is complementary.
 :::
 ::::
+
+::::example{#ex-sc-9comp level="gate" title="9's complement of 2741 in one step, in excess-3" depth="standard"}
+Find the 9's complement of $2741$ using excess-3 and bit inversion only.
+
+:::step{why="Write 2741 in excess-3, digit by digit."}
+$2 \to 0101$, $7 \to 1010$, $4 \to 0111$, $1 \to 0100$: XS-3 $= 0101\,1010\,0111\,0100$.
+:::
+
+:::step{why="Invert every bit (self-complementing: code(9 − d) is the complement of code(d))."}
+$1010\,0101\,1000\,1011$.
+:::
+
+:::step{why="Read the result as excess-3."}
+$1010 = 10 \to 7$, $0101 = 5 \to 2$, $1000 = 8 \to 5$, $1011 = 11 \to 8$: the number $7258$.
+:::
+
+:::answer
+$7258 = 9999 - 2741$, the 9's complement — obtained by inverting 16 bits, no subtraction.
+:::
+::::
+
+::::example{#ex-sc-842 level="medium" title="The 84−2−1 code: a complement pair" depth="standard"}
+In 84−2−1 (weights $8, 4, -2, -1$), find the codes of 3 and 6 and check the self-complementing pair.
+
+:::step{why="Solve $8b_3 + 4b_2 - 2b_1 - b_0 = 3$."}
+$0101$: $0 + 4 - 2 - 1 = 3$. So $3 = 0101$.
+:::
+
+:::step{why="Solve for 6 and compare with the complement of 0101."}
+$6 = 1010$ ($8 - 2 + 0 - 0$). $\overline{0101} = 1010$. ✓ ($3 + 6 = 9$, so they must be complementary.)
+:::
+
+:::answer
+$3 = 0101$, $6 = 1010 = \overline{0101}$; the full table is $0000, 0111, 0110, 0101, 0100, 1011, 1010, 1001, 1000, 1111$.
+:::
+::::
+
+:::viz{#xs3c spec="xs3-complement" mode="animate" depth="standard"}
+:::
 
 :::trap{#trap-reflective title="'Reflected' is not 'self-complementing'" depth="standard"}
 Reflected (Gray) codes are built by mirroring; self-complementing codes have code$(9 - d)$ = NOT
@@ -418,6 +492,38 @@ Gray(15) $= 1000$ in 4 bits; Gray(16) $= 11000$ in 5 bits ($0000$ is only the 4-
 :::
 ::::
 
+::::example{#ex-gray-5bit level="medium" title="Five-bit Gray, both directions" depth="standard"}
+Find the 5-bit Gray code of 21, and the binary number whose Gray code is $10110$.
+
+:::step{why="$21 = 10101$; Gray $= 10101 \oplus 01010$."}
+$10101 \oplus 01010 = 11111$.
+:::
+
+:::step{why="Gray → binary is a running XOR: $b_4 = 1$, $b_3 = 1 \oplus 0 = 1$, $b_2 = 1 \oplus 1 = 0$, $b_1 = 0 \oplus 1 = 1$, $b_0 = 1 \oplus 0 = 1$."}
+Binary $11011 = 27$.
+:::
+
+:::answer
+Gray(21) $= 11111$; Gray $10110$ is binary $11011 = 27$.
+:::
+::::
+
+::::example{#ex-gray-contrast level="gate" title="Why Gray, not binary, for a sensor: 7 → 8" depth="standard"}
+Compare what a position sensor can misread going from 7 to 8 in binary and in Gray code.
+
+:::step{why="Binary: $7 = 0111$, $8 = 1000$ — all four bits change."}
+Hamming distance 4: a mid-transition reading could be anything from 0 to 15.
+:::
+
+:::step{why="Gray: $7 \to 0100$, $8 \to 1100$ — only the first bit changes."}
+Hamming distance 1: a mid-transition reading is either $0100$ or $1100$, never more than one position wrong.
+:::
+
+:::answer
+Gray limits the worst misread to one step; binary can misread by up to 8 positions here.
+:::
+::::
+
 ### Worked examples: Gray "next value" functions
 
 :::definition{#gray-successor term="The Gray successor function" depth="quick"}
@@ -490,6 +596,22 @@ Gray$(3, 4, 5, 6) = 010, 110, 111, 101 = 2, 6, 7, 5$.
 
 :::answer
 The minterms must be the Gray inputs: $\Sigma(2, 5, 6, 7)$, not $\Sigma(3, 4, 5, 6)$.
+:::
+::::
+
+::::example{#ex-succ-4bit level="gate" title="A 4-bit successor bit, indexed by the Gray input" depth="standard"}
+For 4-bit Gray code, write the minterm list of $g_0$, the last bit of the next code.
+
+:::step{why="For each count $n = 0 \dots 15$, the input is $h = $ Gray$(n)$ and the output bit is bit 0 of Gray$(n + 1 \bmod 16)$."}
+Keep the rows where that bit is 1, and index each row by the value of $h$.
+:::
+
+:::step{why="The kept $h$ values are $0000, 0001, 0110, 0111, 1010, 1011, 1100, 1101$."}
+As indices: $0, 1, 6, 7, 10, 11, 12, 13$.
+:::
+
+:::answer
+$g_0 = \Sigma(0, 1, 6, 7, 10, 11, 12, 13)$. (Similarly $g_1 = \Sigma(1, 2, 3, 6, 10, 13, 14, 15)$; the check script derives both.)
 :::
 ::::
 
@@ -642,11 +764,78 @@ Either detect 3, or correct 1 and detect 2; not both "correct 1 and detect 3".
 :::
 ::::
 
+:::viz{#pd spec="parity-detect" mode="animate" depth="standard"}
+:::
+
 :::trap{#trap-parity-corrects title="'Parity corrects single-bit errors'" depth="quick"}
 A single parity bit only **detects** an odd number of errors. Correction needs a code with
 $d_{\min} \ge 3$, such as Hamming (7,4), which uses three parity bits arranged so that the failing
 checks spell out the error position.
 :::
+
+::::example{#ex-ham-clean level="easy" title="A clean word: syndrome 0" depth="standard"}
+The Hamming (7,4) codeword for data $0110$ is received unchanged. What is the syndrome?
+
+:::step{why="Encode data $0110$ at positions 3, 5, 6, 7."}
+$p_1$ covers 3, 5, 7 $= 0, 1, 0$ (one 1), so $p_1 = 1$. $p_2$ covers 3, 6, 7 $= 0, 1, 0$ (one 1), so $p_2 = 1$. $p_4$ covers 5, 6, 7 $= 1, 1, 0$ (two 1s), so $p_4 = 0$. Codeword $1100110$.
+:::
+
+:::step{why="Recompute the three checks on $1100110$: groups (1,3,5,7), (2,3,6,7), (4,5,6,7) each hold an even number of 1s."}
+$s_1 = s_2 = s_4 = 0$.
+:::
+
+:::answer
+Syndrome $0$: no error, data $0110$.
+:::
+::::
+
+::::example{#ex-ham-flip3 level="medium" title="Error in position 3" depth="standard"}
+The codeword $1111111$ (data $1111$) is received as $1101111$. Decode it.
+
+:::step{why="Check 1 (positions 1, 3, 5, 7): $1, 0, 1, 1$ — three 1s, odd: fails, $s_1 = 1$."}
+Check 2 (2, 3, 6, 7): $1, 0, 1, 1$ — odd: fails, $s_2 = 1$. Check 4 (4, 5, 6, 7): $1, 1, 1, 1$ — even: passes, $s_4 = 0$.
+:::
+
+:::step{why="Syndrome $= 4\cdot0 + 2\cdot1 + 1\cdot1 = 3$."}
+Flip position 3 back: $1111111$, data $1111$.
+:::
+
+:::answer
+Syndrome 3; the corrected word is $1111111$.
+:::
+::::
+
+::::example{#ex-dist-5 level="gate" title="Edge case: minimum distance 5" depth="standard"}
+A code has $d_{\min} = 5$. What can it detect, and what can it correct?
+
+:::step{why="Detection: up to $d_{\min} - 1 = 4$ errors."}
+Detect any pattern of up to 4 bit errors.
+:::
+
+:::step{why="Correction: up to $\lfloor (5 - 1)/2 \rfloor = 2$ errors."}
+Correct any pattern of up to 2 bit errors (double-error-correcting, DEC).
+:::
+
+:::answer
+Detect 4, correct 2. (Compare: $d_{\min} = 4$ gives detect 3 / correct 1, SEC-DED.)
+:::
+::::
+
+::::example{#ex-ascii level="easy" title="ASCII arithmetic: digit characters" depth="standard"}
+In ASCII, why does subtracting the character '0' from a digit character give its value?
+
+:::step{why="The digit characters are consecutive: '0' $= 48$, '5' $= 53$, '9' $= 57$."}
+$'5' - '0' = 53 - 48 = 5$.
+:::
+
+:::step{why="Case differs by one bit: 'Z' $= 90$, 'z' $= 122 = 90 + 32$ (bit 5)."}
+Lowercasing is `c | 0x20`; uppercasing is `c & ~0x20`.
+:::
+
+:::answer
+Because the digits are coded consecutively from 48, so character minus '0' is the digit value.
+:::
+::::
 
 :::aside{#ascii title="Alphanumeric codes, in brief" depth="standard"}
 ASCII is a 7-bit code (128 characters): 'A' $= (41)_{16} = 65$, 'a' $= (61)_{16} = 97$ (lower case
@@ -692,6 +881,159 @@ error position, $2^p \ge m + p + 1$.
 :::
 
 :::practice{id="nx-dl-01-08-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-08-q60" depth="standard"}
 :::
 
 ## Summary

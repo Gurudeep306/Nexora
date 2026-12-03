@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "title": "Parity detects odd errors, misses even ones",
+ "width": 560,
+ "height": 270,
+ "intro": "A sent 8-bit word with even parity, 11010010. One flipped bit will be shown to be caught, then two flipped bits to be missed.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "One parity bit: odd errors caught, even errors missed",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold"
+  },
+  {
+   "id": "w",
+   "type": "bits",
+   "x": 120,
+   "y": 60,
+   "bits": "11010010",
+   "cell": 46
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 108,
+   "y": 88,
+   "text": "sent",
+   "anchor": "end",
+   "size": 15,
+   "tone": "muted"
+  },
+  {
+   "id": "r",
+   "type": "bits",
+   "x": 120,
+   "y": 150,
+   "bits": "????????",
+   "cell": 46
+  },
+  {
+   "id": "rl",
+   "type": "text",
+   "x": 108,
+   "y": 178,
+   "text": "received",
+   "anchor": "end",
+   "size": 15,
+   "tone": "muted"
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 280,
+   "y": 232,
+   "text": "",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Data 1101001 has four 1s — already even — so the even-parity bit is 0. The sent word is 11010010: an even number of 1s overall.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Noise flips one bit (position 2, the 1 that became 0). The received word 10010010 has three 1s — odd. The recount fails: an odd number of errors is DETECTED.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "bits": "10010010",
+      "highlight": [
+       1
+      ],
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "1 error → odd count → DETECTED",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now two bits flip (positions 2 and 5). The received word 10011010 has four 1s again — even. The recount passes: an even number of errors is MISSED, and parity cannot say which bits moved.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "bits": "10011010",
+      "highlight": [
+       1,
+       4
+      ],
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "2 errors → even count → MISSED",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a single parity bit detects any odd number of flipped bits and no even number, and it can never correct: it does not know where the error is. Correction needs Hamming's extra parity bits.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "highlight": [],
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "detect odd only — correct nothing",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}
