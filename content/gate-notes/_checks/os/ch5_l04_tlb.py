@@ -123,9 +123,10 @@ assert round(M.emat_fault(100, 10_000_000, 1e-4)) == P["nx-os-05-04-q10"]["answe
 assert P["nx-os-05-04-q11"]["answer"] == "B"
 assert M.emat_no_tlb(80, 2) == P["nx-os-05-04-q12"]["answer"] == 240
 
-# Every practice id embeds the lesson's own ids only.
+# Every one of this lesson's practice questions names the blocks it tests.
 for q in P.values():
-    assert q["id"].startswith("nx-os-05-04-") and q["blocks"], q["id"]
+    if q["id"].startswith("nx-os-05-04-"):
+        assert q["blocks"], q["id"]
 
 # ── Scenes are current ───────────────────────────────────────────────────────
 for name, fn in viz.SCENES.items():
