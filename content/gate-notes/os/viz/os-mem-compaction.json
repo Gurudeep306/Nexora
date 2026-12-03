@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "title": "Compaction: shuffle the used blocks down, merge the holes",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "The same memory as before: used blocks A, B, C scattered among holes of 100, 250 and 200 KB. Compaction moves every used block to low addresses so all free space becomes one hole at the top.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "gantt",
+   "x": 16,
+   "y": 46,
+   "w": 608,
+   "h": 44,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [
+    {
+     "from": 0,
+     "to": 200,
+     "label": "A 200",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 200,
+     "to": 300,
+     "label": "free 100",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 300,
+     "to": 450,
+     "label": "B 150",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 450,
+     "to": 700,
+     "label": "free 250",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 700,
+     "to": 800,
+     "label": "C 100",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 800,
+     "to": 1000,
+     "label": "free 200",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "label": "memory before compaction",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 116,
+   "cellW": 70,
+   "cellH": 24,
+   "rows": [
+    [
+     "job",
+     "old base",
+     "new base"
+    ],
+    [
+     "A",
+     "0",
+     "0"
+    ],
+    [
+     "B",
+     "300",
+     "200"
+    ],
+    [
+     "C",
+     "700",
+     "350"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 60
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 228,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A moves from base 0 to base 0: its base register is updated and its bytes are copied to the new location (run-time binding makes this possible).",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A 200",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "free 100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "free 250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C 100",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "free 200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B moves from base 300 to base 200: its base register is updated and its bytes are copied to the new location (run-time binding makes this possible).",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A 200",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "free 100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "free 250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C 100",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "free 200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C moves from base 700 to base 350: its base register is updated and its bytes are copied to the new location (run-time binding makes this possible).",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A 200",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "free 100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 450,
+        "label": "C 100",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "free 250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "free 200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The holes merge into a single hole of 550 KB at the top, so the 300 KB request now fits. The cost: every moved process's base register must be updated, and the copying takes time proportional to the used memory — compaction is done only when fragmentation is severe.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A 200",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 450,
+        "label": "C 100",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 1000,
+        "label": "free 550",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ],
+      "label": "memory after compaction"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one hole of 550 KB: the 300 KB request fits now"
+     }
+    }
+   ]
+  }
+ ]
+}

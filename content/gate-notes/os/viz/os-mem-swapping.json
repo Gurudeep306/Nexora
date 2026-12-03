@@ -1,0 +1,211 @@
+{
+ "version": 1,
+ "title": "Swapping: roll A out, roll C in",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "Memory is 1000 KB: process A uses 300 KB, B uses 500 KB, and one hole of 200 KB is left. A new process C of 250 KB arrives. The largest hole (200 KB) is too small, so the OS swaps a victim out to disk first.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "gantt",
+   "x": 16,
+   "y": 56,
+   "w": 608,
+   "h": 44,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [
+    {
+     "from": 0,
+     "to": 300,
+     "label": "A 300",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 300,
+     "to": 800,
+     "label": "B 500",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 800,
+     "to": 1000,
+     "label": "free 200",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "label": "main memory (KB addresses)",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "disk",
+   "type": "box",
+   "x": 16,
+   "y": 126,
+   "w": 210,
+   "h": 44,
+   "label": "disk (swap space): empty",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "w": 180
+   }
+  },
+  {
+   "id": "new",
+   "type": "box",
+   "x": 246,
+   "y": 126,
+   "w": 180,
+   "h": 44,
+   "label": "C arrives: 250 KB",
+   "tone": "warning",
+   "fill": "warning",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 16,
+    "y": 180
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 206,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "C needs 250 KB but the only hole is 200 KB. No contiguous free region fits, so the OS must make one: it picks a victim process (here A) and swaps it out to the swap space on disk.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "C needs 250 KB > hole 200 KB"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "largest hole = 200 KB < 250 KB: C cannot be loaded yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A (300 KB) is written to the swap space on disk; its memory becomes free and merges with the 200 KB hole into one 500 KB hole at address 0. Swapping A out takes 300/100 = 3 ms at a disk rate of 100 KB/ms.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 500,
+        "label": "free 500",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 1000,
+        "label": "B 500",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "label": "disk: A (300 KB)",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A swapped out: 300 KB at 100 KB/ms = 3 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now C (250 KB) is swapped in from disk into the hole at address 0, leaving a 250 KB hole. Swapping C in takes 250/100 = 2.5 ms; total swap overhead 5.5 ms, during which the CPU can run B.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 250,
+        "label": "C 250",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 250,
+        "to": 500,
+        "label": "free 250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 1000,
+        "label": "B 500",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "label": "disk: empty (C in memory)",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C swapped in: 2.5 ms; total 5.5 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The swap space is a reserved region of the disk holding swapped-out process data. Swap time grows with process size — which is why swapping whole processes is slow and modern systems swap individual pages instead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "swap space lives on disk; swap time = size / disk rate"
+     }
+    }
+   ]
+  }
+ ]
+}

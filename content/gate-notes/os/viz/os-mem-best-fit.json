@@ -1,0 +1,378 @@
+{
+ "version": 1,
+ "title": "Best fit on a heap: requests 300, 25, 125, 50",
+ "width": 640,
+ "height": 210,
+ "narrow": {
+  "width": 340,
+  "height": 220,
+  "below": 560
+ },
+ "intro": "Memory strip: used blocks U1 (50), U2 (300), U3 (600) and two holes of 150 and 350. Four requests arrive in order: 300, 25, 125, 50. The smallest hole that is big enough is used.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "gantt",
+   "x": 16,
+   "y": 50,
+   "w": 608,
+   "h": 46,
+   "t0": 0,
+   "t1": 1450,
+   "bars": [
+    {
+     "from": 0,
+     "to": 50,
+     "label": "U1 50",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 50,
+     "to": 200,
+     "label": "free 150",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 200,
+     "to": 500,
+     "label": "U2 300",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 500,
+     "to": 850,
+     "label": "free 350",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 850,
+     "to": 1450,
+     "label": "U3 600",
+     "tone": "subject",
+     "fill": "subject"
+    }
+   ],
+   "label": "memory (KB addresses)",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "req",
+   "type": "text",
+   "x": 16,
+   "y": 128,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 158,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Request R1 of 300 goes into the hole at address 500 (smallest fitting hole); 50 KB is left over as a new smaller hole.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "free 150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "free 50",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R1: 300 -> address 500",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R2 of 25 goes into the hole at address 800 (smallest fitting hole); 25 KB is left over as a new smaller hole.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "free 150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "free 25",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R2: 25 -> address 800",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R3 of 125 goes into the hole at address 50 (smallest fitting hole); 25 KB is left over as a new smaller hole.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3 125",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "free 25",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "free 25",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R3: 125 -> address 50",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R4 of 50 FAILS: no remaining hole is ≥ 50. Under best fit the request is denied.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3 125",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "free 25",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "free 25",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R4: 50 — FAILS",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Under best fit the last request is denied: the leftovers are too small. Under the other strategy all four fit — which strategy succeeds here is exactly GATE 1994's question.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "best fit: 3/4 placed, R4 denied",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

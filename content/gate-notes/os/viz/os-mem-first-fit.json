@@ -1,0 +1,363 @@
+{
+ "version": 1,
+ "title": "First fit on a heap: requests 300, 25, 125, 50",
+ "width": 640,
+ "height": 210,
+ "narrow": {
+  "width": 340,
+  "height": 220,
+  "below": 560
+ },
+ "intro": "Memory strip: used blocks U1 (50), U2 (300), U3 (600) and two holes of 150 and 350. Four requests arrive in order: 300, 25, 125, 50. The first hole big enough is used.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "gantt",
+   "x": 16,
+   "y": 50,
+   "w": 608,
+   "h": 46,
+   "t0": 0,
+   "t1": 1450,
+   "bars": [
+    {
+     "from": 0,
+     "to": 50,
+     "label": "U1 50",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 50,
+     "to": 200,
+     "label": "free 150",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 200,
+     "to": 500,
+     "label": "U2 300",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 500,
+     "to": 850,
+     "label": "free 350",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 850,
+     "to": 1450,
+     "label": "U3 600",
+     "tone": "subject",
+     "fill": "subject"
+    }
+   ],
+   "label": "memory (KB addresses)",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "req",
+   "type": "text",
+   "x": 16,
+   "y": 128,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 158,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Request R1 of 300 goes into the hole at address 500 (first hole); 50 KB is left over as a new smaller hole.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "free 150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "free 50",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R1: 300 -> address 500",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R2 of 25 goes into the hole at address 50 (first hole); 125 KB is left over as a new smaller hole.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "free 125",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "free 50",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R2: 25 -> address 50",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R3 of 125 exactly fills the hole at address 75.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3 125",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "free 50",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R3: 125 -> address 75",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R4 of 50 exactly fills the hole at address 800.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2 25",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3 125",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1 300",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "R4 50",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3 600",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R4: 50 -> address 800",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four requests fit under first fit: every request found a contiguous hole, and only small leftovers remain.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "first fit: 4/4 requests placed"
+     }
+    }
+   ]
+  }
+ ]
+}

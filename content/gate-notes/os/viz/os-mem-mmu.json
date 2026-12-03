@@ -1,0 +1,273 @@
+{
+ "version": 1,
+ "title": "The MMU: base and limit registers on every access",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A process loaded at physical base 1000 has a logical address space of 500 bytes. On every memory access the MMU adds the base register and checks the limit register.",
+ "elements": [
+  {
+   "id": "log",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 170,
+   "h": 46,
+   "label": "logical = 346",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 40,
+    "w": 150,
+    "h": 42,
+    "size": 12
+   }
+  },
+  {
+   "id": "base",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 170,
+   "h": 46,
+   "label": "base = 1000",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 96,
+    "w": 150,
+    "h": 42,
+    "size": 12
+   }
+  },
+  {
+   "id": "lim",
+   "type": "box",
+   "x": 20,
+   "y": 200,
+   "w": 170,
+   "h": 46,
+   "label": "limit = 500",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 152,
+    "w": 150,
+    "h": 42,
+    "size": 12
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "log",
+   "to": "mmu"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "base",
+   "to": "mmu"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "lim",
+   "to": "mmu",
+   "label": "check < limit"
+  },
+  {
+   "id": "mmu",
+   "type": "box",
+   "x": 300,
+   "y": 120,
+   "w": 130,
+   "h": 60,
+   "label": "MMU",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 16,
+   "narrow": {
+    "x": 200,
+    "y": 96,
+    "w": 120,
+    "h": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "mmu",
+   "to": "phys"
+  },
+  {
+   "id": "phys",
+   "type": "box",
+   "x": 500,
+   "y": 120,
+   "w": 124,
+   "h": 60,
+   "label": "physical = 1346",
+   "mono": true,
+   "tone": "success",
+   "fill": "success",
+   "size": 13,
+   "narrow": {
+    "x": 200,
+    "y": 180,
+    "w": 126,
+    "h": 52,
+    "size": 12
+   }
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "mmu",
+   "to": "trap",
+   "curve": 0.3,
+   "hidden": true,
+   "narrow": {
+    "curve": -0.3
+   }
+  },
+  {
+   "id": "trap",
+   "type": "box",
+   "x": 500,
+   "y": 220,
+   "w": 124,
+   "h": 52,
+   "label": "trap to OS",
+   "tone": "danger",
+   "fill": "danger",
+   "hidden": true,
+   "size": 13,
+   "narrow": {
+    "x": 200,
+    "y": 252,
+    "w": 126,
+    "h": 48,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "narrow": {
+    "x": 14,
+    "y": 330,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU emits logical address 346 for its variable. The MMU first checks the limit register: is 346 < 500? Yes, the access is legal, so the limit check passes.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "limit check: 346 < 500, legal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The MMU adds the base register: physical = 1000 + 346 = 1346. This happens in hardware on every single access, so it costs almost no time. The process believes it owns addresses 0..499, but they are really 1000..1499.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "physical = base + logical = 1000 + 346 = 1346"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the program accesses logical address 612. The limit check fails: 612 is not < 500, so the MMU raises a trap (an interrupt) to the OS instead of touching memory. The process can never read or write another process's memory: this is hardware memory protection.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "logical = 612"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "trap",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "no access",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "612 >= 500: trap; the OS stops the process"
+     }
+    }
+   ]
+  }
+ ]
+}

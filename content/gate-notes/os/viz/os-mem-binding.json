@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "title": "Address binding at compile, load and run time",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "A program refers to its variable x by some address. When that address becomes a real memory location is the binding time. Compile-time binding fixes it forever; load-time binding fixes it once when the program is loaded; run-time binding adds the base register on every access.",
+ "elements": [
+  {
+   "id": "src",
+   "type": "box",
+   "x": 16,
+   "y": 56,
+   "w": 130,
+   "h": 44,
+   "label": "source code",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 40,
+    "w": 150
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "src",
+   "to": "obj",
+   "tone": "muted"
+  },
+  {
+   "id": "obj",
+   "type": "box",
+   "x": 176,
+   "y": 56,
+   "w": 150,
+   "h": 44,
+   "label": "load [100], R1",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 96,
+    "w": 180
+   }
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "obj",
+   "to": "ldr",
+   "tone": "muted"
+  },
+  {
+   "id": "ldr",
+   "type": "box",
+   "x": 356,
+   "y": 56,
+   "w": 130,
+   "h": 44,
+   "label": "loader: base = 5000",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 152,
+    "w": 160
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "ldr",
+   "to": "mmu",
+   "tone": "muted"
+  },
+  {
+   "id": "mmu",
+   "type": "box",
+   "x": 516,
+   "y": 56,
+   "w": 108,
+   "h": 44,
+   "label": "MMU",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 14,
+   "narrow": {
+    "x": 14,
+    "y": 208,
+    "w": 170
+   }
+  },
+  {
+   "id": "phys",
+   "type": "text",
+   "x": 320.0,
+   "y": 140,
+   "anchor": "middle",
+   "text": "physical address = 5100",
+   "mono": true,
+   "weight": "bold",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 268
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 16,
+   "y": 170,
+   "w": 608,
+   "lineH": 24,
+   "lines": [
+    "int x;                  // a variable",
+    "... = x;                // read x",
+    "load [100], R1          // compiled: absolute addr 100",
+    "base register = 5000    // set once by the loader",
+    "MMU: physical = base + logical   // every access, at run time"
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 300,
+    "w": 312
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The compiler turns source into object code. If it binds addresses now, every reference to x becomes a fixed absolute address, here 100. The program can then only ever run at physical address 100: compile-time binding cannot be moved later.",
+   "patches": [
+    {
+     "id": "obj",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The loader places the program at base 5000 and adds a relocation constant: the reference becomes 5100. This is load-time binding — fixed once, when the program is loaded; moving the program means reloading it.",
+   "patches": [
+    {
+     "id": "obj",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "load [5100], R1"
+     }
+    },
+    {
+     "id": "ldr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "text": "physical address = 5100"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With run-time binding the code keeps the logical address 100 and the MMU adds the base register on every access: physical = base + logical = 5000 + 100 = 5100. If the OS later swaps the process to base 40000, the same instruction reads 40100 — no change to the code.",
+   "patches": [
+    {
+     "id": "obj",
+     "set": {
+      "label": "load [100], R1"
+     }
+    },
+    {
+     "id": "ldr",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "base register = 40000"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "text": "physical address = 40100"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  }
+ ]
+}

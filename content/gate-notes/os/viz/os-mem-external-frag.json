@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "title": "External fragmentation: enough free memory, no big enough hole",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "After A, B and C finish parts of their work, memory has three holes of 100, 250 and 200 KB. A new request of 300 KB arrives. Total free memory is 550 KB, yet no single hole fits 300 KB.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "gantt",
+   "x": 16,
+   "y": 46,
+   "w": 608,
+   "h": 44,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [
+    {
+     "from": 0,
+     "to": 200,
+     "label": "A 200",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 200,
+     "to": 300,
+     "label": "free 100",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 300,
+     "to": 450,
+     "label": "B 150",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 450,
+     "to": 700,
+     "label": "free 250",
+     "tone": "muted",
+     "fill": "none"
+    },
+    {
+     "from": 700,
+     "to": 800,
+     "label": "C 100",
+     "tone": "subject",
+     "fill": "subject"
+    },
+    {
+     "from": 800,
+     "to": 1000,
+     "label": "free 200",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "label": "memory (KB addresses)",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 166,
+   "y": 122,
+   "w": 308,
+   "h": 105,
+   "bars": [
+    {
+     "label": "total free",
+     "value": 550
+    },
+    {
+     "label": "largest hole",
+     "value": 250
+    },
+    {
+     "label": "request",
+     "value": 300
+    }
+   ],
+   "max": 600,
+   "unit": "K",
+   "label": "KB",
+   "narrow": {
+    "x": 26,
+    "w": 288
+   }
+  },
+  {
+   "id": "rule",
+   "type": "text",
+   "x": 16,
+   "y": 258,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 288,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The three holes (100, 250 and 200 KB) are highlighted. A request of 300 KB needs one contiguous hole of at least 300 KB; the largest hole is only 250 KB, so the request is DENIED even though 550 KB are free in total.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A 200",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "free 100",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "free 250",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C 100",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "free 200",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "request 300 KB > largest hole 250 KB: denied"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is external fragmentation: free memory exists but is scattered into holes too small to use. The chart compares total free (550 KB) with the largest hole (250 KB) and the request (300 KB).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total free",
+        "value": 550,
+        "tone": "info"
+       },
+       {
+        "label": "largest hole",
+        "value": 250,
+        "tone": "warning"
+       },
+       {
+        "label": "request",
+        "value": 300,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Worst case, used blocks and holes alternate with equal sizes: n used blocks of size s can leave n holes of size s, so half of all memory is holes — the 50-percent rule. Measured first-fit waste is lower (about a third), but the worst case is 50 %.",
+   "patches": [
+    {
+     "id": "rule",
+     "set": {
+      "text": "50-percent rule: n used + n equal holes => 50 % of memory is unusable holes"
+     }
+    }
+   ]
+  }
+ ]
+}

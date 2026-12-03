@@ -1,0 +1,234 @@
+[
+ {
+  "id": "nx-os-05-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A running process can be moved to a different region of physical memory without reloading or recompiling its code only if addresses are bound at",
+  "options": [
+   { "l": "A", "t": "compile time" },
+   { "l": "B", "t": "load time" },
+   { "l": "C", "t": "run time, by the MMU adding the base register on every access" },
+   { "l": "D", "t": "never — a process can never be moved once loaded" }
+  ],
+  "answer": "C",
+  "solution": [
+   "Compile-time binding bakes physical addresses into the code; load-time binding fixes them once at load.",
+   "Only run-time binding (base register in the MMU) lets the OS move the process during execution by changing the base register alone."
+  ],
+  "concept": "Binding times: only run-time binding allows moving a running process.",
+  "common_wrong": [
+   { "answer": "B", "why": "Load-time binding relocates once, when the program is loaded; after that the program cannot move without being reloaded." }
+  ],
+  "blocks": ["binding-times", "logical-physical"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A process has base register 8192 and limit register 2048. The MMU receives logical address 2000. The physical address accessed is ______ (integer).",
+  "answer": [10192, 10192],
+  "solution": [
+   "Legality: 2000 < 2048, so the access is allowed.",
+   "physical = base + logical = 8192 + 2000 = 10192."
+  ],
+  "concept": "physical = base + logical when logical < limit.",
+  "common_wrong": [
+   { "answer": [10240, 10240], "why": "That would be 8192 + 2048: the limit is a size, not an address; logical 2048 itself would trap." }
+  ],
+  "blocks": ["base-limit-mmu"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process has base register 1000 and limit register 500. It accesses logical address 500. What happens?",
+  "options": [
+   { "l": "A", "t": "Physical address 1500 is accessed" },
+   { "l": "B", "t": "The MMU raises a trap to the OS; no memory is accessed" },
+   { "l": "C", "t": "The access succeeds because 500 is within the limit" },
+   { "l": "D", "t": "The process is swapped out" }
+  ],
+  "answer": "B",
+  "solution": [
+   "The limit register holds a size: legal logical addresses are 0..499.",
+   "The check is logical < limit; 500 < 500 is false, so the MMU traps instead of accessing memory (physical 1500 would be the first byte after the process)."
+  ],
+  "concept": "The limit register is a size, not an end address: logical = limit traps.",
+  "common_wrong": [
+   { "answer": "A", "why": "1500 = 1000 + 500 ignores the limit check; the access never reaches memory." },
+   { "answer": "C", "why": "500 is not < 500." }
+  ],
+  "blocks": ["base-limit-mmu", "trap-limit-size"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Fixed partitions of 100 KB, 300 KB and 500 KB. Jobs of 80 KB, 250 KB and 400 KB arrive in that order and are placed first fit. The total internal fragmentation is ______ KB (integer).",
+  "answer": [170, 170],
+  "solution": [
+   "80 -> 100 KB partition (waste 20); 250 -> 300 KB (waste 50); 400 -> 500 KB (waste 100).",
+   "Total internal fragmentation = 20 + 50 + 100 = 170 KB."
+  ],
+  "concept": "Internal fragmentation = partition size minus job size, summed over placed jobs.",
+  "common_wrong": [
+   { "answer": [130, 130], "why": "That counts only the first two partitions or forgets that partitions never split." }
+  ],
+  "blocks": ["fixed-partitions", "internal-fragmentation"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A heap has used blocks of 50, 300 and 600 and free holes of 150 and 350 (in address order). Requests of 300, 25, 125 and 50 arrive in that order and are placed by best fit. The number of requests that FAIL is ______ (integer).",
+  "answer": [1, 1],
+  "solution": [
+   "300 -> smallest fitting hole is 350, leftover 50. 25 -> smallest fitting hole is 50, leftover 25. 125 -> smallest fitting hole is 150, leftover 25.",
+   "50 -> remaining holes are 25 and 25; neither fits, so the fourth request fails."
+  ],
+  "concept": "Best fit shatters holes into slivers; a later request can fail where first fit would place it.",
+  "common_wrong": [
+   { "answer": [0, 0], "why": "That is the first-fit outcome: under first fit all four requests fit." }
+  ],
+  "blocks": ["best-fit", "first-fit", "leftover-rule"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Two holes of 400 KB and 300 KB (in address order). A request of 250 KB arrives. The leftover left by best fit is how many KB smaller than the leftover left by first fit? ______ (integer)",
+  "answer": [100, 100],
+  "solution": [
+   "First fit takes the first hole >= 250, the 400 KB one: leftover 400 - 250 = 150.",
+   "Best fit takes the smallest fitting hole, the 300 KB one: leftover 300 - 250 = 50.",
+   "Difference = 150 - 50 = 100 KB."
+  ],
+  "concept": "Best fit's leftover is never larger than first fit's (GATE 2020 statement).",
+  "common_wrong": [
+   { "answer": [50, 50], "why": "50 is best fit's leftover itself, not the difference." }
+  ],
+  "blocks": ["best-fit", "first-fit", "leftover-rule"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "There are five holes of sizes 30 KB, 10 KB, 40 KB, 25 KB and 6 KB, no two adjacent. Processes P1 of 20 KB and P2 of 12 KB arrive in that order and are allocated by best fit. After both are placed, the number of holes smaller than 10 KB is ______ (integer).",
+  "answer": [2, 2],
+  "solution": [
+   "P1 20 KB -> smallest hole >= 20 is 25 KB, leftover 5 KB. P2 12 KB -> smallest hole >= 12 is 30 KB, leftover 18 KB.",
+   "Holes now: 5, 10, 40, 18, 6. Holes strictly smaller than 10 KB: 5 and 6 -> 2. (A hole of exactly 10 KB does not count.)"
+  ],
+  "concept": "Best-fit placement and counting the leftover holes (GATE 2026 pattern).",
+  "common_wrong": [
+   { "answer": [3, 3], "why": "That counts the 10 KB hole too; the question says smaller than 10 KB." }
+  ],
+  "blocks": ["best-fit", "holes", "external-fragmentation"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 1000 KB memory is managed with variable partitions and no compaction. Two partitions of 300 KB and 200 KB are currently in use; the rest is free. The smallest allocation request (in KB) that could be denied is ______ (integer).",
+  "answer": [168, 168],
+  "solution": [
+   "Free memory = 1000 - 300 - 200 = 500 KB, split by the two used partitions into at most 3 holes.",
+   "Worst case for a request: the 500 KB is spread as evenly as possible over 3 holes, so the largest hole is at least ceil(500/3) = 167 KB.",
+   "A request of 168 KB can exceed every hole; 167 KB or less always fits. Answer: 168."
+  ],
+  "concept": "Smallest possibly-denied request = ceil(free / max_holes) + 1 (GATE 1996 pattern).",
+  "common_wrong": [
+   { "answer": [501, 501], "why": "That assumes all free memory is one hole; without compaction it can be split into 3." }
+  ],
+  "blocks": ["external-fragmentation", "variable-partitions", "compaction"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the worst case of external fragmentation, n allocated blocks of size s alternate with n holes of size s. What fraction of memory is unusable holes?",
+  "options": [
+   { "l": "A", "t": "25 %" },
+   { "l": "B", "t": "50 %" },
+   { "l": "C", "t": "about 33 %" },
+   { "l": "D", "t": "100 %" }
+  ],
+  "answer": "B",
+  "solution": [
+   "Used = n*s, holes = n*s, total = 2*n*s, so the hole fraction is n*s / (2*n*s) = 1/2.",
+   "This worst case is the 50-percent rule (measured averages are lower, about a third)."
+  ],
+  "concept": "The 50-percent rule.",
+  "common_wrong": [
+   { "answer": "C", "why": "About a third is the measured average of first fit, not the worst case the rule states." }
+  ],
+  "blocks": ["fifty-percent-rule", "external-fragmentation"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process of 4 MB (4096 KB) is swapped out to disk and later swapped back in. The disk sustains 2 MB/s (2048 KB/s). The total swap overhead is ______ seconds (to one decimal place).",
+  "answer": [4.0, 4.0],
+  "solution": [
+   "One way: 4096 / 2048 = 2 s.",
+   "Out and back in: 2 * 2 = 4 s."
+  ],
+  "concept": "Swap time = size / rate, counted twice when the process returns.",
+  "common_wrong": [
+   { "answer": [2.0, 2.0], "why": "That counts only the swap-out; the question asks for out and back in." }
+  ],
+  "blocks": ["swapping", "swap-space"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In a system with base/limit memory management, which of the following are done by the MMU in hardware on every memory access?",
+  "options": [
+   { "l": "A", "t": "Adding the base register to the logical address" },
+   { "l": "B", "t": "Checking the logical address against the limit register and trapping if it fails" },
+   { "l": "C", "t": "Deciding which partition a new process gets" },
+   { "l": "D", "t": "Choosing which ready process runs next" }
+  ],
+  "answer": ["A", "B"],
+  "solution": [
+   "The MMU translates (base + logical) and checks the limit on every access — both in hardware.",
+   "Partition allocation is an OS (software) decision; choosing the next process is the CPU scheduler's job, not the MMU's."
+  ],
+  "concept": "MMU = per-access mechanism (translate, protect); OS = policy (allocate, schedule).",
+  "common_wrong": [
+   { "answer": ["A", "B", "C"], "why": "Allocating partitions is done by the OS in software, not by the MMU." }
+  ],
+  "blocks": ["base-limit-mmu", "mmu-tasks"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-01-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A memory strip is: used 100 KB, hole 200 KB, used 300 KB, hole 150 KB, used 50 KB (total 800 KB). Next fit starts scanning at address 0. Requests of 180 KB and then 100 KB arrive. After both are placed, the leftover of the second hole is ______ KB (integer).",
+  "answer": [50, 50],
+  "solution": [
+   "Request 180: scan from 0, first hole >= 180 is the 200 KB hole at 100 -> allocate 100-280, leftover 20; pointer moves to 280.",
+   "Request 100: scan from 280, next hole >= 100 is the 150 KB hole at 600 -> allocate 600-700, leftover 50.",
+   "Answer: 50 KB."
+  ],
+  "concept": "Next fit resumes from the last allocation point and wraps around.",
+  "common_wrong": [
+   { "answer": [20, 20], "why": "20 KB is the leftover of the FIRST hole; the question asks for the second hole's leftover." }
+  ],
+  "blocks": ["next-fit", "variable-partitions", "holes"],
+  "source": "nexora"
+ }
+]
