@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "title": "Gang scheduling: one time slot per gang",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "Four CPUs. Five parallel jobs with 4, 2, 3, 1 and 2 threads. Gang scheduling gives every thread of a job a CPU in the SAME time slot; the slots then take turns, like round robin over rows.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 30,
+   "cellW": 110,
+   "cellH": 34,
+   "rows": [
+    [
+     "slot",
+     "CPU 0",
+     "CPU 1",
+     "CPU 2",
+     "CPU 3"
+    ],
+    [
+     "0",
+     "·",
+     "·",
+     "·",
+     "·"
+    ],
+    [
+     "1",
+     "·",
+     "·",
+     "·",
+     "·"
+    ],
+    [
+     "2",
+     "·",
+     "·",
+     "·",
+     "·"
+    ],
+    [
+     "3",
+     "·",
+     "·",
+     "·",
+     "·"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Job A has 4 threads. It fills slot 0: all of A's threads will run together in slot 0.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1",
+        "CPU 2",
+        "CPU 3"
+       ],
+       [
+        "0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       [
+        "1",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "2",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "3",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job B has 2 threads. No existing slot has enough free CPUs, so a new slot is opened: all of B's threads will run together in slot 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1",
+        "CPU 2",
+        "CPU 3"
+       ],
+       [
+        "0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       [
+        "1",
+        "B1",
+        "B2",
+        "·",
+        "·"
+       ],
+       [
+        "2",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "3",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job C has 3 threads. No existing slot has enough free CPUs, so a new slot is opened: all of C's threads will run together in slot 2.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1",
+        "CPU 2",
+        "CPU 3"
+       ],
+       [
+        "0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       [
+        "1",
+        "B1",
+        "B2",
+        "·",
+        "·"
+       ],
+       [
+        "2",
+        "C1",
+        "C2",
+        "C3",
+        "·"
+       ],
+       [
+        "3",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job D has 1 thread. Slot 1 still has 2 free CPUs, so it goes there: all of D's threads will run together in slot 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1",
+        "CPU 2",
+        "CPU 3"
+       ],
+       [
+        "0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       [
+        "1",
+        "B1",
+        "B2",
+        "D1",
+        "·"
+       ],
+       [
+        "2",
+        "C1",
+        "C2",
+        "C3",
+        "·"
+       ],
+       [
+        "3",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job E has 2 threads. No existing slot has enough free CPUs, so a new slot is opened: all of E's threads will run together in slot 3.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1",
+        "CPU 2",
+        "CPU 3"
+       ],
+       [
+        "0",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       [
+        "1",
+        "B1",
+        "B2",
+        "D1",
+        "·"
+       ],
+       [
+        "2",
+        "C1",
+        "C2",
+        "C3",
+        "·"
+       ],
+       [
+        "3",
+        "E1",
+        "E2",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPUs cycle through the 4 slots, one quantum each. 12 of the 16 cells are used (75 %): the empty cells are CPU time lost to keeping gangs together. Idle cells can be lent to single-thread jobs that fit.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 of 16 cells busy = 75 %"
+     }
+    }
+   ]
+  }
+ ]
+}

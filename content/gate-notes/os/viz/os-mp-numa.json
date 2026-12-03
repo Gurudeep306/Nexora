@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "title": "NUMA: a thread should run near its memory",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "Two NUMA nodes, each with its own CPUs and its own memory. A CPU reaches its own node's memory in 100 ns and the other node's in 250 ns. Thread X's pages live in memory 0.",
+ "elements": [
+  {
+   "id": "n0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 280,
+   "h": 190,
+   "label": "",
+   "tone": "muted",
+   "dashed": true,
+   "narrow": {
+    "x": 10,
+    "y": 30,
+    "w": 320,
+    "h": 150
+   }
+  },
+  {
+   "id": "nl0",
+   "type": "text",
+   "x": 30,
+   "y": 58,
+   "text": "node 0",
+   "anchor": "start",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 48
+   }
+  },
+  {
+   "id": "cpu0",
+   "type": "box",
+   "x": 36,
+   "y": 74,
+   "w": 108,
+   "h": 46,
+   "label": "CPUs 0–1",
+   "size": 13,
+   "narrow": {
+    "x": 26,
+    "y": 64,
+    "w": 120
+   }
+  },
+  {
+   "id": "mem0",
+   "type": "box",
+   "x": 36,
+   "y": 168,
+   "w": 248,
+   "h": 46,
+   "label": "memory 0: thread X's pages",
+   "size": 13,
+   "tone": "success",
+   "fill": "success",
+   "narrow": {
+    "x": 26,
+    "y": 118,
+    "w": 288,
+    "size": 12
+   }
+  },
+  {
+   "id": "loc0",
+   "type": "arrow",
+   "from": "cpu0",
+   "to": "mem0",
+   "label": "local 100 ns",
+   "tone": "muted"
+  },
+  {
+   "id": "n1",
+   "type": "box",
+   "x": 340,
+   "y": 40,
+   "w": 280,
+   "h": 190,
+   "label": "",
+   "tone": "muted",
+   "dashed": true,
+   "narrow": {
+    "x": 10,
+    "y": 200,
+    "w": 320,
+    "h": 150
+   }
+  },
+  {
+   "id": "nl1",
+   "type": "text",
+   "x": 350,
+   "y": 58,
+   "text": "node 1",
+   "anchor": "start",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 218
+   }
+  },
+  {
+   "id": "cpu1",
+   "type": "box",
+   "x": 356,
+   "y": 74,
+   "w": 108,
+   "h": 46,
+   "label": "CPUs 2–3",
+   "size": 13,
+   "narrow": {
+    "x": 26,
+    "y": 234,
+    "w": 120
+   }
+  },
+  {
+   "id": "mem1",
+   "type": "box",
+   "x": 356,
+   "y": 168,
+   "w": 248,
+   "h": 46,
+   "label": "memory 1",
+   "size": 13,
+   "tone": "ink",
+   "fill": "none",
+   "narrow": {
+    "x": 26,
+    "y": 288,
+    "w": 288,
+    "size": 12
+   }
+  },
+  {
+   "id": "loc1",
+   "type": "arrow",
+   "from": "cpu1",
+   "to": "mem1",
+   "label": "local 100 ns",
+   "tone": "muted"
+  },
+  {
+   "id": "far",
+   "type": "arrow",
+   "from": "cpu1",
+   "to": "mem0",
+   "label": "remote 250 ns",
+   "tone": "muted",
+   "hidden": true,
+   "curve": 0.2,
+   "narrow": {
+    "curve": -0.3
+   }
+  },
+  {
+   "id": "x",
+   "type": "node",
+   "cx": 210,
+   "cy": 97,
+   "r": 20,
+   "label": "X",
+   "tone": "accent",
+   "fill": "accent",
+   "narrow": {
+    "cy": 87
+   }
+  },
+  {
+   "id": "x1",
+   "type": "node",
+   "cx": 530,
+   "cy": 97,
+   "r": 20,
+   "label": "X",
+   "tone": "danger",
+   "fill": "danger",
+   "hidden": true,
+   "narrow": {
+    "cx": 210,
+    "cy": 257
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 270,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "y": 392,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "X runs on node 0. All its memory accesses are local: 1,000,000 accesses × 100 ns = 100 ms of memory time.",
+   "patches": [
+    {
+     "id": "loc0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "all local: 100 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A load balancer that ignores NUMA moves X to node 1. Its pages stay in memory 0, so every access crosses the interconnect: 1,000,000 × 250 ns = 250 ms, 2.5 times slower.",
+   "patches": [
+    {
+     "id": "loc0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "far",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "x",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "x1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "all remote: 250 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Even a quarter of remote accesses hurts: 0.75 × 100 + 0.25 × 250 = 137.5 ns on average, 137.5 ms in all. NUMA-aware schedulers keep a thread on its home node and balance first within a node.",
+   "patches": [
+    {
+     "id": "far",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "x1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "¼ remote: 137.5 ms"
+     }
+    }
+   ]
+  }
+ ]
+}

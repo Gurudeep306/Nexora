@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "Push migration: a balancer evens out the queues",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 580,
+  "below": 560
+ },
+ "intro": "The same six jobs and the same uneven queues. Now a balancer task wakes every 4 time units (first at time 0) and pushes jobs from long queues to short ones.",
+ "elements": [
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "cap": 4,
+   "label": "CPU 0 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 30,
+    "cell": 38
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 226,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "E"
+   ],
+   "cap": 4,
+   "label": "CPU 1 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 88,
+    "cell": 38
+   }
+  },
+  {
+   "id": "q2",
+   "type": "queue",
+   "x": 432,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "F"
+   ],
+   "cap": 4,
+   "label": "CPU 2 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 146,
+    "cell": 38
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 160.0,
+   "text": "CPU 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 238.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 84,
+   "y": 140,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 218,
+    "w": 270
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 222.0,
+   "text": "CPU 1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 300.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 84,
+   "y": 202,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 280,
+    "w": 270
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 284.0,
+   "text": "CPU 2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 362.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 84,
+   "y": 264,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 342,
+    "w": 270
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 100,
+   "y": 336,
+   "w": 440,
+   "h": 150,
+   "bars": [
+    {
+     "label": "none",
+     "value": 14,
+     "tone": "danger"
+    },
+    {
+     "label": "push",
+     "value": 0
+    },
+    {
+     "label": "pull",
+     "value": 0
+    }
+   ],
+   "max": 14,
+   "label": "time when the last job ends",
+   "narrow": {
+    "x": 10,
+    "y": 414,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: the balancer sees queue lengths that differ by 2 or more, so it pushes D from the back of CPU 0's queue to CPU 1's queue. Lengths are now 3, 2, 1.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A",
+       "B",
+       "C"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "E",
+       "D"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: the balancer sees queue lengths that differ by 2 or more, so it pushes C from the back of CPU 0's queue to CPU 2's queue. Lengths are now 2, 2, 2.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A",
+       "B"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "E",
+       "D"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F",
+       "C"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every queue now holds two jobs, so the balancer stops. Each CPU runs its own queue in order.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "B"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "D",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Push ends at 9, pull at 8. Counting jobs is a rough measure of load: CPU 0 kept A and B (9 units) while the others got 5 each. Real balancers weigh the work, and Linux uses both push and pull.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 14,
+        "tone": "danger"
+       },
+       {
+        "label": "push",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "pull",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

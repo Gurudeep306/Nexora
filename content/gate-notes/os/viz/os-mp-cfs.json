@@ -1,0 +1,1633 @@
+{
+ "version": 1,
+ "title": "CFS: run the task with the smallest virtual runtime",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 530,
+  "below": 560
+ },
+ "intro": "Three tasks start at time 0: A and B with weight 1 (a nice-0 task) and C with weight 2. Each tick, the task with the smallest vruntime runs, and its vruntime grows by tick ÷ weight. D (weight 1) arrives at t = 8.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "cursor": 0,
+   "label": "who runs, one 1 ms tick at a time",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 134,
+   "cell": 46,
+   "items": [],
+   "cap": 4,
+   "label": "tree order: smallest vruntime first",
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 250,
+   "y": 120,
+   "cellW": 92,
+   "cellH": 26,
+   "rows": [
+    [
+     "task",
+     "weight",
+     "vruntime",
+     "CPU time"
+    ],
+    [
+     "A",
+     "1",
+     "–",
+     "0"
+    ],
+    [
+     "B",
+     "1",
+     "–",
+     "0"
+    ],
+    [
+     "C",
+     "2",
+     "–",
+     "0"
+    ],
+    [
+     "D",
+     "1",
+     "–",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 210,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 80,
+   "y": 270,
+   "w": 480,
+   "h": 150,
+   "bars": [
+    {
+     "label": "A",
+     "value": 0
+    },
+    {
+     "label": "B",
+     "value": 0
+    },
+    {
+     "label": "C",
+     "value": 0
+    },
+    {
+     "label": "D",
+     "value": 0
+    }
+   ],
+   "max": 3,
+   "unit": "",
+   "label": "vruntime (ms)",
+   "narrow": {
+    "x": 10,
+    "y": 360,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: A has the smallest vruntime, 0, so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 1.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "A"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "B",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "C",
+        "2",
+        "0",
+        "0"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 1,
+        "tone": "accent"
+       },
+       {
+        "label": "B",
+        "value": 0
+       },
+       {
+        "label": "C",
+        "value": 0
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: B has the smallest vruntime, 0 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 1.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "B",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "C",
+        "2",
+        "0",
+        "0"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 1
+       },
+       {
+        "label": "B",
+        "value": 1,
+        "tone": "accent"
+       },
+       {
+        "label": "C",
+        "value": 0
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: C has the smallest vruntime, 0, so it runs one tick. Its vruntime grows by 1 ÷ 2 = 0.5, to 0.5.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "B",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "C",
+        "2",
+        "0.5",
+        "1"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 1
+       },
+       {
+        "label": "B",
+        "value": 1
+       },
+       {
+        "label": "C",
+        "value": 0.5,
+        "tone": "accent"
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: C has the smallest vruntime, 0.5, so it runs one tick. Its vruntime grows by 1 ÷ 2 = 0.5, to 1.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "A",
+       "B",
+       "C"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "B",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "C",
+        "2",
+        "1",
+        "2"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 1
+       },
+       {
+        "label": "B",
+        "value": 1
+       },
+       {
+        "label": "C",
+        "value": 1,
+        "tone": "accent"
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: A has the smallest vruntime, 1 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 2.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "A"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "B",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "C",
+        "2",
+        "1",
+        "2"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "B",
+        "value": 1
+       },
+       {
+        "label": "C",
+        "value": 1
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: B has the smallest vruntime, 1 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 2.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "B",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "C",
+        "2",
+        "1",
+        "2"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 2
+       },
+       {
+        "label": "B",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "C",
+        "value": 1
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: C has the smallest vruntime, 1, so it runs one tick. Its vruntime grows by 1 ÷ 2 = 0.5, to 1.5.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "C"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "B",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "C",
+        "2",
+        "1.5",
+        "3"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 2
+       },
+       {
+        "label": "B",
+        "value": 2
+       },
+       {
+        "label": "C",
+        "value": 1.5,
+        "tone": "accent"
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: C has the smallest vruntime, 1.5, so it runs one tick. Its vruntime grows by 1 ÷ 2 = 0.5, to 2.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "A",
+       "B",
+       "C"
+      ],
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "B",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "C",
+        "2",
+        "2",
+        "4"
+       ],
+       [
+        "D",
+        "1",
+        "–",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 2
+       },
+       {
+        "label": "B",
+        "value": 2
+       },
+       {
+        "label": "C",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "D",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: A has the smallest vruntime, 2 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 3. D arrived at t = 8: it starts at min_vruntime = 2, not at 0, so it cannot hog the CPU to catch up.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "D",
+       "A"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "B",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "C",
+        "2",
+        "2",
+        "4"
+       ],
+       [
+        "D",
+        "1",
+        "2",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 3,
+        "tone": "accent"
+       },
+       {
+        "label": "B",
+        "value": 2
+       },
+       {
+        "label": "C",
+        "value": 2
+       },
+       {
+        "label": "D",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: B has the smallest vruntime, 2 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 3.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "B"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "D",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "B",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "C",
+        "2",
+        "2",
+        "4"
+       ],
+       [
+        "D",
+        "1",
+        "2",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 3
+       },
+       {
+        "label": "B",
+        "value": 3,
+        "tone": "accent"
+       },
+       {
+        "label": "C",
+        "value": 2
+       },
+       {
+        "label": "D",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: C has the smallest vruntime, 2 (a tie, broken by list order), so it runs one tick. Its vruntime grows by 1 ÷ 2 = 0.5, to 2.5.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "B"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "C"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "D",
+       "C",
+       "A",
+       "B"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "B",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "C",
+        "2",
+        "2.5",
+        "5"
+       ],
+       [
+        "D",
+        "1",
+        "2",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 3
+       },
+       {
+        "label": "B",
+        "value": 3
+       },
+       {
+        "label": "C",
+        "value": 2.5,
+        "tone": "accent"
+       },
+       {
+        "label": "D",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: D has the smallest vruntime, 2, so it runs one tick. Its vruntime grows by 1 ÷ 1 = 1, to 3.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "A"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "B"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "B"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "B"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "C"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "D"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A",
+       "B",
+       "D"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "weight",
+        "vruntime",
+        "CPU time"
+       ],
+       [
+        "A",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "B",
+        "1",
+        "3",
+        "3"
+       ],
+       [
+        "C",
+        "2",
+        "2.5",
+        "5"
+       ],
+       [
+        "D",
+        "1",
+        "3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A",
+        "value": 3
+       },
+       {
+        "label": "B",
+        "value": 3
+       },
+       {
+        "label": "C",
+        "value": 2.5
+       },
+       {
+        "label": "D",
+        "value": 3,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the first 8 ticks A and B got 2 ms each and C got 4 ms: CPU time in proportion to weight 1 : 1 : 2, with all vruntimes equal at 2. From t = 8, D shares the CPU on equal terms. A heavier task's virtual clock runs slower. The kernel keeps tasks in a red-black tree ordered by vruntime and runs the leftmost.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

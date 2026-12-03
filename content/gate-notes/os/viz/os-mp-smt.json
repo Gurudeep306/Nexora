@@ -1,0 +1,960 @@
+{
+ "version": 1,
+ "title": "Hardware threads fill the memory stalls",
+ "width": 640,
+ "height": 480,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "One core. Each hardware thread computes for 2 cycles, then waits 6 cycles for memory (a cache miss), again and again. When a thread stalls, the core switches to another ready thread.",
+ "elements": [
+  {
+   "id": "lcore",
+   "type": "text",
+   "x": 20,
+   "y": 60,
+   "text": "core",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "core",
+   "type": "gantt",
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 56,
+    "w": 274
+   }
+  },
+  {
+   "id": "lt0",
+   "type": "text",
+   "x": 20,
+   "y": 123,
+   "text": "T0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "t0",
+   "type": "gantt",
+   "x": 84,
+   "y": 108,
+   "w": 536,
+   "h": 22,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 56,
+    "w": 274
+   }
+  },
+  {
+   "id": "lt1",
+   "type": "text",
+   "x": 20,
+   "y": 173,
+   "text": "T1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "t1",
+   "type": "gantt",
+   "x": 84,
+   "y": 158,
+   "w": 536,
+   "h": 22,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 56,
+    "w": 274
+   }
+  },
+  {
+   "id": "lt2",
+   "type": "text",
+   "x": 20,
+   "y": 223,
+   "text": "T2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "t2",
+   "type": "gantt",
+   "x": 84,
+   "y": 208,
+   "w": 536,
+   "h": 22,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 56,
+    "w": 274
+   }
+  },
+  {
+   "id": "lt3",
+   "type": "text",
+   "x": 20,
+   "y": 273,
+   "text": "T3",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "t3",
+   "type": "gantt",
+   "x": 84,
+   "y": 258,
+   "w": 536,
+   "h": 22,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 56,
+    "w": 274
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 80,
+   "y": 320,
+   "w": 480,
+   "h": 150,
+   "bars": [
+    {
+     "label": "1 thread",
+     "value": 0
+    },
+    {
+     "label": "2 threads",
+     "value": 0
+    },
+    {
+     "label": "4 threads",
+     "value": 0
+    },
+    {
+     "label": "4, switch 1",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": "%",
+   "label": "share of cycles the core computes",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One thread: it computes 2 cycles, then the core sits idle for 6 cycles while the cache miss is served. The core computes only 2 of every 8 cycles: 25 %.",
+   "patches": [
+    {
+     "id": "core",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "T0"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "idle"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "T0"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "idle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "lt0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lt2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lt3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1 thread",
+        "value": 25,
+        "tone": "danger"
+       },
+       {
+        "label": "2 threads",
+        "value": 0
+       },
+       {
+        "label": "4 threads",
+        "value": 0
+       },
+       {
+        "label": "4, switch 1",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two hardware threads: when T0 stalls, the core runs T1. Now 4 of every 8 cycles are used: 50 %. The operating system sees each hardware thread as a separate logical CPU.",
+   "patches": [
+    {
+     "id": "core",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "T0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "T1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "idle"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "T0"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "T1"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "idle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 10,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "lt0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lt3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1 thread",
+        "value": 25,
+        "tone": "danger"
+       },
+       {
+        "label": "2 threads",
+        "value": 50,
+        "tone": "warning"
+       },
+       {
+        "label": "4 threads",
+        "value": 0
+       },
+       {
+        "label": "4, switch 1",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Four hardware threads: by the time T3 stalls, T0's memory access has completed, so the core never idles: 100 %. This is why chips run 2 (or more) threads per core.",
+   "patches": [
+    {
+     "id": "core",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "T0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "T1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "T2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "T3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "T0"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "T1"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "T2"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "T3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 10,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "bars": [
+       {
+        "from": 4,
+        "to": 6,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 6,
+        "to": 12,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "bars": [
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lt0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "lt3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1 thread",
+        "value": 25,
+        "tone": "danger"
+       },
+       {
+        "label": "2 threads",
+        "value": 50,
+        "tone": "warning"
+       },
+       {
+        "label": "4 threads",
+        "value": 100,
+        "tone": "success"
+       },
+       {
+        "label": "4, switch 1",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A real core pays for each switch (here 1 cycle to swap thread state, orange). With 4 threads the core now computes 2 of every 3 cycles, about 66.7 %. Fine-grained designs switch every cycle with no such cost; coarse-grained ones switch only on a long stall.",
+   "patches": [
+    {
+     "id": "core",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "T0"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "sw",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "T1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "sw",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "T2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "sw",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "T3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "sw",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "T0"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "sw",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "T1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5,
+        "to": 11,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "bars": [
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "bars": [
+       {
+        "from": 9,
+        "to": 11,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "stall",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1 thread",
+        "value": 25,
+        "tone": "danger"
+       },
+       {
+        "label": "2 threads",
+        "value": 50,
+        "tone": "warning"
+       },
+       {
+        "label": "4 threads",
+        "value": 100,
+        "tone": "success"
+       },
+       {
+        "label": "4, switch 1",
+        "value": 66.7,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So there are two levels of scheduling: the operating system picks which software thread runs on each hardware thread (logical CPU), and the core itself picks which hardware thread uses the pipeline in each cycle.",
+   "patches": [
+    {
+     "id": "lcore",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}
