@@ -48,7 +48,7 @@
    "lineH": 17,
    "lines": [
     "P(S)",
-    "x = x+1  (read, add, write)",
+    "x = x+1 (not atomic)",
     "V(S)"
    ],
    "current": 0,

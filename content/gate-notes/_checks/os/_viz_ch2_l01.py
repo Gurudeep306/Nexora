@@ -36,7 +36,7 @@ def fcfs_gantt():
         els = [
             {"id": "cpu", "type": "box", "x": pad, "y": 28, "w": 104 if wide else 96, "h": 42, "label": "CPU idle", "tone": "muted", "size": 13},
             {"id": "rq", "type": "queue", "x": (pad + 150) if wide else (pad + 140), "y": 36, "cell": 46 if wide else 42, "items": [], "cap": 4, "label": "ready queue", "mono": True},
-            {"id": "know", "type": "text", "x": pad, "y": 100 if wide else 100, "text": "nothing yet", "size": 13 if wide else 12},
+            {"id": "know", "type": "text", "x": pad, "y": 90 if wide else 100, "text": "nothing yet", "size": 13 if wide else 12},
             {"id": "g", "type": "gantt", "x": pad, "y": 126 if wide else 138, "w": W - 2 * pad, "h": 38, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "Gantt chart"},
             {"id": "tb", "type": "table", "x": pad, "y": 196 if wide else 202, "cellW": 96 if wide else 53, "cellH": 26 if wide else 24, "rows": [list(x) for x in rows], "header": True, "mono": True},
             {"id": "avg", "type": "text", "x": pad, "y": 356 if wide else 362, "text": "", "size": 13 if wide else 12, "weight": "bold"},
@@ -355,7 +355,7 @@ def convoy():
                 "elements": [
                     {"id": "rq", "type": "queue", "x": pad, "y": 26, "cell": 40 if wide else 36, "items": ["L", "S1", "S2", "S3"], "cap": 4, "label": "ready queue (listed order)", "mono": True},
                     {"id": "ga", "type": "gantt", "x": pad, "y": 88 if wide else 82, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "order L, S1, S2, S3"},
-                    {"id": "gb", "type": "gantt", "x": pad, "y": 162 if wide else 152, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "order S1, S2, S3, L"},
+                    {"id": "gb", "type": "gantt", "x": pad, "y": 170 if wide else 166, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "order S1, S2, S3, L"},
                     {"id": "ch", "type": "chart", "x": pad + (110 if wide else 0), "y": 240 if wide else 226, "w": W - 2 * pad - (130 if wide else 0), "h": 170, "bars": [{"label": "L first", "value": 0}, {"label": "short first", "value": 0}], "max": 12, "unit": " ms", "label": "average waiting time"},
                 ],
                 "steps": convoy_steps(a, b, ga, gb, T)}
@@ -502,7 +502,7 @@ def cs_overhead():
                 "intro": "The same four processes under FCFS. Top chart: switching is free. Bottom chart: every switch from one process to another costs 1 ms of kernel work (orange).",
                 "elements": [
                     {"id": "g0", "type": "gantt", "x": pad, "y": 40 if wide else 36, "w": W - 2 * pad, "h": 32, "t0": 0, "t1": T, "bars": [], "label": "no switching cost"},
-                    {"id": "g1", "type": "gantt", "x": pad, "y": 108 if wide else 112, "w": W - 2 * pad, "h": 32, "t0": 0, "t1": T, "bars": [], "label": "1 ms per switch"},
+                    {"id": "g1", "type": "gantt", "x": pad, "y": 122 if wide else 112, "w": W - 2 * pad, "h": 32, "t0": 0, "t1": T, "bars": [], "label": "1 ms per switch"},
                     {"id": "ch", "type": "chart", "x": pad + (100 if wide else 0), "y": 182 if wide else 186, "w": W - 2 * pad - (120 if wide else 0), "h": 150, "bars": [{"label": "free switch", "value": 0}, {"label": "1 ms switch", "value": 0}], "max": 100, "unit": " %", "label": "useful CPU utilisation"},
                     {"id": "note", "type": "text", "x": pad, "y": 356 if wide else 360, "text": "", "size": 13 if wide else 12},
                 ],

@@ -701,7 +701,7 @@ def swap():
         m = 20 if wide else 10
         els = [
             B("mem", m, 60, 130, 44, "main memory", "ink", "none", False, 11),
-            B("disk", m + 170 if wide else m, 150 if wide else 130, 130, 44, "disk: swap space", "ink", "none", False, 11),
+            B("disk", m + 170 if wide else m + 140, 150 if wide else 60, 130, 44, "disk: swap space", "ink", "none", False, 11),
             AR("out", "mem", "disk", "page out", "warning"),
             AR("inn", "disk", "mem", "page in", "success"),
             GT("g", m, 240 if wide else 220, W - 2 * m, 40, 0, total, bars, label="one page-fault service, ms"),
@@ -722,11 +722,11 @@ def swap():
                     {"caption": f"The missing page is read from swap into the free frame ({parts['read page']} ms) — the dominant cost. Disk seeks dominate; this is why fault service is ~ms while memory is ~ns.",
                      "patches": [{"id": "inn", "set": {"tone": "success"}}, {"id": "mem", "set": {"tone": "success", "fill": "success"}}, {"id": "g", "set": {"cursor": total - parts['update+retry']}}, {"id": "note", "set": {"text": f"read page from swap: {parts['read page']} ms — the dominant cost"}}]},
                     {"caption": "Pages come back from swap ONLY on a page fault — the OS never prefetches from swap in the basic demand-paging model (some systems prefetch neighbours, but GATE's model is pure demand). Each fault brings in exactly the one page that was touched.",
-                     "patches": [{"id": "inn", "set": {"tone": "info"}}, {"id": "note", "set": {"text": "page-in happens only on fault; no swap prefetch in the basic model"}}]},
+                     "patches": [{"id": "inn", "set": {"tone": "info"}}, {"id": "note", "set": {"text": "page-in only on fault; no prefetch in the basic model"}}]},
                     {"caption": "If a FREE frame exists, there is no victim and no page-out — the fault costs only the read. Write-backs happen only when all frames are occupied AND the chosen victim is dirty. The free-frame list is checked first on every fault.",
                      "patches": [{"id": "out", "set": {"tone": "muted", "dashed": True}}, {"id": "note", "set": {"text": "free frame available -> skip the write-back entirely"}}]},
                     {"caption": f"PTE updated (valid=1, frame set), state restored, instruction retried ({parts['update+retry']} ms). Total {fmt(total)} ms — about 100,000x a 100 ns memory access. More RAM shrinks the fault rate, which is why adding RAM speeds up a paging machine.",
-                     "patches": [{"id": "g", "set": {"cursor": total}}, {"id": "note", "set": {"text": f"total fault service {fmt(total)} ms vs ~100 ns per access — RAM cuts faults", "weight": "bold", "tone": "success"}}]},
+                     "patches": [{"id": "g", "set": {"cursor": total}}, {"id": "note", "set": {"text": f"total {fmt(total)} ms fault vs ~100 ns access; RAM cuts faults", "weight": "bold", "tone": "success"}}]},
                 ]}
 
     return responsive(build)

@@ -15,7 +15,7 @@
    "type": "text",
    "x": 20,
    "y": 34,
-   "text": "one shared queue needs one lock; each CPU holds it 2 µs every 100 µs",
+   "text": "one lock guards the queue: 2 µs/100 µs per CPU",
    "anchor": "start",
    "size": 13,
    "narrow": {
@@ -487,7 +487,7 @@
     {
      "id": "note",
      "set": {
-      "text": "lock held = m × 2/100  →  64 CPUs need 128 % of one lock: impossible"
+      "text": "lock held = m × 2/100 → 128 % at 64 CPUs"
      }
     }
    ]

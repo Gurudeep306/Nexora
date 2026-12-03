@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Inside the TLB: tags, sets and a parallel search",
  "width": 640,
- "height": 480,
+ "height": 575,
  "narrow": {
   "width": 340,
-  "height": 560,
+  "height": 575,
   "below": 560
  },
  "intro": "A 4-way set-associative TLB with 128 entries. An incoming 20-bit VPN splits into a 5-bit set index and a 15-bit tag; all 4 ways of the set are compared in one parallel cycle.",

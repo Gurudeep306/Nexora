@@ -83,7 +83,7 @@
   {
    "id": "lab2",
    "type": "text",
-   "x": 134,
+   "x": 246,
    "y": 74,
    "text": "Max and Need",
    "size": 12,
@@ -96,7 +96,7 @@
   {
    "id": "t_need",
    "type": "table",
-   "x": 134,
+   "x": 246,
    "y": 80,
    "cellW": 76,
    "cellH": 26,

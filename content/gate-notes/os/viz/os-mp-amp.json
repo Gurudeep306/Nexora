@@ -15,7 +15,7 @@
    "type": "text",
    "x": 20,
    "y": 34,
-   "text": "each worker needs a decision every 2 ms; the master spends 0.2 ms per decision",
+   "text": "each worker asks every 2 ms; each decision 0.2 ms",
    "anchor": "start",
    "size": 13,
    "narrow": {
@@ -655,7 +655,7 @@
     {
      "id": "note",
      "set": {
-      "text": "load = m × 0.2 / 2  →  70 % at 7 workers, 150 % at 15: impossible"
+      "text": "load = m × 0.2/2 → 70 % at 7, 150 % at 15 workers"
      }
     }
    ]

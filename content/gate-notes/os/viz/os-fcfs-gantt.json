@@ -44,11 +44,12 @@
    "id": "know",
    "type": "text",
    "x": 20,
-   "y": 100,
+   "y": 90,
    "text": "nothing yet",
    "size": 13,
    "narrow": {
     "x": 10,
+    "y": 100,
     "size": 12
    }
   },

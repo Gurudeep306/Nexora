@@ -51,7 +51,7 @@
     ],
     [
      "address",
-     "32 bits = 4 B -> 1024/block"
+     "32-bit -> 1024/block"
     ]
    ],
    "header": true,
@@ -228,7 +228,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ]
       ],
       "highlight": [
@@ -280,7 +280,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -337,7 +337,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -399,7 +399,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -466,7 +466,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -538,7 +538,7 @@
        [
         "single",
         "1024",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",

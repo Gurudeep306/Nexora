@@ -124,11 +124,11 @@ def note_step(caption, patches, note_id="note", text="", tone=None):
 
 # ── 1. Address binding: compile, load, run time ─────────────────────────────
 BIND_CODE = [
-    "int x;                  // a variable",
-    "... = x;                // read x",
-    "load [100], R1          // compiled: absolute addr 100",
-    "base register = 5000    // set once by the loader",
-    "MMU: physical = base + logical   // every access, at run time",
+    "int x;               // a variable",
+    "... = x;             // read x",
+    "load [100], R1       // absolute 100",
+    "base register = 5000 // loader sets it",
+    "MMU: physical = base + logical",
 ]
 
 
@@ -172,7 +172,7 @@ def binding():
                     {"caption": "Compare the three: compile-time = one fixed address, forever; load-time = one relocation pass at load, then fixed; run-time = one addition per access in hardware. The per-access cost is a register read, so it is effectively free — that is why general-purpose systems use run-time binding.",
                      "patches": [{"id": "phys", "set": {"text": "compile 100 | load 5100/9100 | run base+100"}}]},
                     {"caption": "Summary: run-time binding (base register + MMU) is the only scheme in which a process can move in physical memory while it runs. The next scene shows exactly what the MMU does with the base and limit registers on every access.",
-                     "patches": [{"id": "mmu", "set": {"tone": "success", "fill": "success"}}, {"id": "phys", "set": {"text": "run-time binding: physical = base + logical, always"}}]},
+                     "patches": [{"id": "mmu", "set": {"tone": "success", "fill": "success"}}, {"id": "phys", "set": {"text": "run-time: physical = base + logical"}}]},
                 ]}
 
     return responsive(build)
@@ -909,11 +909,11 @@ def _pyq_queue(title, intro, partitions, jobs, answer_job, answer_time):
             els.append({"id": f"pl{pi}", "type": "text", "x": pad, "y": y - 16, "text": f"partition {p}K", "size": 12, "anchor": "start", "mono": True})
             for r, (b0, b1) in enumerate(zip(bounds, bounds[1:])):
                 rid = f"p{pi}r{r}"
-                els.append({"id": rid, "type": "gantt", "x": pad, "y": y, "w": W - 2 * pad, "h": 26, "t0": num(b0), "t1": num(b1), "bars": [], "size": 11})
+                els.append({"id": rid, "type": "gantt", "x": pad, "y": y + r * 46, "w": W - 2 * pad, "h": 26, "t0": num(b0), "t1": num(b1), "bars": [], "size": 11})
                 row_refs.append((pi, rid, b0, b1))
             y += len(bounds) * 46 + 10
         qy = y + 6
-        els.append({"id": "q", "type": "queue", "x": pad + 90, "y": qy, "cell": 40, "cap": 8, "items": queue0,
+        els.append({"id": "q", "type": "queue", "x": pad + 90, "y": qy, "cell": 40 if W > 400 else 29, "cap": 8, "items": queue0,
                     "label": "waiting queue", "mono": True})
         els.append({"id": "ql", "type": "text", "x": pad, "y": qy + 26, "text": "queue", "size": 12, "anchor": "start"})
         ty = qy + 66
