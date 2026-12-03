@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "Priority inversion",
- "width": 640,
- "height": 330,
+ "width": 430,
+ "height": 350,
  "narrow": {
   "width": 340,
-  "height": 350,
+  "height": 380,
   "below": 560
  },
  "intro": "Three processes on one core: L (low) holds a lock, H (high) arrives and blocks on it, M (medium, lock-free) then runs ahead of H. The Gantt chart shows who actually runs; H* in the queue is blocked, not ready.",
@@ -15,7 +15,7 @@
    "type": "gantt",
    "x": 16,
    "y": 46,
-   "w": 608,
+   "w": 398,
    "h": 40,
    "t0": 0,
    "t1": 9,
@@ -35,7 +35,7 @@
    "cell": 52,
    "items": [],
    "cap": 3,
-   "label": "ready queue (H* = blocked, not ready)",
+   "label": "ready queue (H* = blocked)",
    "mono": true,
    "narrow": {
     "x": 10,
@@ -46,46 +46,48 @@
    "id": "blk",
    "type": "box",
    "x": 16,
-   "y": 200,
-   "w": 298.0,
-   "h": 40,
+   "y": 208,
+   "w": 193.0,
+   "h": 46,
    "label": "H: blocked on lock",
    "tone": "danger",
    "fill": "danger",
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 10,
-    "w": 154.0
+    "w": 154.0,
+    "size": 12
    }
   },
   {
    "id": "cs",
    "type": "box",
-   "x": 326.0,
-   "y": 200,
-   "w": 298.0,
-   "h": 40,
+   "x": 221.0,
+   "y": 208,
+   "w": 193.0,
+   "h": 46,
    "label": "lock held by L",
    "tone": "warning",
    "fill": "warning",
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 176.0,
-    "w": 154.0
+    "w": 154.0,
+    "size": 12
    }
   },
   {
    "id": "know",
    "type": "text",
-   "x": 320.0,
-   "y": 272,
+   "x": 215.0,
+   "y": 292,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Busy waiting burns CPU",
- "width": 640,
+ "width": 430,
  "height": 350,
  "narrow": {
   "width": 340,
@@ -15,7 +15,7 @@
    "type": "chart",
    "x": 16,
    "y": 40,
-   "w": 608,
+   "w": 398,
    "h": 140,
    "bars": [
     {
@@ -36,7 +36,7 @@
    "type": "gantt",
    "x": 16,
    "y": 220,
-   "w": 608,
+   "w": 398,
    "h": 34,
    "t0": 0,
    "t1": 11,
@@ -66,15 +66,15 @@
   {
    "id": "know",
    "type": "text",
-   "x": 320.0,
+   "x": 215.0,
    "y": 292,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

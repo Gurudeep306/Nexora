@@ -1,8 +1,8 @@
 {
  "version": 1,
  "title": "Mutex lock: block instead of spin",
- "width": 640,
- "height": 280,
+ "width": 430,
+ "height": 300,
  "narrow": {
   "width": 340,
   "height": 300,
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 16,
    "y": 36,
-   "w": 608,
-   "lineH": 20,
+   "w": 398,
+   "lineH": 22,
    "lines": [
     "create t1, t2",
     "counter++ (racy)",
@@ -27,42 +27,42 @@
     "output"
    ],
    "current": 0,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
     "w": 324,
-    "lineH": 17,
-    "size": 11
+    "lineH": 18,
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 170,
+   "x": 215.0,
+   "y": 212,
    "text": "",
    "anchor": "middle",
-   "size": 14,
+   "size": 16,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
     "x": 170.0,
-    "y": 150,
-    "size": 12
+    "y": 176,
+    "size": 13
    }
   },
   {
    "id": "out",
    "type": "text",
-   "x": 320.0,
-   "y": 214,
+   "x": 215.0,
+   "y": 254,
    "text": "",
    "anchor": "middle",
-   "size": 15,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 170.0,
-    "y": 192,
+    "y": 216,
     "size": 13
    }
   }

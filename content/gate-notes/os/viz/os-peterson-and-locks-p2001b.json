@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "GATE 2001 b67: check-then-set on two resources",
- "width": 640,
+ "width": 430,
  "height": 390,
  "narrow": {
   "width": 340,
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 16,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "S1 while R1 busy",
     "S2 R1=busy",
@@ -26,23 +26,23 @@
     "S6/S7 free"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [],
    "narrow": {
     "x": 8,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "c1",
    "type": "code",
-   "x": 328.0,
+   "x": 223.0,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "Q3 while R1 busy",
     "Q4 R1=busy",
@@ -52,29 +52,29 @@
     "Q6/Q7 free"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [],
    "narrow": {
     "x": 174.0,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "b_r1",
    "type": "box",
    "x": 16,
-   "y": 174,
-   "w": 132,
+   "y": 186,
+   "w": 120,
    "h": 44,
    "label": "b_r1",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 150,
+    "y": 162,
     "w": 158.0,
     "size": 12
    }
@@ -82,16 +82,16 @@
   {
    "id": "b_r2",
    "type": "box",
-   "x": 160,
-   "y": 174,
-   "w": 132,
+   "x": 148,
+   "y": 186,
+   "w": 120,
    "h": 44,
    "label": "b_r2",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 174.0,
-    "y": 150,
+    "y": 162,
     "w": 158.0,
     "size": 12
    }
@@ -100,50 +100,50 @@
    "id": "cs0",
    "type": "box",
    "x": 16,
-   "y": 230,
-   "w": 132,
-   "h": 34,
+   "y": 242,
+   "w": 120,
+   "h": 36,
    "label": "P0: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 8.0,
-    "y": 268,
+    "y": 280,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "cs1",
    "type": "box",
-   "x": 164,
-   "y": 230,
-   "w": 132,
-   "h": 34,
+   "x": 152,
+   "y": 242,
+   "w": 120,
+   "h": 36,
    "label": "P1: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 174.0,
-    "y": 268,
+    "y": 280,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 292,
+   "x": 215.0,
+   "y": 306,
    "text": "cse-2001-b-67",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
     "x": 170.0,
-    "y": 326,
-    "size": 11
+    "y": 338,
+    "size": 12
    }
   }
  ],
