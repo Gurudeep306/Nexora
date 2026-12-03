@@ -1,0 +1,688 @@
+{
+ "version": 1,
+ "title": "Busy waiting burns CPU",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "P1 holds a TAS spinlock for 10 time units. P0 wants in and calls TAS once per unit — every call returns 1 and costs a full unit of CPU. Watch the spinning bars pile up, then P0 enter the instant P1 releases.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 16,
+   "y": 40,
+   "w": 608,
+   "h": 140,
+   "bars": [
+    {
+     "label": "0",
+     "value": 1,
+     "tone": "warning"
+    }
+   ],
+   "max": 1,
+   "label": "P0 spinning (1 = spinning this unit)",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 16,
+   "y": 220,
+   "w": 608,
+   "h": 34,
+   "t0": 0,
+   "t1": 11,
+   "bars": [
+    {
+     "from": 0,
+     "to": 10,
+     "label": "P1",
+     "tone": "danger",
+     "fill": "danger"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "label": "P0",
+     "tone": "accent",
+     "fill": "accent"
+    }
+   ],
+   "cursor": 0,
+   "label": "CPU",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Time 0: P0 calls TAS, gets 1 (P1 holds the lock) and starts spinning. P1 is in the CS.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 0
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 0: P0 wasted 1 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 1: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 2 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 1
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 1: P0 wasted 2 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 2: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 3 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 2
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 2: P0 wasted 3 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 3: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 4 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 3
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 3: P0 wasted 4 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 4: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 5 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 4
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 4: P0 wasted 5 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 5: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 6 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 5
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 5: P0 wasted 6 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 6: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 7 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "6",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 6
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 6: P0 wasted 7 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 7: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 8 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "6",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "7",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 7
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 7: P0 wasted 8 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 8: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 9 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "6",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "7",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "8",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 8
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 8: P0 wasted 9 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 9: P1 is in the CS. P0's TAS returns 1 again — P0 burns one more time unit spinning (wasted so far: 10 of 10).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "6",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "7",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "8",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "9",
+        "value": 1,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 9
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 9: P0 wasted 10 of 10 units spinning",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time 10: P1 exits (lock = 0). P0's next TAS returns 0 and P0 enters. P0 wasted 10 time units of CPU spinning — that is the price of busy waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "0",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "1",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "2",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "3",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "4",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "5",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "6",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "7",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "8",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "9",
+        "value": 1,
+        "tone": "warning"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 10
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t = 10: P0 wasted 10 of 10 units spinning",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

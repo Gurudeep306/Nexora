@@ -1,0 +1,681 @@
+{
+ "version": 1,
+ "title": "Dekker's algorithm (the idea behind Peterson's)",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 490,
+  "below": 560
+ },
+ "intro": "Dekker's solution for two processes: flags plus turn, with the polite deferral. Peterson's algorithm is this idea compressed.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag0 = true",
+    "while flag1:",
+    "  if turn==0:",
+    "    flag0=false",
+    "    wait t==0",
+    "    flag0=true",
+    "  critical",
+    "turn=1; flag0=0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    6
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag1 = true",
+    "while flag0:",
+    "  if turn==1:",
+    "    flag1=false",
+    "    wait t==1",
+    "    flag1=true",
+    "  critical",
+    "turn=0; flag1=0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    6
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_f0",
+   "type": "box",
+   "x": 16,
+   "y": 212,
+   "w": 132,
+   "h": 44,
+   "label": "b_f0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 182,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_f1",
+   "type": "box",
+   "x": 160,
+   "y": 212,
+   "w": 132,
+   "h": 44,
+   "label": "b_f1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 182,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 304,
+   "y": 212,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 236,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 268,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 300,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 268,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 300,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "Dekker, 2 processes",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 358,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Dekker's idea: raise your flag; while the other's flag is up, look at turn. If it is the other's turn, lower your flag, wait for the turn, then raise it again.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: flag0=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 raises flag1 too — both want in.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: flag1=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 sees flag1 up and checks turn: turn == 0 is P0's own turn, so P0 does NOT defer — it proceeds.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 proceeds"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 is in the CS alone.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 is at its guard loop: flag0 is up, so it looks at turn — turn == 0 is not P1's turn, so P1 must defer.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 checks turn"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 sees flag0 up and turn == 0 (not its turn): it defers — lowers flag1 and waits for turn == 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 defers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 exits: sets turn = 1 and lowers flag0.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 exits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 re-raises flag1, sees it is its turn, and enters. Dekker (1965) gets ME + progress + bounded waiting for two processes; Peterson's algorithm is exactly this idea compressed into three lines.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+[
+  {
+    "id": "nx-os-03-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes use strict alternation with a shared variable turn (process i spins while turn != i, then enters the CS and sets turn to the other). Which requirement of the critical-section problem does this construct violate?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "Progress"
+      },
+      {
+        "l": "C",
+        "t": "Bounded waiting"
+      },
+      {
+        "l": "D",
+        "t": "None of them"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Mutual exclusion holds: a process enters only when turn equals its own index, and turn has one value.",
+      "Progress fails: if the other process is not competing and never runs its exit statement, turn never changes and the waiting process spins forever although the CS is free.",
+      "Verified exhaustively in oslib_c3_02.py: with only P1 competing and turn = 0, P1 reaches a stuck state."
+    ],
+    "concept": "Strict alternation guarantees ME but violates progress.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "ME is not the problem: turn's single value prevents double entry."
+      }
+    ],
+    "blocks": [
+      "lock1-alt",
+      "cs-requirements"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes use the flag-only construct: Pi sets flag[i] = true, then spins while flag[j] is true, then enters the CS and clears flag[i]. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It does not ensure mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "It does not ensure progress, but ensures mutual exclusion"
+      },
+      {
+        "l": "C",
+        "t": "It ensures both mutual exclusion and progress"
+      },
+      {
+        "l": "D",
+        "t": "It can deadlock but does not ensure mutual exclusion"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ME holds: to enter, a process must see the other's flag false; if both flags are set before either check, both spin (deadlock) rather than both entering.",
+      "Progress fails: the interleaving flag0=true, flag1=true leaves both spinning forever.",
+      "Verified exhaustively: no reachable state has both in the CS; a both-spinning state is reachable."
+    ],
+    "concept": "Flags-only lock: ME yes, deadlock possible.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The flags do prevent double entry; what they cannot prevent is both waiting."
+      }
+    ],
+    "blocks": [
+      "lock2-flags",
+      "lock2-me"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In Peterson's algorithm, both processes run the entry section and the LAST write to the shared variable turn was by process Pi (turn = j). Which process may enter the critical section next?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Pi, because it wrote turn last"
+      },
+      {
+        "l": "B",
+        "t": "Pj (the other process), because turn == j now"
+      },
+      {
+        "l": "C",
+        "t": "Either, randomly"
+      },
+      {
+        "l": "D",
+        "t": "Neither, both deadlock"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The guard of Pj is flag[i] && turn == i; since turn == j, Pj's guard is false, so Pj may enter.",
+      "The guard of Pi is flag[j] && turn == j, which is true while flag[j] is set, so Pi spins.",
+      "The last writer of turn yields — that is the whole mechanism; verified in oslib_c3_02.py."
+    ],
+    "concept": "Last write to turn decides the loser in Peterson's algorithm.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Writing turn last means you gave the turn away, not took it."
+      }
+    ],
+    "blocks": [
+      "peterson-code",
+      "peterson-trick"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Consider the TAS spinlock: int lock = 0; enter_CS(){ while (TAS(&lock)) { } } leave_CS(){ lock = 0; }. Which statements are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It guarantees mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "It is deadlock-free"
+      },
+      {
+        "l": "C",
+        "t": "It is starvation-free"
+      },
+      {
+        "l": "D",
+        "t": "Processes enter the CS in FIFO order"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "ME: only the unique caller whose TAS observed lock == 0 enters.",
+      "Deadlock-free: the holder always reaches leave_CS, freeing the lock.",
+      "Starvation-free is false and FIFO is false: nothing orders the spinners; a spinner can lose the race repeatedly."
+    ],
+    "concept": "TAS spinlock: ME yes, deadlock-free yes, starvation-free no, FIFO no.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Starvation is possible: no queue orders the spinners."
+      }
+    ],
+    "blocks": [
+      "tas-spinlock",
+      "tas-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A processor's TEST-AND-SET is NOT atomic: it compiles to A1: y = *x; A2: *x = 1; A3: return y. Initially x = 0. Two processes each execute A1, A2, A3 once. How many of them receive y = 0 (and therefore believe the lock was free)?",
+    "answer": 2,
+    "solution": [
+      "Interleaving P1.A1, P2.A1, P1.A2, P1.A3, P2.A2, P2.A3: both A1 reads see x = 0, so both get y = 0.",
+      "Both then skip the spin loop and enter the CS — mutual exclusion is broken.",
+      "An atomic TAS makes read+write indivisible, so exactly one caller can observe 0."
+    ],
+    "concept": "Atomicity of TAS is what guarantees mutual exclusion.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only if the instruction were atomic would exactly one read see 0; here the two A1 reads both happen before any A2 write."
+      }
+    ],
+    "blocks": [
+      "trap-tas-nonatomic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A lock is implemented as: while (!CAS(&lock, 0, 1)) { } to enter, and lock = 0 to leave, where CAS atomically compares and swaps. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It does not guarantee mutual exclusion because CAS only compares"
+      },
+      {
+        "l": "B",
+        "t": "It guarantees mutual exclusion but, like the TAS lock, is not starvation-free"
+      },
+      {
+        "l": "C",
+        "t": "It guarantees mutual exclusion, starvation-freedom and FIFO order"
+      },
+      {
+        "l": "D",
+        "t": "The exit code must also use CAS"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "CAS(lock, 0, 1) succeeds for exactly one caller while lock == 0 (the swap is atomic), so ME holds.",
+      "The exit lock = 0 is a plain store — sufficient, since only the holder writes it.",
+      "Like TAS, no queue orders waiting callers, so starvation is possible and entry is not FIFO."
+    ],
+    "concept": "CAS lock has the same guarantees as the TAS lock.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "CAS orders nothing; FIFO needs the ticket lock."
+      }
+    ],
+    "blocks": [
+      "cas-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes the swap lock: key = 1; SWAP(key, lock); while (key != 0) { key = 1; SWAP(key, lock); }. The shared lock currently equals 1. After the FIRST SWAP(key, lock), what is the value of key?",
+    "answer": 1,
+    "solution": [
+      "SWAP exchanges the two values: key receives the old lock value (1) and lock receives 1.",
+      "key != 0, so the process keeps spinning; it would enter only when SWAP delivers key = 0 (lock was free)."
+    ],
+    "concept": "SWAP lock: the old lock value lands in key.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "key = 0 only if the lock was free; here lock = 1."
+      }
+    ],
+    "blocks": [
+      "swap-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A ticket lock uses Fetch_And_Add(&next_ticket, 1) to hand out tickets, with next_ticket initially 0 and now_serving initially 0. The FAA calls happen in this order: P2 first, then P0, then P1. What ticket number does P0 receive?",
+    "answer": 1,
+    "solution": [
+      "FAA returns the old value and increments: P2 gets 0 (next becomes 1), P0 gets 1 (next becomes 2), P1 gets 2.",
+      "Entry order is ticket order: P2, then P0, then P1 — bounded waiting holds because nobody is overtaken."
+    ],
+    "concept": "Fetch-and-add hands out tickets in call order.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "P2 made the first call and received 0; P0 is second."
+      }
+    ],
+    "blocks": [
+      "faa-ticket"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider the lock AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } with ReleaseLock(L){ L = 0; }. P1 holds the lock (L = 1). P2 executes Fetch_And_Add(L,1) (returns 1, L becomes 2), then P1 executes ReleaseLock (L = 0), and only THEN P2's loop body L = 1 runs. What is the value of L after P2's body runs, while the lock is actually free?",
+    "answer": 1,
+    "solution": [
+      "Sequence: L=1 → P2's FAA: L=2 → P1's release: L=0 (free) → P2's body: L=1.",
+      "Now L is non-zero although the lock is free; every later Fetch_And_Add returns non-zero, so nobody can ever acquire — the lock is stuck (GATE 2012's bug).",
+      "Traced event-by-event in oslib_c3_02.py's faa_lock_trace."
+    ],
+    "concept": "The 2012 fetch-and-add lock can leave L non-zero while free.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The release sets L = 0, but P2's pending loop body then overwrites it with 1."
+      }
+    ],
+    "blocks": [
+      "trap-faa-bug"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "P1 holds a TAS spinlock and stays in its critical section for 10 time units. P0 wants the lock and calls TAS once per time unit, spinning between calls. How many time units of CPU does P0 waste busy-waiting before it can enter?",
+    "answer": 10,
+    "solution": [
+      "P0 spins during all 10 units of P1's CS (each TAS returns 1 and costs a unit).",
+      "At unit 10 P1 releases (lock = 0) and P0's next TAS returns 0 — P0 wasted exactly 10 units.",
+      "This is the cost of busy waiting shown in the os-peterson-and-locks-busy scene; a mutex would have slept instead."
+    ],
+    "concept": "Busy waiting burns one CPU unit per spin iteration.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "P0 spins during every one of the 10 units the lock is held, including the last."
+      }
+    ],
+    "blocks": [
+      "spinlock-busy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Two processes P1 and P2 each create two threads. All four threads share one global mutex L1 and call foo(), which does Acquire(L1); x = x + 1; y = y + 1; Release(L1); print(y); where x is a global int (initially 0) and y is a local variable of foo(). Each process then prints x after joining its threads. What does each process print for x?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "1"
+      },
+      {
+        "l": "D",
+        "t": "It is nondeterministic between 2 and 4"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Processes do not share memory: each process has its own copy of the global x, and its own two threads.",
+      "Each process's two threads increment their process-local x under the lock: x becomes 2 in each process.",
+      "y is local to each foo() call and protected by L1, so every thread prints y = 1 (GATE 2021-2's key A and D)."
+    ],
+    "concept": "Mutex serialises threads; processes have separate address spaces.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "4 would require all four threads to share one x, but the two processes have separate copies."
+      }
+    ],
+    "blocks": [
+      "mutex-lock"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q12",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On one core with a priority scheduler: low-priority L holds a lock from t = 0 and releases it at t = 6; high-priority H arrives at t = 2 and blocks on the lock; medium-priority M (needing no lock) is ready from t = 2. At what time does H start running?",
+    "answer": 6,
+    "solution": [
+      "H preempts L at t = 2 but blocks on the lock, so H is not ready.",
+      "M is the highest-priority READY process and runs from t = 2 to t = 6 — priority inversion.",
+      "When L releases the lock at t = 6, H becomes ready and runs: H starts at t = 6."
+    ],
+    "concept": "Priority inversion delays H behind M until the lock is released.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "H arrives at 2 but cannot run: it blocks on L's lock, and M outranks it while blocked."
+      }
+    ],
+    "blocks": [
+      "prio-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q13",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following constructs guarantee BOUNDED WAITING (no process can be overtaken indefinitely)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Peterson's algorithm (two processes)"
+      },
+      {
+        "l": "B",
+        "t": "The TAS spinlock while (TAS(&lock)); lock = 0"
+      },
+      {
+        "l": "C",
+        "t": "The fetch-and-add ticket lock"
+      },
+      {
+        "l": "D",
+        "t": "Strict alternation with a shared turn variable"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Peterson: after you request entry, the other can enter at most once before you (the turn mechanism) — verified exhaustively.",
+      "TAS spinlock: no queue; a spinner can lose the race repeatedly — no bounded waiting.",
+      "Ticket lock: tickets are served in the order they were taken (FIFO) — bounded waiting holds.",
+      "Strict alternation: entry depends on the other process's exit, so it fails progress; bounded waiting is not the right diagnosis but it certainly does not guarantee it either."
+    ],
+    "concept": "Bounded waiting holds for Peterson and the ticket lock, not for TAS or strict alternation.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The TAS lock has no queue: a spinner can be overtaken again and again."
+      }
+    ],
+    "blocks": [
+      "cs-requirements",
+      "faa-ticket",
+      "peterson-progress"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Two processes share critical_flag (initially FALSE) and both run: if (critical_flag == FALSE) { critical_flag = TRUE; critical_region(); critical_flag = FALSE; }. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both processes can be in critical_region() at the same time, and deadlock is possible"
+      },
+      {
+        "l": "B",
+        "t": "Both processes can be in critical_region() at the same time, but deadlock is impossible"
+      },
+      {
+        "l": "C",
+        "t": "Mutual exclusion is guaranteed"
+      },
+      {
+        "l": "D",
+        "t": "Neither mutual exclusion nor anything else can fail"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The test and the set are separate statements: P1 reads FALSE, P2 reads FALSE, both set TRUE and both enter — check-then-set race.",
+      "There is no waiting loop, so no deadlock: each process that enters finishes and clears the flag.",
+      "Same construct as IT 2007 (key C); the fix is an atomic test-and-set."
+    ],
+    "concept": "Check-then-set without atomicity breaks mutual exclusion but cannot deadlock.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nothing in the code waits, so deadlock is impossible."
+      }
+    ],
+    "blocks": [
+      "lock-code-analysis",
+      "trap-tas-nonatomic"
+    ],
+    "source": "nexora"
+  }
+]

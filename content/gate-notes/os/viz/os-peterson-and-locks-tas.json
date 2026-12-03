@@ -1,0 +1,594 @@
+{
+ "version": 1,
+ "title": "Test-and-set spinlock",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "TAS(lock) atomically copies the old value of lock to the caller and sets lock = 1. The returned old value decides: 0 = was free, enter; non-zero = held, spin.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while TAS(lock)",
+    "  spin",
+    "  critical",
+    "lock = 0",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    2
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while TAS(lock)",
+    "  spin",
+    "  critical",
+    "lock = 0",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    2
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_l",
+   "type": "box",
+   "x": 16,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_l",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_r",
+   "type": "box",
+   "x": 160,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_r",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 273,
+   "text": "lock = 0",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 310,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "lock = 0 (free). P0 calls TAS(lock): atomically it reads the old value 0 and sets lock = 1. Old value 0 means the lock was free — P0 acquired it.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 0",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 TAS: old=0 -> acquired"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 skips the spin loop and enters the critical section.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 0",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 calls TAS(lock): old value is 1, lock stays 1. Old value non-zero means 'held' — P1 spins.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 1",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 TAS: old=1 -> spin"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 retries TAS: still 1, still spinning (busy waiting).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 1",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 retries again — each retry is a wasted CPU cycle until P0 releases.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 1",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 leaves the CS and executes lock = 0 — the exit code.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 0",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: lock = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's next TAS returns 0: the lock is free, P1 enters the CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "returned 0",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 exits with lock = 0. The TAS spinlock guarantees mutual exclusion (one atomic read-and-set decides) but not bounded waiting — a spinner can lose the race again and again (GATE 2002, 2009).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "-",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

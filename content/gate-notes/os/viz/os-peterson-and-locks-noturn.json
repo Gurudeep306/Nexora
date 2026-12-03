@@ -1,0 +1,740 @@
+{
+ "version": 1,
+ "title": "Writing turn before flag breaks mutual exclusion",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "Same as Peterson, but each process writes turn BEFORE raising its flag. Follow the interleaving: both guards end up false and both processes enter the critical section.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "turn = 1",
+    "flag0 = true",
+    "while f1 & t=1",
+    "  critical",
+    "flag0 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "turn = 0",
+    "flag1 = true",
+    "while f0 & t=0",
+    "  critical",
+    "flag1 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_f0",
+   "type": "box",
+   "x": 16,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_f1",
+   "type": "box",
+   "x": 160,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 304,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 204,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "turn written first",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 326,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 writes turn = 0 first.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: turn=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 overwrites it with turn = 1 — the last write to turn wins, turn is now 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: turn=1 (last)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 raises flag0 = true.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: flag0=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 checks its guard: flag1 is still false, so 'flag1 and turn==1' is false — P0 passes the guard.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 guard: pass"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 raises flag1 = true.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: flag1=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 checks its guard: flag0 is true, but it spins only while turn == 0 — turn is 1, so the guard is FALSE and P1 passes too.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 guard: pass (turn=1)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 enters the critical section.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 also enters: BOTH IN THE CS — mutual exclusion is broken. Writing turn before flag destroys the protocol (this interleaving is one of many; all reachable states were enumerated).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS — VIOLATION"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final state: BOTH P0 and P1 are inside the critical section — mutual exclusion is broken. (All reachable states of this variant were enumerated in oslib_c3_02.py; violating states exist.)",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "BOTH IN CS"
+     }
+    }
+   ]
+  }
+ ]
+}
