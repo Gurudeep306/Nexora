@@ -2566,5 +2566,509 @@
       "ex-choose-level"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following best defines a protection domain in an operating system?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The set of hardware devices a process may use"
+      },
+      {
+        "l": "B",
+        "t": "The set of (object, access-right) pairs the process is currently allowed to use"
+      },
+      {
+        "l": "C",
+        "t": "The memory address range reserved for one process"
+      },
+      {
+        "l": "D",
+        "t": "The list of system calls the kernel provides"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A domain is exactly the set of (object, right) pairs checked at every access; devices, address ranges and the syscall table are not domains."
+    ],
+    "concept": "A protection domain is the current set of (object, right) pairs.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "An address range is part of memory protection, not the definition of a domain."
+      }
+    ],
+    "blocks": [
+      "domain-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An access matrix has rows D1 = {report: rw, code: rw, printer: -, D2: switch}, D2 = {report: r, code: r, printer: p, D2: -}, D3 = {report: r, code: -, printer: p, D2: -}. Consider the five requests: D1 write report; D3 read code; D2 print printer; D3 write report; D2 read report. How many of the five are allowed?",
+    "answer": 3,
+    "solution": [
+      "D1 w report: cell rw contains w -> allowed. D3 r code: cell empty -> denied. D2 p printer: cell p -> allowed. D3 w report: cell r lacks w -> denied. D2 r report: cell r -> allowed.",
+      "3 of 5 requests are allowed."
+    ],
+    "concept": "An operation is allowed iff the right is in the current domain's cell of the access matrix.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Counting D3 write report as allowed forgets the cell holds only r."
+      },
+      {
+        "answer": 2,
+        "why": "Counting D3 read code as allowed confuses an empty cell with a granted right."
+      }
+    ],
+    "blocks": [
+      "matrix-def",
+      "matrix-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In an access-control list (ACL) stored with an object, a domain that has NO entry in the list is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Allowed read but denied write"
+      },
+      {
+        "l": "B",
+        "t": "Denied everything (default deny)"
+      },
+      {
+        "l": "C",
+        "t": "Treated as the owner"
+      },
+      {
+        "l": "D",
+        "t": "Allowed everything until an entry is added"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ACLs are whitelists: no entry means no rights. The kernel scans the object's list for the caller's entry and denies if none exists or the right is missing."
+    ],
+    "concept": "ACL default is deny: no entry = no access.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "There is no implicit read right in an ACL."
+      }
+    ],
+    "blocks": [
+      "acl-def",
+      "acl-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 120 domains and 800 objects. Storing the access matrix densely costs 2 bytes per cell; storing it sparsely costs 12 bytes per non-empty (domain, object, rights) entry. At how many non-empty entries does the sparse list become exactly as large as the dense matrix (the break-even count)?",
+    "answer": 16000,
+    "solution": [
+      "Dense bytes = 120 x 800 x 2 = 192000. Break-even entries = 192000 / 12 = 16000.",
+      "Below 16000 non-empty entries the sparse list is smaller; above it the dense matrix wins."
+    ],
+    "concept": "Break-even = dense bytes / bytes per sparse entry.",
+    "common_wrong": [
+      {
+        "answer": 96000,
+        "why": "That is the cell count, not the break-even; divide the dense byte cost by the entry size."
+      }
+    ],
+    "blocks": [
+      "storage-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the extended access-matrix rights are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A right marked with * (e.g. r*) may be copied to another domain's cell"
+      },
+      {
+        "l": "B",
+        "t": "A copied right can always be copied again by its new holder"
+      },
+      {
+        "l": "C",
+        "t": "The owner right (o) on an object lets the holder grant or withdraw rights on that object"
+      },
+      {
+        "l": "D",
+        "t": "The control right on a domain lets the holder edit that domain's row of the matrix"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: true, the star marks the right copyable. B: false — the copy lands as a plain (unstarred) right. C: true, owner acts on the object. D: true, control acts on the domain's row."
+    ],
+    "concept": "* = copyable, o = owner of the object, control = editor of a domain's row; copied rights are not re-copyable unless starred.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is false: only starred rights propagate, and the star itself is not copied."
+      }
+    ],
+    "blocks": [
+      "rights-ext",
+      "rights-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Capability lists: D1 holds tickets {#7 report:rw, #9 printer:p}, D2 holds {#8 report:r}, D3 holds {}. Four requests are made: D1 presents #7 for write on report; D2 presents #8 for read on report; D2 presents #7 for write on report; D3 presents #9 for print on printer. How many requests are allowed?",
+    "answer": 2,
+    "solution": [
+      "A request is allowed iff the ticket id is in the presenter's own list AND the object and right match: #7 in D1 with rw -> allowed; #8 in D2 with r -> allowed; #7 is not in D2's list -> denied; D3's list is empty -> denied.",
+      "2 of 4 allowed."
+    ],
+    "concept": "A capability is valid only in the domain it was issued to; possession of the ticket is the right.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Accepting D2's presentation of #7 forgets the ticket is only valid in D1's list."
+      }
+    ],
+    "blocks": [
+      "caps-def",
+      "caps-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the lock-key mechanism, object 'report' has lock 1011 and a capability C2 carries key 0011 for report with right r. The access check:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Succeeds, because 0011 is a bitwise subset of 1011"
+      },
+      {
+        "l": "B",
+        "t": "Fails, because the key must EQUAL the lock (0011 != 1011)"
+      },
+      {
+        "l": "C",
+        "t": "Succeeds, because the capability holds the right r"
+      },
+      {
+        "l": "D",
+        "t": "Fails, because locks apply only to printers"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The lock-key check is key == lock plus the right present. 0011 != 1011, so the lock does not open even though the right r is present."
+    ],
+    "concept": "Lock-key access requires exact key-lock equality, not a subset match.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Subset is not enough; the comparison is equality of the bit patterns."
+      }
+    ],
+    "blocks": [
+      "lockkey-def",
+      "lock-key-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A full application could be granted 9 rights (read/write mail, read/write contacts, read/write files, network send, install, administer). Its mail-reader component needs only 2 of them (read mail, network send). What percentage of the full set is avoided by least privilege? (Answer to the nearest integer percent, or give a range if not exact.)",
+    "answer": [
+      77,
+      78
+    ],
+    "solution": [
+      "Avoided = 9 - 2 = 7 rights. Percentage avoided = 7/9 x 100 = 77.78%, i.e. about 78%."
+    ],
+    "concept": "Least privilege: give only the rights needed; avoided fraction = (full - needed)/full.",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "22% is the fraction KEPT (2/9), not the fraction avoided."
+      }
+    ],
+    "blocks": [
+      "least-def",
+      "least-viz",
+      "ex-least-math"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process with real uid 1000 execs a binary with the setuid bit owned by root. Immediately after the exec, which uid equals 0?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The real uid"
+      },
+      {
+        "l": "B",
+        "t": "The effective uid"
+      },
+      {
+        "l": "C",
+        "t": "The saved uid"
+      },
+      {
+        "l": "D",
+        "t": "The real and saved uid"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "exec of a setuid-root binary sets the EFFECTIVE uid to the file's owner (0). Real stays 1000; in the standard model the saved id is also set from the previous effective id. Every permission check uses the effective uid."
+    ],
+    "concept": "The kernel authorises with the effective uid; setuid binaries change only that at exec.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The real uid identifies who started the process; it is not what the kernel checks."
+      }
+    ],
+    "blocks": [
+      "unix-ids-def",
+      "unix-ids-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A setuid-root process has (real, effective, saved) = (1000, 0, 0). It calls seteuid(1000), then seteuid(0). Why is the second call allowed?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Because the real uid is 1000"
+      },
+      {
+        "l": "B",
+        "t": "Because the saved uid is still 0, and seteuid may set the effective id to the real OR the saved id"
+      },
+      {
+        "l": "C",
+        "t": "Because any process may raise its effective id to 0"
+      },
+      {
+        "l": "D",
+        "t": "Because seteuid is not checked at all"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "seteuid(x) is permitted when x equals the real or the saved id. Here saved = 0, so toggling back to 0 is allowed. setuid(1000) instead would set all three ids and drop root permanently."
+    ],
+    "concept": "The saved id lets a setuid process toggle its effective id between real and saved.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "A non-privileged process may only set euid to its own real/effective/saved ids, never to 0 freely."
+      }
+    ],
+    "blocks": [
+      "unix-ids-def",
+      "ex-setuid-seq"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A one-time password is a 6-digit code, checked online with lockout after 5 failed attempts. What is the probability (in percent) that an attacker guesses the correct code within the 5 allowed tries?",
+    "answer": 0.0005,
+    "solution": [
+      "Total codes = 10^6. Five tries give probability 5/10^6 = 5e-6 = 0.0005%."
+    ],
+    "concept": "Online guessing probability = allowed tries / size of the code space.",
+    "common_wrong": [
+      {
+        "answer": 0.5,
+        "why": "0.5% would be 5 tries out of 1000 codes; the space here is 10^6."
+      }
+    ],
+    "blocks": [
+      "auth-def",
+      "auth-viz",
+      "ex-otp"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A passphrase is 4 words chosen independently from a dictionary of 2048 words. What is its entropy in bits?",
+    "answer": 44,
+    "solution": [
+      "Entropy = 4 x log2(2048) = 4 x 11 = 44 bits."
+    ],
+    "concept": "Passphrase entropy = words x log2(dictionary size).",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "11 bits is the entropy of ONE word; four words give 44."
+      }
+    ],
+    "blocks": [
+      "auth-def",
+      "passwords-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A stolen password file has 100 users. Each password is stored as a salted slow hash, and an attacker tries a dictionary of 1000 guesses per user. How many hash computations does the attacker need in total against the salted file, versus a single unsalted hash table? Give the salted total.",
+    "answer": 100000,
+    "solution": [
+      "Unsalted: one precomputed table of 1000 hashes covers all users. Salted: each user's salt makes the digest unique, so the attacker needs 100 users x 1000 guesses = 100000 hash computations — a 100x penalty."
+    ],
+    "concept": "Salting removes the one-table-fits-all amortisation: work multiplies by the number of users.",
+    "common_wrong": [
+      {
+        "answer": 1000,
+        "why": "1000 is the unsalted cost; with per-user salts every guess must be re-hashed per user."
+      }
+    ],
+    "blocks": [
+      "passwords-def",
+      "passwords-viz",
+      "ex-salt"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "char buf[8]; strcpy(buf, \"security\"); How many bytes are written past the end of buf, and which call is the safe replacement?",
+    "options": [
+      {
+        "l": "A",
+        "t": "0 bytes overflow; strcpy is safe because the string fits"
+      },
+      {
+        "l": "B",
+        "t": "1 byte (the terminating NUL) overflows; use snprintf(buf, 8, \"%s\", s) and check its return value"
+      },
+      {
+        "l": "C",
+        "t": "8 bytes overflow; use strncpy(buf, s, 8)"
+      },
+      {
+        "l": "D",
+        "t": "9 bytes overflow; there is no safe alternative"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "\"security\" is 8 characters; strcpy also writes the NUL, so 9 bytes go into an 8-byte buffer: exactly 1 byte past the end. snprintf(buf, 8, ...) writes at most 7 chars + NUL and returns 8 (the length it would have needed), which the program can check."
+    ],
+    "concept": "Buffer overflow = writing past the buffer; bounded copies + return-value checks are the fix.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "strncpy(buf, s, 8) copies 8 bytes without a NUL, leaving the buffer unterminated — not the safe fix."
+      }
+    ],
+    "blocks": [
+      "buffer-def",
+      "buffer-viz",
+      "ex-overflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about malware classes are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A trojan horse does not copy itself; the user is tricked into installing it"
+      },
+      {
+        "l": "B",
+        "t": "A worm copies itself across the network to vulnerable hosts without needing a user"
+      },
+      {
+        "l": "C",
+        "t": "A logic bomb fires when a trigger condition occurs (e.g. a date)"
+      },
+      {
+        "l": "D",
+        "t": "A rootkit makes its processes and files visible to standard tools like ps"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A, B, C are true. D is false: a rootkit HIDES itself from the OS's own tools."
+    ],
+    "concept": "Malware is classified by how it spreads and what triggers it: trojan, virus, worm, logic bomb, backdoor, rootkit.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D reverses the definition: a rootkit conceals its presence."
+      }
+    ],
+    "blocks": [
+      "malware-classes",
+      "malware-viz"
+    ],
+    "source": "nexora"
   }
 ]

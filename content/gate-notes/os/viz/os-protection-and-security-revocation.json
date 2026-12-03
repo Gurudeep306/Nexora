@@ -1,0 +1,564 @@
+{
+  "version": 1,
+  "title": "Revocation: ACL deletion vs capability generations",
+  "width": 640,
+  "height": 408,
+  "narrow": {
+    "width": 340,
+    "height": 408,
+    "below": 560
+  },
+  "intro": "To revoke guest's read on an object: an ACL simply deletes the entry \u2014 the next check fails. A copied capability keeps working until the object's generation number is increased, which kills all old tickets at once.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "revoking guest's access: two mechanisms",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "tb",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 186.6667,
+      "cellH": 28,
+      "rows": [
+        [
+          "event",
+          "ACL check",
+          "old ticket"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 106.6667
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 382,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "initial ACL guest=r; ticket generation=7: the ACL answer is now 'allowed'; an old copied ticket at generation 7 is still accepted \u2014 capabilities cannot be revoked one by one.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: allowed | ticket: gen 7 valid",
+            "tone": "ink"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "remove guest from ACL: the ACL answer is now 'DENIED'; an old copied ticket at generation 7 is still accepted \u2014 capabilities cannot be revoked one by one.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 7 valid",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "new ACL check: the ACL answer is now 'DENIED'; an old copied ticket at generation 7 is still accepted \u2014 capabilities cannot be revoked one by one.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 7 valid",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "independent old ticket check: the ACL answer is now 'DENIED'; an old copied ticket at generation 7 is still accepted \u2014 capabilities cannot be revoked one by one.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ticket check",
+                "DENIED",
+                "gen 7 valid"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 7 valid",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "object generation 7\u21928: the ACL answer is now 'DENIED'; an old copied ticket at generation 8 is rejected, because the object generation moved to 8.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ticket check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "bump gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ]
+            ],
+            "highlight": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 8 DEAD",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "reissue editor ticket at generation 8: the ACL answer is now 'DENIED'; an old copied ticket at generation 8 is rejected, because the object generation moved to 8.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ticket check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "bump gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "reissue gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ]
+            ],
+            "highlight": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 8 DEAD",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "old guest ticket rejected: the ACL answer is now 'DENIED'; an old copied ticket at generation 8 is rejected, because the object generation moved to 8.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ticket check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "bump gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "reissue gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "old ticket",
+                "DENIED",
+                "gen 8 DEAD"
+              ]
+            ],
+            "highlight": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 8 DEAD",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "new editor ticket accepted: the ACL answer is now 'DENIED'; an old copied ticket at generation 8 is rejected, because the object generation moved to 8.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "ACL check",
+                "old ticket"
+              ],
+              [
+                "start",
+                "allowed",
+                "gen 7 valid"
+              ],
+              [
+                "remove entry",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ACL check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "ticket check",
+                "DENIED",
+                "gen 7 valid"
+              ],
+              [
+                "bump gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "reissue gen 8",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "old ticket",
+                "DENIED",
+                "gen 8 DEAD"
+              ],
+              [
+                "new ticket",
+                "DENIED",
+                "gen 8 DEAD"
+              ]
+            ],
+            "highlight": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: DENIED | ticket: gen 8 DEAD",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The trade-off in one line: with ACLs, deleting one entry revokes access IMMEDIATELY for everyone (but you must find every list). With capabilities, an old ticket keeps working until the object's generation is bumped \u2014 revocation is indirect and may be delayed, which is the classic capability weakness.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL: instant revoke | capability: generation bump",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "title": "Defense in depth",
+  "width": 640,
+  "height": 370,
+  "narrow": {
+    "width": 340,
+    "height": 370,
+    "below": 560
+  },
+  "intro": "No single defence stops every attack. Six layers \u2014 source, build, run, privilege, observe, recover \u2014 each raise the attacker's cost; the defender wins if any one layer holds.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "defense in depth: six layers",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 344,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "L0",
+      "type": "box",
+      "x": 40,
+      "y": 90,
+      "w": 560,
+      "h": 26,
+      "label": "source: verify origin; refuse unexpected macros",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "L1",
+      "type": "box",
+      "x": 40,
+      "y": 124,
+      "w": 560,
+      "h": 26,
+      "label": "build: bounds checks and memory-safe code",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "L2",
+      "type": "box",
+      "x": 40,
+      "y": 158,
+      "w": 560,
+      "h": 26,
+      "label": "run: canaries, NX and ASLR raise attack cost",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "L3",
+      "type": "box",
+      "x": 40,
+      "y": 192,
+      "w": 560,
+      "h": 26,
+      "label": "privilege: small UID/capability set limits damage",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "L4",
+      "type": "box",
+      "x": 40,
+      "y": 226,
+      "w": 560,
+      "h": 26,
+      "label": "observe: logs and alerts expose unusual actions",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "L5",
+      "type": "box",
+      "x": 40,
+      "y": 260,
+      "w": 560,
+      "h": 26,
+      "label": "recover: tested, separated backups restore data",
+      "tone": "muted",
+      "fill": "none",
+      "mono": false,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Layer 1 \u2014 source: verify origin; refuse unexpected macros. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L0",
+          "set": {
+            "tone": "info",
+            "fill": "info"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Layer 2 \u2014 build: bounds checks and memory-safe code. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L1",
+          "set": {
+            "tone": "accent",
+            "fill": "accent"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Layer 3 \u2014 run: canaries, NX and ASLR raise attack cost. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L2",
+          "set": {
+            "tone": "warning",
+            "fill": "warning"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Layer 4 \u2014 privilege: small UID/capability set limits damage. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L3",
+          "set": {
+            "tone": "accent",
+            "fill": "accent"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Layer 5 \u2014 observe: logs and alerts expose unusual actions. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L4",
+          "set": {
+            "tone": "info",
+            "fill": "info"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Layer 6 \u2014 recover: tested, separated backups restore data. No single layer is enough; each one raises the cost for the attacker, and the layers back each other up.",
+      "patches": [
+        {
+          "id": "L5",
+          "set": {
+            "tone": "success",
+            "fill": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The layers map to the mechanisms of this whole lesson: privilege limiting is least privilege and the access matrix, run-time hardening is NX/ASLR/canaries against buffer overflow, source and observe catch malware, recover is backups.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "layers = the mechanisms of this lesson"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Defense in depth: verify at the source, build safely, make exploits expensive at run time, limit privilege, watch for anomalies, and be able to recover. An attack must beat ALL layers; the defender needs only one to hold.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "attacker must beat all 6; defender needs one",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

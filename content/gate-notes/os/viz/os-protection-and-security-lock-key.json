@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "title": "The lock-key mechanism",
+  "width": 640,
+  "height": 416,
+  "narrow": {
+    "width": 340,
+    "height": 426,
+    "below": 560
+  },
+  "intro": "Objects carry locks (bit patterns), capabilities carry keys. An access succeeds only when the presented key equals the object's lock and the right is included \u2014 so changing a lock revokes every old key at once.",
+  "elements": [
+    {
+      "id": "ol",
+      "type": "text",
+      "x": 40,
+      "y": 76,
+      "text": "object locks (bit patterns)",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "size": 11
+      }
+    },
+    {
+      "id": "n0",
+      "type": "text",
+      "x": 40,
+      "y": 134,
+      "text": "report",
+      "size": 11,
+      "anchor": "start",
+      "mono": true,
+      "weight": "normal",
+      "narrow": {
+        "x": 10
+      }
+    },
+    {
+      "id": "b0",
+      "type": "bits",
+      "x": 40,
+      "y": 100,
+      "bits": "1011",
+      "cell": 24,
+      "labels": [
+        "8",
+        "4",
+        "2",
+        "1"
+      ],
+      "narrow": {
+        "x": 10,
+        "cell": 20
+      }
+    },
+    {
+      "id": "n1",
+      "type": "text",
+      "x": 40,
+      "y": 194,
+      "text": "printer",
+      "size": 11,
+      "anchor": "start",
+      "mono": true,
+      "weight": "normal",
+      "narrow": {
+        "x": 10
+      }
+    },
+    {
+      "id": "b1",
+      "type": "bits",
+      "x": 40,
+      "y": 160,
+      "bits": "0110",
+      "cell": 24,
+      "labels": [
+        "8",
+        "4",
+        "2",
+        "1"
+      ],
+      "narrow": {
+        "x": 10,
+        "cell": 20
+      }
+    },
+    {
+      "id": "cl",
+      "type": "text",
+      "x": 456,
+      "y": 76,
+      "text": "capability keys",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 164,
+        "size": 11
+      }
+    },
+    {
+      "id": "ck",
+      "type": "table",
+      "x": 456,
+      "y": 100,
+      "cellW": 56,
+      "cellH": 26,
+      "rows": [
+        [
+          "ticket",
+          "key",
+          "rights"
+        ],
+        [
+          "C1",
+          "1011",
+          "rw"
+        ],
+        [
+          "C2",
+          "0011",
+          "r"
+        ],
+        [
+          "C3",
+          "0110",
+          "p"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 164,
+        "cellW": 54
+      }
+    },
+    {
+      "id": "rl",
+      "type": "text",
+      "x": 40,
+      "y": 230,
+      "text": "access checks: key must EQUAL the lock",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "y": 240,
+        "size": 11
+      }
+    },
+    {
+      "id": "rq",
+      "type": "table",
+      "x": 40,
+      "y": 250,
+      "cellW": 186.6667,
+      "cellH": 26,
+      "rows": [
+        [
+          "ticket",
+          "check",
+          "verdict"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "y": 260,
+        "cellW": 106.6667
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 390,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 400,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Object 'report' is protected by a LOCK: a bit pattern 1011. The lock can be changed by the owner at any time \u2014 that is how revocation works here.",
+      "patches": [
+        {
+          "id": "b0",
+          "set": {
+            "highlight": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "report lock = 1011"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Object 'printer' is protected by a LOCK: a bit pattern 0110. The lock can be changed by the owner at any time \u2014 that is how revocation works here.",
+      "patches": [
+        {
+          "id": "b1",
+          "set": {
+            "highlight": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "printer lock = 0110"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Each capability carries a KEY (a bit pattern) plus rights. C1 key 1011, C2 key 0011, C3 key 0110. The key is checked by EQUALITY with the object's lock \u2014 nothing else.",
+      "patches": [
+        {
+          "id": "ck",
+          "set": {
+            "rows": [
+              [
+                "ticket",
+                "key",
+                "rights"
+              ],
+              [
+                "C1",
+                "1011",
+                "rw"
+              ],
+              [
+                "C2",
+                "0011",
+                "r"
+              ],
+              [
+                "C3",
+                "0110",
+                "p"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "tickets: C1=1011 C2=0011 C3=0110"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "C1 asks 'w' on report: key 1011 vs lock 1011 -> EQUAL and object matches, right present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "ticket",
+                "check",
+                "verdict"
+              ],
+              [
+                "C1 w report",
+                "match",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "C1 w report -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "C2 asks 'r' on report: key 0011 vs lock 1011 -> NOT equal (key mismatch), so the lock does not open: DENIED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "ticket",
+                "check",
+                "verdict"
+              ],
+              [
+                "C1 w report",
+                "match",
+                "yes"
+              ],
+              [
+                "C2 r report",
+                "no match",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "C2 r report -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "C3 asks 'p' on printer: key 0110 vs lock 0110 -> EQUAL and object matches, right present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "ticket",
+                "check",
+                "verdict"
+              ],
+              [
+                "C1 w report",
+                "match",
+                "yes"
+              ],
+              [
+                "C2 r report",
+                "no match",
+                "no"
+              ],
+              [
+                "C3 p printer",
+                "match",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "C3 p printer -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "C2 asks 'p' on printer: key 0011 vs lock 0110 -> NOT equal (object mismatch), so the lock does not open: DENIED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "ticket",
+                "check",
+                "verdict"
+              ],
+              [
+                "C1 w report",
+                "match",
+                "yes"
+              ],
+              [
+                "C2 r report",
+                "no match",
+                "no"
+              ],
+              [
+                "C3 p printer",
+                "match",
+                "yes"
+              ],
+              [
+                "C2 p printer",
+                "no match",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "C2 p printer -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Lock-key summary: every object has a lock (bit pattern), every capability a key; access = key equals lock AND right present. Changing an object's lock instantly invalidates ALL old keys \u2014 cheap, system-wide revocation.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "change the lock -> all old keys die at once",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

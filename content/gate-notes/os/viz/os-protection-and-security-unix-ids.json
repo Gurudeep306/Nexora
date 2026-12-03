@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "title": "Unix access control: real, effective and saved ids",
+  "width": 640,
+  "height": 466,
+  "narrow": {
+    "width": 340,
+    "height": 466,
+    "below": 560
+  },
+  "intro": "Unix keeps three user ids per process. A setuid-root program gets effective id 0 while real/saved stay 1000; seteuid toggles, setuid drops permanently. Watch the table fill.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "setuid-root program: three ids, one table",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "tb",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 140,
+      "cellH": 28,
+      "rows": [
+        [
+          "call",
+          "real",
+          "effective",
+          "saved"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 80
+      }
+    },
+    {
+      "id": "cd",
+      "type": "code",
+      "x": 40,
+      "y": 270,
+      "w": 560,
+      "lineH": 22,
+      "lines": [
+        "./a.out            # real=eff=saved=1000",
+        "exec(\"/bin/login\") # setuid-root: eff=0",
+        "seteuid(1000)      # eff back to 1000",
+        "seteuid(0)         # eff back to 0 (saved!)",
+        "setuid(1000)       # all three = 1000"
+      ],
+      "numbers": true,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 440,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A normal process has real = effective = saved = 1000 (the user). All three start equal.  (real=1000, effective=1000, saved=1000)",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "call",
+                "real",
+                "effective",
+                "saved"
+              ],
+              [
+                "start",
+                "1000",
+                "1000",
+                "1000"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 0
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "start: r=1000 e=1000 s=1000"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "It execs a setuid-root program: the EFFECTIVE id becomes 0 (root) while real and saved stay 1000. The kernel checks the EFFECTIVE id \u2014 the process can now do root things.  (real=1000, effective=0, saved=0)",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "call",
+                "real",
+                "effective",
+                "saved"
+              ],
+              [
+                "start",
+                "1000",
+                "1000",
+                "1000"
+              ],
+              [
+                "exec",
+                "1000",
+                "0",
+                "0"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 1
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "exec setuid: r=1000 e=0 s=0"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "seteuid(1000) drops the effective id back to 1000 temporarily \u2014 for example to open a user file safely. saved stays 0.  (real=1000, effective=1000, saved=0)",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "call",
+                "real",
+                "effective",
+                "saved"
+              ],
+              [
+                "start",
+                "1000",
+                "1000",
+                "1000"
+              ],
+              [
+                "exec",
+                "1000",
+                "0",
+                "0"
+              ],
+              [
+                "euid 1000",
+                "1000",
+                "1000",
+                "0"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 2
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "seteuid(1000): r=1000 e=1000 s=0"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "seteuid(0) raises the effective id back to 0 \u2014 allowed because the SAVED id is still 0. A process can toggle between real and saved freely.  (real=1000, effective=0, saved=0)",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "call",
+                "real",
+                "effective",
+                "saved"
+              ],
+              [
+                "start",
+                "1000",
+                "1000",
+                "1000"
+              ],
+              [
+                "exec",
+                "1000",
+                "0",
+                "0"
+              ],
+              [
+                "euid 1000",
+                "1000",
+                "1000",
+                "0"
+              ],
+              [
+                "euid 0",
+                "1000",
+                "0",
+                "0"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 3
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "seteuid(0): r=1000 e=0 s=0"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "setuid(1000) is irreversible for a non-root process: real, effective AND saved all become 1000. Root privileges are gone for good \u2014 the standard way to drop them permanently.  (real=1000, effective=1000, saved=1000)",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "call",
+                "real",
+                "effective",
+                "saved"
+              ],
+              [
+                "start",
+                "1000",
+                "1000",
+                "1000"
+              ],
+              [
+                "exec",
+                "1000",
+                "0",
+                "0"
+              ],
+              [
+                "euid 1000",
+                "1000",
+                "1000",
+                "0"
+              ],
+              [
+                "euid 0",
+                "1000",
+                "0",
+                "0"
+              ],
+              [
+                "setuid",
+                "1000",
+                "1000",
+                "1000"
+              ]
+            ],
+            "highlight": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 4
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "setuid(1000): r=1000 e=1000 s=1000"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Why three ids and not one? So a setuid-root program can DROP root while it works on untrusted input (seteuid(user)) and REGAIN it only when it must (seteuid(0)), instead of running as root the whole time.",
+      "patches": [
+        {
+          "id": "cd",
+          "set": {
+            "current": 2
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "toggle root off while handling untrusted input"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Only the effective id is checked on each access; the real id is for accounting and the parent's identity (getuid), the saved id is the toggle slot. A non-root process calling setuid can only set ids to its own real/effective/saved values.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "kernel checks euid; real = identity, saved = toggle"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: the kernel authorises with the EFFECTIVE id; the REAL id says who you are, the SAVED id lets a setuid program toggle back. setuid() sets all three and is irreversible without root \u2014 the permanent drop.",
+      "patches": [
+        {
+          "id": "cd",
+          "set": {
+            "current": 4
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "checks use euid; setuid() = permanent drop",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

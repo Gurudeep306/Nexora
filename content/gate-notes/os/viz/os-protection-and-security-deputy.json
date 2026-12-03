@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "title": "The confused deputy: why ambient authority is dangerous",
+  "width": 640,
+  "height": 400,
+  "narrow": {
+    "width": 340,
+    "height": 430,
+    "below": 560
+  },
+  "intro": "A user program calls the compiler with two file names. The compiler runs with the CALLER's authority and writes to both \u2014 including a file the caller could never open directly.",
+  "elements": [
+    {
+      "id": "user",
+      "type": "node",
+      "cx": 110,
+      "cy": 90,
+      "r": 30,
+      "label": "user prog",
+      "tone": "ink",
+      "fill": "none",
+      "mono": false,
+      "size": 11,
+      "narrow": {
+        "cx": 84
+      }
+    },
+    {
+      "id": "comp",
+      "type": "node",
+      "cx": 320.0,
+      "cy": 90,
+      "r": 32,
+      "label": "compiler",
+      "tone": "ink",
+      "fill": "none",
+      "mono": false,
+      "size": 11,
+      "narrow": {
+        "cx": 170.0
+      }
+    },
+    {
+      "id": "bill",
+      "type": "node",
+      "cx": 530,
+      "cy": 90,
+      "r": 28,
+      "label": "billing",
+      "tone": "ink",
+      "fill": "none",
+      "mono": true,
+      "size": 11,
+      "narrow": {
+        "cx": 256
+      }
+    },
+    {
+      "id": "c1",
+      "type": "arrow",
+      "from": "user",
+      "to": "comp",
+      "head": "end",
+      "label": "compile(src, out)",
+      "tone": "accent"
+    },
+    {
+      "id": "c2",
+      "type": "arrow",
+      "from": "comp",
+      "to": "bill",
+      "head": "end",
+      "label": "writes bill",
+      "dashed": true
+    },
+    {
+      "id": "out",
+      "type": "box",
+      "x": 250.0,
+      "y": 300,
+      "w": 140,
+      "h": 44,
+      "label": "output file",
+      "tone": "muted",
+      "fill": "none",
+      "mono": true,
+      "size": 12,
+      "narrow": {
+        "x": 100.0,
+        "y": 330
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 360,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 390,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The user program calls compile(\"myprog.c\", \"billing\") \u2014 or a tricked argument makes the compiler open the sensitive file 'billing'. The call itself is legitimate.",
+      "patches": [
+        {
+          "id": "c1",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "user -> compiler: compile(src, \"billing\")"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The compiler runs with the USER's authority (its protection domain), so when it opens the output file, the kernel checks the USER's rights \u2014 not the compiler's own.",
+      "patches": [
+        {
+          "id": "comp",
+          "set": {
+            "tone": "warning",
+            "fill": "warning"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "compiler uses the caller's domain for checks"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The kernel asks: may the current domain write 'billing'? In this example the user actually holds write on billing \u2014 the check passes and the compiler writes the user's data into it (red path).",
+      "patches": [
+        {
+          "id": "c2",
+          "set": {
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "bill",
+          "set": {
+            "tone": "danger",
+            "fill": "danger"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "write allowed -> billing overwritten",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The deputy was CONFUSED: the compiler did the writing, but the authority checked was the user's. If the user can trick the compiler into naming a file the user may not touch, the OS happily allows it.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "authority of caller + choice of object by callee = hole"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Fix 1 \u2014 capabilities: the compiler receives only the tickets for the two files it should touch; it has no ticket for anything else, so the kernel denies everything else no matter what name is passed.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "capabilities: compiler holds only 2 tickets",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Fix 2 \u2014 least privilege: run the compiler in a domain with write ONLY on a scratch area, never on billing. Then the check fails even if the name is tampered.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "least privilege: compiler domain lacks w on billing",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Fix 3 \u2014 audit: the compiler can log every file it opens along with the invoking user. If a write to 'billing' appears from an unexpected caller, the log exposes the deputy attack after the fact.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "audit trail: log caller + object for every open"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: the confused deputy is the canonical argument for capabilities and least privilege \u2014 never let a more-privileged program choose objects using a less-privileged caller's authority.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "don't mix authorities: pass tickets, not domains",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

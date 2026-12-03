@@ -22,7 +22,7 @@ LESSON = (ROOT / "content/gate-notes/os/07-files-disks-io/01-file-systems.md").r
 BANK = {q["id"]: q for q in json.loads((ROOT / "src/gate/questions.json").read_text())["questions"]}
 PRACTICE = {q["id"]: q for q in json.loads(
     (ROOT / "content/gate-notes/os/07-files-disks-io/practice.json").read_text())
-    if q["id"].startswith("nx-os-07-01-")}
+    if q["id"].startswith("nx-os-07-01-")}   # practice.json is shared by the chapter
 
 
 def key(qid):
@@ -125,8 +125,7 @@ with tempfile.TemporaryDirectory() as d:
 
 # ── Practice answers ─────────────────────────────────────────────────────────
 P = PRACTICE
-P01 = {k: v for k, v in P.items() if k.startswith("nx-os-07-01-")}
-assert len(P01) == 14
+assert len(P) == 14 and all(q["id"].startswith("nx-os-07-01-") for q in P.values())
 assert P["nx-os-07-01-q01"]["answer"] == "B"
 assert P["nx-os-07-01-q02"]["answer"] == "B"
 assert P["nx-os-07-01-q03"]["answer"] == [7, 7] and F.direct_block(37, 200, 1024)[0] == 7
