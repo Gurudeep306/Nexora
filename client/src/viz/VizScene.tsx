@@ -5,7 +5,7 @@
   always crisp SVG text; only outlines are sketched (when a rough.js
   generator is passed in).
 */
-import { memo, useMemo, type ReactNode } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
 import { strokePaths, type Sketcher } from './sketch'
@@ -574,10 +574,34 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
   }
 })
 
+/*
+  Fit to the drawing: scenes are laid out on a fixed canvas, and many use only
+  part of it, which left small text in a large empty box. Every frame of the
+  scene is measured once (hidden), and the view is the box round everything
+  any frame draws, so the drawing fills the figure and never jumps between
+  steps. It zooms in at most so far (MIN_SHARE of the canvas), so a small
+  drawing doesn't become huge. Measured once per scene and canvas.
+*/
+const MIN_SHARE = 0.6
+const PAD = 14
+const fitted = new WeakMap<VizSpec, Map<VizLayout, string>>()
+
+function fitBox(b: DOMRect, width: number, height: number): string {
+  let w = Math.max(b.width + PAD * 2, width * MIN_SHARE)
+  let h = Math.max(b.height + PAD * 2, height * MIN_SHARE * 0.5)
+  // Never wider or taller than needed to show everything, never smaller than the minimum share.
+  w = Math.min(w, Math.max(width, b.width + PAD * 2))
+  h = Math.min(h, Math.max(height, b.height + PAD * 2))
+  const x = b.x + b.width / 2 - w / 2
+  const y = b.y + b.height / 2 - h / 2
+  return `${Math.round(x)} ${Math.round(y)} ${Math.round(w)} ${Math.round(h)}`
+}
+
 export function VizScene({
   spec,
   layout = 'wide',
   frame,
+  frames,
   sketch,
   titleId,
   descId,
@@ -585,6 +609,8 @@ export function VizScene({
   spec: VizSpec
   layout?: VizLayout
   frame: VizFrame
+  /** Every frame of the scene, to fit the view to the drawing (VizPlayer passes them). */
+  frames?: VizFrame[]
   sketch: Sketcher | null
   titleId: string
   descId: string
@@ -592,10 +618,36 @@ export function VizScene({
   const byId = useMemo(() => new Map(frame.elements.map((e) => [e.id, e])), [frame.elements])
   const changed = useMemo(() => new Set(frame.changed), [frame.changed])
   const { width, height } = canvasSize(spec, layout)
+  const known = fitted.get(spec)?.get(layout) ?? null
+  const [box, setBox] = useState<string | null>(known)
+  const measure = useRef<SVGGElement>(null)
+  const measuring = !!frames?.length && !box
+  useLayoutEffect(() => {
+    if (!measuring || !measure.current) return
+    try {
+      const b = measure.current.getBBox()
+      if (b.width > 0 && b.height > 0) {
+        const v = fitBox(b, width, height)
+        if (!fitted.has(spec)) fitted.set(spec, new Map())
+        fitted.get(spec)!.set(layout, v)
+        setBox(v)
+      }
+    } catch {
+      /* not drawn (hidden tab, print): the canvas is used */
+    }
+  }, [measuring, spec, layout, width, height])
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
+    <svg viewBox={box ?? `0 0 ${width} ${height}`} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
       <desc id={descId}>{frame.caption}</desc>
+      {measuring && (
+        <g ref={measure} visibility="hidden" aria-hidden="true">
+          {frames!.map((f, k) => {
+            const all = new Map(f.elements.map((e) => [e.id, e]))
+            return f.elements.map((el) => <Element key={`${k}-${el.id}`} el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? all : NO_ELEMENTS} sketch={null} />)
+          })}
+        </g>
+      )}
       {frame.elements.map((el) => (
         <g
           key={el.id}

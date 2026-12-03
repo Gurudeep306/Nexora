@@ -204,7 +204,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="nxv-stage">
-        <VizScene spec={spec} layout={layout} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
+        <VizScene spec={spec} layout={layout} frames={frames} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
       </div>
 
       {!isStatic && (

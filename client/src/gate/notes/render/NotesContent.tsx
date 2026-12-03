@@ -19,6 +19,7 @@ import type { VizSpec } from '@/viz/schema'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
+import { RelatedQuestions } from '../RelatedQuestions'
 import { LABS, type LabName } from '../labs'
 import { domId } from './ids'
 
@@ -443,6 +444,13 @@ function Check({ node }: { node: DirectiveNode }) {
   each "what we do" with a "why" line — and the answer row. Steps can be
   revealed one at a time (Next step) or all at once; printing shows all.
 */
+/** Questions of every kind that test what this worked example shows (not inside the question bank's own copy). */
+function ExampleRelated({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  if (!ctx || ctx.idPrefix?.startsWith('qb-')) return null
+  return <RelatedQuestions subject={ctx.subject.id} kind="example" id={`${ctx.lessonId}#${node.id}`} />
+}
+
 function Example({ node }: { node: DirectiveNode }) {
   const isStep = (c: Node): c is DirectiveNode => c.t === 'block' && c.name === 'step'
   const steps = node.c.filter(isStep)
@@ -469,6 +477,7 @@ function Example({ node }: { node: DirectiveNode }) {
             </div>
           </div>
         )}
+        <ExampleRelated node={node} />
       </Frame>
     )
   return (
@@ -527,6 +536,7 @@ function Example({ node }: { node: DirectiveNode }) {
           </button>
         )}
       </div>
+      {all && <ExampleRelated node={node} />}
     </Frame>
   )
 }
@@ -566,6 +576,7 @@ function PracticeSlot({ node }: { node: DirectiveNode }) {
   return (
     <div id={did(node.id)} data-block={node.name} data-block-id={node.id} data-depth={node.depth} className="nb nb-practice nb-bare">
       {q ? <PracticeEmbed q={q} /> : <p className="nb-missing">This question is not available.</p>}
+      {q && ctx && <RelatedQuestions subject={ctx.subject.id} kind="practice" id={q.id} />}
     </div>
   )
 }

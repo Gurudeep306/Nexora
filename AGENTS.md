@@ -315,6 +315,16 @@ from a range, since test files run in parallel and a clash fails the run.
   the database; quotas `EXPLAIN_MAX_MB` (300), `EXPLAIN_USER_MB` (2048),
   `EXPLAIN_TOTAL_GB` (8). Trim and chapters are numbers the player honours:
   nothing is re-encoded. On a question, videos wait until it has been tried.
+- **Question bank and related questions** (`src/gate/notes-bank.js`,
+  `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
+  page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
+  every worked example, practice question and linked PYQ of its lessons. Under
+  each of them, and under a past question's solution on GATE practice, a
+  "Related questions" fold links the other kinds (concept tags plus TF-IDF;
+  `GET /api/gate/notes/:subject/bank/related`, `/api/gate/questions/:id/related`).
+  Answer keys of practice questions get a second opinion from two free models:
+  `scripts/gate-notes/second-solve.mjs` (a report is a reason to re-check by
+  hand, never to change a key automatically).
 - **Search** uses one field style, the "ledger line" (`styles/search.css`,
   `SearchInput`, `SearchCombobox`; `variant="bar"` is the top bar's pill): a
   hairline, an italic serif hint, an ink line drawn on focus. Keep text around

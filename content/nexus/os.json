@@ -12,7 +12,7 @@
   "rankTitle": "Kernel Whisperer",
   "gate": {
     "pyqSubject": "os",
-    "notesSubject": null,
+    "notesSubject": "os",
     "syllabus": "gate-cs"
   },
   "zones": [

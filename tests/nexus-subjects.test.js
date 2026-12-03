@@ -486,7 +486,7 @@ test('courses: the structure names GATE material, course files are served (or nu
   assert.deepEqual(dl.gate, { pyq: 'dl', notes: 'dl' });
   assert.ok(dl.nodes.some((n) => Array.isArray(n.ls) && n.ls.length), 'DL nodes carry their notes lessons');
   const os = body.clusters.find((c) => c.id === 'os');
-  assert.equal(os.gate.notes, null);
+  assert.equal(os.gate.notes, 'os', 'OS links its GATE notes (Lessons tab and question bank)');
   assert.ok(!body.clusters.find((c) => c.id === 'rust').gate, 'a non-GATE subject has no gate material');
   assert.ok(body.clusters.flatMap((c) => c.nodes).some((n) => n.o === 1), 'optional nodes are marked');
   const missing = await call('GET', '/api/courses/rust/ownership');
