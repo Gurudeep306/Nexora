@@ -983,7 +983,7 @@ GATE 2006 tests pattern 4: tag bits, 128 entries 4-way — revise §TLB organisa
 
 GATE 2015-2 tests tag bits with a 40-bit address and no ASID in the tag — revise §TLB organisation:
 
-:::viz{#pyq-2015-viz spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::viz{#pyq-2015-viz spec="os-mem-tlb-pyq-2015" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2015-2-cs-25" tests="tlb-organization,tlb-tag-bits,asid" depth="standard"}
@@ -1015,7 +1015,7 @@ GATE 2026-2 tests TLB storage size with ASIDs — revise §TLB reach and the sce
 
 GATE 2003 combines TLB + two-level tables + cache — revise §multilevel tables and the scene:
 
-:::viz{#pyq-2003-viz spec="os-mem-pyq-2003" mode="animate" depth="standard"}
+:::viz{#pyq-2003-viz spec="os-mem-tlb-pyq-2003" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2003-cs-78" tests="emat-multilevel,cache-vs-tlb,emat-tlb" depth="standard"}
@@ -1023,7 +1023,7 @@ GATE 2003 combines TLB + two-level tables + cache — revise §multilevel tables
 
 GATE 2004 asks for per-instruction time — revise §per-instruction EMAT and the scene:
 
-:::viz{#pyq-2004-viz spec="os-mem-pyq-2004" mode="animate" depth="standard"}
+:::viz{#pyq-2004-viz spec="os-mem-tlb-pyq-2004" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2004-cs-47" tests="emat-instruction,emat-page-fault,emat-multilevel" depth="standard"}
