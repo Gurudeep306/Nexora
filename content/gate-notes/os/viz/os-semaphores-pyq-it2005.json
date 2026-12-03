@@ -1,0 +1,533 @@
+{
+ "version": 1,
+ "title": "IT 2005: can P1 or P2 starve?",
+ "width": 640,
+ "height": 299,
+ "narrow": {
+  "width": 340,
+  "height": 299,
+  "below": 560
+ },
+ "intro": "X starts at 0. P1: V(X); compute; P(X) — repeated. P2: P(X); compute; V(X) — repeated. P1 can always barge ahead: each of its V(X) raises X, its own P(X) consumes one, and P2 may keep losing the race for the single unit.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "X = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "X wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "V(X)",
+    "compute",
+    "P(X)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "P(X)",
+    "compute",
+    "V(X)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 235,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 261,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes V(X). Now X=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(X)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes nop. Now X=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: nop"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(X) ok. Now X=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(X) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(X) -> blocks. Now X=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(X) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes nop. Now X=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: nop"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(X) -> wakes P1. Now X=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(X) -> wakes P1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(X). Now X=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(X)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(X) ok. Now X=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(X) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes nop. Now X=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: nop"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes nop. Now X=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: nop"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(X) -> blocks. Now X=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "X = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(X) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both can starve: semaphore queues are not fair — a process can be overtaken repeatedly (P1 starves P2 here, and the mirror interleaving starves P1). Both I and II are true — option A. (IT 2005-cs-41.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "version": 1,
+ "title": "GATE 1994's RAG: not deadlocked, safe sequence p2 → p0 → p1 → p3",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 404,
+  "below": 560
+ },
+ "intro": "Resources T1, T2, T3 with 2, 3, 2 instances. Assignment edges (resource → process) show who holds an instance; claim edges (process → resource) show who is waiting. Free instances right now: T1 0, T2 0, T3 1.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "GATE 1994: the resource-allocation graph, reduced",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 52,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "r_T1",
+   "type": "box",
+   "x": 20.0,
+   "y": 76,
+   "w": 92,
+   "h": 44,
+   "label": "T1: 2 inst.",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14.0,
+    "w": 100
+   }
+  },
+  {
+   "id": "r_T2",
+   "type": "box",
+   "x": 274.0,
+   "y": 76,
+   "w": 92,
+   "h": 44,
+   "label": "T2: 3 inst.",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 120.0,
+    "w": 100
+   }
+  },
+  {
+   "id": "r_T3",
+   "type": "box",
+   "x": 528.0,
+   "y": 76,
+   "w": 92,
+   "h": 44,
+   "label": "T3: 2 inst.",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 226.0,
+    "w": 100
+   }
+  },
+  {
+   "id": "p_p0",
+   "type": "circle",
+   "cx": 50.0,
+   "cy": 250,
+   "r": 17,
+   "label": "p0",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 44.0,
+    "cy": 264
+   }
+  },
+  {
+   "id": "p_p1",
+   "type": "circle",
+   "cx": 230.0,
+   "cy": 250,
+   "r": 17,
+   "label": "p1",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 128.0,
+    "cy": 264
+   }
+  },
+  {
+   "id": "p_p2",
+   "type": "circle",
+   "cx": 410.0,
+   "cy": 250,
+   "r": 17,
+   "label": "p2",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 212.0,
+    "cy": 264
+   }
+  },
+  {
+   "id": "p_p3",
+   "type": "circle",
+   "cx": 590.0,
+   "cy": 250,
+   "r": 17,
+   "label": "p3",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 296.0,
+    "cy": 264
+   }
+  },
+  {
+   "id": "a_T1_p1",
+   "type": "arrow",
+   "from": "r_T1",
+   "to": "p_p1",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "a_T1_p0",
+   "type": "arrow",
+   "from": "r_T1",
+   "to": "p_p0",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "a_T2_p1",
+   "type": "arrow",
+   "from": "r_T2",
+   "to": "p_p1",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "a_T2_p2",
+   "type": "arrow",
+   "from": "r_T2",
+   "to": "p_p2",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "a_T2_p3",
+   "type": "arrow",
+   "from": "r_T2",
+   "to": "p_p3",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "a_T3_p0",
+   "type": "arrow",
+   "from": "r_T3",
+   "to": "p_p0",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "c_0",
+   "type": "arrow",
+   "from": "p_p1",
+   "to": "r_T1",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.12
+  },
+  {
+   "id": "c_1",
+   "type": "arrow",
+   "from": "p_p3",
+   "to": "r_T1",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": 0.12
+  },
+  {
+   "id": "c_2",
+   "type": "arrow",
+   "from": "p_p0",
+   "to": "r_T2",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.12
+  },
+  {
+   "id": "c_3",
+   "type": "arrow",
+   "from": "p_p3",
+   "to": "r_T2",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": 0.12
+  },
+  {
+   "id": "c_4",
+   "type": "arrow",
+   "from": "p_p0",
+   "to": "r_T3",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.12
+  },
+  {
+   "id": "c_5",
+   "type": "arrow",
+   "from": "p_p2",
+   "to": "r_T3",
+   "tone": "warning",
+   "hidden": true,
+   "head": "end",
+   "curve": 0.12
+  },
+  {
+   "id": "free",
+   "type": "box",
+   "x": 20,
+   "y": 294,
+   "w": 220,
+   "h": 34,
+   "label": "free: T1 0, T2 0, T3 1",
+   "tone": "info",
+   "fill": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 308,
+    "w": 200
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 350,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 364
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Assignment edges: T1 is fully held (by p1 and p0), T2 fully held (p1, p2, p3), T3 has one of two instances held (by p0). So free = T1 0, T2 0, T3 1.",
+   "patches": [
+    {
+     "id": "a_T1_p1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a_T1_p0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a_T2_p1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a_T2_p2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a_T2_p3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a_T3_p0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "assignments in; free T1 0, T2 0, T3 1",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Claim (request) edges: p1→T1, p3→T1, p0→T2, p3→T2 (two units), p0→T3, p2→T3. A claim is blocking only when the resource has no free instance — p2's claim on T3 can be met right now, because T3 has 1 free.",
+   "patches": [
+    {
+     "id": "c_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c_4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c_5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "claims in; p2 is NOT blocked (T3 has 1 free)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reduction rule for multiple instances: repeatedly let any process whose claims can ALL be met from the free instances run to completion; it releases its held instances. This is the detection algorithm drawn as a graph.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "reduce: run whoever's claims fit the free instances",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "p2's claims can now be satisfied, so it runs to completion and releases its instances (T2). Free is now T1 0, T2 1, T3 1.",
+   "patches": [
+    {
+     "id": "p_p2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "free",
+     "set": {
+      "label": "free: T1 0, T2 1, T3 1"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "p2 finishes, releases T2",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "p0's claims can now be satisfied, so it runs to completion and releases its instances (T1, T3). Free is now T1 1, T2 1, T3 2.",
+   "patches": [
+    {
+     "id": "p_p0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "free",
+     "set": {
+      "label": "free: T1 1, T2 1, T3 2"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "p0 finishes, releases T1, T3",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "p1's claims can now be satisfied, so it runs to completion and releases its instances (T1, T2). Free is now T1 2, T2 2, T3 2.",
+   "patches": [
+    {
+     "id": "p_p1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "free",
+     "set": {
+      "label": "free: T1 2, T2 2, T3 2"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "p1 finishes, releases T1, T2",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "p3's claims can now be satisfied, so it runs to completion and releases its instances (T2). Free is now T1 2, T2 3, T3 2.",
+   "patches": [
+    {
+     "id": "p_p3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "free",
+     "set": {
+      "label": "free: T1 2, T2 3, T3 2"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "p3 finishes, releases T2",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four processes can finish in the order p2 → p0 → p1 → p3 (GATE Overflow's P2 → P0 → P1 → P3). The graph has cycles, but with multiple instances a cycle is not proof of deadlock — the reduction above is the proof: the system is NOT deadlocked, and the sequence is a safe sequence.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "NOT deadlocked — safe sequence p2→p0→p1→p3",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answers 1994 (a) No and (b) p2 → p0 → p1 → p3"
+     }
+    }
+   ]
+  }
+ ]
+}

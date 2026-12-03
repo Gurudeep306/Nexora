@@ -1,0 +1,715 @@
+{
+ "version": 1,
+ "title": "Safety algorithm on the running example",
+ "width": 640,
+ "height": 452,
+ "narrow": {
+  "width": 340,
+  "height": 620,
+  "below": 560
+ },
+ "intro": "Available is (4,1,3). The algorithm asks: can some unfinished process run to completion with what is free? If yes, pretend it does and add its allocation back to Work; repeat. If all five finish, the state is safe.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "Safety algorithm on the running example",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Avail (4, 1, 3)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 146
+   }
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 190,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Work (4, 1, 3)",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 172,
+    "w": 146
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 446,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 90,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 96,
+   "cellW": 73.25,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "1",
+     "0",
+     "2"
+    ],
+    [
+     "P1",
+     "2",
+     "1",
+     "0"
+    ],
+    [
+     "P2",
+     "2",
+     "2",
+     "0"
+    ],
+    [
+     "P3",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "P4",
+     "0",
+     "1",
+     "2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 327.0,
+   "y": 90,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 270
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 327.0,
+   "y": 96,
+   "cellW": 73.25,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "4",
+     "2",
+     "2"
+    ],
+    [
+     "P1",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "P2",
+     "1",
+     "2",
+     "2"
+    ],
+    [
+     "P3",
+     "3",
+     "1",
+     "2"
+    ],
+    [
+     "P4",
+     "2",
+     "3",
+     "3"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 276,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "seq",
+   "type": "queue",
+   "x": 20,
+   "y": 302,
+   "cell": 56,
+   "items": [],
+   "cap": 5,
+   "label": "safe sequence",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 480,
+    "cell": 48
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 562
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Pass 0: with Work = (4, 1, 3), the processes whose Need fits are P3. Not yet: P0, P1, P2, P4.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (4, 1, 3) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3's Need (3, 1, 2) ≤ Work (4, 1, 3), so P3 can run to completion and release its allocation (1, 1, 1). Work becomes (5, 2, 4).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (5, 2, 4)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P3 picked, releases (1, 1, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 1: with Work = (5, 2, 4), the processes whose Need fits are P0, P1, P2. Not yet: P4.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (5, 2, 4) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's Need (4, 2, 2) ≤ Work (5, 2, 4), so P0 can run to completion and release its allocation (1, 0, 2). Work becomes (6, 2, 6).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (6, 2, 6)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3",
+       "P0"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 picked, releases (1, 0, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 2: with Work = (6, 2, 6), the processes whose Need fits are P1, P2. Not yet: P4.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (6, 2, 6) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's Need (2, 2, 2) ≤ Work (6, 2, 6), so P1 can run to completion and release its allocation (2, 1, 0). Work becomes (8, 3, 6).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (8, 3, 6)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3",
+       "P0",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 picked, releases (2, 1, 0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 3: with Work = (8, 3, 6), the processes whose Need fits are P2, P4.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (8, 3, 6) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Need (1, 2, 2) ≤ Work (8, 3, 6), so P2 can run to completion and release its allocation (2, 2, 0). Work becomes (10, 5, 6).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (10, 5, 6)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3",
+       "P0",
+       "P1",
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 picked, releases (2, 2, 0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 4: with Work = (10, 5, 6), the processes whose Need fits are P4.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (10, 5, 6) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4's Need (2, 3, 3) ≤ Work (10, 5, 6), so P4 can run to completion and release its allocation (0, 1, 2). Work becomes (10, 6, 8).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (10, 6, 8)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3",
+       "P0",
+       "P1",
+       "P2",
+       "P4"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P4 picked, releases (0, 1, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process can now finish in the order P3 → P0 → P1 → P2 → P4. Work has grown to (10, 6, 8) (all resources), so the state is SAFE: this is a safe sequence.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "SAFE: P3 → P0 → P1 → P2 → P4",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3",
+       "P0",
+       "P1",
+       "P2",
+       "P4"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

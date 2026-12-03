@@ -1,0 +1,651 @@
+{
+ "version": 1,
+ "title": "The ticket lock: bounded waiting via fetch-and-add",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Three processes share next_ticket and now_serving (both 0). To acquire: my = Fetch_And_Add(&next_ticket, 1), then spin while now_serving != my. To release: Fetch_And_Add(&now_serving, 1). Tickets are served in the order they were taken, so waiting is bounded — first come, first served.",
+ "elements": [
+  {
+   "id": "b_next",
+   "type": "box",
+   "x": 16,
+   "y": 40,
+   "w": 190,
+   "h": 46,
+   "label": "next",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "w": 158.0
+   }
+  },
+  {
+   "id": "b_now",
+   "type": "box",
+   "x": 222,
+   "y": 40,
+   "w": 190,
+   "h": 46,
+   "label": "now_serving",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "w": 158.0
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 16,
+   "y": 100,
+   "w": 608,
+   "h": 40,
+   "label": "ticket",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "w": 324
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16.0,
+   "y": 160,
+   "w": 196.0,
+   "h": 36,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "w": 102.66666666666667
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 222.0,
+   "y": 160,
+   "w": 196.0,
+   "h": 36,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 118.66666666666667,
+    "w": 102.66666666666667
+   }
+  },
+  {
+   "id": "cs2",
+   "type": "box",
+   "x": 428.0,
+   "y": 160,
+   "w": 196.0,
+   "h": 36,
+   "label": "P2: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 229.33333333333334,
+    "w": 102.66666666666667
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 226,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P0 calls Fetch_And_Add(&next, 1): it receives ticket 0 and next becomes 1. now_serving = 0, so P0 may enter immediately.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P0 ticket = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 ticket=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 receives ticket 1 (next becomes 2). now_serving is 0, so P1 spins.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P1 ticket = 1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 ticket=1, spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 receives ticket 2 (next becomes 3). It spins too. Tickets are handed out in arrival order — that is the fairness.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P2 ticket = 2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 ticket=2, spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 (ticket 0) is in the CS.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P0 ticket = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 leaves and does Fetch_And_Add(&now_serving, 1): now_serving becomes 1 — exactly P1's ticket.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P0 ticket = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "now=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's spin ends (now_serving == 1): P1 enters.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P1 ticket = 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 advances now_serving to 2.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P1 ticket = 1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "now=2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 enters — FIFO order, so no process can be overtaken: bounded waiting is guaranteed, unlike the plain TAS lock.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P2 ticket = 2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 advances now_serving to 3. All done, in ticket order 0, 1, 2.",
+   "patches": [
+    {
+     "id": "b_next",
+     "set": {
+      "label": "next = 3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_now",
+     "set": {
+      "label": "now_serving = 3",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "P2 ticket = 2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs2",
+     "set": {
+      "label": "P2: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

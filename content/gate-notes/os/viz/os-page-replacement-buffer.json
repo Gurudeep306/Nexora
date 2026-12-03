@@ -1,0 +1,1732 @@
+{
+ "version": 1,
+ "title": "Page buffering: a pool of free frames",
+ "width": 640,
+ "height": 248,
+ "narrow": {
+  "width": 340,
+  "height": 256,
+  "below": 560
+ },
+ "intro": "The running string against 5 frames, of which the process has 3 and the system keeps a pool of 2 free. Watch the pool counter: while it is non-empty, faults evict nobody.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "page buffering · free-frame pool",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 46.1538,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "4",
+     "1",
+     "2",
+     "5",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "F/H",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 24.6154
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "5 frames, pool 2",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_3",
+   "type": "box",
+   "x": 368,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 196,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_4",
+   "type": "box",
+   "x": 462,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 258,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 222,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 230,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 1: FAULT, but the free-frame pool has 5 frames — one is taken, NO victim is evicted. This is page buffering.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/12: page 1 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 2: FAULT, but the free-frame pool has 4 frames — one is taken, NO victim is evicted. This is page buffering.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/12: page 2 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 3: FAULT, but the free-frame pool has 3 frames — one is taken, NO victim is evicted. This is page buffering.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/12: page 3 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 4: FAULT, but the free-frame pool has 2 frames — one is taken, NO victim is evicted. This is page buffering.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/12: page 4 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 1: HIT — the free pool still holds 1 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/12: page 1 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 2: HIT — the free pool still holds 1 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/12: page 2 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 5: FAULT, but the free-frame pool has 1 frames — one is taken, NO victim is evicted. This is page buffering.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/12: page 5 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 1: HIT — the free pool still holds 0 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/12: page 1 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 2: HIT — the free pool still holds 0 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/12: page 2 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 3: HIT — the free pool still holds 0 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 5"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/12: page 3 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 11 = page 4: HIT — the free pool still holds 0 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 6"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/12: page 4 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 12 = page 5: HIT — the free pool still holds 0 frames.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        2,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 7"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/12: page 5 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 frames total (3 allocated + 2 free pool): 5 faults, and the first 5 faults evicted nobody. Page buffering keeps free frames so faults are served without choosing a victim.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "5 frames, pool 2: 5 faults / 12 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 5F/12",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

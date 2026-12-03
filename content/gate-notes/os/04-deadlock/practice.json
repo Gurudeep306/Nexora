@@ -1,269 +1,1056 @@
 [
- {
-  "id": "nx-os-04-01-q01",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "Which of the following is NOT one of the four Coffman conditions for deadlock?",
-  "options": [
-   {"l": "A", "t": "Mutual exclusion"},
-   {"l": "B", "t": "Hold and wait"},
-   {"l": "C", "t": "Circular wait"},
-   {"l": "D", "t": "Preemptive scheduling of resources"}
-  ],
-  "answer": "D",
-  "solution": [
-   "The four conditions are mutual exclusion, hold and wait, no preemption, and circular wait.",
-   "Preemptive scheduling is the OPPOSITE of the third condition (no preemption): if resources can be preempted, deadlock cannot persist."
-  ],
-  "concept": "The four necessary conditions; preemption is what deadlock forbids.",
-  "common_wrong": [
-   {"answer": "C", "why": "Circular wait IS one of the four — confusing its presence with sufficiency is the usual slip."}
-  ],
-  "blocks": ["coffman-thm"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q02",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "A resource-allocation graph has single-instance resources R1, R2 and processes P1, P2. Edges: R1→P1, R2→P2, P1→R2. (P2 makes no request.) Is the system deadlocked?",
-  "options": [
-   {"l": "A", "t": "Yes, P1 is waiting"},
-   {"l": "B", "t": "Yes, because the graph has a path"},
-   {"l": "C", "t": "No, because P2 can finish and release R2"},
-   {"l": "D", "t": "No, because R1 is free"}
-  ],
-  "answer": "C",
-  "solution": [
-   "Free counts: R1 0 (assigned to P1), R2 0 (assigned to P2).",
-   "There is no cycle: P1→R2→P2 ends, since P2 has no request edge. By the single-instance rule, no cycle means no deadlock.",
-   "P2 requests nothing, so it can finish, release R2, and then P1's request is granted."
-  ],
-  "concept": "A waiting process is not deadlocked unless the wait chain closes; a path is not a cycle.",
-  "common_wrong": [
-   {"answer": "A", "why": "Waiting alone is never deadlock — the circle must close."}
-  ],
-  "blocks": ["single-rule", "rag-def", "ex-rag-read"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q03",
-  "type": "MSQ",
-  "marks": 1,
-  "text": "In a resource-allocation graph, which statements are TRUE?",
-  "options": [
-   {"l": "A", "t": "An assignment edge is drawn from the resource to the process (R→P)."},
-   {"l": "B", "t": "A request (claim) edge is drawn from the process to the resource (P→R)."},
-   {"l": "C", "t": "An assignment edge is drawn from the process to the resource (P→R)."},
-   {"l": "D", "t": "A resource node is labelled with its number of instances."}
-  ],
-  "answer": ["A", "B", "D"],
-  "solution": [
-   "Assignment: one instance of R is allocated to P, so the arrow runs R→P.",
-   "Request: P waits for an instance of R, so the arrow runs P→R (dashed).",
-   "Resource boxes carry the instance count (×k); the free count is k minus the assignment edges leaving the box.",
-   "Option C reverses the assignment direction — that is the request edge."
-  ],
-  "concept": "RAG edge conventions; the direction of every arrow is exam material (GATE 2026).",
-  "common_wrong": [
-   {"answer": ["A", "B", "C", "D"], "why": "C contradicts A: an edge P→R means a request, not an assignment."}
-  ],
-  "blocks": ["rag-def"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q04",
-  "type": "NAT",
-  "marks": 1,
-  "text": "Four processes share tape drives of a single type; each process may need at most 3 drives at its peak. The minimum number of tape drives that guarantees the system can never deadlock is ________.",
-  "answer": 9,
-  "solution": [
-   "Worst case: each process holds k−1 = 2 drives and still wants one more, so 4×2 = 8 are held.",
-   "Guarantee: m ≥ n(k−1)+1 = 4·2+1 = 9. With m = 8 the worst case leaves 0 free and deadlocks."
-  ],
-  "concept": "m ≥ n(k−1)+1 with n = 4, k = 3.",
-  "common_wrong": [
-   {"answer": 12, "why": "n·k = 12 is enough for everyone at once but is not the minimum; the worst case only needs one free drive."}
-  ],
-  "blocks": ["minres-thm", "minres-proof"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q05",
-  "type": "NAT",
-  "marks": 1,
-  "text": "A system has 7 identical resources and n processes, each of which may need at most 2 of them. The maximum value of n for which the system is guaranteed deadlock-free is ________.",
-  "answer": 6,
-  "solution": [
-   "Rearrangement: n ≤ (m−1)/(k−1) = 6/1 = 6.",
-   "Check: n = 6 holds at most 6 in the worst case, leaving 1 free — safe. n = 7 holds 7, leaving 0 — deadlock possible."
-  ],
-  "concept": "Max safe n = (m−1)/(k−1) with m = 7, k = 2.",
-  "common_wrong": [
-   {"answer": 3, "why": "7/2 rounds to 3 — that answers a different question (drives per process, not process count)."}
-  ],
-  "blocks": ["minres-trick", "minres-thm"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q06",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Three processes have peak demands of 2, 2 and 3 units of a single resource type. The minimum number of resource units that guarantees no deadlock is:",
-  "options": [
-   {"l": "A", "t": "4"},
-   {"l": "B", "t": "5"},
-   {"l": "C", "t": "6"},
-   {"l": "D", "t": "7"}
-  ],
-  "answer": "B",
-  "solution": [
-   "Peaks formula: m ≥ Σ(sᵢ−1)+1 = (2−1)+(2−1)+(3−1)+1 = 1+1+2+1 = 5.",
-   "With m = 4 the worst case holds 1+1+2 = 4, leaving 0 free — deadlock possible. With m = 5 one unit stays free and someone always finishes."
-  ],
-  "concept": "Guarantee with unequal peaks: m ≥ Σ(sᵢ−1)+1.",
-  "common_wrong": [
-   {"answer": "C", "why": "Σsᵢ = 7 counts full peaks; the worst case only needs each process one short of its peak."}
-  ],
-  "blocks": ["peaks-derivation", "minres-thm"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q07",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "A resource type R has 3 instances. P1 holds 1 and requests 1 more; P2 holds 1 and requests 1 more; 1 instance is free. Which statement is TRUE?",
-  "options": [
-   {"l": "A", "t": "The system is deadlocked because the graph has a cycle."},
-   {"l": "B", "t": "The system is not deadlocked: P1 can be granted the free instance and finish."},
-   {"l": "C", "t": "The system is deadlocked because both processes hold and wait."},
-   {"l": "D", "t": "Deadlock is impossible because R has multiple instances."}
-  ],
-  "answer": "B",
-  "solution": [
-   "The graph does contain the cycle P1→R→P2→R→P1, but with 1 instance free the reduction starts: grant P1, it finishes and releases 2, then P2 finishes.",
-   "So A and C are wrong (cycle alone does not decide with multiple instances), and D overstates: with the free instance taken (held 3, free 0) the same shape IS a deadlock."
-  ],
-  "concept": "Multi-instance: free counts decide, the cycle alone does not.",
-  "common_wrong": [
-   {"answer": "A", "why": "The classic trap: cycle present ⇒ deadlock is only valid for single-instance resources."},
-   {"answer": "D", "why": "Multiple instances make deadlock harder, not impossible."}
-  ],
-  "blocks": ["reduction", "trap-cycle", "ex-multi-free"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q08",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which statements about deadlock are TRUE?",
-  "options": [
-   {"l": "A", "t": "In a multi-instance system, a cycle in the resource-allocation graph implies deadlock."},
-   {"l": "B", "t": "With only single-instance resources, a cycle in the graph is equivalent to deadlock."},
-   {"l": "C", "t": "If a graph has no request edges at all, the system cannot be deadlocked."},
-   {"l": "D", "t": "An unsafe state means deadlock will necessarily occur."}
-  ],
-  "answer": ["B", "C"],
-  "solution": [
-   "A is false: multi-instance cycles are necessary but not sufficient (a free instance can break them).",
-   "B is the single-instance rule — true in both directions.",
-   "C is true: no request edges means nobody waits for a process, so some process can always finish.",
-   "D is false: unsafe means deadlock is possible, not certain."
-  ],
-  "concept": "Necessary vs sufficient conditions; unsafe ≠ deadlocked.",
-  "common_wrong": [
-   {"answer": ["A", "B", "C"], "why": "A is exactly the false statement GATE 2022 tested."}
-  ],
-  "blocks": ["single-rule", "trap-cycle", "wfg-rule"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q09",
-  "type": "NAT",
-  "marks": 2,
-  "text": "Three processes share 5 instances of one resource type. Each process can request at most K instances (one at a time). The largest value of K that will always avoid deadlock is ________.",
-  "answer": 2,
-  "solution": [
-   "Need 3(K−1)+1 ≤ 5, so 3(K−1) ≤ 4, so K−1 ≤ 1 (integer), K ≤ 2.",
-   "Check K = 2: worst case holds 3, free 2 ≥ 1 — safe. K = 3: worst case would hold 6 > 5, i.e. with all 5 held everyone still wants more — deadlock possible."
-  ],
-  "concept": "Largest safe K = (m−1)//n + 1 with m = 5, n = 3.",
-  "common_wrong": [
-   {"answer": 1, "why": "K = 1 is safe but not the largest; the question asks for the largest."}
-  ],
-  "blocks": ["minres-trick", "ex-minres-k"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q10",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Thread T1 locks mutex A then mutex B; thread T2 locks B then A; both hold their first lock and wait for the second. Which outcome is possible?",
-  "options": [
-   {"l": "A", "t": "Only starvation"},
-   {"l": "B", "t": "Deadlock"},
-   {"l": "C", "t": "Neither deadlock nor starvation"},
-   {"l": "D", "t": "Thrashing"}
-  ],
-  "answer": "B",
-  "solution": [
-   "T1 holds A and wants B (held by T2); T2 holds B and wants A (held by T1). The wait chain T1→T2→T1 is a cycle.",
-   "All four Coffman conditions hold: the mutexes are exclusive, both hold-and-wait, mutexes are not preemptible, circular wait. Deadlock.",
-   "Starvation needs indefinite postponement while the system progresses — here the system stops for both threads. Thrashing is a memory phenomenon."
-  ],
-  "concept": "Opposite lock orders create circular wait; two threads and two mutexes suffice.",
-  "common_wrong": [
-   {"answer": "A", "why": "Starvation would need one thread to keep running while the other waits; here both block."}
-  ],
-  "blocks": ["coffman-thm", "ex-code-ring", "pyq-2000-viz"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q11",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which statements about starvation and deadlock are TRUE?",
-  "options": [
-   {"l": "A", "t": "Starvation requires a circular wait."},
-   {"l": "B", "t": "Processes in a deadlock can never finish."},
-   {"l": "C", "t": "Starvation can occur while the rest of the system keeps making progress."},
-   {"l": "D", "t": "Deadlock requires all four Coffman conditions."}
-  ],
-  "answer": ["B", "C", "D"],
-  "solution": [
-   "A is false: starvation is indefinite postponement with no circle needed.",
-   "B is true: in a deadlock every member waits on another member, so none can finish.",
-   "C is the definition of starvation — the system is alive, one process is never chosen.",
-   "D is the Coffman theorem."
-  ],
-  "concept": "Starvation vs deadlock: circle vs no circle; both can deny a process forever.",
-  "common_wrong": [
-   {"answer": ["A", "B", "C", "D"], "why": "A confuses the two: starvation needs no circular wait."}
-  ],
-  "blocks": ["starve-def", "coffman-thm", "ex-starve"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-04-01-q12",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "A system has k instances of resource R shared by 5 processes. Each process requires at most 2 instances, requests them one at a time, and can request the second only after acquiring the first. The minimum k for the system to be deadlock-free is:",
-  "options": [
-   {"l": "A", "t": "5"},
-   {"l": "B", "t": "6"},
-   {"l": "C", "t": "7"},
-   {"l": "D", "t": "10"}
-  ],
-  "answer": "B",
-  "solution": [
-   "Worst case: all 5 processes hold 1 each (5 held) and each wants a second — the request order rule allows this.",
-   "Guarantee: k ≥ 5·(2−1)+1 = 6. With k = 5 the worst case leaves 0 free and deadlocks."
-  ],
-  "concept": "m ≥ n(k−1)+1 with n = 5, k = 2 (GATE 2026-1 Q25 pattern).",
-  "common_wrong": [
-   {"answer": "A", "why": "k = 5 allows the all-hold-one-want-one state with nothing free — that is exactly a deadlock."}
-  ],
-  "blocks": ["minres-thm", "ex-minres-basic"],
-  "source": "nexora"
- }
+  {
+    "id": "nx-os-04-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is NOT one of the four Coffman conditions for deadlock?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "Hold and wait"
+      },
+      {
+        "l": "C",
+        "t": "Circular wait"
+      },
+      {
+        "l": "D",
+        "t": "Preemptive scheduling of resources"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The four conditions are mutual exclusion, hold and wait, no preemption, and circular wait.",
+      "Preemptive scheduling is the OPPOSITE of the third condition (no preemption): if resources can be preempted, deadlock cannot persist."
+    ],
+    "concept": "The four necessary conditions; preemption is what deadlock forbids.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Circular wait IS one of the four — confusing its presence with sufficiency is the usual slip."
+      }
+    ],
+    "blocks": [
+      "coffman-thm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A resource-allocation graph has single-instance resources R1, R2 and processes P1, P2. Edges: R1→P1, R2→P2, P1→R2. (P2 makes no request.) Is the system deadlocked?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Yes, P1 is waiting"
+      },
+      {
+        "l": "B",
+        "t": "Yes, because the graph has a path"
+      },
+      {
+        "l": "C",
+        "t": "No, because P2 can finish and release R2"
+      },
+      {
+        "l": "D",
+        "t": "No, because R1 is free"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Free counts: R1 0 (assigned to P1), R2 0 (assigned to P2).",
+      "There is no cycle: P1→R2→P2 ends, since P2 has no request edge. By the single-instance rule, no cycle means no deadlock.",
+      "P2 requests nothing, so it can finish, release R2, and then P1's request is granted."
+    ],
+    "concept": "A waiting process is not deadlocked unless the wait chain closes; a path is not a cycle.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Waiting alone is never deadlock — the circle must close."
+      }
+    ],
+    "blocks": [
+      "single-rule",
+      "rag-def",
+      "ex-rag-read"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "In a resource-allocation graph, which statements are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An assignment edge is drawn from the resource to the process (R→P)."
+      },
+      {
+        "l": "B",
+        "t": "A request (claim) edge is drawn from the process to the resource (P→R)."
+      },
+      {
+        "l": "C",
+        "t": "An assignment edge is drawn from the process to the resource (P→R)."
+      },
+      {
+        "l": "D",
+        "t": "A resource node is labelled with its number of instances."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Assignment: one instance of R is allocated to P, so the arrow runs R→P.",
+      "Request: P waits for an instance of R, so the arrow runs P→R (dashed).",
+      "Resource boxes carry the instance count (×k); the free count is k minus the assignment edges leaving the box.",
+      "Option C reverses the assignment direction — that is the request edge."
+    ],
+    "concept": "RAG edge conventions; the direction of every arrow is exam material (GATE 2026).",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C contradicts A: an edge P→R means a request, not an assignment."
+      }
+    ],
+    "blocks": [
+      "rag-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Four processes share tape drives of a single type; each process may need at most 3 drives at its peak. The minimum number of tape drives that guarantees the system can never deadlock is ________.",
+    "answer": 9,
+    "solution": [
+      "Worst case: each process holds k−1 = 2 drives and still wants one more, so 4×2 = 8 are held.",
+      "Guarantee: m ≥ n(k−1)+1 = 4·2+1 = 9. With m = 8 the worst case leaves 0 free and deadlocks."
+    ],
+    "concept": "m ≥ n(k−1)+1 with n = 4, k = 3.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "n·k = 12 is enough for everyone at once but is not the minimum; the worst case only needs one free drive."
+      }
+    ],
+    "blocks": [
+      "minres-thm",
+      "minres-proof"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system has 7 identical resources and n processes, each of which may need at most 2 of them. The maximum value of n for which the system is guaranteed deadlock-free is ________.",
+    "answer": 6,
+    "solution": [
+      "Rearrangement: n ≤ (m−1)/(k−1) = 6/1 = 6.",
+      "Check: n = 6 holds at most 6 in the worst case, leaving 1 free — safe. n = 7 holds 7, leaving 0 — deadlock possible."
+    ],
+    "concept": "Max safe n = (m−1)/(k−1) with m = 7, k = 2.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "7/2 rounds to 3 — that answers a different question (drives per process, not process count)."
+      }
+    ],
+    "blocks": [
+      "minres-trick",
+      "minres-thm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Three processes have peak demands of 2, 2 and 3 units of a single resource type. The minimum number of resource units that guarantees no deadlock is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "4"
+      },
+      {
+        "l": "B",
+        "t": "5"
+      },
+      {
+        "l": "C",
+        "t": "6"
+      },
+      {
+        "l": "D",
+        "t": "7"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Peaks formula: m ≥ Σ(sᵢ−1)+1 = (2−1)+(2−1)+(3−1)+1 = 1+1+2+1 = 5.",
+      "With m = 4 the worst case holds 1+1+2 = 4, leaving 0 free — deadlock possible. With m = 5 one unit stays free and someone always finishes."
+    ],
+    "concept": "Guarantee with unequal peaks: m ≥ Σ(sᵢ−1)+1.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Σsᵢ = 7 counts full peaks; the worst case only needs each process one short of its peak."
+      }
+    ],
+    "blocks": [
+      "peaks-derivation",
+      "minres-thm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A resource type R has 3 instances. P1 holds 1 and requests 1 more; P2 holds 1 and requests 1 more; 1 instance is free. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The system is deadlocked because the graph has a cycle."
+      },
+      {
+        "l": "B",
+        "t": "The system is not deadlocked: P1 can be granted the free instance and finish."
+      },
+      {
+        "l": "C",
+        "t": "The system is deadlocked because both processes hold and wait."
+      },
+      {
+        "l": "D",
+        "t": "Deadlock is impossible because R has multiple instances."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The graph does contain the cycle P1→R→P2→R→P1, but with 1 instance free the reduction starts: grant P1, it finishes and releases 2, then P2 finishes.",
+      "So A and C are wrong (cycle alone does not decide with multiple instances), and D overstates: with the free instance taken (held 3, free 0) the same shape IS a deadlock."
+    ],
+    "concept": "Multi-instance: free counts decide, the cycle alone does not.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The classic trap: cycle present ⇒ deadlock is only valid for single-instance resources."
+      },
+      {
+        "answer": "D",
+        "why": "Multiple instances make deadlock harder, not impossible."
+      }
+    ],
+    "blocks": [
+      "reduction",
+      "trap-cycle",
+      "ex-multi-free"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about deadlock are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In a multi-instance system, a cycle in the resource-allocation graph implies deadlock."
+      },
+      {
+        "l": "B",
+        "t": "With only single-instance resources, a cycle in the graph is equivalent to deadlock."
+      },
+      {
+        "l": "C",
+        "t": "If a graph has no request edges at all, the system cannot be deadlocked."
+      },
+      {
+        "l": "D",
+        "t": "An unsafe state means deadlock will necessarily occur."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A is false: multi-instance cycles are necessary but not sufficient (a free instance can break them).",
+      "B is the single-instance rule — true in both directions.",
+      "C is true: no request edges means nobody waits for a process, so some process can always finish.",
+      "D is false: unsafe means deadlock is possible, not certain."
+    ],
+    "concept": "Necessary vs sufficient conditions; unsafe ≠ deadlocked.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A is exactly the false statement GATE 2022 tested."
+      }
+    ],
+    "blocks": [
+      "single-rule",
+      "trap-cycle",
+      "wfg-rule"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three processes share 5 instances of one resource type. Each process can request at most K instances (one at a time). The largest value of K that will always avoid deadlock is ________.",
+    "answer": 2,
+    "solution": [
+      "Need 3(K−1)+1 ≤ 5, so 3(K−1) ≤ 4, so K−1 ≤ 1 (integer), K ≤ 2.",
+      "Check K = 2: worst case holds 3, free 2 ≥ 1 — safe. K = 3: worst case would hold 6 > 5, i.e. with all 5 held everyone still wants more — deadlock possible."
+    ],
+    "concept": "Largest safe K = (m−1)//n + 1 with m = 5, n = 3.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "K = 1 is safe but not the largest; the question asks for the largest."
+      }
+    ],
+    "blocks": [
+      "minres-trick",
+      "ex-minres-k"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q10",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Thread T1 locks mutex A then mutex B; thread T2 locks B then A; both hold their first lock and wait for the second. Which outcome is possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only starvation"
+      },
+      {
+        "l": "B",
+        "t": "Deadlock"
+      },
+      {
+        "l": "C",
+        "t": "Neither deadlock nor starvation"
+      },
+      {
+        "l": "D",
+        "t": "Thrashing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "T1 holds A and wants B (held by T2); T2 holds B and wants A (held by T1). The wait chain T1→T2→T1 is a cycle.",
+      "All four Coffman conditions hold: the mutexes are exclusive, both hold-and-wait, mutexes are not preemptible, circular wait. Deadlock.",
+      "Starvation needs indefinite postponement while the system progresses — here the system stops for both threads. Thrashing is a memory phenomenon."
+    ],
+    "concept": "Opposite lock orders create circular wait; two threads and two mutexes suffice.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Starvation would need one thread to keep running while the other waits; here both block."
+      }
+    ],
+    "blocks": [
+      "coffman-thm",
+      "ex-code-ring",
+      "pyq-2000-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q11",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about starvation and deadlock are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Starvation requires a circular wait."
+      },
+      {
+        "l": "B",
+        "t": "Processes in a deadlock can never finish."
+      },
+      {
+        "l": "C",
+        "t": "Starvation can occur while the rest of the system keeps making progress."
+      },
+      {
+        "l": "D",
+        "t": "Deadlock requires all four Coffman conditions."
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is false: starvation is indefinite postponement with no circle needed.",
+      "B is true: in a deadlock every member waits on another member, so none can finish.",
+      "C is the definition of starvation — the system is alive, one process is never chosen.",
+      "D is the Coffman theorem."
+    ],
+    "concept": "Starvation vs deadlock: circle vs no circle; both can deny a process forever.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A confuses the two: starvation needs no circular wait."
+      }
+    ],
+    "blocks": [
+      "starve-def",
+      "coffman-thm",
+      "ex-starve"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-01-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system has k instances of resource R shared by 5 processes. Each process requires at most 2 instances, requests them one at a time, and can request the second only after acquiring the first. The minimum k for the system to be deadlock-free is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "5"
+      },
+      {
+        "l": "B",
+        "t": "6"
+      },
+      {
+        "l": "C",
+        "t": "7"
+      },
+      {
+        "l": "D",
+        "t": "10"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Worst case: all 5 processes hold 1 each (5 held) and each wants a second — the request order rule allows this.",
+      "Guarantee: k ≥ 5·(2−1)+1 = 6. With k = 5 the worst case leaves 0 free and deadlocks."
+    ],
+    "concept": "m ≥ n(k−1)+1 with n = 5, k = 2 (GATE 2026-1 Q25 pattern).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "k = 5 allows the all-hold-one-want-one state with nothing free — that is exactly a deadlock."
+      }
+    ],
+    "blocks": [
+      "minres-thm",
+      "ex-minres-basic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three processes A, B, C share two resource types X and Y with totals (7, 5). Allocation: A (2,1), B (1,0), C (0,2). Max: A (5,3), B (3,2), C (2,4). What is the Need row of process B?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(2, 2)"
+      },
+      {
+        "l": "B",
+        "t": "(2, 4)"
+      },
+      {
+        "l": "C",
+        "t": "(1, 2)"
+      },
+      {
+        "l": "D",
+        "t": "(3, 2)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Need = Max − Allocation, row by row. For B: Max (3,2) − Allocation (1,0) = (2,2).",
+      "(Available is (7,5) − (3,3) = (4,2), but it is not needed for this question.)"
+    ],
+    "concept": "Need = Max − Allocation is computed, never stored; Available = total − Σ Allocation.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is B's Max row, not Max − Allocation."
+      },
+      {
+        "answer": "D",
+        "why": "That subtracts Allocation from the totals, not from Max."
+      }
+    ],
+    "blocks": [
+      "four-tables",
+      "need-formula"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "One resource type R with 5 instances. Allocation: P1 2, P2 1, P3 1. Max: P1 4, P2 3, P3 2. Which process must run first in every safe sequence?",
+    "options": [
+      {
+        "l": "A",
+        "t": "P1"
+      },
+      {
+        "l": "B",
+        "t": "P2"
+      },
+      {
+        "l": "C",
+        "t": "P3"
+      },
+      {
+        "l": "D",
+        "t": "Any of them"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Available = 5 − 4 = 1. Needs: P1 2, P2 2, P3 1. With Work = 1 only P3's need fits, so P3 must go first.",
+      "After P3 releases 1, Work = 2 and either P1 or P2 can go next — but the first is forced to be P3."
+    ],
+    "concept": "The safety scan: at each pass only processes with Need ≤ Work can be picked; if only one fits, it is forced.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "P1 and P2 need 2 but only 1 is free, so they cannot go first."
+      }
+    ],
+    "blocks": [
+      "safety-algo",
+      "safe-state"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider the running example of the lesson: 5 processes P0–P4, resource types A, B, C with totals (10, 6, 8); Allocation P0 (1,0,2), P1 (2,1,0), P2 (2,2,0), P3 (1,1,1), P4 (0,1,2); Max P0 (5,2,4), P1 (4,3,2), P2 (3,4,2), P3 (4,2,3), P4 (2,4,5). How many distinct safe sequences does this state have? (Answer in integer.)",
+    "answer": 16,
+    "solution": [
+      "Available = (4,1,3). At the first pass only P3's Need (3,1,2) fits (every other process needs more B than the 1 free), so every safe sequence starts with P3.",
+      "After P3 releases (1,1,1), Work = (5,2,4) and the remaining processes can finish in any order in which each Need fits the growing Work: enumerating all orders of {P0, P1, P2, P4} that work gives 16 sequences (all start with P3)."
+    ],
+    "concept": "Counting safe sequences: the scan constrains the order; enumerate the valid orders of the rest.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "That counts all orders of the 4 remaining processes; some orders get stuck (e.g. P4 before P2 can fail on B), only 16 are valid."
+      },
+      {
+        "answer": 1,
+        "why": "Different pick orders give different valid safe sequences; the state has 16."
+      }
+    ],
+    "blocks": [
+      "safety-algo",
+      "safety-trick"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In the running example of the lesson (Available (4,1,3)), process P1 requests (1, 0, 1). What does the Banker's algorithm do?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Grant it, because (1,0,1) ≤ Available"
+      },
+      {
+        "l": "B",
+        "t": "Grant it, because the trial state after granting is safe"
+      },
+      {
+        "l": "C",
+        "t": "Refuse it, because P1's Need is (2,2,2) and the request exceeds it"
+      },
+      {
+        "l": "D",
+        "t": "Refuse it, because the trial state after granting is unsafe"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Check 1: (1,0,1) ≤ Need[P1] = (2,2,2) — ok. Check 2: (1,0,1) ≤ Available (4,1,3) — ok.",
+      "Pretend-grant: Available (3,1,2), Need[P1] (1,2,1). Safety: P3 (3,1,2) fits Work (3,1,2), then P0, P1, P2, P4 — the trial state is safe, so the request is granted."
+    ],
+    "concept": "A request is granted only if the pretend-granted trial state is safe — not merely because the resources are free.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Fitting in Available is necessary but not sufficient; the safety re-run must also pass."
+      },
+      {
+        "answer": "D",
+        "why": "The trial state is safe (sequence P3 → P0 → P1 → P2 → P4), so the request is granted, not refused."
+      }
+    ],
+    "blocks": [
+      "request-algo",
+      "trap-request-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In the running example of the lesson (Available (4,1,3)), process P4 requests (1, 0, 2). What does the Banker's algorithm do?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Grant it, because (1,0,2) ≤ Available and ≤ Need[P4]"
+      },
+      {
+        "l": "B",
+        "t": "Refuse it, because Request > Need[P4]"
+      },
+      {
+        "l": "C",
+        "t": "Refuse it and roll back, because the trial state after granting is unsafe"
+      },
+      {
+        "l": "D",
+        "t": "Make P4 wait without running the safety check, because Available B is only 1"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Check 1: (1,0,2) ≤ Need[P4] = (2,3,3) — ok. Check 2: (1,0,2) ≤ Available (4,1,3) — ok, so the kernel pretends to grant: Available (3,1,1), Need[P4] (1,3,1).",
+      "Safety on the trial state with Work (3,1,1): P3 needs (3,1,2) (C short), every other process needs more B than the 1 left — nobody fits, so the trial state is unsafe. The pretend step is rolled back and P4 waits."
+    ],
+    "concept": "Both cheap checks can pass and the request is still refused: the pretend-grant safety test decides.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Available is not the only gate; the trial state is unsafe (Work (3,1,1) fits nobody's Need)."
+      },
+      {
+        "answer": "D",
+        "why": "Available B = 1 ≥ 0 requested B, so check 2 passes; the refusal comes from the safety re-run, not from Available."
+      }
+    ],
+    "blocks": [
+      "request-algo",
+      "trap-request-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four processes, resource types A and B with totals (7, 6). Allocation: P0 (1,1), P1 (1,1), P2 (2,2), P3 (2,1). Max: P0 (2,2), P1 (3,2), P2 (6,4), P3 (6,3). Run the safety algorithm: how many processes can finish before the scan gets stuck? (Answer in integer.)",
+    "answer": 2,
+    "solution": [
+      "Available = (7,6) − (6,5) = (1,1). Needs: P0 (1,1), P1 (2,1), P2 (4,2), P3 (4,2). Only P0 fits Work (1,1).",
+      "P0 releases (1,1): Work (2,2). P1 (2,1) fits: Work (3,3). Now P2 and P3 need 4 of A but Work has 3 — stuck. So 2 processes finish."
+    ],
+    "concept": "The safety scan can partially succeed and then get stuck — the state is unsafe.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "P0's Need (1,1) does fit Work (1,1), so the first pass succeeds."
+      },
+      {
+        "answer": 4,
+        "why": "P2 and P3 need (4,2) but Work only reaches (3,3); they never fit."
+      }
+    ],
+    "blocks": [
+      "safety-algo",
+      "trap-unsafe"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Four processes, resource types A, B, C with totals (4, 3, 3). Allocation: P0 (1,1,0), P1 (2,0,1), P2 (0,1,1), P3 (1,0,0). Max: P0 (3,1,1), P1 (3,2,1), P2 (3,2,2), P3 (1,1,1). Running the detection algorithm (requests = Needs), which set of processes is deadlocked?",
+    "options": [
+      {
+        "l": "A",
+        "t": "P0, P1, P2, P3"
+      },
+      {
+        "l": "B",
+        "t": "P0 and P1 only"
+      },
+      {
+        "l": "C",
+        "t": "P0, P1 and P2"
+      },
+      {
+        "l": "D",
+        "t": "None — the system is not deadlocked"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Available = (4,3,3) − (4,2,2) = (0,1,1). Needs: P0 (2,0,1), P1 (1,2,0), P2 (3,1,1), P3 (0,1,1). Only P3 fits Work (0,1,1).",
+      "P3 releases (1,0,0): Work (1,1,1). P0 needs 2 A, P1 needs 2 B, P2 needs 3 A — none fits. The unfinished set is {P0, P1, P2}: deadlocked."
+    ],
+    "concept": "Detection: repeatedly let any process whose current request fits Work finish; the unfinished remainder is the deadlocked set.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "P3's request (0,1,1) fits Work (0,1,1), so P3 is not deadlocked."
+      },
+      {
+        "answer": "D",
+        "why": "After P3 finishes, Work is only (1,1,1) and nobody else can run — a deadlock exists."
+      }
+    ],
+    "blocks": [
+      "detection-algo",
+      "detection-vs-safety"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Five processes share one resource type; each process may need at most 2 instances and can request or release only one instance at a time. What is the minimum number of instances that guarantees the system can never deadlock? (Answer in integer.)",
+    "answer": 6,
+    "solution": [
+      "Worst case: all 5 processes hold 1 instance each and ask for their second, with nothing free — that deadlocks iff all m instances are held, i.e. m = 5.",
+      "So the minimum safe total is Σ(sᵢ − 1) + 1 = 5×1 + 1 = 6."
+    ],
+    "concept": "Single-resource deadlock-freedom: m ≥ Σ(sᵢ − 1) + 1, equivalently Σ sᵢ < m + n.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "With 5 instances all five can hold one and all wait for a second that never comes — deadlock."
+      },
+      {
+        "answer": 10,
+        "why": "That would let every process hold its full maximum; the bound only needs one free unit beyond the worst hold."
+      }
+    ],
+    "blocks": [
+      "min-units"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "There are 7 tape drives; each of n processes may need up to 3 drives. What is the largest n for which the system is guaranteed deadlock-free?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "3"
+      },
+      {
+        "l": "C",
+        "t": "4"
+      },
+      {
+        "l": "D",
+        "t": "7"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Deadlock is possible iff n(k−1) ≥ m, i.e. 2n ≥ 7. Guaranteed deadlock-free iff 2n < 7, so n ≤ 3.",
+      "n_max = ⌊(m−1)/(k−1)⌋ = ⌊6/2⌋ = 3. With 3 processes at most 6 drives are held, one stays free; with 4, all 7 could be held (2+2+2+1) with everyone waiting."
+    ],
+    "concept": "Maximum guaranteed deadlock-free process count: n_max = ⌊(m−1)/(k−1)⌋.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "4 processes can hold 2 each = 8 > 7 — actually with 7 drives, 4 processes holding 2,2,2,1 all waiting is a deadlock, so 4 is not guaranteed."
+      }
+    ],
+    "blocks": [
+      "min-units"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about safe states, unsafe states and deadlock are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If a system is in a safe state, it can never reach a deadlock."
+      },
+      {
+        "l": "B",
+        "t": "If a system is in an unsafe state, it is deadlocked right now."
+      },
+      {
+        "l": "C",
+        "t": "If a system is deadlocked, its state is unsafe."
+      },
+      {
+        "l": "D",
+        "t": "A cycle in the wait-for graph implies deadlock whenever every resource type has multiple instances."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is true: a safe sequence lets every process finish in order, so no deadlock can occur.",
+      "B is false: unsafe means a deadlock is possible for some future request pattern, not that one exists now.",
+      "C is true: if processes are truly deadlocked, none can finish, so no safe sequence exists.",
+      "D is false: with multiple instances a wait-for cycle is necessary but not sufficient for deadlock."
+    ],
+    "concept": "Safe ⇒ never deadlocked; deadlocked ⇒ unsafe; unsafe ⇏ deadlocked; multi-instance wait-for cycle ⇏ deadlock.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B is the classic confusion: unsafe ≠ deadlocked (GATE 2022 tests exactly this)."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "D fails for multiple instances — the reduction, not the cycle, decides."
+      }
+    ],
+    "blocks": [
+      "safe-state",
+      "trap-unsafe",
+      "waitfor-cycle",
+      "unsafe-vs-deadlock-note"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four processes with peak demands s = (4, 3, 5, 2) share m identical units of one resource. What is the smallest m for which the sufficient condition Σ sᵢ < m + n guarantees deadlock freedom? (Answer in integer.)",
+    "answer": 11,
+    "solution": [
+      "Σ sᵢ = 4+3+5+2 = 14 and n = 4, so the condition is 14 < m + 4, i.e. m > 10.",
+      "The smallest integer m is 11. (For m = 10 the worst case holds exactly 10 = Σ(sᵢ−1) with nothing free, so deadlock is possible.)"
+    ],
+    "concept": "The sufficient condition Σ sᵢ < m + n solved for m: m ≥ Σ sᵢ − n + 1.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "14 < 10 + 4 is false (14 = 14); the condition needs strict inequality."
+      },
+      {
+        "answer": 14,
+        "why": "That ignores the +n term; the worst case holds Σ(sᵢ−1) = 10, not Σ sᵢ."
+      }
+    ],
+    "blocks": [
+      "min-units",
+      "sum-sufficient"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "All 9 units of one resource R are held. Processes p and q need nothing more and hold x_p = 4 and x_q = 3; the remaining processes' outstanding requests are y = (5, 6, 2). Which condition guarantees that the system is not approaching a deadlock?",
+    "options": [
+      {
+        "l": "A",
+        "t": "x_p + x_q < max y_k"
+      },
+      {
+        "l": "B",
+        "t": "x_p + x_q ≥ max y_k"
+      },
+      {
+        "l": "C",
+        "t": "min(x_p, x_q) > 1"
+      },
+      {
+        "l": "D",
+        "t": "x_p + x_q ≥ min y_k is false here"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "p and q can finish and release x_p + x_q = 7 units. With 7 free, even the largest remaining request (6) can be met, so every remaining process can finish one by one.",
+      "The guarantee is x_p + x_q ≥ max y_k: 7 ≥ 6. (Safety itself only needs 7 ≥ min y_k = 2, but the max-version is the sufficient guarantee among the options.)"
+    ],
+    "concept": "With all units held and p, q free to finish, the freed x_p + x_q must cover the remaining needs; ≥ max guarantees everyone.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "7 < 6 is false, and a freed amount below the largest need would not let the greediest process run first."
+      },
+      {
+        "answer": "C",
+        "why": "min(x_p, x_q) = 3 > 1 is true but irrelevant — it says nothing about covering the other requests."
+      }
+    ],
+    "blocks": [
+      "xpxq"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Three resource types X, Y, Z with 4 units each. Allocation: P0 (1,1,0), P1 (0,2,1), P2 (2,0,1). The request each process still needs to complete: P0 (0,1,2), P1 (1,0,1), P2 (1,1,0). Which process finishes LAST in every safe sequence?",
+    "options": [
+      {
+        "l": "A",
+        "t": "P0"
+      },
+      {
+        "l": "B",
+        "t": "P1"
+      },
+      {
+        "l": "C",
+        "t": "P2"
+      },
+      {
+        "l": "D",
+        "t": "The system is deadlocked"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Max = Allocation + request. Available = (4,4,4) − (3,3,2) = (1,1,2). Needs: P0 (0,1,2), P1 (1,0,1), P2 (1,1,0).",
+      "Work (1,1,2): P0 (0,1,2) fits → Work (2,2,2); P1 (1,0,1) fits → Work (2,4,3); P2 (1,1,0) fits → Work (4,4,4). The only order is P0 → P1 → P2, so P2 finishes last."
+    ],
+    "concept": "The safety scan gives the finish order; the last process in every safe sequence is the answer.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "A full safe sequence exists (P0 → P1 → P2), so the system is not deadlocked."
+      },
+      {
+        "answer": "A",
+        "why": "P0's need (0,1,2) fits the initial Work (1,1,2), so P0 goes first, not last."
+      }
+    ],
+    "blocks": [
+      "safety-algo",
+      "four-tables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-04-02-q14",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In the Banker's resource-request algorithm, when process P_i sends Request, which of the following are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If Request > Need[i], the kernel raises an error (the process exceeded its declared maximum)."
+      },
+      {
+        "l": "B",
+        "t": "If Request > Available, the request is granted anyway if the trial state is safe."
+      },
+      {
+        "l": "C",
+        "t": "If Request ≤ Need[i] and Request ≤ Available, the kernel pretends to grant and grants for real only if the trial state is safe."
+      },
+      {
+        "l": "D",
+        "t": "If the trial state is unsafe, the pretend-grant is rolled back and P_i waits."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is true: Request > Need is a programming error, rejected immediately — it is not a wait.",
+      "B is false: if Request > Available the instances do not exist; P_i waits and no trial is run.",
+      "C is true: both cheap checks passing leads to the pretend-grant plus safety test.",
+      "D is true: an unsafe trial state is rolled back and the process waits."
+    ],
+    "concept": "The three checks of the resource-request algorithm, in order: Need (error), Available (wait), safety of the trial state (grant or roll back).",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is false — Request > Available always waits, regardless of safety."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D is also true: the rollback-and-wait is exactly what happens when the trial state is unsafe."
+      }
+    ],
+    "blocks": [
+      "request-algo",
+      "trap-request-order"
+    ],
+    "source": "nexora"
+  }
 ]

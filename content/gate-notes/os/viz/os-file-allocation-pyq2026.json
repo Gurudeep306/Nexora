@@ -1,0 +1,597 @@
+{
+ "version": 1,
+ "title": "PYQ 2026-2: free-list blocks 16417",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "GATE 2026-2 Q43: 16 GB disk, 2 KB blocks, 32-bit block numbers, linked-list free space with a 4-byte next pointer per list block. Number of blocks required?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "disk",
+     "16 GB = 2^34 B"
+    ],
+    [
+     "block size",
+     "2 KB = 2^11 B"
+    ],
+    [
+     "block numbers",
+     "32-bit (4 B)"
+    ],
+    [
+     "list ptr",
+     "4 B"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 476,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2026-2 Q43: free space kept as a LINKED LIST of blocks. Disk = 16 GB, block = 2 KB, block numbers are 32-bit, and each list block uses a 4-byte pointer to the next list block. How many blocks hold the free block numbers? (NAT)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^34 bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Disk size in bytes: 16 GiB = 16 x 2^30 = 2^34 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^23 = 8388608 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The disk has 2^34 / 2^11 = 2^23 = 8,388,608 blocks, so that many block numbers must be stored.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2044 B for numbers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each list block dedicates 4 bytes to the next-pointer, leaving 2048 - 4 = 2044 bytes for numbers.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ],
+       [
+        "nums/block",
+        "2044 / 4",
+        "511"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "511 per list block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Numbers per list block: 2044 / 4 = 511 (a 32-bit number is 4 bytes).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ],
+       [
+        "nums/block",
+        "2044 / 4",
+        "511"
+       ],
+       [
+        "511x16416",
+        "product",
+        "8388576"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "511 x 16416 = 8388576"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "511 x 16,416 = 8,388,576 — that many numbers fit in 16,416 blocks, but 8,388,608 - 8,388,576 = 32 remain.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ],
+       [
+        "nums/block",
+        "2044 / 4",
+        "511"
+       ],
+       [
+        "511x16416",
+        "product",
+        "8388576"
+       ],
+       [
+        "remainder",
+        "diff",
+        "32"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "32 left over"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So one more block is needed: ceil(8,388,608 / 511) = 16,417. NAT answer: 16417.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ],
+       [
+        "nums/block",
+        "2044 / 4",
+        "511"
+       ],
+       [
+        "511x16416",
+        "product",
+        "8388576"
+       ],
+       [
+        "remainder",
+        "diff",
+        "32"
+       ],
+       [
+        "list blocks",
+        "16416 + 1",
+        "16417"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "16417 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 16417.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "disk bytes",
+        "16 x 2^30",
+        "2^34 B"
+       ],
+       [
+        "blocks",
+        "2^34/2^11",
+        "2^23=8388608"
+       ],
+       [
+        "bytes/nums",
+        "2048 - 4",
+        "2044 B"
+       ],
+       [
+        "nums/block",
+        "2044 / 4",
+        "511"
+       ],
+       [
+        "511x16416",
+        "product",
+        "8388576"
+       ],
+       [
+        "remainder",
+        "diff",
+        "32"
+       ],
+       [
+        "list blocks",
+        "16416 + 1",
+        "16417"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 16417"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 16417",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

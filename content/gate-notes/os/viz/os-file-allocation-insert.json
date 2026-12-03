@@ -1,0 +1,357 @@
+{
+ "version": 1,
+ "title": "Inserting a block in the middle of a file",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 263,
+  "below": 560
+ },
+ "intro": "Insert one block between the 5th and 6th of a 10-block file in a contiguous file system and in a linked one. Count the disk accesses each way needs.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "insert one block between the 5th and 6th of a 10-block file",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 68,
+   "text": "contiguous",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gc",
+   "type": "grid",
+   "x": 20,
+   "y": 90,
+   "rows": 1,
+   "cols": 12,
+   "cell": 50,
+   "values": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "·",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "·"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 26.6667
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 182.0,
+   "text": "linked (chain 1->2->…->10)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 158.66666666666669,
+    "size": 11
+   }
+  },
+  {
+   "id": "gl",
+   "type": "grid",
+   "x": 20,
+   "y": 200.0,
+   "rows": 1,
+   "cols": 12,
+   "cell": 50,
+   "values": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "·",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "·"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 176.66666666666669,
+    "cell": 26.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 284.0,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 237.33333333333334,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both file systems store a 10-block file; we insert one new block between the 5th and 6th. The FCBs are already in memory; free blocks exist at the end.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "insert between 5th and 6th block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CONTIGUOUS: the file is one run, so blocks 6..10 must each move one slot up to make room. That is 5 reads + 5 writes, then 1 write of the new block: 11 disk accesses.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "contiguous: 5 reads + 5 writes + 1 = 11"
+     }
+    },
+    {
+     "id": "gc",
+     "set": {
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        0,
+        8
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each shifted block is read and rewritten — the cost grows linearly with the distance from the insertion point to the end of the file.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cost grows with distance to the end"
+     }
+    },
+    {
+     "id": "gc",
+     "set": {
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        0,
+        8
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ]
+      ],
+      "values": [
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "new",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "·"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LINKED: no block moves. Read blocks 1..5 to reach the 5th (5 reads), rewrite the 5th's pointer (1 write), write the new block with its pointer (1 write): 7 accesses.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "linked: 5 reads + 2 writes = 7"
+     }
+    },
+    {
+     "id": "gl",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The new block in the linked case points to block 6, and block 5 now points to the new block — two pointer updates, no data movement.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "only the 5th block's pointer changes"
+     }
+    },
+    {
+     "id": "gl",
+     "set": {
+      "values": [
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "new",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So for this 10-block file: contiguous 11 accesses vs linked 7. GATE 2022 asks the same with 100 blocks inserted after the 50th: contiguous 101, linked 52, sum 153 (see the PYQ walkthrough).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "GATE 2022: 100 blocks -> 101 and 52, sum 153"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note the FCB is in memory in both cases, so reading it costs nothing; only data-block reads and writes count as disk accesses.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "FCB in memory: only data reads/writes count"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: contiguous insertion rewrites the tail of the file (2 x shifted + 1 accesses); linked insertion only rewrites one pointer (pos + 2 accesses) — independent of the file size beyond reaching the spot.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "contiguous 11 vs linked 7: no shifting in linked",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

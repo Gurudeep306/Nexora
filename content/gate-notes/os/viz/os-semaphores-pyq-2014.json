@@ -1,0 +1,580 @@
+{
+ "version": 1,
+ "title": "GATE 2014: consumer waits on n while holding s",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Producer: produce; wait(s); add; signal(s); signal(n). Consumer: wait(s); wait(n); remove; signal(s). Buffer empty at the start, so n = 0, s = 1. Let the consumer go first.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "s = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "s wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 180,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "n = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 180,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "n wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "produce()",
+    "wait(s)",
+    "addToBuffer()",
+    "signal(s)",
+    "signal(n)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "wait to consume",
+    "wait(s)",
+    "wait(n) <- blocks",
+    "removeFromBuffer()",
+    "signal(s)",
+    "consume()"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 286,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 312,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "cs",
+   "type": "box",
+   "x": 20,
+   "y": 336,
+   "w": 118,
+   "h": 34,
+   "label": "in buffer op: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes nop. Now s=1, n=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: nop"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes nop. Now s=1, n=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: nop"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes nop. Now s=1, n=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: nop"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes nop. Now s=1, n=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: nop"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(s) ok. Now s=0, n=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(s) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(n) -> blocks. Now s=0, n=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(n) -> blocks"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(s) -> blocks. Now s=-1 (waiting: P1), n=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "n = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(s) -> blocks"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Deadlock: the consumer holds s and blocks on n (n = 0); the producer then blocks on s forever. Option C. The fix is to take the locks in the opposite order in the consumer: wait(n) before wait(s). (GATE 2014-2-cs-31.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

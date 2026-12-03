@@ -103,7 +103,7 @@ assert min_resources(5, 2) == 6 and str(Q["cse-2026-1-cs-25"]["answer"]).strip()
 assert Q["it-2008-it-54"]["answer"] == "B"  # starvation possible, deadlock not (no hold-and-wait)
 
 # ── Practice answers ─────────────────────────────────────────────────────────
-P = {q["id"][-3:]: q for q in json.loads((CONTENT / "04-deadlock" / "practice.json").read_text())}
+P = {q["id"][-3:]: q for q in json.loads((CONTENT / "04-deadlock" / "practice.json").read_text()) if q["id"].startswith("nx-os-04-01-")}  # the chapter file holds every lesson's questions
 assert len(P) == 12
 assert P["q01"]["answer"] == "D"
 assert not RAG({"R1": 1, "R2": 1}, [("R1", "P1"), ("R2", "P2")], [("P1", "R2")]).deadlocked() and P["q02"]["answer"] == "C"

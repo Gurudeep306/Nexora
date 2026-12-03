@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "title": "Recovery from deadlock on the detection example",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Detection found P0, P1, P2 deadlocked (P3 finished). Recovery by termination aborts one or more victims and takes back their resources. The victim is chosen by cost: aborting P2 costs 1, P1 costs 2, P0 costs 4.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "Recovery: abort the cheapest victim, or roll one back",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 52,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 76,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "P0",
+     "value": 4,
+     "tone": "muted"
+    },
+    {
+     "label": "P1",
+     "value": 2,
+     "tone": "muted"
+    },
+    {
+     "label": "P2",
+     "value": 1,
+     "tone": "muted"
+    }
+   ],
+   "max": 5,
+   "unit": " cost",
+   "label": "abort cost of each deadlocked process",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 246,
+   "w": 190,
+   "h": 34,
+   "label": "Avail (0, 1, 1)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 170
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 296
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Recap of detection: P0, P1, P2 are deadlocked (P3 finished earlier and released (1,0,0)). The kernel must now recover.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "deadlocked: P0, P1, P2",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recovery by termination compares the abort cost of each victim: P0 costs 4, P1 costs 2, P2 costs 1.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "P0",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "P1",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "P2",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "victim costs: P0 4, P1 2, P2 1",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pick the cheapest victim: P2 (cost 1). Aborting P2 kills it and releases everything it held: (0,1,1).",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "P0",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "P1",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "P2",
+        "value": 1,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "victim = P2 (cheapest, cost 1)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Available becomes (0,1,1) + (0,1,1) = (0,2,2). Re-run detection: P3's request (0,1,1) fits — P3 finishes and releases (1,0,0), Work = (1,2,2).",
+   "patches": [
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (0, 2, 2)",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "after abort: P3 can finish (Work (1,2,2))",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's request (1,2,0) now fits Work (1,2,2): P1 finishes and releases (2,0,1), Work = (3,2,3).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 can finish (Work (3,2,3))",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's request (2,0,1) fits Work (3,2,3): P0 finishes. Everyone can run — the deadlock is cleared by one cheap abort.",
+   "patches": [
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (0, 2, 2)",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "after aborting P2: no deadlock remains",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rollback alternative: instead of killing a process, roll one back to a checkpoint. P1's checkpoint holds (1,0,1), so rolling P1 back releases (1,0,0): Available would become (1,1,1), which lets P3, then P0, then P1 finish. Rollback is gentler but needs checkpoints to exist.",
+   "patches": [
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (1, 1, 1)",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "rollback of P1 to its checkpoint also frees the system",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both recovery routes work: abort the cheapest victim (termination, cost 1 here) or roll a process back to a checkpoint (rollback). Preemption — snatching a resource from a lower-priority holder — is the third route; it can starve, so victims must sometimes be chosen by priority, not only cost.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "recovery: termination (abort), preemption (snatch), rollback (checkpoint)"
+     }
+    }
+   ]
+  }
+ ]
+}

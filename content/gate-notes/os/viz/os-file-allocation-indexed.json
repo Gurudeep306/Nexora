@@ -1,0 +1,316 @@
+{
+ "version": 1,
+ "title": "Indexed allocation: the pointer list in its own block",
+ "width": 640,
+ "height": 422,
+ "narrow": {
+  "width": 340,
+  "height": 352,
+  "below": 560
+ },
+ "intro": "Instead of scattering pointers, put all of a file's block pointers in one index block. Watch the reach grow from one level to two.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "indexed allocation: one index block holds all pointers",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "idx",
+   "type": "box",
+   "x": 210.0,
+   "y": 84,
+   "w": 220,
+   "h": 40,
+   "label": "index block (1 block)",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 60.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 210,
+   "rows": 2,
+   "cols": 8,
+   "cell": 75,
+   "values": [
+    [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5",
+     "b6",
+     "b7"
+    ],
+    [
+     "…",
+     "…",
+     "…"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 40
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 396.0,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 326.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "p0",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p1",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p2",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p3",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p4",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p5",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p6",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "p7",
+   "type": "arrow",
+   "from": "idx",
+   "to": "g",
+   "head": "end",
+   "tone": "muted"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Contiguous and linked both store the block list inside the data blocks or the FCB. Indexed allocation puts ALL the block pointers in ONE separate index block.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "FCB -> index block only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 1 KiB blocks and 4-byte addresses, one index block holds 256 pointers — so a single index block can address 256 data blocks = 256 KiB of file.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 index block = 256 pointers = 256 KiB"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The FCB now stores just the address of the index block. To read data block k: read the index block (1 access), take pointer k, read the data block (1 access) — 2 accesses, for ANY k.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "block k: index read + data read = 2 accesses, any k"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is direct access restored: no chain is followed, block k is reached in 2 disk accesses no matter how large the file is.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "direct access restored: no chain"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The maximum file size is: (number of index blocks) x (addresses per block) x (block size). GATE 2002: it depends on the block size, the NUMBER of index blocks, and the address size — all three.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "max size = #index blocks x apb x block size"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If one index block is not enough, use several (the FCB lists them), or a two-level index: an index block of pointers to index blocks. Two levels address apb^2 data blocks; the access cost becomes 3 reads.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "multi-level index: levels multiply the reach"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two levels here address 256^2 = 65536 blocks = 65536 KiB. Three levels: 16777216 blocks. Each extra level adds one disk access but multiplies the reach by 256.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2 levels: 65536 blocks; +1 access per level"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: indexed = all pointers in one (or a tree of) index block(s). 1+levels accesses per block; no external fragmentation; max size = index blocks x apb x block size.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "indexed: 1+levels accesses; max = idx blocks x apb x bs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

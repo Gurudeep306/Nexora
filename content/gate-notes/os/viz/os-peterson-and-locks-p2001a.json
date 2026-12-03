@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "title": "GATE 2001: the guard predicate",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "Which P makes Peterson's algorithm correct? Only 'flag[j] = true and turn = j'; the other three predicates fail, each verified by exhaustive enumeration.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag0 = true",
+    "turn = 1",
+    "while f1 & t=1",
+    "  critical",
+    "flag0 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag1 = true",
+    "turn = 0",
+    "while f0 & t=0",
+    "  critical",
+    "flag1 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_f0",
+   "type": "box",
+   "x": 16,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_f1",
+   "type": "box",
+   "x": 160,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 304,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 204,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "cse-2001-a-47",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 326,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2001: process i runs flag[i]=true; turn=j; while (P); CS. What must P be?",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "find P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A says P = flag[j] and turn == i — 'the other wants in and it is MY turn'. With turn == i the process would wait for itself: checked exhaustively, it deadlocks/stalls.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "A fails"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C/D use flag[i] — my own flag — which I just set, so the guard ignores the other process entirely: mutual exclusion breaks. Each variant was enumerated: A, C, D all fail.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "C, D fail"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: P = flag[j] and turn == j — 'the other wants in AND it is the other's turn'. P1 sets flag1 and turn = 0.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "B: flag[j] and turn==j"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 spins while flag0 and turn == 0 — both true.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's guard: flag1 and turn == 1 — turn is 0, so false: P0 passes and enters alone.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 enters"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 leaves and clears flag0; P1's guard then clears and P1 enters. Option B gives ME + progress + bounded waiting (all verified by exhaustive enumeration).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "B correct"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 enters. Key of GATE 2001-a-47: B — flag[j] = true and turn = j.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "answer B"
+     }
+    }
+   ]
+  }
+ ]
+}

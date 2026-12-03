@@ -3,6 +3,20 @@
 Recorded per `docs/gate/notes-pipeline/README.md` §1.5. `src/gate/questions.json`
 is never edited here; disagreements go through `src/gate/fixes` separately.
 
+## Chapter 4 (deadlock)
+
+- **cse-2006-cs-66** (stored key B, `needsReview: true`): with all $m$ units held and
+  exactly two processes $p, q$ whose remaining request is 0, the precise
+  necessary-and-sufficient condition for safety is $x_p + x_q \ge \min_k y_k$ (after
+  $p, q$ finish, some other process's need must fit). The stored key B,
+  $x_p + x_q \ge \max_k y_k$, is the stronger sufficient condition that guarantees
+  every remaining process can finish one by one; it is what the options intend by
+  "guarantee", but strictly it is not necessary (a state with
+  $x_p+x_q = 1$, $y = (1, 5)$ is safe while $1 < 5$). Re-derived in
+  `content/gate-notes/_checks/os/ch4_l02_bankers-algorithm.py`; the stored key B is
+  kept, the question's "necessary condition to guarantee" wording is imprecise.
+  Covered in lesson `bankers-algorithm` (derivation `xpxq`, example `ex-xpxq-necessary`).
+
 ## Chapter 5 (memory management)
 
 - **cse-1994-a-21** (stored key C, `needsReview: true`): option C is missing a word
@@ -69,3 +83,22 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   m ≤ 8 in `oslib_c4_01._self_test` and asserted in
   `content/gate-notes/_checks/os/ch4_l01_deadlock-conditions.py`. Key B is correct; only the wording
   "necessary condition" is loose (the condition is also sufficient for safety here).
+
+## Chapter 3 (synchronisation)
+
+- **cse-2001-b-67-a** (stored answer: "Yes, mutual exclusion is guaranteed"): our exhaustive
+  enumeration of all 3432 interleavings of S1–S7 and Q1–Q7 (in
+  `content/gate-notes/_checks/os/oslib_c3_02.py`, `res_me_violations`) finds interleavings where
+  both processes use R1 and R2 at once — e.g. S1, Q3, S2, Q4, S3, Q1, S4, Q2, S5, Q5 — because each
+  `while R busy` check and each `R := busy` set are separate statements. Mutual exclusion is NOT
+  guaranteed; the correct answer to part (a) is "No". Part (c) (Q1↔Q3, Q2↔Q4 exchanged) also violates
+  ME but cannot deadlock, matching the stored answer for (c). Re-derived in
+  `ch3_l02_peterson-and-locks.py`.
+
+- **cse-2015-3-cs-10** (stored key A): the stored question text renders the critical section INSIDE the
+  `while (varQ == true) { ... }` braces, under which option A ("prevents deadlock but fails mutual
+  exclusion") would follow. The official GATE 2015 paper has no braces — the CS follows the spin — and
+  the official key is B ("guarantees mutual exclusion but fails to prevent deadlock"). Our enumeration
+  of the paper's construct (lock-2 flags, `oslib_c3_02.py`) confirms: ME holds in every interleaving and
+  a both-spinning deadlock state is reachable. The stored key A is kept; the brace rendering is the
+  discrepancy. Re-derived in `ch3_l02_peterson-and-locks.py`.

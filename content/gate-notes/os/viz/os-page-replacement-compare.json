@@ -1,0 +1,391 @@
+{
+ "version": 1,
+ "title": "OPT vs LRU vs clock vs FIFO on one reference string",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "The running string 1 2 3 4 1 2 5 1 2 3 4 5 with 3 frames, run under four policies; the bar chart adds one policy per step.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "faults per policy · 3 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 46.1538,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "4",
+     "1",
+     "2",
+     "5",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 24.6154
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 130,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "OPT",
+     "value": 7,
+     "tone": "success"
+    }
+   ],
+   "max": 12,
+   "unit": " faults",
+   "label": "page faults per policy",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "setup: 12 references, 3 empty frames, four policies",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "setup: 12 references, 3 empty frames, four policies"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "OPT: 7 faults. It evicts the page needed furthest in the future — the theoretical minimum, but it must know the whole future string.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OPT 7 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LRU: 10 faults. It approximates OPT using only the past (evict the least recently used) — here it is worse because the string revisits pages in an order LRU misjudges.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LRU 10 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Clock: 9 faults. A cheap approximation of LRU with one bit per frame plus a hand — close to LRU, sometimes better, sometimes worse.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "clock",
+        "value": 9,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "clock 9 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FIFO: 9 faults. It ignores usage completely, so a heavily used early page (like page 1) can still be evicted — and it alone can show Belady's anomaly among these.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "clock",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "FIFO",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FIFO 9 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "rates: OPT 7 LRU 10 clock 9 FIFO 9 (of 12)",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "clock",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "FIFO",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rates: OPT 7 LRU 10 clock 9 FIFO 9 (of 12)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four ran the same 12 references with 3 frames. OPT is the lower bound; LRU and clock approximate it with O(1) work per reference; FIFO is simplest but can be arbitrarily bad.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "clock",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "FIFO",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OPT is the lower bound"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Faults on the running string, 3 frames — OPT 7, LRU 10, clock 9, FIFO 9. No policy beats OPT on any string.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "OPT",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "LRU",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "clock",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "FIFO",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OPT 7 · LRU 10 · clock 9 · FIFO 9 of 12",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

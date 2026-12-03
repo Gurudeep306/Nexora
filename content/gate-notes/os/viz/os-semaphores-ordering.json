@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "title": "Ordering: P2 must wait for P1's signal",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 340,
+  "height": 316,
+  "below": 560
+ },
+ "intro": "Semaphore s starts at 0. P1 prints 'A' then signals V(s). P2 starts with P(s): with s = 0 it blocks, so 'B' can only be printed after P1's V(s).",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "s = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "s wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "print 'A'",
+    "V(s)",
+    "print 'A'",
+    "V(s)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "P(s)",
+    "print 'B'",
+    "P(s)",
+    "print 'B'"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P2 executes P(s) -> blocks. Now s=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(s) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print 'A'. Now s=-1 (waiting: P2). Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print 'A'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(s) -> wakes P2. Now s=0. Output so far: A.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(s) -> wakes P2"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: A"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print 'B'. Now s=0. Output so far: AB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print 'B'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: AB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(s) -> blocks. Now s=-1 (waiting: P2). Output so far: AB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(s) -> blocks"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: AB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print 'A'. Now s=-1 (waiting: P2). Output so far: ABA.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print 'A'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: ABA"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(s) -> wakes P2. Now s=0. Output so far: ABA.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(s) -> wakes P2"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: ABA"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print 'B'. Now s=0. Output so far: ABAB.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "s = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print 'B'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: ABAB"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Output is always ABAB: each P(s) with s = 0 blocked P2 until P1 ran V(s). A semaphore initialised to 0 is the standard 'wait for an event' flag; initialised to 1 it is a lock.",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

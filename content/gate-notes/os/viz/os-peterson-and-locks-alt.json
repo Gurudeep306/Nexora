@@ -1,0 +1,592 @@
+{
+ "version": 1,
+ "title": "Strict alternation: progress fails",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "The turn variable alone: each process waits while it is not its turn. With turn = 0 and P0 not competing, P1 can never enter — the strict-alternation lock violates progress.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while turn!=0",
+    "  critical",
+    "turn = 1",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    1
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while turn!=1",
+    "  critical",
+    "turn = 0",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    1
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 16,
+   "y": 136,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 118,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_w",
+   "type": "box",
+   "x": 160,
+   "y": 136,
+   "w": 132,
+   "h": 44,
+   "label": "b_w",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 118,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 192,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 236,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 192,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 236,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 254,
+   "text": "turn = 0",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 294,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "turn = 0. P0 is in its remainder section — it does not want the CS right now. P1 arrives at its entry and wants in.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: not competing",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 wants in"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 checks its guard: while (turn != 1) — turn is 0, so P1 spins.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: not competing",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 re-checks its guard once more: turn is still 0. The guard only clears when turn becomes 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: not competing",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 re-checks: turn is still 0 — still spinning. Only P0's exit statement (turn = 1) could free it.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: not competing",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 spins forever: P0 is not competing and never runs its exit. Progress is violated — this is GATE 2016-2's construct (key: violates progress).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: not competing",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 stuck forever"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If P0 later wants in, it passes at once (turn == 0) and enters — mutual exclusion holds.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P0: competing",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 can enter"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 is in the CS. P1 still waits: after P0 exits it will set turn = 1, and only then can P1 go — strict alternation.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P1 waiting",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 exits and sets turn = 1 — now P1 may enter. The lock works, but only in strict alternation: ME holds, progress fails (option C of GATE 2016-2).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_w",
+     "set": {
+      "label": "P1 can go now",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "ME holds, progress fails"
+     }
+    }
+   ]
+  }
+ ]
+}

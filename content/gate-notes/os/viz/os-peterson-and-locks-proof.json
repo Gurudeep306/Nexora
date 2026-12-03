@@ -1,0 +1,798 @@
+{
+ "version": 1,
+ "title": "Why Peterson's algorithm guarantees mutual exclusion",
+ "width": 640,
+ "height": 408,
+ "narrow": {
+  "width": 340,
+  "height": 408,
+  "below": 560
+ },
+ "intro": "Assume, for contradiction, that both processes are inside the critical section at once. Each line derives one fact; lines 5–6 contradict each other. The claim is also machine-checked in oslib_c3_02.py by enumerating every reachable state of the algorithm.",
+ "elements": [
+  {
+   "id": "tag",
+   "type": "text",
+   "x": 320.0,
+   "y": 36,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 66,
+   "text": "1. Assume both P0 and P1 are in the CS at once.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 92,
+   "text": "2. Both passed their guard: flag[other] true,",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 118,
+   "text": "   turn was the OTHER process at each check.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 20,
+   "y": 144,
+   "text": "3. flag[i]=true is written BEFORE the guard;",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "x": 20,
+   "y": 170,
+   "text": "   turn=j is written AFTER flag[i]=true.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l5",
+   "type": "text",
+   "x": 20,
+   "y": 196,
+   "text": "4. Let P1 write turn LAST: turn stays 0.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l6",
+   "type": "text",
+   "x": 20,
+   "y": 222,
+   "text": "5. P0's guard ran after that: turn==0, so",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l7",
+   "type": "text",
+   "x": 20,
+   "y": 248,
+   "text": "   'flag1 and turn==1' was false: P0 passes.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l8",
+   "type": "text",
+   "x": 20,
+   "y": 274,
+   "text": "6. P1's guard ran after its OWN write: turn==0,",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l9",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "   so 'flag0 and turn==0' is TRUE: P1 spins.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l10",
+   "type": "text",
+   "x": 20,
+   "y": 326,
+   "text": "7. Both in the CS is impossible. Symmetric if",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "l11",
+   "type": "text",
+   "x": 20,
+   "y": 352,
+   "text": "   P0 wrote last. Machine-checked: all 50 states, none with both inside.",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "1. Assume both P0 and P1 are in the CS at once.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "assumption",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2. Both passed their guard: flag[other] true,",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "guards",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "   turn was the OTHER process at each check.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "guards",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3. flag[i]=true is written BEFORE the guard;",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "order of writes",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "   turn=j is written AFTER flag[i]=true.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "order of writes",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4. Let P1 write turn LAST: turn stays 0.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "last write",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5. P0's guard ran after that: turn==0, so",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "P0 passes",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "   'flag1 and turn==1' was false: P0 passes.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "P0 passes",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l7",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "6. P1's guard ran after its OWN write: turn==0,",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "P1 spins",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l8",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "   so 'flag0 and turn==0' is TRUE: P1 spins.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "contradiction",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l9",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l8",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7. Both in the CS is impossible. Symmetric if",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "proved",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l10",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l9",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "   P0 wrote last. Machine-checked: all 50 states, none with both inside.",
+   "patches": [
+    {
+     "id": "tag",
+     "set": {
+      "text": "proved",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l11",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l9",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l10",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1502 @@
+{
+ "version": 1,
+ "title": "GATE 2025-1: OPT with a 4-reference lookahead",
+ "width": 640,
+ "height": 248,
+ "narrow": {
+  "width": 340,
+  "height": 256,
+  "below": 560
+ },
+ "intro": "Reference string [1, 3, 2, 4, 2, 3, 1, 2, 4, 3, 1, 4], 3 empty frames. The modified optimal policy predicts only the next 4 references (including the current one) when choosing a victim.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 2025-1 · OPT-4 lookahead",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 46.1538,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "pg",
+     "1",
+     "3",
+     "2",
+     "4",
+     "2",
+     "3",
+     "1",
+     "2",
+     "4",
+     "3",
+     "1",
+     "4"
+    ],
+    [
+     "F/H",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 24.6154
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "OPT-4 · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 222,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 230,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 1: FAULT into a free frame.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/12: page 1 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 3: FAULT into a free frame.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/12: page 3 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 2: FAULT into a free frame.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/12: page 2 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 4: FAULT. The modified OPT 'knows' only the next 4 references [4, 2, 3, 1]; it evicts the resident page whose next use inside that window is latest (or absent) — evicts 2.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/12: page 4 FAULT evict 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 2: FAULT. The modified OPT 'knows' only the next 4 references [2, 3, 1, 2]; it evicts the resident page whose next use inside that window is latest (or absent) — evicts 4.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/12: page 2 FAULT evict 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 3: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/12: page 3 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 1: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/12: page 1 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 2: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/12: page 2 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 4: FAULT. The modified OPT 'knows' only the next 4 references [4, 3, 1, 4]; it evicts the resident page whose next use inside that window is latest (or absent) — evicts 2.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/12: page 4 FAULT evict 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 3: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/12: page 3 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 11 = page 1: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 5"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/12: page 1 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 12 = page 4: HIT.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "3",
+        "2",
+        "4",
+        "2",
+        "3",
+        "1",
+        "2",
+        "4",
+        "3",
+        "1",
+        "4"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "H"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        2,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 6"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/12: page 4 HIT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2025-1 (NAT): modified OPT with a 4-reference lookahead on [1, 3, 2, 4, 2, 3, 1, 2, 4, 3, 1, 4], 3 frames = 6 faults (answer 6). Full OPT would give 6.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "OPT-4 · 3 frames: 6 faults / 12 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OPT-4 6F/12",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

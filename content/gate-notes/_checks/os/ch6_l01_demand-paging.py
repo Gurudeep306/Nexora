@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[4]
 LESSON = ROOT / "content/gate-notes/os/06-virtual-memory/01-demand-paging.md"
 BANK = {q["id"]: q for q in json.loads((ROOT / "src/gate/questions.json").read_text())["questions"]}
 PRACTICE = {q["id"]: q for q in json.loads(
-    (ROOT / "content/gate-notes/os/06-virtual-memory/practice.json").read_text())}
+    (ROOT / "content/gate-notes/os/06-virtual-memory/practice.json").read_text()) if q["id"].startswith("nx-os-06-01-")}  # the chapter file holds every lesson's questions
 LESSON_TEXT = LESSON.read_text()
 
 

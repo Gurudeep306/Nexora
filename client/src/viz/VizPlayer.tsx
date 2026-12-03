@@ -52,10 +52,40 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   const last = frames.length - 1
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(false)
-  // Plays by itself once in view; holds while hovered or focused or off-screen;
-  // once the reader takes the controls, only the controls move it.
+  // Plays by itself whenever it comes into view (from the start again if it had
+  // finished) and pauses off-screen; holds while focused by keyboard. Hovering
+  // never holds it: the pointer usually rests over the figure as the page scrolls.
+  // Once the reader takes the controls, only the controls move it.
   const [hold, setHold] = useState(false)
   const [touched, setTouched] = useState(false)
+  // Full screen: the browser's own where it exists, else a cover over the page
+  // (iPhone Safari allows element full screen only for video).
+  const [expanded, setExpanded] = useState(false)
+  const [cover, setCover] = useState(false)
+  useEffect(() => {
+    const sync = () => setExpanded(document.fullscreenElement === figRef.current)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
+  useEffect(() => {
+    if (!cover) return
+    const onKey = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setCover(false)
+    document.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [cover])
+  const toggleFull = useCallback(() => {
+    const el = figRef.current
+    if (!el) return
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else if (cover) setCover(false)
+    else if (document.fullscreenEnabled && el.requestFullscreen) void el.requestFullscreen().catch(() => setCover(true))
+    else setCover(true)
+  }, [cover])
   const sketch = useSketcher(!cleanLines)
   const uid = useId()
   const frame = frames[isStatic ? last : i]!
@@ -100,10 +130,17 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   useEffect(() => {
     const el = figRef.current
     if (!el || isStatic || touched || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.45 })
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const inView = e.isIntersecting && e.intersectionRatio >= 0.35
+        if (inView) setI((n) => (n >= last ? 0 : n))
+        setPlaying(inView)
+      },
+      { threshold: [0, 0.35, 0.7] },
+    )
     io.observe(el)
     return () => io.disconnect()
-  }, [isStatic, touched])
+  }, [isStatic, touched, last])
   useEffect(() => {
     if (!running) return
     const t = window.setTimeout(() => setI((n) => Math.min(last, n + 1)), STEP_MS)
@@ -136,6 +173,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
     else if (e.key === 'Home') go(0)
     else if (e.key === 'End') go(last)
     else if (e.key === ' ' && target.tagName !== 'BUTTON') toggle()
+    else if (e.key === 'f' || e.key === 'F') toggleFull()
     else return
     e.preventDefault()
   }
@@ -143,14 +181,12 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   return (
     <figure
       ref={figRef}
-      className={cn('nxv', isStatic && 'nxv--static')}
+      className={cn('nxv', isStatic && 'nxv--static', (expanded || cover) && 'nxv--full', cover && 'nxv--cover')}
       data-layout={layout}
       aria-roledescription={isStatic ? undefined : 'step-by-step diagram'}
       aria-label={spec.title}
       onKeyDown={onKey}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="nxv-stage">
@@ -205,6 +241,18 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
               />
             )}
             <CleanToggle on={cleanLines} onChange={onCleanLines} />
+            <button
+              type="button"
+              className="nxv-key nxv-key--full"
+              onClick={toggleFull}
+              aria-pressed={expanded || cover}
+              aria-label={expanded || cover ? 'Leave full screen' : 'Full screen'}
+              title={expanded || cover ? 'Leave full screen (F or Esc)' : 'Full screen (F)'}
+            >
+              <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {expanded || cover ? <path d="M7 3v4H3M13 3v4h4M7 17v-4H3M13 17v-4h4" /> : <path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4" />}
+              </svg>
+            </button>
           </div>
         </div>
       )}

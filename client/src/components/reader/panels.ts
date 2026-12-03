@@ -3,8 +3,9 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react'
 /*
  * The reader's two side panels — the lesson list on the left and "On this
  * page" on the right — fold to slim strips. One setting for every reader on
- * the site (GATE notes, DSA lessons), remembered on this device. Keyboard:
- * [ folds the left panel, ] the right one.
+ * the site (GATE notes, DSA lessons), remembered on this device, with the
+ * reading width. Keyboard: [ folds the left panel, ] the right one, \ both
+ * (focus).
  */
 
 export interface ReaderPanels {
@@ -12,15 +13,26 @@ export interface ReaderPanels {
   left: boolean
   /** "On this page" is folded to a strip. */
   right: boolean
+  /** How much of the window the reading column takes. */
+  width: ReaderWidth
 }
 
+/** standard: a classic book measure; wide (default): most of the window; full: all of it. */
+export type ReaderWidth = 'standard' | 'wide' | 'full'
+export const READER_WIDTHS: { id: ReaderWidth; label: string }[] = [
+  { id: 'standard', label: 'Standard' },
+  { id: 'wide', label: 'Wide' },
+  { id: 'full', label: 'Full' },
+]
+const isWidth = (w: unknown): w is ReaderWidth => w === 'standard' || w === 'wide' || w === 'full'
+
 const KEY = 'nexora:reader:panels'
-const DEFAULTS: ReaderPanels = { left: false, right: false }
+const DEFAULTS: ReaderPanels = { left: false, right: false, width: 'wide' }
 
 function read(): ReaderPanels {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null') as Partial<ReaderPanels> | null
-    if (raw && typeof raw === 'object') return { left: raw.left === true, right: raw.right === true }
+    if (raw && typeof raw === 'object') return { left: raw.left === true, right: raw.right === true, width: isWidth(raw.width) ? raw.width : DEFAULTS.width }
     // Before this setting, the DSA reader remembered a folded rail here.
     return { ...DEFAULTS, left: localStorage.getItem('nexora:reader-rail') === 'mini' }
   } catch {
@@ -52,6 +64,12 @@ export function useReaderPanels() {
   )
   const toggleLeft = useCallback(() => set({ left: !state.left }), [])
   const toggleRight = useCallback(() => set({ right: !state.right }), [])
+  const setWidth = useCallback((width: ReaderWidth) => set({ width }), [])
+  /** Focus: fold both panels; again: open both. */
+  const toggleFocus = useCallback(() => {
+    const focused = state.left && state.right
+    set({ left: !focused, right: !focused })
+  }, [])
 
   // [ and ] fold the panels, unless you are typing.
   useEffect(() => {
@@ -65,13 +83,17 @@ export function useReaderPanels() {
       } else if (e.key === ']') {
         e.preventDefault()
         set({ right: !state.right })
+      } else if (e.key === '\\') {
+        e.preventDefault()
+        const focused = state.left && state.right
+        set({ left: !focused, right: !focused })
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  return { ...panels, toggleLeft, toggleRight, setPanels: set }
+  return { ...panels, toggleLeft, toggleRight, toggleFocus, setWidth, setPanels: set }
 }
 
 /** Reading pages (a lesson open in the reader) use the whole window. */

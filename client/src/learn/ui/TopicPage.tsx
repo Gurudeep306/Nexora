@@ -8,6 +8,7 @@ import { useAgentPageContext } from '@/context/AgentContext'
 import { isDone, mark, pageKey, useProgress } from '../progress'
 import { LessonBlock, ScrollyFigure } from './Blocks'
 import { useReaderPanels } from '@/components/reader/panels'
+import { ReaderTools } from '@/components/reader/ReaderTools'
 import { Outline } from '@/components/reader/Outline'
 import { EndOfLesson } from '@/components/reader/EndOfLesson'
 import { chapterNumber, courseOfTopic, isAiTopic, topicBase } from '../content/courses'
@@ -90,7 +91,7 @@ export default function TopicPage() {
   const pct = Math.round((read / topic.pages.length) * 100)
 
   return (
-    <div className={cn('nr-layout', mini && 'is-tree-hidden', panels.right && 'is-toc-hidden')} style={{ ['--nr-top' as string]: '5rem' }}>
+    <div className={cn('nr-layout', mini && 'is-tree-hidden', panels.right && 'is-toc-hidden')} data-width={panels.width} style={{ ['--nr-top' as string]: '5rem' }}>
       <motion.div className="learn-readbar fixed inset-x-0 top-0 z-[60] h-[3px] origin-left" style={{ scaleX: readBar }} aria-hidden="true" />
 
       {/* Left: the topic's pages (or, collapsed, a dot per page) */}
@@ -228,6 +229,9 @@ export default function TopicPage() {
                   {practiceCount} coding problem{practiceCount === 1 ? '' : 's'}
                 </span>
               )}
+              <span className="nr-meta-actions">
+                <ReaderTools />
+              </span>
             </div>
           </header>
 

@@ -1,0 +1,702 @@
+{
+ "version": 1,
+ "title": "GATE 2001 b67: check-then-set on two resources",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Each process checks a resource is free, then sets it busy — but the check and the set are separate statements. Interleave them and both processes use both resources.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "S1 while R1 busy",
+    "S2 R1=busy",
+    "S3 while R2 busy",
+    "S4 R2=busy",
+    "S5 use both",
+    "S6/S7 free"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "Q3 while R1 busy",
+    "Q4 R1=busy",
+    "Q1 while R2 busy",
+    "Q2 R2=busy",
+    "Q5 use both",
+    "Q6/Q7 free"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_r1",
+   "type": "box",
+   "x": 16,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_r1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_r2",
+   "type": "box",
+   "x": 160,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_r2",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "cse-2001-b-67",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 326,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1's S1: is R1 busy? No — pass.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 checks R1 busy? -> free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Q3: is R1 busy? Still no — pass. Both now believe R1 is free for them.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 checks R1 busy? -> free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's S2: R1 := busy.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 sets R1 busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Q4: R1 := busy (again).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 sets R1 busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's S3: is R2 busy? No — pass.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 checks R2 busy? -> free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Q1: is R2 busy? Still no — pass.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = free",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 checks R2 busy? -> free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's S4: R2 := busy.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 sets R2 busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Q2: R2 := busy (again).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 sets R2 busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's S5: uses R1 and R2 — inside the 'critical section'.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 uses R1 and R2 (in the critical section)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Q5: uses R1 and R2 too — MUTUAL EXCLUSION VIOLATED. The check-then-set is two statements, not one atomic step. (The bank's stored answer for (a) says 'guaranteed' — wrong; see _errata/os.md.)",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_r1",
+     "set": {
+      "label": "R1 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r2",
+     "set": {
+      "label": "R2 = busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 uses R1 and R2 (in the critical section)"
+     }
+    }
+   ]
+  }
+ ]
+}

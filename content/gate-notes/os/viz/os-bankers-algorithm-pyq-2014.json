@@ -1,0 +1,996 @@
+{
+ "version": 1,
+ "title": "GATE 2014-1: REQ1 and REQ2 — only one may be permitted",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 644,
+  "below": 560
+ },
+ "intro": "Allocation and Max are given; Available is (3,2,2) and the state is safe. REQ1: P0 asks (0,0,2). REQ2: P1 asks (2,0,0). Test each with the request algorithm.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "GATE 2014-1: REQ1 and REQ2 — only one may be permitted",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Avail (3, 2, 2)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 146
+   }
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 190,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Work (3, 2, 2)",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 172,
+    "w": 146
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 216,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 470,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 90,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "X",
+     "Y",
+     "Z"
+    ],
+    [
+     "P0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "P1",
+     "3",
+     "2",
+     "0"
+    ],
+    [
+     "P2",
+     "2",
+     "1",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_max",
+   "type": "text",
+   "x": 224.66666666666666,
+   "y": 90,
+   "text": "Max",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 218
+   }
+  },
+  {
+   "id": "t_max",
+   "type": "table",
+   "x": 224.66666666666666,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "X",
+     "Y",
+     "Z"
+    ],
+    [
+     "P0",
+     "8",
+     "4",
+     "3"
+    ],
+    [
+     "P1",
+     "6",
+     "2",
+     "0"
+    ],
+    [
+     "P2",
+     "3",
+     "3",
+     "3"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 224,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 429.3333333333333,
+   "y": 90,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 346
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 429.3333333333333,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "X",
+     "Y",
+     "Z"
+    ],
+    [
+     "P0",
+     "8",
+     "4",
+     "2"
+    ],
+    [
+     "P1",
+     "3",
+     "0",
+     "0"
+    ],
+    [
+     "P2",
+     "1",
+     "2",
+     "2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 352,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "seq",
+   "type": "queue",
+   "x": 20,
+   "y": 250,
+   "cell": 56,
+   "items": [],
+   "cap": 3,
+   "label": "safe sequence",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 504,
+    "cell": 48
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 338,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 586
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Need: P0 (8,4,2), P1 (3,0,0), P2 (1,2,2). Base state is safe: P1 (3,0,0) ≤ (3,2,2), then P2, then P0.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "base state safe: P1→P2→P0",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "REQ1: P0 requests (0,0,2). ≤ Need (8,4,2), yes; ≤ Available (3,2,2), yes. Pretend-grant: Available (3,2,0), Need[P0] (8,4,0). Safety: P1 (3,0,0) fits → Work (6,4,0); but then P2 needs 2 of Z and P0 needs 8 of X — with Work (6,4,0) neither fits.",
+   "patches": [
+    {
+     "id": "t_alloc",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "0",
+        "0",
+        "3"
+       ],
+       [
+        "P1",
+        "3",
+        "2",
+        "0"
+       ],
+       [
+        "P2",
+        "2",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "8",
+        "4",
+        "0"
+       ],
+       [
+        "P1",
+        "3",
+        "0",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (3, 2, 0)",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (3, 2, 0)",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "REQ1 trial: Work (3,2,0)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 0: with Work = (3, 2, 0), the processes whose Need fits are P1. Not yet: P0, P2.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (3, 2, 0) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's Need (3, 0, 0) ≤ Work (3, 2, 0), so P1 can run to completion and release its allocation (3, 2, 0). Work becomes (6, 4, 0).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (6, 4, 0)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 picked, releases (3, 2, 0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 cannot run: its Need (8, 4, 0) does not fit in Work (6, 4, 0) (some resource is exhausted).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 blocked: needs (8, 4, 0) > Work (6, 4, 0)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 cannot run: its Need (1, 2, 2) does not fit in Work (6, 4, 0) (some resource is exhausted).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 blocked: needs (1, 2, 2) > Work (6, 4, 0)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No unfinished process has Need ≤ Work (6, 4, 0). The scan fails, so no safe sequence exists: the state is UNSAFE.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "UNSAFE: no process can run",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "REQ1 leaves the system UNSAFE (after P1, nobody can run) → REQ1 is refused.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "REQ1 denied (trial unsafe)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "REQ2: P1 requests (2,0,0). ≤ Need (3,0,0), yes; ≤ Available (3,2,2), yes. Pretend-grant: Available (1,2,2), Need[P1] (1,0,0). Safety: P2 (1,2,2) fits → Work (3,3,3); P1 (1,0,0) fits → Work (8,5,3); P0 (8,4,2) fits — safe!",
+   "patches": [
+    {
+     "id": "t_alloc",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "P1",
+        "5",
+        "2",
+        "0"
+       ],
+       [
+        "P2",
+        "2",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "8",
+        "4",
+        "2"
+       ],
+       [
+        "P1",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (1, 2, 2)",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (1, 2, 2)",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "REQ2 trial: Work (1,2,2)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 0: with Work = (1, 2, 2), the processes whose Need fits are P1, P2. Not yet: P0.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (1, 2, 2) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's Need (1, 0, 0) ≤ Work (1, 2, 2), so P1 can run to completion and release its allocation (5, 2, 0). Work becomes (6, 4, 2).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (6, 4, 2)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 picked, releases (5, 2, 0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 1: with Work = (6, 4, 2), the processes whose Need fits are P2. Not yet: P0.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (6, 4, 2) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Need (1, 2, 2) ≤ Work (6, 4, 2), so P2 can run to completion and release its allocation (2, 1, 1). Work becomes (8, 5, 3).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (8, 5, 3)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 picked, releases (2, 1, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 2: with Work = (8, 5, 3), the processes whose Need fits are P0.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (8, 5, 3) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's Need (8, 4, 2) ≤ Work (8, 5, 3), so P0 can run to completion and release its allocation (0, 0, 1). Work becomes (8, 5, 4).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (8, 5, 4)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P0"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 picked, releases (0, 0, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process can now finish in the order P1 → P2 → P0. Work has grown to (8, 5, 4) (all resources), so the state is SAFE: this is a safe sequence.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "SAFE: P1 → P2 → P0",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P0"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "REQ2 leaves the state SAFE (P2 → P1 → P0) → REQ2 is granted. Only REQ2 may be permitted: option B. The difference between the two requests is not their size but whether a safe sequence survives.",
+   "patches": [
+    {
+     "id": "t_alloc",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "P1",
+        "3",
+        "2",
+        "0"
+       ],
+       [
+        "P2",
+        "2",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t_need",
+     "set": {
+      "rows": [
+       [
+        "Proc",
+        "X",
+        "Y",
+        "Z"
+       ],
+       [
+        "P0",
+        "8",
+        "4",
+        "2"
+       ],
+       [
+        "P1",
+        "3",
+        "0",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "2",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "avail",
+     "set": {
+      "label": "Avail (3, 2, 2)",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (3, 2, 2)",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Only REQ2 permitted (option B)",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "title": "Bit vector vs linked list vs grouping vs counting",
+ "width": 640,
+ "height": 366,
+ "narrow": {
+  "width": 340,
+  "height": 366,
+  "below": 560
+ },
+ "intro": "Same disk (1000 blocks, 100 free, 16-bit addresses): compare the space each free-space structure needs, in bits.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "four ways to track free space: bits used",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "c",
+   "type": "chart",
+   "x": 20,
+   "y": 90,
+   "w": 600,
+   "h": 200,
+   "bars": [
+    {
+     "label": "bit vector",
+     "value": 1000
+    },
+    {
+     "label": "free list",
+     "value": 1600,
+     "tone": "danger"
+    },
+    {
+     "label": "grouping",
+     "value": 64,
+     "tone": "info"
+    },
+    {
+     "label": "counting",
+     "value": 640,
+     "tone": "info"
+    }
+   ],
+   "max": 1600,
+   "unit": " bits",
+   "label": "disk: 1000 blocks, 100 free, 16-bit addresses",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Sample disk: 1000 blocks, addresses need D = 16 bits, F = 100 blocks free in 20 runs. Four classic structures, compared by the space they need.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "B=1000, D=16, F=100, runs=20"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "BIT VECTOR: one bit per block — 1000 bits (125 bytes), no matter how many blocks are free. Allocate/free are O(1) in memory; finding a run of k free blocks is a scan.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bit vector: 1000 bits fixed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LINKED LIST of free blocks: one address per free block — F x D = 100 x 16 = 1600 bits. Here it is BIGGER than the bit vector, but when almost all blocks are free (F close to B) it wins.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "free list: 1600 bits > 1000: loses here"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GROUPING: one block stores up to 99 free block numbers plus a pointer to the next group block; the first block of a group also stores its count. Needs about ceil(100/99) = 2 group blocks = 64 bits here.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "grouping: 2 blocks = 64 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "COUNTING: each run of free blocks is stored as (first address, run length) — 20 runs x 2 addresses x 16 bits = 640 bits. Wins when free space is in long runs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "counting: 20 runs -> 640 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1998's condition: the free list beats the bit vector exactly when F x D < B (here 1600 < 1000 is false — the bit vector wins on this disk).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "free list wins iff F*D < B: 1600 < 1000? no"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The reverse case: on a nearly empty disk (F close to B), F x D approaches B x D which is far MORE than B bits — so there the free list would lose badly; the bit vector's fixed cost is its strength.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "nearly empty disk: list costs ~B*D bits, much worse"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: bit vector is fixed-size and fast; the list/grouping/counting trade pointer space for the free count — pick by how full the disk is and how fragmented free space is.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "choose by fullness and fragmentation of free space",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

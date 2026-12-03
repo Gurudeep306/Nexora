@@ -1,0 +1,537 @@
+{
+ "version": 1,
+ "title": "Contiguous allocation: one run per file",
+ "width": 640,
+ "height": 262,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "A disk of 20 blocks. Watch files A-E take contiguous runs under first-fit placement, then watch deletion split the free space and create external fragmentation.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "a disk of 20 blocks, first-fit placement",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 76,
+   "rows": 2,
+   "cols": 10,
+   "cell": 60,
+   "values": [
+    [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    [
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 32
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 236.0,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 180.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "All 20 blocks are free. The file system keeps a list of free runs; a new file is placed in the FIRST run that is large enough.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "File A needs 4 blocks: first fit places it at blocks 0-3. The directory entry stores the start block 0 and the length 4.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "File B needs 6 blocks: the first run big enough is 4-19, so B goes to 4-9.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        0,
+        8
+       ],
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "File C needs 5 blocks: placed at 10-14. File D needs 2: placed at 15-16.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+       ],
+       [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "File E needs 3 blocks and fits exactly into 17-19. The disk is now full.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+       ],
+       [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D",
+        "E",
+        "E",
+        "E"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        7
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "E"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now delete B and D: 8 blocks are free (8), but they sit in two runs — 4-9 (6 blocks) and 15-16 (2 blocks). The largest run is 6.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "·",
+        "·",
+        "E",
+        "E",
+        "E"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A new file needing 7 blocks CANNOT be placed, even though 8 blocks are free: no single run of 7 exists. The 2 free blocks outside the largest run are external fragmentation (2 blocks wasted).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "A",
+        "A",
+        "A",
+        "A",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "·",
+        "·",
+        "E",
+        "E",
+        "E"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "e"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reading any block of A is ONE disk access: the FCB holds the start block, so block k of the file is at disk block start + k — no list is followed.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: contiguous = one run per file, start+length in the FCB. Fast (1 access per block), supports direct access, but suffers external fragmentation: here 2 of 8 free blocks are unusable for a 7-block file.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "contiguous: fast, but 2 blocks fragmented",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

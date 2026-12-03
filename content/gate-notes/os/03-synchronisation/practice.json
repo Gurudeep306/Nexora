@@ -1,548 +1,1591 @@
 [
- {
-  "id": "nx-os-03-01-q01",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "Two processes run concurrently on one CPU. A race condition exists when:",
-  "options": [
-   {
-    "l": "A",
-    "t": "Both processes use more than one CPU each"
-   },
-   {
-    "l": "B",
-    "t": "The final result depends on the interleaving (relative speed) of the processes"
-   },
-   {
-    "l": "C",
-    "t": "One process waits for I/O while the other computes"
-   },
-   {
-    "l": "D",
-    "t": "The program uses more memory than is available"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "On one CPU, concurrent processes are interleaved by the scheduler; if different interleavings give different results, the result depends on the speeds of the processes — that is a race condition.",
-   "Options A, C and D describe other situations (multiprocessing, I/O overlap, memory pressure), none of which is a race."
-  ],
-  "concept": "Definition of a race condition.",
-  "common_wrong": [
-   {
-    "answer": "C",
-    "why": "I/O overlap is normal concurrency, not a race; a race needs conflicting accesses to shared data."
-   }
-  ],
-  "blocks": [
-   "race-def",
-   "shared-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q02",
-  "type": "MSQ",
-  "marks": 1,
-  "text": "A variable x is shared by processes P and Q. Which of the following pairs of accesses can produce a race condition on x?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Both P and Q only read x"
-   },
-   {
-    "l": "B",
-    "t": "P reads x while Q writes x"
-   },
-   {
-    "l": "C",
-    "t": "P writes x while Q writes x"
-   },
-   {
-    "l": "D",
-    "t": "P reads x while Q reads its own local variable"
-   }
-  ],
-  "answer": [
-   "B",
-   "C"
-  ],
-  "solution": [
-   "Reads alone never conflict: two concurrent reads give the same value.",
-   "A read racing with a write (B) can observe the old or the new value, and two racing writes (C) can lose an update — both are race conditions.",
-   "D involves only one access to x, so there is no conflict."
-  ],
-  "concept": "A race needs conflicting accesses (at least one write) to the same variable.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "B",
-     "C"
+  {
+    "id": "nx-os-03-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes run concurrently on one CPU. A race condition exists when:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both processes use more than one CPU each"
+      },
+      {
+        "l": "B",
+        "t": "The final result depends on the interleaving (relative speed) of the processes"
+      },
+      {
+        "l": "C",
+        "t": "One process waits for I/O while the other computes"
+      },
+      {
+        "l": "D",
+        "t": "The program uses more memory than is available"
+      }
     ],
-    "why": "Two pure reads cannot race — they always see the same value."
-   }
-  ],
-  "blocks": [
-   "shared-def",
-   "race-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q03",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "A critical section of a process is best described as:",
-  "options": [
-   {
-    "l": "A",
-    "t": "A segment of code that must run within a fixed time limit"
-   },
-   {
-    "l": "B",
-    "t": "A segment of code that must be enclosed in semaphore P and V operations"
-   },
-   {
-    "l": "C",
-    "t": "A segment of code where shared resources are accessed"
-   },
-   {
-    "l": "D",
-    "t": "A segment of code that only the kernel may execute"
-   }
-  ],
-  "answer": "C",
-  "solution": [
-   "A critical section is the code that accesses a shared resource; semaphores are one possible protection, not part of the definition.",
-   "This is GATE 1996's question; the key is C."
-  ],
-  "concept": "Definition of a critical section.",
-  "common_wrong": [
-   {
     "answer": "B",
-    "why": "P/V are one solution to protect the critical section; the definition itself does not mention them."
-   }
-  ],
-  "blocks": [
-   "cs-def",
-   "structure-viz"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q04",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "Two processes use strict alternation with a shared variable turn (P0: while(turn==1); CS; turn=1;  P1: while(turn==0); CS; turn=0;). Which requirement of the critical-section problem does this violate?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Mutual exclusion"
-   },
-   {
-    "l": "B",
-    "t": "Progress"
-   },
-   {
-    "l": "C",
-    "t": "Bounded waiting"
-   },
-   {
-    "l": "D",
-    "t": "None — it is a correct solution"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "Mutual exclusion holds (only the process whose turn it is can enter) and bounded waiting holds (a waiter is overtaken at most once).",
-   "Progress fails: if P0 wants to enter twice in a row while P1 stays in its remainder, turn points at P1 and P0 waits forever even though nobody is inside."
-  ],
-  "concept": "Strict alternation violates progress (GATE 2016-2).",
-  "common_wrong": [
-   {
-    "answer": "D",
-    "why": "Mutual exclusion alone is not enough; the turn handover depends on a process that may be in its remainder."
-   }
-  ],
-  "blocks": [
-   "alternation",
-   "req-progress",
-   "trick-checklist"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q05",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Two processes use flag variables w0, w1 (both false) with set-then-check entry: w[i] = true; while (w[j]); CS; w[i] = false. Which statements are TRUE?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Mutual exclusion is ensured"
-   },
-   {
-    "l": "B",
-    "t": "Progress is ensured"
-   },
-   {
-    "l": "C",
-    "t": "A deadlock is possible when both want to enter at the same time"
-   },
-   {
-    "l": "D",
-    "t": "Bounded waiting is violated"
-   }
-  ],
-  "answer": [
-   "A",
-   "C"
-  ],
-  "solution": [
-   "A process can be inside only when the other's flag is false, so both can never be inside: mutual exclusion holds (verified by exhaustive state-space exploration).",
-   "If both set their flags before either checks, each sees the other's flag true and both spin forever: a deadlock — progress fails.",
-   "With two processes a waiter is overtaken at most once, so bounded waiting is not the failure here."
-  ],
-  "concept": "Set-then-check flags: ME holds, progress fails (GATE 2007).",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "B",
-     "C"
+    "solution": [
+      "On one CPU, concurrent processes are interleaved by the scheduler; if different interleavings give different results, the result depends on the speeds of the processes — that is a race condition.",
+      "Options A, C and D describe other situations (multiprocessing, I/O overlap, memory pressure), none of which is a race."
     ],
-    "why": "The deadlock IS a progress failure, so progress is not ensured."
-   }
-  ],
-  "blocks": [
-   "flag-stc",
-   "req-me",
-   "req-progress",
-   "flagorder-viz"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q06",
-  "type": "NAT",
-  "marks": 2,
-  "text": "counter = 0. Processes P and Q each run the three statements r = counter; r = r + 1; counter = r. Of the C(6,3) = 20 possible interleavings, how many end with counter = 2 (no update lost)?",
-  "answer": [
-   2,
-   2
-  ],
-  "solution": [
-   "Enumerate all 20 interleavings of the six statements (code in the lesson's check).",
-   "counter = 2 only when one process's three statements all run before the other's first load: orders P P P Q Q Q and Q Q Q P P P.",
-   "The other 18 interleavings end at counter = 1."
-  ],
-  "concept": "Counting interleavings that avoid the lost update.",
-  "common_wrong": [
-   {
-    "answer": 4,
-    "why": "4 would be right if each process had 2 statements; with 3 each, only the two fully-separated orders survive."
-   }
-  ],
-  "blocks": [
-   "trick-enum",
-   "lost-gate-note",
-   "race-viz"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q07",
-  "type": "NAT",
-  "marks": 2,
-  "text": "B is a shared variable initialised to 3. P1 runs C = B - 1; B = 2*C and P2 runs D = 2*B; B = D - 1, each statement atomic. The number of distinct values B can take after both finish is ______ (GATE 2015 pattern with different numbers).",
-  "answer": [
-   4,
-   4
-  ],
-  "solution": [
-   "There are C(4,2) = 6 interleavings of the two 2-statement processes; enumerate them all by code.",
-   "The distinct final values are {4, 5, 7, 8}.",
-   "Count = 4."
-  ],
-  "concept": "Enumerating interleavings of two 2-statement processes on one variable.",
-  "common_wrong": [
-   {
-    "answer": 6,
-    "why": "6 is the number of interleavings, not the number of distinct final values."
-   }
-  ],
-  "blocks": [
-   "trick-enum",
-   "race-def",
-   "interleaving-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q08",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Two processes call get_exclusive_access() { if (flag == FALSE) { flag = TRUE; critical_region(); flag = FALSE; } } with one shared boolean flag, initially FALSE. Consider: (i) both processes can be in critical_region() at the same time; (ii) the scheme can deadlock. Which holds?",
-  "options": [
-   {
-    "l": "A",
-    "t": "(i) false, (ii) true"
-   },
-   {
-    "l": "B",
-    "t": "Both false"
-   },
-   {
-    "l": "C",
-    "t": "(i) true, (ii) false"
-   },
-   {
-    "l": "D",
-    "t": "Both true"
-   }
-  ],
-  "answer": "C",
-  "solution": [
-   "The if-test and the assignment are separate instructions: both processes can pass the test while flag is still FALSE, then both set it TRUE and both enter — (i) is true.",
-   "Nothing ever blocks forever here, so no deadlock — (ii) is false.",
-   "This is IT 2007's question with the same key, C."
-  ],
-  "concept": "Check-then-set is not atomic: mutual exclusion fails, no deadlock.",
-  "common_wrong": [
-   {
-    "answer": "D",
-    "why": "Both entering does not block anyone; there is no deadlock in this scheme."
-   }
-  ],
-  "blocks": [
-   "checkset-viz",
-   "trap-atomicity",
-   "req-me"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q09",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "P1 uses while (S1 == S2); CS; S1 = S2; and P2 uses while (S1 != S2); CS; S2 = not(S1);, with S1, S2 initialised randomly. Which properties are achieved?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Mutual exclusion but not progress"
-   },
-   {
-    "l": "B",
-    "t": "Progress but not mutual exclusion"
-   },
-   {
-    "l": "C",
-    "t": "Neither mutual exclusion nor progress"
-   },
-   {
-    "l": "D",
-    "t": "Both mutual exclusion and progress"
-   }
-  ],
-  "answer": "A",
-  "solution": [
-   "The entry conditions S1==S2 and S1!=S2 are exact opposites, so both processes can never pass at once: mutual exclusion holds for all four initial assignments (verified exhaustively).",
-   "When S1 == S2 and only P1 wants in, P1 blocks forever because P2, in its remainder, never changes the variables: progress fails.",
-   "This is GATE 2010's question; key A."
-  ],
-  "concept": "Complementary entry conditions give ME; remainder-blocking breaks progress.",
-  "common_wrong": [
-   {
-    "answer": "D",
-    "why": "Progress is not guaranteed — it depends on the random initial values."
-   }
-  ],
-  "blocks": [
-   "s1s2-viz",
-   "req-me",
-   "req-progress"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q10",
-  "type": "NAT",
-  "marks": 2,
-  "text": "X = 10 is shared. P runs X = X + 5 and Q runs X = X * 2, each as load/modify/store (three atomic statements). How many distinct final values of X are possible?",
-  "answer": [
-   4,
-   4
-  ],
-  "solution": [
-   "Enumerate all C(6,3) = 20 interleavings; the final X is the last store: (last storer's load) + 5 or * 2.",
-   "Loads can see 10 or 15 (after P's store) or 20 (after Q's store): finals are 15, 20, 25, 30.",
-   "Distinct count = 4."
-  ],
-  "concept": "Last-store-wins over enumerated interleavings.",
-  "common_wrong": [
-   {
-    "answer": 20,
-    "why": "20 is the number of interleavings; many orders give the same final value."
-   }
-  ],
-  "blocks": [
-   "trick-laststore",
-   "trick-enum",
-   "race-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q11",
-  "type": "NAT",
-  "marks": 2,
-  "text": "D = 50 is shared. Three processes each do one read-modify-write on D: P1 does D = D + 10, P2 does D = D - 20, P3 does D = D + 30 (load/add/store each). If X and Y are the minimum and maximum possible final values of D, then Y - X = ______ (GATE 2019 pattern with different numbers).",
-  "answer": [
-   60,
-   60
-  ],
-  "solution": [
-   "Final D = (value the last storer loaded) + its delta. The smallest possible load is 50, giving min 50 - 20 = 30.",
-   "The largest load before the last store is 50 + 30 = 80 (after P3's store), and the largest delta on it is +10, giving max 80 + 10 = 90.",
-   "Verified by enumerating all 1680 interleavings: min 30, max 90, so Y - X = 60."
-  ],
-  "concept": "Extremes of racing read-modify-writes via last-store-wins.",
-  "common_wrong": [
-   {
-    "answer": 50,
-    "why": "50 = 80 - 30 mixes up the max load with the min final; the min final is 30 and the max is 90."
-   }
-  ],
-  "blocks": [
-   "trick-laststore",
-   "trick-enum",
-   "race-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q12",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which of the following statements about the three critical-section requirements are TRUE?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Bounded waiting says a waiting process may be overtaken at most n - 1 times (n processes)"
-   },
-   {
-    "l": "B",
-    "t": "Mutual exclusion by itself implies progress"
-   },
-   {
-    "l": "C",
-    "t": "Progress by itself implies bounded waiting"
-   },
-   {
-    "l": "D",
-    "t": "Strict alternation with two processes satisfies bounded waiting"
-   }
-  ],
-  "answer": [
-   "A",
-   "D"
-  ],
-  "solution": [
-   "A is the definition: the bound is n - 1.",
-   "B is false: set-then-check flags ensure mutual exclusion but can deadlock (progress fails). C is false: progress without a bound still allows starvation.",
-   "D is true: with two processes the turn hands over, so a waiter is overtaken at most once = n - 1."
-  ],
-  "concept": "The three requirements are independent; the bound is n - 1.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "B",
-     "C",
-     "D"
+    "concept": "Definition of a race condition.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "I/O overlap is normal concurrency, not a race; a race needs conflicting accesses to shared data."
+      }
     ],
-    "why": "The requirements do not imply each other; only A and D are true."
-   }
-  ],
-  "blocks": [
-   "req-bw",
-   "bwait-detail",
-   "req-me",
-   "req-progress",
-   "alternation"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q13",
-  "type": "NAT",
-  "marks": 2,
-  "text": "Shared variables x = 2 and y = 2. Thread T1 runs x = x + 1; y = y + 1 and thread T2 runs x = 2 * x; y = 2 * y, each statement atomic. The number of distinct (x, y) pairs possible after both threads finish is ______ (GATE 2024 pattern with different numbers).",
-  "answer": [
-   4,
-   4
-  ],
-  "solution": [
-   "x and y are independent. For x: if T2's doubling runs before T1's store, 2*2 = 4 then +1 gives 5; if after, 2*3 = 6. So x in {5, 6}; same for y.",
-   "Enumerating all 6 interleavings gives exactly {(5,5), (5,6), (6,5), (6,6)}.",
-   "Distinct pairs = 4."
-  ],
-  "concept": "Enumerating interleavings across two independent variables.",
-  "common_wrong": [
-   {
+    "blocks": [
+      "race-def",
+      "shared-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A variable x is shared by processes P and Q. Which of the following pairs of accesses can produce a race condition on x?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both P and Q only read x"
+      },
+      {
+        "l": "B",
+        "t": "P reads x while Q writes x"
+      },
+      {
+        "l": "C",
+        "t": "P writes x while Q writes x"
+      },
+      {
+        "l": "D",
+        "t": "P reads x while Q reads its own local variable"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Reads alone never conflict: two concurrent reads give the same value.",
+      "A read racing with a write (B) can observe the old or the new value, and two racing writes (C) can lose an update — both are race conditions.",
+      "D involves only one access to x, so there is no conflict."
+    ],
+    "concept": "A race needs conflicting accesses (at least one write) to the same variable.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Two pure reads cannot race — they always see the same value."
+      }
+    ],
+    "blocks": [
+      "shared-def",
+      "race-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A critical section of a process is best described as:",
+    "options": [
+      {
+        "l": "A",
+        "t": "A segment of code that must run within a fixed time limit"
+      },
+      {
+        "l": "B",
+        "t": "A segment of code that must be enclosed in semaphore P and V operations"
+      },
+      {
+        "l": "C",
+        "t": "A segment of code where shared resources are accessed"
+      },
+      {
+        "l": "D",
+        "t": "A segment of code that only the kernel may execute"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A critical section is the code that accesses a shared resource; semaphores are one possible protection, not part of the definition.",
+      "This is GATE 1996's question; the key is C."
+    ],
+    "concept": "Definition of a critical section.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "P/V are one solution to protect the critical section; the definition itself does not mention them."
+      }
+    ],
+    "blocks": [
+      "cs-def",
+      "structure-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes use strict alternation with a shared variable turn (P0: while(turn==1); CS; turn=1;  P1: while(turn==0); CS; turn=0;). Which requirement of the critical-section problem does this violate?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "Progress"
+      },
+      {
+        "l": "C",
+        "t": "Bounded waiting"
+      },
+      {
+        "l": "D",
+        "t": "None — it is a correct solution"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Mutual exclusion holds (only the process whose turn it is can enter) and bounded waiting holds (a waiter is overtaken at most once).",
+      "Progress fails: if P0 wants to enter twice in a row while P1 stays in its remainder, turn points at P1 and P0 waits forever even though nobody is inside."
+    ],
+    "concept": "Strict alternation violates progress (GATE 2016-2).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Mutual exclusion alone is not enough; the turn handover depends on a process that may be in its remainder."
+      }
+    ],
+    "blocks": [
+      "alternation",
+      "req-progress",
+      "trick-checklist"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two processes use flag variables w0, w1 (both false) with set-then-check entry: w[i] = true; while (w[j]); CS; w[i] = false. Which statements are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion is ensured"
+      },
+      {
+        "l": "B",
+        "t": "Progress is ensured"
+      },
+      {
+        "l": "C",
+        "t": "A deadlock is possible when both want to enter at the same time"
+      },
+      {
+        "l": "D",
+        "t": "Bounded waiting is violated"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A process can be inside only when the other's flag is false, so both can never be inside: mutual exclusion holds (verified by exhaustive state-space exploration).",
+      "If both set their flags before either checks, each sees the other's flag true and both spin forever: a deadlock — progress fails.",
+      "With two processes a waiter is overtaken at most once, so bounded waiting is not the failure here."
+    ],
+    "concept": "Set-then-check flags: ME holds, progress fails (GATE 2007).",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The deadlock IS a progress failure, so progress is not ensured."
+      }
+    ],
+    "blocks": [
+      "flag-stc",
+      "req-me",
+      "req-progress",
+      "flagorder-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "counter = 0. Processes P and Q each run the three statements r = counter; r = r + 1; counter = r. Of the C(6,3) = 20 possible interleavings, how many end with counter = 2 (no update lost)?",
+    "answer": [
+      2,
+      2
+    ],
+    "solution": [
+      "Enumerate all 20 interleavings of the six statements (code in the lesson's check).",
+      "counter = 2 only when one process's three statements all run before the other's first load: orders P P P Q Q Q and Q Q Q P P P.",
+      "The other 18 interleavings end at counter = 1."
+    ],
+    "concept": "Counting interleavings that avoid the lost update.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "4 would be right if each process had 2 statements; with 3 each, only the two fully-separated orders survive."
+      }
+    ],
+    "blocks": [
+      "trick-enum",
+      "lost-gate-note",
+      "race-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "B is a shared variable initialised to 3. P1 runs C = B - 1; B = 2*C and P2 runs D = 2*B; B = D - 1, each statement atomic. The number of distinct values B can take after both finish is ______ (GATE 2015 pattern with different numbers).",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "There are C(4,2) = 6 interleavings of the two 2-statement processes; enumerate them all by code.",
+      "The distinct final values are {4, 5, 7, 8}.",
+      "Count = 4."
+    ],
+    "concept": "Enumerating interleavings of two 2-statement processes on one variable.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "6 is the number of interleavings, not the number of distinct final values."
+      }
+    ],
+    "blocks": [
+      "trick-enum",
+      "race-def",
+      "interleaving-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q08",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Two processes call get_exclusive_access() { if (flag == FALSE) { flag = TRUE; critical_region(); flag = FALSE; } } with one shared boolean flag, initially FALSE. Consider: (i) both processes can be in critical_region() at the same time; (ii) the scheme can deadlock. Which holds?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(i) false, (ii) true"
+      },
+      {
+        "l": "B",
+        "t": "Both false"
+      },
+      {
+        "l": "C",
+        "t": "(i) true, (ii) false"
+      },
+      {
+        "l": "D",
+        "t": "Both true"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The if-test and the assignment are separate instructions: both processes can pass the test while flag is still FALSE, then both set it TRUE and both enter — (i) is true.",
+      "Nothing ever blocks forever here, so no deadlock — (ii) is false.",
+      "This is IT 2007's question with the same key, C."
+    ],
+    "concept": "Check-then-set is not atomic: mutual exclusion fails, no deadlock.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Both entering does not block anyone; there is no deadlock in this scheme."
+      }
+    ],
+    "blocks": [
+      "checkset-viz",
+      "trap-atomicity",
+      "req-me"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q09",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "P1 uses while (S1 == S2); CS; S1 = S2; and P2 uses while (S1 != S2); CS; S2 = not(S1);, with S1, S2 initialised randomly. Which properties are achieved?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion but not progress"
+      },
+      {
+        "l": "B",
+        "t": "Progress but not mutual exclusion"
+      },
+      {
+        "l": "C",
+        "t": "Neither mutual exclusion nor progress"
+      },
+      {
+        "l": "D",
+        "t": "Both mutual exclusion and progress"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The entry conditions S1==S2 and S1!=S2 are exact opposites, so both processes can never pass at once: mutual exclusion holds for all four initial assignments (verified exhaustively).",
+      "When S1 == S2 and only P1 wants in, P1 blocks forever because P2, in its remainder, never changes the variables: progress fails.",
+      "This is GATE 2010's question; key A."
+    ],
+    "concept": "Complementary entry conditions give ME; remainder-blocking breaks progress.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Progress is not guaranteed — it depends on the random initial values."
+      }
+    ],
+    "blocks": [
+      "s1s2-viz",
+      "req-me",
+      "req-progress"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "X = 10 is shared. P runs X = X + 5 and Q runs X = X * 2, each as load/modify/store (three atomic statements). How many distinct final values of X are possible?",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Enumerate all C(6,3) = 20 interleavings; the final X is the last store: (last storer's load) + 5 or * 2.",
+      "Loads can see 10 or 15 (after P's store) or 20 (after Q's store): finals are 15, 20, 25, 30.",
+      "Distinct count = 4."
+    ],
+    "concept": "Last-store-wins over enumerated interleavings.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "20 is the number of interleavings; many orders give the same final value."
+      }
+    ],
+    "blocks": [
+      "trick-laststore",
+      "trick-enum",
+      "race-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "D = 50 is shared. Three processes each do one read-modify-write on D: P1 does D = D + 10, P2 does D = D - 20, P3 does D = D + 30 (load/add/store each). If X and Y are the minimum and maximum possible final values of D, then Y - X = ______ (GATE 2019 pattern with different numbers).",
+    "answer": [
+      60,
+      60
+    ],
+    "solution": [
+      "Final D = (value the last storer loaded) + its delta. The smallest possible load is 50, giving min 50 - 20 = 30.",
+      "The largest load before the last store is 50 + 30 = 80 (after P3's store), and the largest delta on it is +10, giving max 80 + 10 = 90.",
+      "Verified by enumerating all 1680 interleavings: min 30, max 90, so Y - X = 60."
+    ],
+    "concept": "Extremes of racing read-modify-writes via last-store-wins.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "50 = 80 - 30 mixes up the max load with the min final; the min final is 30 and the max is 90."
+      }
+    ],
+    "blocks": [
+      "trick-laststore",
+      "trick-enum",
+      "race-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q12",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about the three critical-section requirements are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Bounded waiting says a waiting process may be overtaken at most n - 1 times (n processes)"
+      },
+      {
+        "l": "B",
+        "t": "Mutual exclusion by itself implies progress"
+      },
+      {
+        "l": "C",
+        "t": "Progress by itself implies bounded waiting"
+      },
+      {
+        "l": "D",
+        "t": "Strict alternation with two processes satisfies bounded waiting"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is the definition: the bound is n - 1.",
+      "B is false: set-then-check flags ensure mutual exclusion but can deadlock (progress fails). C is false: progress without a bound still allows starvation.",
+      "D is true: with two processes the turn hands over, so a waiter is overtaken at most once = n - 1."
+    ],
+    "concept": "The three requirements are independent; the bound is n - 1.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The requirements do not imply each other; only A and D are true."
+      }
+    ],
+    "blocks": [
+      "req-bw",
+      "bwait-detail",
+      "req-me",
+      "req-progress",
+      "alternation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Shared variables x = 2 and y = 2. Thread T1 runs x = x + 1; y = y + 1 and thread T2 runs x = 2 * x; y = 2 * y, each statement atomic. The number of distinct (x, y) pairs possible after both threads finish is ______ (GATE 2024 pattern with different numbers).",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "x and y are independent. For x: if T2's doubling runs before T1's store, 2*2 = 4 then +1 gives 5; if after, 2*3 = 6. So x in {5, 6}; same for y.",
+      "Enumerating all 6 interleavings gives exactly {(5,5), (5,6), (6,5), (6,6)}.",
+      "Distinct pairs = 4."
+    ],
+    "concept": "Enumerating interleavings across two independent variables.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 counts the values of one variable only; the pair has 2 x 2 = 4 combinations."
+      }
+    ],
+    "blocks": [
+      "trick-enum",
+      "interleaving-def",
+      "race-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-01-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Process P runs load r, counter; add r, r, 1; store counter, r — and so does Q. If instead the whole three-instruction sequence were executed as one atomic instruction, which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Some interleavings can still lose an update"
+      },
+      {
+        "l": "B",
+        "t": "No interleaving can lose an update; every run ends at counter = 2"
+      },
+      {
+        "l": "C",
+        "t": "Updates are lost more often than before"
+      },
+      {
+        "l": "D",
+        "t": "The result still depends on the interleaving"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "An atomic read-modify-write has no window between read and write, so the second process always reads the first's result.",
+      "Enumerating the (two) orders both give counter = 2 — verified in the lesson's check.",
+      "This is why hardware test-and-set style instructions solve the critical-section problem."
+    ],
+    "concept": "Atomicity of the read-modify-write removes the race.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With an atomic instruction the final value no longer depends on the order."
+      }
+    ],
+    "blocks": [
+      "atomic-viz",
+      "trap-atomicity",
+      "race-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes use strict alternation with a shared variable turn (process i spins while turn != i, then enters the CS and sets turn to the other). Which requirement of the critical-section problem does this construct violate?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "Progress"
+      },
+      {
+        "l": "C",
+        "t": "Bounded waiting"
+      },
+      {
+        "l": "D",
+        "t": "None of them"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Mutual exclusion holds: a process enters only when turn equals its own index, and turn has one value.",
+      "Progress fails: if the other process is not competing and never runs its exit statement, turn never changes and the waiting process spins forever although the CS is free.",
+      "Verified exhaustively in oslib_c3_02.py: with only P1 competing and turn = 0, P1 reaches a stuck state."
+    ],
+    "concept": "Strict alternation guarantees ME but violates progress.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "ME is not the problem: turn's single value prevents double entry."
+      }
+    ],
+    "blocks": [
+      "lock1-alt",
+      "cs-requirements"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes use the flag-only construct: Pi sets flag[i] = true, then spins while flag[j] is true, then enters the CS and clears flag[i]. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It does not ensure mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "It does not ensure progress, but ensures mutual exclusion"
+      },
+      {
+        "l": "C",
+        "t": "It ensures both mutual exclusion and progress"
+      },
+      {
+        "l": "D",
+        "t": "It can deadlock but does not ensure mutual exclusion"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ME holds: to enter, a process must see the other's flag false; if both flags are set before either check, both spin (deadlock) rather than both entering.",
+      "Progress fails: the interleaving flag0=true, flag1=true leaves both spinning forever.",
+      "Verified exhaustively: no reachable state has both in the CS; a both-spinning state is reachable."
+    ],
+    "concept": "Flags-only lock: ME yes, deadlock possible.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The flags do prevent double entry; what they cannot prevent is both waiting."
+      }
+    ],
+    "blocks": [
+      "lock2-flags",
+      "lock2-me"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In Peterson's algorithm, both processes run the entry section and the LAST write to the shared variable turn was by process Pi (turn = j). Which process may enter the critical section next?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Pi, because it wrote turn last"
+      },
+      {
+        "l": "B",
+        "t": "Pj (the other process), because turn == j now"
+      },
+      {
+        "l": "C",
+        "t": "Either, randomly"
+      },
+      {
+        "l": "D",
+        "t": "Neither, both deadlock"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The guard of Pj is flag[i] && turn == i; since turn == j, Pj's guard is false, so Pj may enter.",
+      "The guard of Pi is flag[j] && turn == j, which is true while flag[j] is set, so Pi spins.",
+      "The last writer of turn yields — that is the whole mechanism; verified in oslib_c3_02.py."
+    ],
+    "concept": "Last write to turn decides the loser in Peterson's algorithm.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Writing turn last means you gave the turn away, not took it."
+      }
+    ],
+    "blocks": [
+      "peterson-code",
+      "peterson-trick"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Consider the TAS spinlock: int lock = 0; enter_CS(){ while (TAS(&lock)) { } } leave_CS(){ lock = 0; }. Which statements are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It guarantees mutual exclusion"
+      },
+      {
+        "l": "B",
+        "t": "It is deadlock-free"
+      },
+      {
+        "l": "C",
+        "t": "It is starvation-free"
+      },
+      {
+        "l": "D",
+        "t": "Processes enter the CS in FIFO order"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "ME: only the unique caller whose TAS observed lock == 0 enters.",
+      "Deadlock-free: the holder always reaches leave_CS, freeing the lock.",
+      "Starvation-free is false and FIFO is false: nothing orders the spinners; a spinner can lose the race repeatedly."
+    ],
+    "concept": "TAS spinlock: ME yes, deadlock-free yes, starvation-free no, FIFO no.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Starvation is possible: no queue orders the spinners."
+      }
+    ],
+    "blocks": [
+      "tas-spinlock",
+      "tas-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A processor's TEST-AND-SET is NOT atomic: it compiles to A1: y = *x; A2: *x = 1; A3: return y. Initially x = 0. Two processes each execute A1, A2, A3 once. How many of them receive y = 0 (and therefore believe the lock was free)?",
     "answer": 2,
-    "why": "2 counts the values of one variable only; the pair has 2 x 2 = 4 combinations."
-   }
-  ],
-  "blocks": [
-   "trick-enum",
-   "interleaving-def",
-   "race-def"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-03-01-q14",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Process P runs load r, counter; add r, r, 1; store counter, r — and so does Q. If instead the whole three-instruction sequence were executed as one atomic instruction, which statement is TRUE?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Some interleavings can still lose an update"
-   },
-   {
-    "l": "B",
-    "t": "No interleaving can lose an update; every run ends at counter = 2"
-   },
-   {
-    "l": "C",
-    "t": "Updates are lost more often than before"
-   },
-   {
-    "l": "D",
-    "t": "The result still depends on the interleaving"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "An atomic read-modify-write has no window between read and write, so the second process always reads the first's result.",
-   "Enumerating the (two) orders both give counter = 2 — verified in the lesson's check.",
-   "This is why hardware test-and-set style instructions solve the critical-section problem."
-  ],
-  "concept": "Atomicity of the read-modify-write removes the race.",
-  "common_wrong": [
-   {
-    "answer": "D",
-    "why": "With an atomic instruction the final value no longer depends on the order."
-   }
-  ],
-  "blocks": [
-   "atomic-viz",
-   "trap-atomicity",
-   "race-def"
-  ],
-  "source": "nexora"
- }
+    "solution": [
+      "Interleaving P1.A1, P2.A1, P1.A2, P1.A3, P2.A2, P2.A3: both A1 reads see x = 0, so both get y = 0.",
+      "Both then skip the spin loop and enter the CS — mutual exclusion is broken.",
+      "An atomic TAS makes read+write indivisible, so exactly one caller can observe 0."
+    ],
+    "concept": "Atomicity of TAS is what guarantees mutual exclusion.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only if the instruction were atomic would exactly one read see 0; here the two A1 reads both happen before any A2 write."
+      }
+    ],
+    "blocks": [
+      "trap-tas-nonatomic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A lock is implemented as: while (!CAS(&lock, 0, 1)) { } to enter, and lock = 0 to leave, where CAS atomically compares and swaps. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It does not guarantee mutual exclusion because CAS only compares"
+      },
+      {
+        "l": "B",
+        "t": "It guarantees mutual exclusion but, like the TAS lock, is not starvation-free"
+      },
+      {
+        "l": "C",
+        "t": "It guarantees mutual exclusion, starvation-freedom and FIFO order"
+      },
+      {
+        "l": "D",
+        "t": "The exit code must also use CAS"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "CAS(lock, 0, 1) succeeds for exactly one caller while lock == 0 (the swap is atomic), so ME holds.",
+      "The exit lock = 0 is a plain store — sufficient, since only the holder writes it.",
+      "Like TAS, no queue orders waiting callers, so starvation is possible and entry is not FIFO."
+    ],
+    "concept": "CAS lock has the same guarantees as the TAS lock.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "CAS orders nothing; FIFO needs the ticket lock."
+      }
+    ],
+    "blocks": [
+      "cas-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes the swap lock: key = 1; SWAP(key, lock); while (key != 0) { key = 1; SWAP(key, lock); }. The shared lock currently equals 1. After the FIRST SWAP(key, lock), what is the value of key?",
+    "answer": 1,
+    "solution": [
+      "SWAP exchanges the two values: key receives the old lock value (1) and lock receives 1.",
+      "key != 0, so the process keeps spinning; it would enter only when SWAP delivers key = 0 (lock was free)."
+    ],
+    "concept": "SWAP lock: the old lock value lands in key.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "key = 0 only if the lock was free; here lock = 1."
+      }
+    ],
+    "blocks": [
+      "swap-instr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A ticket lock uses Fetch_And_Add(&next_ticket, 1) to hand out tickets, with next_ticket initially 0 and now_serving initially 0. The FAA calls happen in this order: P2 first, then P0, then P1. What ticket number does P0 receive?",
+    "answer": 1,
+    "solution": [
+      "FAA returns the old value and increments: P2 gets 0 (next becomes 1), P0 gets 1 (next becomes 2), P1 gets 2.",
+      "Entry order is ticket order: P2, then P0, then P1 — bounded waiting holds because nobody is overtaken."
+    ],
+    "concept": "Fetch-and-add hands out tickets in call order.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "P2 made the first call and received 0; P0 is second."
+      }
+    ],
+    "blocks": [
+      "faa-ticket"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider the lock AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } with ReleaseLock(L){ L = 0; }. P1 holds the lock (L = 1). P2 executes Fetch_And_Add(L,1) (returns 1, L becomes 2), then P1 executes ReleaseLock (L = 0), and only THEN P2's loop body L = 1 runs. What is the value of L after P2's body runs, while the lock is actually free?",
+    "answer": 1,
+    "solution": [
+      "Sequence: L=1 → P2's FAA: L=2 → P1's release: L=0 (free) → P2's body: L=1.",
+      "Now L is non-zero although the lock is free; every later Fetch_And_Add returns non-zero, so nobody can ever acquire — the lock is stuck (GATE 2012's bug).",
+      "Traced event-by-event in oslib_c3_02.py's faa_lock_trace."
+    ],
+    "concept": "The 2012 fetch-and-add lock can leave L non-zero while free.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The release sets L = 0, but P2's pending loop body then overwrites it with 1."
+      }
+    ],
+    "blocks": [
+      "trap-faa-bug"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "P1 holds a TAS spinlock and stays in its critical section for 10 time units. P0 wants the lock and calls TAS once per time unit, spinning between calls. How many time units of CPU does P0 waste busy-waiting before it can enter?",
+    "answer": 10,
+    "solution": [
+      "P0 spins during all 10 units of P1's CS (each TAS returns 1 and costs a unit).",
+      "At unit 10 P1 releases (lock = 0) and P0's next TAS returns 0 — P0 wasted exactly 10 units.",
+      "This is the cost of busy waiting shown in the os-peterson-and-locks-busy scene; a mutex would have slept instead."
+    ],
+    "concept": "Busy waiting burns one CPU unit per spin iteration.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "P0 spins during every one of the 10 units the lock is held, including the last."
+      }
+    ],
+    "blocks": [
+      "spinlock-busy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Two processes P1 and P2 each create two threads. All four threads share one global mutex L1 and call foo(), which does Acquire(L1); x = x + 1; y = y + 1; Release(L1); print(y); where x is a global int (initially 0) and y is a local variable of foo(). Each process then prints x after joining its threads. What does each process print for x?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "1"
+      },
+      {
+        "l": "D",
+        "t": "It is nondeterministic between 2 and 4"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Processes do not share memory: each process has its own copy of the global x, and its own two threads.",
+      "Each process's two threads increment their process-local x under the lock: x becomes 2 in each process.",
+      "y is local to each foo() call and protected by L1, so every thread prints y = 1 (GATE 2021-2's key A and D)."
+    ],
+    "concept": "Mutex serialises threads; processes have separate address spaces.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "4 would require all four threads to share one x, but the two processes have separate copies."
+      }
+    ],
+    "blocks": [
+      "mutex-lock"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q12",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On one core with a priority scheduler: low-priority L holds a lock from t = 0 and releases it at t = 6; high-priority H arrives at t = 2 and blocks on the lock; medium-priority M (needing no lock) is ready from t = 2. At what time does H start running?",
+    "answer": 6,
+    "solution": [
+      "H preempts L at t = 2 but blocks on the lock, so H is not ready.",
+      "M is the highest-priority READY process and runs from t = 2 to t = 6 — priority inversion.",
+      "When L releases the lock at t = 6, H becomes ready and runs: H starts at t = 6."
+    ],
+    "concept": "Priority inversion delays H behind M until the lock is released.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "H arrives at 2 but cannot run: it blocks on L's lock, and M outranks it while blocked."
+      }
+    ],
+    "blocks": [
+      "prio-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q13",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following constructs guarantee BOUNDED WAITING (no process can be overtaken indefinitely)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Peterson's algorithm (two processes)"
+      },
+      {
+        "l": "B",
+        "t": "The TAS spinlock while (TAS(&lock)); lock = 0"
+      },
+      {
+        "l": "C",
+        "t": "The fetch-and-add ticket lock"
+      },
+      {
+        "l": "D",
+        "t": "Strict alternation with a shared turn variable"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Peterson: after you request entry, the other can enter at most once before you (the turn mechanism) — verified exhaustively.",
+      "TAS spinlock: no queue; a spinner can lose the race repeatedly — no bounded waiting.",
+      "Ticket lock: tickets are served in the order they were taken (FIFO) — bounded waiting holds.",
+      "Strict alternation: entry depends on the other process's exit, so it fails progress; bounded waiting is not the right diagnosis but it certainly does not guarantee it either."
+    ],
+    "concept": "Bounded waiting holds for Peterson and the ticket lock, not for TAS or strict alternation.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The TAS lock has no queue: a spinner can be overtaken again and again."
+      }
+    ],
+    "blocks": [
+      "cs-requirements",
+      "faa-ticket",
+      "peterson-progress"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-02-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Two processes share critical_flag (initially FALSE) and both run: if (critical_flag == FALSE) { critical_flag = TRUE; critical_region(); critical_flag = FALSE; }. Which statement is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both processes can be in critical_region() at the same time, and deadlock is possible"
+      },
+      {
+        "l": "B",
+        "t": "Both processes can be in critical_region() at the same time, but deadlock is impossible"
+      },
+      {
+        "l": "C",
+        "t": "Mutual exclusion is guaranteed"
+      },
+      {
+        "l": "D",
+        "t": "Neither mutual exclusion nor anything else can fail"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The test and the set are separate statements: P1 reads FALSE, P2 reads FALSE, both set TRUE and both enter — check-then-set race.",
+      "There is no waiting loop, so no deadlock: each process that enters finishes and clears the flag.",
+      "Same construct as IT 2007 (key C); the fix is an atomic test-and-set."
+    ],
+    "concept": "Check-then-set without atomicity breaks mutual exclusion but cannot deadlock.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nothing in the code waits, so deadlock is impossible."
+      }
+    ],
+    "blocks": [
+      "lock-code-analysis",
+      "trap-tas-nonatomic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore S is initialised to 4. Then 9 P (wait) operations and 3 V (signal) operations are completed on it. The final value of S is ______ (a negative number means processes are blocked).",
+    "answer": [
+      -2,
+      -2
+    ],
+    "solution": [
+      "Every P subtracts 1 and every V adds 1, in any order.",
+      "Final value = 4 − 9 + 3 = −2.",
+      "The value −2 means two processes are blocked in the wait queue."
+    ],
+    "concept": "P subtracts 1, V adds 1; a negative value counts blocked processes.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 = 4 − 3 + ... forgets that P subtracts; or the sign of the result is dropped."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "sem-blocking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore was initialised to 10. Then 6 P operations and 4 V operations were completed. The resulting value of the semaphore is ______.",
+    "answer": [
+      8,
+      8
+    ],
+    "solution": [
+      "Final value = 10 − 6 + 4 = 8.",
+      "No P blocked, because the value never went below 0 (the minimum reached was 4)."
+    ],
+    "concept": "Final value = initial − #P + #V.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "Counts both P and V as adding, or adds 6 instead of subtracting."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "trick-final-value"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "During an execution, 15 P(S) operations and 9 V(S) operations are issued on a counting semaphore S in some order. The largest initial value of S for which at least one P(S) is guaranteed to remain blocked (in every order) is ______.",
+    "answer": [
+      5,
+      5
+    ],
+    "solution": [
+      "The kindest order for the waiters runs all 9 V first, so the smallest reachable value is init + 9 − 15.",
+      "For a block we need init + 9 − 15 < 0, i.e. init < 6, so the largest is 5.",
+      "With init = 6 even all-V-first leaves S = 0 and no P blocks."
+    ],
+    "concept": "Guaranteed block: worst-case (all V first) value must be negative.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "Uses init − 15 < 0 (all P first), which only shows a block is possible in some order, not guaranteed."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "trick-blocked-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three processes each run `P(m); critical section; V(m)` with binary semaphore m initialised to 1. What is the maximum number of processes that can be inside the critical section at the same time?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "3"
+      },
+      {
+        "l": "D",
+        "t": "Depends on the scheduler"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The first P(m) takes m from 1 to 0 and lets one process in.",
+      "Every other P(m) drives m negative and blocks, so only one process is inside at any time; V(m) wakes one waiter."
+    ],
+    "concept": "Binary semaphore as a mutex: mutual exclusion.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Mutual exclusion holds for every interleaving — the semaphore semantics guarantee it."
+      }
+    ],
+    "blocks": [
+      "sem-mutex",
+      "mutex-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Semaphore S is initialised to 3. Operations complete in this order: P, P, V, P. The value of S after the last operation is ______.",
+    "answer": [
+      1,
+      1
+    ],
+    "solution": [
+      "Start 3: P → 2, P → 1, V → 2, P → 1.",
+      "The value never went negative, so nobody blocked."
+    ],
+    "concept": "Trace the value op by op.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Applies P,P,V,P as +1,+1,−1,+1 or miscounts the V."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "sem-trace"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A binary semaphore is a semaphore whose value is restricted to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "0 only"
+      },
+      {
+        "l": "B",
+        "t": "0 and 1"
+      },
+      {
+        "l": "C",
+        "t": "any non-negative integer"
+      },
+      {
+        "l": "D",
+        "t": "−1, 0 and 1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A binary semaphore takes only the values 0 and 1 — it is a lock.",
+      "Internally the implementation may drive the counter negative to count waiters, but the visible value of a binary semaphore is 0 or 1."
+    ],
+    "concept": "Binary vs counting semaphore.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "That describes a counting semaphore."
+      }
+    ],
+    "blocks": [
+      "sem-binary",
+      "sem-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Process P1 executes `print 'A'; V(s)` and process P2 executes `P(s); print 'B'`, where s is a semaphore. Which initial value of s guarantees that the output always starts with 'A'?",
+    "options": [
+      {
+        "l": "A",
+        "t": "s = 0"
+      },
+      {
+        "l": "B",
+        "t": "s = 1"
+      },
+      {
+        "l": "C",
+        "t": "s = 5"
+      },
+      {
+        "l": "D",
+        "t": "Any non-negative value"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "With s = 0, P2's P(s) drives s to −1 and blocks, so P2 can print 'B' only after P1's V(s) — 'A' always comes first.",
+      "With any s ≥ 1, P2's P(s) succeeds immediately (s ≥ 1 means the value stays ≥ 0), so P2 may print 'B' before P1 ever runs."
+    ],
+    "concept": "Semaphore initialised to 0 = 'wait for an event' flag.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With s ≥ 1 the P does not block, so the ordering is not enforced."
+      }
+    ],
+    "blocks": [
+      "sem-ordering",
+      "ordering-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which bracket gives mutual exclusion for a shared resource using a binary semaphore m initialised to 1?",
+    "options": [
+      {
+        "l": "A",
+        "t": "V(m); use resource; P(m)"
+      },
+      {
+        "l": "B",
+        "t": "use resource"
+      },
+      {
+        "l": "C",
+        "t": "P(m); use resource; V(m)"
+      },
+      {
+        "l": "D",
+        "t": "P(m); use resource; P(m)"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "P(m) locks (blocks others), V(m) unlocks. The resource is used between them.",
+      "A releases before using; D locks twice and deadlocks the process itself."
+    ],
+    "concept": "The mutex pattern P(m)…V(m).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "V first would unlock an already-unlocked mutex and let everyone in."
+      }
+    ],
+    "blocks": [
+      "sem-mutex",
+      "mutex-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four processes each run `P(s); critical section; V(s)` where s is a counting semaphore initialised to 2. The maximum number of processes inside the critical section at the same time is ______.",
+    "answer": [
+      2,
+      2
+    ],
+    "solution": [
+      "The first two P(s) take s from 2 to 0 and let two processes in.",
+      "The third P(s) drives s to −1 and blocks, so at most 2 are inside; each V(s) wakes one waiter."
+    ],
+    "concept": "Counting semaphore value = number of concurrent holders allowed.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Forgets that P blocks when the value would go negative."
+      }
+    ],
+    "blocks": [
+      "sem-counting",
+      "sem-blocking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two processes run concurrently with two binary semaphores x = 1, y = 1. P1: `P(x); P(y); CS; V(y); V(x)`. P2: `P(y); P(x); CS; V(x); V(y)`. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion on the CS always holds"
+      },
+      {
+        "l": "B",
+        "t": "A deadlock is possible"
+      },
+      {
+        "l": "C",
+        "t": "Neither process ever blocks"
+      },
+      {
+        "l": "D",
+        "t": "If P1 gets x and P2 gets y, both block forever"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "If P1 takes x and P2 takes y, P1 blocks on y and P2 blocks on x — a circular wait: deadlock.",
+      "When they do not interleave that way, the CS is still mutually exclusive because both must hold x and y to enter."
+    ],
+    "concept": "Lock ordering: taking locks in opposite orders can deadlock.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A and B both hold — but D is the precise deadlock scenario and is also true."
+      }
+    ],
+    "blocks": [
+      "sem-deadlock",
+      "deadlock-locks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore starts at 5. Eight P operations and six V operations complete on it. The final value is ______.",
+    "answer": [
+      3,
+      3
+    ],
+    "solution": [
+      "Final value = 5 − 8 + 6 = 3.",
+      "The minimum value on the way was 5 − 8 = −3 (if all P ran first), so up to 3 processes could have been blocked at once."
+    ],
+    "concept": "Final value vs minimum value.",
+    "common_wrong": [
+      {
+        "answer": -3,
+        "why": "−3 is the minimum during the sequence (all P first), not the final value."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "trick-final-value"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A semaphore s is initialised to 0. A process executes P(s). What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "s becomes −1 and the process blocks in the wait queue"
+      },
+      {
+        "l": "B",
+        "t": "s stays 0 and the process continues"
+      },
+      {
+        "l": "C",
+        "t": "s becomes 1 and the process continues"
+      },
+      {
+        "l": "D",
+        "t": "The process is terminated"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "P decrements first: s = 0 − 1 = −1. Since the result is negative, the process is blocked and enqueued.",
+      "It will be woken by a later V(s)."
+    ],
+    "concept": "P on 0 blocks; the negative value counts waiters.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A semaphore initialised to 0 is not 'pass freely' — P always decrements and blocks on a negative result."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "sem-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A counting semaphore S is initialised to 2. Six processes each execute one P(S) and then stop. How many of them end up blocked in the wait queue?",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "The first two P(S) take S from 2 to 0 and pass.",
+      "Each further P(S) drives S negative and blocks: S = −1, −2, −3, −4 — four processes blocked."
+    ],
+    "concept": "|negative value| = number of blocked processes.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Counts all six P as blocking, forgetting the first two succeed."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "trick-blocked-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A shared variable x starts at 5. Two processes each run `P(s); x = x+1; V(s)` and one process runs `P(s); x = x−1; V(s)`, where s is a counting semaphore initialised to 2 and each `x = x±1` is a non-atomic read-modify-write. What is the maximum possible final value of x?",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "Without any race the result is 5 + 2 − 1 = 6.",
+      "But with s = 2 two processes can be inside together: the decrementing process and one incrementing process both read x = 5; the decrement writes 4, then the increment writes 6 — the decrement is lost. The second increment then reads 6 and writes 7.",
+      "Maximum final value = 7."
+    ],
+    "concept": "Counting semaphore limits concurrency; lost updates need overlap.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "6 is the race-free value; the maximum is higher because a lost decrement raises the total."
+      }
+    ],
+    "blocks": [
+      "sem-counting",
+      "race-lost-update"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q15",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Semaphores S0 = 1, S1 = 0. Process P0 loops: `wait(S0); print '0'; signal(S1)`. Process P1 runs once: `wait(S1); signal(S0)`. How many times does P0 print '0'?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Once"
+      },
+      {
+        "l": "B",
+        "t": "Exactly twice"
+      },
+      {
+        "l": "C",
+        "t": "Exactly three times"
+      },
+      {
+        "l": "D",
+        "t": "At least twice, possibly more"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "S0 is available twice in total: its initial value 1 and the single V(S0) from P1.",
+      "P0 can therefore pass wait(S0) exactly twice and prints '0' exactly twice."
+    ],
+    "concept": "Count the total number of V's on a semaphore to bound the prints.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "P1 runs only once, so V(S0) happens exactly once — the count is exact, not open-ended."
+      }
+    ],
+    "blocks": [
+      "sem-ordering",
+      "trick-print-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q16",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about semaphores are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A binary semaphore initialised to 1 can be used as a mutex"
+      },
+      {
+        "l": "B",
+        "t": "P(s) on a semaphore with value 0 blocks the caller until some V(s)"
+      },
+      {
+        "l": "C",
+        "t": "V(s) always wakes a waiting process"
+      },
+      {
+        "l": "D",
+        "t": "A counting semaphore initialised to k lets at most k processes past P(s) without an intervening V(s)"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: P(m)…V(m) with m = 1 is the standard lock.",
+      "B: P decrements to −1 and blocks.",
+      "D: after k P's the value is 0; the (k+1)-th blocks.",
+      "C is false: V(s) wakes a waiter only if the value after incrementing is ≤ 0, i.e. only when someone is waiting."
+    ],
+    "concept": "Semaphore semantics summary.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "V(s) with no waiters just increments the value; it wakes nobody."
+      }
+    ],
+    "blocks": [
+      "sem-def",
+      "sem-blocking",
+      "sem-mutex"
+    ],
+    "source": "nexora"
+  }
 ]

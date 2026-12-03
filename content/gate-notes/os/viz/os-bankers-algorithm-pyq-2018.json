@@ -1,0 +1,674 @@
+{
+ "version": 1,
+ "title": "GATE 2018: is the system in a safe state?",
+ "width": 640,
+ "height": 426,
+ "narrow": {
+  "width": 340,
+  "height": 722,
+  "below": 560
+ },
+ "intro": "Four processes, resources E, F, G; 3 instances of E and 3 of F are the only ones available (Available = (3,3,0)). Run the safety algorithm on Need.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "GATE 2018: is the system in a safe state?",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Avail (3, 3, 0)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 146
+   }
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 190,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Work (3, 3, 0)",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 172,
+    "w": 146
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 242,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 548,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 90,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "E",
+     "F",
+     "G"
+    ],
+    [
+     "P0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "P1",
+     "1",
+     "1",
+     "2"
+    ],
+    [
+     "P2",
+     "1",
+     "0",
+     "3"
+    ],
+    [
+     "P3",
+     "2",
+     "0",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_max",
+   "type": "text",
+   "x": 224.66666666666666,
+   "y": 90,
+   "text": "Max",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 244
+   }
+  },
+  {
+   "id": "t_max",
+   "type": "table",
+   "x": 224.66666666666666,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "E",
+     "F",
+     "G"
+    ],
+    [
+     "P0",
+     "4",
+     "3",
+     "1"
+    ],
+    [
+     "P1",
+     "2",
+     "1",
+     "4"
+    ],
+    [
+     "P2",
+     "1",
+     "3",
+     "3"
+    ],
+    [
+     "P3",
+     "5",
+     "4",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 250,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 429.3333333333333,
+   "y": 90,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 398
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 429.3333333333333,
+   "y": 96,
+   "cellW": 47.666666666666664,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "E",
+     "F",
+     "G"
+    ],
+    [
+     "P0",
+     "3",
+     "3",
+     "0"
+    ],
+    [
+     "P1",
+     "1",
+     "0",
+     "2"
+    ],
+    [
+     "P2",
+     "0",
+     "3",
+     "0"
+    ],
+    [
+     "P3",
+     "3",
+     "4",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 404,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "seq",
+   "type": "queue",
+   "x": 20,
+   "y": 276,
+   "cell": 56,
+   "items": [],
+   "cap": 4,
+   "label": "safe sequence",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 582,
+    "cell": 48
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 364,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 664
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Need = Max − Alloc: P0 (3,3,0), P1 (1,0,2), P2 (0,3,0), P3 (3,4,1). Available (3,3,0).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "needs computed; avail (3,3,0)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 0: with Work = (3, 3, 0), the processes whose Need fits are P0, P2. Not yet: P1, P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (3, 3, 0) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's Need (3, 3, 0) ≤ Work (3, 3, 0), so P0 can run to completion and release its allocation (1, 0, 1). Work becomes (4, 3, 1).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (4, 3, 1)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 picked, releases (1, 0, 1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 1: with Work = (4, 3, 1), the processes whose Need fits are P2. Not yet: P1, P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (4, 3, 1) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Need (0, 3, 0) ≤ Work (4, 3, 1), so P2 can run to completion and release its allocation (1, 0, 3). Work becomes (5, 3, 4).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (5, 3, 4)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0",
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 picked, releases (1, 0, 3)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 2: with Work = (5, 3, 4), the processes whose Need fits are P1. Not yet: P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (5, 3, 4) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's Need (1, 0, 2) ≤ Work (5, 3, 4), so P1 can run to completion and release its allocation (1, 1, 2). Work becomes (6, 4, 6).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (6, 4, 6)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0",
+       "P2",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 picked, releases (1, 1, 2)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pass 3: with Work = (6, 4, 6), the processes whose Need fits are P3.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Work (6, 4, 6) — scanning…",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3's Need (3, 4, 1) ≤ Work (6, 4, 6), so P3 can run to completion and release its allocation (2, 0, 0). Work becomes (8, 4, 6).",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (8, 4, 6)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0",
+       "P2",
+       "P1",
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P3 picked, releases (2, 0, 0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process can now finish in the order P0 → P2 → P1 → P3. Work has grown to (8, 4, 6) (all resources), so the state is SAFE: this is a safe sequence.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "SAFE: P0 → P2 → P1 → P3",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P0",
+       "P2",
+       "P1",
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A full safe sequence exists: P0 → P2 → P1 → P3 (each need fits when its turn comes; Work grows to (8,4,6) = all resources). The system IS in a safe state — option A. Options B–D wrongly claim it is unsafe.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "SAFE STATE (option A)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "safe sequence P0 → P2 → P1 → P3"
+     }
+    }
+   ]
+  }
+ ]
+}

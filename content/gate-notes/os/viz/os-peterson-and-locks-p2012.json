@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "title": "GATE 2012: the fetch-and-add lock fails",
+ "width": 640,
+ "height": 398,
+ "narrow": {
+  "width": 340,
+  "height": 428,
+  "below": 560
+ },
+ "intro": "AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } ReleaseLock(L){ L = 0; }. The waiter's loop body can land AFTER the holder's release, leaving L non-zero while the lock is actually free — no one can ever acquire again. That is option B of GATE 2012.",
+ "elements": [
+  {
+   "id": "b_l",
+   "type": "box",
+   "x": 16,
+   "y": 50,
+   "w": 200,
+   "h": 50,
+   "label": "L = 1",
+   "mono": true,
+   "size": 15,
+   "narrow": {
+    "x": 10,
+    "w": 155.0
+   }
+  },
+  {
+   "id": "b_note",
+   "type": "text",
+   "x": 232,
+   "y": 82,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 175.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "log",
+   "type": "stack",
+   "x": 16,
+   "y": 130,
+   "w": 608,
+   "cellH": 24,
+   "items": [],
+   "cap": 8,
+   "label": "event log",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 366,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 holds the lock: L = 1. P2 arrives and wants in.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "init"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "L = 1 (P1 holds)",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's Fetch_And_Add returns old = 1 (non-zero = held) and sets L = 2. P2 enters the loop body next.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P2 Fetch_And_Add"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 FA: old=1, L=2",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's loop body runs: L = 1 (normal while held).",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P2 body L=1"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 body: L=1",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 loops: Fetch_And_Add again returns 1, L = 2. Still spinning.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 2",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P2 Fetch_And_Add"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1",
+       "4. P2 Fetch_And_Add"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 FA again: old=1",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 releases: L = 0. The lock is FREE — but P2 has not noticed yet.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P1 ReleaseLock"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1",
+       "4. P2 Fetch_And_Add",
+       "5. P1 ReleaseLock"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P1 releases: L=0 (free!)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's pending loop body finally runs: L = 1. The lock is free, but L says held — the body overwrote the release.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P2 body L=1"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1",
+       "4. P2 Fetch_And_Add",
+       "5. P1 ReleaseLock",
+       "6. P2 body L=1"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 body: L=1 — BUG",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3's Fetch_And_Add returns 1, L = 2: the lock looks held although it is free. Every later call also returns non-zero.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 2",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "P3 Fetch_And_Add"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1",
+       "4. P2 Fetch_And_Add",
+       "5. P1 ReleaseLock",
+       "6. P2 body L=1",
+       "7. P3 Fetch_And_Add"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P3 FA: old=1",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No one can ever acquire: L is stuck non-zero while the lock is free. This is option B of GATE 2012 — the implementation fails.",
+   "patches": [
+    {
+     "id": "b_l",
+     "set": {
+      "label": "L = 2",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_note",
+     "set": {
+      "text": "stuck"
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "items": [
+       "1. init",
+       "2. P2 Fetch_And_Add",
+       "3. P2 body L=1",
+       "4. P2 Fetch_And_Add",
+       "5. P1 ReleaseLock",
+       "6. P2 body L=1",
+       "7. P3 Fetch_And_Add",
+       "8. stuck"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "stuck forever",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

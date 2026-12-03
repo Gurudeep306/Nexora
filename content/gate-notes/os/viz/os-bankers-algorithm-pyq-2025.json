@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "title": "GATE 2025-2: wait-for graph and aborts",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "Four single-instance resources R1–R4, each assigned to one process; the claims form the wait-for graph. Every process is on a cycle, so all four are deadlocked. Which aborts (terminations) make the system deadlock free?",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "GATE 2025-2: which aborts free the system?",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 52,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "n_P1",
+   "type": "circle",
+   "cx": 320.0,
+   "cy": 92.0,
+   "r": 18,
+   "label": "P1",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 180.0
+   }
+  },
+  {
+   "id": "n_P2",
+   "type": "circle",
+   "cx": 560.0,
+   "cy": 166.0,
+   "r": 18,
+   "label": "P2",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 286.0
+   }
+  },
+  {
+   "id": "n_P3",
+   "type": "circle",
+   "cx": 320.0,
+   "cy": 240.0,
+   "r": 18,
+   "label": "P3",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 180.0
+   }
+  },
+  {
+   "id": "n_P4",
+   "type": "circle",
+   "cx": 80.0,
+   "cy": 166.0,
+   "r": 18,
+   "label": "P4",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "cx": 74.0
+   }
+  },
+  {
+   "id": "e0",
+   "type": "arrow",
+   "from": "n_P1",
+   "to": "n_P2",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.15
+  },
+  {
+   "id": "e1",
+   "type": "arrow",
+   "from": "n_P2",
+   "to": "n_P3",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end",
+   "curve": 0.15
+  },
+  {
+   "id": "e2",
+   "type": "arrow",
+   "from": "n_P3",
+   "to": "n_P1",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.15
+  },
+  {
+   "id": "e3",
+   "type": "arrow",
+   "from": "n_P2",
+   "to": "n_P4",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end",
+   "curve": 0.15
+  },
+  {
+   "id": "e4",
+   "type": "arrow",
+   "from": "n_P4",
+   "to": "n_P2",
+   "tone": "muted",
+   "hidden": true,
+   "head": "end",
+   "curve": -0.15
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 288,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 300
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Wait-for edges (P waits for the holder of what it claims): P1→P2 (R2), P2→P3 (R3), P2→P4 (R4), P3→P1 (R1), P4→P2 (R2).",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "wait-for graph built",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cycle 1: P1→P2→P3→P1 (P1 waits for R2 held by P2, P2 waits for R3 held by P3, P3 waits for R1 held by P1).",
+   "patches": [
+    {
+     "id": "e0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cycle 1: P1→P2→P3→P1",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cycle 2: P2→P4→P2 (P2 also waits for R4 held by P4, and P4 waits for R2 held by P2). With single-instance resources a wait-for cycle IS a deadlock: P1, P2, P3, P4 are all deadlocked.",
+   "patches": [
+    {
+     "id": "e3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "e4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "n_P1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n_P2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n_P3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n_P4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cycle 2: P2→P4→P2 — all four deadlocked",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A: abort P1 — the cycle P2→P4→P2 survives, still deadlocked.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "A: abort P1 — the cycle P2→P4→P2 survives, still deadlocked",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B: abort P3 — the cycle P2→P4→P2 survives, still deadlocked.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "B: abort P3 — the cycle P2→P4→P2 survives, still deadlocked",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C: abort P2 — P1, P3, P4 no longer wait on anyone; deadlock free.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "C: abort P2 — P1, P3, P4 no longer wait on anyone; deadlock free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D: abort P1 and P4 — only P2→P3 remains, no cycle; deadlock free.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "D: abort P1 and P4 — only P2→P3 remains, no cycle; deadlock free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: C and D — aborting P2 alone, or P1 together with P4, breaks every cycle. Aborting P1 or P3 alone leaves P2↔P4 deadlocked.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "correct choices: C, D"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "answer C; D",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
