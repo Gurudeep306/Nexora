@@ -16,6 +16,8 @@ export const LABS = {
   // Discrete Mathematics
   'truth-table': lazy(() => import('./TruthTable')),
   'quantifier-lab': lazy(() => import('./QuantifierLab')),
+  // Operating Systems
+  'scheduler-lab': lazy(() => import('./SchedulerLab')),
 } as const
 
 export type LabName = keyof typeof LABS

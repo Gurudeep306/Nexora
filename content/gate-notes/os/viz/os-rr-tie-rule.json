@@ -1,0 +1,813 @@
+{
+ "version": 1,
+ "title": "Two processes reach the queue at the same instant",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "Same jobs, q = 2. At t = 2 P1's quantum expires at the very instant P3 arrives; at t = 4 P2's expires as P4 arrives. Top: the newcomer joins first. Bottom: the preempted process goes back first.",
+ "elements": [
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "cursor": 0,
+   "label": "newcomer first (GATE's usual rule)",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "qa",
+   "type": "queue",
+   "x": 20,
+   "y": 124,
+   "cell": 40,
+   "items": [],
+   "cap": 4,
+   "label": "queue",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cell": 38
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 226,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "cursor": 0,
+   "label": "preempted process first",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "qb",
+   "type": "queue",
+   "x": 20,
+   "y": 310,
+   "cell": 40,
+   "items": [],
+   "cap": 4,
+   "label": "queue",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cell": 38
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 620,
+   "y": 150,
+   "text": "",
+   "anchor": "end",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 392,
+    "anchor": "start",
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Up to t = 2. Top: at 2 P1 expires as P3 arrives: P3 joins ahead of P1. Bottom: at 2 P1 expires as P3 arrives: P1 goes back ahead of P3.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P2",
+       "P1",
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 4. Top: at 4 P2 expires as P4 arrives: P4 joins ahead of P2. Bottom: at 4 P2 expires as P4 arrives: P2 goes back ahead of P4.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P3",
+       "P1",
+       "P4",
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P1",
+       "P3",
+       "P2",
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 6. Top: P3 expires at 6. Bottom: P1 expires at 6.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P1",
+       "P4",
+       "P2",
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P3",
+       "P2",
+       "P4",
+       "P1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 8. Top: P1 expires at 8. Bottom: P3 expires at 8.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P3"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P4",
+       "P2",
+       "P3",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P2",
+       "P4",
+       "P1",
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 10. Top: P4 finishes at 10. Bottom: P2 finishes at 9.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P4"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P3"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P4"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P1",
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 12. Top: P2 finishes at 11. Bottom: P4 finishes at 11; P1 finishes at 12.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P4"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P3"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P3"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P4"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P1"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 14. Top: P3 expires at 13; P1 finishes at 14. Bottom: P3 expires at 14.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P4"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "P3"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "P1"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P3"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P4"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P1"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "P3"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Up to t = 18. Top: P3 expires at 16; P3 finishes at 18. Bottom: P3 expires at 16; P3 finishes at 18.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P4"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "P3"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "P1"
+       },
+       {
+        "from": 14,
+        "to": 18,
+        "label": "P3"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P3"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P4"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P1"
+       },
+       {
+        "from": 12,
+        "to": 18,
+        "label": "P3"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "qa",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both finish at 18, but the order differs. Average turnaround: top 11.5, bottom 10.75; average waiting 7 against 6.25. The convention changes the answer, so read the question: GATE normally means the top one.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "avg TAT 11.5 vs 10.75"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "version": 1,
+ "title": "SRTF when processes do I/O",
+ "width": 640,
+ "height": 240,
+ "narrow": {
+  "width": 340,
+  "height": 240,
+  "below": 560
+ },
+ "intro": "A: CPU 2, I/O 3, CPU 2. B: CPU 7. C arrives at 1: CPU 1, I/O 4, CPU 1. Each CPU burst is a new job for SRTF; a process coming back from I/O competes with its new burst, just like an arrival.",
+ "elements": [
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 55,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 30,
+   "t0": 0,
+   "t1": 13,
+   "bars": [],
+   "size": 12,
+   "cursor": 0,
+   "narrow": {
+    "x": 60,
+    "w": 268,
+    "size": 10
+   }
+  },
+  {
+   "id": "lioA",
+   "type": "text",
+   "x": 20,
+   "y": 125,
+   "text": "A I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "ioA",
+   "type": "gantt",
+   "x": 84,
+   "y": 110,
+   "w": 536,
+   "h": 30,
+   "t0": 0,
+   "t1": 13,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 60,
+    "w": 268,
+    "size": 10
+   }
+  },
+  {
+   "id": "lioC",
+   "type": "text",
+   "x": 20,
+   "y": 185,
+   "text": "C I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "ioC",
+   "type": "gantt",
+   "x": 84,
+   "y": 170,
+   "w": 536,
+   "h": 30,
+   "t0": 0,
+   "t1": 13,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 60,
+    "w": 268,
+    "size": 10
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: A (2) and B (7) are ready. A is shorter and runs. At 1, C arrives needing 1, which is not strictly less than A's 1 left, so A continues.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: A leaves for 3 units of I/O. Ready: B 7, C 1. C runs and finishes its first burst at 3, then starts 4 units of I/O.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: only B is ready, so B runs.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 7,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: A comes back from I/O with a 2-unit burst. B still has 5 left, and 2 < 5: preempt! A runs 5–7 and finishes.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "A"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 7,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: C is back with 1 unit, B has 5: C runs 7–8 and finishes.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "C"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 7,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: only B is left; it finishes at 13. The CPU never idled: I/O of one process always overlapped another's computing.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "B"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 7,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

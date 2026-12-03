@@ -1,0 +1,958 @@
+{
+ "version": 1,
+ "title": "Rate-monotonic scheduling over one hyperperiod",
+ "width": 640,
+ "height": 378,
+ "narrow": {
+  "width": 340,
+  "height": 378,
+  "below": 560
+ },
+ "intro": "Set A: T1 (p 4, t 1), T2 (p 6, t 2), T3 (p 12, t 3). RMS gives the shortest period the highest priority: T1 > T2 > T3. Arrows mark releases; each job's deadline is its task's next release. We run to the hyperperiod, lcm(4, 6, 12) = 12.",
+ "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 64,
+   "y": 40,
+   "cell": 46,
+   "items": [],
+   "cap": 4,
+   "label": "ready jobs, highest priority first",
+   "mono": true,
+   "narrow": {
+    "x": 40,
+    "cell": 42
+   }
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 620,
+   "y": 62,
+   "text": "",
+   "anchor": "end",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 330,
+    "size": 12
+   }
+  },
+  {
+   "id": "lT1",
+   "type": "text",
+   "x": 20,
+   "y": 153,
+   "text": "T1",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "gT1",
+   "type": "gantt",
+   "x": 64,
+   "y": 140,
+   "w": 556,
+   "h": 26,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "ticks": [
+    0,
+    4,
+    8
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 40,
+    "w": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "r-T1-0",
+   "type": "text",
+   "x": 64.0,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 40.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T1-4",
+   "type": "text",
+   "x": 249.33333333333331,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 136.66666666666666,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T1-8",
+   "type": "text",
+   "x": 434.66666666666663,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 233.33333333333331,
+    "size": 12
+   }
+  },
+  {
+   "id": "lT2",
+   "type": "text",
+   "x": 20,
+   "y": 229,
+   "text": "T2",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "gT2",
+   "type": "gantt",
+   "x": 64,
+   "y": 216,
+   "w": 556,
+   "h": 26,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "ticks": [
+    0,
+    6
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 40,
+    "w": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "r-T2-0",
+   "type": "text",
+   "x": 64.0,
+   "y": 207,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 40.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T2-6",
+   "type": "text",
+   "x": 342.0,
+   "y": 207,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 185.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "lT3",
+   "type": "text",
+   "x": 20,
+   "y": 305,
+   "text": "T3",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "gT3",
+   "type": "gantt",
+   "x": 64,
+   "y": 292,
+   "w": 556,
+   "h": 26,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "ticks": [
+    0
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 40,
+    "w": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "r-T3-0",
+   "type": "text",
+   "x": 64.0,
+   "y": 283,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 40.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: releases T1.1, T2.1, T3.1. T1.1 runs because its period 4 is the shortest among ready jobs. It runs and finishes at 1.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "r-T1-0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "r-T2-0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "r-T3-0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.1",
+       "T2.1",
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: T2.1 runs because its period 6 is the shortest among ready jobs. It runs and finishes at 3.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T2.1",
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: T3.1 runs because it is the only job ready. It runs until 4.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: release T1.2. T1.2 runs because its period 4 is the shortest among ready jobs. It preempts T3.1. It runs and finishes at 5.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "r-T1-4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.2",
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: T3.1 runs because it is the only job ready. It runs until 6.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: release T2.2. T2.2 runs because its period 6 is the shortest among ready jobs. It preempts T3.1. It runs and finishes at 8.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "1"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "r-T2-6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T2.2",
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: release T1.3. T1.3 runs because its period 4 is the shortest among ready jobs. It runs and finishes at 9.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "2"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "1"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "r-T1-8",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.3",
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: T3.1 runs because it is the only job ready. It runs and finishes at 10.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "3"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "1"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T3.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 9"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: Nothing is ready, so the CPU idles until 12.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "3"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 3,
+        "label": "1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "2"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 4,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "1"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "1"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No deadline is missed up to 12, the hyperperiod, so none ever will be. Yet U = 0.833 is above the Liu–Layland bound for 3 tasks, 0.780. The bound is only sufficient. T3's first job (the worst case) ends at 10, before its deadline 12.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "gT1",
+     "set": {
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gT3",
+     "set": {
+      "cursor": 12
+     }
+    }
+   ]
+  }
+ ]
+}

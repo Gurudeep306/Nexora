@@ -1,0 +1,754 @@
+{
+ "version": 1,
+ "title": "Round robin with processes that do I/O",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "A (arrives 0): CPU 2, I/O 6, CPU 2. B (arrives 1): CPU 5, I/O 2, CPU 4. C (arrives 2): CPU 4, I/O 4, CPU 2. q = 2; each process has its own device, so I/O runs in parallel.",
+ "elements": [
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 64,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 84,
+   "y": 50,
+   "w": 536,
+   "h": 28,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "size": 12,
+   "cursor": 0,
+   "narrow": {
+    "x": 58,
+    "w": 270
+   }
+  },
+  {
+   "id": "lioA",
+   "type": "text",
+   "x": 20,
+   "y": 130,
+   "text": "A I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioA",
+   "type": "gantt",
+   "x": 84,
+   "y": 116,
+   "w": 536,
+   "h": 24,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "w": 270
+   }
+  },
+  {
+   "id": "lioB",
+   "type": "text",
+   "x": 20,
+   "y": 184,
+   "text": "B I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioB",
+   "type": "gantt",
+   "x": 84,
+   "y": 170,
+   "w": 536,
+   "h": 24,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "w": 270
+   }
+  },
+  {
+   "id": "lioC",
+   "type": "text",
+   "x": 20,
+   "y": 238,
+   "text": "C I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioC",
+   "type": "gantt",
+   "x": 84,
+   "y": 224,
+   "w": 536,
+   "h": 24,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "w": 270
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 300,
+   "cell": 42,
+   "items": [],
+   "cap": 3,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A runs 0–2. A's CPU burst ends at 2: it starts I/O until 8 and leaves the ready queue, so it gives up the rest of its quantum.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 2–4. The quantum ends at 4; B still has CPU work left and goes to the back.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 4–6. The quantum ends at 6; C still has CPU work left and goes to the back.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 6–8. The quantum ends at 8; B still has CPU work left and goes to the back. Meanwhile A finished I/O and rejoined the queue; A did so at 8, the same instant the quantum expired, so it goes ahead of B.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 8–10. C's CPU burst ends at 10: it starts I/O until 14 and leaves the ready queue, so it gives up the rest of its quantum.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "A",
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 10,
+        "to": 14,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 10–12. A finishes its last burst at 12 and completes.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 12–13. B's CPU burst ends at 13: it starts I/O until 15 and leaves the ready queue, so it gives up the rest of its quantum.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "B"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 13,
+        "to": 15,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "13 to 14: everyone left is doing I/O, so the CPU idles. Round robin cannot help here; only more ready work could.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "B"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "idle"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 14–16. C finishes its last burst at 16 and completes. Meanwhile B finished I/O and rejoined the queue.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "B"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "idle"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "C"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 16–18. The quantum ends at 18; B still has CPU work left and goes to the back.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "B"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "idle"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "C"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "B"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 18–20. B finishes its last burst at 20 and completes.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "C"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "B"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "idle"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "C"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "B"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "B"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Completions: A 12, B 20, C 16. The CPU was busy 19 of 20 units (95 %). A process back from I/O is treated exactly like a new arrival: it joins the tail, and on a tie with an expiring quantum it goes first.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  }
+ ]
+}

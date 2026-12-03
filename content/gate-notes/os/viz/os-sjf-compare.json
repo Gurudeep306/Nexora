@@ -1,0 +1,480 @@
+{
+ "version": 1,
+ "title": "Same five jobs, four policies",
+ "width": 640,
+ "height": 490,
+ "narrow": {
+  "width": 340,
+  "height": 490,
+  "below": 560
+ },
+ "intro": "The running example under FCFS, SJF, SRTF and HRRN. Every chart ends at the same time (the work is the same); only the order changes, and with it the waiting.",
+ "elements": [
+  {
+   "id": "lfcfs",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "FCFS",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gfcfs",
+   "type": "gantt",
+   "x": 74,
+   "y": 30,
+   "w": 546,
+   "h": 30,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 56,
+    "w": 272,
+    "size": 10
+   }
+  },
+  {
+   "id": "lsjf",
+   "type": "text",
+   "x": 20,
+   "y": 108,
+   "text": "SJF",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gsjf",
+   "type": "gantt",
+   "x": 74,
+   "y": 92,
+   "w": 546,
+   "h": 30,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 56,
+    "w": 272,
+    "size": 10
+   }
+  },
+  {
+   "id": "lsrtf",
+   "type": "text",
+   "x": 20,
+   "y": 170,
+   "text": "SRTF",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gsrtf",
+   "type": "gantt",
+   "x": 74,
+   "y": 154,
+   "w": 546,
+   "h": 30,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 56,
+    "w": 272,
+    "size": 10
+   }
+  },
+  {
+   "id": "lhrrn",
+   "type": "text",
+   "x": 20,
+   "y": 232,
+   "text": "HRRN",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "ghrrn",
+   "type": "gantt",
+   "x": 74,
+   "y": 216,
+   "w": 546,
+   "h": 30,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 56,
+    "w": 272,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 80,
+   "y": 290,
+   "w": 480,
+   "h": 180,
+   "bars": [
+    {
+     "label": "FCFS",
+     "value": 0
+    },
+    {
+     "label": "SJF",
+     "value": 0
+    },
+    {
+     "label": "SRTF",
+     "value": 0
+    },
+    {
+     "label": "HRRN",
+     "value": 0
+    }
+   ],
+   "max": 10,
+   "label": "average waiting time",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "FCFS: average waiting 8.6. FCFS serves in arrival order, so long P2 (8) runs early and everyone behind it waits.",
+   "patches": [
+    {
+     "id": "gfcfs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 14,
+        "label": "P2"
+       },
+       {
+        "from": 14,
+        "to": 17,
+        "label": "P3"
+       },
+       {
+        "from": 17,
+        "to": 19,
+        "label": "P4"
+       },
+       {
+        "from": 19,
+        "to": 24,
+        "label": "P5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lfcfs",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 8.6,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 0
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       },
+       {
+        "label": "HRRN",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF: average waiting 5.6. SJF cannot stop P1, but from then on it always picks the shortest waiting burst.",
+   "patches": [
+    {
+     "id": "gsjf",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsjf",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 8.6,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 5.6,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       },
+       {
+        "label": "HRRN",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "lfcfs",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: average waiting 5.2. SRTF also stops P1 at t = 2 for the shorter P3, so short jobs barely wait.",
+   "patches": [
+    {
+     "id": "gsrtf",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "P1"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsrtf",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 8.6,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 5.6,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 5.2,
+        "tone": "success"
+       },
+       {
+        "label": "HRRN",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsjf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "HRRN: average waiting 6.4. HRRN lets long P2 go before P5 because P2 has waited longer: a little worse on average, but fairer.",
+   "patches": [
+    {
+     "id": "ghrrn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P3"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P4"
+       },
+       {
+        "from": 11,
+        "to": 19,
+        "label": "P2"
+       },
+       {
+        "from": 19,
+        "to": 24,
+        "label": "P5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lhrrn",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 8.6,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 5.6,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 5.2,
+        "tone": "success"
+       },
+       {
+        "label": "HRRN",
+        "value": 6.4,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsrtf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ranking: SRTF 5.2 < SJF 5.6 < HRRN 6.4 < FCFS 8.6. Preempting for shorter work gives the least waiting; HRRN trades a little of it for fairness to long jobs.",
+   "patches": [
+    {
+     "id": "lhrrn",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

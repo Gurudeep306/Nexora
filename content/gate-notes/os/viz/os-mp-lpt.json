@@ -1,0 +1,692 @@
+{
+ "version": 1,
+ "title": "List scheduling and LPT on three CPUs",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Six independent jobs, all ready at time 0, with lengths J1 2, J2 3, J3 4, J4 6, J5 2, J6 7 (total 24). Each job goes to whichever CPU becomes free first.",
+ "elements": [
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 60.0,
+   "text": "CPU 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 11,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 120.0,
+   "text": "CPU 1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 84,
+   "y": 100,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 11,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 180.0,
+   "text": "CPU 2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 84,
+   "y": 160,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 11,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 230,
+   "w": 420,
+   "h": 170,
+   "bars": [
+    {
+     "label": "list order",
+     "value": 0
+    },
+    {
+     "label": "LPT",
+     "value": 0
+    },
+    {
+     "label": "lower bound",
+     "value": 0
+    }
+   ],
+   "max": 12,
+   "label": "makespan (time the last job ends)",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "list: t = 0, CPU 0 is the first free CPU, so it takes J1 (length 2) and finishes it at 2.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "list: t = 0, CPU 1 is the first free CPU, so it takes J2 (length 3) and finishes it at 3.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "J2"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "list: t = 0, CPU 2 is the first free CPU, so it takes J3 (length 4) and finishes it at 4.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J3"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "list: t = 2, CPU 0 is the first free CPU, so it takes J4 (length 6) and finishes it at 8.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "J4"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "list: t = 3, CPU 1 is the first free CPU, so it takes J5 (length 2) and finishes it at 5.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "J2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "J5"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "list: t = 4, CPU 2 is the first free CPU, so it takes J6 (length 7) and finishes it at 11.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J3"
+       },
+       {
+        "from": 4,
+        "to": 11,
+        "label": "J6"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the given order the long job J6 comes last and lands on top of CPU 2's work: makespan 11, while CPU 1 is idle from 5.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "list order",
+        "value": 11,
+        "tone": "danger"
+       },
+       {
+        "label": "LPT",
+        "value": 0
+       },
+       {
+        "label": "lower bound",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT (longest processing time first): sort the jobs longest first, J6 7, J4 6, J3 4, J2 3, J1 2, J5 2, then do the same greedy assignment.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 0, CPU 0 is the first free CPU, so it takes J6 (length 7) and finishes it at 7.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 7,
+        "label": "J6"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 0, CPU 1 is the first free CPU, so it takes J4 (length 6) and finishes it at 6.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J4"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 0, CPU 2 is the first free CPU, so it takes J3 (length 4) and finishes it at 4.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J3"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 4, CPU 2 is the first free CPU, so it takes J2 (length 3) and finishes it at 7.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J3"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "J2"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 6, CPU 1 is the first free CPU, so it takes J1 (length 2) and finishes it at 8.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J4"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "J1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT: t = 7, CPU 0 is the first free CPU, so it takes J5 (length 2) and finishes it at 9.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 7,
+        "label": "J6"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "J5"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LPT ends at 9. No schedule can beat max(total ÷ CPUs, longest job) = max(24 ÷ 3, 7) = 8, and trying every assignment shows 9 is the best possible here, so LPT is optimal on this input.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "list order",
+        "value": 11,
+        "tone": "danger"
+       },
+       {
+        "label": "LPT",
+        "value": 9,
+        "tone": "success"
+       },
+       {
+        "label": "lower bound",
+        "value": 8,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -480,10 +480,11 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
     }
     case 'chart': {
       const n = el.bars.length
-      const max = el.max ?? Math.max(1e-9, ...el.bars.map((b) => b.value))
+      // Guards keep an invalid scene from drawing negative or NaN geometry (the schema refuses both).
+      const max = el.max !== undefined && el.max > 0 ? el.max : Math.max(1e-9, ...el.bars.map((b) => b.value))
       const top = el.label ? 40 : 22
-      const plotH = el.h - top - 34
-      const slot = el.w / n
+      const plotH = Math.max(0, el.h - top - 34)
+      const slot = el.w / Math.max(1, n)
       const bw = Math.min(64, slot * 0.6)
       const base = el.y + top + plotH
       return (

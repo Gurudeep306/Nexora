@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "title": "A periodic task: period, execution time, deadline",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 340,
+  "height": 230,
+  "below": 560
+ },
+ "intro": "Task T is released every p = 5 ms and needs t = 2 ms of CPU each time. Each job must finish before the next release: the deadline d equals the period.",
+ "elements": [
+  {
+   "id": "lT",
+   "type": "text",
+   "x": 20,
+   "y": 83,
+   "text": "T",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 50,
+   "y": 70,
+   "w": 570,
+   "h": 28,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "ticks": [
+    0,
+    5,
+    10,
+    15
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 34,
+    "w": 296
+   }
+  },
+  {
+   "id": "r0",
+   "type": "text",
+   "x": 50.0,
+   "y": 58,
+   "text": "↓ release",
+   "anchor": "start",
+   "tone": "info",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 34.0
+   }
+  },
+  {
+   "id": "w0",
+   "type": "box",
+   "x": 50.0,
+   "y": 128,
+   "w": 190.0,
+   "h": 26,
+   "label": "job 1: 0–5",
+   "tone": "muted",
+   "fill": "none",
+   "dashed": true,
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 34.0,
+    "w": 98.66666666666666
+   }
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 240.0,
+   "y": 58,
+   "text": "↓ release",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 132.66666666666666
+   }
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 240.0,
+   "y": 128,
+   "w": 190.0,
+   "h": 26,
+   "label": "job 2: 5–10",
+   "tone": "muted",
+   "fill": "none",
+   "dashed": true,
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 132.66666666666666,
+    "w": 98.66666666666666
+   }
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 430.0,
+   "y": 58,
+   "text": "↓ release",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 231.33333333333331
+   }
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 430.0,
+   "y": 128,
+   "w": 190.0,
+   "h": 26,
+   "label": "job 3: 10–15",
+   "tone": "muted",
+   "fill": "none",
+   "dashed": true,
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 231.33333333333331,
+    "w": 98.66666666666669
+   }
+  },
+  {
+   "id": "u",
+   "type": "text",
+   "x": 320.0,
+   "y": 196,
+   "text": "",
+   "anchor": "middle",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Job 1 is released at 0 ms. It must finish by 5 ms. It runs 0–2 and finishes 3 ms early.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job 2 is released at 5 ms. It must finish by 10 ms. It runs 5–7 and finishes 3 ms early.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job 3 is released at 10 ms. It must finish by 15 ms. It runs 10–12 and finishes 3 ms early.",
+   "patches": [
+    {
+     "id": "r2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "3"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every window of 5 ms holds 2 ms of work, so T uses 2/5 = 40 % of the CPU. That fraction is its utilisation, U = t/p.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "text": "U = t / p = 2/5 = 0.4"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "title": "Event latency, piece by piece",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "A sensor raises an interrupt at time 0 µs. Before the real-time task that handles it can run, the system goes through four delays. The top timeline is a kernel that cannot be preempted during a long system call; the bottom one is a preemptible kernel.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 50,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "label": "non-preemptible kernel (µs)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 160,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "label": "preemptible kernel (µs)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "sum",
+   "type": "text",
+   "x": 320.0,
+   "y": 262,
+   "text": "",
+   "anchor": "middle",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Interrupt latency (4 µs): the CPU finishes the current instruction, notices the interrupt, saves the state of whatever was running and jumps to the handler.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The interrupt service routine (3 µs) reads the device and marks the waiting real-time task ready. The task still is not running.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dispatch latency, conflict phase (6 µs): a low-priority process is inside a kernel call that cannot be preempted, and it holds a resource the task needs. The scheduler must wait for both to be released.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 7,
+        "to": 13,
+        "label": "conflict",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dispatch phase (2 µs): the context switch to the real-time task. At 15 µs the task finally starts to respond.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 7,
+        "to": 13,
+        "label": "conflict",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "disp",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Event latency = 4 + 3 + 6 + 2 = 15 µs. The task then does its 5 µs of work.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 7,
+        "to": 13,
+        "label": "conflict",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "disp",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 15,
+        "to": 20,
+        "label": "task",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "event latency 15 µs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a preemptible kernel the long system call can be interrupted, so the conflict phase shrinks to 1 µs and the event latency to 10 µs. Hard real-time systems need a preemptible kernel for exactly this reason.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "conflict",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "disp",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "task",
+        "tone": "success",
+        "fill": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "event latency 15 µs → 10 µs"
+     }
+    }
+   ]
+  }
+ ]
+}

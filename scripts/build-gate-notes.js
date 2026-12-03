@@ -50,7 +50,9 @@ const DEFAULTS = {
 const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": ["map", "qm"], "comb-workbench": ["mux", "implement", "decoder"], "adder-race": ["race", "scaling"], "flipflop-scope": ["scope", "tables"], "counter-fsm": ["counter", "fsm"], "converter-bench": ["sar", "dac"],
   // Discrete Mathematics labs (one per chapter).
   "truth-table": ["table", "compare"], "quantifier-lab": ["evaluate", "models"], "relation-lab": ["matrix", "closure"], "hasse-lab": ["diagram", "lattice"],
-  "group-lab": ["table", "subgroups"], "counting-lab": ["twelvefold", "pie"], "recurrence-lab": ["iterate", "series"], "graph-lab": ["explore", "colour", "tours"] };
+  "group-lab": ["table", "subgroups"], "counting-lab": ["twelvefold", "pie"], "recurrence-lab": ["iterate", "series"], "graph-lab": ["explore", "colour", "tours"],
+  // Operating Systems labs.
+  "scheduler-lab": ["gantt", "compare"] };
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {

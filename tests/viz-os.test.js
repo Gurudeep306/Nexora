@@ -67,6 +67,8 @@ test('bad gantt, queue, stack and code are refused', () => {
   some(bad((s) => { s.elements[3].current = 9 }), 'current');
   some(bad((s) => { s.elements[3].marks = [7] }), 'marks');
   some(bad((s) => { s.elements[4].bars = 'x' }), 'bars');
+  some(bad((s) => { s.elements[4].h = 60 }), '.h');
+  some(bad((s) => { s.elements[4].max = 0 }), '.max');
 });
 
 test('the cursor and the code line tween; the queue takes the new items', () => {

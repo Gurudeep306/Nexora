@@ -325,5 +325,2455 @@
   ],
   "common_wrong": [],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which one of the following CPU scheduling policies is **non-preemptive** by its definition?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "B",
+    "t": "Longest remaining time first"
+   },
+   {
+    "l": "C",
+    "t": "Highest response ratio next"
+   },
+   {
+    "l": "D",
+    "t": "Round robin"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "SRTF re-decides at every arrival and takes the CPU from the running process when a newcomer is strictly shorter: preemptive.",
+   "LRTF moves the CPU whenever another process has more remaining time: preemptive.",
+   "HRRN computes response ratios only when the running process finishes its burst and never interrupts it: non-preemptive.",
+   "Round robin ends every time quantum with a timer interrupt: preemptive."
+  ],
+  "concept": "HRRN, SJF, LJF and FCFS decide only when the CPU is free.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "LRTF is the preemptive form of LJF; it re-decides as remaining times change."
+   }
+  ],
+  "blocks": [
+   "hrrn",
+   "preempt-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Non-preemptive SJF can starve a long job"
+   },
+   {
+    "l": "B",
+    "t": "HRRN can starve a long job"
+   },
+   {
+    "l": "C",
+    "t": "FCFS can starve a process"
+   },
+   {
+    "l": "D",
+    "t": "SRTF can starve a long job"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: non-preemptive SJF always picks the shortest waiting burst, so a long job can be passed over again and again while short jobs keep arriving. True.",
+   "B: under HRRN a waiting job's ratio 1 + W/S grows without limit, and a job can overtake it only by having waited a fixed fraction as long itself, so nothing starves. False.",
+   "C: FCFS serves in arrival order; every job eventually reaches the head of the queue. False.",
+   "D: SRTF starves a long job behind a stream of short arrivals. True."
+  ],
+  "concept": "Starvation comes from a policy's preferences (shortest first, priority), not from preemption as such.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "HRRN was designed to stop starvation: waiting raises every job's ratio."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Non-preemptive SJF has the same preference for short jobs and starves long ones too."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "trap-starvation-statements",
+   "hrrn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five processes arrive at the given times (ms) with the given CPU bursts (ms): P1 (0, 9), P2 (2, 4), P3 (3, 7), P4 (5, 2), P5 (9, 3). Using shortest remaining time first, the average turnaround time is ______ ms.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "t = 2: P2 (4) < P1's 7 left: preempt. t = 3: P3 (7) is not < P2's 3. t = 5: P4 (2) is not < P2's 1. P2 ends at 6.",
+   "t = 6: P1 7, P3 7, P4 2 → P4 runs 6–8. t = 8: P1 7 and P3 7 tie; P1 arrived first → P1 runs.",
+   "t = 9: P5 (3) < P1's 6 left: preempt. P5 runs 9–12, then P1 12–18, then P3 18–25.",
+   "CT = 18, 6, 25, 8, 12; TAT = 18, 4, 22, 3, 3; average = 50/5 = 10."
+  ],
+  "concept": "SRTF: compare each newcomer with the running process's remaining time; TAT = CT − AT.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "5 is the average waiting time (TAT − BT), not turnaround."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "srtf-procedure",
+   "srtf-tie-rule"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at 0, 1, 4, 6 ms with bursts 10, 3, 6, 1 ms. With preemptive shortest remaining time first, the average waiting time is ______ ms (to two decimal places).",
+  "answer": [
+   2.75,
+   2.75
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 9: P2 1–4.",
+   "t = 4: P1 9, P3 6 → P3 4–6. t = 6: P4 (1) < P3's 4: P4 6–7. Then P3 7–11, P1 11–20.",
+   "WT = CT − AT − BT: P1 20 − 0 − 10 = 10, P2 4 − 1 − 3 = 0, P3 11 − 4 − 6 = 1, P4 7 − 6 − 1 = 0.",
+   "Average = 11/4 = 2.75."
+  ],
+  "concept": "Under SRTF use WT = CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "Using start − arrival gives P1 0 and P3 0, missing the waits after preemption."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "trap-srtf-waiting"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A (0, 9), B (1, 5), C (3, 2) and D (5, 4) are given as (arrival, burst). Which option gives the average waiting times under preemptive SRTF and under non-preemptive SJF?",
+  "options": [
+   {
+    "l": "A",
+    "t": "SRTF = 4.5, NP-SJF = 6.5"
+   },
+   {
+    "l": "B",
+    "t": "SRTF = 4, NP-SJF = 6"
+   },
+   {
+    "l": "C",
+    "t": "SRTF = 4, NP-SJF = 6.5"
+   },
+   {
+    "l": "D",
+    "t": "SRTF = 5, NP-SJF = 7.5"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "SRTF: A 0–1; B (5) < A's 8: B 1–3; C (2) < B's 3: C 3–5; at 5: A 8, B 3, D 4 → B 5–8, D 8–12, A 12–20.",
+   "SRTF waits: A 20 − 0 − 9 = 11, B 8 − 1 − 5 = 2, C 0, D 12 − 5 − 4 = 3 → 16/4 = 4.",
+   "NP-SJF: A runs 0–9 untouched; then C 9–11, D 11–15, B 15–20. Waits 0, 14, 6, 6 → 26/4 = 6.5."
+  ],
+  "concept": "The same jobs under both forms; preemption lets B and C in early.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "6 comes from letting C start before A finishes, which non-preemptive SJF does not do."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "sjf",
+   "ex-srtf-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Under shortest remaining time first, P1 (arrival 0, burst 15), P2 (5, 20), P3 (18, 6) and P4 (30, 12) are scheduled (times in ms). The total waiting time of P2 is ______ ms.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "t = 5: P2 (20) is not < P1's 10. P1 finishes at 15; P2 runs 15–18.",
+   "t = 18: P3 (6) < P2's 17: preempt. P3 runs 18–24.",
+   "P2 resumes at 24 with 17; at 30, P4 (12) is not < P2's 11. P2 finishes at 41.",
+   "WT(P2) = 41 − 5 − 20 = 16 (10 behind P1, 6 behind P3)."
+  ],
+  "concept": "Waiting time of one process under SRTF: CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "Counts only the wait before P2's first run, not the 6 units after P3 preempts it."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "trap-srtf-waiting"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four CPU-bound processes arrive at 0, 1, 2, 3 with bursts 8, 3, 6, 1. Under shortest remaining time first (a newcomer preempts only if strictly shorter), how many context switches occur, not counting the one at time 0 and the one at the end?",
+  "answer": [
+   4,
+   4
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 7: P2 1–4. At 2, P3 (6) is not < 2; at 3, P4 (1) is not < P2's 1.",
+   "At 4: P1 7, P3 6, P4 1 → P4 4–5, then P3 5–11, then P1 11–18.",
+   "Bars: P1, P2, P4, P3, P1 → 4 changes of process."
+  ],
+  "concept": "Count changes of process on the Gantt chart.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Preempting P2 at 3 on a tie (1 = 1) is not allowed under the strict rule."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "srtf-tie-rule",
+   "trap-cs-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes 0, 1, 2 arrive at time 0 with CPU bursts 4, 5 and 7. The scheduler uses longest remaining time first and breaks ties in favour of the lowest process id. The average turnaround time is ______.",
+  "answer": [
+   15,
+   15
+  ],
+  "solution": [
+   "P2 runs until its remaining time ties with P1 (5 at t = 2); then they alternate one unit at a time, the tie going to the lower id.",
+   "When all three reach 4 left, they take turns P0, P1, P2 one unit each until the end.",
+   "LRTF evens out the remaining times, so the jobs finish one unit apart at the very end: total work 16, completions 14, 15, 16.",
+   "All arrived at 0, so TAT = CT: (14 + 15 + 16)/3 = 15."
+  ],
+  "concept": "LRTF re-decides every unit; jobs finish together at the end.",
+  "common_wrong": [
+   {
+    "answer": 11.67,
+    "why": "Deciding only at arrivals runs each job to the end, longest first (that is LJF): completions 7, 12, 16."
+   }
+  ],
+  "blocks": [
+   "lrtf",
+   "ex-lrtf",
+   "trap-lrtf-ties"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three processes arrive at time 0 with total execution times 10, 20 and 40 ms. Each spends the first 10% of its time on I/O, the next 80% computing and the last 10% on I/O. The scheduler runs the ready process with the shortest remaining compute time, and switches only when the running process blocks or finishes its compute burst. I/O overlaps fully. The percentage of time the CPU is idle is ______ (to one decimal place).",
+  "answer": [
+   8.1,
+   8.3
+  ],
+  "solution": [
+   "I/O first: P1 ready at 1, P2 at 2, P3 at 4 (compute bursts 8, 16, 32).",
+   "CPU idle 0–1. P1 1–9 (P1's last I/O 9–10). P2 9–25 (last I/O 25–27). P3 25–57 (last I/O 57–61).",
+   "Everything ends at 61. Idle 1 + 4 = 5 units.",
+   "5/61 ≈ 8.2%."
+  ],
+  "concept": "SRTF-style scheduling with I/O: idle at the start and during the last final I/O.",
+  "common_wrong": [
+   {
+    "answer": 1.6,
+    "why": "Forgets the idle time during P3's final I/O (57–61)."
+   }
+  ],
+  "blocks": [
+   "srtf-io",
+   "ex-srtf-io-idle",
+   "idle-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Under preemptive SRTF, P1 arrives at 0 (burst 6), P2 at 1 (burst 3), P3 at 2 (burst 5) and P4 at 4 (burst x), all in ms, x a positive integer. If the average waiting time is 4 ms, then x = ______.",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 5: P2 1–4 (at 2, P3's 5 is not < 2). So P2 waits 0.",
+   "At 4: P1 5, P3 5, P4 x. If x < 5, P4 runs 4 to 4 + x, then P1 to 9 + x, then P3 to 14 + x.",
+   "Waits: P1 3 + x, P2 0, P3 7 + x, P4 0 → total 10 + 2x = 4 × 4 = 16 → x = 3 (< 5, consistent).",
+   "If x ≥ 5, P4 runs last and the total is 20 (average 5) for every such x, so x = 3 is the only answer."
+  ],
+  "concept": "Solve for an unknown burst by splitting on where it falls in the order.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Arithmetic slip: 10 + 2x = 14 uses the wrong total."
+   }
+  ],
+  "blocks": [
+   "ex-srtf-unknown",
+   "srtf-procedure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Three processes arrive at time 0 with CPU bursts 12, 7 and 20 ms. Knowing the bursts in advance, the minimum achievable average waiting time with a non-preemptive scheduler is ______ ms (to two decimal places).",
+  "answer": [
+   8.66,
+   8.67
+  ],
+  "solution": [
+   "All present at 0: shortest first is optimal. Order 7, 12, 20.",
+   "Waits 0, 7, 19 → 26/3 ≈ 8.67."
+  ],
+  "concept": "SJF is optimal when all jobs are present together.",
+  "common_wrong": [
+   {
+    "answer": 10.67,
+    "why": "Order 12, 7, 20 (as listed) gives waits 0, 12, 19."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "ex-sjf-all-zero"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q12",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Jobs J1 (arrival 0, burst 6), J2 (arrival 0.5, burst 4) and J3 (arrival 1, burst 1) are to be scheduled **non-preemptively** so that the average turnaround time is as small as possible. Which sequence is optimal, and for how long does it leave the CPU idle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "J1, J3, J2 with 0 idle"
+   },
+   {
+    "l": "B",
+    "t": "J3, J2, J1 with 1 unit idle"
+   },
+   {
+    "l": "C",
+    "t": "J2, J3, J1 with 0.5 unit idle"
+   },
+   {
+    "l": "D",
+    "t": "J3, J1, J2 with 1 unit idle"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Start J1 at once: J1 0–6, J3 6–7, J2 7–11: total turnaround 6 + 10.5 + 6 = 22.5.",
+   "Idle until 1, then J3 1–2, J2 2–6, J1 6–12: total 1 + 5.5 + 12 = 18.5.",
+   "J2 first (idle 0.5): J2 0.5–4.5, J3 4.5–5.5, J1 5.5–11.5: total 4 + 4.5 + 11.5 = 20. J3, J1, J2 gives 20.5.",
+   "Best: J3, J2, J1 with 1 unit of idle time (average ≈ 6.17)."
+  ],
+  "concept": "An optimal non-preemptive schedule may insert idle time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Starting the only ready job is what SJF does, but it blocks the short jobs arriving just after."
+   }
+  ],
+  "blocks": [
+   "inserted-idle",
+   "idle-time",
+   "ex-inserted-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q13",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A (0, 4), B (1, 7), C (3, 3) and D (5, 1) are given as (arrival, burst). Which policy gives the lowest average turnaround time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS"
+   },
+   {
+    "l": "B",
+    "t": "Non-preemptive SJF"
+   },
+   {
+    "l": "C",
+    "t": "SRTF"
+   },
+   {
+    "l": "D",
+    "t": "Round robin with quantum 2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "FCFS: A 0–4, B 4–11, C 11–14, D 14–15: TAT 4, 10, 11, 10 → 8.75.",
+   "NP-SJF: A 0–4, C 4–7, D 7–8, B 8–15: TAT 4, 14, 4, 3 → 6.25.",
+   "SRTF: A 0–4 (B and C not shorter than A's remaining), C 4–5, D (1) < C's 2: D 5–6, C 6–8, B 8–15: TAT 4, 14, 5, 1 → 6.",
+   "RR, q = 2: A 0–2, B 2–4, A 4–6, C 6–8, B 8–10, D 10–11, C 11–12, B 12–15: TAT 6, 14, 9, 6 → 8.75."
+  ],
+  "concept": "SRTF minimises average turnaround among all policies.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Non-preemptive SJF cannot let D in at time 5 and ends at 6.25."
+   }
+  ],
+  "blocks": [
+   "compare-table",
+   "srtf-optimal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A scheduler predicts CPU bursts by exponential averaging with α = 0.25 and initial guess τ0 = 12 ms. A process's first three bursts are 8, 16 and 4 ms. The prediction for its fourth burst, τ3, is ______ ms (to two decimal places).",
+  "answer": [
+   10.18,
+   10.19
+  ],
+  "solution": [
+   "τ1 = 0.25·8 + 0.75·12 = 11.",
+   "τ2 = 0.25·16 + 0.75·11 = 12.25.",
+   "τ3 = 0.25·4 + 0.75·12.25 = 10.1875 ≈ 10.19."
+  ],
+  "concept": "τ(n+1) = α t(n) + (1 − α) τ(n).",
+  "common_wrong": [
+   {
+    "answer": 6.56,
+    "why": "Swaps α and 1 − α, giving the last burst weight 0.75: τ1 = 9, τ2 = 14.25, τ3 ≈ 6.56."
+   }
+  ],
+  "blocks": [
+   "exp-avg",
+   "ex-exp-avg"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "n jobs with known, unequal run times are all submitted at the same time to one CPU. Which order of running them minimises the average turnaround time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Increasing order of run time"
+   },
+   {
+    "l": "B",
+    "t": "Decreasing order of run time"
+   },
+   {
+    "l": "C",
+    "t": "Order of submission"
+   },
+   {
+    "l": "D",
+    "t": "Every order gives the same average"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Total waiting = Σ (n − k)·c_k, where c_k is the run time in position k.",
+   "Swapping a longer job with the shorter one right after it lowers the total by their difference, so the optimum is increasing order of run time.",
+   "TAT = WT + run time, and the run times are fixed, so the same order minimises average turnaround."
+  ],
+  "concept": "Shortest-first is optimal when all jobs are present together.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The finishing time of the last job is the same for every order, but the average is not."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "sjf-tat-throughput"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes A (0, 5), B (1, 7), C (2, 2) and D (3, 4) are given as (arrival, burst) and scheduled by highest response ratio next. The average waiting time is ______.",
+  "answer": [
+   4.25,
+   4.25
+  ],
+  "solution": [
+   "A runs 0–5 (alone at 0, non-preemptive).",
+   "t = 5: ratios B (4 + 7)/7 ≈ 1.57, C (3 + 2)/2 = 2.5, D (2 + 4)/4 = 1.5 → C 5–7.",
+   "t = 7: B (6 + 7)/7 ≈ 1.86, D (4 + 4)/4 = 2 → D 7–11, then B 11–18.",
+   "Waits: A 0, B 10, C 3, D 4 → 17/4 = 4.25."
+  ],
+  "concept": "HRRN ratio (W + S)/S at every completion.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Running B before D at 7 because B has waited longer ignores the burst in the ratio: waits 0, 6, 3, 11."
+   }
+  ],
+  "blocks": [
+   "hrrn",
+   "ex-hrrn-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q17",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Three jobs with run times 4, 7 and x are waiting at the same time. The order 4, x, 7 minimises the average waiting time exactly when",
+  "options": [
+   {
+    "l": "A",
+    "t": "x < 4"
+   },
+   {
+    "l": "B",
+    "t": "4 ≤ x ≤ 7"
+   },
+   {
+    "l": "C",
+    "t": "x > 7"
+   },
+   {
+    "l": "D",
+    "t": "x ≤ 7"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Shortest-first is optimal, so 4, x, 7 is optimal when x sits between 4 and 7 in sorted order.",
+   "If x = 4 or x = 7 there is a tie, and either order of equal jobs gives the same average, so the end points are included.",
+   "So 4 ≤ x ≤ 7."
+  ],
+  "concept": "Place an unknown job by its size in shortest-first order.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "For x < 4 the order x, 4, 7 is strictly better."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "ex-sjf-unknown"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a round-robin scheduler, the time quantum is made longer than the longest CPU burst of any process. The resulting schedule is the same as that of",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest job first"
+   },
+   {
+    "l": "B",
+    "t": "First-come, first-served"
+   },
+   {
+    "l": "C",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "D",
+    "t": "Non-preemptive priority scheduling"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With q at least every burst, the timer never expires before a burst ends, so no process is ever preempted.",
+   "Processes are taken from the front of a FIFO queue in arrival order and run to the end of their bursts: that is FCFS."
+  ],
+  "concept": "A quantum that never expires turns round robin into FCFS.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Round robin never reorders the queue by burst length; only SJF does."
+   }
+  ],
+  "blocks": [
+   "rr-large-q",
+   "ex-rr-fcfs-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Jobs a, b, c, d, e are in the ready queue at time 0 in that order, with CPU bursts 3, 2, 6, 1 and 4. They are scheduled round robin with a time quantum of 1 and no switching cost. The completion time of job e is ______.",
+  "answer": [
+   14,
+   14
+  ],
+  "solution": [
+   "e has burst 4, so it finishes in round 4; every job before it has received min(b, 4) units by then.",
+   "a: 3, b: 2, c: min(6, 4) = 4, d: 1; e itself: 4.",
+   "C_e = 3 + 2 + 4 + 1 + 4 = 14 (no job comes after e)."
+  ],
+  "concept": "With q = 1 and everyone present, count the units every other job received before the job's last unit.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "16 is the completion of c, the last job to finish; e finishes in round 4."
+   },
+   {
+    "answer": 4,
+    "why": "4 is e's burst, its completion only if it ran alone."
+   }
+  ],
+  "blocks": [
+   "rr-q1-shortcut",
+   "ex-rr-q1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match each job in List I with the discipline in List II that suits it.\n\n| List I | List II |\n|---|---|\n| P. Time-sharing terminals | 1. SCAN |\n| Q. Batch jobs of similar length | 2. LIFO (a stack) |\n| R. Nested interrupt handling | 3. Round robin |\n| S. Disk arm movement | 4. FIFO |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3, Q-4, R-2, S-1"
+   },
+   {
+    "l": "B",
+    "t": "P-4, Q-3, R-2, S-1"
+   },
+   {
+    "l": "C",
+    "t": "P-3, Q-4, R-1, S-2"
+   },
+   {
+    "l": "D",
+    "t": "P-1, Q-4, R-2, S-3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Time-sharing gives every user a turn every few tens of ms: round robin (3).",
+   "Batch jobs with no user waiting are run in order of arrival: FIFO (4).",
+   "The most recent interrupt is finished first, then the one it interrupted: LIFO (2).",
+   "The disk arm sweeps across the cylinders like an elevator: SCAN (1)."
+  ],
+  "concept": "Round robin is the policy of time-sharing systems.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "FIFO gives no bounded response time, so it does not suit time-sharing."
+   }
+  ],
+  "blocks": [
+   "policy-matching",
+   "rr-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five processes share a CPU under round robin. Each context switch takes 1 ms. Every process must get the CPU again within 45 ms after its turn ends, and the quantum should be as large as possible to keep switching overhead low. The largest quantum, in ms, is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "After a process's turn ends, the other n − 1 = 4 processes each run one quantum, and n = 5 switches happen (into each of them and back).",
+   "(n − 1)q + ns ≤ t: 4q + 5 ≤ 45.",
+   "q ≤ 40/4 = 10 ms."
+  ],
+  "concept": "Response bound with switching cost: (n − 1)q + ns ≤ t.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Using n quanta, 5q + 5 ≤ 45, counts the process's own turn inside the gap."
+   },
+   {
+    "answer": 11.25,
+    "why": "Ignoring the switches gives 4q ≤ 45."
+   }
+  ],
+  "blocks": [
+   "rr-response-bound",
+   "ex-rr-bound-switch",
+   "trap-bound-reading"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "P1 arrives at time 0 with burst 6, P2 at time 2 with burst 8 and P3 at time 4 with burst 3. What are the completion orders under FCFS and under round robin with a quantum of 3?",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS: P1, P2, P3; RR: P1, P2, P3"
+   },
+   {
+    "l": "B",
+    "t": "FCFS: P1, P3, P2; RR: P1, P3, P2"
+   },
+   {
+    "l": "C",
+    "t": "FCFS: P1, P2, P3; RR: P1, P3, P2"
+   },
+   {
+    "l": "D",
+    "t": "FCFS: P1, P3, P2; RR: P3, P1, P2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "FCFS: P1 0–6, P2 6–14, P3 14–17: order P1, P2, P3.",
+   "RR: P1 0–3; P2 arrived at 2, so the queue is P2, P1. P2 3–6; P3 arrived at 4, so the queue is P1, P3, P2.",
+   "P1 6–9 (done), P3 9–12 (done), P2 12–17 (done): order P1, P3, P2."
+  ],
+  "concept": "Round robin lets a short later arrival overtake a long earlier one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Under RR, P3 (burst 3) finishes in its first turn, long before P2 (burst 8)."
+   }
+  ],
+  "blocks": [
+   "rr-procedure",
+   "ex-rr-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes A, B and C each repeat a loop: compute, then one I/O operation of 40 ms on a device of their own. A computes 30 ms, B 20 ms and C 40 ms per iteration. They start at 0, 5 and 10 ms in a round-robin system with a 10 ms quantum and negligible switching cost. The time, in ms, at which C completes its first I/O operation is ______.",
+  "answer": [
+   130,
+   130
+  ],
+  "solution": [
+   "A 0–10, B 10–20, C 20–30, A 30–40, B 40–50: B has had 20 ms and starts I/O at 50.",
+   "C 50–60, A 60–70: A has had 30 ms and starts I/O at 70.",
+   "Only C is ready: C 70–80 and 80–90, completing its 40 ms at 90.",
+   "C's I/O runs 90–130."
+  ],
+  "concept": "A process in I/O leaves the circle; the I/O completes at burst end + t_io.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "90 is when C's first I/O starts, not when it completes."
+   }
+  ],
+  "blocks": [
+   "rr-io",
+   "ex-rr-io",
+   "trap-io-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at time 0 with bursts 5, 9, 3 and 6 ms. For round robin they are queued in the order P1, P2, P3, P4 with a quantum of 4 ms. The absolute difference between the average turnaround times (in ms) of SJF and of round robin is ______.",
+  "answer": [
+   6,
+   6
+  ],
+  "solution": [
+   "SJF: P3 0–3, P1 3–8, P4 8–14, P2 14–23: average (3 + 8 + 14 + 23)/4 = 12.",
+   "RR: P1 0–4, P2 4–8, P3 8–11 (done), P4 11–15, P1 15–16 (done), P2 16–20, P4 20–22 (done), P2 22–23 (done).",
+   "RR completions 16, 23, 11, 22: average 72/4 = 18.",
+   "|12 − 18| = 6."
+  ],
+  "concept": "All arrive at 0, so turnaround = completion time; draw both charts.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "18 is round robin's average turnaround on its own; the question asks for the difference from SJF's 12."
+   }
+  ],
+  "blocks": [
+   "ex-rr-vs-sjf",
+   "rr-compare-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A, B and C arrive at time 0 in that order and run under round robin with a quantum of 2. Switching to another process after one finishes also counts as a context switch. There are exactly two context switches from B to C and exactly one from C to B. Which of the following CANNOT be the CPU bursts of A, B and C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A = 2, B = 3, C = 5"
+   },
+   {
+    "l": "B",
+    "t": "A = 1, B = 4, C = 4"
+   },
+   {
+    "l": "C",
+    "t": "A = 2, B = 5, C = 3"
+   },
+   {
+    "l": "D",
+    "t": "A = 1, B = 3, C = 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Two B → C switches and one C → B switch means the turns go A, B, C, B, C and B never runs again.",
+   "So B needs exactly two turns, 2 < B ≤ 4, and C needs a second turn, C > 2 (any further C turns merge).",
+   "Option C has B = 5, which needs a third turn: the order becomes A B C B C B, with two C → B switches."
+  ],
+  "concept": "Turn switch counts into the order of turns, then into inequalities on the bursts.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "C = 5 needs three turns, but the last one follows its second with no switch, so the counts still hold."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "ex-rr-reverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A round-robin scheduler uses a 12 ms quantum and every context switch takes 0.5 ms. If every process always uses its full quantum, the percentage of CPU time spent on useful work is ______.",
+  "answer": [
+   96,
+   96
+  ],
+  "solution": [
+   "Each 12 ms of work is followed by one 0.5 ms switch.",
+   "Useful share = 12/12.5 = 0.96, that is 96 %."
+  ],
+  "concept": "Useful share = q/(q + s).",
+  "common_wrong": [
+   {
+    "answer": 95.8,
+    "why": "0.5/12 ≈ 4.2 % is the switch time over the quantum, not over the whole cycle."
+   }
+  ],
+  "blocks": [
+   "rr-utilisation",
+   "ex-rr-util"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1, P2, P3, P4 are in the ready queue at time 0 in that order, with bursts 7, 4, 9 and 3. Round robin with a quantum of 3. A context switch is counted every time the CPU moves to a different process, including after a process finishes, but not the first dispatch. The number of context switches is ______.",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "Chart: P1 0–3, P2 3–6, P3 6–9, P4 9–12 (done), P1 12–15, P2 15–16 (done), P3 16–19, P1 19–20 (done), P3 20–23 (done).",
+   "Nine pieces, no two neighbours the same: 8 switches.",
+   "Check: ⌈7/3⌉ + ⌈4/3⌉ + ⌈9/3⌉ + ⌈3/3⌉ = 3 + 2 + 3 + 1 = 9 pieces."
+  ],
+  "concept": "Switches = changes of process in the chart; a burst b needs ⌈b/q⌉ turns.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "9 counts the first dispatch too."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "ex-rr-count-cs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q11",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following statements about round-robin scheduling with quantum q are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With n processes always ready and free switching, a process gets the CPU again within (n − 1)q after its turn ends."
+   },
+   {
+    "l": "B",
+    "t": "Increasing q never increases the average turnaround time."
+   },
+   {
+    "l": "C",
+    "t": "Round robin needs to know the CPU burst lengths in advance."
+   },
+   {
+    "l": "D",
+    "t": "No ready process can starve under round robin."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: every other process runs at most one quantum before the process's next turn. True.",
+   "B: false; average turnaround can go up as q grows (11 at q = 1 but 11.5 at q = 2 in the lesson's running example).",
+   "C: false; round robin only needs a timer.",
+   "D: true; the FIFO queue guarantees a turn within a bounded time."
+  ],
+  "concept": "Round robin: bounded wait, no burst knowledge, turnaround not monotonic in q.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "Turnaround is not monotonic in the quantum."
+   }
+  ],
+  "blocks": [
+   "rr-response-bound",
+   "trap-small-q",
+   "sweep-table",
+   "rr-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-03-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1 arrives at time 0 with burst 3, P2 at time 1 with burst 4, and P3 at time 2 with burst 2. Round robin with a quantum of 2; a process arriving at the instant a quantum expires is queued before the preempted process. The average waiting time is ______ (to two decimal places).",
+  "answer": [
+   3.33,
+   3.34
+  ],
+  "solution": [
+   "P1 0–2. At 2 P1 expires as P3 arrives: P3 joins first, so the queue is P2, P3, P1.",
+   "P2 2–4 (2 left), P3 4–6 (done), P1 6–7 (done), P2 7–9 (done).",
+   "Waiting = CT − AT − BT: P1 7 − 0 − 3 = 4, P2 9 − 1 − 4 = 4, P3 6 − 2 − 2 = 2.",
+   "Average = 10/3 ≈ 3.33."
+  ],
+  "concept": "The same-instant rule: newcomer first.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Queuing the preempted P1 before P3 gives P1 4–5, P3 5–7 and an average of 3."
+   }
+  ],
+  "blocks": [
+   "tie-rule",
+   "ex-rr-tie"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P1 (arrival 0, burst 4, priority 1), P2 (arrival 1, burst 3, priority 4) and P3 (arrival 2, burst 2, priority 2) are scheduled by non-preemptive priority scheduling, where a LARGER number means a higher priority. Which process runs second?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P1"
+   },
+   {
+    "l": "B",
+    "t": "P2"
+   },
+   {
+    "l": "C",
+    "t": "P3"
+   },
+   {
+    "l": "D",
+    "t": "It cannot be decided without the time quantum"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "At 0 only P1 has arrived, so it runs first and, without preemption, keeps the CPU until 4.",
+   "At 4, P2 (priority 4) and P3 (priority 2) are waiting. Larger is higher here, so P2 runs second."
+  ],
+  "concept": "Read which way the priority numbers run before scheduling.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That treats the smaller number as the higher priority, the opposite of what the question says."
+   },
+   {
+    "answer": "A",
+    "why": "P1 runs first, not second."
+   }
+  ],
+  "blocks": [
+   "priority-convention",
+   "nonpreemptive-priority"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at times 0, 3, 4, 6 with CPU bursts 9, 5, 3, 4 and priorities 2, 0, 3, 1 (0 is the highest). There is no I/O. Under preemptive priority scheduling, the average waiting time is ______ (to two decimal places).",
+  "answer": [
+   6.25,
+   6.25
+  ],
+  "solution": [
+   "P1 runs 0–3. At 3, P2 (0) preempts P1 (6 left) and runs 3–8; P3 (3) at 4 and P4 (1) at 6 are worse than P2.",
+   "At 8: P4 (1) is best and runs 8–12, then P1 (2) 12–18, then P3 (3) 18–21.",
+   "WT = CT − AT − BT: P1 18 − 0 − 9 = 9, P2 8 − 3 − 5 = 0, P3 21 − 4 − 3 = 14, P4 12 − 6 − 4 = 2.",
+   "Average = 25/4 = 6.25."
+  ],
+  "concept": "Preemptive priority: compare at every arrival; WT = CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Using start − arrival for P1 counts only its wait before it first ran (0) and ignores its wait from 3 to 12."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "prio-procedure",
+   "ex-pp-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "R arrives at 0 (CPU time 10, priority 2), S at 2 (4, priority 6) and T at 5 (6, priority 4). A larger number is a higher priority. What is T's turnaround time under preemptive and under non-preemptive priority scheduling, respectively?",
+  "options": [
+   {
+    "l": "A",
+    "t": "7 and 15"
+   },
+   {
+    "l": "B",
+    "t": "7 and 9"
+   },
+   {
+    "l": "C",
+    "t": "1 and 9"
+   },
+   {
+    "l": "D",
+    "t": "15 and 7"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Preemptive: R 0–2; S (6) preempts at 2 and runs 2–6 (T (4) arriving at 5 is worse than S). At 6, T (4) beats R (2): T 6–12, R 12–20. T's turnaround = 12 − 5 = 7.",
+   "Non-preemptive: R 0–10, then S (6) 10–14, then T 14–20. T's turnaround = 20 − 5 = 15."
+  ],
+  "concept": "The same jobs under both forms of priority scheduling.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "1 and 9 are T's waiting times, not its turnaround times."
+   },
+   {
+    "answer": "D",
+    "why": "The two values are swapped."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "nonpreemptive-priority",
+   "ex-two-modes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each process has a CPU burst, an I/O burst and a CPU burst, and its own I/O device. P1 arrives at 0 with bursts (2, 4, 1) and priority 3; P2 at 1 with (3, 1, 2) and priority 1; P3 at 2 with (1, 2, 3) and priority 2 (1 is the highest). Under preemptive priority scheduling, the finish times of P1, P2 and P3 are",
+  "options": [
+   {
+    "l": "A",
+    "t": "16, 7, 10"
+   },
+   {
+    "l": "B",
+    "t": "15, 7, 10"
+   },
+   {
+    "l": "C",
+    "t": "16, 8, 11"
+   },
+   {
+    "l": "D",
+    "t": "14, 7, 10"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "P1 runs 0–1; P2 (1) arrives and preempts it (1 unit of P1's first burst left). P2 runs 1–4 and starts I/O until 5.",
+   "At 4: P3 (2) beats P1 (3). P3 runs its 1-unit burst 4–5; I/O until 7.",
+   "At 5, P2 returns and is best: it runs its last 2 units 5–7 and finishes at 7.",
+   "At 7, P3 returns and beats P1: P3 runs 7–10 and finishes at 10.",
+   "P1 finishes its first burst 10–11, does I/O 11–15 (CPU idle), runs 15–16 and finishes at 16."
+  ],
+  "concept": "A return from I/O is a decision point for preemptive priority.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "P1 still had 1 unit of its first CPU burst left when it was preempted at 1, so its I/O starts only at 11."
+   }
+  ],
+  "blocks": [
+   "preemptive-priority",
+   "ex-prio-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following scheduling policies can starve a process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "B",
+    "t": "Round robin"
+   },
+   {
+    "l": "C",
+    "t": "Priority scheduling with aging"
+   },
+   {
+    "l": "D",
+    "t": "Multilevel queue scheduling with fixed priority between the queues"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "SRTF lets shorter jobs overtake a long one without limit: it can starve.",
+   "Round robin puts arrivals at the tail, so a process waits at most (n − 1) quanta: no starvation.",
+   "Aging raises a waiting process's priority until it is the best, so its wait is bounded: no starvation.",
+   "With fixed priority between queues, a lower queue runs only when all higher queues are empty; a busy upper queue starves it."
+  ],
+  "concept": "A policy starves when later arrivals can overtake a waiting process without limit.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Aging is exactly the cure for priority starvation."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "starve-table",
+   "aging"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A scheduler gives each ready process a priority equal to minus its remaining CPU time (so less remaining time means a higher priority). It re-evaluates whenever a process arrives and preempts the running process only if some ready process has a strictly higher priority. There is no I/O. This scheduler behaves exactly like",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS"
+   },
+   {
+    "l": "B",
+    "t": "Non-preemptive SJF"
+   },
+   {
+    "l": "C",
+    "t": "SRTF"
+   },
+   {
+    "l": "D",
+    "t": "Round robin"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The process with the least remaining time always runs, and an arrival preempts only if its time is strictly less than the running process's remaining time.",
+   "That is the definition of shortest remaining time first."
+  ],
+  "concept": "FCFS, SJF and SRTF are priority scheduling with particular priorities.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "SJF never preempts; this scheduler does."
+   }
+  ],
+  "blocks": [
+   "prio-generalises"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Priority numbers range from 0 (highest) to 99. The scheduler ages waiting processes by lowering the priority number by 1 for every 25 ms spent in the ready queue. A process enters the ready queue with priority 80 and keeps waiting. After how many milliseconds of waiting does its priority number first become 30?",
+  "answer": [
+   1250,
+   1250
+  ],
+  "solution": [
+   "It must drop 80 − 30 = 50 times.",
+   "Each drop takes 25 ms of waiting: 50 × 25 = 1250 ms."
+  ],
+  "concept": "Aging at rate one step per k units: p steps take p·k units.",
+  "common_wrong": [
+   {
+    "answer": 750,
+    "why": "30 × 25 counts the steps from 30 to 0, not from 80 to 30."
+   }
+  ],
+  "blocks": [
+   "aging",
+   "aging-bound",
+   "ex-aging-rate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A multilevel feedback queue has Q0 (round robin, quantum 3), Q1 (round robin, quantum 6) and Q2 (FCFS). New processes enter Q0; a process that uses up its quantum moves one queue down; a higher queue preempts a lower one, and a preempted process returns to the front of its queue keeping the time it used there. X arrives at 0 (burst 10), Y at 2 (burst 4), Z at 5 (burst 2). There is no I/O. The completion time of X is ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "X runs 0–3 in Q0 and moves to Q1. Y (arrived 2) runs 3–6 in Q0 and moves to Q1 with 1 left. Z (arrived 5) runs 6–8 in Q0 and finishes.",
+   "Q1: X runs its full quantum 8–14 (6 units, 1 left) and moves to Q2. Y runs 14–15 and finishes.",
+   "X runs its last unit 15–16 in Q2. X completes at 16."
+  ],
+  "concept": "MLFQ demotion after a full quantum; short arrivals go first.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "X has 10 − 3 − 6 = 1 unit left after Q1, and Y's last unit in Q1 runs before X's turn in Q2."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "ex-mlfq"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A computer has two processors M1 and M2. Processes A, B, C, D, with CPU bursts 10, 6, 8 and 4 ms, arrive at time 0. Scheduling is non-preemptive. M1's priority order is A > C > D > B and M2's is B > C > A > D; a free processor takes the waiting process that is highest in its own order. Context switches are free. The average waiting time in ms is ______.",
+  "answer": [
+   4,
+   4
+  ],
+  "solution": [
+   "At 0: M1 takes A (0–10) and M2 takes B (0–6).",
+   "At 6, M2 frees: waiting C and D; in M2's order C comes first, so C runs 6–14.",
+   "At 10, M1 frees: only D waits, so D runs 10–14.",
+   "Waiting times (= start times): A 0, B 0, C 6, D 10. Average 16/4 = 4."
+  ],
+  "concept": "Simulate both processors on one clock, applying each processor's own order.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "16/2 averages over only the two processes that waited; the average is over all four."
+   }
+  ],
+  "blocks": [
+   "two-cpu-rule",
+   "ex-two-cpu"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An MLFQ has quanta 5 and 10 in its first two queues and FCFS in the third. A job that needs 25 units of CPU and does no I/O runs alone. Where does it finish?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In Q1, after 10 units there"
+   },
+   {
+    "l": "B",
+    "t": "In Q2, after 10 units there"
+   },
+   {
+    "l": "C",
+    "t": "In Q2, after 20 units there"
+   },
+   {
+    "l": "D",
+    "t": "In Q0, after 25 units there"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "It runs 5 units in Q0 and is demoted, then 10 units in Q1 and is demoted (15 units so far).",
+   "The remaining 25 − 15 = 10 units run in Q2 (FCFS)."
+  ],
+  "concept": "A job finishes in the first queue whose cumulative quanta cover its burst.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "20 = 25 − 5 forgets the 10 units received in Q1."
+   }
+  ],
+  "blocks": [
+   "mlfq-sjf",
+   "ex-mlfq-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1 (arrival 0, burst 4, priority 2), P2 (0, 3, 1), P3 (1, 5, 1) and P4 (2, 2, 2) are scheduled by preemptive priority scheduling with round robin (quantum 2) among processes of equal priority; 1 is the higher priority. The average waiting time is ______ (to one decimal place).",
+  "answer": [
+   5.5,
+   5.5
+  ],
+  "solution": [
+   "Priority 1 first: P2 0–2, P3 2–4, P2 4–5 (P2 done at 5), P3 5–8 (P3 done at 8; it runs on since it is alone in its queue).",
+   "Priority 2: P1 8–10, P4 10–12 (done), P1 12–14 (done).",
+   "WT = CT − AT − BT: P1 14 − 0 − 4 = 10, P2 5 − 0 − 3 = 2, P3 8 − 1 − 5 = 2, P4 12 − 2 − 2 = 8.",
+   "Average = 22/4 = 5.5."
+  ],
+  "concept": "Round robin inside a priority level; levels do not share.",
+  "common_wrong": [
+   {
+    "answer": 5.0,
+    "why": "That is FCFS inside each level (P2 0–3, P3 3–8, P1 8–12, P4 12–14); the question asks for round robin with quantum 2 inside a level."
+   }
+  ],
+  "blocks": [
+   "rr-among-equals",
+   "ex-prio-rr"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-04-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A multilevel feedback queue tends to favour short and I/O-bound processes"
+   },
+   {
+    "l": "B",
+    "t": "In a multilevel queue scheduler, a process stays in the queue it was assigned to"
+   },
+   {
+    "l": "C",
+    "t": "A periodic priority boost prevents starvation in a multilevel feedback queue"
+   },
+   {
+    "l": "D",
+    "t": "A multilevel feedback queue needs every process's CPU burst length in advance"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: short bursts finish in the top queues and I/O-bound processes rarely use up their allotment, so they stay high: true.",
+   "B: membership is permanent in a multilevel queue; moving between queues is what makes it a feedback queue: true.",
+   "C: every period all processes return to the top queue, so a bottom-queue process gets CPU time every period: true.",
+   "D: false; the point of MLFQ is to learn burst behaviour from what each process does."
+  ],
+  "concept": "Multilevel queue = fixed membership; MLFQ = moves by behaviour, boost against starvation.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "MLFQ approximates SJF precisely because it does not need burst lengths."
+   }
+  ],
+  "blocks": [
+   "mlfq",
+   "mlq",
+   "trap-mlfq-mlq"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match each item in Group 1 with its description in Group 2.\n\n| Group 1 | Group 2 |\n|---|---|\n| P. Gang scheduling | 1. Tasks kept in a red-black tree ordered by virtual runtime |\n| Q. Processor affinity | 2. All threads of a parallel job run at the same time on different CPUs |\n| R. Completely Fair Scheduler | 3. An idle CPU takes a waiting process from a busy CPU's queue |\n| S. Pull migration | 4. Keep a process on the CPU whose cache holds its data |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3, Q-4, R-1, S-2"
+   },
+   {
+    "l": "B",
+    "t": "P-2, Q-3, R-1, S-4"
+   },
+   {
+    "l": "C",
+    "t": "P-2, Q-4, R-1, S-3"
+   },
+   {
+    "l": "D",
+    "t": "P-1, Q-3, R-2, S-4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Gang scheduling co-schedules the threads of one job on different CPUs: P-2.",
+   "Processor affinity is the preference for the CPU with a warm cache: Q-4.",
+   "CFS orders runnable tasks by vruntime in a red-black tree and runs the leftmost: R-1.",
+   "Pull migration (work stealing) is an idle CPU taking work: S-3. So P-2, Q-4, R-1, S-3, option C."
+  ],
+  "concept": "Know what each multiprocessor policy is for.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Swaps gang scheduling and pull migration: gang scheduling does not move work between queues."
+   },
+   {
+    "answer": "B",
+    "why": "Affinity keeps a process where it is; it is the opposite of migrating it."
+   }
+  ],
+  "blocks": [
+   "gang-scheduling",
+   "affinity",
+   "cfs-rbtree",
+   "push-pull"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about multiprocessor ready queues are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With a single shared ready queue, no CPU is idle while some process is ready."
+   },
+   {
+    "l": "B",
+    "t": "Per-CPU ready queues remove the need for every CPU to take one common lock on each scheduling decision."
+   },
+   {
+    "l": "C",
+    "t": "Per-CPU ready queues keep the load balanced without any migration."
+   },
+   {
+    "l": "D",
+    "t": "A single shared ready queue keeps each process on the same CPU, preserving cache affinity."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: with one shared queue, any free CPU takes any ready process, so no CPU idles while a process is ready: true.",
+   "B: each CPU takes only its own queue's lock in the normal case: true.",
+   "C: false; per-CPU queues can become unbalanced, which is why push and pull migration exist.",
+   "D: false; a shared queue sends a process to whichever CPU is free first, usually not the one with its warm cache."
+  ],
+  "concept": "Shared queue: work-conserving but contended and affinity-blind; per-CPU queues: scalable but need balancing.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "A shared queue does not preserve affinity; per-CPU queues do."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Per-CPU queues need explicit load balancing."
+   }
+  ],
+  "blocks": [
+   "shared-queue",
+   "per-cpu-queues",
+   "queue-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two CPUs share one FCFS ready queue; when both are free at the same moment, CPU 0 chooses first. Processes P1, P2, P3, P4, P5 arrive at 0, 0, 2, 3, 4 with bursts 5, 3, 4, 2, 3 (no preemption). The average waiting time is ______.",
+  "answer": [
+   1.2,
+   1.2
+  ],
+  "solution": [
+   "At 0: CPU 0 takes P1 (0–5), CPU 1 takes P2 (0–3).",
+   "At 3 CPU 1 is free; the queue holds P3 (arrived 2) and P4 (arrived 3): P3 runs 3–7.",
+   "At 5 CPU 0 is free; the queue holds P4 and P5: P4 runs 5–7. At 7 both are free: CPU 0 takes P5, 7–10.",
+   "Waits: P1 0, P2 0, P3 1, P4 2, P5 3. Average 6/5 = 1.2."
+  ],
+  "concept": "Multi-CPU Gantt chart: one row per CPU; the free CPU takes the head of the shared queue.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is FCFS on a single CPU (waits 0, 5, 6, 9, 10); with two CPUs P2 starts at once."
+   }
+  ],
+  "blocks": [
+   "shared-queue",
+   "ex-global-fcfs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Seven independent jobs of lengths 8, 7, 6, 5, 4, 3, 3 are scheduled on 3 identical CPUs by LPT (longest job first, each job to the CPU that becomes free first, lower-numbered CPU on ties). The makespan of the LPT schedule is ______.",
+  "answer": 14,
+  "solution": [
+   "LPT order is already 8, 7, 6, 5, 4, 3, 3. At 0: CPU 0 gets 8, CPU 1 gets 7, CPU 2 gets 6.",
+   "CPU 2 frees at 6: takes 5 (6–11). CPU 1 at 7: takes 4 (7–11). CPU 0 at 8: takes 3 (8–11).",
+   "At 11 all are free: CPU 0 takes the last 3 (11–14). Makespan 14.",
+   "For comparison, the lower bound max(36/3, 8) = 12 is achievable (8 + 4, 7 + 5, 6 + 3 + 3), so LPT is 14/12 ≈ 1.17 times optimal here, within its guarantee 4/3 − 1/9 ≈ 1.22."
+  ],
+  "concept": "LPT is fast and good, but not always optimal.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "12 is the optimum, found by a smarter assignment; LPT itself ends at 14."
+   }
+  ],
+  "blocks": [
+   "list-scheduling",
+   "lpt-bound",
+   "ex-lpt-tight"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Jobs of lengths 9, 4, 6, 3, 5, 7 are to be run on 4 identical CPUs, each job without interruption on one CPU. The lower bound on the makespan given by max(total work / number of CPUs, longest job) is ______.",
+  "answer": 9,
+  "solution": [
+   "Total work 34, so 34/4 = 8.5.",
+   "The longest job is 9.",
+   "The bound is max(8.5, 9) = 9 (and LPT achieves 9, so it is the optimum)."
+  ],
+  "concept": "Makespan ≥ max(Σp/m, max p).",
+  "common_wrong": [
+   {
+    "answer": 8.5,
+    "why": "The longest job alone needs 9 units on one CPU."
+   }
+  ],
+  "blocks": [
+   "makespan-lb",
+   "ex-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each hardware thread on a core computes for 2 cycles and then stalls for 6 cycles on a memory access, repeatedly. Switching between threads is free. With 3 hardware threads, the percentage of cycles in which the core computes is ______.",
+  "answer": 75,
+  "solution": [
+   "One thread uses 2 of every 8 cycles.",
+   "With k threads, U = min(kc/(c + s), 1) = min(3 × 2/8, 1) = 6/8.",
+   "U = 75 %."
+  ],
+  "concept": "Hardware threads fill memory stalls: U = min(kc/(c + s), 1).",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "Four threads would be needed to cover the 6-cycle stall: (2 + 6)/2 = 4."
+   }
+  ],
+  "blocks": [
+   "smt",
+   "smt-util",
+   "ex-smt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Under the Linux CFS scheduler a nice-0 task has weight 1024 and a nice-5 task has weight 335. Two CPU-bound tasks, one at nice 0 and one at nice 5, share one CPU. The percentage of CPU time the nice-0 task receives is ______ (to one decimal place).",
+  "answer": [
+   75.2,
+   75.5
+  ],
+  "solution": [
+   "CFS gives CPU time in proportion to weight.",
+   "1024/(1024 + 335) = 1024/1359 ≈ 0.7535.",
+   "About 75.3 %."
+  ],
+  "concept": "CFS share = w_i / Σw.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "CFS is fair by weight, not equal per task when weights differ."
+   }
+  ],
+  "blocks": [
+   "vruntime",
+   "cfs-proportional",
+   "ex-cfs-nice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In CFS, a task's virtual runtime grows by Δt × 1024 / w while it runs. A task of weight 2048 runs for 6 ms. Its virtual runtime increases by ______ ms.",
+  "answer": 3,
+  "solution": [
+   "Δvruntime = 6 × 1024/2048.",
+   "= 3 ms."
+  ],
+  "concept": "Heavier tasks' virtual clocks run slower.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "The ratio is 1024/w, not w/1024."
+   }
+  ],
+  "blocks": [
+   "vruntime",
+   "ex-cfs-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A system uses fair-share scheduling with equal shares for users X and Y. X runs 2 CPU-bound processes and Y runs 3. What fraction of the CPU does each of Y's processes receive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1/5"
+   },
+   {
+    "l": "B",
+    "t": "1/6"
+   },
+   {
+    "l": "C",
+    "t": "1/4"
+   },
+   {
+    "l": "D",
+    "t": "1/3"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "First the CPU is split between users: X 1/2, Y 1/2.",
+   "Y's half is split among its 3 processes: 1/6 each (about 16.7 %)."
+  ],
+  "concept": "Fair share divides among users first, then among their processes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "1/5 is per-process round robin, ignoring users."
+   },
+   {
+    "answer": "C",
+    "why": "1/4 is what each of X's processes gets."
+   }
+  ],
+  "blocks": [
+   "fair-share",
+   "ex-fair-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a NUMA machine a local memory access takes 80 ns and a remote one 200 ns. After a thread is moved to another node, 30 % of its memory accesses become remote. Its average memory access time is ______ ns.",
+  "answer": 116,
+  "solution": [
+   "Weighted average: 0.7 × 80 + 0.3 × 200.",
+   "= 56 + 60 = 116 ns."
+  ],
+  "concept": "NUMA: average access time weights local and remote latencies.",
+  "common_wrong": [
+   {
+    "answer": 140,
+    "why": "That is the plain mean of 80 and 200, not weighted by 30 %."
+   }
+  ],
+  "blocks": [
+   "numa",
+   "ex-numa"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Process A needs 8 ms of CPU and its data is in CPU 0's cache. A becomes ready at time 0, when CPU 0 has just started process B, which needs 5 ms. CPU 1 is idle, but running A there adds 3 ms to A's running time (cold cache). Which statement is correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Keeping A on CPU 0 is better: A finishes at 13 instead of 16"
+   },
+   {
+    "l": "B",
+    "t": "Moving A to CPU 1 is better: A finishes at 11 instead of 13"
+   },
+   {
+    "l": "C",
+    "t": "Moving A is better: A finishes at 8 instead of 13"
+   },
+   {
+    "l": "D",
+    "t": "Both choices finish A at 13"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Stay: A waits 5 ms for B, then runs 8 ms: finishes at 13.",
+   "Move: A starts at once on CPU 1 and runs 3 + 8 = 11 ms: finishes at 11.",
+   "Moving wins because the wait (5) exceeds the refill cost (3): option B."
+  ],
+  "concept": "Migrate only when the wait exceeds the cold-cache cost.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Affinity is a preference, not a rule: here waiting costs more than refilling."
+   },
+   {
+    "answer": "C",
+    "why": "The 3 ms refill must be added on CPU 1."
+   }
+  ],
+  "blocks": [
+   "affinity",
+   "ex-affinity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two CPUs have per-CPU FCFS queues. At time 0 CPU 0's queue holds A 6, B 4, C 2 (in that order) and CPU 1's holds D 3, E 1. A CPU whose own queue is empty pulls the job at the back of the other queue (migration is free). The time at which the last job finishes is ______.",
+  "answer": 10,
+  "solution": [
+   "CPU 0 runs A 0–6. CPU 1 runs D 0–3, then E 3–4.",
+   "At 4 CPU 1's queue is empty; CPU 0's queue holds B, C. It pulls C (the back): 4–6.",
+   "At 6 both are free: CPU 0 runs B 6–10 from its own queue. CPU 1 has nothing to pull.",
+   "The last job ends at 10 (without pulling it would be 12)."
+  ],
+  "concept": "Pull migration (work stealing) takes the back of a busy queue.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is without migration: A, B, C all on CPU 0."
+   },
+   {
+    "answer": 8,
+    "why": "B is not pulled at 4: CPU 1 pulls the back job, C."
+   }
+  ],
+  "blocks": [
+   "push-pull",
+   "ex-pull"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q13",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about gang scheduling are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It reduces time wasted by threads spinning while waiting for partner threads that are not running."
+   },
+   {
+    "l": "B",
+    "t": "Some CPUs may be idle in a time slot when the gangs in it do not need all the CPUs."
+   },
+   {
+    "l": "C",
+    "t": "It is a real-time scheduling policy that guarantees deadlines of periodic tasks."
+   },
+   {
+    "l": "D",
+    "t": "It runs all threads of a job one after another on the same CPU."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: true; partners run together, so spin-waits end quickly.",
+   "B: true; a gang occupies one time slot, and CPUs it does not need in that slot can sit idle (fragmentation).",
+   "C: false; gang scheduling is about co-scheduling threads, not deadlines (rate monotonic and EDF are real-time policies).",
+   "D: false; a gang's threads run on different CPUs at the same time."
+  ],
+  "concept": "Gang scheduling: co-schedule a job's threads on different CPUs.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Gang scheduling is a thread-scheduling policy, not a real-time one."
+   }
+  ],
+  "blocks": [
+   "gang-scheduling",
+   "trap-gang-same-cpu",
+   "ex-gang-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Graham's bound guarantees that LPT's makespan on m identical CPUs is at most (4/3 − 1/(3m)) times the optimal makespan. For m = 4 this factor is ______.",
+  "answer": [
+   1.25,
+   1.25
+  ],
+  "solution": [
+   "4/3 − 1/12 = 16/12 − 1/12 = 15/12.",
+   "= 1.25."
+  ],
+  "concept": "LPT bound 4/3 − 1/(3m).",
+  "common_wrong": [
+   {
+    "answer": 1.75,
+    "why": "That is the 2 − 1/m bound for list scheduling in any order."
+   }
+  ],
+  "blocks": [
+   "lpt-bound"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q15",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Six jobs of lengths 1, 2, 3, 4, 5, 6, all present at time 0, are run on 2 identical CPUs by SPT list scheduling (shortest first, each job to the CPU that becomes free first, CPU 0 on ties). The average completion time is ______ (to two decimal places).",
+  "answer": [
+   5.66,
+   5.67
+  ],
+  "solution": [
+   "At 0: CPU 0 takes 1 (0–1), CPU 1 takes 2 (0–2).",
+   "CPU 0 at 1: 3 (1–4). CPU 1 at 2: 4 (2–6). CPU 0 at 4: 5 (4–9). CPU 1 at 6: 6 (6–12).",
+   "Completion times 1, 2, 4, 6, 9, 12: sum 34, average 34/6 ≈ 5.67."
+  ],
+  "concept": "SPT minimises average completion time on m CPUs.",
+  "common_wrong": [
+   {
+    "answer": 8.33,
+    "why": "That is LPT's average completion time; LPT targets the makespan instead."
+   }
+  ],
+  "blocks": [
+   "spt-optimal",
+   "ex-spt-mean"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement correctly separates hard and soft real-time systems?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A soft real-time system guarantees every deadline but allows small jitter; a hard one does not allow jitter"
+   },
+   {
+    "l": "B",
+    "t": "In a hard real-time system a result produced after its deadline counts as a failure; a soft real-time system only gives real-time work preference over other work"
+   },
+   {
+    "l": "C",
+    "t": "A hard real-time system must be faster on average than a soft real-time system"
+   },
+   {
+    "l": "D",
+    "t": "Soft real-time systems use EDF and hard real-time systems use RMS"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Hard real time: missing a deadline is a failure, so every deadline must be guaranteed in advance.",
+   "Soft real time: real-time tasks get preference (higher priority) but no deadline is guaranteed.",
+   "Neither kind is defined by average speed or by a particular algorithm, so C and D are wrong; A reverses the guarantee."
+  ],
+  "concept": "Hard real time = guaranteed deadlines; soft real time = preference only.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Real time is about a bound on response time, not about being fast on average."
+   }
+  ],
+  "blocks": [
+   "hard-soft",
+   "real-time-system",
+   "trap-fast"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three periodic tasks $T_1$, $T_2$, $T_3$ have periods 5, 8 and 20 ms and execution times 1, 2 and 6 ms. All are released at $t = 0$, preemption is allowed, and each task's priority is the inverse of its period. The first job of $T_3$ completes at $t =$ ______ ms.",
+  "answer": [
+   13,
+   13
+  ],
+  "solution": [
+   "Rate-monotonic priorities: $T_1$ (period 5) > $T_2$ (8) > $T_3$ (20). Releases: $T_1$ at 0, 5, 10, 15; $T_2$ at 0, 8, 16.",
+   "$T_1$ 0–1, $T_2$ 1–3, $T_3$ 3–5 (2 of 6 done).",
+   "$T_1$ is released at 5 and preempts: $T_1$ 5–6, then $T_3$ 6–8 (4 done).",
+   "$T_2$ is released at 8: $T_2$ 8–10, $T_1$ (released 10) 10–11, $T_3$ 11–13 (6 done).",
+   "Check: up to 13 the CPU did $T_1$ 3 × 1, $T_2$ 2 × 2 and $T_3$ 6: 3 + 4 + 6 = 13, no idle time."
+  ],
+  "concept": "Preemptive rate-monotonic timeline, read a completion time.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Forgetting that $T_2$'s second job (released at 8) preempts $T_3$."
+   },
+   {
+    "answer": 9,
+    "why": "Running $T_3$ without preemption once it starts."
+   }
+  ],
+  "blocks": [
+   "rms",
+   "rms-procedure",
+   "ex-rms-pyqlike"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The Liu–Layland utilisation bound for rate-monotonic scheduling of 3 tasks, expressed as a percentage, is ______ (to one decimal place).",
+  "answer": [
+   77.9,
+   78.0
+  ],
+  "solution": [
+   "The bound is $n(2^{1/n} - 1)$; for $n = 3$: $3(2^{1/3} - 1)$.",
+   "$2^{1/3} \\approx 1.2599$, so the bound is $3 \\times 0.2599 \\approx 0.7798$, that is 78.0 % (77.98 %)."
+  ],
+  "concept": "Liu–Layland bound $n(2^{1/n}-1)$.",
+  "common_wrong": [
+   {
+    "answer": 69.3,
+    "why": "That is the limit $\\ln 2$ as $n \\to \\infty$, not the value for 3 tasks."
+   },
+   {
+    "answer": 82.8,
+    "why": "That is the bound for 2 tasks."
+   }
+  ],
+  "blocks": [
+   "ll-bound",
+   "ll-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each set lists periodic tasks as (period, execution time), all released at 0 with deadlines equal to periods. Which set is NOT schedulable by preemptive rate-monotonic scheduling?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(3, 1), (6, 2), (12, 3)"
+   },
+   {
+    "l": "B",
+    "t": "(4, 2), (6, 3)"
+   },
+   {
+    "l": "C",
+    "t": "(6, 2), (8, 2), (12, 3)"
+   },
+   {
+    "l": "D",
+    "t": "(5, 1), (10, 4), (20, 5)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: U = 0.917 with harmonic periods 3, 6, 12; RMS meets every deadline up to the hyperperiod 12.",
+   "B: U = 0.5 + 0.5 = 1. RMS: the (4, 2) task runs 0–2, the (6, 3) task 2–4, the (4, 2) task again 4–6. At 6 the second task has done only 2 of 3 units: deadline missed.",
+   "C: U = 0.833 > 0.780 (bound inconclusive), but simulating to the hyperperiod 24 shows no miss.",
+   "D: U = 0.85, harmonic periods; no miss up to 20."
+  ],
+  "concept": "U ≤ 1 is not enough for RMS; the bound is only sufficient; simulate to the hyperperiod.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Its utilisation is above the three-task bound, but the bound is sufficient, not necessary."
+   },
+   {
+    "answer": "A",
+    "why": "0.917 is above the bound, but harmonic periods let RMS reach 100 %."
+   }
+  ],
+  "blocks": [
+   "ll-sufficient",
+   "ex-above-bound",
+   "ex-rms-miss",
+   "ex-harmonic"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements are TRUE for independent periodic tasks with deadlines equal to periods on one CPU?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Preemptive EDF meets every deadline whenever the total utilisation is at most 1"
+   },
+   {
+    "l": "B",
+    "t": "If the total utilisation exceeds $n(2^{1/n} - 1)$, rate-monotonic scheduling misses some deadline"
+   },
+   {
+    "l": "C",
+    "t": "Rate-monotonic priorities depend only on the tasks' periods"
+   },
+   {
+    "l": "D",
+    "t": "Under EDF every job of a task has the same priority relative to the jobs of other tasks"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is the EDF theorem: schedulable if and only if U ≤ 1.",
+   "B is false: the Liu–Layland bound is sufficient, not necessary (Set A in the lesson has U = 0.833 > 0.780 and is schedulable).",
+   "C is the definition of RMS: shorter period, higher priority.",
+   "D is false: EDF priorities are per job and change with each job's absolute deadline."
+  ],
+  "concept": "EDF's exact test vs RMS's sufficient bound; static vs dynamic priorities.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "B confuses a sufficient condition with a necessary one."
+   }
+  ],
+  "blocks": [
+   "edf-bound",
+   "ll-sufficient",
+   "rms",
+   "edf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Three periodic tasks have periods 6, 10 and 15 ms and are all released at time 0. The number of jobs released in one hyperperiod (counting the jobs released at time 0) is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "Hyperperiod $H = \\operatorname{lcm}(6, 10, 15) = 30$.",
+   "Jobs: $30/6 + 30/10 + 30/15 = 5 + 3 + 2 = 10$."
+  ],
+  "concept": "Hyperperiod = LCM of periods; task i releases H/p_i jobs in it.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "Counting the jobs released at 30, which belong to the next hyperperiod."
+   },
+   {
+    "answer": 900,
+    "why": "Multiplying the periods instead of taking their LCM."
+   }
+  ],
+  "blocks": [
+   "hyperperiod",
+   "ex-hyperperiod"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match Group 1 with Group 2.\n\n| Group 1 | Group 2 |\n|---|---|\n| P. SCHED_RR | 1. Proportional share of the CPU |\n| Q. Stride scheduling | 2. Dynamic-priority real-time scheduling |\n| R. Earliest deadline first | 3. Fixed-priority real-time scheduling with time slices among equal priorities |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3; Q-1; R-2"
+   },
+   {
+    "l": "B",
+    "t": "P-1; Q-3; R-2"
+   },
+   {
+    "l": "C",
+    "t": "P-3; Q-2; R-1"
+   },
+   {
+    "l": "D",
+    "t": "P-2; Q-1; R-3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "SCHED_RR is a POSIX fixed-priority real-time class that round-robins among threads of equal priority: P-3.",
+   "Stride scheduling is the deterministic form of lottery scheduling, giving CPU in proportion to tickets: Q-1.",
+   "EDF assigns priorities by each job's absolute deadline, so they change at run time: R-2."
+  ],
+  "concept": "What each scheduler is for (the GATE 2007 matching pattern).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "EDF is a real-time policy, not a proportional-share one."
+   }
+  ],
+  "blocks": [
+   "sched-fifo-rr",
+   "proportional-share",
+   "edf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Periodic tasks $T_1$ (period 5, execution 2), $T_2$ (period 8, execution 3) and $T_3$ (period 20, execution 4) are released at $t = 0$ with deadlines equal to their periods and scheduled by preemptive earliest deadline first. On equal deadlines the running job continues. The first job of $T_3$ completes at $t =$ ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "Deadlines at 0: $T_1$ 5, $T_2$ 8, $T_3$ 20. $T_1$ 0–2, $T_2$ 2–5.",
+   "At 5 $T_1$'s second job (deadline 10) runs 5–7. Then $T_3$ (deadline 20) runs 7–8.",
+   "At 8 $T_2$'s second job (deadline 16) preempts $T_3$: $T_2$ 8–10. At 10 $T_1$'s third job (deadline 15) preempts: $T_1$ 10–12, then $T_2$ 12–13.",
+   "$T_3$ resumes at 13 with 3 units left. At 15 $T_1$'s fourth job has deadline 20, a tie with $T_3$, so $T_3$ continues and finishes at 16.",
+   "(Under RMS the same set misses: $T_3$'s first job is still unfinished at 20. U = 0.975 is above the three-task bound.)"
+  ],
+  "concept": "EDF timeline with preemptions by absolute deadline.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "Letting $T_3$ run 13–15 and forgetting it still needs a third unit."
+   },
+   {
+    "answer": 18,
+    "why": "Letting $T_1$'s job released at 15 preempt on a tie."
+   }
+  ],
+  "blocks": [
+   "edf",
+   "ex-edf-setb",
+   "edf-bound"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "For a sensor interrupt, the interrupt latency is 5 µs, the interrupt service routine runs for 4 µs, the conflict phase of dispatching takes 12 µs and the context switch takes 3 µs. The event latency is ______ µs.",
+  "answer": [
+   24,
+   24
+  ],
+  "solution": [
+   "Dispatch latency = conflict phase + dispatch phase = 12 + 3 = 15 µs.",
+   "Event latency = interrupt latency + ISR + dispatch latency = 5 + 4 + 15 = 24 µs."
+  ],
+  "concept": "Event latency = interrupt latency + ISR + dispatch latency.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "Leaving out the ISR time."
+   },
+   {
+    "answer": 12,
+    "why": "Counting only the conflict phase."
+   }
+  ],
+  "blocks": [
+   "event-latency",
+   "latency-sum",
+   "dispatch-latency-rt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An EDF system already runs tasks (period 10, execution 3) and (period 20, execution 6), deadlines equal to periods. A new task with period 25 asks to be admitted. What is the largest integer execution time it can have and still be admitted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "8"
+   },
+   {
+    "l": "B",
+    "t": "10"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "15"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Existing utilisation: 3/10 + 6/20 = 0.6.",
+   "EDF admits the set if and only if the total utilisation stays at most 1: $0.6 + t/25 \\le 1$, so $t \\le 10$."
+  ],
+  "concept": "Admission control with EDF's exact test U ≤ 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "8 is admitted but is not the largest."
+   },
+   {
+    "answer": "C",
+    "why": "12/25 = 0.48 pushes the total to 1.08 > 1."
+   }
+  ],
+  "blocks": [
+   "admission-control",
+   "edf-bound",
+   "ex-admission"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A proportional-share scheduler has 200 shares in total. Applications already hold 70, 50 and 45 shares. The largest CPU percentage that a new application can be guaranteed is ______ %.",
+  "answer": [
+   17.5,
+   17.5
+  ],
+  "solution": [
+   "Free shares: 200 − (70 + 50 + 45) = 35.",
+   "A new application can be admitted with at most 35 shares, that is 35/200 = 17.5 % of the CPU."
+  ],
+  "concept": "Proportional share: N/T of the CPU, with admission control on free shares.",
+  "common_wrong": [
+   {
+    "answer": 35,
+    "why": "35 is the number of shares, not the percentage of 200."
+   }
+  ],
+  "blocks": [
+   "proportional-share",
+   "ex-shares"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about the POSIX policies SCHED_FIFO and SCHED_RR are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A running SCHED_RR thread is preempted at once when a SCHED_FIFO thread of higher priority becomes ready"
+   },
+   {
+    "l": "B",
+    "t": "A SCHED_FIFO thread is moved to the back of its queue when its time slice expires"
+   },
+   {
+    "l": "C",
+    "t": "A ready thread of either class runs before every SCHED_OTHER thread"
+   },
+   {
+    "l": "D",
+    "t": "When a SCHED_RR thread's slice expires, a ready thread of lower priority gets the CPU"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Both classes are fixed-priority and preemptive and share one priority scale, so A is true.",
+   "SCHED_FIFO has no time slice; that is the difference from SCHED_RR. B is false.",
+   "Real-time classes always come before the normal time-sharing class. C is true.",
+   "An expired SCHED_RR thread goes behind threads of the SAME priority; a lower-priority thread still cannot run while it is ready. D is false."
+  ],
+  "concept": "SCHED_FIFO vs SCHED_RR: identical except for slicing among equal priorities.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Time slices only rotate threads of equal priority."
+   }
+  ],
+  "blocks": [
+   "sched-fifo-rr",
+   "ex-fifo-rr"
+  ],
+  "source": "nexora"
  }
 ]

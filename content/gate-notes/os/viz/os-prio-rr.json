@@ -1,0 +1,574 @@
+{
+ "version": 1,
+ "title": "Priority with round robin among equal priorities",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 348,
+  "below": 560
+ },
+ "intro": "A and C have priority 1; B and D have priority 2. Each priority has its own queue. The best non-empty queue is served, and inside it the processes take turns with a quantum of 2.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 30,
+   "w": 104,
+   "h": 44,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "w": 96
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 170,
+   "y": 40,
+   "cell": 48,
+   "items": [],
+   "cap": 5,
+   "label": "priority 1 queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 110,
+    "cell": 44
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 170,
+   "y": 110,
+   "cell": 48,
+   "items": [],
+   "cap": 5,
+   "label": "priority 2 queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 174,
+    "cell": 44
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 200,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "narrow": {
+    "x": 12,
+    "y": 258,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: A and B arrive. The priority-1 queue is served first, so A runs for one quantum (2 units). C arrives at 1 and joins the priority-1 queue.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: A's quantum ends. A goes to the back of its queue, behind C, so C runs. D arrives at 2 and joins the priority-2 queue.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: C",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: C's quantum ends; A and C alternate. The priority-2 processes cannot run while any priority-1 process is ready.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: C runs its last 2 units and finishes at 8.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: C",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: A runs its last unit and finishes at 9. The priority-1 queue is now empty.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: now the priority-2 queue is served, again in round robin: B for 2 units…",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: B",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       }
+      ],
+      "cursor": 11
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: …then D for its 2 units (D finishes at 13)…",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: D",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "D"
+       }
+      ],
+      "cursor": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: …then B's last unit. B finishes at 14.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: B",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "C"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "A"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "D"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "B"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Waiting times: A 4, B 11, C 3, D 9; average 6.75. Equal priorities share the CPU fairly; different priorities do not share at all.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  }
+ ]
+}

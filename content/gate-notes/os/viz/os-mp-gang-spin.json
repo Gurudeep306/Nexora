@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "title": "Without gangs, threads spin waiting for partners",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Two CPUs, two jobs A and B, each with two threads that must exchange data every quantum (each round of work needs both threads at once). A thread whose partner is not running spins on a lock for its whole quantum.",
+ "elements": [
+  {
+   "id": "ta",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 70,
+   "cellH": 30,
+   "rows": [
+    [
+     "slot",
+     "CPU 0",
+     "CPU 1"
+    ],
+    [
+     "0",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 52
+   }
+  },
+  {
+   "id": "la",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "independent",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "tg",
+   "type": "table",
+   "x": 410,
+   "y": 40,
+   "cellW": 70,
+   "cellH": 30,
+   "rows": [
+    [
+     "slot",
+     "CPU 0",
+     "CPU 1"
+    ],
+    [
+     "0",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 174,
+    "cellW": 52
+   }
+  },
+  {
+   "id": "lg",
+   "type": "text",
+   "x": 410,
+   "y": 24,
+   "text": "gang",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 174
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 220,
+   "w": 420,
+   "h": 180,
+   "bars": [
+    {
+     "label": "independent",
+     "value": 0
+    },
+    {
+     "label": "gang",
+     "value": 0
+    }
+   ],
+   "max": 4,
+   "label": "rounds of useful work in 4 slots",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Independent scheduling: each CPU time-slices its own queue (CPU 0: A1, B1; CPU 1: B2, A2). In slot 0, A1 runs with B2: neither partner is running, so both spin.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "B2"
+       ],
+       [
+        "1",
+        "",
+        ""
+       ],
+       [
+        "2",
+        "",
+        ""
+       ],
+       [
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPUs stay out of step: A1 never runs at the same time as A2, nor B1 with B2. All 8 thread-slots are spent spinning, and the jobs make 0 rounds of progress.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "B2"
+       ],
+       [
+        "1",
+        "B1",
+        "A2"
+       ],
+       [
+        "2",
+        "A1",
+        "B2"
+       ],
+       [
+        "3",
+        "B1",
+        "A2"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "independent",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "gang",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Gang scheduling: in each slot both CPUs run threads of the SAME job. A's threads meet in slots 0 and 2, B's in slots 1 and 3. 4 rounds of progress, 0 slots spinning. Same CPUs, same quanta: only the coordination changed.",
+   "patches": [
+    {
+     "id": "tg",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "A2"
+       ],
+       [
+        "1",
+        "B1",
+        "B2"
+       ],
+       [
+        "2",
+        "A1",
+        "A2"
+       ],
+       [
+        "3",
+        "B1",
+        "B2"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "independent",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "gang",
+        "value": 4,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

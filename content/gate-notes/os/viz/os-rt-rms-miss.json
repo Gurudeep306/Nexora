@@ -1,0 +1,690 @@
+{
+ "version": 1,
+ "title": "RMS misses a deadline that EDF would meet",
+ "width": 640,
+ "height": 302,
+ "narrow": {
+  "width": 340,
+  "height": 302,
+  "below": 560
+ },
+ "intro": "Set B: T1 (p 5, t 2) and T2 (p 7, t 4), U = 2/5 + 4/7 = 0.971. RMS makes T1 the higher priority because its period is shorter.",
+ "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 64,
+   "y": 40,
+   "cell": 46,
+   "items": [],
+   "cap": 4,
+   "label": "ready jobs, highest priority first",
+   "mono": true,
+   "narrow": {
+    "x": 40,
+    "cell": 42
+   }
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 620,
+   "y": 62,
+   "text": "",
+   "anchor": "end",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 330,
+    "size": 12
+   }
+  },
+  {
+   "id": "lT1",
+   "type": "text",
+   "x": 20,
+   "y": 153,
+   "text": "T1",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "gT1",
+   "type": "gantt",
+   "x": 64,
+   "y": 140,
+   "w": 556,
+   "h": 26,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "ticks": [
+    0,
+    5,
+    10
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 40,
+    "w": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "r-T1-0",
+   "type": "text",
+   "x": 64.0,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 40.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T1-5",
+   "type": "text",
+   "x": 262.57142857142856,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 143.57142857142856,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T1-10",
+   "type": "text",
+   "x": 461.14285714285717,
+   "y": 131,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 247.14285714285714,
+    "size": 12
+   }
+  },
+  {
+   "id": "lT2",
+   "type": "text",
+   "x": 20,
+   "y": 229,
+   "text": "T2",
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "gT2",
+   "type": "gantt",
+   "x": 64,
+   "y": 216,
+   "w": 556,
+   "h": 26,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "ticks": [
+    0,
+    7
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 40,
+    "w": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "r-T2-0",
+   "type": "text",
+   "x": 64.0,
+   "y": 207,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 40.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "r-T2-7",
+   "type": "text",
+   "x": 342.0,
+   "y": 207,
+   "text": "↓",
+   "anchor": "middle",
+   "tone": "info",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 185.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "x-T2-1",
+   "type": "text",
+   "x": 342.0,
+   "y": 229,
+   "text": "✗",
+   "anchor": "middle",
+   "tone": "danger",
+   "weight": "bold",
+   "size": 20,
+   "hidden": true,
+   "narrow": {
+    "x": 185.0,
+    "size": 16
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: releases T1.1, T2.1. T1.1 runs because its period 5 is the shortest among ready jobs. It runs and finishes at 2.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "r-T1-0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "r-T2-0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.1",
+       "T2.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: T2.1 runs because it is the only job ready. It runs until 5.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T2.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: release T1.2. T1.2 runs because its period 5 is the shortest among ready jobs. It preempts T2.1. It runs and finishes at 7.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "r-T1-5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.2",
+       "T2.1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: release T2.2. T2.1 still needs 1 but its deadline 7 has come: MISSED (it is dropped). T2.2 runs because it is the only job ready. It runs until 10.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "r-T2-7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T2.2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 7"
+     }
+    },
+    {
+     "id": "x-T2-1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: release T1.3. T1.3 runs because its period 5 is the shortest among ready jobs. It preempts T2.2. It runs and finishes at 12.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "2"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "r-T1-10",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T1.3",
+       "T2.2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: T2.2 runs because it is the only job ready. It runs and finishes at 13.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "3"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "2"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "T2.2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: Nothing is ready, so the CPU idles until 14.",
+   "patches": [
+    {
+     "id": "gT1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "2"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "3"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "2"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "2"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "t = 13"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2's first job needed 4 ms by time 7, but T1 took 4 of the first 7 ms, leaving only 3. RMS gave priority by rate, not by urgency: at time 5, T2's deadline (7) was nearer than T1's new deadline (10), yet T1 won. EDF fixes exactly this.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "gT1",
+     "set": {
+      "cursor": 14
+     }
+    },
+    {
+     "id": "gT2",
+     "set": {
+      "cursor": 14
+     }
+    }
+   ]
+  }
+ ]
+}

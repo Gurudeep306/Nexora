@@ -511,7 +511,8 @@ const FIELDS: Record<VizElementType, { required: string[]; props: Record<string,
       x: num(),
       y: num(),
       w: num(40),
-      h: num(40),
+      // Room for the title, the value labels above the bars and the names under them.
+      h: num(100),
       bars: (v) =>
         Array.isArray(v) &&
         v.length >= 1 &&
@@ -529,7 +530,7 @@ const FIELDS: Record<VizElementType, { required: string[]; props: Record<string,
         )
           ? null
           : 'must be 1–16 bars { label (≤ 24 chars), value ≥ 0, tone? }',
-      max: num(0, 1e9),
+      max: (v) => (typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 1e9 ? null : 'must be a number above 0'),
       unit: str(12),
       label: str(60),
     },
