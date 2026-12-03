@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "title": "GATE 1998: precedence graph → parbegin/parend program",
+ "width": 640,
+ "height": 328,
+ "narrow": {
+  "width": 340,
+  "height": 452,
+  "below": 560
+ },
+ "intro": "Convert the graph (S1→S2,S3,S4,S5; S2→S4; S4→S5; S3→S5) into a parbegin program. Dashed arrows are transitive and need no branch of their own.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 16,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 128,
+   "r": 16,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 406,
+   "cy": 128,
+   "r": 16,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 186,
+   "r": 16,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 244,
+   "r": 16,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S4",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S5",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "tS1_S4",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "tS1_S5",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 438,
+   "y": 60,
+   "w": 190,
+   "lineH": 20,
+   "lines": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "current": 0,
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 284,
+    "w": 316,
+    "lineH": 18
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 288,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 412,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Given graph: after S1, the statements S2, S3, S4 may start, but S4 also needs S2, and S5 needs S3 and S4 (the dashed arrows S1→S4, S1→S5 are implied — transitive).",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS3_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS4_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 'S1'. S1 runs first.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 'parbegin'. parbegin opens two concurrent branches.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "parbegin",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write '  S3;'. branch 1 is the single statement S3.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "parbegin",
+       "  S3;",
+       "",
+       "",
+       ""
+      ],
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write '  begin S2; S4 end'. branch 2 is the sequence S2 then S4 — that gives the edge S2→S4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "parbegin",
+       "  S3;",
+       "  begin S2; S4 end",
+       "",
+       ""
+      ],
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 'parend'. parend closes the branches; both must finish before S5.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "parbegin",
+       "  S3;",
+       "  begin S2; S4 end",
+       "parend",
+       ""
+      ],
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 'S5'. S5 last: it needs S3 and S4 (and hence S2).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "lines": [
+       "S1",
+       "parbegin",
+       "  S3;",
+       "  begin S2; S4 end",
+       "parend",
+       "S5"
+      ],
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The program S1; parbegin S3; begin S2; S4 end parend; S5 reproduces exactly the 5 covering edges of the graph. (GATE 1998-b-76-b.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "S1; parbegin S3; begin S2; S4 end parend; S5"
+     }
+    }
+   ]
+  }
+ ]
+}

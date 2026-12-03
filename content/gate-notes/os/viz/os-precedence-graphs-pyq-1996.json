@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "title": "GATE 1996: fork/join program → precedence graph",
+ "width": 640,
+ "height": 385,
+ "narrow": {
+  "width": 340,
+  "height": 533,
+  "below": 560
+ },
+ "intro": "N=M=2; two forks; S1; join N; S3; join M; S5. join decrements and TERMINATES the caller if the result is not 0 — only the last joiner of a counter survives.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 16,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 337
+   }
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 200,
+   "cy": 70,
+   "r": 16,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 337
+   }
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 24,
+   "cy": 126,
+   "r": 16,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 393
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 376,
+   "cy": 70,
+   "r": 16,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 337
+   }
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 182,
+   "r": 16,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 449
+   }
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S3",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 408,
+   "y": 40,
+   "w": 220,
+   "lineH": 17,
+   "lines": [
+    "N = 2",
+    "M = 2",
+    "fork L3",
+    "fork L4",
+    "S1",
+    "L1: join N",
+    "S3",
+    "L2: join M",
+    "S5",
+    "goto next",
+    "L3: S2",
+    "goto L1",
+    "L4: S4",
+    "goto L2",
+    "next:"
+   ],
+   "current": 0,
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 36,
+    "w": 316,
+    "lineH": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "ctr",
+   "type": "box",
+   "x": 408,
+   "y": 311,
+   "w": 100,
+   "h": 34,
+   "label": "N = 2",
+   "tone": "info",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 40,
+    "y": 273,
+    "h": 32,
+    "size": 12
+   }
+  },
+  {
+   "id": "ctm",
+   "type": "box",
+   "x": 518,
+   "y": 311,
+   "w": 100,
+   "h": 34,
+   "label": "M = 2",
+   "tone": "info",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 180,
+    "y": 273,
+    "h": 32,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 226,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 493,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 (the main process) sets N = M = 2, forks two children (P2 at L3, P3 at L4), then runs S1. fork L: the new process starts at L; the parent continues immediately.",
+   "patches": [
+    {
+     "id": "ctr",
+     "set": {
+      "label": "N = 2"
+     }
+    },
+    {
+     "id": "ctm",
+     "set": {
+      "label": "M = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs: S2. join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "nS2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs: join N (N=1, P2 terminates). join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "ctr",
+     "set": {
+      "label": "N = 1",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 runs: S4. join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "nS4",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 runs: join M (M=1, P3 terminates). join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "ctm",
+     "set": {
+      "label": "M = 1",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs: S1. join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs: join N (N=0, survives). join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "ctr",
+     "set": {
+      "label": "N = 0",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS2_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs: S3. join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "nS3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs: join M (M=0, survives). join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "ctm",
+     "set": {
+      "label": "M = 0",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs: S5. join decrements the counter; if the new value is not 0 the process TERMINATES, if it is 0 it continues — so of the processes joining a counter, only the last survives.",
+   "patches": [
+    {
+     "id": "nS5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS3_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "eS4_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "nS3",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Happens-before in every possible run: S1→S3 and S2→S3 (S3 needs join N to reach 0, i.e. both S1's and S2's side), S3→S5 and S4→S5 (join M). Precedence graph: 4 edges. (GATE 1996-b-69.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "edges: S1→S3, S2→S3, S3→S5, S4→S5"
+     }
+    }
+   ]
+  }
+ ]
+}

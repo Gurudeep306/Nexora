@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "GATE 1994: sequential loop code → graph, then parbegin",
+ "width": 640,
+ "height": 384,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "read n; i:=1; if i>n goto next; a(i):=i+1; i:=i+1; next: write a(i). Draw the edges, including the loop-back S5→S3, then convert to parbegin form.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 15,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 190,
+    "r": 14
+   }
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 402,
+   "cy": 70,
+   "r": 15,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 190,
+    "r": 14
+   }
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 24,
+   "cy": 128,
+   "r": 15,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 242,
+    "r": 14
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 186,
+   "r": 15,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 294,
+    "r": 14
+   }
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 244,
+   "r": 15,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 346,
+    "r": 14
+   }
+  },
+  {
+   "id": "nS6",
+   "type": "node",
+   "cx": 24,
+   "cy": 302,
+   "r": 15,
+   "label": "S6",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 398,
+    "r": 14
+   }
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S3",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S4",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S6",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS6",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS5_S6",
+   "type": "arrow",
+   "from": "nS5",
+   "to": "nS6",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 418,
+   "y": 50,
+   "w": 210,
+   "lineH": 20,
+   "lines": [
+    "S1: read n",
+    "S2: i := 1",
+    "S3: if i > n goto next",
+    "S4: a(i) := i+1",
+    "S5: i := i+1",
+    "S6: next: write a(i)"
+   ],
+   "current": 0,
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 36,
+    "w": 316,
+    "lineH": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "eS5_S3",
+   "type": "arrow",
+   "from": "nS5",
+   "to": "nS3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true,
+   "curve": 0.25
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 344,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 440,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Sequential code becomes a graph by linking each statement to what may run directly after it. S1 (read n) and S2 (i := 1) are independent, so both point into S3.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "nS2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3: S1 and S2 are independent — both must finish before S3 tests i.",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S3: S2 likewise precedes S3 (and S4 needs S2's i := 1 — transitive).",
+   "patches": [
+    {
+     "id": "eS2_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S4: If i ≤ n the loop body S4 runs after the test S3.",
+   "patches": [
+    {
+     "id": "eS3_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S6: If i > n the goto jumps straight to S6 (the 'next' label).",
+   "patches": [
+    {
+     "id": "eS3_S6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S4→S5: S4 computes, then S5 increments i.",
+   "patches": [
+    {
+     "id": "eS4_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S5→S6: S6 writes a(i) after S5 — and after S3 when the loop exits.",
+   "patches": [
+    {
+     "id": "eS5_S6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S5→S3: The loop: S5 sends control BACK to S3 — a cycle, drawn dashed-warning. parbegin/parend cannot express loops.",
+   "patches": [
+    {
+     "id": "eS5_S3",
+     "set": {
+      "hidden": false,
+      "tone": "warning",
+      "dashed": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ignoring the loop-back, the covering edges are S1→S3, S2→S3, S3→S4, S4→S5, S5→S6 — exactly 'parbegin S1; S2 parend; S3; S4; S5; S6'. So yes for one pass; a real loop needs the back edge, which parbegin/parend alone cannot express. (GATE 1994-b-49.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "parbegin S1; S2 parend; S3; S4; S5; S6"
+     }
+    }
+   ]
+  }
+ ]
+}

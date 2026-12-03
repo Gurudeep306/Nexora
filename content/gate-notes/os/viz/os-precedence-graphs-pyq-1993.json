@@ -1,0 +1,928 @@
+{
+ "version": 1,
+ "title": "GATE 1993: one semaphore per edge enforces the graph",
+ "width": 640,
+ "height": 312,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "Graph S1→S2, S1→S3, S2→S4, S2→S5, S3→S5, S6→S4, S6→S5. Assign one semaphore (init 0) per edge: P before the successor, V after the predecessor.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 64,
+   "r": 14,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 120,
+   "r": 14,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 242,
+   "cy": 120,
+   "r": 14,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 176,
+   "r": 14,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 242,
+   "cy": 176,
+   "r": 14,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS6",
+   "type": "node",
+   "cx": 242,
+   "cy": 64,
+   "r": 14,
+   "label": "S6",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S5",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS6_S4",
+   "type": "arrow",
+   "from": "nS6",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS6_S5",
+   "type": "arrow",
+   "from": "nS6",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 270,
+   "y": 64,
+   "cellW": 70,
+   "cellH": 24,
+   "rows": [
+    [
+     "edge",
+     "sem",
+     "init",
+     "P before",
+     "V after"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 24,
+    "y": 212,
+    "cellW": 60
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 270,
+   "y": 272,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "y": 420,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "To enforce the graph with semaphores: one semaphore per edge, every one initialised to 0. The successor statement runs P(sem) before itself; the predecessor runs V(sem) after itself.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S2 gets semaphore eS1_S2 = 0: S2 executes P(eS1_S2) before running, S1 executes V(eS1_S2) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3 gets semaphore eS1_S3 = 0: S3 executes P(eS1_S3) before running, S1 executes V(eS1_S3) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S4 gets semaphore eS2_S4 = 0: S4 executes P(eS2_S4) before running, S2 executes V(eS2_S4) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S5 gets semaphore eS2_S5 = 0: S5 executes P(eS2_S5) before running, S2 executes V(eS2_S5) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS2_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "S2→S5",
+        "eS2_S5",
+        "0",
+        "S5",
+        "S2"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S5 gets semaphore eS3_S5 = 0: S5 executes P(eS3_S5) before running, S3 executes V(eS3_S5) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS3_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "S2→S5",
+        "eS2_S5",
+        "0",
+        "S5",
+        "S2"
+       ],
+       [
+        "S3→S5",
+        "eS3_S5",
+        "0",
+        "S5",
+        "S3"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S6→S4 gets semaphore eS6_S4 = 0: S4 executes P(eS6_S4) before running, S6 executes V(eS6_S4) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS6_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "S2→S5",
+        "eS2_S5",
+        "0",
+        "S5",
+        "S2"
+       ],
+       [
+        "S3→S5",
+        "eS3_S5",
+        "0",
+        "S5",
+        "S3"
+       ],
+       [
+        "S6→S4",
+        "eS6_S4",
+        "0",
+        "S4",
+        "S6"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S6→S5 gets semaphore eS6_S5 = 0: S5 executes P(eS6_S5) before running, S6 executes V(eS6_S5) after running. Since it starts at 0, the first P blocks until the V — the edge is enforced.",
+   "patches": [
+    {
+     "id": "eS6_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "S2→S5",
+        "eS2_S5",
+        "0",
+        "S5",
+        "S2"
+       ],
+       [
+        "S3→S5",
+        "eS3_S5",
+        "0",
+        "S5",
+        "S3"
+       ],
+       [
+        "S6→S4",
+        "eS6_S4",
+        "0",
+        "S4",
+        "S6"
+       ],
+       [
+        "S6→S5",
+        "eS6_S5",
+        "0",
+        "S5",
+        "S6"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7 edges, so 7 semaphores (the graph has no transitive edges to merge). This is the standard construction: minimum = number of edges in the transitive reduction. (GATE 1993-ii-c-22.)",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "edge",
+        "sem",
+        "init",
+        "P before",
+        "V after"
+       ],
+       [
+        "S1→S2",
+        "eS1_S2",
+        "0",
+        "S2",
+        "S1"
+       ],
+       [
+        "S1→S3",
+        "eS1_S3",
+        "0",
+        "S3",
+        "S1"
+       ],
+       [
+        "S2→S4",
+        "eS2_S4",
+        "0",
+        "S4",
+        "S2"
+       ],
+       [
+        "S2→S5",
+        "eS2_S5",
+        "0",
+        "S5",
+        "S2"
+       ],
+       [
+        "S3→S5",
+        "eS3_S5",
+        "0",
+        "S5",
+        "S3"
+       ],
+       [
+        "S6→S4",
+        "eS6_S4",
+        "0",
+        "S4",
+        "S6"
+       ],
+       [
+        "S6→S5",
+        "eS6_S5",
+        "0",
+        "S5",
+        "S6"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "7 semaphores, all init 0"
+     }
+    }
+   ]
+  }
+ ]
+}

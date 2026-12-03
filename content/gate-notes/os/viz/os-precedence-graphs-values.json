@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "title": "Possible final values of a shared variable (lost update)",
+ "width": 640,
+ "height": 376,
+ "narrow": {
+  "width": 340,
+  "height": 376,
+  "below": 560
+ },
+ "intro": "x = 0; A and B each run x = x+1 concurrently. The read and write are separate steps, so a lost update can make the final value 1 instead of 2.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 40,
+   "w": 584,
+   "lineH": 18,
+   "lines": [
+    "x = 0",
+    "A: x = x + 1   (read x, then write x+1)",
+    "B: x = x + 1   (read x, then write x+1)"
+   ],
+   "current": 0,
+   "size": 12,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 24,
+   "y": 130,
+   "w": 592,
+   "h": 150,
+   "bars": [
+    {
+     "label": "A then B",
+     "value": 2
+    },
+    {
+     "label": "A,B overlap",
+     "value": 1
+    }
+   ],
+   "max": 2,
+   "label": "possible final x",
+   "narrow": {
+    "w": 292
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "size": 12
+   }
+  },
+  {
+   "id": "trace",
+   "type": "text",
+   "x": 24,
+   "y": 336,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "x starts at 0. Both A and B do 'x = x + 1', which is really two atomic steps: read x, then write x+1. With no precedence edge between A and B, their steps can interleave.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving 1, step 1: A reads x = 0.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "A: read x = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving 1, step 2: A writes x = 1. Then B reads x = 1 and writes x = 2. Final x = 2 — no update lost.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "A: write x=1 · B: read 1 · B: write x=2"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A then B",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "A,B overlap",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving 2 (the race), step 1: A reads x = 0.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "A: read x = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving 2, step 2: B ALSO reads x = 0 — A has not written yet.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "A: read 0 · B: read 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving 2, step 3: A writes 1, then B writes 1 — both computed 0+1. One increment is LOST; final x = 1.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "A: write 1 · B: write 1 -> x=1"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A then B",
+        "value": 2,
+        "tone": "info"
+       },
+       {
+        "label": "A,B overlap",
+        "value": 1,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With an edge A→B (forcing order) only x = 2 is possible: a precedence edge removes the race by serialising the two statements.",
+   "patches": [
+    {
+     "id": "trace",
+     "set": {
+      "text": "with A→B: only x = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So with no edge between A and B the final value can be 1 or 2 — two possible values. Possible final values = explore every interleaving that respects the graph and collect the results.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "possible finals: {1, 2}; with A→B: {2}"
+     }
+    }
+   ]
+  }
+ ]
+}
