@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "title": "GATE 1998: max n for 6 drives, each needing 2",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "6 tape drives, n processes, each may need 2 drives. Safe iff n·(2−1) ≤ 5. Evaluate each option.",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 32,
+   "text": "pool: m = 6 identical resources",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "pool",
+   "type": "grid",
+   "x": 20,
+   "y": 42,
+   "rows": 1,
+   "cols": 6,
+   "cell": 97,
+   "values": [
+    [
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 49.6667
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 20,
+   "y": 100,
+   "w": 592,
+   "h": 36,
+   "label": "P_i ≤2",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 12,
+    "w": 308
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 160,
+   "cellW": 300,
+   "cellH": 24,
+   "rows": [
+    [
+     "option",
+     "verdict"
+    ],
+    [
+     "n = 6",
+     ""
+    ],
+    [
+     "n = 5",
+     ""
+    ],
+    [
+     "n = 4",
+     ""
+    ],
+    [
+     "n = 3",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 158
+   }
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 320.0,
+   "y": 296,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Setup: a pool of 6 identical resources and processes with needs 2. The question is about the WORST case, so imagine every process grabs as much as it can without finishing.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "pool m = 6, needs 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Worst case: every process takes (need − 1) — one less than its maximum — so it still needs one more. Total held: 1. Free left: 6 − 1 = 5.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "values": [
+       [
+        "●",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "held 1, free 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process still wants one more instance, and each holds some — hold and wait. Whether this is a deadlock depends ONLY on the free count: if free ≥ 1, someone gets it, finishes, releases; if free = 0, everyone waits forever.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "free = 5",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Deadlock happens exactly when this worst case leaves NOTHING free and everyone still wants more: free = 5 ≥ 1, so someone can always finish — deadlock IMPOSSIBLE with m = 6.",
+   "patches": []
+  },
+  {
+   "caption": "One pool unit less would flip the verdict: with m = 5 the same worst case leaves free = 4. That is the boundary the formula captures.",
+   "patches": []
+  },
+  {
+   "caption": "The guarantee formula: n(k−1) = n vs m = 6: safe iff n ≤ 5",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "n(k−1) = n vs m = 6: safe iff n ≤ 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option n = 6: can deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "verdict"
+       ],
+       [
+        "n = 6",
+        "can deadlock"
+       ],
+       [
+        "n = 5",
+        ""
+       ],
+       [
+        "n = 4",
+        ""
+       ],
+       [
+        "n = 3",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "n = 6: can deadlock",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option n = 5: deadlock-free.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "verdict"
+       ],
+       [
+        "n = 6",
+        "can deadlock"
+       ],
+       [
+        "n = 5",
+        "deadlock-free"
+       ],
+       [
+        "n = 4",
+        ""
+       ],
+       [
+        "n = 3",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "n = 5: deadlock-free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option n = 4: deadlock-free.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "verdict"
+       ],
+       [
+        "n = 6",
+        "can deadlock"
+       ],
+       [
+        "n = 5",
+        "deadlock-free"
+       ],
+       [
+        "n = 4",
+        "deadlock-free"
+       ],
+       [
+        "n = 3",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "n = 4: deadlock-free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option n = 3: deadlock-free.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "verdict"
+       ],
+       [
+        "n = 6",
+        "can deadlock"
+       ],
+       [
+        "n = 5",
+        "deadlock-free"
+       ],
+       [
+        "n = 4",
+        "deadlock-free"
+       ],
+       [
+        "n = 3",
+        "deadlock-free"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "n = 3: deadlock-free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: B: n = 5.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: B: n = 5",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Habit: for any 'minimum resources / could deadlock' question, compute n(k−1) against m (or Σ(s_i−1) against m−1) and compare. No simulation needed.",
+   "patches": []
+  }
+ ]
+}

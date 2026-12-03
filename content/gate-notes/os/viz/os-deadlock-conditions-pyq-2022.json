@@ -1,0 +1,382 @@
+{
+ "version": 1,
+ "title": "GATE 2022: which statements about deadlocks are TRUE?",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "Four statements about deadlock, cycles and resource-allocation graphs. Evaluate each with the rules from this lesson.",
+ "elements": [
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 62,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st0_0",
+   "type": "text",
+   "x": 30,
+   "y": 66,
+   "text": "Circular wait is a necessary condition",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "st0_1",
+   "type": "text",
+   "x": 30,
+   "y": 82,
+   "text": "for the formation of deadlock.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv0",
+   "type": "text",
+   "x": 610,
+   "y": 66,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 20,
+   "y": 118,
+   "w": 600,
+   "h": 62,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st1_0",
+   "type": "text",
+   "x": 30,
+   "y": 138,
+   "text": "With multi-instance resources, a cycle in",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "st1_1",
+   "type": "text",
+   "x": 30,
+   "y": 154,
+   "text": "the wait-for graph means deadlock.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv1",
+   "type": "text",
+   "x": 610,
+   "y": 138,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 20,
+   "y": 190,
+   "w": 600,
+   "h": 62,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st2_0",
+   "type": "text",
+   "x": 30,
+   "y": 210,
+   "text": "An unsafe state means deadlock will",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "st2_1",
+   "type": "text",
+   "x": 30,
+   "y": 226,
+   "text": "necessarily occur.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv2",
+   "type": "text",
+   "x": 610,
+   "y": 210,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 20,
+   "y": 262,
+   "w": 600,
+   "h": 62,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st3_0",
+   "type": "text",
+   "x": 30,
+   "y": 282,
+   "text": "If every edge is an assignment edge,",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "st3_1",
+   "type": "text",
+   "x": 30,
+   "y": 298,
+   "text": "the system is not deadlocked.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv3",
+   "type": "text",
+   "x": 610,
+   "y": 282,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 344,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Evaluate each statement against the rules of this lesson; the question asks for the TRUE ones.",
+   "patches": []
+  },
+  {
+   "caption": "Statement 1: “Circular wait is a necessary condition for the formation of deadlock.” — it is TRUE. One of the four Coffman conditions; without a circle nobody is stuck in a mutual wait.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sv0",
+     "set": {
+      "text": "TRUE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 2: “With multi-instance resources, a cycle in the wait-for graph means deadlock.” — it is FALSE. Multi-instance: a WFG cycle is only NECESSARY, not sufficient — a free instance can break it.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv1",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 3: “An unsafe state means deadlock will necessarily occur.” — it is FALSE. Unsafe means deadlock is POSSIBLE, not certain; the processes may still all finish.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv2",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 4: “If every edge is an assignment edge, the system is not deadlocked.” — it is TRUE. No request edges means nobody waits; some process can always finish.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sv3",
+     "set": {
+      "text": "TRUE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TRUE statements are 1, 4. Double-check each FALSE one against the exact rule — GATE's wrong options are usually one word off.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: 1, 4",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the options literally: 'necessary' vs 'sufficient', 'assignment edge' direction (resource→process, never process→resource), 'prevent' vs 'avoid' — these single words decide MSQs like this one.",
+   "patches": []
+  },
+  {
+   "caption": "Recap of the rules used: deadlock ⇔ all four Coffman conditions; single-instance cycle ⇔ deadlock; multi-instance cycle only necessary; no request edges ⇒ no deadlock; unsafe ≠ deadlocked; assignment edges run resource→process.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "the six rules, in one line"
+     }
+    }
+   ]
+  }
+ ]
+}

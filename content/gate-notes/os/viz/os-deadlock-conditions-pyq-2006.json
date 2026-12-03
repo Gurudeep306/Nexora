@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "GATE 2006: the condition that keeps a snapshot safe",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 340,
+  "height": 306,
+  "below": 560
+ },
+ "intro": "n processes share one resource type, all m instances held: process i holds x_i and has requested y_i more. Exactly two processes p, q have y = 0. Which condition guarantees the system is not approaching deadlock?",
+ "elements": [
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st0_0",
+   "type": "text",
+   "x": 30,
+   "y": 66,
+   "text": "min(x_p, x_q) < max y_k (others)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv0",
+   "type": "text",
+   "x": 610,
+   "y": 66,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 20,
+   "y": 102,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st1_0",
+   "type": "text",
+   "x": 30,
+   "y": 122,
+   "text": "x_p + x_q >= max y_k (others)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv1",
+   "type": "text",
+   "x": 610,
+   "y": 122,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 20,
+   "y": 158,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st2_0",
+   "type": "text",
+   "x": 30,
+   "y": 178,
+   "text": "max(x_p, x_q) > 1",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv2",
+   "type": "text",
+   "x": 610,
+   "y": 178,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 20,
+   "y": 214,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st3_0",
+   "type": "text",
+   "x": 30,
+   "y": 234,
+   "text": "min(x_p, x_q) > 1",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv3",
+   "type": "text",
+   "x": 610,
+   "y": 234,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Evaluate each statement against the rules of this lesson; the question asks for the TRUE ones.",
+   "patches": []
+  },
+  {
+   "caption": "Statement 1: “min(x_p, x_q) < max y_k (others)” — it is FALSE. The smaller holder alone is irrelevant; what matters is the TOTAL the two finishers release.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv0",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 2: “x_p + x_q >= max y_k (others)” — it is TRUE. p and q can finish and release x_p + x_q in total; if that covers the largest remaining need, the neediest process finishes next, then the next — the reduction never gets stuck.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sv1",
+     "set": {
+      "text": "TRUE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 3: “max(x_p, x_q) > 1” — it is FALSE. A single holder having more than one says nothing about covering others' needs.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv2",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 4: “min(x_p, x_q) > 1” — it is FALSE. Both holding more than one is neither necessary nor sufficient.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv3",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TRUE statements are 2. Double-check each FALSE one against the exact rule — GATE's wrong options are usually one word off.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: 2",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the options literally: 'necessary' vs 'sufficient', 'assignment edge' direction (resource→process, never process→resource), 'prevent' vs 'avoid' — these single words decide MSQs like this one.",
+   "patches": []
+  },
+  {
+   "caption": "Recap of the rules used: deadlock ⇔ all four Coffman conditions; single-instance cycle ⇔ deadlock; multi-instance cycle only necessary; no request edges ⇒ no deadlock; unsafe ≠ deadlocked; assignment edges run resource→process.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "the six rules, in one line"
+     }
+    }
+   ]
+  }
+ ]
+}

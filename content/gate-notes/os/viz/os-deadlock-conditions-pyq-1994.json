@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "title": "GATE 1994: is this graph deadlocked?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Resource boxes T1 ×2, T2 ×3, T3 ×2 on top; processes p1, p0, p2, p3 below. Assignments: T1→p1, T1→p0, T2→p1, T2→p2, T2→p3, T3→p0. Requests: p1→T1, p3→T1, p0→T2, p3→T2 (×2), p0→T3, p2→T3.",
+ "elements": [
+  {
+   "id": "res_T1",
+   "type": "box",
+   "x": 72,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "T1 ×2",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 26.6667,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_T1",
+   "type": "text",
+   "x": 120,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 64.6667,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_T2",
+   "type": "box",
+   "x": 272,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "T2 ×3",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 132,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_T2",
+   "type": "text",
+   "x": 320,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_T3",
+   "type": "box",
+   "x": 472,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "T3 ×2",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 237.3333,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_T3",
+   "type": "text",
+   "x": 520,
+   "y": 122,
+   "text": "free 1",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 275.3333,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_p0",
+   "type": "node",
+   "cx": 95,
+   "cy": 216,
+   "r": 20,
+   "label": "p0",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 51.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_p1",
+   "type": "node",
+   "cx": 245,
+   "cy": 216,
+   "r": 20,
+   "label": "p1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 130.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_p2",
+   "type": "node",
+   "cx": 395,
+   "cy": 216,
+   "r": 20,
+   "label": "p2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 209.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_p3",
+   "type": "node",
+   "cx": 545,
+   "cy": 216,
+   "r": 20,
+   "label": "p3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 288.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "asg0",
+   "type": "arrow",
+   "from": "res_T1",
+   "to": "prc_p1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_T1",
+   "to": "prc_p0",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg2",
+   "type": "arrow",
+   "from": "res_T2",
+   "to": "prc_p1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg3",
+   "type": "arrow",
+   "from": "res_T2",
+   "to": "prc_p2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg4",
+   "type": "arrow",
+   "from": "res_T2",
+   "to": "prc_p3",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg5",
+   "type": "arrow",
+   "from": "res_T3",
+   "to": "prc_p0",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "req6",
+   "type": "arrow",
+   "from": "prc_p1",
+   "to": "res_T1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req7",
+   "type": "arrow",
+   "from": "prc_p3",
+   "to": "res_T1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req8",
+   "type": "arrow",
+   "from": "prc_p0",
+   "to": "res_T2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req9",
+   "type": "arrow",
+   "from": "prc_p3",
+   "to": "res_T2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req10",
+   "type": "arrow",
+   "from": "prc_p3",
+   "to": "res_T2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req11",
+   "type": "arrow",
+   "from": "prc_p0",
+   "to": "res_T3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req12",
+   "type": "arrow",
+   "from": "prc_p2",
+   "to": "res_T3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 336,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The GATE 1994 graph. T1 ×2 (both assigned: p1, p0), T2 ×3 (assigned: p1, p2, p3), T3 ×2 (assigned: p0 — so ONE T3 instance is FREE). Dashed: p1→T1, p3→T1, p0→T2, p3→T2 twice, p0→T3, p2→T3.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "free: T1 0, T2 0, T3 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The graph HAS cycles — 6 simple ones, e.g. p0→T2→p2→T3→p0. With multi-instance resources, cycles alone do not decide; the free counts do.",
+   "patches": [
+    {
+     "id": "asg1",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "asg0",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "asg2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "asg3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "asg4",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "asg5",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req8",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req11",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req6",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req12",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req7",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "req10",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reduction step 1: p2's only request is T3, and T3 has a free instance — grant it. p2 finishes and releases its T2. Free becomes T1 0, T2 1, T3 1.",
+   "patches": [
+    {
+     "id": "prc_p2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p2 finishes -> free T1 0, T2 1, T3 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reduction step 2: p0 asks for T2 and T3 — both satisfiable now (free T2 1, T3 1). Grant; p0 finishes and releases T1, T2, T3. Free becomes T1 1, T2 2, T3 2.",
+   "patches": [
+    {
+     "id": "prc_p0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p0 finishes -> free T1 1, T2 2, T3 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reduction step 3: p1 asks only for T1 (free 1) — grant; p1 finishes, releases T1 and T2. Free T1 2, T2 3, T3 2.",
+   "patches": [
+    {
+     "id": "prc_p1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p1 finishes -> free T1 2, T2 3, T3 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reduction step 4: p3 asks for T1 and two of T2 — satisfiable (2 and 3 free). p3 finishes. Everyone is cleared.",
+   "patches": [
+    {
+     "id": "prc_p3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p3 finishes: all clear"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part (a): the system is NOT deadlocked — a cycle existed, but the free T3 instance let the reduction run to the end. Part (b): a safe sequence is p2 → p0 → p1 → p3.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "NOT deadlocked; safe seq p2→p0→p1→p3",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Habit for exam graphs: write the free count under each resource FIRST, then run the reduction (grant any process whose requests all fit, release its holdings, repeat). That one routine answers both 'is it deadlocked' and 'give a safe sequence'.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "free counts first, then reduce"
+     }
+    }
+   ]
+  }
+ ]
+}

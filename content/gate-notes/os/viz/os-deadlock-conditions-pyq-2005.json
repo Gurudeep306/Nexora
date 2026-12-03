@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "GATE 2005: a sufficient condition for no deadlock",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 340,
+  "height": 306,
+  "below": 560
+ },
+ "intro": "n processes share m identical units; process P_i's maximum requirement is s_i > 0. Which single condition is SUFFICIENT to guarantee no deadlock?",
+ "elements": [
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st0_0",
+   "type": "text",
+   "x": 30,
+   "y": 66,
+   "text": "For all i: s_i < m.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv0",
+   "type": "text",
+   "x": 610,
+   "y": 66,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 20,
+   "y": 102,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st1_0",
+   "type": "text",
+   "x": 30,
+   "y": 122,
+   "text": "For all i: s_i < n.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv1",
+   "type": "text",
+   "x": 610,
+   "y": 122,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 20,
+   "y": 158,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st2_0",
+   "type": "text",
+   "x": 30,
+   "y": 178,
+   "text": "Sum of all s_i < m + n.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv2",
+   "type": "text",
+   "x": 610,
+   "y": 178,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 20,
+   "y": 214,
+   "w": 600,
+   "h": 46,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "st3_0",
+   "type": "text",
+   "x": 30,
+   "y": 234,
+   "text": "Sum of all s_i < m * n.",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "sv3",
+   "type": "text",
+   "x": 610,
+   "y": 234,
+   "text": "",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 318,
+    "size": 10
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Evaluate each statement against the rules of this lesson; the question asks for the TRUE ones.",
+   "patches": []
+  },
+  {
+   "caption": "Statement 1: “For all i: s_i < m.” — it is FALSE. Each s_i < m says one process alone can be satisfied; it says nothing about all of them at once.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv0",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 2: “For all i: s_i < n.” — it is FALSE. Comparing a demand with the process COUNT is meaningless here.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv1",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 3: “Sum of all s_i < m + n.” — it is TRUE. Σ s_i < m + n ⇔ Σ(s_i − 1) < m ⇔ m ≥ Σ(s_i − 1) + 1: the worst case leaves one unit free, so someone always finishes.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sv2",
+     "set": {
+      "text": "TRUE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 4: “Sum of all s_i < m * n.” — it is FALSE. m·n is far too weak a bound; it does not force a free unit in the worst case.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sv3",
+     "set": {
+      "text": "FALSE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TRUE statements are 3. Double-check each FALSE one against the exact rule — GATE's wrong options are usually one word off.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: 3",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the options literally: 'necessary' vs 'sufficient', 'assignment edge' direction (resource→process, never process→resource), 'prevent' vs 'avoid' — these single words decide MSQs like this one.",
+   "patches": []
+  },
+  {
+   "caption": "Recap of the rules used: deadlock ⇔ all four Coffman conditions; single-instance cycle ⇔ deadlock; multi-instance cycle only necessary; no request edges ⇒ no deadlock; unsafe ≠ deadlocked; assignment edges run resource→process.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "the six rules, in one line"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "title": "GATE 2001: an interleaving that deadlocks",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "P1 and P2 both want R1 and R2, but grab them in OPPOSITE order with busy-wait flags. Run the interleaving S1, S2, Q1, Q2, S3, Q3 and watch the flags flip.",
+ "elements": [
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 480,
+   "lineH": 30,
+   "lines": [
+    "P1 S1: while (R1 busy);",
+    "P1 S2: R1 <- busy;",
+    "P2 Q1: while (R2 busy);",
+    "P2 Q2: R2 <- busy;",
+    "P1 S3: while (R2 busy);",
+    "P2 Q3: while (R1 busy);"
+   ],
+   "current": 0,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 9
+   }
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 516,
+   "y": 44,
+   "w": 104,
+   "h": 34,
+   "label": "R1: free",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 240,
+    "w": 88
+   }
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 516,
+   "y": 96,
+   "w": 104,
+   "h": 34,
+   "label": "R2: free",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 11,
+   "narrow": {
+    "x": 240,
+    "w": 88
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 270,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 runs S1: R1 is free, so the while-loop exits immediately. No resource is taken yet.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs S2: it sets R1 <- busy. P1 now HOLDS R1 (flag R1 turns filled).",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "R1: busy (P1)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs Q1: R2 is free, loop exits. Then Q2: P2 sets R2 <- busy and HOLDS R2.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "R2: busy (P2)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 reaches S3: while (R2 busy) — R2 IS busy, so P1 spins forever, still holding R1. Hold and wait: P1 holds R1, waits for R2.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P1 waits for R2, holds R1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 reaches Q3: while (R1 busy) — R1 IS busy, so P2 spins forever, still holding R2. Now both are blocked.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 waits for R1, holds R2",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cycle P1→R2→P2→R1→P1 is closed: DEADLOCK. So yes, deadlock can occur, and this interleaving (S1,S2,Q1,Q2 then S3,Q3) is the proof — exactly what the question asks to exhibit.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "YES: S1,S2,Q1,Q2,S3,Q3 deadlocks",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note the flags are plain variables, not atomic locks: the bug is the ORDER of acquisition, not the flag mechanism. Two processes, two resources, opposite order, each holding one — the smallest possible deadlock.",
+   "patches": []
+  },
+  {
+   "caption": "Had P2 taken R1 first (same order as P1), no cycle could form: whoever gets R1 first makes the other wait BEFORE it holds anything — no hold-and-wait, no deadlock.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "same order -> no cycle -> no deadlock",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
