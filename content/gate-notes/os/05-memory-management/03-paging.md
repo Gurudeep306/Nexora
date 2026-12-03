@@ -27,12 +27,15 @@ chapter we saw the first two answers the operating system gives: hand out **cont
 unbroken block** of physical memory. Paging removes that requirement entirely, and it is the scheme
 every real computer uses today.
 
-This lesson builds paging from the ground up. We define **pages** and **frames**, learn to split a
-virtual address into a **page number** and an **offset**, meet the **page table** and everything a
-**page-table entry** can hold, and walk the **hardware translation** from virtual to physical
-address step by step. Along the way we compute **page-table sizes** (a favourite GATE topic),
-look at **shared pages** and **internal fragmentation**, and name the hardware — the **MMU** and
-the **PTBR** — that makes it all happen in nanoseconds.
+This lesson builds paging from the ground up. Think of it as learning the wiring of a postal system:
+every letter (a memory access) carries an address in the sender's own numbering (the **virtual
+address**), and a sorting office (the **MMU**) rewrites it into the real street address (the
+**physical address**) using a lookup table (the **page table**) before the letter reaches the
+right house (the frame in memory). We define **pages** and **frames**, learn to split a virtual
+address into a **page number** and an **offset**, meet everything a **page-table entry** can hold,
+and walk the hardware translation step by step. Along the way we compute **page-table sizes** (a
+favourite GATE topic), look at **shared pages** and **internal fragmentation**, and name the
+hardware — the **MMU** and the **PTBR** — that makes it all happen in nanoseconds.
 
 ## Where this fits
 
@@ -54,9 +57,19 @@ faulted) and **page replacement** on top of the page table defined here.
 | Pattern 3 | PTE bit budget: frame number vs valid/dirty/protection/spare bits: 1999, 2004, 2015-2 |
 | Pattern 4 | True/false or MSQ on what paging does (fragmentation, overhead, MMU duties): 1995, 1997, 2009, 2021, 2024-2 |
 | What examiners test | offset bits = log2(page size); entries = 2^(VA bits - offset bits); table = entries x PTE size; PA = frame x page size + offset; the page number is the index, the frame number is stored |
+| Animated walkthroughs | os-mem-split, os-mem-translate, os-mem-mmu-flow, os-mem-traps, os-mem-pte, os-mem-pt-size, os-mem-frames-frag, os-mem-shared, os-mem-ptbr, os-mem-emat, plus one os-mem-pyq-* scene per numeric PYQ |
 :::
 
 ## Logical and physical address spaces
+
+:::intuition{#two-numberings title="Two numbering systems for the same street" depth="standard"}
+Imagine a big apartment complex where every flat has TWO numbers: the number the residents use
+among themselves (flat 5B in "Block C"), and the number the postal department uses on the actual
+street. A letter from a resident carries the resident numbering; the post office rewrites it into
+the street number before delivery. Processes live in the first world: their instructions speak
+**logical (virtual) addresses**. The memory hardware lives in the second: it only understands
+**physical addresses**. The MMU is the post office that rewrites one into the other.
+:::
 
 :::definition{#logical-address term="Logical (virtual) address and physical address" depth="standard"}
 The address a process's instructions use is the **logical address** (also called **virtual
@@ -66,6 +79,13 @@ ever produce logical addresses; the MMU converts each one to a physical address 
 **logical address space** can be much larger than the **physical** one — that gap is exactly what
 virtual memory (Chapter 6) exploits: pages that are not in memory simply have valid = 0.
 :::
+
+**Why it matters in GATE:** nearly every paging numeric starts by asking which space sizes what. The
+logical space sizes the page table (one entry per logical page); the physical space sizes the
+frame-number field inside each entry.
+
+**Common mistake:** treating the logical and physical spaces as the same size. When a question says
+"32-bit logical, 20-bit physical", the two numbers play completely different roles.
 
 ::::example{#ex-addr-spaces level="easy" title="Reading an address-space spec" depth="quick"}
 A system has a 32-bit logical address space, a 20-bit physical address space, byte addressable.
@@ -106,6 +126,13 @@ every single hole is too small — external fragmentation. Segmentation has the 
 segment, plus the segment must also be contiguous. Paging's insight is to make the unit of
 allocation **fixed and small**, so that any free unit can serve any request.
 
+**Why it matters in GATE:** "paging removes external fragmentation" is one of the most-tested true/
+false statements in the paper (it appears in 2021 and 2024). Internal fragmentation is the price —
+that trade comes later in this lesson.
+
+**Common mistake:** claiming paging has no fragmentation at all. It has no *external* fragmentation;
+the last page of each process can still be partly empty.
+
 ::::example{#ex-contig-fail level="medium" title="When contiguous allocation refuses a process" depth="standard"}
 A 100 KB memory holds three used blocks of 20 KB, 30 KB and 25 KB, leaving holes of 10 KB, 5 KB and
 10 KB (in that order). A new process needs 12 KB. Can contiguous allocation place it? Can paging with
@@ -134,11 +161,21 @@ the page size is $2^p$ bytes, there are $2^{L-p}$ pages and, with $2^P$ bytes of
 $2^{P-p}$ frames.
 :::
 
+**Why it matters in GATE:** the counts $2^{L-p}$ and $2^{P-p}$ are the raw material of every
+page-table-size question — learn to write them down immediately from the given numbers.
+
+**Common mistake:** computing frames from the virtual space or pages from the physical space. Pages
+belong to the virtual world, frames to the physical world.
+
 :::trick{#page-size-power2 title="Why the page size is a power of two" depth="standard"}
 Making the page size a power of two turns address arithmetic into **bit slicing**: the low $p$ bits
 of any address are always the offset, the remaining high bits are always the page or frame number.
 No division, no multiplication in the hardware — just wiring. That is why every real system uses
 power-of-two page sizes, and why GATE always gives page sizes like 1 KB, 2 KB, 4 KB, 8 KB.
+
+Worked use: a question gives "page size 8 KB". Write $8\,\text{KB} = 2^{13}$ immediately, so the
+offset is 13 bits — before doing anything else. Every later number (entries, frame bits, table
+size) falls out of that one fact.
 :::
 
 ::::example{#ex-split-easy level="easy" title="Splitting a small address" depth="quick"}
@@ -165,6 +202,13 @@ address are the offset; the rest are the page number (virtual) or frame number (
 
 ## Splitting the address: page number and offset
 
+:::intuition{#book-pages title="Page numbers in a book" depth="standard"}
+A book's text is cut into fixed-size pages. To find a quote you do not search the whole book: the
+page number tells you which page, and the line offset tells you where on the page. An address is
+the same idea: the page number selects the table entry, the offset selects the byte inside the
+frame. Nobody stores the page number inside the page — it is implicit in the position.
+:::
+
 :::definition{#split-address term="Splitting a virtual address" depth="standard"}
 For a byte-addressable machine with page size $2^p$ and an $L$-bit virtual address:
 
@@ -181,6 +225,12 @@ the quotient $q$ counts how many whole pages come before it — the page number.
 by $2^p$ is shifting right by $p$ bits, and the remainder is the low $p$ bits, which is why the
 hardware needs no divider at all.
 :::
+
+**Why it matters in GATE:** the split is the first move of almost every paging numeric. Get the
+offset bits right and the rest is arithmetic; get them wrong and every later number is wrong too.
+
+**Common mistake:** cutting at the wrong bit. The offset width comes from the page size alone
+($\log_2$ of it), never from the address width.
 
 The running example of this lesson: **16-bit virtual addresses, 1 KB pages, a page table of 8
 entries based at physical address 0x4000**, with pages 0–7 stored in frames 5, 2, 7, 0, 3, 1, 6, 4
@@ -272,6 +322,13 @@ register) holds the physical start address of the current process's table. The P
 concatenated with the unchanged offset, gives the physical address.
 :::
 
+**Why it matters in GATE:** the formula PTE address = PTBR + page x entry size is asked directly in
+translation questions, and "the page number is the index, not stored in the entry" is the answer to
+2009's MCQ and to several practice traps.
+
+**Common mistake:** storing the page number in the entry and searching the table linearly. The
+hardware indexes; it never searches.
+
 :::definition{#pte-contents term="What a page-table entry holds" depth="standard"}
 The essential content of a PTE is the **frame number** (that is what translation needs). Around it
 sit control bits:
@@ -287,6 +344,12 @@ sit control bits:
   it to gather LRU-style information for page replacement.
 - plus whatever fits: cache-disable, aging counters, global/shared flags, etc.
 :::
+
+**Why it matters in GATE:** bit-budget questions (1999, 2004, 2015-2) count exactly these fields.
+Know the list and the arithmetic is mechanical.
+
+**Common mistake:** mixing up dirty and reference. Dirty = written (matters for write-back on
+eviction); reference = accessed (matters for LRU). 1997's MCQ tests exactly this.
 
 :::viz{#pte-viz spec="os-mem-pte" mode="animate" depth="standard"}
 :::
@@ -342,15 +405,29 @@ The offset bits belong to the address too; they are just copied, not stored in t
 
 ## Address translation in hardware: the MMU walk
 
+:::intuition{#sorting-office title="The sorting office at the post office" depth="standard"}
+Every letter carries the sender's local number. At the sorting office a clerk splits that number
+into "district" and "house within district", looks the district up in a directory, and rewrites the
+address as "real street number + same house number". The house-within-district part is copied
+unchanged — only the district is replaced. The MMU is that clerk, working in nanoseconds on every
+single memory access.
+:::
+
 :::definition{#mmu term="The MMU and the PTBR" depth="standard"}
 The **memory management unit (MMU)** is the hardware that translates every virtual address a process
 issues into a physical address. Per access it: (1) splits the VA into page number and offset;
 (2) reads the PTE at $\text{PTBR} + \text{page number} \times \text{PTE size}$; (3) checks the valid
-bit and the permission bits; (4) forms $\text{PA} = \text{frame number} \times \text{page size} +
+bit and the permission bits; (4) forms $\text{PA} = \text{frame number} \times \text{page size} +\
 \text{offset}$ and accesses memory. On an invalid entry or a permission violation it **traps** to
 the OS instead of accessing memory. The **PTBR** is the register holding the current page table's
 base; a context switch reloads it, which is how each process gets its own address space.
 :::
+
+**Why it matters in GATE:** 2024-2's MSQ asks exactly which of these duties belong to the MMU.
+The answer: translate, trap on invalid, trap on protection violation — building tables is OS work.
+
+**Common mistake:** saying the OS or the scheduler translates addresses per access. It does not —
+that is MMU hardware; the OS only builds tables and handles traps.
 
 :::theorem{#translation name="Translation: PA = frame x page size + offset" depth="standard"}
 If virtual address VA has page number $p$ and offset $d$ (page size $s$), and the PTE for $p$ is
@@ -372,6 +449,9 @@ $\text{PA} = f s + d$.
 :::viz{#translate-viz spec="os-mem-translate" mode="animate" depth="standard"}
 :::
 
+:::viz{#mmu-flow-viz spec="os-mem-mmu-flow" mode="animate" depth="standard"}
+:::
+
 :::trick{#translate-walk title="How to translate any address in an exam" depth="standard"}
 1. Write the page size as $2^p$; note the offset bits $p$.
 2. Page number $= \lfloor \text{VA} / 2^p \rfloor$ (or the high bits in binary); offset $= \text{VA}
@@ -380,6 +460,10 @@ $\text{PA} = f s + d$.
 4. $\text{PA} = \text{frame} \times 2^p + \text{offset}$.
 
 Work in decimal unless the question gives binary/hex; both give the same answer.
+
+Worked use: GATE 2024 gave 2 KB pages and VA 2500. Page size $2^{11}$, so page $= \lfloor 2500/2048
+\rfloor = 1$, offset $= 452$; page 1 is in frame 3, so PA $= 3 \times 2048 + 452 = 6596$. Four lines,
+one answer — see scene os-mem-pyq-2024.
 :::
 
 ::::example{#ex-tr-easy level="easy" title="Translating a small address" depth="quick"}
@@ -470,6 +554,14 @@ current process's table.
 
 ## Page-table size: the arithmetic GATE loves
 
+:::intuition{#warehouse-ledger title="One ledger line per shelf" depth="standard"}
+A warehouse with fixed-size shelves keeps a ledger with one line per shelf: which shelf holds
+which pallet. The number of lines is the number of shelves — not the number of pallets stored, and
+not the size of the warehouse's street address. Likewise a page table has one entry per virtual
+page: the entry count is $2^{\text{VA bits} - p}$, full stop. The PTE size is a separate given (or
+derived from the physical address width), and the table size is just entries times entry size.
+:::
+
 :::derivation{#pt-size of="page-table" depth="standard"}
 One entry per virtual page:
 
@@ -480,6 +572,12 @@ much physical memory exists. The PTE size depends on the **physical** address sp
 bits) plus control bits, rounded to a whole number of bytes. The table is **per process** and lives
 in main memory.
 :::
+
+**Why it matters in GATE:** patterns 2 and 3 of the radar (2001, 2003, 2015 x2, 2016, 2025, 1999) are
+all this one formula plus the PTE bit budget. Master these two and most of the marks are mechanical.
+
+**Common mistake:** sizing the table from physical memory. "64 MB of RAM" never changes the entry
+count — it only limits how many entries can be valid at once.
 
 :::viz{#ptsize-viz spec="os-mem-pt-size" mode="animate" depth="standard"}
 :::
@@ -597,6 +695,12 @@ safe only for pages no process may write (or execute-only pages); writable pages
 of memory when $n$ processes share one page.
 :::
 
+**Why it matters in GATE:** sharing questions are usually conceptual: one frame, many page tables,
+read-only protection (2021's MSQ and our practice q12 test this).
+
+**Common mistake:** thinking a shared page can be writable in both processes. It cannot — one
+process's write would change what the other executes.
+
 :::viz{#shared-viz spec="os-mem-shared" mode="animate" depth="standard"}
 :::
 
@@ -627,6 +731,13 @@ for read-only/reentrant code; writable sharing needs copy-on-write.
 
 ## Internal fragmentation in paging
 
+:::intuition{#cereal-box title="The last cereal box is half empty" depth="standard"}
+You need 10 liters of rice and the shop sells it in fixed 4-liter boxes. You buy 3 boxes and the
+last one is only half full — but nobody else can buy that half box, because boxes are not split.
+That wasted half box is **internal fragmentation**: waste inside an allocated unit. Paging's frames
+are the boxes; a process's last frame is usually partly empty.
+:::
+
 :::definition{#internal-frag term="Internal fragmentation in paging" depth="standard"}
 A process of $B$ bytes occupies $\lceil B / s \rceil$ frames ($s$ = page size). The last frame holds
 only $B - (\lceil B/s \rceil - 1) s$ bytes, so
@@ -637,6 +748,12 @@ bytes of that frame stay unused — **internal fragmentation**, because the wast
 allocated frame and no other process can use it. There is **no external fragmentation** in paging:
 free frames are always whole frames, and any page fits any free frame.
 :::
+
+**Why it matters in GATE:** 2021's MSQ asks whether paging eliminates external fragmentation (yes) and
+whether average internal waste is half a page (yes). Both halves of that statement are true.
+
+**Common mistake:** answering a specific process's waste with the half-page average. The average is
+over all possible process sizes; a given size has its own exact waste (see the examples).
 
 :::theorem{#avg-frag name="Average internal fragmentation is half a page" depth="standard"}
 If a process's size $B$ is uniformly random in $[0, S]$ with $S$ a multiple of the page size $s$,
@@ -697,6 +814,10 @@ Doubling the page size halves the page-table entries but doubles the average int
 ($s/2$). This trade-off — table memory against internal waste — is the reason real systems pick
 4–8 KB and offer huge pages only for big database-style workloads. It fails if you claim paging
 has "no fragmentation at all": it removes external fragmentation only.
+
+Worked use: if a question doubles the page size from 4 KB to 8 KB, the table entries halve
+(entries $= 2^{\text{VA bits} - p}$) and the average waste doubles (2 KB to 4 KB). Both effects are
+one-line consequences of $p$ growing by one.
 :::
 
 :::note{#recap-frag title="Recap" depth="quick"}
@@ -705,6 +826,13 @@ half a page. Frames of a process need not be contiguous — the page table ties 
 :::
 
 ## The hardware: PTBR, per-process tables, and the cost of a translation
+
+:::intuition{#reception-desk title="The reception desk switches directories" depth="standard"}
+A big office building has a reception desk with a directory of the company currently visiting. Two
+companies can both have a "Room 0" — the desk simply uses whichever directory is on the counter. The
+**PTBR** is that counter: it holds the base address of the page table of whoever is running right
+now. A context switch swaps the directory; nothing else moves.
+:::
 
 :::viz{#ptbr-viz spec="os-mem-ptbr" mode="animate" depth="standard"}
 :::
@@ -724,6 +852,9 @@ $$\text{EMAT} = 2 \times \text{memory access time}.$$
 
 A **TLB** (translation lookaside buffer, next lesson) is a small hardware cache of recent PTEs
 that removes the extra access on a hit.
+:::
+
+:::viz{#emat-viz spec="os-mem-emat" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-emat level="medium" title="EMAT with the page table in memory" depth="standard"}
@@ -759,47 +890,132 @@ every context switch. Without a TLB every access costs two memory reads.
 
 ## GATE questions on this lesson
 
+Each question below says what it tests and where to revise; every numeric PYQ also has its own
+animated walkthrough.
+
+**GATE 2024 (2 marks, NAT).** Tests Pattern 1: split a VA and translate it with a given
+page->frame map. Revise "Splitting the address" and "The MMU walk"; watch the walkthrough first.
+
+:::viz{#pyq-2024-viz spec="os-mem-pyq-2024" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2024-1-cs-52" tests="translate-walk,split-address,page-table" depth="standard"}
+:::
+
+**GATE 2025 (1 mark, MCQ).** Tests Pattern 2: the maximum number of page-table entries comes from
+the logical address space, not the physical one. Revise "Page-table size"; watch the walkthrough.
+
+:::viz{#pyq-2025-viz spec="os-mem-pyq-2025" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2025-1-cs-4" tests="split-address,pt-size" depth="standard"}
 :::
 
+**GATE 2015-1 (1 mark, NAT).** Tests Pattern 2: table size in MB = entries x PTE size. Revise
+"Page-table size"; watch the walkthrough.
+
+:::viz{#pyq-2015-viz spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2015-1-cs-12" tests="pt-size" depth="standard"}
+:::
+
+**GATE 2016 (2 marks, NAT).** Tests Pattern 2 with a 40-bit VA and 48-bit PTEs: subtract the offset
+bits first, then multiply. Revise "Page-table size"; watch the walkthrough.
+
+:::viz{#pyq-2016-viz spec="os-mem-pyq-2016" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2016-1-cs-47" tests="pt-size" depth="standard"}
 :::
 
+**GATE 2001 (2 marks, MCQ).** Tests Pattern 2 plus the frame-number width from physical memory:
+entries from the VA, ~2-byte entries from 64 MB of RAM. Revise the trap "Physical memory does not
+size the page table"; watch the walkthrough.
+
+:::viz{#pyq-2001-viz spec="os-mem-pyq-2001" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2001-a-46" tests="pt-size,trap-pt-size-phys" depth="standard"}
+:::
+
+**GATE 2003 (1 mark, MCQ).** Tests Pattern 2's consequence: 1 KB pages make a one-level table cost
+16 MB per process — the problem is the memory overhead of the tables. Revise "Page-table size";
+watch the walkthrough.
+
+:::viz{#pyq-2003-viz spec="os-mem-pyq-2003" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2003-cs-26" tests="pt-size,internal-frag" depth="standard"}
 :::
 
+**GATE 2015-2 (2 marks, NAT).** Tests Pattern 3 read backwards: PTE bit budget (count exact bits,
+do not round up), then the VA width from a table-size cap. Revise "What a page-table entry holds"
+and "Page-table size"; watch the walkthrough.
+
+:::viz{#pyq-2015b-viz spec="os-mem-pyq-2015b" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2015-2-cs-47" tests="pt-size,pte-contents" depth="standard"}
+:::
+
+**GATE 1999-67(a) (2 marks, DESC).** Tests the segmented-paging variant of Pattern 2: size ONE
+segment's table, not the whole space, and find the minimum page size that fits one page. Revise
+"Page-table size"; watch the walkthrough.
+
+:::viz{#pyq-1999a-viz spec="os-mem-pyq-1999a" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1999-b-67-a" tests="pt-size" depth="standard"}
 :::
 
+**GATE 1999-67(c) (2 marks, DESC).** Tests Pattern 3: frame bits minus the five flag bits leaves the
+spare bits in a 16-bit PTE. Revise "What a page-table entry holds"; watch the walkthrough.
+
+:::viz{#pyq-1999c-viz spec="os-mem-pyq-1999c" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-1999-b-67-c" tests="pte-contents" depth="standard"}
+:::
+
+**GATE 2004 (2 marks, MCQ).** Tests Pattern 3 directly: spare bits = PTE bits - (PA bits - offset
+bits), not PTE bits - PA bits. Revise the trap "Do not subtract the whole physical address";
+watch the walkthrough.
+
+:::viz{#pyq-2004-viz spec="os-mem-pyq-2004" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="it-2004-it-66" tests="pte-contents,trap-pte-spare" depth="standard"}
 :::
 
+**GATE 2009 (1 mark, MCQ).** Tests that the essential content of a PTE is the frame number; the page
+number is only the index. Revise "The page table".
+
 :::pyq{id="cse-2009-cs-10" tests="pte-contents,page-table" depth="standard"}
 :::
+
+**GATE 1997 (1 mark, MCQ).** Tests what the dirty bit is for (skip write-back of clean pages).
+Revise "What a page-table entry holds".
 
 :::pyq{id="cse-1997-a-25" tests="pte-contents" depth="standard"}
 :::
 
+**GATE 2021 (1 mark, MSQ).** Tests the facts of paging: no external fragmentation, half-page average
+internal waste, per-process page tables, frames need not be contiguous. Revise "Why we need
+paging" and "Internal fragmentation".
+
 :::pyq{id="cse-2021-1-cs-11" tests="internal-frag,pages-frames,pt-size" depth="standard"}
 :::
 
+**GATE 1995 (1 mark, MCQ).** Tests that in paged segmentation the segment table itself needs a page
+table. Revise "The page table" and "Where this fits".
+
 :::pyq{id="cse-1995-a-7" tests="page-table,pt-size" depth="standard"}
 :::
+
+**GATE 2024-2 (1 mark, MSQ).** Tests which duties belong to the MMU hardware: translate, trap on
+invalid entry, trap on protection violation. Revise "The MMU walk"; scene os-mem-mmu-flow and
+os-mem-traps show the same flow.
 
 :::pyq{id="cse-2024-2-cs-14" tests="mmu,page-fault-trap,protection-trap" depth="standard"}
 :::
@@ -880,3 +1096,6 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
   averages half a page.
 - Saying the scheduler or the OS performs the per-access translation — that is the MMU hardware;
   the OS only builds the tables and handles traps.
+- Mixing up the dirty bit (written; write-back decision) with the reference bit (accessed; LRU).
+- Rounding a PTE's bit count up to a byte/word boundary when the question asks for exact bits —
+  2015-2's 24-bit = 3-byte PTE is the classic case.

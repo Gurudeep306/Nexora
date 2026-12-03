@@ -1,204 +1,108 @@
 {
  "version": 1,
- "title": "What a page-table entry holds",
+ "title": "What a 32-bit page-table entry holds (30-bit physical address, 4 KB pages)",
  "width": 640,
- "height": 300,
+ "height": 400,
  "narrow": {
   "width": 340,
-  "height": 300,
+  "height": 470,
   "below": 560
  },
- "intro": "A 32-bit PTE in a system with 30-bit physical addresses and 4096-byte pages: 18 bits hold the frame number, the rest are control bits.",
+ "intro": "A 32-bit PTE in a system with 30-bit physical addresses and 4 KB pages: the frame number takes 18 bits, the rest are control and spare bits.",
  "elements": [
   {
    "id": "f0",
    "type": "box",
-   "x": 20,
-   "y": 90,
-   "w": 335.5,
-   "h": 54,
-   "label": "frame 18",
+   "x": 30,
+   "y": 56,
+   "w": 580,
+   "h": 36,
+   "label": "frame number — 18 bits",
    "tone": "info",
-   "size": 11,
-   "narrow": {
-    "w": 166.75,
-    "size": 8
-   }
-  },
-  {
-   "id": "n0",
-   "type": "text",
-   "x": 188.75,
-   "y": 168,
-   "text": "18",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 104.375,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
   {
    "id": "f1",
    "type": "box",
-   "x": 357.5,
-   "y": 90,
-   "w": 16.75,
-   "h": 54,
-   "label": "V",
+   "x": 30,
+   "y": 100,
+   "w": 580,
+   "h": 36,
+   "label": "valid — 1 bit",
    "tone": "accent",
-   "size": 11,
-   "narrow": {
-    "x": 188.75,
-    "w": 8,
-    "size": 8
-   }
-  },
-  {
-   "id": "n1",
-   "type": "text",
-   "x": 366.875,
-   "y": 168,
-   "text": "1",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 193.4375,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
   {
    "id": "f2",
    "type": "box",
-   "x": 376.25,
-   "y": 90,
-   "w": 54.25,
-   "h": 54,
-   "label": "prot",
+   "x": 30,
+   "y": 144,
+   "w": 580,
+   "h": 36,
+   "label": "protection r/w/x — 3 bits",
    "tone": "warning",
-   "size": 11,
-   "narrow": {
-    "x": 198.125,
-    "w": 26.125,
-    "size": 8
-   }
-  },
-  {
-   "id": "n2",
-   "type": "text",
-   "x": 404.375,
-   "y": 168,
-   "text": "3",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 212.1875,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
   {
    "id": "f3",
    "type": "box",
-   "x": 432.5,
-   "y": 90,
-   "w": 16.75,
-   "h": 54,
-   "label": "dirty",
+   "x": 30,
+   "y": 188,
+   "w": 580,
+   "h": 36,
+   "label": "dirty — 1 bit",
    "tone": "danger",
-   "size": 11,
-   "narrow": {
-    "x": 226.25,
-    "w": 8,
-    "size": 8
-   }
-  },
-  {
-   "id": "n3",
-   "type": "text",
-   "x": 441.875,
-   "y": 168,
-   "text": "1",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 230.9375,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
   {
    "id": "f4",
    "type": "box",
-   "x": 451.25,
-   "y": 90,
-   "w": 16.75,
-   "h": 54,
-   "label": "ref",
+   "x": 30,
+   "y": 232,
+   "w": 580,
+   "h": 36,
+   "label": "reference — 1 bit",
    "tone": "success",
-   "size": 11,
-   "narrow": {
-    "x": 235.625,
-    "w": 8,
-    "size": 8
-   }
-  },
-  {
-   "id": "n4",
-   "type": "text",
-   "x": 460.625,
-   "y": 168,
-   "text": "1",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 240.3125,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
   {
    "id": "f5",
    "type": "box",
-   "x": 470.0,
-   "y": 90,
-   "w": 148.0,
-   "h": 54,
-   "label": "other 8",
+   "x": 30,
+   "y": 276,
+   "w": 580,
+   "h": 36,
+   "label": "other / spare — 8 bits",
    "tone": "muted",
-   "size": 11,
-   "narrow": {
-    "x": 245.0,
-    "w": 73.0,
-    "size": 8
-   }
-  },
-  {
-   "id": "n5",
-   "type": "text",
-   "x": 545.0,
-   "y": 168,
-   "text": "8",
-   "anchor": "middle",
-   "mono": true,
    "size": 13,
    "narrow": {
-    "x": 282.5,
-    "size": 11
-   }
-  },
-  {
-   "id": "cap",
-   "type": "text",
-   "x": 320.0,
-   "y": 40,
-   "text": "a 32-bit page-table entry (physical address 30 bits, page size 4096)",
-   "anchor": "middle",
-   "size": 14,
-   "narrow": {
-    "x": 170.0,
+    "x": 16,
+    "w": 308,
     "size": 11
    }
   },
@@ -206,7 +110,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 230,
+   "y": 336,
    "text": "",
    "anchor": "middle",
    "size": 14,
@@ -218,7 +122,7 @@
  ],
  "steps": [
   {
-   "caption": "The essential content is the frame number: page size 4 KB = 2^12, so the offset is 12 bits and the frame number of a 30-bit physical address needs 30 - 12 = 18 bits. The page number is the index, so it is NOT stored here.",
+   "caption": "The essential content is the frame number: page size 4 KB = 2^12, so the offset is 12 bits and the frame number of a 30-bit physical address needs 30 - 12 = 18 bits. The page number is the index — it is NOT stored here.",
    "patches": [
     {
      "id": "f0",
@@ -226,17 +130,11 @@
       "fill": "info",
       "emphasis": "strong"
      }
-    },
-    {
-     "id": "note",
-     "set": {
-      "text": "frame number: 18 bits"
-     }
     }
    ]
   },
   {
-   "caption": "Control bits: valid (is the page in memory?), protection r/w/x (what accesses are allowed?), dirty (was the page written since it was loaded?), reference/use (was the page accessed recently?).",
+   "caption": "Valid bit: 1 = the page is in memory and the mapping is legal; 0 = page fault on access.",
    "patches": [
     {
      "id": "f1",
@@ -244,21 +142,36 @@
       "fill": "accent",
       "emphasis": "strong"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "Protection bits (r/w/x): checked by the MMU on every access; a forbidden access is a protection trap.",
+   "patches": [
     {
      "id": "f2",
      "set": {
       "fill": "warning",
       "emphasis": "strong"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "Dirty bit: set by hardware on a write. On eviction a clean page is discarded for free — its disk copy is already identical — so the bit avoids needless disk writes.",
+   "patches": [
     {
      "id": "f3",
      "set": {
       "fill": "danger",
       "emphasis": "strong"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "Reference (use) bit: set on every access; the OS reads and clears it to estimate LRU order for page replacement.",
+   "patches": [
     {
      "id": "f4",
      "set": {
@@ -269,7 +182,7 @@
    ]
   },
   {
-   "caption": "Everything left over is spare: 32 - 18 = 14 bits in this system, free for protection and other information (aging counters, cache disable, ...). That is exactly what GATE 2004 asked: the answer is 14.",
+   "caption": "Everything left is spare: cache-disable, aging counters, global flags...",
    "patches": [
     {
      "id": "f5",
@@ -277,11 +190,27 @@
       "fill": "muted",
       "emphasis": "strong"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "Spare math: 32 - 18 = 14 bits free for protection and other information — this is exactly GATE 2004's question, answer 14.",
+   "patches": [
     {
      "id": "note",
      "set": {
-      "text": "spare bits = 32 - 18 = 14"
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: frame number 18 bits + control bits; spare = PTE bits - (PA bits - offset bits) = 32 - 18 = 14.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spare = 32 - 18 = 14 bits"
      }
     }
    ]

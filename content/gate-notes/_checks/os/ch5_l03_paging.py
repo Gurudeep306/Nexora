@@ -136,7 +136,25 @@ assert emat(100) == P["nx-os-05-03-q11"]["answer"] == 200
 assert P["nx-os-05-03-q12"]["answer"] == "A"
 assert P["nx-os-05-03-q13"]["answer"] == "B"
 
+# Numbers used by the new scenes and PYQ walkthroughs (all derived, none typed).
+assert 0x70C == 1804 and format(1804, "016b") == binstr(1804, 16)      # translate scene PA hex/binary
+assert table_entries(32, 2048) == 2 ** 21 == 2097152                    # pyq-2025 scene
+assert table_entries(20, 2048) == 512                                   # pyq-2025 frames
+assert table_entries(32, 4096) == 2 ** 20 == 1048576                    # pyq-2015 scene
+assert table_bytes(32, 4096, 4) == 4194304                              # pyq-2015 bytes
+assert table_entries(40, 16384) == 2 ** 26 == 67108864                  # pyq-2016 scene
+assert table_bytes(40, 16384, 6) == 402653184 == 384 * 2 ** 20          # pyq-2016 bytes/MB
+assert pte_bits_for(32, 8192, flags=5) == 24 and (24 * 2 ** 20) // 3 == 2 ** 23  # pyq-2015b
+assert 23 + log2i(8192) == 36                                           # pyq-2015b key: 36-bit VA
+seg = 2 ** 16 // 8
+assert seg == 2 ** 13 == 8192                                           # pyq-1999a segment size
+assert seg // 64 == 128 and 128 * 2 == 256 and 256 > 64                 # p=6 row: does not fit
+assert seg // 128 == 64 and 64 * 2 == 128 and 128 <= 128                # p=7 row: fits exactly
+assert frame_number_bits(16, 512) == 7 and pte_spare_bits(16, 16, 512) == 9  # pyq-1999c
+assert 9 - 5 == 4                                                       # pyq-1999c key
+
 # Scenes are current.
 for name, fn in viz.SCENES.items():
     viz.save_viz(name, fn())
+assert len(viz.SCENES) == 20
 print("ch5_l03_paging: ok")
