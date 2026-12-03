@@ -1,0 +1,357 @@
+{
+ "version": 1,
+ "title": "Paging: frames scattered, internal fragmentation in the last page",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "Physical memory as 8 frames of 4 KB, three of them free (2, 5, 7). A 10240 byte process needs 3 pages; the allocator hands out the free frames one by one — they need not be adjacent.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "grid",
+   "x": 192.0,
+   "y": 96,
+   "rows": 2,
+   "cols": 4,
+   "cell": 64,
+   "values": [
+    [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6",
+     "7"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 30.0,
+    "cell": 70
+   }
+  },
+  {
+   "id": "memL",
+   "type": "text",
+   "x": 192.0,
+   "y": 70,
+   "text": "physical memory (frames)",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "x": 30.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 20,
+   "y": 250,
+   "cell": 44,
+   "items": [
+    "2",
+    "5",
+    "7"
+   ],
+   "cap": 3,
+   "label": "free frames",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 300,
+    "cell": 40
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 20,
+   "y": 380,
+   "w": 178.66666666666666,
+   "h": 40,
+   "label": "page 0",
+   "tone": "subject",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "y": 440,
+    "w": 78.66666666666667
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 206.66666666666666,
+   "y": 380,
+   "w": 178.66666666666666,
+   "h": 40,
+   "label": "page 1",
+   "tone": "subject",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 106.66666666666667,
+    "y": 440,
+    "w": 78.66666666666667
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 393.3333333333333,
+   "y": 380,
+   "w": 178.66666666666666,
+   "h": 40,
+   "label": "page 2",
+   "tone": "subject",
+   "size": 12,
+   "hidden": true,
+   "narrow": {
+    "x": 193.33333333333334,
+    "y": 440,
+    "w": 78.66666666666667
+   }
+  },
+  {
+   "id": "wst",
+   "type": "box",
+   "x": 393.3333333333333,
+   "y": 430,
+   "w": 178.66666666666666,
+   "h": 30,
+   "label": "waste 2048 B",
+   "tone": "warning",
+   "fill": "warning",
+   "dashed": true,
+   "size": 11,
+   "hidden": true,
+   "narrow": {
+    "x": 193.33333333333334,
+    "y": 490,
+    "w": 78.66666666666667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 486,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 566,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A process of 10240 bytes arrives. With 4 KB frames it needs ceil(10240 / 4096) = 3 pages — paging needs 3 whole frames, not one contiguous block.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "process 10240 B -> 3 pages needed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Free frames right now: [2, 5, 7]. Any free frame can hold any page — that is the whole point of paging.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The allocator hands out frame 2 for page 0. It pops from the front of the free list.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "5",
+       "7"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false,
+      "fill": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frame 5 for page 1 — note it is NOT next to frame 2. Paging does not care about adjacency.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "7"
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false,
+      "fill": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frame 7 for page 2. The three frames [2, 5, 7] are scattered in memory; the page table is what ties pages 0,1,2 to them.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pages 0 and 1 are full 4 KB pages. Page 2 holds only the last 2048 bytes of the process.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "emphasis": "strong"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The remaining 2048 bytes of frame 7 stay unused — that unused tail is internal fragmentation: it is inside an allocated frame, so no other process can use it.",
+   "patches": [
+    {
+     "id": "wst",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "internal waste = 2048 B inside frame 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "There is NO external fragmentation here: free memory is always whole frames, and the frames 2, 5, 7 served the process despite being scattered.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "no external fragmentation: frames need not be adjacent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Over all possible process sizes the average waste is half a page: page/2 = 2 KB here. At most one page minus one byte is ever wasted.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "average waste = page/2 = 2048 B; max = page - 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 10240 B process -> 3 frames [2, 5, 7], 2048 B internal waste in the last page, zero external fragmentation.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

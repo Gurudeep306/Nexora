@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2003: why 1 KB pages make one-level tables impractical",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "GATE 2003: 32-bit virtual addresses, 1 KB page size — why is a one-level page table not practical? Because it takes 16 MB per process. Answer: memory overhead of the page tables (option C).",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 30,
+   "y": 66,
+   "w": 580,
+   "h": 240,
+   "bars": [
+    {
+     "label": "1K",
+     "value": 0
+    },
+    {
+     "label": "2K",
+     "value": 0
+    },
+    {
+     "label": "4K",
+     "value": 0
+    },
+    {
+     "label": "8K",
+     "value": 0
+    }
+   ],
+   "max": 16,
+   "unit": " MB",
+   "label": "page-table size per process",
+   "narrow": {
+    "x": 16,
+    "w": 280
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 360,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "32-bit VA with 1 KB pages: offset = 10 bits, page bits = 22, so entries = 2^22.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "entries = 2^22"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Table = 2^22 x 4 B = 16 MB per process — paid even by a process that uses only a few KB. That is pure overhead: memory spent on the table, not on data.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1K",
+        "value": 16,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 KB pages -> 16 MB table per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 16 MB is per process and lives in main memory — most of it maps pages the process never uses, yet the OS must still allocate and keep it.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "16 MB per process, mostly unused entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For comparison, 4 KB pages need only 4 MB and 8 KB pages 2 MB — the overhead falls fast as pages grow.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1K",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "2K",
+        "value": 8,
+        "tone": "warning"
+       },
+       {
+        "label": "4K",
+        "value": 4
+       },
+       {
+        "label": "8K",
+        "value": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 KB -> 4 MB, 8 KB -> 2 MB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The options in the paper are about fragmentation, translation time and overhead — paging removes external fragmentation, and translation is a single lookup plus an add, so those options are out.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "not fragmentation, not translation time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the problem is NOT fragmentation (paging has no external fragmentation) and NOT translation time (one lookup + add) — it is the memory overhead of the page tables themselves.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: memory overhead of the tables (C)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is exactly why multi-level page tables exist (next lesson): they let the OS allocate only the parts of the table a process actually uses.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fix: multi-level page tables"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 32-bit VA, 1 KB pages -> 2^22 entries x 4 B = 16 MB per process: impractical because of the table's own memory overhead. Answer C.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1K",
+        "value": 16
+       },
+       {
+        "label": "2K",
+        "value": 8
+       },
+       {
+        "label": "4K",
+        "value": 4
+       },
+       {
+        "label": "8K",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "title": "What a 32-bit page-table entry holds (30-bit physical address, 4 KB pages)",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "A 32-bit PTE in a system with 30-bit physical addresses and 4 KB pages: the frame number takes 18 bits, the rest are control and spare bits.",
+ "elements": [
+  {
+   "id": "f0",
+   "type": "box",
+   "x": 30,
+   "y": 56,
+   "w": 580,
+   "h": 36,
+   "label": "frame number — 18 bits",
+   "tone": "info",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 30,
+   "y": 100,
+   "w": 580,
+   "h": 36,
+   "label": "valid — 1 bit",
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 30,
+   "y": 144,
+   "w": 580,
+   "h": 36,
+   "label": "protection r/w/x — 3 bits",
+   "tone": "warning",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f3",
+   "type": "box",
+   "x": 30,
+   "y": 188,
+   "w": 580,
+   "h": 36,
+   "label": "dirty — 1 bit",
+   "tone": "danger",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f4",
+   "type": "box",
+   "x": 30,
+   "y": 232,
+   "w": 580,
+   "h": 36,
+   "label": "reference — 1 bit",
+   "tone": "success",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f5",
+   "type": "box",
+   "x": 30,
+   "y": 276,
+   "w": 580,
+   "h": 36,
+   "label": "other / spare — 8 bits",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 336,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The essential content is the frame number: page size 4 KB = 2^12, so the offset is 12 bits and the frame number of a 30-bit physical address needs 30 - 12 = 18 bits. The page number is the index — it is NOT stored here.",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "fill": "info",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Valid bit: 1 = the page is in memory and the mapping is legal; 0 = page fault on access.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "fill": "accent",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Protection bits (r/w/x): checked by the MMU on every access; a forbidden access is a protection trap.",
+   "patches": [
+    {
+     "id": "f2",
+     "set": {
+      "fill": "warning",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dirty bit: set by hardware on a write. On eviction a clean page is discarded for free — its disk copy is already identical — so the bit avoids needless disk writes.",
+   "patches": [
+    {
+     "id": "f3",
+     "set": {
+      "fill": "danger",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference (use) bit: set on every access; the OS reads and clears it to estimate LRU order for page replacement.",
+   "patches": [
+    {
+     "id": "f4",
+     "set": {
+      "fill": "success",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Everything left is spare: cache-disable, aging counters, global flags...",
+   "patches": [
+    {
+     "id": "f5",
+     "set": {
+      "fill": "muted",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Spare math: 32 - 18 = 14 bits free for protection and other information — this is exactly GATE 2004's question, answer 14.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: frame number 18 bits + control bits; spare = PTE bits - (PA bits - offset bits) = 32 - 18 = 14.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spare = 32 - 18 = 14 bits"
+     }
+    }
+   ]
+  }
+ ]
+}

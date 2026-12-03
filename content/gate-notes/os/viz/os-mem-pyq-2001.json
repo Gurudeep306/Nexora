@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2001: approximate page-table size with 64 MB physical memory",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "GATE 2001 asked: 64 MB physical memory, 32-bit virtual address space, 4 KB pages — approximate page-table size? Answer: about 2 MB (option C).",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 60,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "32-bit VA, 4 KB pages -> entries = 2^(32-12) = 2^20",
+    "physical 64 MB = 2^26 B -> frame no = 26 - 12 = 14 bits",
+    "PTE needs ~14 bits -> rounded to 2 bytes",
+    "table ~ 2^20 x 2 B = 2 MB",
+    "if PTE were 4 B instead: 2^20 x 4 B = 4 MB",
+    "question says APPROXIMATE -> 2 MB (option C)"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 260,
+   "w": 592,
+   "h": 46,
+   "label": "page table ~ 2 MB  (answer: option C)",
+   "tone": "success",
+   "size": 15,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Entries come from the VIRTUAL space: 32-bit VA, 4 KB pages -> 2^20 entries. Physical memory does not shrink the table.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "64 MB = 2^26 bytes, so the frame number in each entry needs 26 - 12 = 14 bits.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "14 bits fit in 2 bytes, so each PTE is about 2 B.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Table ~ 2^20 x 2 B = 2 MB — the approximate size (option C).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 4-byte PTE would give 4 MB, but the frame field is only 14 bits, so 2 B suffices — the word APPROXIMATE is the hint.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So of the options, ~2 MB is the only consistent one: 1 MB is too small, 4 MB assumes 4-byte entries, 8 MB doubles again.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: answering 4 MB by assuming 4-byte entries; the question says APPROXIMATE and the frame field is 14 bits.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 2^20 entries, ~2 B each -> ~2 MB per process. Answer C.",
+   "patches": []
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "version": 1,
+ "title": "The PTBR points at the running process's page table",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 580,
+  "below": 560
+ },
+ "intro": "Each process has its own page table in memory. The page-table base register (PTBR) holds the physical address of the one the MMU uses right now. VA 0 means page 0 offset 0 in both processes — but the frames differ.",
+ "elements": [
+  {
+   "id": "ptbr",
+   "type": "box",
+   "x": 230.0,
+   "y": 40,
+   "w": 180,
+   "h": 46,
+   "label": "PTBR -> PT of P1",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 90.0,
+    "w": 160,
+    "size": 11
+   }
+  },
+  {
+   "id": "ta",
+   "type": "table",
+   "x": 30,
+   "y": 150,
+   "cellW": 80,
+   "cellH": 24,
+   "rows": [
+    [
+     "page",
+     "frame"
+    ],
+    [
+     "0",
+     "5"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 70
+   }
+  },
+  {
+   "id": "la",
+   "type": "text",
+   "x": 30,
+   "y": 130,
+   "text": "PT of P1 (at 0x4000)",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 450,
+   "y": 150,
+   "cellW": 80,
+   "cellH": 24,
+   "rows": [
+    [
+     "page",
+     "frame"
+    ],
+    [
+     "0",
+     "7"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 300,
+    "cellW": 70
+   }
+  },
+  {
+   "id": "lb",
+   "type": "text",
+   "x": 450,
+   "y": 130,
+   "text": "PT of P2 (at 0x9000)",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 280,
+    "size": 11
+   }
+  },
+  {
+   "id": "ar",
+   "type": "arrow",
+   "from": "ptbr",
+   "to": "ta",
+   "tone": "accent"
+  },
+  {
+   "id": "va",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "VA 0 -> PA 5120 (P1)",
+   "anchor": "middle",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 430,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 is running. PTBR = 0x4000, the base of P1's page table. Every PTE address the MMU forms starts from this register.",
+   "patches": [
+    {
+     "id": "ar",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "VA 0 splits into page 0, offset 0. Entry 0 of P1's table says frame 5, so PA = 5 x 1024 + 0 = 5120.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "text": "P1: VA 0 -> PA 5120"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch happens. The kernel saves P1's state (PC, registers, PTBR) and loads P2's — including a new PTBR value, 0x9000.",
+   "patches": [
+    {
+     "id": "ptbr",
+     "set": {
+      "label": "PTBR -> PT of P2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ar",
+     "set": {
+      "to": "tb",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only the register changed; both tables stay in memory untouched. That one register swap is what switches the address space.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the SAME virtual address 0 in P2 walks P2's table: page 0 -> frame 7 -> PA = 7 x 1024 = 7168.",
+   "patches": [
+    {
+     "id": "ptbr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ar",
+     "set": {
+      "to": "tb",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "text": "P2: VA 0 -> PA 7168"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same VA, different PA: virtual addresses are per-process. This is exactly what protects processes from each other — P1 cannot touch P2's frame 7 by guessing addresses.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "same VA 0: PA 5120 under P1, PA 7168 under P2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The OS also reloads the TLB on a switch (or tags entries with a process id), otherwise stale translations from P1 would leak into P2.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "context switch also flushes/tags the TLB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the PTBR selects the current page table; a context switch reloads it, so identical virtual addresses resolve differently per process.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

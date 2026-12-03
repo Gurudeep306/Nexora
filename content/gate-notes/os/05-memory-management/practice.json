@@ -1,298 +1,960 @@
 [
- {
-  "id": "nx-os-05-02-q01",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "In pure segmentation, a process references logical address $\\langle s, d\\rangle$ where segment $s$ has limit $L$ and $d = L$. What does the hardware do?",
-  "options": [
-   { "l": "A", "t": "Computes base[s] + L and returns that physical address" },
-   { "l": "B", "t": "Traps with a segmentation fault" },
-   { "l": "C", "t": "Clamps the offset to L − 1 and continues" },
-   { "l": "D", "t": "Reads physical address base[s] + limit[s] from the segment table" }
-  ],
-  "answer": "B",
-  "solution": [
-   "Legal offsets are 0 .. L−1; the limit is the length of the segment, not a legal offset.",
-   "The hardware checks d < limit before adding the base; d = L fails the check and raises a trap (segmentation fault)."
-  ],
-  "concept": "The limit check: d < limit[s], else trap. The limit is a length.",
-  "common_wrong": [
-   { "answer": "A", "why": "That accepts offset = limit, which is one past the last legal byte (limit − 1)." }
-  ],
-  "blocks": ["seg-translation", "trap-seg-limit"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q02",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A segment table has segment 0: base 1000, limit 400; segment 1: base 5000, limit 200. The physical address produced by logical address $\\langle 1, 150\\rangle$ is ______ .",
-  "answer": [5150, 5150],
-  "solution": [
-   "Segment 1 has base 5000 and limit 200; offset 150 < 200, so the check passes.",
-   "Physical address = base + offset = 5000 + 150 = 5150."
-  ],
-  "concept": "Segmentation translation: check d < limit, then physical = base + d.",
-  "common_wrong": [
-   { "answer": 5200, "why": "5200 = 5000 + 200 uses the limit as the offset instead of the given d = 150." }
-  ],
-  "blocks": ["seg-translation", "ex-seg-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q03",
-  "type": "NAT",
-  "marks": 2,
-  "text": "Segment 2 of a process has base 3200 and limit 112. The physical address of the LAST byte of this segment (the largest legal offset) is ______ .",
-  "answer": [3311, 3311],
-  "solution": [
-   "Legal offsets are 0 .. limit−1 = 0 .. 111, so the last byte is at offset 111.",
-   "Physical address = 3200 + 111 = 3311."
-  ],
-  "concept": "The largest legal offset is limit − 1; largest physical address is base + limit − 1.",
-  "common_wrong": [
-   { "answer": 3312, "why": "3312 = 3200 + 112 uses offset = limit, which traps." }
-  ],
-  "blocks": ["trap-seg-limit", "ex-seg-2"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q04",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "A segment-table entry has protection bits r-x (read and execute allowed, write forbidden). The process attempts a WRITE to offset 10 of this segment (offset is within the limit). What happens?",
-  "options": [
-   { "l": "A", "t": "The write succeeds because the offset is within the limit" },
-   { "l": "B", "t": "The write traps because the protection bits forbid it" },
-   { "l": "C", "t": "The write succeeds but sets the dirty bit" },
-   { "l": "D", "t": "The offset is clamped and the write goes to offset limit−1" }
-  ],
-  "answer": "B",
-  "solution": [
-   "The limit check passes (10 < limit), but protection is checked separately: the entry allows only r and x.",
-   "A write to an r-x segment traps to the OS — code segments are protected from being overwritten."
-  ],
-  "concept": "Protection bits police the kind of access; the limit only polices the range.",
-  "common_wrong": [
-   { "answer": "A", "why": "A legal offset is necessary but not sufficient; the access type must also be allowed." }
-  ],
-  "blocks": ["seg-protect", "ex-seg-6"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q05",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which of the following ARE advantages of shared, dynamically linked libraries over statically linked libraries?",
-  "options": [
-   { "l": "A", "t": "Smaller executable files" },
-   { "l": "B", "t": "Lesser overall page-fault rate, because one copy of the library is shared" },
-   { "l": "C", "t": "Faster program startup" },
-   { "l": "D", "t": "Existing programs need not be re-linked when the library is updated" }
-  ],
-  "answer": ["A", "B", "D"],
-  "solution": [
-   "Dynamic linking leaves only a reference in the executable, so the exe is smaller (A).",
-   "One shared physical copy of the library serves all processes, so its pages are faulted in once: lower total page-fault rate (B).",
-   "A library update is picked up at the next load; no re-linking of the programs (D).",
-   "Startup is SLOWER with dynamic linking: the linker resolves and patches at load/run time, so C is not an advantage."
-  ],
-  "concept": "Dynamic linking advantages; startup is slower, not faster.",
-  "common_wrong": [
-   { "answer": ["A", "B", "C", "D"], "why": "C is false: dynamic linking defers work to load time, making startup slower." }
-  ],
-  "blocks": ["dynamic-linking", "trap-dynlink-startup", "ex-link-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q06",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "Dynamic linking can cause a security concern because:",
-  "options": [
-   { "l": "A", "t": "Security settings change at run time" },
-   { "l": "B", "t": "The path searched for the dynamic libraries is not known until run time" },
-   { "l": "C", "t": "The linker itself cannot be trusted" },
-   { "l": "D", "t": "Cryptographic checks are not available for dynamically linked code" }
-  ],
-  "answer": "B",
-  "solution": [
-   "The dynamic linker searches directories (e.g. LD_LIBRARY_PATH) at run time.",
-   "A hostile library placed on that path can be loaded in place of a system library — the search path is the security concern."
-  ],
-  "concept": "Run-time library search path is the security hole (DLL hijacking).",
-  "common_wrong": [
-   { "answer": "D", "why": "Cryptography is irrelevant to how the loader resolves library paths." }
-  ],
-  "blocks": ["dynamic-linking", "trap-dynlink-path"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q07",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A loader loads four modules of lengths 300, 100, 50 and 250 words contiguously from address 0, in that order. The relocation constant of the LAST module (the fourth) is ______ .",
-  "answer": [450, 450],
-  "solution": [
-   "Relocation constants are prefix sums: 0, 300, 300+100 = 400, 400+50 = 450.",
-   "The fourth module starts at 450, so its relocation constant is 450. Check: it ends at 450+250 = 700 = total of all lengths."
-  ],
-  "concept": "Relocation constants are prefix sums of the module lengths.",
-  "common_wrong": [
-   { "answer": 400, "why": "400 is the third module's constant; the fourth starts after 300+100+50." }
-  ],
-  "blocks": ["relocation", "ex-reloc-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q08",
-  "type": "NAT",
-  "marks": 2,
-  "text": "An overlay tree is: root 3 KB; root's children A 5 KB and B 7 KB; B's child C 2 KB (A and C are leaves). The partition size required to run the program is ______ KB.",
-  "answer": [12, 12],
-  "solution": [
-   "Paths: root→A = 3+5 = 8; root→B→C = 3+7+2 = 12.",
-   "Partition = max path sum = max(8, 12) = 12 KB."
-  ],
-  "concept": "Overlay partition = maximum root-to-leaf path sum, not the total (3+5+7+2 = 17).",
-  "common_wrong": [
-   { "answer": 17, "why": "17 is the sum of all modules; only one path is resident at a time." }
-  ],
-  "blocks": ["overlays", "trap-overlay", "ex-overlay-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q09",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "In a paged segmented scheme of memory management, the segment table itself must have a page table because:",
-  "options": [
-   { "l": "A", "t": "The segment table is often too large to fit in one page" },
-   { "l": "B", "t": "Each segment is spread over a number of pages" },
-   { "l": "C", "t": "Segment tables point to page tables and not to physical locations of segments" },
-   { "l": "D", "t": "The processor's base register points to a page table" }
-  ],
-  "answer": "A",
-  "solution": [
-   "A process can have thousands of segments, so its segment table can span many pages; a contiguous multi-page table is exactly the fragmentation paging avoids.",
-   "Hence the segment table is itself stored in pages and has its own page table. Options B, C and D describe other facts but not the reason."
-  ],
-  "concept": "The segment table is paged because it may not fit in one page.",
-  "common_wrong": [
-   { "answer": "B", "why": "Segments being spread over pages explains paging of segments, not paging of the segment table." }
-  ],
-  "blocks": ["segpaging", "seg-table-paged"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q10",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A byte-addressable system has $2^{16}$ bytes of virtual address space divided into 8 equal segments, and 2-byte page-table entries. The minimum page size (a power of 2) so that one segment's page table fits in at most one page is ______ bytes.",
-  "answer": [128, 128],
-  "solution": [
-   "Each segment is 2^16 / 8 = 8192 bytes. With page size P the segment has 8192/P pages and the page table needs (8192/P)*2 bytes.",
-   "Need (8192/P)*2 ≤ P, i.e. P^2 ≥ 16384 = 2^14, so the smallest power-of-two P is 2^7 = 128. At P = 128 the table is 64*2 = 128 bytes = exactly one page."
-  ],
-  "concept": "Page table fits one page iff P^2 ≥ S·B (segment bytes × PTE bytes).",
-  "common_wrong": [
-   { "answer": 64, "why": "At P = 64 the table needs 128*2 = 256 bytes > 64, so it spills into a second page." }
-  ],
-  "blocks": ["segpage-fit", "ex-fit-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q11",
-  "type": "NAT",
-  "marks": 1,
-  "text": "A system uses 16-bit virtual addresses and 512-byte pages. A direct-mapped TLB holds 16 entries. The number of tag bits per TLB entry is ______ .",
-  "answer": [3, 3],
-  "solution": [
-   "Page size 512 = 2^9, so the VPN has 16 − 9 = 7 bits (128 virtual pages).",
-   "A direct-mapped TLB with 16 entries has 16 sets, so log2(16) = 4 index bits; tag = 7 − 4 = 3 bits."
-  ],
-  "concept": "TLB tag bits = VPN bits − log2(TLB entries) for a direct-mapped TLB.",
-  "common_wrong": [
-   { "answer": 4, "why": "4 is the index bits, not the tag; the tag is the remaining VPN bits." }
-  ],
-  "blocks": ["tlb-bits", "ex-tlb-bits"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q12",
-  "type": "NAT",
-  "marks": 2,
-  "text": "Page-table entries are 2 bytes. Physical address space is $2^{16}$ bytes and the page size is 512 bytes. Each PTE already uses 1 valid bit, 3 protection bits and 1 dirty bit. The number of bits left in a PTE for aging information is ______ .",
-  "answer": [4, 4],
-  "solution": [
-   "Frame number: 2^16 / 2^9 = 2^7 = 128 frames → 7 bits.",
-   "PTE has 16 bits; used = 7 (frame) + 1 + 3 + 1 (flags) = 12; spare = 16 − 12 = 4 bits."
-  ],
-  "concept": "Spare PTE bits = total bits − frame bits − flag bits.",
-  "common_wrong": [
-   { "answer": 11, "why": "11 forgets to subtract the 7 frame-number bits as well as the 5 flag bits." }
-  ],
-  "blocks": ["pte-bits", "ex-pte-bits"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q13",
-  "type": "MCQ",
-  "marks": 2,
-  "text": "Three processes have sizes 100 KB, 50 KB and 300 KB, and 2, 3 and 4 segments respectively. Page size is 1 KB, page-table entries are 4 bytes (256 per page table), and segment-table entries are 4 bytes. Let P, S and T be the storage overheads of two-level paging, pure segmentation, and segmentation with paging. Which is true?",
-  "options": [
-   { "l": "A", "t": "$P < S < T$" },
-   { "l": "B", "t": "$S < P < T$" },
-   { "l": "C", "t": "$S < T < P$" },
-   { "l": "D", "t": "$T < S < P$" }
-  ],
-  "answer": "B",
-  "solution": [
-   "Paging: 450 pages → 450 inner PTEs; outer entries = ceil(100/256)+ceil(50/256)+ceil(300/256) = 1+1+2 = 4; P = (450+4)*4 = 1816 bytes.",
-   "Segmentation: 9 entries → S = 9*4 = 36 bytes.",
-   "Segmentation + paging: page tables (450*4 = 1800 bytes) + segment table (36 bytes) → T = 1836 bytes.",
-   "36 < 1816 < 1836, so S < P < T."
-  ],
-  "concept": "Overheads count entries: one per segment < one per page < both combined.",
-  "common_wrong": [
-   { "answer": "A", "why": "That would need more segment entries than page entries; here pages (450) far outnumber segments (9)." }
-  ],
-  "blocks": ["segpage-overhead", "trap-overhead", "ex-overhead-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q14",
-  "type": "NAT",
-  "marks": 2,
-  "text": "In a segmented-paging system with page size 1 KB, segment 1 has 3 pages whose page-table entries map to frames 20, 21 and 22. The physical address of logical address $\\langle 1, 2, 500\\rangle$ is ______ .",
-  "answer": [23028, 23028],
-  "solution": [
-   "Segment table (hardware) gives segment 1's page table; page 2 of it holds frame 22; offset 500 < 1024.",
-   "Physical = 22 * 1024 + 500 = 22528 + 500 = 23028."
-  ],
-  "concept": "Segmented-paging walk: <s,p,d> → page table → frame → f·P + d.",
-  "common_wrong": [
-   { "answer": 2500, "why": "2500 forgets to multiply the frame by the page size (22*1024)." }
-  ],
-  "blocks": ["segpaging", "ex-segpaging-1"],
-  "source": "nexora"
- },
- {
-  "id": "nx-os-05-02-q15",
-  "type": "NAT",
-  "marks": 2,
-  "text": "In a segmented-paging system with the segment table in hardware registers, one memory access takes 100 ns and a TLB access takes 10 ns. With a TLB hit ratio of 0.9, the effective memory access time (in ns) is ______ .",
-  "answer": [120, 120],
-  "solution": [
-   "Hit: TLB 10 + one memory access 100 = 110 ns, with probability 0.9 → 0.9 * 110 = 99 ns.",
-   "Miss: TLB 10 + page table 100 + data 100 = 210 ns, with probability 0.1 → 0.1 * 210 = 21 ns.",
-   "EMAT = 99 + 21 = 120 ns."
-  ],
-  "concept": "EMAT = h(t_tlb + t_m) + (1−h)(t_tlb + 2 t_m).",
-  "common_wrong": [
-   { "answer": 130, "why": "130 ns corresponds to a hit ratio of 0.8, not 0.9." }
-  ],
-  "blocks": ["segpage-emat", "ex-emat-1"],
-  "source": "nexora"
- }
+  {
+    "id": "nx-os-05-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In pure segmentation, a process references logical address $\\langle s, d\\rangle$ where segment $s$ has limit $L$ and $d = L$. What does the hardware do?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Computes base[s] + L and returns that physical address"
+      },
+      {
+        "l": "B",
+        "t": "Traps with a segmentation fault"
+      },
+      {
+        "l": "C",
+        "t": "Clamps the offset to L − 1 and continues"
+      },
+      {
+        "l": "D",
+        "t": "Reads physical address base[s] + limit[s] from the segment table"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Legal offsets are 0 .. L−1; the limit is the length of the segment, not a legal offset.",
+      "The hardware checks d < limit before adding the base; d = L fails the check and raises a trap (segmentation fault)."
+    ],
+    "concept": "The limit check: d < limit[s], else trap. The limit is a length.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That accepts offset = limit, which is one past the last legal byte (limit − 1)."
+      }
+    ],
+    "blocks": [
+      "seg-translation",
+      "trap-seg-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A segment table has segment 0: base 1000, limit 400; segment 1: base 5000, limit 200. The physical address produced by logical address $\\langle 1, 150\\rangle$ is ______ .",
+    "answer": [
+      5150,
+      5150
+    ],
+    "solution": [
+      "Segment 1 has base 5000 and limit 200; offset 150 < 200, so the check passes.",
+      "Physical address = base + offset = 5000 + 150 = 5150."
+    ],
+    "concept": "Segmentation translation: check d < limit, then physical = base + d.",
+    "common_wrong": [
+      {
+        "answer": 5200,
+        "why": "5200 = 5000 + 200 uses the limit as the offset instead of the given d = 150."
+      }
+    ],
+    "blocks": [
+      "seg-translation",
+      "ex-seg-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Segment 2 of a process has base 3200 and limit 112. The physical address of the LAST byte of this segment (the largest legal offset) is ______ .",
+    "answer": [
+      3311,
+      3311
+    ],
+    "solution": [
+      "Legal offsets are 0 .. limit−1 = 0 .. 111, so the last byte is at offset 111.",
+      "Physical address = 3200 + 111 = 3311."
+    ],
+    "concept": "The largest legal offset is limit − 1; largest physical address is base + limit − 1.",
+    "common_wrong": [
+      {
+        "answer": 3312,
+        "why": "3312 = 3200 + 112 uses offset = limit, which traps."
+      }
+    ],
+    "blocks": [
+      "trap-seg-limit",
+      "ex-seg-2"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A segment-table entry has protection bits r-x (read and execute allowed, write forbidden). The process attempts a WRITE to offset 10 of this segment (offset is within the limit). What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The write succeeds because the offset is within the limit"
+      },
+      {
+        "l": "B",
+        "t": "The write traps because the protection bits forbid it"
+      },
+      {
+        "l": "C",
+        "t": "The write succeeds but sets the dirty bit"
+      },
+      {
+        "l": "D",
+        "t": "The offset is clamped and the write goes to offset limit−1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The limit check passes (10 < limit), but protection is checked separately: the entry allows only r and x.",
+      "A write to an r-x segment traps to the OS — code segments are protected from being overwritten."
+    ],
+    "concept": "Protection bits police the kind of access; the limit only polices the range.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A legal offset is necessary but not sufficient; the access type must also be allowed."
+      }
+    ],
+    "blocks": [
+      "seg-protect",
+      "ex-seg-6"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following ARE advantages of shared, dynamically linked libraries over statically linked libraries?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Smaller executable files"
+      },
+      {
+        "l": "B",
+        "t": "Lesser overall page-fault rate, because one copy of the library is shared"
+      },
+      {
+        "l": "C",
+        "t": "Faster program startup"
+      },
+      {
+        "l": "D",
+        "t": "Existing programs need not be re-linked when the library is updated"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Dynamic linking leaves only a reference in the executable, so the exe is smaller (A).",
+      "One shared physical copy of the library serves all processes, so its pages are faulted in once: lower total page-fault rate (B).",
+      "A library update is picked up at the next load; no re-linking of the programs (D).",
+      "Startup is SLOWER with dynamic linking: the linker resolves and patches at load/run time, so C is not an advantage."
+    ],
+    "concept": "Dynamic linking advantages; startup is slower, not faster.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C is false: dynamic linking defers work to load time, making startup slower."
+      }
+    ],
+    "blocks": [
+      "dynamic-linking",
+      "trap-dynlink-startup",
+      "ex-link-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Dynamic linking can cause a security concern because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Security settings change at run time"
+      },
+      {
+        "l": "B",
+        "t": "The path searched for the dynamic libraries is not known until run time"
+      },
+      {
+        "l": "C",
+        "t": "The linker itself cannot be trusted"
+      },
+      {
+        "l": "D",
+        "t": "Cryptographic checks are not available for dynamically linked code"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The dynamic linker searches directories (e.g. LD_LIBRARY_PATH) at run time.",
+      "A hostile library placed on that path can be loaded in place of a system library — the search path is the security concern."
+    ],
+    "concept": "Run-time library search path is the security hole (DLL hijacking).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Cryptography is irrelevant to how the loader resolves library paths."
+      }
+    ],
+    "blocks": [
+      "dynamic-linking",
+      "trap-dynlink-path"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A loader loads four modules of lengths 300, 100, 50 and 250 words contiguously from address 0, in that order. The relocation constant of the LAST module (the fourth) is ______ .",
+    "answer": [
+      450,
+      450
+    ],
+    "solution": [
+      "Relocation constants are prefix sums: 0, 300, 300+100 = 400, 400+50 = 450.",
+      "The fourth module starts at 450, so its relocation constant is 450. Check: it ends at 450+250 = 700 = total of all lengths."
+    ],
+    "concept": "Relocation constants are prefix sums of the module lengths.",
+    "common_wrong": [
+      {
+        "answer": 400,
+        "why": "400 is the third module's constant; the fourth starts after 300+100+50."
+      }
+    ],
+    "blocks": [
+      "relocation",
+      "ex-reloc-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An overlay tree is: root 3 KB; root's children A 5 KB and B 7 KB; B's child C 2 KB (A and C are leaves). The partition size required to run the program is ______ KB.",
+    "answer": [
+      12,
+      12
+    ],
+    "solution": [
+      "Paths: root→A = 3+5 = 8; root→B→C = 3+7+2 = 12.",
+      "Partition = max path sum = max(8, 12) = 12 KB."
+    ],
+    "concept": "Overlay partition = maximum root-to-leaf path sum, not the total (3+5+7+2 = 17).",
+    "common_wrong": [
+      {
+        "answer": 17,
+        "why": "17 is the sum of all modules; only one path is resident at a time."
+      }
+    ],
+    "blocks": [
+      "overlays",
+      "trap-overlay",
+      "ex-overlay-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a paged segmented scheme of memory management, the segment table itself must have a page table because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "The segment table is often too large to fit in one page"
+      },
+      {
+        "l": "B",
+        "t": "Each segment is spread over a number of pages"
+      },
+      {
+        "l": "C",
+        "t": "Segment tables point to page tables and not to physical locations of segments"
+      },
+      {
+        "l": "D",
+        "t": "The processor's base register points to a page table"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A process can have thousands of segments, so its segment table can span many pages; a contiguous multi-page table is exactly the fragmentation paging avoids.",
+      "Hence the segment table is itself stored in pages and has its own page table. Options B, C and D describe other facts but not the reason."
+    ],
+    "concept": "The segment table is paged because it may not fit in one page.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Segments being spread over pages explains paging of segments, not paging of the segment table."
+      }
+    ],
+    "blocks": [
+      "segpaging",
+      "seg-table-paged"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A byte-addressable system has $2^{16}$ bytes of virtual address space divided into 8 equal segments, and 2-byte page-table entries. The minimum page size (a power of 2) so that one segment's page table fits in at most one page is ______ bytes.",
+    "answer": [
+      128,
+      128
+    ],
+    "solution": [
+      "Each segment is 2^16 / 8 = 8192 bytes. With page size P the segment has 8192/P pages and the page table needs (8192/P)*2 bytes.",
+      "Need (8192/P)*2 ≤ P, i.e. P^2 ≥ 16384 = 2^14, so the smallest power-of-two P is 2^7 = 128. At P = 128 the table is 64*2 = 128 bytes = exactly one page."
+    ],
+    "concept": "Page table fits one page iff P^2 ≥ S·B (segment bytes × PTE bytes).",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "At P = 64 the table needs 128*2 = 256 bytes > 64, so it spills into a second page."
+      }
+    ],
+    "blocks": [
+      "segpage-fit",
+      "ex-fit-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses 16-bit virtual addresses and 512-byte pages. A direct-mapped TLB holds 16 entries. The number of tag bits per TLB entry is ______ .",
+    "answer": [
+      3,
+      3
+    ],
+    "solution": [
+      "Page size 512 = 2^9, so the VPN has 16 − 9 = 7 bits (128 virtual pages).",
+      "A direct-mapped TLB with 16 entries has 16 sets, so log2(16) = 4 index bits; tag = 7 − 4 = 3 bits."
+    ],
+    "concept": "TLB tag bits = VPN bits − log2(TLB entries) for a direct-mapped TLB.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "4 is the index bits, not the tag; the tag is the remaining VPN bits."
+      }
+    ],
+    "blocks": [
+      "tlb-bits",
+      "ex-tlb-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q12",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Page-table entries are 2 bytes. Physical address space is $2^{16}$ bytes and the page size is 512 bytes. Each PTE already uses 1 valid bit, 3 protection bits and 1 dirty bit. The number of bits left in a PTE for aging information is ______ .",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Frame number: 2^16 / 2^9 = 2^7 = 128 frames → 7 bits.",
+      "PTE has 16 bits; used = 7 (frame) + 1 + 3 + 1 (flags) = 12; spare = 16 − 12 = 4 bits."
+    ],
+    "concept": "Spare PTE bits = total bits − frame bits − flag bits.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "11 forgets to subtract the 7 frame-number bits as well as the 5 flag bits."
+      }
+    ],
+    "blocks": [
+      "pte-bits",
+      "ex-pte-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Three processes have sizes 100 KB, 50 KB and 300 KB, and 2, 3 and 4 segments respectively. Page size is 1 KB, page-table entries are 4 bytes (256 per page table), and segment-table entries are 4 bytes. Let P, S and T be the storage overheads of two-level paging, pure segmentation, and segmentation with paging. Which is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$P < S < T$"
+      },
+      {
+        "l": "B",
+        "t": "$S < P < T$"
+      },
+      {
+        "l": "C",
+        "t": "$S < T < P$"
+      },
+      {
+        "l": "D",
+        "t": "$T < S < P$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Paging: 450 pages → 450 inner PTEs; outer entries = ceil(100/256)+ceil(50/256)+ceil(300/256) = 1+1+2 = 4; P = (450+4)*4 = 1816 bytes.",
+      "Segmentation: 9 entries → S = 9*4 = 36 bytes.",
+      "Segmentation + paging: page tables (450*4 = 1800 bytes) + segment table (36 bytes) → T = 1836 bytes.",
+      "36 < 1816 < 1836, so S < P < T."
+    ],
+    "concept": "Overheads count entries: one per segment < one per page < both combined.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would need more segment entries than page entries; here pages (450) far outnumber segments (9)."
+      }
+    ],
+    "blocks": [
+      "segpage-overhead",
+      "trap-overhead",
+      "ex-overhead-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a segmented-paging system with page size 1 KB, segment 1 has 3 pages whose page-table entries map to frames 20, 21 and 22. The physical address of logical address $\\langle 1, 2, 500\\rangle$ is ______ .",
+    "answer": [
+      23028,
+      23028
+    ],
+    "solution": [
+      "Segment table (hardware) gives segment 1's page table; page 2 of it holds frame 22; offset 500 < 1024.",
+      "Physical = 22 * 1024 + 500 = 22528 + 500 = 23028."
+    ],
+    "concept": "Segmented-paging walk: <s,p,d> → page table → frame → f·P + d.",
+    "common_wrong": [
+      {
+        "answer": 2500,
+        "why": "2500 forgets to multiply the frame by the page size (22*1024)."
+      }
+    ],
+    "blocks": [
+      "segpaging",
+      "ex-segpaging-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a segmented-paging system with the segment table in hardware registers, one memory access takes 100 ns and a TLB access takes 10 ns. With a TLB hit ratio of 0.9, the effective memory access time (in ns) is ______ .",
+    "answer": [
+      120,
+      120
+    ],
+    "solution": [
+      "Hit: TLB 10 + one memory access 100 = 110 ns, with probability 0.9 → 0.9 * 110 = 99 ns.",
+      "Miss: TLB 10 + page table 100 + data 100 = 210 ns, with probability 0.1 → 0.1 * 210 = 21 ns.",
+      "EMAT = 99 + 21 = 120 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1−h)(t_tlb + 2 t_m).",
+    "common_wrong": [
+      {
+        "answer": 130,
+        "why": "130 ns corresponds to a hit ratio of 0.8, not 0.9."
+      }
+    ],
+    "blocks": [
+      "segpage-emat",
+      "ex-emat-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A page table is indexed by the virtual page number. Which field must every valid page-table entry store for address translation to work?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The virtual page number"
+      },
+      {
+        "l": "B",
+        "t": "The physical frame number"
+      },
+      {
+        "l": "C",
+        "t": "The size of the page"
+      },
+      {
+        "l": "D",
+        "t": "The PID of the owning process"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The page number is the index into the table, so it does not need to be stored in the entry.",
+      "Translation computes physical address = frame number x page size + offset, so the entry must carry the frame number.",
+      "Valid, protection, dirty and reference bits are control bits stored alongside, but the frame number is the essential content."
+    ],
+    "concept": "PTE essential content: the frame number; the page number is the index.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The virtual page number is the index used to find the entry, not a field stored in it."
+      }
+    ],
+    "blocks": [
+      "page-table",
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses 16-bit virtual addresses and a page size of 256 bytes, with one page-table entry per virtual page. The number of entries in one process's page table is ________.",
+    "answer": 256,
+    "solution": [
+      "Page size 256 = 2^8, so the offset is 8 bits and the page number is 16 - 8 = 8 bits.",
+      "Number of entries = 2^8 = 256."
+    ],
+    "concept": "Entries in a page table = 2^(VA bits - log2(page size)).",
+    "common_wrong": [
+      {
+        "answer": 65536,
+        "why": "That is 2^16, the number of bytes, not the number of pages; the offset bits do not index the table."
+      }
+    ],
+    "blocks": [
+      "split-address",
+      "pt-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 24-bit virtual addresses, 4 KB pages and 2-byte page-table entries, one entry per virtual page. The size of one process's page table in bytes is ________.",
+    "answer": 8192,
+    "solution": [
+      "Page size 4 KB = 2^12, so entries = 2^(24-12) = 2^12 = 4096.",
+      "Table size = 4096 x 2 B = 8192 B = 8 KB."
+    ],
+    "concept": "Page-table size = number of pages x PTE size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "4096 is the number of entries; each entry is 2 bytes, so the table is 8192 bytes."
+      },
+      {
+        "answer": 32768,
+        "why": "That multiplies by 8 (bytes in a 64-bit word) instead of the given 2-byte entries."
+      }
+    ],
+    "blocks": [
+      "pt-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A paging system uses a page size of 1 KB. Pages 0, 1, 2 and 3 are stored in frames 2, 0, 3 and 1 respectively. The physical address corresponding to virtual address 3200 (decimal) is ________.",
+    "answer": 1152,
+    "solution": [
+      "Page size 1 KB = 1024. Virtual address 3200: page = floor(3200/1024) = 3, offset = 3200 - 3072 = 128.",
+      "Page 3 is in frame 1, so physical address = 1 x 1024 + 128 = 1152."
+    ],
+    "concept": "Translation: split the VA, look up the frame, keep the offset.",
+    "common_wrong": [
+      {
+        "answer": 3200,
+        "why": "The offset is copied unchanged but the page number must be replaced by the frame number."
+      },
+      {
+        "answer": 2176,
+        "why": "2176 = 2 x 1024 + 128 uses frame 2, which holds page 0, not page 3."
+      }
+    ],
+    "blocks": [
+      "translate-walk",
+      "split-address"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The hardware sets the dirty bit of a page-table entry when the page is written. What is the bit used for?",
+    "options": [
+      {
+        "l": "A",
+        "t": "To decide whether the page must be written back to disk when its frame is reused"
+      },
+      {
+        "l": "B",
+        "t": "To record the least-recently-used page for LRU replacement"
+      },
+      {
+        "l": "C",
+        "t": "To forbid all reads of the page"
+      },
+      {
+        "l": "D",
+        "t": "To mark the page as the first page of the process"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A clean page (dirty = 0) is identical to its copy on disk, so on eviction it can be discarded without a write.",
+      "A dirty page (dirty = 1) must be written back before its frame is reused, which is why the bit avoids unnecessary disk writes.",
+      "LRU uses the reference bit or counters, not the dirty bit."
+    ],
+    "concept": "Dirty bit: skip write-back of unmodified pages.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "LRU information comes from the reference (use) bit or age counters; the dirty bit tracks writes only."
+      }
+    ],
+    "blocks": [
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following statements about paging are correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Paging eliminates external fragmentation"
+      },
+      {
+        "l": "B",
+        "t": "On average a process wastes half a page of memory due to internal fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "Each process has its own page table"
+      },
+      {
+        "l": "D",
+        "t": "The frames holding a process's pages must be contiguous in physical memory"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Any free frame can hold any page, so free memory never breaks into unusable slivers: no external fragmentation (A true).",
+      "Only the last page of a process can be partly empty; over uniformly random process sizes the expected waste is page_size/2 (B true).",
+      "Virtual addresses are per-process, so each process needs its own page table, located via its own PTBR value (C true).",
+      "Frames may be scattered anywhere in physical memory; the page table is exactly what makes that work (D false)."
+    ],
+    "concept": "Paging facts: no external fragmentation, ~half-page internal waste, per-process page tables, non-contiguous frames.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false: contiguity is precisely what paging removes."
+      }
+    ],
+    "blocks": [
+      "internal-frag",
+      "pages-frames",
+      "ptbr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 32-bit physical addresses, 32-bit page-table entries and 8 KB pages, memory byte addressable. The number of bits in one page-table entry available for protection and other information (i.e. not used by the frame number) is ________.",
+    "answer": 13,
+    "solution": [
+      "Page size 8 KB = 2^13, so the offset is 13 bits and the frame number needs 32 - 13 = 19 bits.",
+      "Spare bits = 32 - 19 = 13."
+    ],
+    "concept": "PTE spare bits = PTE size - frame-number bits.",
+    "common_wrong": [
+      {
+        "answer": 19,
+        "why": "19 is the frame-number width, not the spare bits."
+      },
+      {
+        "answer": 32,
+        "why": "The whole entry is 32 bits; 19 of them carry the frame number."
+      }
+    ],
+    "blocks": [
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process occupies 5000 bytes of memory in a paging system with a page size of 1 KB. The number of bytes wasted by internal fragmentation inside its allocated frames is ________.",
+    "answer": 120,
+    "solution": [
+      "Pages needed = ceil(5000 / 1024) = 5 pages = 5120 bytes of frames.",
+      "Waste = 5120 - 5000 = 120 bytes (the unused tail of the last page)."
+    ],
+    "concept": "Internal fragmentation = allocated frames - process size.",
+    "common_wrong": [
+      {
+        "answer": 512,
+        "why": "512 is the average waste over random sizes (half a page); this process wastes 5120 - 5000 = 120."
+      },
+      {
+        "answer": 24,
+        "why": "24 = 1024 - 1000 confuses 5000 bytes with 5 x 1000."
+      }
+    ],
+    "blocks": [
+      "internal-frag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q09",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system uses 32-bit virtual addresses, 2 KB pages and one-level page tables with 4-byte entries. What is the main problem with this design?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Too much internal fragmentation per process"
+      },
+      {
+        "l": "B",
+        "t": "Too much external fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "The page table itself takes 8 MB of memory per process"
+      },
+      {
+        "l": "D",
+        "t": "Translation needs too many arithmetic operations"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Entries = 2^(32-11) = 2^21; table size = 2^21 x 4 B = 8 MB per process, mostly for pages the process never uses — a memory overhead, not fragmentation.",
+      "Internal fragmentation depends on the process size, not on the table depth (A false); paging has no external fragmentation (B false); translation is one table lookup plus an add (D false)."
+    ],
+    "concept": "One-level tables cost one entry per virtual page: memory overhead, the reason for multi-level tables.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Internal fragmentation is at most one page per process and averages half a page; the table overhead is 8 MB."
+      }
+    ],
+    "blocks": [
+      "pt-size",
+      "internal-frag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a system with paging, which of the following are done by the MMU hardware on each memory access?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Translating the virtual address to a physical address using the page table"
+      },
+      {
+        "l": "B",
+        "t": "Creating and filling the page table of a newly created process"
+      },
+      {
+        "l": "C",
+        "t": "Raising a trap when the page-table entry is invalid"
+      },
+      {
+        "l": "D",
+        "t": "Raising a trap when the access violates the entry's permission bits"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The MMU walks the page table (PTBR + page number x entry size), checks the valid bit and the permission bits, and forms the physical address (A).",
+      "An invalid entry or a forbidden access raises a trap to the OS (C and D).",
+      "Allocating and filling page tables is operating-system software work, done at process creation and on faults, not per-access hardware work (B false)."
+    ],
+    "concept": "MMU = translate + trap on invalid/protection; the OS owns the tables.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is OS work: the kernel builds the page table at exec/fork time and on page faults."
+      }
+    ],
+    "blocks": [
+      "mmu",
+      "page-fault-trap",
+      "protection-trap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a paging system the page table is kept in main memory and there is no TLB. Each main-memory access takes 100 ns. The effective time for one memory access by a process (in ns) is ________.",
+    "answer": 200,
+    "solution": [
+      "Every access first reads the PTE from the page table in memory (100 ns), then reads or writes the data (100 ns).",
+      "Effective access time = 2 x 100 = 200 ns."
+    ],
+    "concept": "EMAT with the page table in memory = 2 memory accesses (the TLB removes one).",
+    "common_wrong": [
+      {
+        "answer": 100,
+        "why": "100 ns is one access; the page-table read is an extra access unless a TLB hit avoids it."
+      }
+    ],
+    "blocks": [
+      "emat",
+      "page-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes run the same editor program and share its code pages in physical memory. For this sharing to be safe, the shared pages must be marked in both page tables as",
+    "options": [
+      {
+        "l": "A",
+        "t": "read-only (or execute-only)"
+      },
+      {
+        "l": "B",
+        "t": "read-write, so both can patch the code"
+      },
+      {
+        "l": "C",
+        "t": "invalid, so neither can run it"
+      },
+      {
+        "l": "D",
+        "t": "dirty, so they are written back on every exit"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "One physical copy is mapped into both address spaces; if either process could write it, the other would see the modification.",
+      "Marking the shared code read-only/execute-only keeps the single copy consistent; writable pages are shared via copy-on-write instead."
+    ],
+    "concept": "Shared (reentrant) code: one frame, many page tables, read-only protection.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Read-write sharing of one frame would let one process corrupt the code the other is running."
+      }
+    ],
+    "blocks": [
+      "shared-pages"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During a context switch from process P1 to process P2, which register must the kernel update so that the MMU translates addresses with P2's page table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The program counter"
+      },
+      {
+        "l": "B",
+        "t": "The page-table base register (PTBR)"
+      },
+      {
+        "l": "C",
+        "t": "The stack pointer"
+      },
+      {
+        "l": "D",
+        "t": "The condition-code register"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The MMU forms the PTE address as PTBR + page number x entry size, so the PTBR must hold the base of the running process's page table.",
+      "The context switch loads P2's saved PTBR (with P2's PC and SP), so from then on the same virtual addresses resolve through P2's table."
+    ],
+    "concept": "PTBR selects the current page table; a context switch reloads it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The PC says where P2 executes, but address translation reads the PTBR."
+      }
+    ],
+    "blocks": [
+      "ptbr",
+      "mmu"
+    ],
+    "source": "nexora"
+  }
 ]

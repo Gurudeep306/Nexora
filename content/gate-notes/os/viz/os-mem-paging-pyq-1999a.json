@@ -1,0 +1,233 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 1999-67(a): minimum page size so a segment's table fits one page",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "GATE 1999-67(a): 2^16-byte virtual and physical spaces split into 8 equal segments, 2-byte PTEs, page tables in memory — minimum page size so one segment's table needs at most one page? Answer: 128 bytes.",
+ "elements": [
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 100.0,
+   "y": 90,
+   "cellW": 110,
+   "cellH": 26,
+   "rows": [
+    [
+     "page size",
+     "entries",
+     "table B",
+     "fits?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10.0,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 300,
+   "w": 592,
+   "h": 44,
+   "label": "minimum page size = 128 bytes",
+   "tone": "success",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 340,
+    "w": 292,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 390,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 430,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The virtual space is 2^16 bytes in 8 equal segments, so one segment is 2^16 / 8 = 2^13 = 8192 bytes. The page table to size is ONE SEGMENT's, not the whole space.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "segment = 2^16/8 = 2^13 = 8192 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With page size 2^p, the segment has 2^(13-p) pages, so its table is 2^(13-p) x 2 bytes. It must fit in one page: 2^(13-p) x 2 <= 2^p.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "page size",
+        "entries",
+        "table B",
+        "fits?"
+       ],
+       [
+        "64",
+        "128",
+        "256",
+        "NO"
+       ],
+       [
+        "128",
+        "64",
+        "128",
+        "yes"
+       ],
+       [
+        "256",
+        "32",
+        "64",
+        "yes"
+       ],
+       [
+        "512",
+        "16",
+        "32",
+        "yes"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "need 2^(13-p) x 2 <= 2^p"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Solve the inequality: 2^(13-p) x 2 <= 2^p means 2^(14-p) <= 2^p, so 14 - p <= p, i.e. p >= 7. The smallest power-of-two page size is 2^7.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2^(14-p) <= 2^p  ->  p >= 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Try p = 6 (64-byte pages): 128 entries x 2 B = 256 B needed, but one page holds only 64 B — does NOT fit.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Try p = 7 (128-byte pages): 64 entries x 2 B = 128 B, and one page holds 128 B — fits exactly. This is the minimum.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bigger pages (256, 512 B) also fit, but the question asks for the MINIMUM page size: 128 bytes.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: sizing the table for the whole 2^16-byte space instead of one segment overshoots the answer.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap: use one segment (2^13 B), not 2^16"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: segment 2^13 B; table 2^(13-p) x 2 B <= 2^p first holds at p = 7, i.e. 128-byte pages. Answer 128 bytes.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}
