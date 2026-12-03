@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "title": "Why shortest-first is optimal: the swap argument",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Four jobs are all present at time 0 with bursts 7, 3, 5 and 1, in that order. A job waits for every job before it. We keep swapping a longer job with the shorter one right behind it and watch the total waiting time.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 16,
+   "bars": [
+    {
+     "from": 0,
+     "to": 7,
+     "label": "A"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "label": "B"
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "label": "C"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "label": "D"
+    }
+   ],
+   "label": "order on the CPU",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 120,
+   "w": 420,
+   "h": 190,
+   "bars": [
+    {
+     "label": "total waiting",
+     "value": 32,
+     "tone": "danger"
+    }
+   ],
+   "max": 40,
+   "label": "total waiting time",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start: order A, B, C, D. Waits are 0, 7, 10, 15, total 32. Job k's burst is added to the wait of every job behind it, so a long job near the front is expensive.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "B"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "C"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap A (7) and B (3). Only these two change: B no longer waits for A, and A now waits for B. The total drops by 7 − 3 = 4, to 28.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 3,
+        "to": 10,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "C"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 28,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap A (7) and C (5). Only these two change: C no longer waits for A, and A now waits for C. The total drops by 7 − 5 = 2, to 26.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 8,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 15,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 26,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap A (7) and D (1). Only these two change: D no longer waits for A, and A now waits for D. The total drops by 7 − 1 = 6, to 20.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 20,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap C (5) and D (1). Only these two change: D no longer waits for C, and C now waits for D. The total drops by 5 − 1 = 4, to 16.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 16,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap B (3) and D (1). Only these two change: D no longer waits for B, and B now waits for D. The total drops by 3 − 1 = 2, to 14.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1,
+        "to": 4,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "C"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 14,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No longer job stands before a shorter one: this is shortest-first, total 14 (average 3.5). Every swap helped, so no other order can beat it.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "D"
+       },
+       {
+        "from": 1,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "C"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "total waiting",
+        "value": 14,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

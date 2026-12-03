@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "title": "Sometimes the best non-preemptive schedule waits on purpose",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "J1 (6 units) arrives at 0, J2 (4) at 0.5 and J3 (1) at 1. No preemption is allowed. Is it right to start J1 at once?",
+ "elements": [
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "label": "start at once (SJF)",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 124,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "label": "idle 1 unit, then shortest first",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "gc",
+   "type": "gantt",
+   "x": 20,
+   "y": 208,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "label": "SRTF (if preemption were allowed)",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 100,
+   "y": 280,
+   "w": 440,
+   "h": 170,
+   "bars": [
+    {
+     "label": "at once",
+     "value": 0
+    },
+    {
+     "label": "idle first",
+     "value": 0
+    },
+    {
+     "label": "SRTF",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "average turnaround",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start J1 at 0: it holds the CPU until 6. J3 then runs 6–7 and J2 7–11. Turnarounds 6, 10.5, 6: average 7.5.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "J3"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "J2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "at once",
+        "value": 7.5,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 0
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Idle: keep the CPU free until J3 arrives at 1, then run J3, J2, J1. Waiting 1 unit on purpose saves J3 and J2 from sitting behind J1. Average turnaround 37/6, about 6.17.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "J2"
+       },
+       {
+        "from": 6,
+        "to": 12,
+        "label": "J1",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "at once",
+        "value": 7.5,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 6.17,
+        "tone": "success"
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With preemption the CPU need not idle: SRTF starts J1, switches to the shorter jobs as they arrive, and gets about 5.67. Inserted idle time is the non-preemptive way to wait for a short job that is about to arrive.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "label": "J1",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 0.5,
+        "to": 1,
+        "label": "J2"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       },
+       {
+        "from": 2,
+        "to": 5.5,
+        "label": "J2"
+       },
+       {
+        "from": 5.5,
+        "to": 11,
+        "label": "J1",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "at once",
+        "value": 7.5,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 6.17,
+        "tone": "success"
+       },
+       {
+        "label": "SRTF",
+        "value": 5.67,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
