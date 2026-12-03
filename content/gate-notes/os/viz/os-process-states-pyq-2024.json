@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "title": "GATE 2024: transitions NOT possible",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "GATE 2024 Set 1 Q15 asks which process state transitions are NOT possible. Test each option against the model.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 170,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "transition",
+     "possible?"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 280,
+   "text": "",
+   "size": 12,
+   "tone": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A: running -> ready happens on a timer preempt. Possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "transition",
+        "possible?"
+       ],
+       [
+        "A",
+        "running -> ready",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: running -> ready happens on a timer preem"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B: waiting -> running is impossible — a blocked process must pass through ready. NOT possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "transition",
+        "possible?"
+       ],
+       [
+        "A",
+        "running -> ready",
+        "yes"
+       ],
+       [
+        "B",
+        "waiting -> running",
+        "NO"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: waiting -> running is impossible — a bloc"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C: ready -> waiting is impossible — only a running process can issue an I/O request or wait. NOT possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "transition",
+        "possible?"
+       ],
+       [
+        "A",
+        "running -> ready",
+        "yes"
+       ],
+       [
+        "B",
+        "waiting -> running",
+        "NO"
+       ],
+       [
+        "C",
+        "ready -> waiting",
+        "NO"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: ready -> waiting is impossible — only a r"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D: running -> terminated is exit. Possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "transition",
+        "possible?"
+       ],
+       [
+        "A",
+        "running -> ready",
+        "yes"
+       ],
+       [
+        "B",
+        "waiting -> running",
+        "NO"
+       ],
+       [
+        "C",
+        "ready -> waiting",
+        "NO"
+       ],
+       [
+        "D",
+        "running -> terminated",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: running -> terminated is exit. Possible."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The NOT-possible transitions are B (waiting -> running) and C (ready -> waiting): answer B;C. Both follow from one rule: only the running process acts — it alone can wait, and only ready processes can be dispatched.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "transition",
+        "possible?"
+       ],
+       [
+        "A",
+        "running -> ready",
+        "yes"
+       ],
+       [
+        "B",
+        "waiting -> running",
+        "NO"
+       ],
+       [
+        "C",
+        "ready -> waiting",
+        "NO"
+       ],
+       [
+        "D",
+        "running -> terminated",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: B;C"
+     }
+    }
+   ]
+  }
+ ]
+}

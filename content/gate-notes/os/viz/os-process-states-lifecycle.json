@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "title": "One process through its states",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Follow process P from creation to exit: the timeline shows its state, the queues show who else is waiting. Each event is one state transition.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 56,
+   "w": 600,
+   "h": 46,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "label": "P's states over time",
+   "narrow": {
+    "w": 300
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 20,
+   "y": 136,
+   "text": "P: new",
+   "size": 13,
+   "tone": "accent"
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 170,
+   "cell": 42,
+   "cap": 6,
+   "items": [],
+   "label": "ready queue",
+   "narrow": {
+    "y": 172,
+    "cell": 40
+   }
+  },
+  {
+   "id": "dq",
+   "type": "queue",
+   "x": 20,
+   "y": 234,
+   "cell": 42,
+   "cap": 4,
+   "items": [],
+   "label": "disk queue",
+   "narrow": {
+    "y": 240,
+    "cell": 40
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 296,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 304
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P is created (state new) and the long-term scheduler admits it: new -> ready. It joins the ready queue behind nobody.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: ready"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "admit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The short-term scheduler dispatches P at once: ready -> running. The timeline bar starts: P is on the CPU.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: running"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 4 the timer interrupt fires: the quantum is over, so P is preempted: running -> ready. It goes to the BACK of the ready queue, behind Q.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: ready"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P",
+       "Q"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "timer preempt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 6 the scheduler dispatches P again (Q is still waiting): ready -> running. Second CPU burst.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: running"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 8 P calls read(): running -> waiting. P leaves the CPU voluntarily and joins the disk queue; the CPU is free for Q.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: waiting"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": [
+       "P"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read() I/O request"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 13 the disk interrupt fires: the I/O is done, waiting -> ready. P rejoins the ready queue at the back.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: ready"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q",
+       "P"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "disk interrupt: I/O done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 15 P is dispatched again: ready -> running. It finishes its remaining work.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 15,
+        "to": 19,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: running"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 19 P executes its last instruction: running -> terminated. The kernel frees its memory and PCB.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 15,
+        "to": 19,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 19,
+        "to": 20,
+        "label": "X",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 19
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: terminated"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P's whole life had 8 state changes: new->ready->running->ready->running->waiting->ready->running->terminated. The CPU was busy only during the running bars; during the wait bar another process (Q) used it.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 13,
+        "label": "wait",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "ready",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 15,
+        "to": 19,
+        "label": "run",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 19,
+        "to": 20,
+        "label": "X",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P: terminated"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 state changes"
+     }
+    }
+   ]
+  }
+ ]
+}

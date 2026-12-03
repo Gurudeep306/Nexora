@@ -1,0 +1,486 @@
+{
+ "version": 1,
+ "title": "Suspended while its I/O is pending (worked example)",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "P asks the disk for data, is swapped out while waiting, the disk finishes meanwhile, and P is swapped back in. Follow the six boxes.",
+ "elements": [
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 20,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "running",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 40,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt0",
+   "type": "text",
+   "x": 66,
+   "y": 146,
+   "text": "t=8: read()",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 64,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 122,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "waiting",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 102,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt1",
+   "type": "text",
+   "x": 168,
+   "y": 146,
+   "text": "t=8",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 126,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "b0",
+   "to": "b1",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 224,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "waiting suspend",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 164,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt2",
+   "type": "text",
+   "x": 270,
+   "y": 146,
+   "text": "t=9: swap out",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 188,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "b1",
+   "to": "b2",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 326,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "ready suspend",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 226,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt3",
+   "type": "text",
+   "x": 372,
+   "y": 146,
+   "text": "t=13: I/O done",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 250,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "b2",
+   "to": "b3",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 428,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 288,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt4",
+   "type": "text",
+   "x": 474,
+   "y": 146,
+   "text": "t=15: swap in",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 312,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "b3",
+   "to": "b4",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 530,
+   "y": 90,
+   "w": 92,
+   "h": 40,
+   "label": "running",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 110,
+    "y": 350,
+    "w": 150
+   }
+  },
+  {
+   "id": "tt5",
+   "type": "text",
+   "x": 576,
+   "y": 146,
+   "text": "t=15",
+   "anchor": "middle",
+   "size": 10,
+   "tone": "muted",
+   "narrow": {
+    "x": 268,
+    "y": 374,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "b4",
+   "to": "b5",
+   "hidden": true,
+   "head": "end"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 408
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At t = 8 P calls read(): running -> waiting. It joins the disk queue and releases the CPU.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tt0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 9 memory is needed elsewhere: the medium-term scheduler swaps P out: waiting -> waiting suspend. P's image goes to disk.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tt1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "swap out"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 13 the disk interrupt fires — P's I/O is done while P is still swapped out: waiting suspend -> ready suspend (NOT ready: ready means in memory).",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tt2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "I/O done on disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 15 memory frees up: ready suspend -> ready. P is swapped back in and joins the ready queue.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tt3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "swap in"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 15 the short-term scheduler dispatches P: ready -> running. P resumes with its data ready.",
+   "patches": [
+    {
+     "id": "b4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tt4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The key point: an event that completes while a process is suspended moves it to the corresponding SUSPENDED state (ready suspend), never straight into ready or running.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wake-up goes to ready suspend"
+     }
+    }
+   ]
+  }
+ ]
+}

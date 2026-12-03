@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "title": "What a context switch costs",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Top: the CPU alternates quanta of work with switch gaps — the gaps are pure overhead. Bottom: how that overhead shrinks as the quantum grows.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 56,
+   "w": 600,
+   "h": 46,
+   "t0": 0,
+   "t1": 44,
+   "bars": [],
+   "cursor": 0,
+   "label": "quanta and switches (q=20, s=2)",
+   "only": "wide"
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 170,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "5ms",
+     "value": 9.09,
+     "tone": "warning"
+    }
+   ],
+   "max": 10,
+   "unit": "%",
+   "label": "overhead s/(q+s) vs q, s=0.5ms",
+   "narrow": {
+    "y": 150,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 340,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 310
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 runs its full 20 ms quantum.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "P1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 bar"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A switch (2 ms) interrupts: P1's state is saved, P2's is loaded. No useful work happens.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "P1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 22
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cs bar"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs its 20 ms quantum.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "P1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 22,
+        "to": 42,
+        "label": "P2",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 42
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 bar"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another 2 ms switch back to P1.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "P1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 22,
+        "to": 42,
+        "label": "P2",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 42,
+        "to": 44,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 44
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cs bar"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Quantum 10 ms with a 0.5 ms switch: overhead = 0.5/(10+0.5) = 4.76% of CPU time.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "5ms",
+        "value": 9.09,
+        "tone": "warning"
+       },
+       {
+        "label": "10ms",
+        "value": 4.76,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "q=10ms: 4.76%"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Quantum 20 ms with a 0.5 ms switch: overhead = 0.5/(20+0.5) = 2.44% of CPU time.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "5ms",
+        "value": 9.09,
+        "tone": "warning"
+       },
+       {
+        "label": "10ms",
+        "value": 4.76,
+        "tone": "success"
+       },
+       {
+        "label": "20ms",
+        "value": 2.44,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "q=20ms: 2.44%"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Quantum 50 ms with a 0.5 ms switch: overhead = 0.5/(50+0.5) = 0.99% of CPU time.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "5ms",
+        "value": 9.09,
+        "tone": "warning"
+       },
+       {
+        "label": "10ms",
+        "value": 4.76,
+        "tone": "success"
+       },
+       {
+        "label": "20ms",
+        "value": 2.44,
+        "tone": "success"
+       },
+       {
+        "label": "50ms",
+        "value": 0.99,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "q=50ms: 0.99%"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Quantum 100 ms with a 0.5 ms switch: overhead = 0.5/(100+0.5) = 0.5% of CPU time.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "5ms",
+        "value": 9.09,
+        "tone": "warning"
+       },
+       {
+        "label": "10ms",
+        "value": 4.76,
+        "tone": "success"
+       },
+       {
+        "label": "20ms",
+        "value": 2.44,
+        "tone": "success"
+       },
+       {
+        "label": "50ms",
+        "value": 0.99,
+        "tone": "success"
+       },
+       {
+        "label": "100ms",
+        "value": 0.5,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "q=100ms: 0.5%"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Overhead falls as q grows: 9.09% at q=5 ms down to 0.5% at q=100 ms. But a huge quantum hurts response time — the quantum must be large against the switch cost and small against the response target.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "5ms",
+        "value": 9.09,
+        "tone": "warning"
+       },
+       {
+        "label": "10ms",
+        "value": 4.76,
+        "tone": "success"
+       },
+       {
+        "label": "20ms",
+        "value": 2.44,
+        "tone": "success"
+       },
+       {
+        "label": "50ms",
+        "value": 0.99,
+        "tone": "success"
+       },
+       {
+        "label": "100ms",
+        "value": 0.5,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "pick q between the two"
+     }
+    }
+   ]
+  }
+ ]
+}

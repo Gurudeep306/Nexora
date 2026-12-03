@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "title": "GATE 2025: counting ready-queue entries (NAT)",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Every I/O request is a context switch into the I/O queue and every return from I/O is a context switch back into the ready queue. Count them for this program.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 300,
+   "lineH": 22,
+   "lines": [
+    "int main() {",
+    "    int x=0,i=0;",
+    "    scanf(\"%d\",&x);",
+    "    for(i=0; i<20; i++)",
+    "    {",
+    "        x = x+20;",
+    "        printf(\"%d\\n\",x);",
+    "    }",
+    "    return 0;",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11
+  },
+  {
+   "id": "cnt",
+   "type": "text",
+   "x": 350,
+   "y": 70,
+   "text": "ready-queue entries: 0",
+   "size": 14,
+   "tone": "accent",
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 300
+   }
+  },
+  {
+   "id": "io",
+   "type": "text",
+   "x": 350,
+   "y": 105,
+   "text": "I/O operations so far: 0",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 335
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 350,
+   "y": 150,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The program: one scanf (line 3) reads input — an I/O operation. Then a loop of 20 printf calls (line 7), each an I/O operation.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scanf = I/O op #1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "scanf requests I/O: context switch, P enters the I/O queue. When the input arrives, another context switch puts P back in the READY queue: that is entry number 1 (the initial entry at creation is not counted).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 1"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "return from I/O -> ready #1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 more printf calls (I/O ops 2..6): each one blocks P into the I/O queue and each return adds one ready-queue entry.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6,
+      "marks": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 6"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 6"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "+5 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 more printf calls (I/O ops 7..11): each one blocks P into the I/O queue and each return adds one ready-queue entry.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6,
+      "marks": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 11"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 11"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "+5 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 more printf calls (I/O ops 12..16): each one blocks P into the I/O queue and each return adds one ready-queue entry.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6,
+      "marks": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 16"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 16"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "+5 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 more printf calls (I/O ops 17..21): each one blocks P into the I/O queue and each return adds one ready-queue entry.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6,
+      "marks": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 21"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 21"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "+5 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total I/O operations = 1 scanf + 20 printf = 21. Each return from I/O is one ready-queue entry, and the initial entry is excluded: the answer is 21.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "cnt",
+     "set": {
+      "text": "ready-queue entries: 21"
+     }
+    },
+    {
+     "id": "io",
+     "set": {
+      "text": "I/O operations so far: 21"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 21"
+     }
+    }
+   ]
+  }
+ ]
+}
