@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "title": "The four moments a scheduling decision can happen",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "The life of a process as states and transitions. The scheduler can be called at four of these transitions, numbered ① to ④.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 60,
+   "cy": 60,
+   "r": 34,
+   "label": "new",
+   "size": 13,
+   "narrow": {
+    "cx": 44,
+    "cy": 54,
+    "r": 30,
+    "size": 12
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 220,
+   "cy": 160,
+   "r": 34,
+   "label": "ready",
+   "size": 13,
+   "narrow": {
+    "cx": 58,
+    "cy": 190,
+    "r": 30,
+    "size": 12
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 440,
+   "cy": 160,
+   "r": 34,
+   "label": "running",
+   "size": 13,
+   "narrow": {
+    "cx": 282,
+    "cy": 190,
+    "r": 30,
+    "size": 12
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 330,
+   "cy": 300,
+   "r": 34,
+   "label": "waiting",
+   "size": 13,
+   "narrow": {
+    "cx": 170,
+    "cy": 320,
+    "r": 30,
+    "size": 12
+   }
+  },
+  {
+   "id": "done",
+   "type": "node",
+   "cx": 590,
+   "cy": 60,
+   "r": 34,
+   "label": "done",
+   "size": 13,
+   "narrow": {
+    "cx": 296,
+    "cy": 54,
+    "r": 30,
+    "size": 12
+   }
+  },
+  {
+   "id": "a-admit",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "label": "admitted",
+   "tone": "muted"
+  },
+  {
+   "id": "a-disp",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "label": "dispatch",
+   "tone": "muted",
+   "curve": 0.35
+  },
+  {
+   "id": "a-int",
+   "type": "arrow",
+   "from": "run",
+   "to": "ready",
+   "label": "② interrupt",
+   "tone": "muted",
+   "curve": 0.35
+  },
+  {
+   "id": "a-io",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "label": "① blocks",
+   "tone": "muted"
+  },
+  {
+   "id": "a-iodone",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "label": "③ I/O done",
+   "tone": "muted"
+  },
+  {
+   "id": "a-exit",
+   "type": "arrow",
+   "from": "run",
+   "to": "done",
+   "label": "④ exit",
+   "tone": "muted"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "① The running process blocks: it asks for I/O or waits for a child. The CPU is now free, so the scheduler MUST pick someone.",
+   "patches": [
+    {
+     "id": "a-io",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "④ The running process exits. Again the CPU is free and a choice is forced. A scheduler that decides only at ① and ④ is non-preemptive: once a process has the CPU it keeps it until it blocks or ends. FCFS and SJF work this way.",
+   "patches": [
+    {
+     "id": "a-io",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a-exit",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "② A timer interrupt arrives while a process runs. A preemptive scheduler may take the CPU away and put the process back in the ready queue. This needs a hardware timer: without one the kernel never regains control.",
+   "patches": [
+    {
+     "id": "a-exit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a-int",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "③ A waiting process becomes ready (its I/O finished) or a new one arrives. A preemptive scheduler may now prefer it over the running process: SRTF and preemptive priority do this.",
+   "patches": [
+    {
+     "id": "a-iodone",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "a-admit",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: green moments force a decision in every scheduler. Orange moments are optional, and using them is exactly what makes a scheduler preemptive.",
+   "patches": [
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

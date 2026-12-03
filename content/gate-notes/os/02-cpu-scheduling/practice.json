@@ -1,0 +1,329 @@
+[
+ {
+  "id": "nx-os-02-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which component of the kernel saves the registers of the running process and loads those of the next one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The long-term scheduler"
+   },
+   {
+    "l": "B",
+    "t": "The short-term scheduler"
+   },
+   {
+    "l": "C",
+    "t": "The dispatcher"
+   },
+   {
+    "l": "D",
+    "t": "The medium-term scheduler"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The short-term scheduler only chooses which ready process runs next.",
+   "Saving and loading registers (the context switch), switching to user mode and jumping to the process are done by the dispatcher."
+  ],
+  "concept": "Scheduler = policy (choose); dispatcher = mechanism (switch).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The scheduler decides who runs; it does not perform the switch."
+   }
+  ],
+  "blocks": [
+   "scheduler",
+   "dispatcher"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following events force a scheduling decision even in a **non-preemptive** scheduler?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The running process requests disk I/O"
+   },
+   {
+    "l": "B",
+    "t": "A timer interrupt occurs"
+   },
+   {
+    "l": "C",
+    "t": "The running process terminates"
+   },
+   {
+    "l": "D",
+    "t": "A blocked process's I/O completes"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "When the running process blocks (A) or exits (C), the CPU is left empty, so every scheduler must choose.",
+   "A timer interrupt (B) or a process becoming ready (D) leave a runnable process on the CPU; only a preemptive scheduler may act then."
+  ],
+  "concept": "Forced decisions: running→waiting and termination.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A timer interrupt matters only to a preemptive scheduler."
+   }
+  ],
+  "blocks": [
+   "decision-points",
+   "preemptive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at times 0, 2, 3, 9 with CPU bursts 7, 4, 1, 3. Under FCFS, the average turnaround time is ______ (to two decimal places).",
+  "answer": [
+   7.75,
+   7.75
+  ],
+  "solution": [
+   "Gantt chart: P1 0–7, P2 7–11, P3 11–12, P4 12–15.",
+   "TAT = CT − AT: 7, 9, 9, 6.",
+   "Average = 31/4 = 7.75."
+  ],
+  "concept": "FCFS Gantt chart and TAT = CT − AT.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 is the average waiting time (0, 5, 8, 3), not turnaround."
+   }
+  ],
+  "blocks": [
+   "fcfs",
+   "turnaround",
+   "gantt-chart"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Processes P1, P2, P3 arrive at 0, 6, 7 with bursts 2, 3, 4 and are scheduled FCFS. The CPU utilisation from time 0 to the last completion is ______ % (to one decimal place).",
+  "answer": [
+   69.2,
+   69.3
+  ],
+  "solution": [
+   "P1 0–2, idle 2–6, P2 6–9, P3 9–13.",
+   "Busy 9 out of 13: 9/13 ≈ 69.2 %."
+  ],
+  "concept": "Idle time counts in the total but not in the work.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "The CPU idles from 2 to 6 because nobody has arrived."
+   }
+  ],
+  "blocks": [
+   "cpu-utilisation",
+   "ex-fcfs-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P1, P2, P3 arrive at 0, 1, 2 with bursts 4, 6, 2 and are scheduled FCFS. Every switch from one process to another costs 1 time unit (the first dispatch costs nothing). The average waiting time (WT = TAT − BT) is ______ (to two decimal places).",
+  "answer": [
+   4.66,
+   4.67
+  ],
+  "solution": [
+   "P1 0–4, cs 4–5, P2 5–11, cs 11–12, P3 12–14.",
+   "TAT: 4, 10, 12. WT = TAT − BT: 0, 4, 10.",
+   "Average = 14/3 ≈ 4.67."
+  ],
+  "concept": "A switch is time the incoming process is not running, so it counts as waiting.",
+  "common_wrong": [
+   {
+    "answer": 3.67,
+    "why": "Leaving out the switches gives waits 0, 3, 8 (average 3.67), but the switch before P2 and before P3 is time they are not running."
+   }
+  ],
+  "blocks": [
+   "useful-utilisation",
+   "ex-cs-fcfs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Process A has bursts CPU 2, I/O 3, CPU 2 and B has a single CPU burst of 4; both arrive at 0, A listed first, FCFS, I/O in parallel. When does A complete?",
+  "options": [
+   {
+    "l": "A",
+    "t": "7"
+   },
+   {
+    "l": "B",
+    "t": "8"
+   },
+   {
+    "l": "C",
+    "t": "9"
+   },
+   {
+    "l": "D",
+    "t": "11"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A runs 0–2 and starts I/O until 5. B runs 2–6.",
+   "A is ready at 5 but B holds the CPU (non-preemptive) until 6.",
+   "A runs 6–8 and completes at 8; the CPU was never idle."
+  ],
+  "concept": "Track CPU and I/O separately; FCFS does not preempt a returning process.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A cannot run at 5: B is still on the CPU until 6."
+   }
+  ],
+  "blocks": [
+   "cpu-io-burst",
+   "fcfs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four jobs arrive together at time 0 in the order J1, J2, J3, J4 with bursts 10, 2, 4, 1. The average waiting time under FCFS minus the smallest average waiting time achievable by any order is ______ (to two decimal places).",
+  "answer": [
+   6.75,
+   6.75
+  ],
+  "solution": [
+   "FCFS waits: 0, 10, 12, 16 → average 9.5.",
+   "Shortest first (1, 2, 4, 10): waits 0, 1, 3, 7 → average 2.75.",
+   "Difference = 6.75."
+  ],
+  "concept": "All arriving together, shortest-first minimises average waiting.",
+  "blocks": [
+   "fcfs-order",
+   "ex-fcfs-sum"
+  ],
+  "common_wrong": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Jobs of type X (burst 3) arrive at t = 0, 5, 10, 15 and jobs of type Y (burst 3) at t = 1, 6, 11, 16. Under FCFS the average waiting time of the eight jobs is ______.",
+  "answer": [
+   2.5,
+   2.5
+  ],
+  "solution": [
+   "Chart: X0 0–3, Y0 3–6, X1 6–9, Y1 9–12, X2 12–15, Y2 15–18, X3 18–21, Y3 21–24.",
+   "Waits: 0, 2, 1, 3, 2, 4, 3, 5 → sum 20.",
+   "Average = 20/8 = 2.5."
+  ],
+  "concept": "Periodic arrivals with more work than time per period: waits creep upward.",
+  "blocks": [
+   "ex-fcfs-periodic",
+   "waiting-time"
+  ],
+  "common_wrong": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q09",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about FCFS are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is non-preemptive"
+   },
+   {
+    "l": "B",
+    "t": "It can starve a process"
+   },
+   {
+    "l": "C",
+    "t": "Its average waiting time depends on the arrival order"
+   },
+   {
+    "l": "D",
+    "t": "It needs the burst times in advance"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "FCFS runs each process to the end of its burst: non-preemptive (A).",
+   "Every process eventually reaches the head of the FIFO queue: no starvation (B false).",
+   "A long job in front makes everyone wait (convoy effect): order matters (C).",
+   "It never looks at burst times (D false)."
+  ],
+  "concept": "Properties of FCFS.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "FCFS never lets anyone overtake, so nobody starves."
+   }
+  ],
+  "blocks": [
+   "fcfs-summary",
+   "convoy-effect"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-01-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A scheduler switches after every 4 ms of work and each switch costs 1 ms; the CPU is never idle. The useful CPU utilisation is ______ %.",
+  "answer": [
+   80,
+   80
+  ],
+  "solution": [
+   "Each cycle is 4 ms of work plus 1 ms of switching.",
+   "U = 4/5 = 80 %."
+  ],
+  "concept": "Useful utilisation = W/(W + ks).",
+  "blocks": [
+   "useful-utilisation",
+   "ex-cs-many"
+  ],
+  "common_wrong": [],
+  "source": "nexora"
+ }
+]

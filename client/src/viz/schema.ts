@@ -32,7 +32,7 @@
 export const VIZ_TONES = ['ink', 'muted', 'accent', 'subject', 'success', 'warning', 'danger', 'info'] as const
 export type VizTone = (typeof VIZ_TONES)[number]
 
-export const VIZ_ELEMENT_TYPES = ['box', 'circle', 'node', 'text', 'arrow', 'line', 'table', 'grid', 'bits', 'arc', 'gate', 'loop'] as const
+export const VIZ_ELEMENT_TYPES = ['box', 'circle', 'node', 'text', 'arrow', 'line', 'table', 'grid', 'bits', 'arc', 'gate', 'loop', 'gantt', 'queue', 'stack', 'code', 'chart'] as const
 export type VizElementType = (typeof VIZ_ELEMENT_TYPES)[number]
 /** Logic-gate symbols (the `gate` element). */
 export const VIZ_GATE_KINDS = ['and', 'or', 'not', 'buf', 'nand', 'nor', 'xor', 'xnor'] as const
@@ -43,7 +43,7 @@ export type VizLayout = (typeof VIZ_LAYOUTS)[number]
 /** Default width (CSS px) below which a scene with a `narrow` canvas switches to it. */
 export const VIZ_NARROW_BELOW = 560
 /** Properties an element's `narrow` override may change: geometry and text size only, never content. */
-export const VIZ_LAYOUT_KEYS = ['x', 'y', 'w', 'h', 'cx', 'cy', 'r', 'r0', 'start', 'end', 'cell', 'cellW', 'cellH', 'size', 'points', 'from', 'to', 'curve', 'anchor', 'angle'] as const
+export const VIZ_LAYOUT_KEYS = ['x', 'y', 'w', 'h', 'cx', 'cy', 'r', 'r0', 'start', 'end', 'cell', 'cellW', 'cellH', 'size', 'points', 'from', 'to', 'curve', 'anchor', 'angle', 'lineH', 'cap'] as const
 
 export type VizPoint = [number, number]
 /** An arrow end: a point, or the id of an element (snaps to its outline). */
@@ -214,7 +214,96 @@ export interface VizLoop extends Common {
   head?: 'end' | 'none'
 }
 
-export type VizElement = VizBox | VizCircle | VizText | VizArrow | VizLine | VizTable | VizGrid | VizBits | VizArc | VizGate | VizLoop
+/** One bar of a `gantt` timeline: [from, to) on the time axis. */
+export interface VizGanttBar {
+  from: number
+  to: number
+  label: string
+  tone?: VizTone
+  fill?: VizTone | 'none'
+}
+/**
+ * A scheduling timeline (Gantt chart): bars on a time axis from t0 to t1,
+ * the time of every bar edge written under the axis, and an optional "now"
+ * cursor. New bars grow in from their left edge; the cursor and t1 glide.
+ */
+export interface VizGantt extends Common {
+  type: 'gantt'
+  x: number
+  y: number
+  w: number
+  /** Bar height. */
+  h: number
+  t0: number
+  t1: number
+  bars: VizGanttBar[]
+  /** A "now" line at this time (omit for none). */
+  cursor?: number
+  /** Extra times to mark on the axis besides the bar edges. */
+  ticks?: number[]
+  label?: string
+  size?: number
+}
+/**
+ * A FIFO queue drawn left (front) to right (back), `cap` cells wide. Items
+ * are keyed by their text, so between frames they slide to their new places;
+ * an item that joins slides in from the back.
+ */
+export interface VizQueue extends Common {
+  type: 'queue'
+  x: number
+  y: number
+  cell: number
+  items: string[]
+  cap?: number
+  label?: string
+  /** Indexes of items to highlight. */
+  highlight?: number[]
+  mono?: boolean
+}
+/** A stack drawn bottom-up, `cap` cells tall; items keyed by text slide and drop in. */
+export interface VizStack extends Common {
+  type: 'stack'
+  x: number
+  y: number
+  w: number
+  cellH: number
+  /** Bottom first. */
+  items: string[]
+  cap?: number
+  label?: string
+  highlight?: number[]
+  mono?: boolean
+}
+/** Code with line numbers; the current line's highlight glides between lines. */
+export interface VizCode extends Common {
+  type: 'code'
+  x: number
+  y: number
+  w: number
+  lineH: number
+  lines: string[]
+  /** 0-based index of the line running now. */
+  current?: number
+  /** Lines to mark softly (0-based). */
+  marks?: number[]
+  numbers?: boolean
+  size?: number
+}
+/** A bar chart: one bar per item, heights scaled to `max`; bars grow and shrink between frames. */
+export interface VizChart extends Common {
+  type: 'chart'
+  x: number
+  y: number
+  w: number
+  h: number
+  bars: { label: string; value: number; tone?: VizTone }[]
+  max?: number
+  /** Written after each value (e.g. " ms"). */
+  unit?: string
+  label?: string
+}
+export type VizElement = VizBox | VizCircle | VizText | VizArrow | VizLine | VizTable | VizGrid | VizBits | VizArc | VizGate | VizLoop | VizGantt | VizQueue | VizStack | VizCode | VizChart
 
 export interface VizPatch {
   id: string
@@ -360,6 +449,91 @@ const FIELDS: Record<VizElementType, { required: string[]; props: Record<string,
       highlight: (v) => (Array.isArray(v) && v.length <= 64 && v.every((n) => Number.isInteger(n) && n >= 0) ? null : 'must be a list of cell indexes'),
     },
   },
+  gantt: {
+    required: ['x', 'y', 'w', 'h', 't0', 't1', 'bars'],
+    props: {
+      x: num(),
+      y: num(),
+      w: num(40),
+      h: num(8, 200),
+      t0: num(-1e6, 1e6),
+      t1: num(-1e6, 1e6),
+      bars: (v) =>
+        Array.isArray(v) &&
+        v.length <= 120 &&
+        v.every(
+          (b) =>
+            isObj(b) &&
+            typeof b.from === 'number' &&
+            typeof b.to === 'number' &&
+            Number.isFinite(b.from) &&
+            Number.isFinite(b.to) &&
+            b.to > b.from &&
+            typeof b.label === 'string' &&
+            b.label.length <= 24 &&
+            (b.tone === undefined || VIZ_TONES.includes(b.tone as VizTone)) &&
+            (b.fill === undefined || b.fill === 'none' || VIZ_TONES.includes(b.fill as VizTone)) &&
+            Object.keys(b).every((k) => ['from', 'to', 'label', 'tone', 'fill'].includes(k)),
+        )
+          ? null
+          : 'must be ≤ 120 bars { from, to (> from), label (≤ 24 chars), tone?, fill? }',
+      cursor: num(-1e6, 1e6),
+      ticks: (v) => (Array.isArray(v) && v.length <= 60 && v.every((n) => typeof n === 'number' && Number.isFinite(n)) ? null : 'must be a list of ≤ 60 times'),
+      label: str(40),
+      size: num(8, 24),
+    },
+  },
+  queue: {
+    required: ['x', 'y', 'cell', 'items'],
+    props: { x: num(), y: num(), cell: num(12, 120), items: strList(24, 16), cap: int(1, 24), label: str(40), highlight: (v) => (Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0) ? null : 'must be a list of item indexes'), mono: bool },
+  },
+  stack: {
+    required: ['x', 'y', 'w', 'cellH', 'items'],
+    props: { x: num(), y: num(), w: num(12), cellH: num(10, 120), items: strList(24, 24), cap: int(1, 24), label: str(40), highlight: (v) => (Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0) ? null : 'must be a list of item indexes'), mono: bool },
+  },
+  code: {
+    required: ['x', 'y', 'w', 'lineH', 'lines'],
+    props: {
+      x: num(),
+      y: num(),
+      w: num(40),
+      lineH: num(10, 60),
+      lines: strList(60, 120),
+      current: int(0, 59),
+      marks: (v) => (Array.isArray(v) && v.length <= 60 && v.every((n) => Number.isInteger(n) && n >= 0) ? null : 'must be a list of line indexes'),
+      numbers: bool,
+      size: num(8, 24),
+    },
+  },
+  chart: {
+    required: ['x', 'y', 'w', 'h', 'bars'],
+    props: {
+      x: num(),
+      y: num(),
+      w: num(40),
+      h: num(40),
+      bars: (v) =>
+        Array.isArray(v) &&
+        v.length >= 1 &&
+        v.length <= 16 &&
+        v.every(
+          (b) =>
+            isObj(b) &&
+            typeof b.label === 'string' &&
+            b.label.length <= 24 &&
+            typeof b.value === 'number' &&
+            Number.isFinite(b.value) &&
+            b.value >= 0 &&
+            (b.tone === undefined || VIZ_TONES.includes(b.tone as VizTone)) &&
+            Object.keys(b).every((k) => ['label', 'value', 'tone'].includes(k)),
+        )
+          ? null
+          : 'must be 1–16 bars { label (≤ 24 chars), value ≥ 0, tone? }',
+      max: num(0, 1e9),
+      unit: str(12),
+      label: str(60),
+    },
+  },
   loop: {
     required: ['on'],
     props: { on: end, angle: num(-720, 720), size: num(2, 200), label: str(80), mono: bool, head: oneOf(['end', 'none']) },
@@ -407,6 +581,23 @@ function checkElement(el: unknown, where: string): string[] {
     }
     if (el.only === 'wide') errs.push(`${where}.narrow: an element drawn only in the wide layout has no narrow geometry`)
     for (const e of checkElement({ ...rest, ...narrow }, `${where}.narrow`)) if (!errs.includes(e)) errs.push(e)
+  }
+  if (el.type === 'gantt' && typeof el.t0 === 'number' && typeof el.t1 === 'number') {
+    if (!(el.t1 > el.t0)) errs.push(`${where}.t1: must be after t0`)
+    const t0 = el.t0
+    const t1 = el.t1
+    if (Array.isArray(el.bars) && el.bars.some((b) => isObj(b) && ((b.from as number) < t0 || (b.to as number) > t1))) errs.push(`${where}.bars: a bar lies outside [t0, t1]`)
+  }
+  if ((el.type === 'queue' || el.type === 'stack') && Array.isArray(el.items)) {
+    if (new Set(el.items).size !== el.items.length) errs.push(`${where}.items: items are keyed by their text, so each must be different`)
+    const n = el.items.length
+    if (typeof el.cap === 'number' && n > el.cap) errs.push(`${where}.items: more items than cap`)
+    if (Array.isArray(el.highlight) && el.highlight.some((i) => typeof i === 'number' && i >= n)) errs.push(`${where}.highlight: an index is past the last item`)
+  }
+  if (el.type === 'code' && Array.isArray(el.lines)) {
+    const n = el.lines.length
+    if (typeof el.current === 'number' && el.current >= n) errs.push(`${where}.current: past the last line`)
+    if (Array.isArray(el.marks) && el.marks.some((i) => typeof i === 'number' && i >= n)) errs.push(`${where}.marks: an index is past the last line`)
   }
   if (el.type === 'bits' && typeof el.bits === 'string') {
     for (const k of ['labels', 'below'] as const) {

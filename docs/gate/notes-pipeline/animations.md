@@ -86,10 +86,12 @@ tween under reduced motion or print.
 | `loop` (**built**, dm.md job E2) | toc, cd, dm graphs | A self-loop arc on a node at an angle, with optional label and arrowhead for digraphs; follows its node when it moves | `on: <node id>, angle?, size?, label?, head?: "end"` |
 | `state` | toc, cd (LR automata, lexers), coa (control FSM), dm (graphs optional) | An automaton state: circle with label, optional **double ring** for accepting, optional **start arrow**; arrows snap to its edge; self-loops supported (`loop`) | `cx, cy, r, label, accept?: boolean, start?: boolean` |
 | `tape` | toc (TM, input string), cd (input buffer, lexeme pointers) | A row of cells with a **head** marker that moves (animated) and optional second pointer (`lexemeBegin`/`forward`) | `x, y, cell, cells: string[], head: number, head2?: number, headLabel?` |
-| `stack` | toc (PDA), cd (parser stack, activation records), coa (call stack) | A vertical stack; pushes/pops animate; top marker | `x, y, w, cellH, items: string[], label?` |
+| `stack` (**built**) | toc (PDA), cd (parser stack, activation records), coa (call stack) | A vertical stack; pushes/pops animate; top marker | `x, y, w, cellH, items: string[], label?` |
 | `wave` | coa (pipelines, bus/DMA timing, clocks) | Digital waveform rows (clock, signals) with time ticks; segments 0/1/X/data | `x, y, w, rowH, tick, rows: [{name, values: string}]` |
-| `code` | cd (TAC, quadruples, assembly), coa (instruction sequences) | Monospace code lines with line numbers and a highlighted current line | `x, y, w, lineH, lines: string[], current?: number, marks?: number[]` |
+| `code` (**built**) | cd (TAC, quadruples, assembly), coa (instruction sequences) | Monospace code lines with line numbers and a highlighted current line | `x, y, w, lineH, lines: string[], current?: number, marks?: number[]` |
 | `tree` (optional; can be built from `node`+`arrow`) | cd (parse trees, ASTs, DAGs), toc (derivation trees) | Auto-laid-out tree from a nested spec; nodes revealed per step | `x, y, w, h, root: {label, children}` |
+
+**Built for Operating Systems (Chapter 2):** `gantt` (labelled bars on a time axis from `t0` to `t1`, every edge time under the axis, a gliding `cursor`; bars grow in from their start; the label `idle` draws dashed), `queue` (FIFO cells; items keyed by their text slide to their new place, new ones slide in), `stack`, `code` (line numbers, a gliding current-line highlight, `marks`) and `chart` (bars rising from a baseline with their values; `max`, `unit`). Test: `tests/viz-os.test.js`. Preview notes scenes without signing in: `npm run client:dev`, then `/viz-lab?scene=<subject>` or `/viz-lab?scene=<subject>/<name>`. Build each scene for both canvases with `responsive()` in `_checks/os/_vizkit.py`.
 
 If you build `tree` with auto-layout, the layout must be deterministic and
 done in the generator (Python) or in `geometry.ts` — never random.

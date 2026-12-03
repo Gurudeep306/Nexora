@@ -6,7 +6,7 @@
   generator is passed in).
 */
 import { memo, useMemo, type ReactNode } from 'react'
-import type { VizArrow, VizElement, VizLayout, VizSpec, VizTone } from './schema'
+import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
 import { strokePaths, type Sketcher } from './sketch'
 import { arcLabelPoint, arcPath, gateShape, loopGeom } from './geometry'
@@ -62,6 +62,19 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
       return { x: el.x, y: el.y, w: el.cell * el.cols, h: el.cell * el.rows }
     case 'text':
       return { x: el.x - 2, y: el.y - 10, w: 4, h: 14 }
+    case 'gantt':
+    case 'chart':
+      return { x: el.x, y: el.y, w: el.w, h: el.h }
+    case 'queue': {
+      const cap = el.cap ?? Math.max(el.items.length, 4)
+      return { x: el.x, y: el.y, w: el.cell * cap, h: el.cell }
+    }
+    case 'stack': {
+      const cap = el.cap ?? Math.max(el.items.length, 4)
+      return { x: el.x, y: el.y, w: el.w, h: el.cellH * cap }
+    }
+    case 'code':
+      return { x: el.x, y: el.y, w: el.w, h: codeHeight(el) }
     case 'arc': {
       // Arrows meet a sector at its label point, as if it were a small disc there.
       const r0 = el.r0 ?? 0
@@ -72,6 +85,20 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
       return null
   }
 }
+
+const CODE_PAD = 8
+const codeHeight = (el: VizCode) => el.lines.length * el.lineH + CODE_PAD * 2
+
+/** The times written under a Gantt axis: t0, every bar edge and the extra ticks, sorted, without labels that would collide. */
+export function ganttTicks(el: Pick<VizGantt, 't0' | 't1' | 'w' | 'bars' | 'ticks'>, minGap = 18): number[] {
+  const scale = el.w / (el.t1 - el.t0)
+  const all = [...new Set([el.t0, ...el.bars.flatMap((b) => [b.from, b.to]), ...(el.ticks ?? [])])].filter((t) => t >= el.t0 && t <= el.t1).sort((a, b) => a - b)
+  const out: number[] = []
+  for (const t of all) if (!out.length || (t - out[out.length - 1]!) * scale >= minGap) out.push(t)
+  return out
+}
+
+const fmtTime = (t: number) => (Number.isInteger(t) ? String(t) : String(Math.round(t * 100) / 100))
 
 function center(b: NonNullable<ReturnType<typeof bounds>>): [number, number] {
   return 'r' in b ? [b.cx, b.cy] : [b.x + b.w / 2, b.y + b.h / 2]
@@ -145,12 +172,12 @@ function Stroke({ paths, fallback, stroke, dashed }: { paths: string[] | null; f
   )
 }
 
-function Label({ x, y, text, mono, size = 15, color, weight }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal' }) {
+function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle' }: { x: number; y: number; text: string; mono?: boolean; size?: number; color: string; weight?: 'bold' | 'normal'; anchor?: 'start' | 'middle' | 'end' }) {
   return (
     <text
       x={x}
       y={y}
-      textAnchor="middle"
+      textAnchor={anchor}
       dominantBaseline="central"
       className={mono ? 'nxv-mono' : 'nxv-hand'}
       fontSize={size}
@@ -329,6 +356,157 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             />
           )}
           {el.label && <Label x={g.anchor[0]} y={g.anchor[1]} text={el.label} mono={el.mono} size={labelSize} color={stroke} />}
+        </>
+      )
+    }
+    case 'gantt': {
+      const span = el.t1 - el.t0 || 1
+      const X = (t: number) => el.x + ((t - el.t0) / span) * el.w
+      const base = el.y + el.h
+      const ticks = ganttTicks(el)
+      const fs = el.size ?? 13
+      return (
+        <>
+          {el.label && <Label x={el.x} y={el.y - 14} text={el.label} size={13} color="var(--color-text-secondary)" anchor="start" />}
+          <line x1={el.x} y1={base} x2={el.x + el.w} y2={base} stroke="var(--color-text-muted)" strokeWidth={1.2} />
+          {el.bars.map((b) => {
+            const x0 = X(b.from)
+            const bw = Math.max(0, X(b.to) - x0)
+            const idle = b.label === 'idle'
+            const bTone = tone(b.tone ?? (idle ? 'muted' : el.tone))
+            const bFill = idle ? 'none' : wash(b.fill ?? el.fill ?? 'subject', el.emphasis === 'strong')
+            return (
+              <g key={`${b.from}:${b.label}`} className="nxv-grow-x">
+                <rect x={x0} y={el.y} width={bw} height={el.h} rx={3} fill={bFill} stroke={bTone} strokeWidth={1.4} strokeDasharray={idle ? '4 4' : dash} />
+                {bw >= 18 && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, bw / Math.max(2, b.label.length) * 1.4))} color={bTone} weight={idle ? 'normal' : 'bold'} />}
+              </g>
+            )
+          })}
+          {ticks.map((t) => (
+            <g key={`t${t}`}>
+              <line x1={X(t)} y1={base} x2={X(t)} y2={base + 5} stroke="var(--color-text-muted)" strokeWidth={1.2} />
+              <Label x={X(t)} y={base + 15} text={fmtTime(t)} mono size={fs - 1} color="var(--color-text-secondary)" />
+            </g>
+          ))}
+          {el.cursor !== undefined && el.cursor >= el.t0 && el.cursor <= el.t1 && (
+            <g>
+              <line x1={X(el.cursor)} y1={el.y - 8} x2={X(el.cursor)} y2={base + 6} stroke={TONE.accent} strokeWidth={2} />
+              <polygon points={`${X(el.cursor) - 5},${el.y - 14} ${X(el.cursor) + 5},${el.y - 14} ${X(el.cursor)},${el.y - 7}`} fill={TONE.accent} />
+            </g>
+          )}
+        </>
+      )
+    }
+    case 'queue':
+    case 'stack': {
+      const isQ = el.type === 'queue'
+      const cap = el.cap ?? Math.max(el.items.length, 4)
+      const cw = isQ ? el.cell : el.w
+      const ch = isQ ? el.cell : el.cellH
+      const hi = new Set(el.highlight ?? [])
+      const pos = (i: number): [number, number] => (isQ ? [el.x + i * cw, el.y] : [el.x, el.y + (cap - 1 - i) * ch])
+      const slots: ReactNode[] = []
+      for (let i = 0; i < cap; i++) {
+        const [sx, sy] = pos(i)
+        slots.push(<rect key={`s${i}`} x={sx} y={sy} width={cw} height={ch} rx={4} fill="none" stroke="var(--color-text-muted)" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="3 4" />)
+      }
+      const fsz = el.mono ? Math.min(15, ch * 0.42) : Math.min(15, ch * 0.45)
+      return (
+        <>
+          {slots}
+          {el.label && (isQ ? <Label x={el.x} y={el.y - 14} text={el.label} size={13} color="var(--color-text-secondary)" anchor="start" /> : <Label x={el.x + el.w / 2} y={el.y + cap * ch + 16} text={el.label} size={13} color="var(--color-text-secondary)" />)}
+          {el.items.map((it, i) => {
+            const [ix, iy] = pos(i)
+            const on = hi.has(i)
+            const c = on ? TONE.accent : stroke
+            return (
+              <g key={it} className="nxv-move" style={{ transform: `translate(${ix}px, ${iy}px)` }}>
+                <g className={isQ ? 'nxv-enter-q' : 'nxv-enter-s'}>
+                  <rect x={2} y={2} width={cw - 4} height={ch - 4} rx={5} fill={on ? wash('accent', true) : wash(el.fill ?? 'subject')} stroke={c} strokeWidth={on ? 2.2 : 1.5} />
+                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={c} weight={on ? 'bold' : 'normal'} />
+                </g>
+              </g>
+            )
+          })}
+          {el.items.length > 0 &&
+            (isQ ? (
+              <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={12} color="var(--color-text-muted)" />
+            ) : (
+              <g className="nxv-move" style={{ transform: `translate(${el.x + el.w + 8}px, ${el.y + (cap - el.items.length) * ch + ch / 2}px)` }}>
+                <text x={0} y={0} dominantBaseline="central" className="nxv-hand" fontSize={12} fill="var(--color-text-muted)">
+                  ← top
+                </text>
+              </g>
+            ))}
+        </>
+      )
+    }
+    case 'code': {
+      const H = codeHeight(el)
+      const fs = el.size ?? Math.min(14, el.lineH * 0.6)
+      const gutter = el.numbers === false ? 10 : fs * 2.4
+      const marks = new Set(el.marks ?? [])
+      const cur = el.current
+      return (
+        <>
+          <rect x={el.x} y={el.y} width={el.w} height={H} rx={8} fill="color-mix(in oklab, var(--color-text-primary) 4%, transparent)" stroke="var(--color-text-muted)" strokeOpacity={0.5} strokeWidth={1} />
+          {[...marks].map((m) => (
+            <rect key={`m${m}`} x={el.x + 1} y={el.y + CODE_PAD + m * el.lineH} width={el.w - 2} height={el.lineH} fill={wash('info')} />
+          ))}
+          {cur !== undefined && (
+            <g>
+              <rect x={el.x + 1} y={el.y + CODE_PAD + cur * el.lineH} width={el.w - 2} height={el.lineH} fill={wash('accent', true)} />
+              <rect x={el.x + 1} y={el.y + CODE_PAD + cur * el.lineH} width={3} height={el.lineH} fill={TONE.accent} />
+            </g>
+          )}
+          {el.lines.map((ln, i) => {
+            const y = el.y + CODE_PAD + i * el.lineH + el.lineH / 2
+            const now = cur !== undefined && Math.round(cur) === i
+            return (
+              <g key={i}>
+                {el.numbers !== false && (
+                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" fontSize={fs - 2} fill="var(--color-text-muted)">
+                    {i + 1}
+                  </text>
+                )}
+                <text x={el.x + gutter} y={y} dominantBaseline="central" className="nxv-mono" fontSize={fs} fill={now ? 'var(--color-text-primary)' : stroke} fontWeight={now ? 700 : undefined} style={{ whiteSpace: 'pre' }} xmlSpace="preserve">
+                  {ln}
+                </text>
+              </g>
+            )
+          })}
+        </>
+      )
+    }
+    case 'chart': {
+      const n = el.bars.length
+      const max = el.max ?? Math.max(1e-9, ...el.bars.map((b) => b.value))
+      const top = el.label ? 40 : 22
+      const plotH = el.h - top - 34
+      const slot = el.w / n
+      const bw = Math.min(64, slot * 0.6)
+      const base = el.y + top + plotH
+      return (
+        <>
+          {el.label && <Label x={el.x} y={el.y + 6} text={el.label} size={13} color="var(--color-text-secondary)" anchor="start" />}
+          <line x1={el.x} y1={base} x2={el.x + el.w} y2={base} stroke="var(--color-text-muted)" strokeWidth={1.2} />
+          {el.bars.map((b, i) => {
+            const cx = el.x + slot * i + slot / 2
+            const frac = Math.max(0, Math.min(1, b.value / max))
+            const t = tone(b.tone ?? el.tone)
+            const vText = `${fmtTime(b.value)}${el.unit ?? ''}`
+            return (
+              <g key={b.label}>
+                <rect x={cx - bw / 2} y={base - plotH} width={bw} height={plotH} rx={4} className="nxv-bar" style={{ transform: `scaleY(${frac})` }} fill={wash(b.tone ?? el.fill ?? 'subject', true)} stroke={t} strokeWidth={1.4} />
+                <g className="nxv-move" style={{ transform: `translate(${cx}px, ${base - plotH * frac - 10}px)` }}>
+                  <text x={0} y={0} textAnchor="middle" className="nxv-mono" fontSize={13} fontWeight={700} fill={t}>
+                    {vText}
+                  </text>
+                </g>
+                <Label x={cx} y={base + 16} text={b.label} size={12} color="var(--color-text-secondary)" />
+              </g>
+            )
+          })}
         </>
       )
     }
