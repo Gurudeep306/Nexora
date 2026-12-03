@@ -1,0 +1,324 @@
+{
+ "version": 1,
+ "title": "Two prevention disciplines in C",
+ "width": 640,
+ "height": 469,
+ "narrow": {
+  "width": 340,
+  "height": 469,
+  "below": 560
+ },
+ "intro": "The lesson's two POSIX programs: ordered locking (m[0] before m[1] always) and trylock-with-release-and-retry. Both are compiled and run in the check.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Prevention in real POSIX code (compiled in the check)",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 600,
+   "lineH": 21,
+   "lines": [
+    "/* ordered_locks.c: lock m[0] first */",
+    "pthread_mutex_lock(&m[0]);  /* order */",
+    "pthread_mutex_lock(&m[1]);",
+    "entries[id]++;              /* CS */",
+    "pthread_mutex_unlock(&m[1]);",
+    "pthread_mutex_unlock(&m[0]);",
+    "",
+    "/* trylock_backoff.c: retry */",
+    "pthread_mutex_lock(&A);",
+    "if (pthread_mutex_trylock(&B) == 0) {",
+    "pthread_mutex_unlock(&A);   /* no H&W */"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "out0",
+   "type": "text",
+   "x": 20,
+   "y": 299,
+   "text": "T0 critical-section entries: 1000",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out1",
+   "type": "text",
+   "x": 20,
+   "y": 319,
+   "text": "T1 critical-section entries: 1000",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out2",
+   "type": "text",
+   "x": 20,
+   "y": 339,
+   "text": "no deadlock: both threads finished",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out3",
+   "type": "text",
+   "x": 20,
+   "y": 359,
+   "text": "T0 entered the critical section 1 time(s)",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out4",
+   "type": "text",
+   "x": 20,
+   "y": 379,
+   "text": "T1 entered the critical section 1 time(s)",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out5",
+   "type": "text",
+   "x": 20,
+   "y": 399,
+   "text": "no deadlock: release-and-retry",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "out6",
+   "type": "text",
+   "x": 20,
+   "y": 419,
+   "text": "finished both threads",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Program 1 (ordered_locks.c): two threads, two mutexes. The prevention rule is one line — ALWAYS lock m[0] before m[1], in both threads.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Thread code: lock m[0] (current line), then m[1], do the critical section, unlock in reverse. Both threads follow the same order, so one of them always gets both locks or neither.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The ordering rule breaks circular wait: request edges always go from a lower to a higher lock id, so no cycle can form.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The program is compiled with gcc in the lesson's check and run: both threads finish 1000 rounds each.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compiled output appears: T0 1000 entries, T1 1000 entries, no deadlock — deterministic, asserted in the check.",
+   "patches": [
+    {
+     "id": "out0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "out2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Program 2 (trylock_backoff.c) breaks hold-and-wait instead: lock A, TRYLOCK B; if B is busy, release A and retry — never wait while holding.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The trylock line: if it fails, the process holds nothing while it retries, so hold-and-wait cannot arise.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compiled output: each thread enters the critical section once, both finish — again compiled and asserted in the check.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 10
+     }
+    },
+    {
+     "id": "out3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "out4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "out5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "out6",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both programs are small and complete in the lesson; the check recompiles them with gcc -Wall -Werror -pthread and compares the exact output.",
+   "patches": []
+  },
+  {
+   "caption": "Moral: prevention in real code is a discipline — one lock order, or no waiting while holding — not a kernel data structure.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  }
+ ]
+}

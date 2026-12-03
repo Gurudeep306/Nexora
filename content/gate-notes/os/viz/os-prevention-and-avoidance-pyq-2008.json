@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "title": "GATE 2008 Q65 walkthrough",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Four statements about prevention and avoidance; three are true, one misattributes the safety test to prevention.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "GATE 2008 Q65: what is NOT true?",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 300.0,
+   "cellH": 48,
+   "rows": [
+    [
+     "statement",
+     "true?"
+    ],
+    [
+     "A: prevention grants iff safe",
+     "FALSE"
+    ],
+    [
+     "B: avoidance grants iff safe",
+     "TRUE"
+    ],
+    [
+     "C: avoidance less restrictive",
+     "TRUE"
+    ],
+    [
+     "D: avoidance needs a-priori max",
+     "TRUE"
+    ]
+   ],
+   "header": true,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "cellW": 158.0,
+    "cellH": 56
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 360,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Statement A says PREVENTION always grants a request when the resulting state is safe. That is backwards: prevention never looks at safety — it enforces rules that make deadlock impossible. Granting based on safety is the definition of AVOIDANCE. So A is NOT true.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "A is FALSE: that is avoidance's rule",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Prevention never evaluates safety at all: its rules (all-or-nothing, ordering, timestamps) make deadlock impossible without looking at the current state.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "prevention ignores safety by design"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement B is exactly the avoidance rule: grant iff the resulting state is safe. True.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "B true: grant iff safe = avoidance"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement C: prevention forbids whole request patterns by rule; avoidance only refuses the individual unsafe requests, so avoidance is less restrictive. True.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "C true: avoidance only refuses unsafe requests"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement D: avoidance needs each process's maximum claim in advance to test safety. True.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "D true: needs max claims a priori"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Avoidance's extra information is exactly what lets it be less restrictive: it can tell an unsafe request from a safe one instead of banning a whole pattern.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "a-priori maxima buy precision"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: A — it describes avoidance, not prevention.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "answer: A",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final: prevention = rules, avoidance = per-request safety test. Key A.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "key: A",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "Comparing the four strategies",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A table of the four strategies: what each needs in advance, what it guarantees, and what it costs.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Prevention vs avoidance vs detection vs ostrich",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 150.0,
+   "cellH": 34,
+   "rows": [
+    [
+     "strategy",
+     "needs",
+     "guarantee",
+     "cost"
+    ],
+    [
+     "prevent",
+     "nothing",
+     "impossible",
+     "rigid rules"
+    ],
+    [
+     "avoid",
+     "max claims",
+     "never unsafe",
+     "may wait"
+    ],
+    [
+     "detect",
+     "periodic",
+     "found+fixed",
+     "CPU+lost"
+    ],
+    [
+     "ostrich",
+     "nothing",
+     "none",
+     "restart"
+    ]
+   ],
+   "header": true,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "cellW": 79.0,
+    "cellH": 30
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 270,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 320,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 292,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 342
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "PREVENTION: the OS enforces rules (all-or-nothing, lock ordering, timestamps) so one Coffman condition never holds. No advance knowledge needed; deadlock is impossible by construction.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: rigidity. Utilisation drops (all-or-nothing), orders are forced (ordering), and starvation is NOT prevented (IT-2008).",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "prevention cost: rigid + starvation possible",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "AVOIDANCE: every request is checked against the declared maximum claims; a request is granted only if the resulting state is still safe (no reachable deadlock).",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: the a-priori maxima must be known, and a request can be refused even when the resource is physically free (2008 option A is false for prevention for exactly this reason).",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "avoidance cost: a-priori maxima; free resources may stay idle"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DETECTION: nothing is prevented; a periodic algorithm runs the wait-for reduction and, if stuck, recovery aborts, rolls back or preempts victims.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: the check itself costs CPU time, and recovery destroys the victims' work. Used when deadlocks are rare but cheap to detect.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "detection cost: check CPU + lost work on recovery",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "OSTRICH: ignore the problem. Most real systems do this because deadlocks are rare and a restart is cheap compared with constant checking.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: when a deadlock does occur there is no recovery except a restart. GATE 2008 Q65 key: avoidance (not prevention) is the scheme that grants iff the resulting state is safe.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2008 key A: 'prevention grants iff safe' is FALSE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Prevention is MORE restrictive than avoidance (2008 option C, true): prevention forbids whole classes of requests; avoidance only refuses the unsafe ones.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "prevention is more restrictive than avoidance (true)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: prevention = rules, avoidance = checks, detection = find-and-fix, ostrich = pretend.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "rules / checks / find-and-fix / pretend",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

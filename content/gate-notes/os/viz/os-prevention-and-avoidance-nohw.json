@@ -1,0 +1,495 @@
+{
+ "version": 1,
+ "title": "All-or-nothing acquisition breaks hold-and-wait",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "P2 holds R3. P1 asks for R1+R2+R3 at once; the request fails as a whole because R3 is taken, so P1 holds nothing while waiting.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Breaking hold-and-wait: request everything at once",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "res_R1",
+   "type": "box",
+   "x": 70.0,
+   "y": 78,
+   "w": 100,
+   "h": 38,
+   "label": "R1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 22.666666666666657,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R1",
+   "type": "text",
+   "x": 120.0,
+   "y": 132,
+   "text": "free 1",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 64.66666666666666
+   }
+  },
+  {
+   "id": "res_R2",
+   "type": "box",
+   "x": 270.0,
+   "y": 78,
+   "w": 100,
+   "h": 38,
+   "label": "R2",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 128.0,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R2",
+   "type": "text",
+   "x": 320.0,
+   "y": 132,
+   "text": "free 1",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "res_R3",
+   "type": "box",
+   "x": 470.0,
+   "y": 78,
+   "w": 100,
+   "h": 38,
+   "label": "R3",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 233.33333333333331,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R3",
+   "type": "text",
+   "x": 520.0,
+   "y": 132,
+   "text": "free 0",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 275.3333333333333
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 170.0,
+   "cy": 236,
+   "r": 19,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 91.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 470.0,
+   "cy": 236,
+   "r": 19,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 249.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "asg3",
+   "type": "arrow",
+   "from": "res_R3",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "rq0",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "rq1",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "rq2",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "ga_R1",
+   "type": "arrow",
+   "from": "res_R1",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "ga_R2",
+   "type": "arrow",
+   "from": "res_R2",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "ga_R3",
+   "type": "arrow",
+   "from": "res_R3",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 316,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 322,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 340
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 344,
+   "w": 300,
+   "h": 110,
+   "max": 10,
+   "unit": " units",
+   "label": "units held while P1 waits",
+   "bars": [
+    {
+     "label": "incremental",
+     "value": 10,
+     "tone": "warning"
+    },
+    {
+     "label": "all-or-nothing",
+     "value": 3,
+     "tone": "success"
+    }
+   ],
+   "narrow": {
+    "x": 12,
+    "y": 364,
+    "w": 200
+   }
+  },
+  {
+   "id": "chlab",
+   "type": "text",
+   "x": 334,
+   "y": 400,
+   "text": "only complete grants hold resources: 3 of 10 units (30%)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 492
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P2 already holds R3 (solid arrow R3 to P2). R1 and R2 are free.",
+   "patches": []
+  },
+  {
+   "caption": "Under the all-or-nothing rule, P1 must ask for ALL its resources at the start: dashed request arrows P1 to R1, R2, R3 appear.",
+   "patches": [
+    {
+     "id": "rq0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rq2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P1 requests R1+R2+R3 at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rule grants a multi-resource request only if every part fits RIGHT NOW. R3 is held by P2, so the whole request fails.",
+   "patches": [
+    {
+     "id": "rq2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "R3 not free -> whole request fails",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crucially P1 is granted NOTHING — not even the free R1, R2. Holding nothing, it cannot be hold-and-waiting: the condition is broken by construction.",
+   "patches": [
+    {
+     "id": "rq0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "rq1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "rq2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P1 granted NOTHING: no hold-and-wait",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 waits holding zero resources. Compare with plain hold-and-wait, where P1 would grab R1, R2 and then block on R3 while holding them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 waits holding 0 resources; the condition cannot arise"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 finishes and releases R3: the assignment arrow disappears, free R3 becomes 1.",
+   "patches": [
+    {
+     "id": "asg3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "free_R3",
+     "set": {
+      "text": "free 1"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P2 finished, released R3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now P1's all-or-nothing request fits: all three resources are granted at once (three assignment arrows).",
+   "patches": [
+    {
+     "id": "ga_R1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ga_R2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ga_R3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "free_R1",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "free_R2",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "free_R3",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "all three granted at once",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs to completion holding everything it needs, then releases all three — no waiting while holding ever occurred.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 finishes and releases R1, R2, R3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost is visible in the chart: with all-or-nothing, only complete grants hold resources. Here just 3 of 10 units are held while P1 waits (30%), against 10 of 10 under incremental acquisition.",
+   "patches": []
+  },
+  {
+   "caption": "That utilisation drop — and the possible starvation of a process whose full set is rarely free — is the price of breaking hold-and-wait. GATE 2000 Q23 and IT-2008 test exactly this trade-off.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "cost: low utilisation + possible starvation",
+      "tone": "warning"
+     }
+    }
+   ]
+  }
+ ]
+}

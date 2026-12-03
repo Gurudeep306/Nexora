@@ -1,0 +1,369 @@
+{
+ "version": 1,
+ "title": "Wound-wait walkthrough (GATE 1997 Q75)",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "R1 is held by the youngest process P9. Older requesters wound (kill and restart) P9 and take R1; younger requesters wait, so wait edges only point to smaller timestamps.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Wound-wait: the older process wounds the younger holder",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "nP2",
+   "type": "node",
+   "cx": 107.2,
+   "cy": 120,
+   "r": 20,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 56.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP2",
+   "type": "text",
+   "x": 107.2,
+   "y": 92,
+   "text": "TS=2",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 56.0
+   }
+  },
+  {
+   "id": "nP5",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 120,
+   "r": 20,
+   "label": "P5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP5",
+   "type": "text",
+   "x": 320.0,
+   "y": 92,
+   "text": "TS=5",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "nP9",
+   "type": "node",
+   "cx": 532.8,
+   "cy": 120,
+   "r": 20,
+   "label": "P9",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 284.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP9",
+   "type": "text",
+   "x": 532.8,
+   "y": 92,
+   "text": "TS=9",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 284.0
+   }
+  },
+  {
+   "id": "R1",
+   "type": "box",
+   "x": 502.79999999999995,
+   "y": 200,
+   "w": 60,
+   "h": 34,
+   "label": "R1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 254.0
+   }
+  },
+  {
+   "id": "h1",
+   "type": "arrow",
+   "from": "R1",
+   "to": "nP9",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "kill",
+   "type": "arrow",
+   "from": "nP5",
+   "to": "nP9",
+   "head": "end",
+   "label": "wound",
+   "tone": "danger",
+   "curve": 0.25,
+   "hidden": true
+  },
+  {
+   "id": "kill2",
+   "type": "arrow",
+   "from": "nP2",
+   "to": "nP9",
+   "head": "end",
+   "tone": "danger",
+   "curve": -0.2,
+   "hidden": true
+  },
+  {
+   "id": "take",
+   "type": "arrow",
+   "from": "R1",
+   "to": "nP2",
+   "head": "end",
+   "tone": "success",
+   "curve": -0.15,
+   "hidden": true
+  },
+  {
+   "id": "e1",
+   "type": "arrow",
+   "from": "nP9",
+   "to": "nP2",
+   "head": "end",
+   "tone": "warning",
+   "hidden": true
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 290,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "WOUND-WAIT rule: an OLDER requester (smaller TS) WOUNDS the younger holder — the holder is killed, restarted with the same TS, and the requester gets the resource. A younger requester simply waits.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "older wounds younger holder; younger waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R1 is held by the youngest process P9 (TS=9). P5 (TS=5) requests R1: P5 is older, so P9 is wounded (killed and restarted) — danger arrow P5 to P9.",
+   "patches": [
+    {
+     "id": "kill",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P9 wounded by P5",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 (TS=2) also requests R1: again P9 is wounded; P2, the oldest, finally gets R1 (success arrow R1 to P2).",
+   "patches": [
+    {
+     "id": "kill2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "take",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "oldest P2 gets R1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the younger P9 requests something held by the older P2, P9 just WAITS: the wait edge P9 to P2 points from younger to older (larger to smaller TS).",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "younger P9 waits for older P2",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All wait edges point towards smaller TS — strictly decreasing — so the wait-for graph is acyclic: NO DEADLOCK, ever.",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "wait edges decrease TS: acyclic => NO DEADLOCK",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Starvation? GATE 1997 Q75 adds the release rule: when a resource is freed, the SMALLEST-timestamp waiter gets it. Only finitely many processes are older than P, each needing finitely much, so the number of wounds is finite: P cannot starve. Answers to 1997 Q75(a) and (b): No and No.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1997 Q75 release rule (smallest TS first) => no starvation either: No, No",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without that release rule a young holder can in principle be wounded repeatedly — wound-wait is deadlock-free but not automatically starvation-free.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "without it, a young holder can be wounded repeatedly"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both timestamp schemes are preemption-based: they break the no-preemption condition, so they apply only to resources whose state can be saved and restored — never to locks or printers.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "preemption-based: only for restorable state",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: wait-die and wound-wait both guarantee deadlock-freedom by making the wait-for relation follow the total timestamp order.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "wait-for follows the timestamp order => deadlock-free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE IT-2004 Q63 (kill the older requester) is the wait-die mirror: deadlock-free but starvation-prone — option A.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "IT-2004: mirror rule, deadlock-free but starvation-prone (A)",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}
