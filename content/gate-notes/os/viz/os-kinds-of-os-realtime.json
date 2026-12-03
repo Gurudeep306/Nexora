@@ -1,0 +1,510 @@
+{
+ "version": 1,
+ "title": "Real-time systems: the answer must arrive before the deadline",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "A real-time OS is judged on deadlines. Top: tasks T1 (3 ms every 10) and T2 (4 ms every 20) — rate-monotonic order, smaller period first. Bottom: T1's demand grows to 9 ms per period and deadlines start to be missed.",
+ "elements": [
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "ticks": [
+    10,
+    20
+   ],
+   "label": "feasible: T1 C=3 T=10, T2 C=4 T=20",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 120,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 40,
+   "bars": [],
+   "cursor": 0,
+   "ticks": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "label": "overloaded: T1 C=9 T=10, T2 C=4 T=20",
+   "narrow": {
+    "x": 14,
+    "y": 126,
+    "w": 312
+   }
+  },
+  {
+   "id": "dl",
+   "type": "text",
+   "x": 20,
+   "y": 190,
+   "text": "ticks = deadlines",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 200,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 224,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 232,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "T1 runs 0–3. Every job finishes before its deadline tick.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 runs 3–7. Every job finishes before its deadline tick.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "T2"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle 7–10: both tasks are waiting for their next period.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "T2"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs 10–13. Every job finishes before its deadline tick.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "T2"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "T1"
+       }
+      ],
+      "cursor": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle 13–20: both tasks are waiting for their next period.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "T2"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "T1"
+       },
+       {
+        "from": 13,
+        "to": 20,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 20
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Feasible case: utilisation 3/10 + 4/20 = 1/2 = 50.0 %, below the 2-task rate-monotonic bound 2(2^(1/2)−1) ≈ 0.828. All deadlines (ticks) are met.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "T1"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "T2"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "T1"
+       },
+       {
+        "from": 13,
+        "to": 20,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs 0–9. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 runs 9–13. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       }
+      ],
+      "cursor": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs 13–22. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       },
+       {
+        "from": 13,
+        "to": 22,
+        "label": "T1"
+       }
+      ],
+      "cursor": 22
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs 22–31. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       },
+       {
+        "from": 13,
+        "to": 22,
+        "label": "T1"
+       },
+       {
+        "from": 22,
+        "to": 31,
+        "label": "T1"
+       }
+      ],
+      "cursor": 31
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 runs 31–35. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       },
+       {
+        "from": 13,
+        "to": 22,
+        "label": "T1"
+       },
+       {
+        "from": 22,
+        "to": 31,
+        "label": "T1"
+       },
+       {
+        "from": 31,
+        "to": 35,
+        "label": "T2"
+       }
+      ],
+      "cursor": 35
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs 35–40. Rate-monotonic order: the shorter period (T1, 10 ms) always goes first.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       },
+       {
+        "from": 13,
+        "to": 22,
+        "label": "T1"
+       },
+       {
+        "from": 22,
+        "to": 31,
+        "label": "T1"
+       },
+       {
+        "from": 31,
+        "to": 35,
+        "label": "T2"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "T1"
+       }
+      ],
+      "cursor": 40
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Overloaded case: utilisation 9/10 + 4/20 = 11/10 > 0.828, so the bound warns trouble — and it happens: T1 misses its deadlines at T1 at t = 20, T1 at t = 30 (red). In a real-time OS a late answer is a wrong answer: deadlines are hard constraints, and the OS must guarantee them before admitting tasks.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "T1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "T2"
+       },
+       {
+        "from": 13,
+        "to": 22,
+        "label": "T1"
+       },
+       {
+        "from": 22,
+        "to": 31,
+        "label": "T1"
+       },
+       {
+        "from": 31,
+        "to": 35,
+        "label": "T2"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "T1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "missed deadlines: T1 at t = 20, T1 at t = 30"
+     }
+    }
+   ]
+  }
+ ]
+}

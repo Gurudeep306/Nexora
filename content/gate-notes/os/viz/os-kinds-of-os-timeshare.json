@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "title": "Time sharing: three users, one CPU, 20 ms slices",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "Three users each need 40 ms of CPU. The OS gives each a 20 ms slice in turn (round robin). Watch the first answer reach every user quickly — the point of time sharing.",
+ "elements": [
+  {
+   "id": "u1",
+   "type": "node",
+   "cx": 80,
+   "cy": 44,
+   "r": 26,
+   "label": "U1",
+   "size": 13,
+   "narrow": {
+    "cx": 60
+   }
+  },
+  {
+   "id": "u2",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 44,
+   "r": 26,
+   "label": "U2",
+   "size": 13,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "u3",
+   "type": "node",
+   "cx": 560,
+   "cy": 44,
+   "r": 26,
+   "label": "U3",
+   "size": 13,
+   "narrow": {
+    "cx": 280
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 230.0,
+   "y": 96,
+   "w": 180,
+   "h": 42,
+   "label": "one CPU, slices of q = 20 ms",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 80.0,
+    "y": 92,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "u1",
+   "to": "cpu"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "u2",
+   "to": "cpu"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "u3",
+   "to": "cpu"
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 170,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 120,
+   "bars": [],
+   "cursor": 0,
+   "label": "time-shared CPU (round robin, q = 20)",
+   "narrow": {
+    "x": 14,
+    "y": 166,
+    "w": 312
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 246,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 240,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three users sit at terminals, each with a 40 ms job. Only one CPU exists — the slices below are how they share it.",
+   "patches": [
+    {
+     "id": "u1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "u3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0–20: U1 gets the CPU for at most q = 20 ms (first turn — this is the user's response time; first turn at 0 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 20–40: U2 gets the CPU for at most q = 20 ms (first turn — this is the user's response time; first turn at 20 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       },
+       {
+        "from": 20,
+        "to": 40,
+        "label": "U2"
+       }
+      ],
+      "cursor": 40
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 40–60: U3 gets the CPU for at most q = 20 ms (first turn — this is the user's response time; first turn at 40 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       },
+       {
+        "from": 20,
+        "to": 40,
+        "label": "U2"
+       },
+       {
+        "from": 40,
+        "to": 60,
+        "label": "U3"
+       }
+      ],
+      "cursor": 60
+     }
+    },
+    {
+     "id": "u3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 60–80: U1 gets the CPU for at most q = 20 ms (next slice; first turn at 0 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       },
+       {
+        "from": 20,
+        "to": 40,
+        "label": "U2"
+       },
+       {
+        "from": 40,
+        "to": 60,
+        "label": "U3"
+       },
+       {
+        "from": 60,
+        "to": 80,
+        "label": "U1"
+       }
+      ],
+      "cursor": 80
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 80–100: U2 gets the CPU for at most q = 20 ms (next slice; first turn at 20 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       },
+       {
+        "from": 20,
+        "to": 40,
+        "label": "U2"
+       },
+       {
+        "from": 40,
+        "to": 60,
+        "label": "U3"
+       },
+       {
+        "from": 60,
+        "to": 80,
+        "label": "U1"
+       },
+       {
+        "from": 80,
+        "to": 100,
+        "label": "U2"
+       }
+      ],
+      "cursor": 100
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 100–120: U3 gets the CPU for at most q = 20 ms (next slice; first turn at 40 ms).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "U1"
+       },
+       {
+        "from": 20,
+        "to": 40,
+        "label": "U2"
+       },
+       {
+        "from": 40,
+        "to": 60,
+        "label": "U3"
+       },
+       {
+        "from": 60,
+        "to": 80,
+        "label": "U1"
+       },
+       {
+        "from": 80,
+        "to": 100,
+        "label": "U2"
+       },
+       {
+        "from": 100,
+        "to": 120,
+        "label": "U3"
+       }
+      ],
+      "cursor": 120
+     }
+    },
+    {
+     "id": "u3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All done at t = 120. First answers (response times): U1 0, U2 20, U3 40 ms. Nobody waited longer than (n−1)·q = 2×20 = 40 ms for a first reply — every user feels they have the machine, because each gets a turn within a bounded time.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "max first reply = (n−1)q = 40 ms"
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "u3",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  }
+ ]
+}

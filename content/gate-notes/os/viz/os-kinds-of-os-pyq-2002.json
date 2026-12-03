@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "title": "GATE 2002: what makes an OS multiprogrammed?",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Which features suffice to characterise an OS as multiprogrammed: (a) several programs in memory at once, (b) if a program waits for I/O another is scheduled immediately, (c) if a program terminates another is scheduled immediately?",
+ "elements": [
+  {
+   "id": "fa",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "(a) more than one program in memory",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 62,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 60,
+   "bars": [],
+   "cursor": 0,
+   "label": "only (a): P waits for I/O",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "fb",
+   "type": "text",
+   "x": 20,
+   "y": 136,
+   "text": "(a) + (b) another program runs when one waits for I/O",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "size": 12
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 162,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 60,
+   "bars": [],
+   "cursor": 0,
+   "label": "(a)+(b): Q fills the gap",
+   "narrow": {
+    "x": 14,
+    "y": 170,
+    "w": 312
+   }
+  },
+  {
+   "id": "fc",
+   "type": "text",
+   "x": 20,
+   "y": 236,
+   "text": "(c) a new program starts when one terminates",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 246,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 268,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 280,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P runs 0–10.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P is in I/O from 10 to 50: with only (a), nobody else is in memory, so the CPU sits idle — (a) alone does NOT suffice.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       },
+       {
+        "from": 10,
+        "to": 50,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 50
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P runs 50–60.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       },
+       {
+        "from": 10,
+        "to": 50,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 50,
+        "to": 60,
+        "label": "P"
+       }
+      ],
+      "cursor": 60
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P runs 0–10.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q runs 10–40: with (b), the OS schedules Q the moment P blocks for I/O — the CPU never idles. (a)+(b) suffice.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       },
+       {
+        "from": 10,
+        "to": 40,
+        "label": "Q"
+       }
+      ],
+      "cursor": 40
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle 40–50",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       },
+       {
+        "from": 10,
+        "to": 40,
+        "label": "Q"
+       },
+       {
+        "from": 40,
+        "to": 50,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 50
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P runs 50–60.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P"
+       },
+       {
+        "from": 10,
+        "to": 40,
+        "label": "Q"
+       },
+       {
+        "from": 40,
+        "to": 50,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 50,
+        "to": 60,
+        "label": "P"
+       }
+      ],
+      "cursor": 60
+     }
+    }
+   ]
+  },
+  {
+   "caption": "(c) is about what happens when a program terminates — that is true of any system with a job queue, batch included, and is not what makes multiprogramming multiprogramming. So the answer is (a) and (b) — option B in GATE 2002. The essence: keep the CPU busy by switching to another resident program whenever one blocks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: (a) and (b)"
+     }
+    }
+   ]
+  }
+ ]
+}

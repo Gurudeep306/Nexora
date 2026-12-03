@@ -1,0 +1,264 @@
+{
+ "version": 1,
+ "title": "Tracking free memory with a bitmap",
+ "width": 640,
+ "height": 258,
+ "narrow": {
+  "width": 340,
+  "height": 252,
+  "below": 560
+ },
+ "intro": "A tiny memory of 16 units. The OS keeps one bit per unit: 1 = used, 0 = free. Process A occupies units 0-7, units 8-11 are free, process B occupies 12-15.",
+ "elements": [
+  {
+   "id": "bm",
+   "type": "bits",
+   "x": 16,
+   "y": 70,
+   "bits": "1111111100001111",
+   "cell": 38,
+   "below": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "narrow": {
+    "cell": 19
+   }
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 16,
+   "y": 46,
+   "text": "bitmap: 1 = used, 0 = free (16 units)",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 150,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "narrow": {
+    "y": 146
+   }
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 176,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "narrow": {
+    "y": 172
+   }
+  },
+  {
+   "id": "q",
+   "type": "text",
+   "x": 16,
+   "y": 206,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold",
+   "narrow": {
+    "y": 200
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The bitmap reads 11111111 0000 1111: A uses units 0-7 (eight 1s), units 8-11 are free (four 0s), B uses units 12-15. One bit per unit is all the OS needs to know what is free.",
+   "patches": [
+    {
+     "id": "bm",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A = units 0-7 (1s), free = 8-11 (0s), B = 12-15"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To place a request the OS scans the bitmap for a run of enough consecutive 0 bits — here only one run of four 0s exists, at units 8-11.",
+   "patches": [
+    {
+     "id": "bm",
+     "set": {
+      "highlight": [
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "longest run of 0s: 4 units at 8-11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A request of 4 units fits and takes units 8-11; the OS just flips those bits to 1. Allocation in a bitmap is a scan plus bit flips — no pointers, no merging.",
+   "patches": [
+    {
+     "id": "bm",
+     "set": {
+      "bits": "1111111111111111",
+      "highlight": [
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "request 4 units: placed at 8-11, bits flipped to 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now A terminates. Deallocation just sets A's eight bits back to 0: the bitmap becomes 00000000 0000 1111. No merging is needed — adjacent free units are simply adjacent 0s.",
+   "patches": [
+    {
+     "id": "bm",
+     "set": {
+      "bits": "0000000000001111",
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A freed: its 8 bits set back to 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The longest run of 0s is now 8 units (0-7). A request of 8 units fits there. Finding the largest free run is a scan for the longest 0-run — bitmaps make large contiguous runs easy to spot.",
+   "patches": [
+    {
+     "id": "bm",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "largest free run: 8 units at 0-7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But a request of 9 units is denied even though 12 units are free in total (0-11): no single run of 9 zeros exists. This is external fragmentation visible right in the bitmap.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "text": "request 9 units: DENIED (12 free, largest run 8)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "9 > 8: no run of 9 — ext. fragmentation"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A request of 8 units, however, fits perfectly at 0-7. Compare with a linked free list: same information, but the list must merge neighbours on every free, while the bitmap needs only bit flips.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "text": "request 8 units: placed at 0-7",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bm",
+     "set": {
+      "bits": "1111111100001111",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: bitmap 11111111 0000 1111, freed A to get 00000000 0000 1111; largest run 8, so 8 fits but 9 is denied despite 12 free units. One bit per unit, allocation = scan for 0-runs, free = flip bits.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1 bit/unit; alloc = 0-run; free = flip",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

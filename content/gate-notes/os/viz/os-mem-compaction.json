@@ -1,0 +1,549 @@
+{
+ "version": 1,
+ "title": "Compaction: shuffle the used blocks down, merge the holes",
+ "width": 640,
+ "height": 324,
+ "narrow": {
+  "width": 340,
+  "height": 324,
+  "below": 560
+ },
+ "intro": "The same fragmented memory: used blocks A, B, C scattered among holes of 100, 250 and 200 KB. Compaction moves every used block to low addresses so all free space becomes one hole at the top.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 46,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 12,
+   "label": "memory (KB addresses)",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 172,
+   "cellW": 70,
+   "cellH": 24,
+   "rows": [
+    [
+     "job",
+     "old",
+     "new"
+    ],
+    [
+     "A",
+     "0",
+     "0"
+    ],
+    [
+     "B",
+     "300",
+     "200"
+    ],
+    [
+     "C",
+     "700",
+     "350"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 62
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 286,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 312,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The fragmented memory: A at 0, B at 300, C at 700, with holes of 100, 250 and 200 KB between them. Compaction will move every used block to the LOW end of memory so all free space merges at the top.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "before: used blocks scattered among holes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compaction is possible only with run-time binding: each moved process keeps its code and only its base register changes. With load-time binding every move would mean reloading the process — compaction would be far too expensive.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "needs run-time binding: only base registers"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "change"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A moves from base 0 to base 0: its bytes are copied and its base register is updated. Run-time binding makes this possible — the process continues unaware, because every access goes through the MMU.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: base 0 -> 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B moves from base 300 to base 200: its bytes are copied and its base register is updated. Run-time binding makes this possible — the process continues unaware, because every access goes through the MMU.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 450,
+        "to": 700,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 700,
+        "to": 800,
+        "label": "C",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: base 300 -> 200"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C moves from base 700 to base 350: its bytes are copied and its base register is updated. Run-time binding makes this possible — the process continues unaware, because every access goes through the MMU.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 300,
+        "label": "100",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 300,
+        "to": 450,
+        "label": "B",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 550,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 550,
+        "to": 800,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 800,
+        "to": 1000,
+        "label": "200",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: base 700 -> 350"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All used blocks now sit at the low end (A 0, B 200, C 350) and every hole has merged into ONE hole of 550 KB at the top (450..1000). The 300 KB request from the fragmentation scene now fits.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 450,
+        "label": "C",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 1000,
+        "label": "550",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after compaction: one 550 KB hole at 450 — the",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "300 KB request fits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost: copying time proportional to the total USED memory (here 450 KB), plus a pause while the OS copies, plus updating every moved process's base register. Compaction is worth it only when fragmentation is severe.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 450,
+        "label": "C",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 450,
+        "to": 1000,
+        "label": "550",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cost: copy time proportional to used memory +"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "base register updates"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: compaction moved A, B, C to bases 0, 200, 350 (relocation table above) and merged the 100 + 250 + 200 = 550 KB of holes into a single hole at 450..1000. External fragmentation removed; internal fragmentation is untouched.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 200,
+        "to": 350,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 350,
+        "to": 450,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 450,
+        "to": 1000,
+        "label": "550",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "relocations: A: 0->0, B: 300->200, C: 700->350;",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "one hole of 550 KB"
+     }
+    }
+   ]
+  }
+ ]
+}

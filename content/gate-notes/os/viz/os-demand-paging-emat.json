@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "Effective access time with page faults: rare x huge",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "Memory access 20 ns; page-fault service 10000000 ns (= 10 ms); one fault per 10^6 accesses. The average is the weighted sum of the two paths — and the rare path is not negligible.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 150,
+   "h": 40,
+   "label": "memory access",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "ok",
+   "type": "box",
+   "x": 220,
+   "y": 40,
+   "w": 160,
+   "h": 40,
+   "label": "no fault (p=0.999999)",
+   "tone": "success",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 170,
+    "y": 120
+   }
+  },
+  {
+   "id": "pf",
+   "type": "box",
+   "x": 220,
+   "y": 120,
+   "w": 160,
+   "h": 40,
+   "label": "page fault (p=1e-06)",
+   "tone": "danger",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 170,
+    "y": 200
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "root",
+   "to": "ok"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "root",
+   "to": "pf"
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 220,
+   "y": 34,
+   "text": "cost 20 ns",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 170,
+    "y": 112
+   }
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 220,
+   "y": 172,
+   "text": "cost 10000000 ns",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 170,
+    "y": 252
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 220,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "no fault",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "fault",
+     "value": 0,
+     "tone": "danger"
+    },
+    {
+     "label": "EMAT",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 10000000,
+   "unit": " ns",
+   "label": "cost of one reference",
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 390,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 470,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First, one unit: the fault service is 10 ms = 10^7 ns, the normal access is 20 ns. Always convert to ONE unit before adding — mixing ms and ns is the classic EMAT mistake.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "10 ms = 10^7 ns; keep one unit throughout"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every reference takes one of two paths. With probability 1-p = 0.999999 the page is in memory: the access costs just 20 ns.",
+   "patches": [
+    {
+     "id": "ok",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "text": "cost 20 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability p = 1e-06 the page is missing: the fault handler runs, the page is read from disk, the access is retried — total 10000000 ns = 10 ms, five hundred thousand times the normal cost.",
+   "patches": [
+    {
+     "id": "pf",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "text": "cost 10000000 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 20,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10000000,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Multiply BEFORE judging: the fault path contributes p x 10000000 = 1e-06 x 10000000 = 10 ns. That is half of the whole normal access — 'one in a million' is not 'zero'.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "p x fault = 1e-06 x 10000000 = 10 ns vs normal 20 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = (1-p) x 20 + p x 10000000 = 20 + 10 = 30 ns. The average access is 50% slower than the raw 20 ns because of a fault that happens once in a million.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 20,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10000000,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 29.99998,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 30 ns, not 20 ns!",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Per-INSTRUCTION variant (GATE 1998): an instruction takes i = 2 µs, a fault adds j = 10000 µs, and one fault occurs every k = 100 instructions. Effective time = i + j/k = 2 + 10000/100 = 102 µs. The fault term is added once per instruction, not per access.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "per instruction: i + j/k = 2 + 10000/100 = 102 µs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity: if faults were impossible (p = 0) the EMAT would be exactly the normal access time; if EVERY access faulted (p = 1) it would be the full fault service time. The weighted average always lies between the two path costs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "p=0 -> 20 ns; p=1 -> 10000000 ns; EMAT is between: 30 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Wording matters: here the fault cost REPLACES the access. If a question says the fault takes j 'additional' and the access is then repeated, use the additive form: EMAT = (1-p) t_m + p (t_f + t_m). GATE 1998's i + j/k is exactly that form.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "replaces vs additional: read the wording; additive form adds t_m on the fault path"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Inverse problem: if you MEASURE the average X and know the two path costs M (page present) and D (fault), the fault rate is p = (X - M)/(D - M) — just solve the weighted average for p.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "measured average X -> p = (X-M)/(D-M)",
+      "weight": "bold",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

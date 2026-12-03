@@ -1,0 +1,814 @@
+{
+ "version": 1,
+ "title": "Best fit on a heap: requests 300, 25, 125, 50",
+ "width": 640,
+ "height": 416,
+ "narrow": {
+  "width": 340,
+  "height": 416,
+  "below": 560
+ },
+ "intro": "Memory strip (1450 KB): used blocks U1 (50), U2 (300), U3 (600) and two holes of 150 and 350 KB. Numbers on white bars are free holes in KB, letters are processes. Four requests arrive in order: 300, 25, 125, 50. The smallest hole that is big enough is used.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 50,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "size": 12,
+   "label": "memory (KB addresses)",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row1",
+   "type": "gantt",
+   "x": 14,
+   "y": 106,
+   "w": 612,
+   "h": 30,
+   "t0": 200,
+   "t1": 500,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row2",
+   "type": "gantt",
+   "x": 14,
+   "y": 162,
+   "w": 612,
+   "h": 30,
+   "t0": 500,
+   "t1": 850,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row3",
+   "type": "gantt",
+   "x": 14,
+   "y": 218,
+   "w": 612,
+   "h": 30,
+   "t0": 850,
+   "t1": 1450,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "req",
+   "type": "text",
+   "x": 16,
+   "y": 342,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 370,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 396,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Request R1 of 300 KB arrives. Holes big enough: 350 KB at 500. Best fit picks the hole at address 500 (the smallest fitting one).",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 850,
+        "label": "350",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R1: 300 KB — scanning holes...",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R1 takes 300 KB at address 500; 50 KB stays behind as a new smaller hole. That leftover is the smallest possible — best fit minimises it.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R1 placed at 500, leftover 50 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R2 of 25 KB arrives. Holes big enough: 150 KB at 50, 50 KB at 800. Best fit picks the hole at address 800 (the smallest fitting one).",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R2: 25 KB — scanning holes...",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R2 takes 25 KB at address 800; 25 KB stays behind as a new smaller hole. That leftover is the smallest possible — best fit minimises it.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R2 placed at 800, leftover 25 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R3 of 125 KB arrives. Holes big enough: 150 KB at 50. Best fit picks the hole at address 50 (the smallest fitting one).",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R3: 125 KB — scanning holes...",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R3 takes 125 KB at address 50; 25 KB stays behind as a new smaller hole. That leftover is the smallest possible — best fit minimises it.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R3 placed at 50, leftover 25 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R4 of 50 KB: the remaining holes are 25, 25 KB — none is at least 50. Under best fit the request is DENIED: no contiguous hole fits.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R4: 50 KB — FAILS",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "best fit: no hole >= 50 KB left",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Under best fit the last request (R4, 50 KB) is denied: the leftovers are 25 KB and 25 KB. Under first fit the same four requests ALL fit — which strategy succeeds here is exactly GATE 1994's question.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "best fit: 3/4 placed, R4 denied",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

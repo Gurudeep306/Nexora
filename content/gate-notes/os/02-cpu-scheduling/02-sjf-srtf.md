@@ -79,12 +79,19 @@ long jobs last, short jobs first.
 
 ## Shortest job first (SJF)
 
+Picture a library with one reading desk. A student who needs the desk for five minutes should not queue
+behind one who needs it for an hour — the desk is free at the same time either way, but the short user
+wastes almost nobody's time. SJF is that rule for the CPU: **short bursts first**.
+
 :::definition{#sjf term="Shortest job first (SJF)" depth="standard"}
 **Shortest job first** (also called shortest process next, SPN, or **non-preemptive SJF**) is the policy:
 whenever the CPU becomes free, give it to the process in the ready queue whose **next CPU burst** is the
 shortest. The chosen process keeps the CPU until that burst ends (it finishes or blocks). SJF is
 **non-preemptive**: a newly arriving short job waits for the running one to finish its burst.
 :::
+
+**Why it matters in GATE:** nearly every SJF question is "run this by hand" — the definition above is
+the whole algorithm, and the trap below is the mistake half the candidates make.
 
 Two points in this definition matter in exams. First, SJF looks at the **next CPU burst**, not the whole
 job. "Shortest next CPU burst" would be a more honest name; for a job with a single burst the two are the
@@ -101,7 +108,8 @@ Keep a clock $t$, starting at the earliest arrival.
 4. Repeat until every process has run.
 
 Because each process runs in one piece, its waiting time is simply start − arrival, and response time
-equals waiting time.
+equals waiting time. Worked use: `ex-sjf-all-zero`, `ex-sjf-tie`, `ex-sjf-idle` and `ex-sjf-unknown` below
+all run exactly these four lines.
 :::
 
 :::definition{#sjf-ties term="Ties in SJF and SRTF" depth="standard"}
@@ -244,6 +252,10 @@ the earlier arrival. Each process runs in one piece, so WT = start − arrival.
 
 ## Why shortest-first is optimal, and when it is not
 
+Think of a single-lane bridge under repair. Every vehicle that crosses adds its own crossing time to the
+queue behind it, so putting the slow lorry first makes everyone wait for the lorry; putting the two
+bicycles first costs the lorry only their two minutes. Shortest first is the same arithmetic.
+
 Now the claim at the heart of SJF, stated carefully, because GATE asks about it in several disguises.
 
 :::theorem{#sjf-optimal name="Shortest-first minimises average waiting time when all jobs are present" depth="standard"}
@@ -271,6 +283,10 @@ not optimal. Each swap fixes one inverted pair, so repeating swaps reaches the s
 many steps. Therefore the sorted order is optimal (if some bursts are equal, every sorted order gives the
 same total).
 :::
+
+**Why it matters in GATE:** the phrase "SJF minimises average waiting time" appears in MCQs with
+conditions attached (1998, 2001, 2015, 2016, 2021). The condition — all jobs present at once — is what
+the proof needs, and `trap-optimal-claim` below shows where it breaks.
 
 The animation runs this exact argument on four jobs. Every swap lowers the total by "longer minus
 shorter", and the swaps stop exactly when the order is shortest-first.
@@ -376,6 +392,10 @@ decision is made whenever a process **arrives** (or returns from I/O) and whenev
 the ready queue with its remaining time.
 :::
 
+**Why it matters in GATE:** SRTF is the most-tested policy in this chapter (2004, 2011, 2014 ×2, 2016,
+2017, 2024, 2025). Every one of those is solved by the hand method below; the trap is comparing with the
+original burst instead of the remaining time.
+
 Between two events nothing can change the order of remaining times except the running process's own
 time going down, which only makes it more attractive. So SRTF never needs to look at the clock between
 events: checking at arrivals and completions is enough. That is why GATE 2011 says "scheduling is carried
@@ -401,13 +421,25 @@ throughout.
 
 A remaining-time table with one column per event is the safest layout. Writing "P1 4" after every event
 stops the commonest error, which is comparing a newcomer with the **original** burst of the running
-process instead of what it has **left**.
+process instead of what it has **left**. Worked use: `ex-srtf-easy`, `ex-srtf-running` and
+`ex-srtf-unknown` below, and every SRTF walkthrough scene in the PYQ section.
 :::
 
 The same running example under SRTF. Watch the "left" column, and the red flash when a newcomer is
 strictly shorter than what the running process still needs.
 
 :::viz{#srtf-steps-viz spec="os-srtf-steps" mode="animate" depth="standard"}
+:::
+
+The same decisions drawn as a flowchart: preempt only when the newcomer is strictly shorter than what
+the running process still needs.
+
+:::viz{#srtf-decision-viz spec="os-srtf-decision" mode="animate" depth="standard"}
+:::
+
+And the hand method as code, the current line moving while the example runs:
+
+:::viz{#srtf-code-viz spec="os-srtf-code" mode="animate" depth="standard"}
 :::
 
 :::table{#srtf-table title="SRTF on the running example" depth="standard"}
@@ -460,6 +492,10 @@ The new schedule agrees with SRTF at slice $t$. Repeat at the next disagreement.
 first disagreement later, so after finitely many repairs we reach the SRTF schedule, which is therefore at
 least as good as $\sigma$. As $\sigma$ was arbitrary, SRTF is optimal.
 :::
+
+**Why it matters in GATE:** this is why "SRTF minimises average waiting time for any arrivals" is a true
+statement in MCQs (2015, 2016) while "SJF is always optimal" is false — and the common mistake is dropping
+the "strictly less" or the known-bursts condition.
 
 Two remarks make the theorem safe to use. It ignores context-switch cost; with expensive switches SRTF's
 extra preemptions can lose. And it needs **exact** burst lengths, which a real operating system does not
@@ -570,8 +606,9 @@ any arrivals, if switching is free and bursts are known.
 
 ## Counting context switches
 
-GATE sometimes asks not for times but for the number of context switches, with its own rule about which
-ones to count.
+A context switch is like changing gear in a car: the car keeps moving, but for a moment the driver is doing
+nothing useful. GATE sometimes asks not for times but for the number of these gear changes, with its own
+rule about which ones to count.
 
 :::definition{#cs-count term="Counting context switches in a Gantt chart" depth="standard"}
 A **context switch** happens each time the CPU stops running one process and starts a **different** one.
@@ -616,7 +653,8 @@ one switch per arrival get 4 instead of 2. Count changes of the **name on the ba
 
 ## SJF, SRTF and FCFS side by side
 
-The animation lines up four policies on the same five jobs (HRRN is explained later in this lesson).
+Four cashiers, one queue of the same five shoppers, four different rules at the till — that is the next
+figure. The animation lines up four policies on the same five jobs (HRRN is explained later in this lesson).
 
 :::viz{#compare-viz spec="os-sjf-compare" mode="animate" depth="standard"}
 :::
@@ -652,8 +690,8 @@ event on which FCFS would ever take the CPU away, and a version that did would n
 
 ## Predicting the next CPU burst
 
-There is a catch in everything so far. SJF and SRTF need the length of the next CPU burst **before** it
-runs. A batch system can ask users to state a time limit for each job (and kill jobs that exceed it), but
+There is a catch in everything so far, and it is a practical one: SJF and SRTF need the length of the
+next CPU burst **before** it runs. A batch system can ask users to state a time limit for each job (and kill jobs that exceed it), but
 a general-purpose operating system cannot know how long a process will compute before its next I/O. It
 can only **predict**, from how long that process's previous bursts were.
 
@@ -674,6 +712,10 @@ $\tau_0$, the first guess, is a constant (a system default or an average over al
 $\alpha$ says how much the most recent burst counts. With $\alpha = 0$ the prediction never changes
 ($\tau_{n+1} = \tau_n = \tau_0$); with $\alpha = 1$ only the last burst counts ($\tau_{n+1} = t_n$); the
 usual choice is $\alpha = 1/2$.
+
+**Why it matters in GATE:** questions give you $\tau_0$, a few measured bursts and sometimes a stated
+prediction, and ask for $\alpha$ or the next $\tau$. Lay the numbers out in a table as in the animation —
+that is the whole trick.
 :::
 
 :::derivation{#exp-avg-unrolled of="exp-avg" depth="standard"}
@@ -764,6 +806,9 @@ scheduling with priority = predicted burst.
 
 ## Starvation of long jobs
 
+A famous professor answers only quick questions at the door; the student with a long thesis waits by the
+wall while fresh quick questions keep arriving. That is starvation, and SJF/SRTF can do it to long jobs.
+
 :::definition{#starvation term="Starvation (indefinite blocking)" depth="standard"}
 A process **starves** if it is ready to run but can be kept waiting for an unbounded time, because the
 policy always prefers someone else. SJF and SRTF can starve long jobs: as long as shorter jobs keep
@@ -789,8 +834,9 @@ preemption as such: non-preemptive SJF starves long jobs too, and preemptive rou
 
 ## The opposite policies: LJF and LRTF
 
-GATE sometimes reverses the rule to test whether you apply rules mechanically and correctly. These
-policies are not used in practice: they maximise waiting rather than minimise it.
+Now imagine a till that always calls the biggest trolley first. GATE sometimes reverses the rule exactly
+like that, to test whether you apply rules mechanically and correctly. These policies are not used in
+practice: they maximise waiting rather than minimise it.
 
 :::definition{#ljf term="Longest job first (LJF)" depth="standard"}
 **Longest job first** gives the free CPU to the waiting process with the **longest** burst and lets it
@@ -860,7 +906,8 @@ remaining times after each unit.
 
 ## Highest response ratio next (HRRN)
 
-How do we keep the good average of SJF without starving long jobs? Make waiting count. A job that has
+How do we keep the good average of SJF without starving long jobs? Back at the professor's door: after
+enough time by the wall, even the long-thesis student gets called in. Make waiting count. A job that has
 waited a long time should rise in the order, however long it is.
 
 :::definition{#hrrn term="Highest response ratio next (HRRN)" depth="standard"}
@@ -876,6 +923,10 @@ The ratio is the job's turnaround time divided by its service time, if it were s
 times its own length it will have spent in the system. A new job has $R = 1$. Short jobs gain ratio
 quickly (a job with $S = 1$ gains 1 per unit of waiting), so HRRN still favours short jobs, but every
 waiting job's ratio grows without limit.
+
+**Why it matters in GATE:** HRRN questions ask you to compute ratios at each completion and notice the
+moment a long job overtakes a shorter one (`ex-hrrn-run` and the animation below do exactly that). The
+common mistake is comparing bursts again instead of ratios.
 
 :::theorem{#hrrn-no-starve name="HRRN cannot starve a job" depth="standard"}
 Suppose bursts lie between $s_{\min} > 0$ and $S_{\max}$, and the CPU is not overloaded: in any interval of
@@ -955,9 +1006,11 @@ so nothing starves. It needs burst estimates, like SJF.
 
 ## Idle time and inserted idle time
 
-Usually an idle CPU is pure waste, and every policy in this lesson idles only when nobody is ready. But
-when the goal is the best **non-preemptive** schedule for known future arrivals, a scheduler may do better
-by **waiting on purpose**.
+An empty till with no customers is pure waste. But imagine a shopkeeper who sees a one-minute customer
+walking in a second from now: leaving the till idle for that second, on purpose, gets everyone home
+earlier. Usually an idle CPU is pure waste, and every policy in this lesson idles only when nobody is
+ready. But when the goal is the best **non-preemptive** schedule for known future arrivals, a scheduler
+may do better by **waiting on purpose**.
 
 :::definition{#idle-time term="Idle time and inserted idle time" depth="standard"}
 The CPU is **idle** in any interval where it runs no process. **Natural** idle time happens when the ready
@@ -1014,7 +1067,9 @@ process arrives after an idle gap, its waiting time starts at its own arrival, n
 
 ## SRTF when processes do I/O
 
-When processes alternate CPU and I/O bursts, SRTF treats **each CPU burst as a separate job**. A process
+A process doing I/O is like a customer who has left the till to fetch something from the car: the till
+is free for the next customer, and when the first one returns, they compete again. When processes
+alternate CPU and I/O bursts, SRTF treats **each CPU burst as a separate job**. A process
 returning from I/O is like a new arrival: its new burst is compared with the remaining time of the running
 process, and it preempts if it is strictly shorter. The CPU is idle only when every process is either doing
 I/O or finished.
@@ -1090,28 +1145,56 @@ opening the solution.
 
 **Concepts: preemption, starvation, optimality**
 
+Each question below says what it tests and which section or scene to revise first; the numeric ones
+come with their own animated walkthrough.
+
 :::pyq{id="cse-2002-a-22" tests="preempt-table,sjf" depth="standard"}
 :::
+
+*Tests which policies can ever preempt — revise the "Which policies preempt?" table.*
 
 :::pyq{id="cse-2026-2-cs-13" tests="preempt-table" depth="standard"}
 :::
 
+*Tests the same table from the other side — revise "Which policies preempt?".*
+
 :::pyq{id="cse-2010-cs-25" tests="starvation,trap-starvation-statements" depth="standard"}
 :::
+
+*Tests true/false statements about starvation — revise the starvation section and its trap.*
 
 :::pyq{id="cse-2001-a-19" tests="sjf-tat-throughput,ex-sjf-throughput" depth="standard"}
 :::
 
+*Tests the throughput/completions wording of the optimality theorem — revise `sjf-tat-throughput` and its example.*
+
 :::pyq{id="cse-2016-1-cs-20" tests="sjf-optimal,srtf-optimal" depth="standard"}
 :::
 
+*Tests optimality when all processes arrive together (there SRTF = SJF) — revise both optimality theorems.*
+
 :::pyq{id="cse-2021-1-cs-25" tests="sjf-optimal,ex-sjf-all-zero" depth="standard"}
+:::
+
+*Numeric: the minimum average waiting time when all jobs are at 0 — revise the swap argument, then watch the walkthrough.*
+
+:::viz{#pyq-2021-viz spec="os-sjf-srtf-pyq-2021" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1998-b-76-a" tests="sjf-optimal,ex-sjf-unknown" depth="standard"}
 :::
 
+*Numeric: where an unknown burst x lands in the sorted order — revise `ex-sjf-unknown`, then watch the four ranges.*
+
+:::viz{#pyq-1998-viz spec="os-sjf-srtf-pyq-1998" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-1995-a-31" tests="idle-time,inserted-idle,ex-inserted-idle" depth="standard"}
+:::
+
+*Numeric: the best non-preemptive schedule idles on purpose — revise the inserted-idle section, then watch the walkthrough.*
+
+:::viz{#pyq-1995-viz spec="os-sjf-srtf-pyq-1995" mode="animate" depth="standard"}
 :::
 
 **SRTF charts: average waiting or turnaround**
@@ -1119,28 +1202,73 @@ opening the solution.
 :::pyq{id="cse-2004-cs-46" tests="srtf,srtf-procedure" depth="standard"}
 :::
 
+*Numeric: SRTF chart, then average turnaround — revise the SRTF hand method, then watch the walkthrough.*
+
+:::viz{#pyq-2004-viz spec="os-sjf-srtf-pyq-2004" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2011-cs-35" tests="srtf,srtf-tie-rule" depth="standard"}
+:::
+
+*Numeric: SRTF with decisions only at arrivals/completions — revise the strict-less rule, then watch.*
+
+:::viz{#pyq-2011-viz spec="os-sjf-srtf-pyq-2011" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2014-1-cs-32" tests="srtf-procedure,ex-srtf-running" depth="standard"}
 :::
 
+*Numeric: five processes under SRTF, average turnaround — revise the full-method example, then watch.*
+
+:::viz{#pyq-2014-1-viz spec="os-sjf-srtf-pyq-2014-1" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2014-3-cs-32" tests="srtf-procedure,ex-srtf-running,trap-srtf-waiting" depth="standard"}
+:::
+
+*Numeric: average waiting under SRTF with a preempted process — revise the WT trap (WT = CT − AT − BT), then watch.*
+
+:::viz{#pyq-2014-3-viz spec="os-sjf-srtf-pyq-2014-3" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2016-2-cs-47" tests="srtf-procedure,ex-srtf-running" depth="standard"}
 :::
 
+*Numeric: SRTF, average turnaround — same method, then watch the walkthrough.*
+
+:::viz{#pyq-2016-2-viz spec="os-sjf-srtf-pyq-2016-2" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2017-1-cs-24" tests="srtf,srtf-tie-rule" depth="standard"}
+:::
+
+*Numeric: a near-tie that must NOT preempt — revise the strict-less rule, then watch.*
+
+:::viz{#pyq-2017-viz spec="os-sjf-srtf-pyq-2017" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2025-2-cs-16" tests="srtf-procedure,srtf-tie-rule" depth="standard"}
 :::
 
+*Numeric: SRTF, average turnaround — revise the procedure, then watch the walkthrough.*
+
+:::viz{#pyq-2025-viz spec="os-sjf-srtf-pyq-2025" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2024-2-cs-27" tests="srtf,sjf,ex-srtf-running" depth="standard"}
 :::
 
+*Numeric: SRTF against non-preemptive SJF on the same jobs — revise both, then watch the two charts.*
+
+:::viz{#pyq-2024-viz spec="os-sjf-srtf-pyq-2024-2" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2015-3-cs-34" tests="compare-table,srtf-optimal" depth="standard"}
+:::
+
+*Which policy minimises average turnaround on a given set — revise the comparison table, then watch all four run.*
+
+:::viz{#pyq-2015-viz spec="os-sjf-srtf-pyq-2015" mode="animate" depth="standard"}
 :::
 
 **One process's waiting time, and an unknown burst**
@@ -1148,7 +1276,17 @@ opening the solution.
 :::pyq{id="cse-2007-cs-55" tests="srtf,trap-srtf-waiting" depth="standard"}
 :::
 
+*Numeric: one process's waiting time under SRTF (with a preemption and a near-miss) — revise the WT trap, then watch.*
+
+:::viz{#pyq-2007-viz spec="os-sjf-srtf-pyq-2007" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2019-cs-41" tests="ex-srtf-unknown,srtf-procedure" depth="standard"}
+:::
+
+*Numeric: find the unknown burst from a stated average — revise `ex-srtf-unknown`, then watch the candidates and the winner.*
+
+:::viz{#pyq-2019-viz spec="os-sjf-srtf-pyq-2019" mode="animate" depth="standard"}
 :::
 
 **Context switches, LRTF, and I/O**
@@ -1156,10 +1294,25 @@ opening the solution.
 :::pyq{id="cse-2006-cs-6" tests="cs-count,ex-srtf-cs,trap-cs-count" depth="standard"}
 :::
 
+*Numeric: count the context switches (name changes on the bars, not arrivals) — revise `cs-count`, then watch the counter.*
+
+:::viz{#pyq-2006-cs6-viz spec="os-sjf-srtf-pyq-2006-cs6" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2006-cs-64" tests="lrtf,ex-lrtf,trap-lrtf-ties" depth="standard"}
 :::
 
+*Numeric: LRTF with a lowest-id tie rule, average turnaround — revise the LRTF per-unit rule, then watch.*
+
+:::viz{#pyq-2006-cs64-viz spec="os-sjf-srtf-pyq-2006-cs64" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2006-cs-65" tests="srtf-io,ex-srtf-io-idle" depth="standard"}
+:::
+
+*Numeric: CPU idle percentage with I/O at both ends — revise the I/O section (total time includes the final I/O), then watch.*
+
+:::viz{#pyq-2006-cs65-viz spec="os-sjf-srtf-pyq-2006-cs65" mode="animate" depth="standard"}
 :::
 
 ## Common mistakes

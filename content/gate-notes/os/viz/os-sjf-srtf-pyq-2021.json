@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "GATE 2021: the minimum average waiting time is 12",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Three jobs arrive together at 0 with bursts 16, 20 and 10 (listed as a, b, c). All are present, so SJF's sorted order is optimal. Find the minimum average waiting time.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 16,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 13,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 36,
+   "cell": 56,
+   "cap": 3,
+   "items": [
+    "c:10",
+    "a:16",
+    "b:20"
+   ],
+   "label": "ready queue, shortest first",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 60
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 110,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 46,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 128,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 170,
+   "w": 420,
+   "h": 130,
+   "bars": [
+    {
+     "label": "listed a,b,c",
+     "value": 0
+    },
+    {
+     "label": "sorted c,a,b",
+     "value": 0
+    }
+   ],
+   "max": 18,
+   "label": "average waiting",
+   "narrow": {
+    "x": 12,
+    "y": 196,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "As listed (a 16, b 20, c 10), the waits are 0, 16, 36: average 52/3 ≈ 17.3. SJF sorts the queue, so watch the order change.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "listed a,b,c",
+        "value": 17.3333,
+        "tone": "danger"
+       },
+       {
+        "label": "sorted c,a,b",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "a:16",
+       "b:20",
+       "c:10"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: the shortest burst in the queue is c (10), so it goes next.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "c:10",
+       "a:16",
+       "b:20"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=0: pick c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "c runs 0–10.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "c"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "a:16",
+       "b:20"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: the shortest burst in the queue is a (16), so it goes next.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "a:16",
+       "b:20"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=10: pick a"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "a runs 10–26.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "c"
+       },
+       {
+        "from": 10,
+        "to": 26,
+        "label": "a"
+       }
+      ],
+      "cursor": 26
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "b:20"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 26: the shortest burst in the queue is b (20), so it goes next.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "b:20"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=26: pick b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "b runs 26–46.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "c"
+       },
+       {
+        "from": 10,
+        "to": 26,
+        "label": "a"
+       },
+       {
+        "from": 26,
+        "to": 46,
+        "label": "b"
+       }
+      ],
+      "cursor": 46
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Waits in sorted order: 0, 10, 26; total 36, average 36/3 = 12. The listed order a, b, c gives 0, 16, 36: average 52/3 ≈ 17.3. The minimum is 12 (GATE 2021).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "listed a,b,c",
+        "value": 17.3333,
+        "tone": "danger"
+       },
+       {
+        "label": "sorted c,a,b",
+        "value": 12,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "min avg WT = 12",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

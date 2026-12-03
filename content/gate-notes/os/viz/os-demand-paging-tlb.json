@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "title": "TLB + faults: a hit proves the page is present",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "TLB 10 ns, memory 50 ns, TLB hit ratio 0.9, fault rate 0.01 (of TLB-miss references), fault service 1000000 ns. Only the TLB-miss path consults the page table, so only it can discover a fault.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "box",
+   "x": 20,
+   "y": 120,
+   "w": 150,
+   "h": 40,
+   "label": "reference",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 150
+   }
+  },
+  {
+   "id": "hit",
+   "type": "box",
+   "x": 220,
+   "y": 50,
+   "w": 150,
+   "h": 40,
+   "label": "TLB hit (0.9)",
+   "tone": "success",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 80
+   }
+  },
+  {
+   "id": "miss",
+   "type": "box",
+   "x": 220,
+   "y": 190,
+   "w": 150,
+   "h": 40,
+   "label": "TLB miss (0.1)",
+   "tone": "danger",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 220
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "root",
+   "to": "hit"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "root",
+   "to": "miss"
+  },
+  {
+   "id": "ok",
+   "type": "box",
+   "x": 420,
+   "y": 50,
+   "w": 150,
+   "h": 40,
+   "label": "no fault",
+   "tone": "success",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 300
+   }
+  },
+  {
+   "id": "pf",
+   "type": "box",
+   "x": 420,
+   "y": 190,
+   "w": 150,
+   "h": 40,
+   "label": "fault (0.01)",
+   "tone": "danger",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "y": 380
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "miss",
+   "to": "ok",
+   "label": "p=0.99"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "miss",
+   "to": "pf",
+   "label": "p=0.01"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 460,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Setup: TLB lookup 10 ns, memory access 50 ns, TLB hit ratio 0.9; of the references that MISS the TLB, a fraction p = 0.01 fault. Fault service 1000000 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "tlb 10 ns, mem 50 ns, h=0.9, p=0.01, fault 1000000 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB hit (probability 0.9): the translation is cached, and a cached translation is always a page that IS in memory — no page table read, no fault possible. Cost: 10 + 50 = 60 ns.",
+   "patches": [
+    {
+     "id": "hit",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit: 60 ns, cannot fault"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB miss (probability 0.1): the MMU reads the PTE from memory (50 ns) — this is where the valid bit is checked. Cost so far 110 ns, plus the word access.",
+   "patches": [
+    {
+     "id": "miss",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss: 110 ns + word; valid bit checked here"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On the miss path, with probability 1-p = 0.99 the page is present: normal completion. With probability p = 0.01 it faults: add the fault service 1000000 ns.",
+   "patches": [
+    {
+     "id": "ok",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "pf",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss path: 0.99 no fault, 0.01 fault (+1000000 ns)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The miss path splits again: the PTE is read (50 ns) — the valid bit is checked HERE — then the word is accessed (50 ns). Miss without fault: 110 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "miss, no fault: 10+50+50 = 110 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 0.9 x 60 + 0.1 x 110 + (1-0.9) x 0.01 x 1000000 = 54 + 11 + 1000 = 1065 ns. The fault term dominates: 0.01 of the 0.1 misses still add 1000 ns on average.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 1065 ns; fault term = 1000 ns of it",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Key rule: a TLB HIT can never page-fault — the TLB only holds translations of pages that were in memory when cached. So the fault probability p applies only to the TLB-MISS path: multiply by (1-h), not by 1. Forgetting the (1-h) is the standard wrong answer.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "faults only on the miss path: multiply p by (1-h)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: EMAT = h(t_tlb+t_m) + (1-h)(t_tlb+2 t_m) + (1-h) p t_f = 1065 ns here. With multilevel tables the miss path pays one memory access per level; with dirty victims the fault path pays an extra write-back for the dirty fraction.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 1065 ns — hit path + miss path + (1-h) p t_f",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

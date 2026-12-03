@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "title": "From one flat list to two levels",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "The simplest directory is a single list of all files. It breaks the moment two users pick the same file name. The fix: a master directory of users, each with its own list.",
+ "elements": [
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 56,
+   "text": "single-level directory: every file of every user in ONE list",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "s",
+   "type": "table",
+   "x": 20,
+   "y": 76,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "name"
+    ],
+    [
+     "notes"
+    ],
+    [
+     "photo"
+    ],
+    [
+     "notes"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "two-level: a master directory of users, one list per user",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 240,
+    "size": 11
+   }
+  },
+  {
+   "id": "mfd",
+   "type": "table",
+   "x": 20,
+   "y": 270,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "user"
+    ],
+    [
+     "u1"
+    ],
+    [
+     "u2"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 260,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "u1",
+   "type": "table",
+   "x": 190.0,
+   "y": 270,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "u1 files"
+    ],
+    [
+     "notes"
+    ],
+    [
+     "photo"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 98.0,
+    "y": 260,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "u2",
+   "type": "table",
+   "x": 360.0,
+   "y": 270,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "u2 files"
+    ],
+    [
+     "notes"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 186.0,
+    "y": 260,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 470,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 440,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SINGLE-LEVEL directory: one list for the whole system. Lookup is a scan of that list; creation must check the name is unique across ALL users.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "rows": [
+       [
+        "name"
+       ],
+       [
+        "notes"
+       ],
+       [
+        "photo"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one list for everyone: simple, but names are global"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The clash: user A and user B both want a file called 'notes'. In a single list the second 'notes' is a duplicate — the system must reject it (red). Real users hate that.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "rows": [
+       [
+        "name"
+       ],
+       [
+        "notes"
+       ],
+       [
+        "photo"
+       ],
+       [
+        "notes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "duplicate 'notes' — rejected",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TWO-LEVEL directory: a master file directory (MFD) holds one entry per user; each user has its own user file directory (UFD). Names only need to be unique INSIDE one UFD.",
+   "patches": [
+    {
+     "id": "mfd",
+     "set": {
+      "rows": [
+       [
+        "user"
+       ],
+       [
+        "u1"
+       ],
+       [
+        "u2"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MFD: u1, u2 — one entry per user"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "u1's UFD contains notes and photo. The path to a file is now user + name: /u1/notes.",
+   "patches": [
+    {
+     "id": "u1",
+     "set": {
+      "rows": [
+       [
+        "u1 files"
+       ],
+       [
+        "notes"
+       ],
+       [
+        "photo"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/u1/notes and /u1/photo"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "u2's UFD can ALSO contain a file called notes — /u2/notes — because uniqueness is only checked within u2's list. The clash is gone (green).",
+   "patches": [
+    {
+     "id": "u2",
+     "set": {
+      "rows": [
+       [
+        "u2 files"
+       ],
+       [
+        "notes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/u2/notes coexists with /u1/notes",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cost of two levels: every lookup starts at the MFD, so a path is longer and the MFD must be searched first. Benefit: per-user namespaces and per-user quotas. This is the scheme of early personal computers.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "lookup: MFD first, then the UFD — longer paths, private names"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: single-level = one global list (name clashes); two-level = MFD of users + one UFD each (names unique per user, paths like /u1/notes). Tree-structured directories generalise this to many levels.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "single-level: clashes | two-level: /user/name",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

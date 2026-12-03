@@ -1,0 +1,930 @@
+{
+ "version": 1,
+ "title": "GATE 2006: LRTF, average turnaround 13",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "P0, P1, P2 arrive at 0 with bursts 2, 4 and 8. LRTF re-decides every unit, ties to the lowest id. The average turnaround comes out 13 (option A).",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "cursor": 0,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 185.0,
+   "y": 140,
+   "cellW": 90,
+   "cellH": 28,
+   "rows": [
+    [
+     "",
+     "left",
+     "done"
+    ],
+    [
+     "P0",
+     "2",
+     ""
+    ],
+    [
+     "P1",
+     "4",
+     ""
+    ],
+    [
+     "P2",
+     "8",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 65.0,
+    "cellW": 70
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: Most left: P2 with 8. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "2",
+        ""
+       ],
+       [
+        "P1",
+        "4",
+        ""
+       ],
+       [
+        "P2",
+        "4",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: Tie at 4 between P1, P2: the lower id, P1, runs. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "2",
+        ""
+       ],
+       [
+        "P1",
+        "3",
+        ""
+       ],
+       [
+        "P2",
+        "4",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: Most left: P2 with 4. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "2",
+        ""
+       ],
+       [
+        "P1",
+        "3",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: Tie at 3 between P1, P2: the lower id, P1, runs. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "2",
+        ""
+       ],
+       [
+        "P1",
+        "2",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: Most left: P2 with 3. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "2",
+        ""
+       ],
+       [
+        "P1",
+        "2",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: Tie at 2 between P0, P1, P2: the lower id, P0, runs. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "1",
+        ""
+       ],
+       [
+        "P1",
+        "2",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: Tie at 2 between P1, P2: the lower id, P1, runs. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "1",
+        ""
+       ],
+       [
+        "P1",
+        "1",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: Most left: P2 with 2. It runs one unit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "1",
+        ""
+       ],
+       [
+        "P1",
+        "1",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: Tie at 1 between P0, P1, P2: the lower id, P0, runs. It runs one unit. P0 finishes at 12.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P0"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "0",
+        "12"
+       ],
+       [
+        "P1",
+        "1",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: Tie at 1 between P1, P2: the lower id, P1, runs. It runs one unit. P1 finishes at 13.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P0"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P1"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "0",
+        "12"
+       ],
+       [
+        "P1",
+        "0",
+        "13"
+       ],
+       [
+        "P2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: Most left: P2 with 1. It runs one unit. P2 finishes at 14.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P0"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "P0"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "P1"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "P2"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "left",
+        "done"
+       ],
+       [
+        "P0",
+        "0",
+        "12"
+       ],
+       [
+        "P1",
+        "0",
+        "13"
+       ],
+       [
+        "P2",
+        "0",
+        "14"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Completions P0 12, P1 13, P2 14. All arrived at 0, so turnaround = completion, average 13. LRTF drags every job to the very end: all finish within one unit of each other.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

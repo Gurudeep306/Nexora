@@ -1,0 +1,349 @@
+{
+ "version": 1,
+ "title": "Tree-structured directories: walking a path",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "In a tree-structured directory the root / has subdirectories, each with its own. Resolving /home/user/notes.txt means walking the tree from the root, one component at a time.",
+ "elements": [
+  {
+   "id": "path",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "/home/user/notes.txt",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "root",
+   "type": "node",
+   "cx": 200.0,
+   "cy": 70,
+   "r": 26,
+   "label": "/",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 80.0
+   }
+  },
+  {
+   "id": "home",
+   "type": "node",
+   "cx": 200.0,
+   "cy": 140,
+   "r": 24,
+   "label": "home",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 80.0
+   }
+  },
+  {
+   "id": "user",
+   "type": "node",
+   "cx": 200.0,
+   "cy": 210,
+   "r": 24,
+   "label": "user",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 80.0
+   }
+  },
+  {
+   "id": "notes",
+   "type": "node",
+   "cx": 200.0,
+   "cy": 280,
+   "r": 26,
+   "label": "notes.txt",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 80.0
+   }
+  },
+  {
+   "id": "etc",
+   "type": "node",
+   "cx": 440.0,
+   "cy": 140,
+   "r": 24,
+   "label": "etc",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 260.0
+   }
+  },
+  {
+   "id": "passwd",
+   "type": "node",
+   "cx": 440.0,
+   "cy": 210,
+   "r": 26,
+   "label": "passwd",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 260.0
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "root",
+   "to": "home",
+   "head": "end"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "home",
+   "to": "user",
+   "head": "end"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "user",
+   "to": "notes",
+   "head": "end"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "root",
+   "to": "etc",
+   "head": "end"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "etc",
+   "to": "passwd",
+   "head": "end"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 350,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 340,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The path /home/user/notes.txt is ABSOLUTE: it starts at the root. Split it into components: home, user, notes.txt. The resolver starts at the root directory.",
+   "patches": [
+    {
+     "id": "path",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "start at /, components: home, user, notes.txt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Component 1: 'home' — search the root's entries, find the directory 'home'. Each component is one directory search.",
+   "patches": [
+    {
+     "id": "home",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root contains 'home': descend"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Component 2: 'user' — search home's entries, find 'user'.",
+   "patches": [
+    {
+     "id": "user",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "home contains 'user': descend"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Component 3: 'notes.txt' — search user's entries, find the file. The path resolved in 3 component lookups; the file's inode is reached and the file can be opened.",
+   "patches": [
+    {
+     "id": "notes",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "user contains 'notes.txt': resolved, 3 lookups",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A different path, /etc/passwd, walks a different branch (root -> etc -> passwd). The tree shares the root but branches immediately — that is what makes it a tree and not a list.",
+   "patches": [
+    {
+     "id": "etc",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "passwd",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/etc/passwd uses the other branch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Failure: /home/x/… — 'x' is not in home's entries, so resolution STOPS there and open() returns 'no such file'. A path is only as good as every component on it.",
+   "patches": [
+    {
+     "id": "home",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/home/x: component missing -> error",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Relative paths skip the root: from current directory /home/user, the path notes.txt resolves in one lookup. '..' goes up one level. Absolute paths start at /, relative at the current directory.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "absolute: from / | relative: from cwd, '..' = up"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: a tree directory resolves a path by one directory search per component, from the root (absolute) or the current directory (relative). Cost of a lookup = path length; the tree keeps names local to each directory.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "lookup cost = number of components on the path",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

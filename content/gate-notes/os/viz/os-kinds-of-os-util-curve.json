@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "How utilisation grows with the number of jobs in memory",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Model: each of the n processes spends a fraction p of its time waiting for I/O, independently. The CPU is idle only when ALL n are waiting: probability p^n. So utilisation U(n) = 1 − p^n.",
+ "elements": [
+  {
+   "id": "c1",
+   "type": "chart",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "n=1",
+     "value": 0
+    },
+    {
+     "label": "n=2",
+     "value": 0
+    },
+    {
+     "label": "n=3",
+     "value": 0
+    },
+    {
+     "label": "n=4",
+     "value": 0
+    },
+    {
+     "label": "n=5",
+     "value": 0
+    },
+    {
+     "label": "n=6",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": " %",
+   "label": "CPU utilisation, each job I/O-bound 50 % of the time",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "c2",
+   "type": "chart",
+   "x": 20,
+   "y": 220,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "n=1",
+     "value": 0
+    },
+    {
+     "label": "n=2",
+     "value": 0
+    },
+    {
+     "label": "n=3",
+     "value": 0
+    },
+    {
+     "label": "n=4",
+     "value": 0
+    },
+    {
+     "label": "n=5",
+     "value": 0
+    },
+    {
+     "label": "n=6",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": " %",
+   "label": "each job I/O-bound 80 % of the time",
+   "narrow": {
+    "x": 14,
+    "y": 226,
+    "w": 312
+   }
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 320.0,
+   "y": 368,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 372,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The model: each of the n processes in memory spends a fraction p of its time blocked on I/O, independently of the others. The CPU can only be idle when every one of them is blocked at the same moment.",
+   "patches": []
+  },
+  {
+   "caption": "Start with one process that is I/O-bound half the time (p = 0.5). The CPU is idle exactly when that process waits for I/O: 50 % of the time. Utilisation 50 %.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 0
+       },
+       {
+        "label": "n=3",
+        "value": 0
+       },
+       {
+        "label": "n=4",
+        "value": 0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 2: the CPU is idle only if all 2 processes happen to be in I/O at once — probability p^n = 1/4. Utilisation 1 − p^n = 75.0 %. With p = 0.8 the idle probability is 16/25, so utilisation is only 36.0 %: I/O-bound-heavy loads need many more jobs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 75.0
+       },
+       {
+        "label": "n=3",
+        "value": 0
+       },
+       {
+        "label": "n=4",
+        "value": 0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 20.0
+       },
+       {
+        "label": "n=2",
+        "value": 36.0
+       },
+       {
+        "label": "n=3",
+        "value": 0
+       },
+       {
+        "label": "n=4",
+        "value": 0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 3: the CPU is idle only if all 3 processes happen to be in I/O at once — probability p^n = 1/8. Utilisation 1 − p^n = 87.5 %. With p = 0.8 the idle probability is 64/125, so utilisation is only 48.8 %: I/O-bound-heavy loads need many more jobs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 75.0
+       },
+       {
+        "label": "n=3",
+        "value": 87.5
+       },
+       {
+        "label": "n=4",
+        "value": 0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 20.0
+       },
+       {
+        "label": "n=2",
+        "value": 36.0
+       },
+       {
+        "label": "n=3",
+        "value": 48.8
+       },
+       {
+        "label": "n=4",
+        "value": 0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 4: the CPU is idle only if all 4 processes happen to be in I/O at once — probability p^n = 1/16. Utilisation 1 − p^n = 93.8 %. With p = 0.8 the idle probability is 256/625, so utilisation is only 59.0 %: I/O-bound-heavy loads need many more jobs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 75.0
+       },
+       {
+        "label": "n=3",
+        "value": 87.5
+       },
+       {
+        "label": "n=4",
+        "value": 93.8
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 20.0
+       },
+       {
+        "label": "n=2",
+        "value": 36.0
+       },
+       {
+        "label": "n=3",
+        "value": 48.8
+       },
+       {
+        "label": "n=4",
+        "value": 59.0
+       },
+       {
+        "label": "n=5",
+        "value": 0
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 5: the CPU is idle only if all 5 processes happen to be in I/O at once — probability p^n = 1/32. Utilisation 1 − p^n = 96.9 %. With p = 0.8 the idle probability is 1024/3125, so utilisation is only 67.2 %: I/O-bound-heavy loads need many more jobs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 75.0
+       },
+       {
+        "label": "n=3",
+        "value": 87.5
+       },
+       {
+        "label": "n=4",
+        "value": 93.8
+       },
+       {
+        "label": "n=5",
+        "value": 96.9
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 20.0
+       },
+       {
+        "label": "n=2",
+        "value": 36.0
+       },
+       {
+        "label": "n=3",
+        "value": 48.8
+       },
+       {
+        "label": "n=4",
+        "value": 59.0
+       },
+       {
+        "label": "n=5",
+        "value": 67.2
+       },
+       {
+        "label": "n=6",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 6: the CPU is idle only if all 6 processes happen to be in I/O at once — probability p^n = 1/64. Utilisation 1 − p^n = 98.4 %. With p = 0.8 the idle probability is 4096/15625, so utilisation is only 73.8 %: I/O-bound-heavy loads need many more jobs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 50.0
+       },
+       {
+        "label": "n=2",
+        "value": 75.0
+       },
+       {
+        "label": "n=3",
+        "value": 87.5
+       },
+       {
+        "label": "n=4",
+        "value": 93.8
+       },
+       {
+        "label": "n=5",
+        "value": 96.9
+       },
+       {
+        "label": "n=6",
+        "value": 98.4
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 20.0
+       },
+       {
+        "label": "n=2",
+        "value": 36.0
+       },
+       {
+        "label": "n=3",
+        "value": 48.8
+       },
+       {
+        "label": "n=4",
+        "value": 59.0
+       },
+       {
+        "label": "n=5",
+        "value": 67.2
+       },
+       {
+        "label": "n=6",
+        "value": 73.8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The curve saturates: p = 0.5 gives 50, 75, 87.5, 93.8, 96.9, 98.4 % for n = 1…6 — each extra job buys less. This is why multiprogramming works and also why its gains flatten: U(n) = 1 − p^n.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "U(n) = 1 − p^n"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "title": "Fixed partitions: every partition wastes its leftover",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Memory of 1000 KB is divided once into four fixed partitions of 100, 200, 300 and 400 KB. Jobs P1 (90 KB), P2 (150 KB) and P3 (250 KB) go to the first partition big enough (first fit). A partition is never split.",
+ "elements": [
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 16,
+   "y": 64,
+   "text": "part 100K",
+   "anchor": "start",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 80,
+   "y": 46,
+   "w": 544,
+   "h": 30,
+   "t0": 0,
+   "t1": 100,
+   "bars": [
+    {
+     "from": 0,
+     "to": 100,
+     "label": "free",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "size": 11,
+   "narrow": {
+    "w": 244
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 16,
+   "y": 116,
+   "text": "part 200K",
+   "anchor": "start",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 80,
+   "y": 98,
+   "w": 544,
+   "h": 30,
+   "t0": 0,
+   "t1": 200,
+   "bars": [
+    {
+     "from": 0,
+     "to": 200,
+     "label": "free",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "size": 11,
+   "narrow": {
+    "w": 244
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 16,
+   "y": 168,
+   "text": "part 300K",
+   "anchor": "start",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 80,
+   "y": 150,
+   "w": 544,
+   "h": 30,
+   "t0": 0,
+   "t1": 300,
+   "bars": [
+    {
+     "from": 0,
+     "to": 300,
+     "label": "free",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "size": 11,
+   "narrow": {
+    "w": 244
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 16,
+   "y": 220,
+   "text": "part 400K",
+   "anchor": "start",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "g3",
+   "type": "gantt",
+   "x": 80,
+   "y": 202,
+   "w": 544,
+   "h": 30,
+   "t0": 0,
+   "t1": 400,
+   "bars": [
+    {
+     "from": 0,
+     "to": 400,
+     "label": "free",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "size": 11,
+   "narrow": {
+    "w": 244
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 126,
+   "y": 268,
+   "w": 388,
+   "h": 100,
+   "bars": [
+    {
+     "label": "P1",
+     "value": 0
+    },
+    {
+     "label": "P2",
+     "value": 0
+    },
+    {
+     "label": "P3",
+     "value": 0
+    }
+   ],
+   "max": 60,
+   "unit": "K",
+   "label": "internal fragmentation (KB)",
+   "narrow": {
+    "x": 26,
+    "w": 288
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 386,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 412,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 needs 90 KB. Scanning the partitions in order, the first one big enough is the 100 KB partition — fixed partitions are never split, so the choice is forced.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "100K: first fit",
+        "tone": "accent",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 takes the 100 KB partition. The 10 KB left inside it is wasted — internal fragmentation: allocated memory that no process can ever use, because the partition cannot be split or shared.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 90,
+        "label": "P1 90",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 90,
+        "to": 100,
+        "label": "waste 10",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 10,
+        "tone": "warning"
+       },
+       {
+        "label": "P2",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "P3",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 needs 150 KB. The 100 KB partition is taken, so the scan moves on and the 200 KB partition is the first that fits; 50 KB inside it is wasted.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "200K: first fit",
+        "tone": "accent",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 is placed in the 200 KB partition with 50 KB internal fragmentation. Running total: 10 + 50 = 60 KB wasted inside partitions.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 150,
+        "label": "P2 150",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "waste 50",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 10,
+        "tone": "warning"
+       },
+       {
+        "label": "P2",
+        "value": 50,
+        "tone": "warning"
+       },
+       {
+        "label": "P3",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 needs 250 KB and takes the 300 KB partition, wasting another 50 KB. Total internal fragmentation is 10 + 50 + 50 = 110 KB of the 1000 KB, about 11% — memory inside partitions that nobody can use.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 250,
+        "label": "P3 250",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "waste 50",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 10,
+        "tone": "warning"
+       },
+       {
+        "label": "P2",
+        "value": 50,
+        "tone": "warning"
+       },
+       {
+        "label": "P3",
+        "value": 50,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "internal fragmentation = 110 KB of 1000 KB (11 %)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A job larger than every partition — say 450 KB — can never be loaded, even though the 400 KB partition sits completely empty: free space inside a fixed partition is unusable by others. The degree of multiprogramming is capped at the number of partitions (here 4).",
+   "patches": [
+    {
+     "id": "g3",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 400,
+        "label": "450K job: no fit",
+        "tone": "danger",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "job > largest partition: denied"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Internal fragmentation cannot be recovered by compaction (the waste is inside allocated partitions); the only cures are smaller partitions or variable partitions, where leftovers become usable holes instead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "internal waste; MVT leftovers are holes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: partitions 100/200/300/400 KB took P1 90, P2 150, P3 250 first-fit; internal fragmentation 10 + 50 + 50 = 110 KB (11% of 1000 KB), and any job bigger than 400 KB is denied outright.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "total internal fragmentation = 110 KB of 1000 KB",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

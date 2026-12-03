@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2008: ln, rm, append — what does cat beta print?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "IT 2008 Q14: cat alpha prints Mathematics; then 'ln alpha beta', 'rm alpha', append 'Information Technology' to beta, and 'cat beta'. What is the output?",
+ "elements": [
+  {
+   "id": "alpha",
+   "type": "node",
+   "cx": 180.0,
+   "cy": 90,
+   "r": 30,
+   "label": "alpha",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 65.0
+   }
+  },
+  {
+   "id": "beta",
+   "type": "node",
+   "cx": 460.0,
+   "cy": 90,
+   "r": 30,
+   "label": "beta",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 275.0
+   }
+  },
+  {
+   "id": "ino",
+   "type": "box",
+   "x": 240.0,
+   "y": 160,
+   "w": 160,
+   "h": 44,
+   "label": "inode: links=1",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 90.0,
+    "y": 170,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "alpha",
+   "to": "ino",
+   "head": "end"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "beta",
+   "to": "ino",
+   "head": "end",
+   "label": "hard link"
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 270,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 310,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "alpha exists with content 'Mathematics'; its directory entry points to inode I with link count 1.",
+   "patches": [
+    {
+     "id": "alpha",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ino",
+     "set": {
+      "label": "inode: links=1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "alpha -> inode, links=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ln alpha beta: a HARD link — a second directory entry 'beta' pointing at the SAME inode. Link count 1 -> 2. No data copied.",
+   "patches": [
+    {
+     "id": "beta",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "ino",
+     "set": {
+      "label": "inode: links=2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "beta -> same inode: links=2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "rm alpha: removes the NAME alpha; the link count drops 2 -> 1. The inode and its data SURVIVE because beta still points to it. This is the whole point of hard links.",
+   "patches": [
+    {
+     "id": "alpha",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "ino",
+     "set": {
+      "label": "inode: links=1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rm alpha: links 2->1, data alive via beta",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "cat >> beta appends 'Information Technology' to the file — through beta, i.e. into the shared inode. The file now holds both lines.",
+   "patches": [
+    {
+     "id": "ino",
+     "set": {
+      "label": "inode: 2 lines"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "append via beta writes the shared inode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "cat beta prints the whole file: 'Mathematics' then 'Information Technology'. The word SAME from the here-document is the shell delimiter, not file content. IT 2008 answer: B.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "Mathematics\\nInformation Technology"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer B: Mathematics / Information Technology",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

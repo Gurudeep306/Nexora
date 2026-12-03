@@ -1,0 +1,679 @@
+{
+ "version": 1,
+ "title": "PYQ 2026 walkthrough: after best fit, 3 holes are smaller than 8 KB",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "GATE 2026: eight holes 20, 4, 25, 18, 7, 9, 15, 12 KB; best fit places P1 16 KB then P2 9 KB. How many holes end up smaller than 8 KB? Answer: 3 (the 4, 7 and 2 KB holes).",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 16,
+   "y": 54,
+   "w": 608,
+   "h": 100,
+   "max": 30,
+   "unit": "K",
+   "bars": [
+    {
+     "label": "20",
+     "value": 20,
+     "tone": "muted"
+    },
+    {
+     "label": "4",
+     "value": 4,
+     "tone": "muted"
+    },
+    {
+     "label": "25",
+     "value": 25,
+     "tone": "muted"
+    },
+    {
+     "label": "18",
+     "value": 18,
+     "tone": "muted"
+    },
+    {
+     "label": "7",
+     "value": 7,
+     "tone": "muted"
+    },
+    {
+     "label": "9",
+     "value": 9,
+     "tone": "muted"
+    },
+    {
+     "label": "15",
+     "value": 15,
+     "tone": "muted"
+    },
+    {
+     "label": "12",
+     "value": 12,
+     "tone": "muted"
+    }
+   ],
+   "label": "the 8 holes (KB) before any allocation",
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 184,
+   "cellW": 76,
+   "cellH": 20,
+   "rows": [
+    [
+     "hole",
+     "size",
+     "after"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 66
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 382,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 408,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2026: eight holes of 20, 4, 25, 18, 7, 9, 15 and 12 KB (1 KB = 1024 B), no two adjacent. Processes P1 (16 KB) and P2 (9 KB) arrive in that order and use best fit. The question: after both, how many holes are smaller than 8 KB?",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "hole",
+        "size",
+        "after"
+       ],
+       [
+        "h1",
+        "20K",
+        "-"
+       ],
+       [
+        "h2",
+        "4K",
+        "-"
+       ],
+       [
+        "h3",
+        "25K",
+        "-"
+       ],
+       [
+        "h4",
+        "18K",
+        "-"
+       ],
+       [
+        "h5",
+        "7K",
+        "-"
+       ],
+       [
+        "h6",
+        "9K",
+        "-"
+       ],
+       [
+        "h7",
+        "15K",
+        "-"
+       ],
+       [
+        "h8",
+        "12K",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "holes: [20, 4, 25, 18, 7, 9, 15, 12]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Best fit scans ALL holes for each request and picks the smallest one that fits — so the 18 KB hole is the target for P1 even though the 20, 25 and 15 KB holes also fit.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "info"
+       },
+       {
+        "label": "18",
+        "value": 18,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "muted"
+       },
+       {
+        "label": "9",
+        "value": 9,
+        "tone": "muted"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fitting holes for P1 (>= 16 KB): 20, 25, 18"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 (16 KB) arrives. Holes >= 16: [18, 20, 25]. Best fit takes the smallest of them: the 18 KB hole.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "muted"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "muted"
+       },
+       {
+        "label": "18",
+        "value": 18,
+        "tone": "accent"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "muted"
+       },
+       {
+        "label": "9",
+        "value": 9,
+        "tone": "muted"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 takes 16 KB of the 18 KB hole, leaving a 2 KB sliver (18 - 16 = 2). The hole chart shrinks: 18 becomes 2.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "muted"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "muted"
+       },
+       {
+        "label": "2",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "muted"
+       },
+       {
+        "label": "9",
+        "value": 9,
+        "tone": "muted"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "hole",
+        "size",
+        "after"
+       ],
+       [
+        "h1",
+        "20K",
+        "-"
+       ],
+       [
+        "h2",
+        "4K",
+        "-"
+       ],
+       [
+        "h3",
+        "25K",
+        "-"
+       ],
+       [
+        "h4",
+        "18K",
+        "2K"
+       ],
+       [
+        "h5",
+        "7K",
+        "-"
+       ],
+       [
+        "h6",
+        "9K",
+        "-"
+       ],
+       [
+        "h7",
+        "15K",
+        "-"
+       ],
+       [
+        "h8",
+        "12K",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 16 -> 18K hole, leftover 2K"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 (9 KB) arrives. Holes >= 9 now: [9, 12, 15, 20, 25]. Best fit takes the smallest: the 9 KB hole — an exact fit, zero leftover.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "muted"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "muted"
+       },
+       {
+        "label": "2",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "muted"
+       },
+       {
+        "label": "9",
+        "value": 9,
+        "tone": "accent"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 exactly fills the 9 KB hole; it disappears from the hole list. Remaining holes: 20, 4, 25, 2, 7, 15, 12 KB.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "muted"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "muted"
+       },
+       {
+        "label": "2",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "muted"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "hole",
+        "size",
+        "after"
+       ],
+       [
+        "h1",
+        "20K",
+        "-"
+       ],
+       [
+        "h2",
+        "4K",
+        "-"
+       ],
+       [
+        "h3",
+        "25K",
+        "-"
+       ],
+       [
+        "h4",
+        "18K",
+        "2K"
+       ],
+       [
+        "h5",
+        "7K",
+        "-"
+       ],
+       [
+        "h6",
+        "9K",
+        "gone"
+       ],
+       [
+        "h7",
+        "15K",
+        "-"
+       ],
+       [
+        "h8",
+        "12K",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 9 -> 9K hole exactly; it is gone"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count the holes strictly smaller than 8 KB: [2, 4, 7] — that is 3 holes. (A hole of exactly 8 would NOT count: 'less than 8' is strict.)",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "20",
+        "value": 20,
+        "tone": "muted"
+       },
+       {
+        "label": "4",
+        "value": 4,
+        "tone": "danger"
+       },
+       {
+        "label": "25",
+        "value": 25,
+        "tone": "muted"
+       },
+       {
+        "label": "2",
+        "value": 2,
+        "tone": "danger"
+       },
+       {
+        "label": "7",
+        "value": 7,
+        "tone": "danger"
+       },
+       {
+        "label": "15",
+        "value": 15,
+        "tone": "muted"
+       },
+       {
+        "label": "12",
+        "value": 12,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 3 holes are smaller than 8 KB (the 4, 7 and 2 KB ones) — GATE 2026's answer is 3. Best fit's exact fit removed the 9 KB hole entirely, and its sliver from P1 (2 KB) added one more small hole.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "hole",
+        "size",
+        "after"
+       ],
+       [
+        "h1",
+        "20K",
+        "-"
+       ],
+       [
+        "h2",
+        "4K",
+        "4<8"
+       ],
+       [
+        "h3",
+        "25K",
+        "-"
+       ],
+       [
+        "h4",
+        "18K",
+        "2<8"
+       ],
+       [
+        "h5",
+        "7K",
+        "7<8"
+       ],
+       [
+        "h6",
+        "9K",
+        "gone"
+       ],
+       [
+        "h7",
+        "15K",
+        "-"
+       ],
+       [
+        "h8",
+        "12K",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "holes < 8 KB: [2, 4, 7] -> answer 3",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "title": "PYQ 2020 walkthrough: best fit's leftover is never larger than first fit's",
+ "width": 640,
+ "height": 392,
+ "narrow": {
+  "width": 340,
+  "height": 392,
+  "below": 560
+ },
+ "intro": "GATE 2020: holes of 400 and 300 KB, request 250 KB. First fit takes the 400 KB hole (leftover 150); best fit takes the 300 KB hole (leftover 50). The statement proved: best fit's leftover <= first fit's.",
+ "elements": [
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 16,
+   "y": 56,
+   "w": 608,
+   "h": 34,
+   "t0": 0,
+   "t1": 400,
+   "bars": [
+    {
+     "from": 0,
+     "to": 400,
+     "label": "hole 400",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "label": "first fit: scans in address order",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 16,
+   "y": 142,
+   "w": 608,
+   "h": 34,
+   "t0": 0,
+   "t1": 300,
+   "bars": [
+    {
+     "from": 0,
+     "to": 300,
+     "label": "hole 300",
+     "tone": "muted",
+     "fill": "none"
+    }
+   ],
+   "label": "best fit: smallest hole that fits",
+   "size": 12,
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 16,
+   "y": 216,
+   "w": 608,
+   "h": 104,
+   "max": 200,
+   "unit": "K",
+   "bars": [
+    {
+     "label": "first leftover",
+     "value": 0
+    },
+    {
+     "label": "best leftover",
+     "value": 0
+    }
+   ],
+   "label": "leftover after the 250 KB request (KB)",
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 356,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 366,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2020's heap: two holes, 400 KB and 300 KB, in address order. A request of 250 KB arrives. Both holes fit; the strategies differ only in WHICH one they take.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "holes: 400 KB and 300 KB; request 250 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First fit scans in address order and stops at the FIRST hole >= 250: the 400 KB hole. It does not look further — speed is its point.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 400,
+        "label": "400K: first >= 250",
+        "tone": "accent",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "first fit takes the 400 KB hole (first in address order)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First fit allocates 250 KB at the front of the 400 KB hole, leaving 150 KB behind as a new hole.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 250,
+        "label": "R 250",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 250,
+        "to": 400,
+        "label": "left 150",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "first fit leftover = 400 - 250 = 150 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Best fit scans ALL holes and takes the smallest one that fits: the 300 KB hole, because 300 < 400. Its leftover is as small as possible by construction.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 300,
+        "label": "300K: smallest fit",
+        "tone": "accent",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "best fit takes the 300 KB hole (smallest fitting)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Best fit allocates 250 KB in the 300 KB hole, leaving 50 KB. Compare: first fit left 150 KB, best fit left 50 KB — the chart shows both leftovers.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 250,
+        "label": "R 250",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "left 50",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "first leftover",
+        "value": 150,
+        "tone": "info"
+       },
+       {
+        "label": "best leftover",
+        "value": 50,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why best fit's leftover can NEVER exceed first fit's: best fit chooses the minimum over all fitting holes, first fit one particular fitting hole, and the minimum is <= any element of the set. leftover_best = h_min - r <= h_first - r. That is GATE 2020's statement (option C).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "leftover_best = h_min - r <= h_first - r: 50 <= 150"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But remember GATE 1994's trap: a smaller leftover NOW can mean failure LATER, because best fit shatters big holes into slivers. 'Best' refers to this request's leftover only.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "best fit minimises THIS leftover, not future",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "failures"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: holes 400 and 300 KB, request 250 KB. First fit -> 400 KB hole, leftover 150 KB. Best fit -> 300 KB hole, leftover 50 KB. Best fit's leftover is never larger than first fit's.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "leftovers: first 150 KB, best 50 KB",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

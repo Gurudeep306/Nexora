@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": "Who may do what: the permission bits",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 340,
+  "height": 270,
+  "below": 560
+ },
+ "intro": "Three classes — owner, group, others — each with read/write/execute bits. report.pdf has mode 644: the owner may read and write, everyone else only read. Watch the bits and the access checks.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "protection bits of report.pdf",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "mode",
+   "type": "text",
+   "x": 320.0,
+   "y": 70,
+   "text": "mode 644 = rw-r--r--",
+   "size": 13,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 40,
+   "y": 100,
+   "cellW": 112,
+   "cellH": 26,
+   "rows": [
+    [
+     "class",
+     "r",
+     "w",
+     "x",
+     "mode"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 244,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Mode 644 in binary: owner rw- (110 = 6), group r-- (100 = 4), others r-- (100 = 4). Each class's three bits are one octal digit: 644.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "class",
+        "r",
+        "w",
+        "x",
+        "mode"
+       ],
+       [
+        "owner",
+        "1",
+        "1",
+        "0",
+        "rw-"
+       ],
+       [
+        "group",
+        "1",
+        "0",
+        "0",
+        "r--"
+       ],
+       [
+        "other",
+        "1",
+        "0",
+        "0",
+        "r--"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "110 100 100 = 6 4 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Access check, rule: the kernel picks ONE class — the owner if the caller owns the file, else the group if the caller is in it, else others — and checks only that row's bits.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "one class applies: owner > group > others"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Owner wants to WRITE: owner row has w=1 -> ALLOWED (green). The other rows are not even consulted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "owner write: allowed",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A group member wants to WRITE: group row has w=0 -> DENIED (red). She can read (r=1) but not modify — the owner keeps control of the file.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "group write: denied (w=0)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Others want to EXECUTE: x=0 -> DENIED. Others can read the file (r=1) — it is world-readable but not executable or writable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "others execute: denied (x=0)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "chmod 755 changes the bits to rwxr-xr-x: now everyone may read and traverse/execute, only the owner may write. chmod changes the FCB's permission field; it needs the owner (or root).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "class",
+        "r",
+        "w",
+        "x",
+        "755"
+       ],
+       [
+        "owner",
+        "1",
+        "1",
+        "1",
+        "rwx"
+       ],
+       [
+        "group",
+        "1",
+        "0",
+        "1",
+        "r-x"
+       ],
+       [
+        "other",
+        "1",
+        "0",
+        "1",
+        "r-x"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mode",
+     "set": {
+      "text": "mode 755 = rwxr-xr-x"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "chmod 755: owner rwx, others r-x"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sharing a file then means: give the readers group access (chgrp + g+r), keep writers out with w=0, and use an ACL for finer control (named users). Deleting a file is controlled by the DIRECTORY's write bit, not the file's.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "delete needs w on the directory, not the file"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: permission = 9 bits in 3 classes, one octal digit each; the kernel checks only the caller's class; rwx per class; chmod edits the FCB; directory write bit governs create/delete inside it.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "644 = rw-r--r--; check one class only",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "version": 1,
+ "title": "Multiprogramming: another job fills the idle time",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "Job A computes 30, waits for I/O 70, computes 30. Job B computes 80, waits 20, computes 20. Watch what happens to the CPU when a second (and third) job joins memory.",
+ "elements": [
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 130,
+   "bars": [],
+   "cursor": 0,
+   "label": "1 job in memory (A)",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 116,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 160,
+   "bars": [],
+   "cursor": 0,
+   "label": "2 jobs (A + B)",
+   "narrow": {
+    "x": 14,
+    "y": 122,
+    "w": 312
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 196,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 220,
+   "bars": [],
+   "cursor": 0,
+   "label": "3 jobs (A + B + C)",
+   "narrow": {
+    "x": 14,
+    "y": 208,
+    "w": 312
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 286,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 288,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A runs 0–30.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       }
+      ],
+      "cursor": 30
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nobody is ready: the CPU sits IDLE from 30 to 100 because the job(s) in memory are waiting for I/O.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 100,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 100
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 100–130.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 100,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 100,
+        "to": 130,
+        "label": "A"
+       }
+      ],
+      "cursor": 130
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Degree of multiprogramming 1: makespan 130, CPU busy 60, idle 70 — utilisation 6/13 = 46.2 %. One job alone: 70 of 130 minutes idle.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 100,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 100,
+        "to": 130,
+        "label": "A"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 0–30.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       }
+      ],
+      "cursor": 30
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 30–110.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       }
+      ],
+      "cursor": 110
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 110–140.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 140,
+        "label": "A"
+       }
+      ],
+      "cursor": 140
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 140–160.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 140,
+        "label": "A"
+       },
+       {
+        "from": 140,
+        "to": 160,
+        "label": "B"
+       }
+      ],
+      "cursor": 160
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Degree of multiprogramming 2: makespan 160, CPU busy 160, idle 0 — utilisation 1 = 100.0 %. The idle gap from the single job is completely covered by the other job.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 140,
+        "label": "A"
+       },
+       {
+        "from": 140,
+        "to": 160,
+        "label": "B"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 0–30.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       }
+      ],
+      "cursor": 30
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 30–110.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       }
+      ],
+      "cursor": 110
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 110–120.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       }
+      ],
+      "cursor": 120
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 120–150.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       },
+       {
+        "from": 120,
+        "to": 150,
+        "label": "A"
+       }
+      ],
+      "cursor": 150
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 150–170.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       },
+       {
+        "from": 120,
+        "to": 150,
+        "label": "A"
+       },
+       {
+        "from": 150,
+        "to": 170,
+        "label": "B"
+       }
+      ],
+      "cursor": 170
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nobody is ready: the CPU sits IDLE from 170 to 210 because the job(s) in memory are waiting for I/O.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       },
+       {
+        "from": 120,
+        "to": 150,
+        "label": "A"
+       },
+       {
+        "from": 150,
+        "to": 170,
+        "label": "B"
+       },
+       {
+        "from": 170,
+        "to": 210,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 210
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 210–220.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       },
+       {
+        "from": 120,
+        "to": 150,
+        "label": "A"
+       },
+       {
+        "from": 150,
+        "to": 170,
+        "label": "B"
+       },
+       {
+        "from": 170,
+        "to": 210,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 210,
+        "to": 220,
+        "label": "C"
+       }
+      ],
+      "cursor": 220
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Degree of multiprogramming 3: makespan 220, CPU busy 180, idle 40 — utilisation 9/11 = 81.8 %. A third, mostly-I/O job lengthens the tail: more jobs is not automatically better.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A"
+       },
+       {
+        "from": 30,
+        "to": 110,
+        "label": "B"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "C"
+       },
+       {
+        "from": 120,
+        "to": 150,
+        "label": "A"
+       },
+       {
+        "from": 150,
+        "to": 170,
+        "label": "B"
+       },
+       {
+        "from": 170,
+        "to": 210,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 210,
+        "to": 220,
+        "label": "C"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rule: whenever the running job blocks for I/O, the OS picks another job from memory instead of idling. Degree 1: 46.2 % utilisation. Degree 2: 100 %. That switch is exactly what GATE 2002 asks you to recognise as the essence of a multiprogrammed OS.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "utilisation 46.2 % → 100 % as jobs join memory"
+     }
+    }
+   ]
+  }
+ ]
+}

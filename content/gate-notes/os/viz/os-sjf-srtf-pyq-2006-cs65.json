@@ -1,0 +1,662 @@
+{
+ "version": 1,
+ "title": "GATE 2006: CPU idle percentage with I/O — 10.6%",
+ "width": 640,
+ "height": 252,
+ "narrow": {
+  "width": 340,
+  "height": 230,
+  "below": 560
+ },
+ "intro": "P1, P2, P3 finish their first I/O at 2, 4, 6 and then need CPU bursts 7, 14, 21, followed by final I/O of 1, 2, 3. The scheduler switches only when the running process blocks or finishes. What percentage of the time is the CPU idle?",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 16,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 13,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 55,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 49,
+    "size": 10
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 26,
+   "t0": 0,
+   "t1": 47,
+   "bars": [],
+   "size": 12,
+   "cursor": 0,
+   "narrow": {
+    "x": 58,
+    "y": 34,
+    "w": 270,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "lP1",
+   "type": "text",
+   "x": 20,
+   "y": 93,
+   "text": "P1 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 83,
+    "size": 10
+   }
+  },
+  {
+   "id": "P1",
+   "type": "gantt",
+   "x": 84,
+   "y": 78,
+   "w": 536,
+   "h": 26,
+   "t0": 0,
+   "t1": 47,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "y": 68,
+    "w": 270,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "lP2",
+   "type": "text",
+   "x": 20,
+   "y": 131,
+   "text": "P2 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 117,
+    "size": 10
+   }
+  },
+  {
+   "id": "P2",
+   "type": "gantt",
+   "x": 84,
+   "y": 116,
+   "w": 536,
+   "h": 26,
+   "t0": 0,
+   "t1": 47,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "y": 102,
+    "w": 270,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "lP3",
+   "type": "text",
+   "x": 20,
+   "y": 169,
+   "text": "P3 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 151,
+    "size": 10
+   }
+  },
+  {
+   "id": "P3",
+   "type": "gantt",
+   "x": 84,
+   "y": 154,
+   "w": 536,
+   "h": 26,
+   "t0": 0,
+   "t1": 47,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 58,
+    "y": 136,
+    "w": 270,
+    "h": 22,
+    "size": 9
+   }
+  },
+  {
+   "id": "idle",
+   "type": "box",
+   "x": 20,
+   "y": 200,
+   "w": 210,
+   "h": 36,
+   "label": "idle: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 178,
+    "w": 170,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: every process is in I/O or done, so the CPU idles until 2.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=0: idle",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU idles 0–2.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle so far: 4",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "P1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "P2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "P3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: P1 is the only ready process, so it runs.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=2: pick P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 computes 2–9.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle so far: 2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "P1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "P2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "P3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: P1 finished. Ready: P2 14. Least remaining: P2.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=9: pick P2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 computes 9–23.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       },
+       {
+        "from": 9,
+        "to": 23,
+        "label": "P2"
+       }
+      ],
+      "cursor": 23
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle so far: 2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "P1",
+     "set": {
+      "bars": [
+       {
+        "from": 9,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "P2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "P3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 23: P2 finished. Ready: P3 21. Least remaining: P3.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=23: pick P3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       },
+       {
+        "from": 9,
+        "to": 23,
+        "label": "P2"
+       }
+      ],
+      "cursor": 23
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 computes 23–44.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       },
+       {
+        "from": 9,
+        "to": 23,
+        "label": "P2"
+       },
+       {
+        "from": 23,
+        "to": 44,
+        "label": "P3"
+       }
+      ],
+      "cursor": 44
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle so far: 2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "P1",
+     "set": {
+      "bars": [
+       {
+        "from": 9,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "P2",
+     "set": {
+      "bars": [
+       {
+        "from": 23,
+        "to": 25,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "P3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 44: every process is in I/O or done, so the CPU idles until 47.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=44: idle",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       },
+       {
+        "from": 9,
+        "to": 23,
+        "label": "P2"
+       },
+       {
+        "from": 23,
+        "to": 44,
+        "label": "P3"
+       }
+      ],
+      "cursor": 44
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU idles 44–47.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 9,
+        "label": "P1"
+       },
+       {
+        "from": 9,
+        "to": 23,
+        "label": "P2"
+       },
+       {
+        "from": 23,
+        "to": 44,
+        "label": "P3"
+       },
+       {
+        "from": 44,
+        "to": 47,
+        "label": "idle"
+       }
+      ],
+      "cursor": 47
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle so far: 8",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "P1",
+     "set": {
+      "bars": [
+       {
+        "from": 9,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "P2",
+     "set": {
+      "bars": [
+       {
+        "from": 23,
+        "to": 25,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "P3",
+     "set": {
+      "bars": [
+       {
+        "from": 44,
+        "to": 47,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total time runs to 47 (the last final I/O ends there). Idle = 5 units: 0–2 at the start and 44–47 at the end. 5/47 ≈ 10.6% idle (option B).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "idle 5/47 ≈ 10.6%",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "idle",
+     "set": {
+      "label": "idle total: 5 / 47",
+      "tone": "warning"
+     }
+    }
+   ]
+  }
+ ]
+}

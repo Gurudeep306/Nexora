@@ -1,0 +1,498 @@
+[
+ {
+  "id": "nx-os-01-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a batch computer with a resident monitor, which of the following system software must reside in main memory under all circumstances?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Text editor"
+   },
+   {
+    "l": "B",
+    "t": "Assembler"
+   },
+   {
+    "l": "C",
+    "t": "Linker"
+   },
+   {
+    "l": "D",
+    "t": "Loader"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The resident monitor must run before any job can be loaded, so it stays in memory permanently; the loader is its part that copies each job into memory.",
+   "Editor, assembler and linker are ordinary programs that run as jobs and are loaded only when needed."
+  ],
+  "concept": "Only the resident monitor / loader is guaranteed resident in a batch system.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The assembler compiles source code as a job; it is not needed to load jobs."
+   },
+   {
+    "answer": "C",
+    "why": "The linker combines object modules into a loadable program — again an ordinary job."
+   }
+  ],
+  "blocks": [
+   "batch-def",
+   "resident-monitor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is an example of a spooled device?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A terminal used to enter input data to a running program"
+   },
+   {
+    "l": "B",
+    "t": "A line printer used to print the output of a number of jobs"
+   },
+   {
+    "l": "C",
+    "t": "A secondary storage device in a virtual memory system"
+   },
+   {
+    "l": "D",
+    "t": "A graphic display device"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Spooling buffers a slow shared device's data on disk while the CPU continues: the printer's queue of many jobs' output is the classic case.",
+   "A terminal is interactive (not buffered), and secondary storage in virtual memory is the backing store itself, not a spool in front of a device."
+  ],
+  "concept": "Spooling = disk buffer in front of a slow device (printer), overlapping I/O with CPU.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is virtual memory (backing store), not spooling."
+   },
+   {
+    "answer": "A",
+    "why": "A terminal is interactive; its input cannot be buffered ahead of time."
+   }
+  ],
+  "blocks": [
+   "spool-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following are defining features of a multiprogrammed operating system? (One or more options may be correct.)\n\n(A) More than one program may be loaded in main memory at the same time.\n(B) If a program waits for an event such as I/O, another program is immediately scheduled.\n(C) The computer has more than one CPU.\n(D) The CPU is never idle.",
+  "options": [
+   {
+    "l": "A",
+    "t": "More than one program may be loaded in main memory at the same time"
+   },
+   {
+    "l": "B",
+    "t": "If a program waits for an event such as I/O, another program is immediately scheduled"
+   },
+   {
+    "l": "C",
+    "t": "The computer has more than one CPU"
+   },
+   {
+    "l": "D",
+    "t": "The CPU is never idle"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "(A) and (B) are the definition: several resident programs, and a switch to another when one blocks.",
+   "(C) describes multiprocessing, not multiprogramming. (D) is an ideal, not a feature: the CPU can still idle if every resident program is waiting."
+  ],
+  "concept": "Multiprogramming = resident jobs + switch on blocking; several CPUs is multiprocessing.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "More than one CPU is multiprocessing, a different kind of system."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The CPU can idle when all resident programs wait for I/O simultaneously."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "multiproc-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a multiprogramming system, each of n = 3 processes spends a fraction p = 0.5 of its time waiting for I/O, independently of the others. Using the model U(n) = 1 − p^n, what is the CPU utilisation, in percent? (Answer to one decimal place.)",
+  "answer": [
+   87.5,
+   87.5
+  ],
+  "solution": [
+   "Idle probability = p^n = 0.5^3 = 0.125.",
+   "Utilisation U = 1 − 0.125 = 0.875 = 87.5 %."
+  ],
+  "concept": "U(n) = 1 − p^n: the CPU idles only when all n processes wait simultaneously.",
+  "common_wrong": [
+   {
+    "answer": "50",
+    "why": "That is U(1), one process; with 3 processes the idle probability shrinks to p^3."
+   }
+  ],
+  "blocks": [
+   "util-model",
+   "trick-util"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each of n = 4 processes in a system is I/O-bound 80 % of the time (p = 0.8). What is the CPU utilisation in percent under the model U(n) = 1 − p^n? (Answer to two decimal places.)",
+  "answer": [
+   59.04,
+   59.04
+  ],
+  "solution": [
+   "Idle probability = 0.8^4 = 0.4096.",
+   "U = 1 − 0.4096 = 0.5904 = 59.04 %."
+  ],
+  "concept": "Heavy I/O load needs many jobs: 0.8^4 is still 0.4096 idle.",
+  "common_wrong": [
+   {
+    "answer": "20",
+    "why": "20 % is the idle probability for ONE process (p = 0.8); for 4 it is p^4."
+   }
+  ],
+  "blocks": [
+   "util-model"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Job A alternates CPU 30, I/O 70, CPU 30 (minutes); job B alternates CPU 80, I/O 20, CPU 20. When both jobs are in memory on one CPU, the CPU is busy for the entire makespan. What is the CPU utilisation in percent?",
+  "answer": [
+   100,
+   100
+  ],
+  "solution": [
+   "Schedule: A 0–30, B 30–110, A 110–140, B 140–160; no idle gap because B's CPU work fills A's I/O wait.",
+   "Busy = 160 of 160 minutes, so utilisation = 100 %."
+  ],
+  "concept": "Complementary jobs fill each other's idle time: degree 2 gives 100 % here, degree 1 gave 60/130 ≈ 46.2 %.",
+  "common_wrong": [
+   {
+    "answer": "46.2",
+    "why": "46.2 % is job A alone; with B resident the idle gap disappears."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "ex-sim-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When an interrupt occurs, an operating system",
+  "options": [
+   {
+    "l": "A",
+    "t": "ignores the interrupt"
+   },
+   {
+    "l": "B",
+    "t": "always changes the state of the interrupted process to 'blocked' and schedules another process"
+   },
+   {
+    "l": "C",
+    "t": "always resumes execution of the interrupted process after processing the interrupt"
+   },
+   {
+    "l": "D",
+    "t": "may change the state of the interrupted process to 'blocked' and schedule another process"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "After the ISR runs, the OS decides: resume the interrupted process, or run another one if the interrupt made a higher-priority process ready (e.g. I/O completion, timer expiry).",
+   "So the correct statement is 'may', not 'always'."
+  ],
+  "concept": "An interrupt gives the OS a choice; it does not force blocking or resuming.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The OS may resume the interrupted process instead — blocking is not mandatory."
+   },
+   {
+    "answer": "C",
+    "why": "The OS may schedule another process after handling the interrupt."
+   }
+  ],
+  "blocks": [
+   "interrupt-flow",
+   "ex-interrupt-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following does NOT interrupt a running process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A device"
+   },
+   {
+    "l": "B",
+    "t": "Timer"
+   },
+   {
+    "l": "C",
+    "t": "Scheduler process"
+   },
+   {
+    "l": "D",
+    "t": "Power failure"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Devices, the timer and power failure all raise hardware interrupts that stop the running process.",
+   "The scheduler is ordinary kernel code: it runs only because some interrupt (usually the timer) occurred, then chooses the next process; by itself it is not an interrupt source."
+  ],
+  "concept": "Only hardware events (and traps) interrupt; the scheduler is a consequence, not a source.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The timer's interrupt is exactly what ends a time slice and lets the scheduler run."
+   }
+  ],
+  "blocks": [
+   "interrupt-kinds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A time-sharing system serves n = 6 users on one CPU with a time quantum q = 15 ms. In the worst case, how many milliseconds does a user wait between the end of one of their slices and the start of their next?",
+  "answer": [
+   75,
+   75
+  ],
+  "solution": [
+   "At most the other n − 1 = 5 users each get one quantum first: (n − 1)q = 5 × 15 = 75 ms."
+  ],
+  "concept": "Bounded response in time sharing: worst wait = (n − 1)q.",
+  "common_wrong": [
+   {
+    "answer": "90",
+    "why": "90 = nq counts the user's own slice too; the wait is only the other users' slices."
+   }
+  ],
+  "blocks": [
+   "timeshare-def",
+   "trick-ts-response"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four jobs each print 300 lines and each needs 2 minutes of CPU. The printer prints 200 lines/min. With spooling, the CPU finishes all computing before the printer drains the queue. For how many minutes is the CPU busy in total?",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "CPU busy = 4 jobs × 2 min = 8 min; printing takes 1200/200 = 6 min and overlaps it in the background.",
+   "Without spooling the CPU would block on the printer for the 6 min of printing instead of computing."
+  ],
+  "concept": "Spooling overlaps the slow device with CPU work: CPU busy 8 min, printer 6 min, makespan 8.",
+  "common_wrong": [
+   {
+    "answer": "6",
+    "why": "6 min is the printer's time; the question asks for CPU-busy minutes."
+   }
+  ],
+  "blocks": [
+   "spool-def",
+   "ex-spool"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about multiprogramming are TRUE? (One or more options may be correct.)\n\n(A) Several programs are resident in main memory at the same time.\n(B) The system has more than one CPU.\n(C) On one CPU, only one of the resident programs runs at any instant; the OS switches among them.\n(D) The computers of a distributed system share one main memory.",
+  "options": [
+   {
+    "l": "A",
+    "t": "Several programs are resident in main memory at the same time"
+   },
+   {
+    "l": "B",
+    "t": "The system has more than one CPU"
+   },
+   {
+    "l": "C",
+    "t": "On one CPU, only one resident program runs at any instant; the OS switches among them"
+   },
+   {
+    "l": "D",
+    "t": "The computers of a distributed system share one main memory"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) and (C) are true: multiprogramming keeps several programs resident and switches the single CPU among them.",
+   "(B) is multiprocessing; (D) is false — distributed computers cooperate by messages, never shared memory."
+  ],
+  "concept": "Multiprogramming ≠ multiprocessing ≠ distributed: one CPU switching vs many CPUs vs many machines.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "Several CPUs is multiprocessing, not multiprogramming."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Distributed systems have no shared memory; every cooperation is a message."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "multiproc-def",
+   "distributed-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four jobs of 12, 8, 6 and 4 minutes must run on two identical CPUs. Jobs are assigned longest-first to the less loaded CPU (CPU 1 gets 12 then 4; CPU 2 gets 8 then 6). What is the makespan (the time when both CPUs are done), in minutes?",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "CPU 1 load = 12 + 4 = 16; CPU 2 load = 8 + 6 = 14.",
+   "Makespan = max(16, 14) = 16 minutes (single CPU would need 30; speedup 30/16 = 1.875, not 2)."
+  ],
+  "concept": "Multiprocessing makespan is the busiest CPU; loads cannot always be balanced, so speedup < number of CPUs.",
+  "common_wrong": [
+   {
+    "answer": "14",
+    "why": "14 is the lighter CPU's load; the makespan is set by the busier one (16)."
+   },
+   {
+    "answer": "15",
+    "why": "15 = 30/2 would assume a perfect split, which these job sizes do not allow."
+   }
+  ],
+  "blocks": [
+   "multiproc-def",
+   "ex-multiproc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A real-time system has two periodic tasks: T1 with C = 2, period 8, and T2 with C = 3, period 12. What is the total CPU utilisation Σ Cᵢ/Tᵢ of the task set, in percent? (The rate-monotonic bound for n = 2 is 2(2^(1/2) − 1) ≈ 0.828, so this task set is schedulable.)",
+  "answer": [
+   50,
+   50
+  ],
+  "solution": [
+   "U = C1/T1 + C2/T2 = 2/8 + 3/12 = 0.25 + 0.25 = 0.5 = 50 %.",
+   "0.5 ≤ 0.828, so rate-monotonic scheduling meets all deadlines."
+  ],
+  "concept": "RMS schedulability: Σ Cᵢ/Tᵢ ≤ n(2^(1/n) − 1).",
+  "common_wrong": [
+   {
+    "answer": "41.7",
+    "why": "That would be a single task's ratio (2/8 + 3/12 computed wrongly); the sum is 0.5."
+   }
+  ],
+  "blocks": [
+   "rt-def",
+   "trick-rms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A phone battery holds 5000 mAh. In a day the phone draws 250 mA for 2 % of the time, 10 mA for 10 % of the time, and 1 mA for the remaining 88 %. What is the average current drawn, in mA? (Answer to two decimal places.)",
+  "answer": [
+   6.88,
+   6.88
+  ],
+  "solution": [
+   "Average current = 0.02×250 + 0.10×10 + 0.88×1 = 5 + 1 + 0.88 = 6.88 mA.",
+   "Battery life would be 5000/6.88 ≈ 726.7 h — the mobile OS's whole job is keeping this average small."
+  ],
+  "concept": "Battery life = capacity / weighted average current; the OS optimises the duty cycle, not the CPU.",
+  "common_wrong": [
+   {
+    "answer": "87",
+    "why": "That is the simple average of the three currents, ignoring how much time each state is used."
+   }
+  ],
+  "blocks": [
+   "mobile-def",
+   "ex-mobile"
+  ],
+  "source": "nexora"
+ }
+]

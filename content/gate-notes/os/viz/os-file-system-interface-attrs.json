@@ -1,0 +1,533 @@
+{
+ "version": 1,
+ "title": "What a file carries: its attributes",
+ "width": 640,
+ "height": 394,
+ "narrow": {
+  "width": 340,
+  "height": 394,
+  "below": 560
+ },
+ "intro": "A file is more than its bytes: the file system keeps a record of attributes for every file. Watch the record of report.pdf fill in, attribute by attribute.",
+ "elements": [
+  {
+   "id": "file",
+   "type": "box",
+   "x": 250.0,
+   "y": 30,
+   "w": 140,
+   "h": 42,
+   "label": "report.pdf",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 100.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 60,
+   "y": 100,
+   "cellW": 260,
+   "cellH": 26,
+   "rows": [
+    [
+     "attribute",
+     "what it records"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 368,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The attribute name records: the human-readable name, unique inside its directory. Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "name: unique in its dir"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute identifier records: a number that uniquely identifies the file inside the file system (the inode number). Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "identifier: inode no., fs-wide"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute type records: regular file, directory, device, pipe, … — used by programs that care. Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "type: file, dir, device"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute location records: a pointer to the file's blocks on the disk. Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "location: disk block pointers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute size records: current size in bytes (and often the maximum allowed size). Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ],
+       [
+        "size",
+        "bytes now"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "size: bytes now"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute protection records: who may read, write or execute the file. Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ],
+       [
+        "size",
+        "bytes now"
+       ],
+       [
+        "protection",
+        "who may rwx"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "protection: who may rwx"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute timestamps records: creation time, last-modified time, last-access time. Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ],
+       [
+        "size",
+        "bytes now"
+       ],
+       [
+        "protection",
+        "who may rwx"
+       ],
+       [
+        "timestamps",
+        "3 times"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "timestamps: 3 times"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The attribute owner records: the user who owns the file (and can change its protection). Together these fields are the file's metadata — everything the file system knows about the file besides its contents.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ],
+       [
+        "size",
+        "bytes now"
+       ],
+       [
+        "protection",
+        "who may rwx"
+       ],
+       [
+        "timestamps",
+        "3 times"
+       ],
+       [
+        "owner",
+        "owning user"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "owner: owning user"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 8 attributes live in the file's control block (its inode on disk, an in-memory copy while open). The identifier — the inode number — is the one that uniquely names the file inside the whole file system, not just inside a directory.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "attribute",
+        "what it records"
+       ],
+       [
+        "name",
+        "unique in its dir"
+       ],
+       [
+        "identifier",
+        "inode no., fs-wide"
+       ],
+       [
+        "type",
+        "file, dir, device"
+       ],
+       [
+        "location",
+        "disk block pointers"
+       ],
+       [
+        "size",
+        "bytes now"
+       ],
+       [
+        "protection",
+        "who may rwx"
+       ],
+       [
+        "timestamps",
+        "3 times"
+       ],
+       [
+        "owner",
+        "owning user"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "the identifier (inode number) names the file system-wide",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

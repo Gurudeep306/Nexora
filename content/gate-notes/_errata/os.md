@@ -21,3 +21,32 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   [0,1] is `p ≈ 0.0191`. No option equals that; the printed option A `0.194` is a
   decimal misprint of `0.0194` (the closest option, and the official key). Re-derived
   in `content/gate-notes/_checks/os/ch5_l04_tlb.py`; the stored key A is kept.
+
+## Chapter 6 (virtual memory)
+
+- **it-2007-cs-12** (stored key C = "7", `needsReview: true`): re-derived fault count
+  is **8** (option D). With 100 bytes per page and one page in memory, the trace
+  0100, 0200, 0430, 0499, 0510, 0530, 0560, 0120, 0220, 0240, 0260, 0320, 0410 gives
+  pages 1, 2, 4, 4, 5, 5, 5, 1, 2, 2, 2, 3, 4 — every change faults, and the last
+  address 0410 (page 4) faults again: faults on pages 1, 2, 4, 5, 1, 2, 3, 4 = **8**.
+  Re-derived in `content/gate-notes/_checks/os/ch6_l01_demand-paging.py` and walked
+  through in scene `os-demand-paging-pyq-it07`; the stored key C is kept untouched
+  in `src/gate/questions.json`.
+
+- **cse-1991-a-3-iii** (stored key `['A']` = "the length of MAR" only,
+  `needsReview: true`): the standard textbooks (Silberschatz OSC 10e ch. 9) name
+  **two** limits on the virtual address space: the addressing scheme (MAR/address
+  lines) **and** the available secondary storage (swap space). The re-derivation
+  supports options A and B together; the stored key lists A only. Kept as stored;
+  flagged here for review through `src/gate/fixes`.
+
+## Chapter 7 (files, disks and I/O)
+
+- **it-2005-cs-17** (stored key B, `needsReview: true`): the question assumes
+  `ln -s file1 file2` creates the link under the name `file2`, replacing the existing
+  entry (so friends/courses are lost and the key is B, "(II) and (III) only"). Our
+  re-derivation under that exam model agrees with B
+  (`content/gate-notes/_checks/os/oslib_c7_01.py` LinkFS). Note for real Linux: current
+  GNU coreutils `ln -s` refuses to overwrite an existing name unless `-f` is given, so a
+  literal run today loses nothing; the exam's overwrite model is the intended reading.
+  The stored key B is kept.

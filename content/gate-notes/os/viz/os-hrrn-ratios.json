@@ -84,19 +84,6 @@
    "caption": "t = 0: only P1 is waiting, so it runs, 0 to 6.",
    "patches": [
     {
-     "id": "g",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 6,
-        "label": "P1"
-       }
-      ],
-      "cursor": 6
-     }
-    },
-    {
      "id": "tb",
      "set": {
       "rows": [
@@ -137,6 +124,30 @@
         ""
        ]
       ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Highest ratio: P1, which runs 0–6.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
       "highlight": [
        [
         1,
@@ -148,26 +159,8 @@
    ]
   },
   {
-   "caption": "t = 6: ratios P2 1.62, P3 2.33, P4 2, P5 1. Highest: P3, which runs 6–9.",
+   "caption": "t = 6: compute every ratio (W+S)/S: P2 1.62, P3 2.33, P4 2, P5 1.",
    "patches": [
-    {
-     "id": "g",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 6,
-        "label": "P1"
-       },
-       {
-        "from": 6,
-        "to": 9,
-        "label": "P3"
-       }
-      ],
-      "cursor": 9
-     }
-    },
     {
      "id": "tb",
      "set": {
@@ -209,18 +202,13 @@
         "1"
        ]
       ],
-      "highlight": [
-       [
-        3,
-        3
-       ]
-      ]
+      "highlight": []
      }
     }
    ]
   },
   {
-   "caption": "t = 9: ratios P2 2, P4 3.5, P5 1.6. Highest: P4, which runs 9–11.",
+   "caption": "Highest ratio: P3, which runs 6–9.",
    "patches": [
     {
      "id": "g",
@@ -235,16 +223,27 @@
         "from": 6,
         "to": 9,
         "label": "P3"
-       },
-       {
-        "from": 9,
-        "to": 11,
-        "label": "P4"
        }
       ],
-      "cursor": 11
+      "cursor": 9
      }
     },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: compute every ratio (W+S)/S: P2 2, P4 3.5, P5 1.6.",
+   "patches": [
     {
      "id": "tb",
      "set": {
@@ -286,18 +285,13 @@
         "1.6"
        ]
       ],
-      "highlight": [
-       [
-        4,
-        3
-       ]
-      ]
+      "highlight": []
      }
     }
    ]
   },
   {
-   "caption": "t = 11: ratios P2 2.25, P5 2. Highest: P2, which runs 11–19. P2 is the longest job, but it has waited 10 units, so its ratio now beats P5's: waiting is how HRRN stops starvation.",
+   "caption": "Highest ratio: P4, which runs 9–11.",
    "patches": [
     {
      "id": "g",
@@ -317,16 +311,27 @@
         "from": 9,
         "to": 11,
         "label": "P4"
-       },
-       {
-        "from": 11,
-        "to": 19,
-        "label": "P2"
        }
       ],
-      "cursor": 19
+      "cursor": 11
      }
     },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: compute every ratio (W+S)/S: P2 2.25, P5 2.",
+   "patches": [
     {
      "id": "tb",
      "set": {
@@ -368,18 +373,13 @@
         "2"
        ]
       ],
-      "highlight": [
-       [
-        2,
-        3
-       ]
-      ]
+      "highlight": []
      }
     }
    ]
   },
   {
-   "caption": "t = 19: only P5 is waiting, so it runs, 19 to 24.",
+   "caption": "Highest ratio: P2, which runs 11–19. P2 is the longest job, but it has waited 10 units, so its ratio now beats P5's: waiting is how HRRN stops starvation.",
    "patches": [
     {
      "id": "g",
@@ -404,16 +404,27 @@
         "from": 11,
         "to": 19,
         "label": "P2"
-       },
-       {
-        "from": 19,
-        "to": 24,
-        "label": "P5"
        }
       ],
-      "cursor": 24
+      "cursor": 19
      }
     },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 19: only P5 is waiting, so it runs, 19 to 24.",
+   "patches": [
     {
      "id": "tb",
      "set": {
@@ -455,6 +466,50 @@
         "3.6"
        ]
       ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Highest ratio: P5, which runs 19–24.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P3"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P4"
+       },
+       {
+        "from": 11,
+        "to": 19,
+        "label": "P2"
+       },
+       {
+        "from": 19,
+        "to": 24,
+        "label": "P5"
+       }
+      ],
+      "cursor": 24
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
       "highlight": [
        [
         5,
