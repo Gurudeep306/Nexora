@@ -1,0 +1,514 @@
+{
+ "version": 1,
+ "title": "Priority inversion: H waits for M because L cannot finish",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "L (lowest priority) takes a lock at 0 and needs 3 units of CPU to release it. At 1, H (highest, burst 2) arrives and asks for the lock, and M (middle, burst 10) also arrives at 1. Preemptive priority. Top timeline: no inheritance. Bottom: L inherits H's priority while holding the lock.",
+ "elements": [
+  {
+   "id": "nh",
+   "type": "node",
+   "cx": 80,
+   "cy": 96,
+   "r": 22,
+   "label": "H",
+   "size": 14,
+   "narrow": {
+    "cx": 52
+   }
+  },
+  {
+   "id": "nm",
+   "type": "node",
+   "cx": 210,
+   "cy": 96,
+   "r": 22,
+   "label": "M",
+   "size": 14,
+   "narrow": {
+    "cx": 142
+   }
+  },
+  {
+   "id": "nl",
+   "type": "node",
+   "cx": 340,
+   "cy": 96,
+   "r": 22,
+   "label": "L",
+   "size": 14,
+   "narrow": {
+    "cx": 232
+   }
+  },
+  {
+   "id": "lock",
+   "type": "box",
+   "x": 320,
+   "y": 16,
+   "w": 80,
+   "h": 34,
+   "label": "lock",
+   "tone": "warning",
+   "size": 13,
+   "narrow": {
+    "x": 212
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "nh",
+   "to": "lock",
+   "label": "H wants lock",
+   "curve": -0.25,
+   "tone": "danger",
+   "hidden": true
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "nl",
+   "to": "lock",
+   "label": "L holds lock",
+   "curve": -0.3,
+   "tone": "info"
+  },
+  {
+   "id": "gno",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "cursor": 0,
+   "label": "no priority inheritance",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gyes",
+   "type": "gantt",
+   "x": 20,
+   "y": 244,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "cursor": 0,
+   "label": "with priority inheritance",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 130,
+   "y": 330,
+   "w": 380,
+   "h": 120,
+   "bars": [
+    {
+     "label": "no inherit",
+     "value": 0
+    },
+    {
+     "label": "inherit",
+     "value": 0
+    }
+   ],
+   "max": 14,
+   "unit": "",
+   "label": "H waits for the lock (units)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 490,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: L starts (the only process ready) and takes the lock. L needs 3 units of CPU in all before it releases the lock.",
+   "patches": [
+    {
+     "id": "nl",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "gno",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       }
+      ],
+      "cursor": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: H (priority 1, highest) arrives and asks for the lock — it blocks (red arrow). M (priority 2) also arrives and is ready. L has run 1 of its 3 units.",
+   "patches": [
+    {
+     "id": "nh",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "gno",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "M"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without inheritance: among the READY processes M (2) beats L (3), so M preempts L. L cannot finish, cannot release the lock, and H waits for M — the inversion.",
+   "patches": [
+    {
+     "id": "nm",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "gno",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       },
+       {
+        "from": 1,
+        "to": 11,
+        "label": "M"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M runs 1–11; L stuck with the lock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With inheritance: as soon as H blocks on the lock, L runs at H's priority 1, which beats M's 2. L finishes its 3 units uninterrupted (0–3).",
+   "patches": [
+    {
+     "id": "nl",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "label": "at H's prio",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: L releases the lock and drops back to its own priority. H takes the lock and runs 3–5. With inheritance H waited only 2 units for the lock (it arrived at 1).",
+   "patches": [
+    {
+     "id": "nh",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "lock",
+     "set": {
+      "tone": "success",
+      "label": "lock free"
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "H"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: H is done. M finally runs, 5–15, in the inheritance timeline.",
+   "patches": [
+    {
+     "id": "nm",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "gyes",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "L"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "H"
+       },
+       {
+        "from": 5,
+        "to": 15,
+        "label": "M"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Back to the no-inheritance timeline: M ran 1–11; only at 11 does L get the CPU again and finish at 13.",
+   "patches": [
+    {
+     "id": "gno",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       },
+       {
+        "from": 1,
+        "to": 11,
+        "label": "M"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "L"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "nl",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: L releases the lock. H, which arrived at 1, finally gets it and runs 13–15 — H waited 12 units, and a less important process (M) decided that.",
+   "patches": [
+    {
+     "id": "nh",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "lock",
+     "set": {
+      "tone": "success",
+      "label": "lock free"
+     }
+    },
+    {
+     "id": "gno",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "L"
+       },
+       {
+        "from": 1,
+        "to": 11,
+        "label": "M"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "L"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "H"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "H gets the lock: 13 vs 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "H waits 12 units for the lock without inheritance and 2 with it: the difference of 10 is exactly M's burst. Priority inheritance stops a medium process from deciding how long the highest one waits. (Mars Pathfinder, 1997, was fixed this way.)",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "no inherit",
+        "value": 12,
+        "tone": "danger"
+       },
+       {
+        "label": "inherit",
+        "value": 2,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

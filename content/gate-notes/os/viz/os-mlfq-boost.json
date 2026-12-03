@@ -2,13 +2,13 @@
  "version": 1,
  "title": "Priority boost: no job is left at the bottom for ever",
  "width": 640,
- "height": 300,
+ "height": 320,
  "narrow": {
   "width": 340,
-  "height": 300,
+  "height": 350,
   "below": 560
  },
- "intro": "A long job A (burst 12) and a stream of short jobs S1, S2, … (2 units each, one every 2 units from t = 2). Queues: q = 2, q = 4, FCFS. Bottom row: every 10 units all jobs are moved back to the top queue.",
+ "intro": "A long job A (burst 12) and a stream of short jobs S1…SB (2 units each, one every 2 units from t = 2). Queues: q = 2, q = 4, FCFS. Bottom row: every 10 units all jobs are moved back to the top queue.",
  "elements": [
   {
    "id": "ga",
@@ -37,6 +37,7 @@
    "t0": 0,
    "t1": 34,
    "bars": [],
+   "cursor": 0,
    "label": "boost every 10",
    "ticks": [
     10,
@@ -54,6 +55,7 @@
    "type": "text",
    "x": 320.0,
    "y": 250,
+   "anchor": "middle",
    "text": "",
    "size": 13,
    "narrow": {
@@ -64,81 +66,475 @@
  ],
  "steps": [
   {
-   "caption": "Without a boost: A uses its quantum of 2 and drops to Q1. From then on a new short job is always waiting in Q0, so A never runs while the stream lasts.",
+   "caption": "t = 0: A (burst 12) is alone in Q0 and gets its quantum of 2.",
    "patches": [
     {
      "id": "ga",
      "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 2,
-        "label": "A",
-        "tone": "danger",
-        "fill": "danger"
-       },
-       {
-        "from": 2,
-        "to": 4,
-        "label": "S1"
-       },
-       {
-        "from": 4,
-        "to": 6,
-        "label": "S2"
-       },
-       {
-        "from": 6,
-        "to": 8,
-        "label": "S3"
-       },
-       {
-        "from": 8,
-        "to": 10,
-        "label": "S4"
-       },
-       {
-        "from": 10,
-        "to": 12,
-        "label": "S5"
-       },
-       {
-        "from": 12,
-        "to": 14,
-        "label": "S6"
-       },
-       {
-        "from": 14,
-        "to": 16,
-        "label": "S7"
-       },
-       {
-        "from": 16,
-        "to": 18,
-        "label": "S8"
-       },
-       {
-        "from": 18,
-        "to": 20,
-        "label": "S9"
-       },
-       {
-        "from": 20,
-        "to": 22,
-        "label": "S10"
-       },
-       {
-        "from": 22,
-        "to": 24,
-        "label": "S11"
-       }
-      ]
+      "bars": []
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
      }
     }
    ]
   },
   {
-   "caption": "A gets the CPU again only at 24, because the stream happened to stop. If the short jobs kept coming, A would starve for ever.",
+   "caption": "t = 2: A used its whole quantum and drops to Q1. S1 arrives in Q0, which now always has work.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: boost! Every job, A included, is put back in Q0. A queues behind the short jobs there.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no boost: A waits since t = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: with the boost, A runs its quantum of 2 (12–14) and sinks again. Without it, A is still waiting in Q1.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "boost: A ran at 12–14"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 14: A is demoted again. Without boost, A has waited 12 units and counting — the stream never stops, so A would starve.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no boost: A waits since t = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 20: second boost: A returns to Q0 once more.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S9"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S8"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no boost: A waits since t = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 24: the stream has ended (SB finished at 24). Both runs: A gets the CPU at 24 and runs 24–26.",
    "patches": [
     {
      "id": "ga",
@@ -199,12 +595,330 @@
        {
         "from": 20,
         "to": 22,
-        "label": "S10"
+        "label": "SA"
        },
        {
         "from": 22,
         "to": 24,
-        "label": "S11"
+        "label": "SB"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S8"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "S9"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "SA"
+       }
+      ],
+      "cursor": 24
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "boost: A ran at 12–14"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 26: A uses its quantum of 2 at Q0 and drops to Q1; then 28–34 in the bottom queues.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S9"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "SA"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "SB"
+       },
+       {
+        "from": 24,
+        "to": 26,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S8"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "S9"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "SA"
+       },
+       {
+        "from": 24,
+        "to": 26,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 26
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "boost: A ran at 12–14"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 34: A finishes. Both modes finish at 34 (same total work), but with the boost A got 2 units in every 10.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S9"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "SA"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "SB"
        },
        {
         "from": 24,
@@ -217,68 +931,6 @@
      }
     },
     {
-     "id": "note",
-     "set": {
-      "text": "no boost: A waits from 2 to 24"
-     }
-    }
-   ]
-  },
-  {
-   "caption": "With a boost every 10: at 10 every job, A included, is put back in Q0. A is behind S5 there; when S5 finishes at 12, A runs its quantum of 2 and sinks again.",
-   "patches": [
-    {
-     "id": "gb",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 2,
-        "label": "A",
-        "tone": "danger",
-        "fill": "danger"
-       },
-       {
-        "from": 2,
-        "to": 4,
-        "label": "S1"
-       },
-       {
-        "from": 4,
-        "to": 6,
-        "label": "S2"
-       },
-       {
-        "from": 6,
-        "to": 8,
-        "label": "S3"
-       },
-       {
-        "from": 8,
-        "to": 10,
-        "label": "S4"
-       },
-       {
-        "from": 10,
-        "to": 12,
-        "label": "S5"
-       },
-       {
-        "from": 12,
-        "to": 14,
-        "label": "A",
-        "tone": "danger",
-        "fill": "danger"
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "caption": "The same happens after the boost at 20. A now gets 2 units in every 10 however many short jobs arrive: its wait is bounded. The boost also lets a job that has become interactive climb back up.",
-   "patches": [
-    {
      "id": "gb",
      "set": {
       "bars": [
@@ -344,7 +996,7 @@
        {
         "from": 22,
         "to": 24,
-        "label": "S10"
+        "label": "SA"
        },
        {
         "from": 24,
@@ -356,7 +1008,7 @@
        {
         "from": 26,
         "to": 28,
-        "label": "S11"
+        "label": "SB"
        },
        {
         "from": 28,
@@ -365,13 +1017,14 @@
         "tone": "danger",
         "fill": "danger"
        }
-      ]
+      ],
+      "cursor": 34
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "boost: A runs at 12–14 and 24–26 too"
+      "text": "boost: A ran at 12–14"
      }
     }
    ]

@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "title": "IT 2006 walkthrough: finish times with CPU and I/O bursts",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "P1 (0; CPU 1, I/O 5, CPU 3; priority 2), P2 (2; 3, 3, 1; priority 3), P3 (3; 2, 3, 1; priority 1). Preemptive priority, smaller is higher. Arrivals and I/O returns are the decision points.",
+ "elements": [
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 65,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "size": 12
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 86,
+   "y": 50,
+   "w": 534,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "cursor": 0,
+   "narrow": {
+    "x": 54,
+    "w": 278
+   }
+  },
+  {
+   "id": "lioP1",
+   "type": "text",
+   "x": 20,
+   "y": 131,
+   "text": "P1 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioP1",
+   "type": "gantt",
+   "x": 86,
+   "y": 116,
+   "w": 534,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 54,
+    "w": 278
+   }
+  },
+  {
+   "id": "lioP2",
+   "type": "text",
+   "x": 20,
+   "y": 187,
+   "text": "P2 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioP2",
+   "type": "gantt",
+   "x": 86,
+   "y": 172,
+   "w": 534,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 54,
+    "w": 278
+   }
+  },
+  {
+   "id": "lioP3",
+   "type": "text",
+   "x": 20,
+   "y": 243,
+   "text": "P3 I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "size": 12
+   }
+  },
+  {
+   "id": "ioP3",
+   "type": "gantt",
+   "x": 86,
+   "y": 228,
+   "w": 534,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 54,
+    "w": 278
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "anchor": "middle",
+   "text": "priorities: P3 = 1 (best), P1 = 2, P2 = 3",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0–1: only P1 has arrived; it runs its 1-unit CPU burst and leaves for I/O until 6.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1–2: nobody is ready, the CPU idles. P2 arrives at 2.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2–3: P2 (priority 3) is alone and runs 1 unit of its 3. P3 arrives at 3 with priority 1, strictly better than P2 (3): P2 is preempted with 2 left, P3 runs 3–5.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3–5: P3 does its whole first burst (2 units). At 5 only P2 is ready, so it resumes for 1 unit (5–6).",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5–6: at 6 P1 returns from I/O (priority 2), strictly better than P2 (3): P2 is preempted with 1 left. P1 runs 6–8.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6–8: P1 in its last CPU burst. At 8 P3 returns from I/O (priority 1) and preempts P1 (1 unit left): P3 runs 8–9 and finishes at 9.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8–9: P3 done. P1 (2) beats P2 (3): P1 runs 9–10 and finishes at 10.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P3"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9–11: only P2 is left; it runs its last unit 10–11, then does I/O 11–14 and the CPU idles.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P3"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11–14: idle while P2 is in I/O. At 14 P2 returns and runs its final burst 14–15.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P3"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 14,
+        "label": "idle"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 14,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: all done. Finish times: P1 10, P2 15, P3 9.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "idle"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P1"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "P3"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "P2"
+       },
+       {
+        "from": 11,
+        "to": 14,
+        "label": "idle"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "P2"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "ioP1",
+     "set": {
+      "bars": [
+       {
+        "from": 1,
+        "to": 6,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP2",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 14,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioP3",
+     "set": {
+      "bars": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Finish times: P1 10, P2 15, P3 9 — the IT 2006 answer. The I/O returns at 6 and 8 are what a preemptive scheduler re-checks; forgetting them gives wrong finish times.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "cursor": 15
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "version": 1,
+ "title": "IT 2005 walkthrough, part 2: the tails and P2's turnaround (25–45)",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "Same question, t = 25 to 45. Top: preemptive (P2 25–33, P3 33–45). Bottom: non-preemptive (P1 25–35, P2 35–45). The chart compares P2's turnaround time.",
+ "elements": [
+  {
+   "id": "gp",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 25,
+   "t1": 45,
+   "bars": [],
+   "cursor": 25,
+   "label": "preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 130,
+   "w": 600,
+   "h": 36,
+   "t0": 25,
+   "t1": 45,
+   "bars": [],
+   "cursor": 25,
+   "label": "non-preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 220,
+   "w": 420,
+   "h": 150,
+   "bars": [
+    {
+     "label": "preemptive",
+     "value": 0
+    },
+    {
+     "label": "non-preempt.",
+     "value": 0
+    }
+   ],
+   "max": 45,
+   "unit": "",
+   "label": "P2 turnaround time",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 25: preemptive: P2 (9) beats P3 (8), runs 25–33. Non-preemptive: P1 still running (to 35).",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [],
+      "cursor": 25
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [],
+      "cursor": 25
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 28: preemptive: P2 mid-run. P2's completion will be 33, turnaround 33 − 3 = 30.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 28,
+        "label": "P2"
+       }
+      ],
+      "cursor": 28
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 28,
+        "label": "P1"
+       }
+      ],
+      "cursor": 28
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 33: preemptive: P2 finished at 33. Only P3 (8) is left: it runs 33–45. Non-preemptive: P1 still running.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P2"
+       }
+      ],
+      "cursor": 33
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P1"
+       }
+      ],
+      "cursor": 33
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 35: non-preemptive: P1 finishes at 35. Only P2 (9) is left: P2 runs 35–45, turnaround 45 − 3 = 42.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P2"
+       },
+       {
+        "from": 33,
+        "to": 35,
+        "label": "P3"
+       }
+      ],
+      "cursor": 35
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 35,
+        "label": "P1"
+       }
+      ],
+      "cursor": 35
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 38: non-preemptive: P2 mid-run; preemptive: P3 mid-run.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P2"
+       },
+       {
+        "from": 33,
+        "to": 38,
+        "label": "P3"
+       }
+      ],
+      "cursor": 38
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 35,
+        "label": "P1"
+       },
+       {
+        "from": 35,
+        "to": 38,
+        "label": "P2"
+       }
+      ],
+      "cursor": 38
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 42: both modes are in their last stretch; the chart compares P2's turnaround in each.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P2"
+       },
+       {
+        "from": 33,
+        "to": 42,
+        "label": "P3"
+       }
+      ],
+      "cursor": 42
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 35,
+        "label": "P1"
+       },
+       {
+        "from": 35,
+        "to": 42,
+        "label": "P2"
+       }
+      ],
+      "cursor": 42
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 45: both end. Same total work, very different P2: preempted early and finished at 33 (TAT 30) vs stuck behind P3 and P1 (TAT 42).",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 33,
+        "label": "P2"
+       },
+       {
+        "from": 33,
+        "to": 45,
+        "label": "P3"
+       }
+      ],
+      "cursor": 45
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 25,
+        "to": 35,
+        "label": "P1"
+       },
+       {
+        "from": 35,
+        "to": 45,
+        "label": "P2"
+       }
+      ],
+      "cursor": 45
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's turnaround: preemptive 30 (finishes 33, arrived 3), non-preemptive 42 (finishes 45). The IT 2005 answer: 30 with preemption, 42 without.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "preemptive",
+        "value": 30,
+        "tone": "success"
+       },
+       {
+        "label": "non-preempt.",
+        "value": 42,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

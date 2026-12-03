@@ -120,7 +120,7 @@
  ],
  "steps": [
   {
-   "caption": "t = 0: M1 takes P3, the highest waiting process in M1's order (P3 > P1 > P5 > P2 > P4); M2 takes P2, the highest waiting process in M2's order (P2 > P4 > P1 > P3 > P5). Still waiting: P1, P4, P5.",
+   "caption": "t = 0: both processors are free and all five processes are waiting. The rules point to different processes, so there is no conflict.",
    "patches": [
     {
      "id": "wq",
@@ -161,7 +161,89 @@
    ]
   },
   {
-   "caption": "t = 9: M2 takes P4, the highest waiting process in M2's order (P4 > P1 > P5). Still waiting: P1, P5.",
+   "caption": "t = 0: M1's highest waiting process is P3, so M1 runs P3 for 15 units (0–15).",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": [
+       "P1",
+       "P4",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: M2's highest is P2, so M2 runs P2 for 9 units (0–9). Waiting: P1, P4, P5.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": [
+       "P1",
+       "P4",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: M2 frees. Waiting: P1, P4, P5. In M2's order P4 comes first, so M2 runs P4 9–16.",
    "patches": [
     {
      "id": "wq",
@@ -206,7 +288,7 @@
    ]
   },
   {
-   "caption": "t = 15: M1 takes P1, the highest waiting process in M1's order (P1 > P5). Still waiting: P5.",
+   "caption": "t = 15: M1 frees. Waiting: P1, P5. In M1's order P1 comes before P5, so M1 runs P1 15–27.",
    "patches": [
     {
      "id": "wq",
@@ -255,7 +337,7 @@
    ]
   },
   {
-   "caption": "t = 16: M2 takes P5, the highest waiting process in M2's order (P5). Nobody is left waiting.",
+   "caption": "t = 16: M2 frees and takes the last waiting process, P5: 16–24.",
    "patches": [
     {
      "id": "wq",
@@ -302,6 +384,110 @@
        }
       ],
       "cursor": 16
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 24: M2 is done. M1 still runs P1 until 27 — non-preemptive scheduling cannot move work across.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 27,
+        "label": "P1"
+       }
+      ],
+      "cursor": 24
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "P4"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P5"
+       }
+      ],
+      "cursor": 24
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 27: M1 is done. The processors finish at different times (24 and 27).",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 27,
+        "label": "P1"
+       }
+      ],
+      "cursor": 27
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "P4"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P5"
+       }
+      ],
+      "cursor": 27
      }
     }
    ]

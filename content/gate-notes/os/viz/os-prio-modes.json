@@ -2,13 +2,13 @@
  "version": 1,
  "title": "The same jobs, with and without preemption",
  "width": 640,
- "height": 430,
+ "height": 470,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 520,
   "below": 560
  },
- "intro": "The running example again. Top: non-preemptive priority (a process keeps the CPU until its burst ends). Bottom: preemptive priority (a strictly better arrival takes the CPU at once).",
+ "intro": "The running example again. Top: non-preemptive priority (a process keeps the CPU until its burst ends). Bottom: preemptive priority (a strictly better arrival takes the CPU at once). Step through every event time.",
  "elements": [
   {
    "id": "gn",
@@ -30,7 +30,7 @@
    "id": "gp",
    "type": "gantt",
    "x": 20,
-   "y": 134,
+   "y": 140,
    "w": 600,
    "h": 36,
    "t0": 0,
@@ -46,16 +46,16 @@
    "id": "ch",
    "type": "chart",
    "x": 100,
-   "y": 220,
+   "y": 240,
    "w": 440,
-   "h": 190,
+   "h": 180,
    "bars": [
     {
-     "label": "non-preemptive",
+     "label": "non-pre.",
      "value": 0
     },
     {
-     "label": "preemptive",
+     "label": "preempt.",
      "value": 0
     }
    ],
@@ -64,13 +64,100 @@
    "label": "average waiting time",
    "narrow": {
     "x": 12,
+    "y": 260,
     "w": 316
    }
   }
  ],
  "steps": [
   {
-   "caption": "Non-preemptive: P1 starts alone at 0 and keeps the CPU to 5 although P4 (priority 1) arrives at 3. Then P4, P2, P5 and P3 run in priority order.",
+   "caption": "t = 0: only P1 has arrived. Both modes start it: no preemption decision to make yet.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: P2 (priority 2) arrives. Preemptive: strictly better than running P1 (3), so P1 is preempted with 4 left. Non-preemptive: P1 keeps the CPU to 5.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P4 (priority 1) arrives. Preemptive: P4 takes the CPU from P2. Non-preemptive: nothing changes, P1 still runs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P1's burst ends in the non-preemptive run, and P4 finishes in the preemptive one. Non-preemptive picks P4 next; preemptive resumes P2 (1 unit left).",
    "patches": [
     {
      "id": "gn",
@@ -80,58 +167,11 @@
         "from": 0,
         "to": 5,
         "label": "P1"
-       },
-       {
-        "from": 5,
-        "to": 7,
-        "label": "P4",
-        "tone": "accent",
-        "fill": "accent"
-       },
-       {
-        "from": 7,
-        "to": 10,
-        "label": "P2"
-       },
-       {
-        "from": 10,
-        "to": 13,
-        "label": "P5"
-       },
-       {
-        "from": 13,
-        "to": 17,
-        "label": "P3"
        }
-      ]
+      ],
+      "cursor": 5
      }
-    }
-   ]
-  },
-  {
-   "caption": "Average waiting time without preemption: (0 + 6 + 11 + 2 + 4) / 5 = 4.6.",
-   "patches": [
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "non-preemptive",
-        "value": 4.6,
-        "tone": "warning"
-       },
-       {
-        "label": "preemptive",
-        "value": 0
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "caption": "Preemptive: P2 (2) takes over from P1 (3) at 1, P4 (1) takes over from P2 at 3. P5 (2) arrives at 6 just as P2 ends; P1 must wait for P5 too.",
-   "patches": [
+    },
     {
      "id": "gp",
      "set": {
@@ -149,9 +189,373 @@
        {
         "from": 3,
         "to": 5,
-        "label": "P4",
-        "tone": "accent",
-        "fill": "accent"
+        "label": "P4"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P5 (priority 2) arrives exactly as P2 finishes. Preemptive: P5 beats P1 (3) and P3 (4), runs 6–9. Non-preemptive: P2 runs 7–10, P5 waits.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P4"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: non-preemptive starts P2 (P4 finished at 7). Preemptive: P5 is still running.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P5"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: preemptive: P5 finishes, P1 (3) beats P3 (4), P1 runs 9–13. Non-preemptive: P2 runs until 10.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: non-preemptive: P2 finishes; P5 (2) beats P3 (4), so P5 runs 10–13. Preemptive: P1 still running.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: both modes finish P1 and start P3, the last process, which runs to 17. The tail is identical: after the last arrival nothing can preempt.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "P5"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "P1"
+       }
+      ],
+      "cursor": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 17: both schedules end. The difference is only in who ran when: preemption let P4 and P5 through early and made P1 pay for it.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "P5"
+       },
+       {
+        "from": 13,
+        "to": 17,
+        "label": "P3"
+       }
+      ],
+      "cursor": 17
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
        },
        {
         "from": 5,
@@ -173,25 +577,43 @@
         "to": 17,
         "label": "P3"
        }
+      ],
+      "cursor": 17
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "non-pre.",
+        "value": 4.6,
+        "tone": "warning"
+       },
+       {
+        "label": "preempt.",
+        "value": 4.2,
+        "tone": "success"
+       }
       ]
      }
     }
    ]
   },
   {
-   "caption": "Average waiting time with preemption: 4.2. Preemption helped the important jobs (P4 and P5 wait 0) and hurt P1 (it waits 8 instead of 0). Which mode is better depends on the jobs; the question always says which one to use.",
+   "caption": "Average waiting time: non-preemptive (0 + 6 + 11 + 2 + 4) / 5 = 4.6; preemptive 4.2. Preemption helped the important jobs (P4, P5 wait 0) and hurt P1 (waits 8 instead of 0). Which mode is better depends on the jobs; the question always says which to use.",
    "patches": [
     {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "non-preemptive",
+        "label": "non-pre.",
         "value": 4.6,
         "tone": "warning"
        },
        {
-        "label": "preemptive",
+        "label": "preempt.",
         "value": 4.2,
         "tone": "success"
        }

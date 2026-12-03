@@ -71,6 +71,7 @@ assert r.busy() == 13 and r.makespan == 15
 
 # ── Aging ────────────────────────────────────────────────────────────────────
 assert 127 * 10 == 1270 and (100 - 19) * 10 == 810 and (100 - 20) * 10 == 800
+assert 100 * 10 == 1000 and (100 - 20 + 1) * 10 == 810
 no = aging(viz.AGING_JOBS, horizon=viz.AGING_WINDOW)
 yes = aging(viz.AGING_JOBS, every=viz.AGING_EVERY, horizon=viz.AGING_WINDOW)
 assert "L" not in no["first_run"]
@@ -151,14 +152,22 @@ assert m["waiting"] == {"A": 0, "B": 0, "C": 5, "D": 4, "E": 0}
 Q = {q["id"]: q for q in json.loads((CONTENT.parents[2] / "src" / "gate" / "questions.json").read_text())["questions"]}
 # cse-2017-2-cs-51: 29.
 r = S([("P1", 0, 11, 2), ("P2", 5, 28, 0), ("P3", 12, 2, 3), ("P4", 2, 10, 1), ("P5", 9, 16, 4)], preemptive=True)
+assert G(r) == [(0, 2, "P1"), (2, 5, "P4"), (5, 33, "P2"), (33, 40, "P4"), (40, 49, "P1"), (49, 51, "P3"), (51, 67, "P5")]
+assert W(r) == {"P1": 38, "P2": 0, "P3": 37, "P4": 28, "P5": 42} and C(r) == {"P2": 33, "P4": 40, "P1": 49, "P3": 51, "P5": 67}
 assert r.avg_waiting == 29 == Q["cse-2017-2-cs-51"]["answer"]
+assert r.makespan == 67 and G(r) == G(S(viz.PYQ17, preemptive=True))
 # it-2005-cs-60: 30 s and 42 s (D); 10 is the highest priority.
 I5 = [("P3", 0, 15, 8), ("P2", 3, 10, 9), ("P1", 5, 20, 10)]
 assert S(I5, preemptive=True, high_is_big=True).turnaround["P2"] == 30 and S(I5, high_is_big=True).turnaround["P2"] == 42
+assert G(S(I5, preemptive=True, high_is_big=True)) == [(0, 3, "P3"), (3, 5, "P2"), (5, 25, "P1"), (25, 33, "P2"), (33, 45, "P3")]
+assert G(S(I5, high_is_big=True)) == [(0, 15, "P3"), (15, 35, "P1"), (35, 45, "P2")]
+assert G(S(viz.PYQ05, preemptive=True, high_is_big=True)) == [(0, 3, "P3"), (3, 5, "P2"), (5, 25, "P1"), (25, 33, "P2"), (33, 45, "P3")]
 assert Q["it-2005-cs-60"]["answer"] == "D"
 # it-2006-cs-54: 10, 15, 9 (B).
 r = S([("P1", 0, [1, 5, 3], 2), ("P2", 2, [3, 3, 1], 3), ("P3", 3, [2, 3, 1], 1)], preemptive=True)
 assert C(r) == {"P1": 10, "P2": 15, "P3": 9} and Q["it-2006-cs-54"]["answer"] == "B"
+assert G(r) == [(0, 1, "P1"), (1, 2, "idle"), (2, 3, "P2"), (3, 5, "P3"), (5, 6, "P2"), (6, 8, "P1"), (8, 9, "P3"), (9, 10, "P1"), (10, 11, "P2"), (11, 14, "idle"), (14, 15, "P2")]
+assert G(S(viz.PYQ06, preemptive=True)) == G(r)
 # cse-2013-cs-10: round robin (B), on several all-at-zero workloads.
 for jobs in ([("P1", 0, 3), ("P2", 0, 5), ("P3", 0, 2)], [("A", 0, 7), ("B", 0, 1), ("C", 0, 4), ("D", 0, 6)]):
     for T in (1, 2, 3):
@@ -177,6 +186,21 @@ assert Q["cse-2023-cs-17"]["answer"] == "A, C, D or C, D"
 m = multi_cpu([("P1", 0, 20), ("P2", 0, 16), ("P3", 0, 25), ("P4", 0, 10)],
               [{"P1": 1, "P3": 2, "P2": 3, "P4": 4}, {"P2": 1, "P3": 2, "P4": 3, "P1": 4}])
 assert F(sum(m["waiting"].values()), 4) == 9 and Q["cse-2025-1-cs-28"]["answer"] == "A"
+assert m["lanes"] == {"M1": [(0, 20, "P1"), (20, 30, "P4")], "M2": [(0, 16, "P2"), (16, 41, "P3")]}
+assert m["waiting"] == {"P1": 0, "P2": 0, "P3": 16, "P4": 20}
+m = multi_cpu(viz.PYQ25, viz.PYQ25_RANKS)
+assert m["waiting"] == {"P1": 0, "P2": 0, "P3": 16, "P4": 20} and m["lanes"]["M2"] == [(0, 16, "P2"), (16, 41, "P3")]
+
+# ── PYQ walkthrough scene data (GATE 2023 stream, priority inversion) ────────
+assert int(run(make(viz.STREAM23), "fcfs").waiting["L"]) == 0
+assert int(run(make(viz.STREAM23), "rr", quantum=2).waiting["L"]) == 18
+assert int(run(make(viz.STREAM23), "sjf").waiting["L"]) == 62
+assert int(run(make(viz.STREAM23), "srtf").waiting["L"]) == 62
+assert int(run(make(viz.STREAM23_PRIO), "prio", preemptive=True).waiting["L"]) == 62
+# Inversion: H arrives at 1; without inheritance it gets the lock at 13, with it at 3.
+assert viz.INV_NO == [(0, 1, "L"), (1, 11, "M"), (11, 13, "L"), (13, 15, "H")]
+assert viz.INV_YES == [(0, 3, "L"), (3, 5, "H"), (5, 15, "M")]
+assert 13 - 1 == 12 and 3 - 1 == 2 and (13 - 1) - (3 - 1) == 10  # the gap is M's burst
 
 # ── Practice answers ─────────────────────────────────────────────────────────
 P = {q["id"][-3:]: q for q in json.loads((CONTENT / "02-cpu-scheduling" / "practice.json").read_text()) if q["id"].startswith("nx-os-02-04-")}
@@ -205,7 +229,11 @@ f = mlq([("P1", 0, 4, 1), ("P2", 0, 3, 0), ("P3", 1, 5, 0), ("P4", 2, 2, 1)], [N
 assert f.avg_waiting == 5  # the common wrong answer (FCFS inside each level)
 assert P["q12"]["answer"] == ["A", "B", "C"]
 
-# ── Scenes are current ───────────────────────────────────────────────────────
+# ── Scenes are current, in the 8–25 step / ≤400 char bar ────────────────────
 for name, fn in viz.SCENES.items():
-    viz.save_viz(name, fn())
+    spec = fn()
+    viz.save_viz(name, spec)
+    assert 8 <= len(spec["steps"]) <= 25, (name, len(spec["steps"]))
+    assert all(len(s["caption"]) <= 400 and s["caption"].strip() for s in spec["steps"]), name
+    assert spec["intro"].strip() and spec["title"].strip(), name
 print("ch2_l04_priority: ok")

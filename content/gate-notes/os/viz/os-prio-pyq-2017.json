@@ -1,0 +1,773 @@
+{
+ "version": 1,
+ "title": "GATE 2017 walkthrough, part 1: arrivals and the untouchable P2 (0–33)",
+ "width": 640,
+ "height": 434,
+ "narrow": {
+  "width": 340,
+  "height": 464,
+  "below": 560
+ },
+ "intro": "P1 (0, 11, 2), P4 (2, 10, 1), P2 (5, 28, 0), P5 (9, 16, 4), P3 (12, 2, 3) — arrival, burst, priority; smaller is higher. Preemptive priority. This part covers t = 0 to 33.",
+ "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 34,
+   "cell": 54,
+   "items": [],
+   "cap": 5,
+   "label": "ready queue, best priority first",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 50
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 124,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 33,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart (name·priority)",
+   "narrow": {
+    "x": 12,
+    "y": 134,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 224,
+   "cellW": 92,
+   "cellH": 26,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "pri",
+     "CT",
+     "WT"
+    ],
+    [
+     "P1",
+     "0",
+     "11",
+     "2",
+     "",
+     ""
+    ],
+    [
+     "P2",
+     "5",
+     "28",
+     "0",
+     "",
+     ""
+    ],
+    [
+     "P3",
+     "12",
+     "2",
+     "3",
+     "",
+     ""
+    ],
+    [
+     "P4",
+     "2",
+     "10",
+     "1",
+     "",
+     ""
+    ],
+    [
+     "P5",
+     "9",
+     "16",
+     "4",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 234,
+    "cellW": 53
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: only P1 (priority 2) has arrived; it runs.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: P4 (priority 1) arrives, strictly better than P1 (2): P1 is preempted with 9 left; P4 runs 2–5.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·2"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P2 (priority 0, the best possible) arrives and preempts P4 (7 left). Once P2 is running nothing can ever preempt it: priority 0 cannot be beaten strictly.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4·1",
+       "P1·2"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: P5 (priority 4) arrives. 4 is not strictly better than 0, so P2 continues; P5 joins the ready queue.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4·1",
+       "P1·2",
+       "P5·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: P3 (priority 3) arrives; also no preemption. The queue is now P1 (2), P3 (3), P5 (4) behind the running P2.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4·1",
+       "P1·2",
+       "P3·3",
+       "P5·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 12,
+        "label": "P2"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 20: nothing has changed since 5 — P2 simply runs. Between events the running process always continues.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4·1",
+       "P1·2",
+       "P3·3",
+       "P5·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 20,
+        "label": "P2"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 33: P2 finishes (28 units, 5–33). The ready queue is P4 (1, 7 left), P1 (2, 9 left), P3 (3), P5 (4): the best is P4.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·2",
+       "P3·3",
+       "P5·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 33,
+        "label": "P2"
+       }
+      ],
+      "cursor": 33
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "11",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "5",
+        "28",
+        "0",
+        "33",
+        "0"
+       ],
+       [
+        "P3",
+        "12",
+        "2",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "2",
+        "10",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "9",
+        "16",
+        "4",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part 1 ends at t = 33 with P2 finished. Continue in part 2 for the tail 33–67.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 33,
+        "label": "P2"
+       }
+      ],
+      "cursor": 33
+     }
+    }
+   ]
+  }
+ ]
+}
