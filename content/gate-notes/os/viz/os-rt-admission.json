@@ -1,0 +1,576 @@
+{
+ "version": 1,
+ "title": "Admission control: accept a task only if every deadline is still safe",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Tasks ask to join an RMS system one at a time. The scheduler first tries the quick Liu–Layland test, then the exact response-time test, and refuses a task that would break any guarantee.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 20,
+   "cellW": 96,
+   "cellH": 28,
+   "rows": [
+    [
+     "task",
+     "p",
+     "t",
+     "ΣU",
+     "bound",
+     "test"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 54
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 210,
+   "w": 420,
+   "h": 200,
+   "bars": [
+    {
+     "label": "ΣU",
+     "value": 0
+    },
+    {
+     "label": "LL bound",
+     "value": 0
+    },
+    {
+     "label": "EDF limit",
+     "value": 0
+    }
+   ],
+   "max": 1.2,
+   "label": "utilisation if admitted",
+   "narrow": {
+    "x": 8,
+    "w": 324,
+    "h": 210
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "T1 (p 4, t 1) asks to join. ΣU = 0.250 ≤ 1.000, the bound for n = 1: admitted at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "T1",
+        "4",
+        "1",
+        "0.250",
+        "1.000",
+        "LL ✓"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0.25,
+        "tone": "success"
+       },
+       {
+        "label": "LL bound",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 (p 6, t 2) asks to join. ΣU = 0.583 ≤ 0.828, the bound for n = 2: admitted at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "T1",
+        "4",
+        "1",
+        "0.250",
+        "1.000",
+        "LL ✓"
+       ],
+       [
+        "T2",
+        "6",
+        "2",
+        "0.583",
+        "0.828",
+        "LL ✓"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0.583,
+        "tone": "success"
+       },
+       {
+        "label": "LL bound",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T3 (p 12, t 3) asks to join. ΣU = 0.833 > 0.780, so the quick test fails. The exact test (response times 1, 3, 10, each within its period) passes: admitted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "T1",
+        "4",
+        "1",
+        "0.250",
+        "1.000",
+        "LL ✓"
+       ],
+       [
+        "T2",
+        "6",
+        "2",
+        "0.583",
+        "0.828",
+        "LL ✓"
+       ],
+       [
+        "T3",
+        "12",
+        "3",
+        "0.833",
+        "0.780",
+        "RTA ✓"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0.833,
+        "tone": "success"
+       },
+       {
+        "label": "LL bound",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T4 (p 24, t 3) asks to join. ΣU = 0.958 > 0.757, so the quick test fails. The exact test (response times 1, 3, 10, 23, each within its period) passes: admitted.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "T1",
+        "4",
+        "1",
+        "0.250",
+        "1.000",
+        "LL ✓"
+       ],
+       [
+        "T2",
+        "6",
+        "2",
+        "0.583",
+        "0.828",
+        "LL ✓"
+       ],
+       [
+        "T3",
+        "12",
+        "3",
+        "0.833",
+        "0.780",
+        "RTA ✓"
+       ],
+       [
+        "T4",
+        "24",
+        "3",
+        "0.958",
+        "0.757",
+        "RTA ✓"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0.958,
+        "tone": "success"
+       },
+       {
+        "label": "LL bound",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T5 (p 8, t 1) asks to join. ΣU = 1.083 > 1: no scheduler can fit it, so it is refused and the admitted tasks keep their guarantees.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "p",
+        "t",
+        "ΣU",
+        "bound",
+        "test"
+       ],
+       [
+        "T1",
+        "4",
+        "1",
+        "0.250",
+        "1.000",
+        "LL ✓"
+       ],
+       [
+        "T2",
+        "6",
+        "2",
+        "0.583",
+        "0.828",
+        "LL ✓"
+       ],
+       [
+        "T3",
+        "12",
+        "3",
+        "0.833",
+        "0.780",
+        "RTA ✓"
+       ],
+       [
+        "T4",
+        "24",
+        "3",
+        "0.958",
+        "0.757",
+        "RTA ✓"
+       ],
+       [
+        "T5",
+        "8",
+        "1",
+        "1.083",
+        "0.743",
+        "U>1 ✗"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 1.083,
+        "tone": "danger"
+       },
+       {
+        "label": "LL bound",
+        "value": 0.743,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Admitted: T1, T2, T3, T4 with ΣU = 0.958. The rejected task can be offered a longer period or a smaller budget. Under EDF the test would be just ΣU ≤ 1, with the same answers here.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "ΣU",
+        "value": 0.958,
+        "tone": "success"
+       },
+       {
+        "label": "LL bound",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "EDF limit",
+        "value": 1,
+        "tone": "muted"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
