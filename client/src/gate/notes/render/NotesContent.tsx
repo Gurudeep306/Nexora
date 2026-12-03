@@ -319,6 +319,28 @@ function Frame({ node, as: As = 'section', className, icon, kicker, title, child
 const label = (node: DirectiveNode, attr?: string): ReactNode =>
   node.label ? <Inlines nodes={node.label} /> : attr && node.attrs[attr] ? node.attrs[attr] : undefined
 
+/**
+ * "of …" on a derivation or proof. `of` is either a block id in this lesson
+ * (shown as that block's title, linked to it, never as the raw id) or plain
+ * words ("the parity theorem").
+ */
+function OfRef({ of }: { of: string }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const known = ctx?.concepts?.[of]
+  if (known) {
+    const title = known.includes(': ') ? known.slice(known.indexOf(': ') + 2) : known
+    return (
+      <>
+        of <a href={`#${did(of)}`}>{title}</a>
+      </>
+    )
+  }
+  // An id we can't resolve (not in this lesson) is not words for a reader: show nothing.
+  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(of)) return null
+  return <>of {of}</>
+}
+
 const LEVEL: Record<string, string> = { easy: 'Easy', medium: 'Medium', gate: 'GATE level' }
 
 const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
@@ -339,7 +361,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   ),
   proof: ({ node, children }) => <Proof node={node}>{children}</Proof>,
   derivation: ({ node, children }) => (
-    <Frame node={node} icon="function" kicker="Derivation" title={node.attrs.of ? <>of {node.attrs.of}</> : label(node)}>
+    <Frame node={node} as="div" icon="function" kicker="Derivation" title={node.attrs.of ? <OfRef of={node.attrs.of} /> : label(node)}>
       {children}
     </Frame>
   ),
@@ -410,7 +432,11 @@ function Proof({ node, children }: BlockProps) {
       <summary className="nb-head">
         <Icon name="check" className="nb-icon" aria-hidden="true" />
         <span className="nb-kicker">Proof</span>
-        {node.attrs.of && <span className="nb-title">of {node.attrs.of}</span>}
+        {node.attrs.of && (
+          <span className="nb-title">
+            <OfRef of={node.attrs.of} />
+          </span>
+        )}
       </summary>
       <div className="nb-body">
         {children}

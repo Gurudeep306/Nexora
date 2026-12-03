@@ -406,7 +406,7 @@ There are floats $a, b, c$ with $(a + b) + c \ne a + (b + c)$ when each addition
 however, **commutative**: $a + b = b + a$ always, because both round the same exact sum.
 :::
 
-:::proof{#proof-not-associative of="non-associativity" depth="standard"}
+:::proof{#proof-not-associative of="not-associative" depth="standard"}
 **Idea first:** rounding after each step throws away different information depending on the order.
 
 A counterexample suffices. In single precision let $a = 2^{24}$, $b = 1$, $c = 1$. Then $a + b$ is the

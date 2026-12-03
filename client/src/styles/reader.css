@@ -284,6 +284,10 @@
 }
 .nr-prereq a {
   color: var(--read-accent);
+  /* Told apart from the text by more than colour (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .nr-head .notes-resume {
   margin-top: 1rem;

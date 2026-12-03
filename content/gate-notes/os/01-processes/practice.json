@@ -705,17 +705,23 @@
     "id": "nx-os-01-02-q06",
     "type": "MCQ",
     "marks": 1,
-    "text": "To change the CPU mode from privileged (kernel) to non-privileged (user), what is needed?",
+    "text": "A CPU has two modes, privileged (kernel) and non-privileged (user). What is needed to change the mode from privileged to non-privileged?",
     "answer": "D",
     "solution": [
-      "Interrupts and traps only ever RAISE privilege (user -> kernel).",
-      "Leaving kernel mode is done by the kernel itself on its return path (restoring the saved PSW with bit 1), so no interrupt is needed — a non-privileged instruction suffices."
+      "Protection only has to stop a program from GAINING privilege. That is why the way up (user to kernel) is always through an interrupt or trap: control jumps to code the kernel chose, never to code the user chose.",
+      "Going down (kernel to user) gives privilege away, so it cannot break protection. The hardware does not need to guard it: the kernel can simply clear the mode bit with an ordinary instruction and carry on as a user program.",
+      "So neither an interrupt (A, B) nor a privileged instruction (C) is NEEDED. This is GATE 2001 Q1.13, and its key is D.",
+      "Real CPUs usually drop to user mode with a special return-from-trap instruction (iret, sret), and that one is privileged because it also jumps and restores registers. The question asks what is needed in principle, which is less."
     ],
-    "concept": "Traps go one way: into the kernel. Dropping back needs no trap.",
+    "concept": "Raising privilege must go through the kernel's door (a trap); lowering it cannot hurt protection, so nothing special is needed.",
     "common_wrong": [
       {
         "answer": "B",
-        "why": "A software interrupt (trap) enters kernel mode; it cannot be the mechanism for leaving it."
+        "why": "A software interrupt (trap) is the way INTO kernel mode, not out of it."
+      },
+      {
+        "answer": "C",
+        "why": "Real CPUs do use a privileged return instruction, but that is a design choice. Giving up privilege cannot harm protection, so a privileged instruction is not needed: the GATE key is D."
       }
     ],
     "blocks": [
