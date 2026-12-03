@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "title": "Dual mode: the mode bit picks who is in charge",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "The CPU has one mode bit: 1 means user mode (your program), 0 means kernel mode (the OS). User code runs on the CPU; kernel code runs on the CPU only after a trap.",
+ "elements": [
+  {
+   "id": "user",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 150,
+   "h": 90,
+   "label": "user program",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 105,
+   "r": 42,
+   "label": "CPU",
+   "tone": "ink",
+   "fill": "none",
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "r": 36
+   }
+  },
+  {
+   "id": "kern",
+   "type": "box",
+   "x": 470,
+   "y": 60,
+   "w": 150,
+   "h": 90,
+   "label": "kernel (OS)",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 200,
+    "w": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "user",
+   "to": "cpu",
+   "label": "runs"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "kern",
+   "label": "trap",
+   "tone": "info",
+   "curve": 0.2
+  },
+  {
+   "id": "mb",
+   "type": "bits",
+   "x": 305.0,
+   "y": 190,
+   "bits": "1",
+   "cell": 30,
+   "labels": [
+    "mode bit"
+   ],
+   "highlight": [
+    0
+   ],
+   "narrow": {
+    "x": 155.0,
+    "y": 200
+   }
+  },
+  {
+   "id": "can",
+   "type": "table",
+   "x": 20,
+   "y": 250,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "mode",
+     "bit",
+     "privileged?"
+    ],
+    [
+     "user",
+     "1",
+     "trap"
+    ],
+    [
+     "kernel",
+     "0",
+     "execute"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 270,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 380,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 400,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A user program is running on the CPU. The mode bit is 1: USER mode. In user mode the CPU executes only non-privileged instructions — arithmetic, loads, jumps.",
+   "patches": [
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "highlight": [
+       0
+      ],
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "user",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "user program running, mode bit = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel (operating system) is also code that runs on this CPU — but only with the mode bit 0. Nothing in user mode can set the bit to 0; that is the whole point of the design.",
+   "patches": [
+    {
+     "id": "kern",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "info",
+      "label": "trap"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel runs only with bit = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The only way from user to kernel is a trap: a system call, an interrupt or an exception switches the bit to 0 and jumps to kernel code. There is no instruction a user program can execute to enter kernel mode directly.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "label": "trap"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trap is the only door into the kernel"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why two modes at all? Protection. If user code could run privileged instructions (I/O, halt, clearing memory, touching the interrupt table), one buggy or malicious program could damage every other program and the OS itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "dual mode = protection for all processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In user mode a privileged instruction does not execute: the hardware raises a trap instead (the instruction is simply refused). Watch: the user program tries an IN (I/O) instruction.",
+   "patches": [
+    {
+     "id": "user",
+     "set": {
+      "label": "user: IN ...",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IN in user mode -> trap, not executed",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The trap transfers control to the kernel (bit becomes 0), and the kernel's handler decides what to do — typically it either performs the operation on the process's behalf or kills the process.",
+   "patches": [
+    {
+     "id": "mb",
+     "set": {
+      "bits": "0",
+      "labels": [
+       "0=kernel"
+      ]
+     }
+    },
+    {
+     "id": "kern",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "kernel ISR"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trap taken: bit = 0, kernel handles it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In kernel mode the same IN instruction executes fine (success). Privileged instructions are allowed only with bit 0.",
+   "patches": [
+    {
+     "id": "kern",
+     "set": {
+      "label": "kernel: IN executes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IN in kernel mode executes normally",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Leaving kernel mode is easy and needs no interrupt: the kernel clears the bit back to 1 on the return path (e.g. return-from-trap). So control flows user -> kernel only by trap, but kernel -> user freely.",
+   "patches": [
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "kern",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "kernel (OS)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel returns: bit = 1 again, no trap needed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap table: user mode = bit 1, privileged instructions trap; kernel mode = bit 0, they execute. This single bit is the hardware foundation of every protection question in GATE.",
+   "patches": [
+    {
+     "id": "can",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "mode bit: 1=user (trap on privileged), 0=kernel (all allowed)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,862 @@
+{
+ "version": 1,
+ "title": "One system call: user -> kernel -> user",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "Follow read(0, buf, 10) from user code into the kernel and back: 8 steps, the mode bit flips twice, PC and PSW are saved on the kernel stack.",
+ "elements": [
+  {
+   "id": "ul",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "user mode",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ucode",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 230,
+   "lineH": 20,
+   "lines": [
+    "#include <unistd.h>",
+    "int main(void) {",
+    "    char buf[10];",
+    "    read(0, buf, 10);",
+    "    ...",
+    "}"
+   ],
+   "numbers": true,
+   "size": 11,
+   "current": 0,
+   "narrow": {
+    "x": 10,
+    "w": 150,
+    "size": 9
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "node",
+   "cx": 350,
+   "cy": 120,
+   "r": 34,
+   "label": "CPU",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "narrow": {
+    "cx": 170,
+    "cy": 205,
+    "r": 26,
+    "size": 11
+   }
+  },
+  {
+   "id": "kl",
+   "type": "text",
+   "x": 400,
+   "y": 40,
+   "text": "kernel mode",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 11
+   }
+  },
+  {
+   "id": "kcode",
+   "type": "code",
+   "x": 400,
+   "y": 56,
+   "w": 220,
+   "lineH": 20,
+   "lines": [
+    "vector 128: sys_read",
+    "save PC, PSW -> kernel stack",
+    "dispatch table[nr]",
+    "sys_read() { ... }",
+    "iret"
+   ],
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "x": 180,
+    "w": 150,
+    "size": 9
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "ucode",
+   "to": "cpu"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "kcode",
+   "label": "trap",
+   "tone": "accent",
+   "curve": 0.25
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "kcode",
+   "to": "cpu",
+   "label": "iret",
+   "tone": "success",
+   "curve": -0.25
+  },
+  {
+   "id": "stk",
+   "type": "stack",
+   "x": 20,
+   "y": 220,
+   "w": 90,
+   "cellH": 22,
+   "items": [],
+   "cap": 4,
+   "label": "kernel stack",
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "w": 80
+   }
+  },
+  {
+   "id": "mb",
+   "type": "bits",
+   "x": 335,
+   "y": 190,
+   "bits": "1",
+   "cell": 30,
+   "labels": [
+    "mode bit"
+   ],
+   "narrow": {
+    "x": 155,
+    "y": 250
+   }
+  },
+  {
+   "id": "seq",
+   "type": "table",
+   "x": 250,
+   "y": 220,
+   "cellW": 123,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "step",
+     "mode"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 110,
+    "y": 300,
+    "cellW": 73
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 470,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 530,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Step 1/8: user code calls the C library wrapper. Mode bit is now 1 (user).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "user code calls the C library wrapper"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2/8: wrapper copies arguments and the syscall number into registers. Mode bit is now 1 (user).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wrapper copies arguments and the syscall number into registers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3/8: wrapper executes the trap instruction (e.g. syscall/int 0x80). Mode bit is now 1 (user).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wrapper executes the trap instruction (e.g. syscall/int 0x80)"
+     }
+    },
+    {
+     "id": "ucode",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "label": "trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4/8: hardware saves PC and PSW, sets mode bit to KERNEL, jumps via the vector table. Mode bit is now 0 (kernel).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ],
+       [
+        "4",
+        "save state",
+        "kern"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "0",
+      "labels": [
+       "0=kernel"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hardware saves PC and PSW, sets mode bit to KERNEL, jumps via the vector table"
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "items": [
+       "PSW",
+       "PC"
+      ]
+     }
+    },
+    {
+     "id": "kcode",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 5/8: kernel looks up the syscall number in its dispatch table. Mode bit is now 0 (kernel).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ],
+       [
+        "4",
+        "save state",
+        "kern"
+       ],
+       [
+        "5",
+        "dispatch",
+        "kern"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "0",
+      "labels": [
+       "0=kernel"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel looks up the syscall number in its dispatch table"
+     }
+    },
+    {
+     "id": "kcode",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 6/8: kernel runs the read handler in kernel mode. Mode bit is now 0 (kernel).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ],
+       [
+        "4",
+        "save state",
+        "kern"
+       ],
+       [
+        "5",
+        "dispatch",
+        "kern"
+       ],
+       [
+        "6",
+        "handler",
+        "kern"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "0",
+      "labels": [
+       "0=kernel"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel runs the read handler in kernel mode"
+     }
+    },
+    {
+     "id": "kcode",
+     "set": {
+      "current": 3,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 7/8: handler finishes; kernel executes return-from-trap. Mode bit is now 0 (kernel).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ],
+       [
+        "4",
+        "save state",
+        "kern"
+       ],
+       [
+        "5",
+        "dispatch",
+        "kern"
+       ],
+       [
+        "6",
+        "handler",
+        "kern"
+       ],
+       [
+        "7",
+        "iret",
+        "kern"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "0",
+      "labels": [
+       "0=kernel"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "handler finishes; kernel executes return-from-trap"
+     }
+    },
+    {
+     "id": "kcode",
+     "set": {
+      "current": 4,
+      "tone": "ink",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 8/8: hardware restores PC, PSW and the mode bit; user code continues. Mode bit is now 1 (user).",
+   "patches": [
+    {
+     "id": "seq",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "step",
+        "mode"
+       ],
+       [
+        "1",
+        "call wrap",
+        "user"
+       ],
+       [
+        "2",
+        "set args",
+        "user"
+       ],
+       [
+        "3",
+        "trap",
+        "user"
+       ],
+       [
+        "4",
+        "save state",
+        "kern"
+       ],
+       [
+        "5",
+        "dispatch",
+        "kern"
+       ],
+       [
+        "6",
+        "handler",
+        "kern"
+       ],
+       [
+        "7",
+        "iret",
+        "kern"
+       ],
+       [
+        "8",
+        "resume",
+        "user"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "bits": "1",
+      "labels": [
+       "1=user"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hardware restores PC, PSW and the mode bit; user code continues"
+     }
+    },
+    {
+     "id": "stk",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "kcode",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "ucode",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done: one system call `read` crossed user -> kernel -> user. The mode bit flipped exactly 2 times (1->0 on the trap, 0->1 on the return). The hardware saved PC+PSW on the kernel stack during the crossing, so the user program resumes exactly where it stopped.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "one syscall = 2 mode flips, PC/PSW saved and restored",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why this design? The user program never touches devices or kernel memory directly — it asks via the trap, and the kernel validates every argument. That is what makes a multi-user system safe: GATE 1999 asks exactly how the trap is invoked (a software interrupt), and GATE 2023 asks which events guarantee the user->kernel switch (system calls and page faults).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "the trap is the only safe door into the kernel"
+     }
+    }
+   ]
+  }
+ ]
+}

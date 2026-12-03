@@ -1,0 +1,466 @@
+{
+ "version": 1,
+ "title": "Microkernel, modules and hybrid structures",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 396,
+  "below": 560
+ },
+ "intro": "Microkernel: only IPC/scheduling/VM/ISRs stay in the kernel; file system and drivers are user-space servers reached by messages. Then modules and the hybrid compromise.",
+ "elements": [
+  {
+   "id": "mk",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 200,
+   "h": 160,
+   "label": "",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 56,
+    "w": 150,
+    "h": 96,
+    "size": 10
+   }
+  },
+  {
+   "id": "k1",
+   "type": "box",
+   "x": 32,
+   "y": 104,
+   "w": 176,
+   "h": 30,
+   "label": "IPC + scheduling",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 18,
+    "y": 86,
+    "w": 134,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "k2",
+   "type": "box",
+   "x": 32,
+   "y": 142,
+   "w": 176,
+   "h": 30,
+   "label": "low-level VM + ISRs",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 18,
+    "y": 118,
+    "w": 134,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "srv1",
+   "type": "box",
+   "x": 280,
+   "y": 120,
+   "w": 170,
+   "h": 44,
+   "label": "file-system server (user)",
+   "tone": "info",
+   "fill": "info",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 180,
+    "y": 56,
+    "w": 150,
+    "h": 40,
+    "size": 9
+   }
+  },
+  {
+   "id": "srv2",
+   "type": "box",
+   "x": 280,
+   "y": 176,
+   "w": 170,
+   "h": 44,
+   "label": "device drivers (user)",
+   "tone": "info",
+   "fill": "info",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 180,
+    "y": 104,
+    "w": 150,
+    "h": 40,
+    "size": 9
+   }
+  },
+  {
+   "id": "u",
+   "type": "box",
+   "x": 500,
+   "y": 60,
+   "w": 140,
+   "h": 44,
+   "label": "user app",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 180,
+    "y": 152,
+    "w": 150,
+    "h": 34,
+    "size": 9
+   }
+  },
+  {
+   "id": "mkl",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "microkernel",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "m1",
+   "type": "arrow",
+   "from": "u",
+   "to": "mk"
+  },
+  {
+   "id": "m2",
+   "type": "arrow",
+   "from": "mk",
+   "to": "srv1",
+   "label": "message",
+   "tone": "warning",
+   "curve": 0.18
+  },
+  {
+   "id": "m3",
+   "type": "arrow",
+   "from": "srv1",
+   "to": "mk",
+   "label": "reply",
+   "tone": "warning",
+   "curve": -0.18
+  },
+  {
+   "id": "m4",
+   "type": "arrow",
+   "from": "mk",
+   "to": "srv2",
+   "label": "message",
+   "tone": "warning",
+   "curve": -0.18
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 240,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "structure",
+     "in kernel",
+     "talk by"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 216,
+    "cellW": 106.6667,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 366,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The opposite extreme of the monolithic kernel. Watch what stays inside the kernel (very little) and what moves out to user-space servers — and how they talk (messages, not calls).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "watch what stays in the kernel"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Microkernel: the kernel keeps only what MUST be privileged — inter-process communication, scheduling, low-level memory management and interrupt handling. Everything else runs as ordinary user-space processes.",
+   "patches": [
+    {
+     "id": "mk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "k2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "microkernel core = IPC, sched, low-level VM, ISRs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The file system, device drivers and more run as user-space SERVERS. A system call traps into the microkernel, which forwards the request as a MESSAGE to the right server and relays the reply — path length 5, and every hop is a message, not a call.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "syscall path: trap -> kernel -> msg -> server -> msg back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Microkernel benefit: reliability — if the file-server crashes, only it dies and the kernel restarts it; the rest of the system is untouched. MINIX, QNX and Mach are built this way. Cost: every service is a message round trip, so it is slower than a direct call.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "m4",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "reliable but slower: message passing per service"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Modules: keep the monolithic core but let drivers and services be LOADED and unloaded at runtime as kernel modules, registered through hook interfaces (Linux LKMs). They still run in kernel mode — dynamic, but a bug still crashes all.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "in kernel",
+        "talk by"
+       ],
+       [
+        "microkernel",
+        "IPC+sched+VM",
+        "messages"
+       ],
+       [
+        "modules",
+        "core + modules",
+        "hooks"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "modules: dynamic, but still kernel mode"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hybrid: a monolithic core for the performance-critical services plus microkernel-style servers where reliability pays — macOS (XNU) and Windows NT are hybrids. Modern Linux is best described as a hybrid too: monolithic core + loadable modules.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "in kernel",
+        "talk by"
+       ],
+       [
+        "microkernel",
+        "IPC+sched+VM",
+        "messages"
+       ],
+       [
+        "modules",
+        "core + modules",
+        "hooks"
+       ],
+       [
+        "hybrid",
+        "core + servers",
+        "both"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hybrid = monolithic core + user-space servers (macOS, Windows)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap of the trade-off: microkernel moves everything possible to user space and pays with message-passing delay; modules keep everything in kernel mode and pay with fragility but gain dynamism; hybrid picks per service. GATE asks which services must stay in the kernel (IPC, scheduling, low-level VM, interrupt handling) and which can be servers (file system, drivers).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel keeps: IPC, sched, low-level VM, ISRs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Examples to remember: MINIX/QNX/Mach = microkernel; Linux LKMs/Solaris = modules; macOS XNU and Windows NT = hybrid; Linux overall = hybrid (monolithic core + modules). If a GATE option says 'the file system always runs in kernel mode', that is true for monolithic/hybrid Linux but FALSE for a pure microkernel — read the structure named in the question.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "read the structure named in the question",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

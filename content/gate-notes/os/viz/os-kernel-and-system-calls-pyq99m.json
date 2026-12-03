@@ -1,0 +1,532 @@
+{
+ "version": 1,
+ "title": "PYQ 1999: match OS abstractions to hardware",
+ "width": 640,
+ "height": 454,
+ "narrow": {
+  "width": 340,
+  "height": 454,
+  "below": 560
+ },
+ "intro": "GATE 1999 (matching): thread, virtual address space, file system, signal — which hardware does each abstract? Evaluate the four option sets.",
+ "elements": [
+  {
+   "id": "p0",
+   "type": "text",
+   "x": 20,
+   "y": 56,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "x": 20,
+   "y": 82,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "x": 20,
+   "y": 108,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "p3",
+   "type": "text",
+   "x": 20,
+   "y": 134,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "pl",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "correct matching:",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 240,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 424,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "evaluate every option against the mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A thread is the OS's abstraction of the CPU: it is a sequence of instructions the processor executes. So A pairs with 3, not 2 — option A and B both get this wrong.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A wrong: thread is not memory",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A virtual address space is the abstraction of MEMORY: each process gets its own private address range, backed by physical memory and the MMU. So B pairs with 2.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ],
+       [
+        "B",
+        "A-1, B-2, C-3, D-4",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B wrong: signal is not disk",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A file system is the abstraction of the DISK: files are byte sequences the OS stores on and reads from disk blocks. So C pairs with 4.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ],
+       [
+        "B",
+        "A-1, B-2, C-3, D-4",
+        "no"
+       ],
+       [
+        "C",
+        "A-3, B-2, C-4, D-1",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C TRUE: A-3 B-2 C-4 D-1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A signal is the OS's abstraction of an INTERRUPT: Ctrl-C raises a hardware interrupt, the kernel converts it into a signal delivered to the process. So D pairs with 1 — option C is the only one with all four right.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ],
+       [
+        "B",
+        "A-1, B-2, C-3, D-4",
+        "no"
+       ],
+       [
+        "C",
+        "A-3, B-2, C-4, D-1",
+        "yes"
+       ],
+       [
+        "D",
+        "A-4, B-1, C-2, D-3",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D wrong: all four mismatched",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crossing out: the false options fail for the reason just given — usually an 'always/never' that the mechanism does not support. Only the options whose mechanism is unconditional survive.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ],
+       [
+        "B",
+        "A-1, B-2, C-3, D-4",
+        "no"
+       ],
+       [
+        "C",
+        "A-3, B-2, C-4, D-1",
+        "yes"
+       ],
+       [
+        "D",
+        "A-4, B-1, C-2, D-3",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "false options crossed out (verdict column)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer C (A-3, B-2, C-4, D-1): the CPU schedules threads, memory backs virtual address spaces, the disk stores files, and interrupts become signals.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "A-2, B-4, C-3, D-1",
+        "no"
+       ],
+       [
+        "B",
+        "A-1, B-2, C-3, D-4",
+        "no"
+       ],
+       [
+        "C",
+        "A-3, B-2, C-4, D-1",
+        "yes"
+       ],
+       [
+        "D",
+        "A-4, B-1, C-2, D-3",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tip: for mode/kernel questions, always ask two things — does the event transfer control to the kernel (a trap/interrupt), and does it change WHICH process runs (a context switch)? Most wrong options confuse the two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap vs context switch — keep them apart"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The four correct pairs: Thread -> CPU (3), virtual address space -> Memory (2), file system -> Disk (4), signal -> Interrupt (1). The OS exists to turn raw hardware into clean abstractions.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "text": "A. Thread  ->  3. CPU",
+      "tone": "success",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "text": "B. Virtual address space  ->  2. Memory",
+      "tone": "success",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "text": "C. File system  ->  4. Disk",
+      "tone": "success",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "text": "D. Signal  ->  1. Interrupt",
+      "tone": "success",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A-3, B-2, C-4, D-1 = option C",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

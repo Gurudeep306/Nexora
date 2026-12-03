@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "title": "The C library wrapper sits between you and the kernel",
+ "width": 640,
+ "height": 512,
+ "narrow": {
+  "width": 340,
+  "height": 466,
+  "below": 560
+ },
+ "intro": "printf formats in a user-mode buffer and calls write only on flush; malloc calls brk/mmap only when the heap must grow; strlen never traps. Which calls always invoke a system call?",
+ "elements": [
+  {
+   "id": "up",
+   "type": "box",
+   "x": 20,
+   "y": 50,
+   "w": 186.66666666666666,
+   "h": 46,
+   "label": "user program",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "h": 40,
+    "size": 10
+   }
+  },
+  {
+   "id": "lib",
+   "type": "box",
+   "x": 20,
+   "y": 116,
+   "w": 186.66666666666666,
+   "h": 46,
+   "label": "C library (user mode)",
+   "tone": "info",
+   "fill": "info",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 100,
+    "w": 320,
+    "h": 40,
+    "size": 10
+   }
+  },
+  {
+   "id": "ker",
+   "type": "box",
+   "x": 20,
+   "y": 182,
+   "w": 186.66666666666666,
+   "h": 46,
+   "label": "kernel",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 150,
+    "w": 320,
+    "h": 40,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "up",
+   "to": "lib"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "lib",
+   "to": "ker",
+   "label": "trap",
+   "tone": "accent"
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 300,
+   "y": 50,
+   "w": 320,
+   "lineH": 20,
+   "lines": [
+    "printf(\"hi\");",
+    "-> format into buffer",
+    "-> if full: write(1,...)",
+    "write = syscall trap",
+    "strlen(s): pure loop",
+    "malloc: brk only if heap grows"
+   ],
+   "numbers": true,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 250,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "libc call",
+     "system call?",
+     "always?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 220,
+    "cellW": 106.6667,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 482,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 436,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "printf(): a system call only when needed (write); on a warm heap/buffer no trap happens, so not always.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "printf: syscall=write, always=False"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "malloc(): a system call only when needed (brk/mmap); on a warm heap/buffer no trap happens, so not always.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "malloc: syscall=brk/mmap, always=False"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "strlen(): usually NO system call — it is pure user-mode code (none), so it does not always trap.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ],
+       [
+        "strlen",
+        "None",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "strlen: syscall=None, always=False"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "exit(): always a system call (exit_group) — it cannot be done in user mode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ],
+       [
+        "strlen",
+        "None",
+        "no"
+       ],
+       [
+        "exit",
+        "exit_group",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit: syscall=exit_group, always=True"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "sleep(): always a system call (nanosleep) — it cannot be done in user mode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ],
+       [
+        "strlen",
+        "None",
+        "no"
+       ],
+       [
+        "exit",
+        "exit_group",
+        "yes"
+       ],
+       [
+        "sleep",
+        "nanosleep",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sleep: syscall=nanosleep, always=True"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "getpid(): always a system call (getpid) — it cannot be done in user mode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ],
+       [
+        "strlen",
+        "None",
+        "no"
+       ],
+       [
+        "exit",
+        "exit_group",
+        "yes"
+       ],
+       [
+        "sleep",
+        "nanosleep",
+        "yes"
+       ],
+       [
+        "getpid",
+        "getpid",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "getpid: syscall=getpid, always=True"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The layers: user program -> C library -> kernel. The library (libc) runs in USER mode; only when it must cross into the kernel does it execute the trap instruction. That is why 'printf' is not itself a system call — it formats in a user-mode buffer and calls write() only when the buffer flushes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "libc runs in user mode; only the trap enters the kernel"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So which libc calls ALWAYS invoke a system call in a single-threaded UNIX process? Only those that cannot be satisfied in user mode: exit (ends the process) and sleep (must wait on the kernel timer) — GATE 2021's answer A and C. malloc may reuse free heap blocks and strlen is a pure loop: neither always traps.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "libc call",
+        "system call?",
+        "always?"
+       ],
+       [
+        "printf",
+        "write",
+        "no"
+       ],
+       [
+        "malloc",
+        "brk/mmap",
+        "no"
+       ],
+       [
+        "strlen",
+        "None",
+        "no"
+       ],
+       [
+        "exit",
+        "exit_group",
+        "yes"
+       ],
+       [
+        "sleep",
+        "nanosleep",
+        "yes"
+       ],
+       [
+        "getpid",
+        "getpid",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "always syscall: exit, sleep (GATE 2021: A, C)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule for the exam: a C library function always makes a system call iff there is no way to do its job in user mode. Process control (exit), waiting (sleep), identity (getpid), file I/O (open/read/write/close) — always. Pure computation (strlen, sqrt) or cached (malloc with a warm heap, printf with room in the buffer) — not always.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "always-syscall = cannot be done in user mode",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

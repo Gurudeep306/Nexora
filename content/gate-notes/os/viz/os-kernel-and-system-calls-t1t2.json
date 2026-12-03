@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "title": "Mode switch (t1) vs context switch (t2)",
+ "width": 640,
+ "height": 488,
+ "narrow": {
+  "width": 340,
+  "height": 488,
+  "below": 560
+ },
+ "intro": "GATE 2011's comparison. A mode switch does 4 small operations (PC, PSW, mode bit); a context switch does 8 (full PCB save, scheduler, new PCB load).",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 60,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "t1 mode switch",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "t2 context switch",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 10,
+   "unit": " ops",
+   "label": "what each switch must do",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "ops",
+   "type": "table",
+   "x": 20,
+   "y": 220,
+   "cellW": 300,
+   "cellH": 22,
+   "rows": [
+    [
+     "t1 mode switch",
+     "t2 context switch"
+    ],
+    [
+     "save PC+PSW",
+     "save regs+PC+PSW"
+    ],
+    [
+     "set mode bit",
+     "save mem-map"
+    ],
+    [
+     "jump via vector",
+     "record accounting"
+    ],
+    [
+     "restore",
+     "run scheduler"
+    ],
+    [
+     "",
+     "update queues"
+    ],
+    [
+     "",
+     "load new PCB"
+    ],
+    [
+     "",
+     "switch addr space"
+    ],
+    [
+     "",
+     "jump to new proc"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 458,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2011 sets up two times: t1 = switching between user and kernel MODES, t2 = switching between two PROCESSES (context switch). The question: which is bigger? Watch what each one must save.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "t1 = mode switch, t2 = context switch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A mode switch only saves the CPU's tiny privileged state — PC, PSW and the mode bit — and jumps through the interrupt vector: 4 small operations. No process state is touched; the same process continues afterwards.",
+   "patches": [
+    {
+     "id": "ops",
+     "set": {
+      "rows": [
+       [
+        "t1 mode switch",
+        "t2 context switch"
+       ],
+       [
+        "save PC+PSW",
+        "save regs+PC+PSW"
+       ],
+       [
+        "set mode bit",
+        "save mem-map"
+       ],
+       [
+        "jump via vector",
+        "record accounting"
+       ],
+       [
+        "restore",
+        "run scheduler"
+       ],
+       [
+        "",
+        "update queues"
+       ],
+       [
+        "",
+        "load new PCB"
+       ],
+       [
+        "",
+        "switch addr space"
+       ],
+       [
+        "",
+        "jump to new proc"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "t1 mode switch",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "t2 context switch",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "mode switch: 4 ops (PC, PSW, mode bit, vector jump)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch must save the WHOLE process state into its PCB — 8 operations in the right column: all registers, PC, PSW, memory-map state, accounting...",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "t1 mode switch",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "t2 context switch",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ops",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "context switch starts: 8 ops total"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "...then the scheduler runs and picks the next process, kernel queues are updated, and the new PCB is loaded: registers, PC, PSW, memory state, address space (ASID/TLB). Only then does the new process run in user mode.",
+   "patches": [
+    {
+     "id": "ops",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scheduler + PCB load finish the switch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every context switch includes two mode switches inside it (kernel in, user out), but adds the full PCB save/load and the scheduler's decision. So t1 < t2, always — GATE 2011's answer C. The mode bit flips in a mode switch, but no process change happens.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "t1 < t2 always (GATE 2011: option C)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Counting for exams, step by step: a plain system call = 2 mode switches (user->kernel on the trap, kernel->user on return), 0 context switches. Total mode flips: 2.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "plain syscall: 2 mode flips, 0 context switches"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A timer interrupt that makes the scheduler pick another process = 2 mode switches (in on the IRQ, out on IRET) PLUS 1 context switch (PCB save of the old, PCB load of the new). A device interrupt for another process = 2 mode flips, 0 context switches. Count them separately — that is the whole question.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "timer reschedule: 2 mode + 1 context switch",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary with the numbers: t1 does 4 small operations, t2 does 8 — so t1 < t2 (GATE 2011 answer C). A system call costs 2 mode flips and no context switch; only a scheduling decision on top of an interrupt adds the context switch. Mode switches are cheap; context switches are the expensive ones.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "t1 mode switch",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "t2 context switch",
+        "value": 8,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t1=4 ops < t2=8 ops — mode switch is cheaper",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

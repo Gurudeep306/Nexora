@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "title": "PYQ 2001: privileged -> non-privileged mode change",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 340,
+  "height": 274,
+  "below": 560
+ },
+ "intro": "GATE 2001: how does the CPU go from privileged mode back to non-privileged? Note the asymmetry: entering kernel mode needs a trap; leaving it does not.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 244,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "evaluate every option against the mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A hardware interrupt goes the OTHER way: it sets the mode bit to kernel (privileged). It can never drop the CPU into user mode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: wrong direction",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A software interrupt (trap) also enters kernel mode — system calls use it to go user -> kernel, not back.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "a software interrupt",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: wrong direction",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No privileged instruction is needed to LEAVE kernel mode. The kernel returns to user mode on its ordinary return path, restoring the saved PSW whose mode bit is 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "a software interrupt",
+        "no"
+       ],
+       [
+        "C",
+        "a privileged, non-interrupting instr",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: not needed",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Correct (GATE 2001 answer D): the privileged -> non-privileged change needs no interrupt at all — a non-privileged instruction on the kernel's return path does it, because the kernel is allowed to lower its own privileges. Only entering kernel mode requires a trap.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "a software interrupt",
+        "no"
+       ],
+       [
+        "C",
+        "a privileged, non-interrupting instr",
+        "no"
+       ],
+       [
+        "D",
+        "a non-privileged non-interrupting one",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: TRUE — no trap needed to drop privileges",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crossing out: the false options fail for the reason just given — usually an 'always/never' that the mechanism does not support. Only the options whose mechanism is unconditional survive.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "a software interrupt",
+        "no"
+       ],
+       [
+        "C",
+        "a privileged, non-interrupting instr",
+        "no"
+       ],
+       [
+        "D",
+        "a non-privileged non-interrupting one",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "false options crossed out (verdict column)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer D. Traps and interrupts only ever raise privilege (user -> kernel). Dropping back is done by the kernel itself on the return path, with no interrupt — so a non-privileged instruction suffices.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "a hardware interrupt",
+        "no"
+       ],
+       [
+        "B",
+        "a software interrupt",
+        "no"
+       ],
+       [
+        "C",
+        "a privileged, non-interrupting instr",
+        "no"
+       ],
+       [
+        "D",
+        "a non-privileged non-interrupting one",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tip: for mode/kernel questions, always ask two things — does the event transfer control to the kernel (a trap/interrupt), and does it change WHICH process runs (a context switch)? Most wrong options confuse the two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap vs context switch — keep them apart"
+     }
+    }
+   ]
+  }
+ ]
+}
