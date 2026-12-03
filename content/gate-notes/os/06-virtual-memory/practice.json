@@ -1,0 +1,652 @@
+[
+ {
+  "id": "nx-os-06-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process references a page whose page-table entry has the valid bit V = 0. What does the MMU do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Reads the page from disk itself and completes the access"
+   },
+   {
+    "l": "B",
+    "t": "Raises a page-fault trap to the operating system"
+   },
+   {
+    "l": "C",
+    "t": "Returns physical address 0"
+   },
+   {
+    "l": "D",
+    "t": "Sets V = 1 and retries without involving the OS"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "V = 0 means the page is not in any frame; the MMU cannot touch the disk, so it raises a page-fault interrupt.",
+   "The OS handler loads the page, sets V = 1, and retries the instruction."
+  ],
+  "concept": "The valid bit: V=0 -> page-fault trap; the OS, not the MMU, does the disk I/O.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The MMU has no disk path; only the OS handler performs the disk read."
+   },
+   {
+    "answer": "D",
+    "why": "Setting V=1 without loading the page would hand out a frame that holds nothing."
+   }
+  ],
+  "blocks": [
+   "valid-bit",
+   "fault-trap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a pure demand paging system, which statement about the first reference to any page is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is guaranteed to hit, because pages are prefetched"
+   },
+   {
+    "l": "B",
+    "t": "It may hit if the page was swapped in earlier by another process"
+   },
+   {
+    "l": "C",
+    "t": "It always causes a page fault, because nothing is loaded in advance"
+   },
+   {
+    "l": "D",
+    "t": "It faults only if the page is dirty"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Pure demand paging starts a process with zero pages in memory; pages are loaded only on first reference.",
+   "Hence the very first reference to a page — even the first instruction fetch — always faults."
+  ],
+  "concept": "Pure demand paging loads nothing in advance; the first touch of a page always faults.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Demand paging never prefetches in the basic model; prefetching is the opposite policy."
+   },
+   {
+    "answer": "D",
+    "why": "Dirty describes a page written since it was loaded; it says nothing about the first reference."
+   }
+  ],
+  "blocks": [
+   "pure-demand",
+   "demand-paging"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pure demand paging system has 100-byte pages and room for exactly ONE page in memory. The address trace is 500, 600, 600, 700, 600. How many page faults occur?",
+  "answer": 4,
+  "solution": [
+   "Page = floor(address / 100): 5, 6, 6, 7, 6.",
+   "With one frame, every change of page faults: 5 (fault), 6 (fault), 6 (hit — same page still loaded), 7 (fault), 6 (fault) = 4 faults."
+  ],
+  "concept": "With one frame, faults = number of page changes in the trace (page = address / page size).",
+  "common_wrong": [
+   {
+    "answer": "5",
+    "why": "Counts the repeated 600 as a fault; a repeat of the resident page is a hit."
+   },
+   {
+    "answer": "3",
+    "why": "Counts distinct pages (5, 6, 7) instead of page changes."
+   }
+  ],
+  "blocks": [
+   "pure-demand",
+   "fault-service"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Memory access takes 100 ns, page-fault service takes 8 ms, and one page fault occurs per 10^5 memory accesses. The effective memory access time is approximately:",
+  "options": [
+   {
+    "l": "A",
+    "t": "100 ns"
+   },
+   {
+    "l": "B",
+    "t": "108 ns"
+   },
+   {
+    "l": "C",
+    "t": "180 ns"
+   },
+   {
+    "l": "D",
+    "t": "8000 ns"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "8 ms = 8 x 10^6 ns; p = 10^-5, so p x t_f = 80 ns.",
+   "EMAT = (1-p) x 100 + 80 ≈ 180 ns. The rare fault adds 80% on top of the raw access."
+  ],
+  "concept": "EMAT with faults: rare x huge must be multiplied before judging (p x t_f = 80 ns vs 100 ns).",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Ignores the fault term entirely; 10^-5 is not zero when multiplied by 8 x 10^6 ns."
+   },
+   {
+    "answer": "B",
+    "why": "Adds p as if it were 8 ns; the units were not converted (8 ms = 8,000,000 ns)."
+   },
+   {
+    "answer": "D",
+    "why": "Uses the fault service time as if every access faulted."
+   }
+  ],
+  "blocks": [
+   "emat-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An instruction takes 5 µs of CPU time. A page fault takes an additional 8 ms, and on average one page fault occurs every 1000 instructions. The effective instruction time is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "5.008 µs"
+   },
+   {
+    "l": "B",
+    "t": "13 µs"
+   },
+   {
+    "l": "C",
+    "t": "8005 µs"
+   },
+   {
+    "l": "D",
+    "t": "4 µs"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Fault rate per instruction = 1/1000; 8 ms = 8000 µs; j/k = 8000/1000 = 8 µs.",
+   "Effective time = i + j/k = 5 + 8 = 13 µs."
+  ],
+  "concept": "Per-instruction EMAT: the fault cost j is shared over k instructions — i + j/k.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Treats 8 ms as 8 µs — unit error."
+   },
+   {
+    "answer": "C",
+    "why": "Charges a full fault to every instruction instead of one fault per 1000."
+   },
+   {
+    "answer": "D",
+    "why": "Divides the instruction time by k as well; only the fault cost is shared."
+   }
+  ],
+  "blocks": [
+   "emat-instr",
+   "emat-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a system with a TLB and demand paging, which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A TLB hit can still cause a page fault, because the page may have been evicted"
+   },
+   {
+    "l": "B",
+    "t": "Page faults can be discovered only on the TLB-miss path, where the PTE is read"
+   },
+   {
+    "l": "C",
+    "t": "Every page fault first causes a TLB hit"
+   },
+   {
+    "l": "D",
+    "t": "The TLB stores the valid bit, so the page table is never read"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A TLB entry caches a translation that was valid when loaded, so a hit implies the page is in memory.",
+   "The valid bit lives in the PTE, read only on a TLB miss — hence faults multiply by (1-h), not by 1."
+  ],
+  "concept": "TLB hit implies page present; faults are found only on the TLB-miss path.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A cached translation is always a resident page; eviction also invalidates the TLB entry."
+   },
+   {
+    "answer": "D",
+    "why": "The valid bit belongs to the PTE; the TLB caches translations, not the page table."
+   }
+  ],
+  "blocks": [
+   "tlb-fault",
+   "valid-bit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "TLB lookup takes 10 ns, a memory access takes 50 ns, the TLB hit ratio is 0.9, and 1% of the TLB-miss references cause a page fault. Page-fault service takes 1 ms. What is the effective memory access time in ns? (Round to the nearest integer.)",
+  "answer": 1065,
+  "solution": [
+   "Hit path: 0.9 x (10 + 50) = 54 ns. Miss path: 0.1 x (10 + 2 x 50) = 11 ns. Base = 65 ns.",
+   "Fault term: (1 - 0.9) x 0.01 x 10^6 ns = 1000 ns. EMAT = 65 + 1000 = 1065 ns."
+  ],
+  "concept": "EMAT with TLB + faults: base TLB EMAT plus (1-h) p t_f — faults only on the miss path.",
+  "common_wrong": [
+   {
+    "answer": "1065 + 10",
+    "why": "Double-counting the TLB lookup in the fault term."
+   }
+  ],
+  "blocks": [
+   "tlb-fault",
+   "emat-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The dirty bit of a page-table entry is used to:",
+  "options": [
+   {
+    "l": "A",
+    "t": "Decide whether the page is in memory (valid)"
+   },
+   {
+    "l": "B",
+    "t": "Avoid writing a page back to disk when it is evicted if it was never modified"
+   },
+   {
+    "l": "C",
+    "t": "Implement the read/write protection check"
+   },
+   {
+    "l": "D",
+    "t": "Choose the victim in FIFO order"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The dirty bit is set on every write; on eviction, only dirty pages are written back to disk.",
+   "Clean pages are dropped for free — this avoids unnecessary writes on the paging device."
+  ],
+  "concept": "Dirty bit: set on write; only dirty victims pay the write-back on eviction.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the valid bit's job, not the dirty bit's."
+   },
+   {
+    "answer": "C",
+    "why": "Protection is the R/W permission bits; the dirty bit tracks modification."
+   }
+  ],
+  "blocks": [
+   "dirty-bit",
+   "write-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A demand-paging system: memory access 20 ns, page-fault service 10 ms, fault rate 10^-6. Half of all faults must first write the dirty victim back, and a write-back takes 5 ms. What is the effective memory access time in ns? (Round to one decimal.)",
+  "answer": 32.5,
+  "solution": [
+   "Average fault cost = 10^7 ns + 0.5 x 5 x 10^6 ns = 1.25 x 10^7 ns.",
+   "EMAT = (1 - 10^-6) x 20 + 10^-6 x 1.25 x 10^7 = 20 + 12.5 = 32.5 ns."
+  ],
+  "concept": "Dirty fraction q of faults adds q x t_w to the fault cost: EMAT = (1-p) t_m + p (t_f + q t_w).",
+  "common_wrong": [
+   {
+    "answer": "30",
+    "why": "Forgot the write-back term: 20 + 10 = 30 ns."
+   },
+   {
+    "answer": "35",
+    "why": "Charged the write-back on every fault: 20 + 10 + 5 = 35 ns."
+   }
+  ],
+  "blocks": [
+   "dirty-bit",
+   "write-back",
+   "emat-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A parent process has 3 pages in memory and calls fork(). The child then writes to exactly one page. With copy-on-write, how many pages are physically copied?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "1"
+   },
+   {
+    "l": "D",
+    "t": "2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "fork() copies only the page table; frames are shared with incremented refcounts and marked read-only.",
+   "The child's single write traps (CoW fault) and copies exactly that one page."
+  ],
+  "concept": "Copy-on-write: fork shares pages; only written pages are copied (one CoW fault per written page).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is eager copying, which CoW exists to avoid."
+   },
+   {
+    "answer": "A",
+    "why": "The write must go somewhere private; one page has to be copied."
+   }
+  ],
+  "blocks": [
+   "cow",
+   "fork-cow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The minimum number of page frames that must be allocated to a running process in a virtual memory environment is determined by:",
+  "options": [
+   {
+    "l": "A",
+    "t": "The instruction set architecture"
+   },
+   {
+    "l": "B",
+    "t": "The page size"
+   },
+   {
+    "l": "C",
+    "t": "The physical memory size"
+   },
+   {
+    "l": "D",
+    "t": "The number of processes in memory"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "An instruction whose operand can straddle a page boundary needs frames for both pages (source and destination).",
+   "How many frames that takes is a property of the ISA's instructions, hence of the architecture."
+  ],
+  "concept": "Minimum frames per process = set by the instruction set (e.g. 2+2 for a page-straddling move).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Page size affects how many pages an instruction spans, not the frame minimum itself."
+   },
+   {
+    "answer": "C",
+    "why": "RAM size bounds the total available, not the per-process minimum."
+   }
+  ],
+  "blocks": [
+   "frame-alloc",
+   "alloc-schemes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "100 frames are shared proportionally between two processes whose address spaces are 10 MB and 30 MB. How many frames does the smaller process get?",
+  "answer": 25,
+  "solution": [
+   "Ratio 10:30 = 1:3; shares are 100 x 10/40 = 25 and 100 x 30/40 = 75.",
+   "The smaller process gets 25 frames."
+  ],
+  "concept": "Proportional allocation: frames in the ratio of address-space sizes (largest-remainder rounding).",
+  "common_wrong": [
+   {
+    "answer": "50",
+    "why": "That is equal allocation, which ignores the sizes."
+   },
+   {
+    "answer": "30",
+    "why": "Confuses the size ratio with the frame share."
+   }
+  ],
+  "blocks": [
+   "alloc-schemes",
+   "frame-alloc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q13",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Where does the swap space reside, and what is it used for?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In RAM; to cache file data"
+   },
+   {
+    "l": "B",
+    "t": "On the disk; to save paged-out process data"
+   },
+   {
+    "l": "C",
+    "t": "In ROM; to store device drivers"
+   },
+   {
+    "l": "D",
+    "t": "In the TLB; to cache translations"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Swap space is a reserved disk region holding process pages that do not fit in memory.",
+   "Evicted pages are written there (swap-out) and faulted pages read back (swap-in)."
+  ],
+  "concept": "Swap space = disk area for process pages; swap-in happens only on a page fault.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Swap must be disk: RAM is what the pages are being evicted FROM."
+   },
+   {
+    "answer": "D",
+    "why": "The TLB caches translations in the MMU, not pages, and lives in hardware."
+   }
+  ],
+  "blocks": [
+   "swap-space"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q14",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 64-bit virtual address space with 4 KB pages and 8-byte page-table entries would need a flat page table of size:",
+  "options": [
+   {
+    "l": "A",
+    "t": "2^32 bytes"
+   },
+   {
+    "l": "B",
+    "t": "2^52 bytes"
+   },
+   {
+    "l": "C",
+    "t": "2^55 bytes = 32 PB"
+   },
+   {
+    "l": "D",
+    "t": "2^64 bytes"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Pages = 2^(64-12) = 2^52; table size = 2^52 x 8 B = 2^55 B = 32 PB.",
+   "This is why 64-bit systems use sparse multilevel page tables with demand-paged table pages."
+  ],
+  "concept": "64-bit case: 2^52 pages; a flat table would be 2^55 B — hence sparse, demand-paged tables.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is the entry COUNT, not the byte size; multiply by 8 B per entry."
+   },
+   {
+    "answer": "D",
+    "why": "That is the whole address space, not the table."
+   }
+  ],
+  "blocks": [
+   "vm-64bit",
+   "addr-space"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a demand-paging system an access costs M units when the page is present and D units when it faults; the measured average is X units. Which expression gives the page-fault rate?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(D - M) / (X - M)$"
+   },
+   {
+    "l": "B",
+    "t": "$(X - M) / (D - M)$"
+   },
+   {
+    "l": "C",
+    "t": "$(D - X) / (D - M)$"
+   },
+   {
+    "l": "D",
+    "t": "$(X - M) / (D - X)$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "X = (1-p) M + p D, so X - M = p (D - M) and p = (X - M) / (D - M).",
+   "Sanity: X = M gives p = 0 (no faults), which only option B satisfies."
+  ],
+  "concept": "Inverting the weighted average: p = (X - M) / (D - M).",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Inverts numerator and denominator."
+   },
+   {
+    "answer": "C",
+    "why": "Gives p = 1 when X = M, the opposite of no faults."
+   }
+  ],
+  "blocks": [
+   "emat-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-06-01-q16",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Increasing the RAM of a computer typically improves performance of a paging workload because:",
+  "options": [
+   {
+    "l": "A",
+    "t": "Virtual memory becomes larger"
+   },
+   {
+    "l": "B",
+    "t": "RAM is intrinsically faster per access"
+   },
+   {
+    "l": "C",
+    "t": "Fewer page faults occur, so the average access time drops"
+   },
+   {
+    "l": "D",
+    "t": "Fewer segmentation faults occur"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "More frames mean a larger resident working set, so the fault rate p falls.",
+   "Since EMAT = (1-p) t_m + p t_f with t_f ~ ms, even a small drop in p cuts the average sharply."
+  ],
+  "concept": "More RAM -> fewer faults -> lower EMAT; the virtual address space size is unchanged.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The VA space is fixed by the address lines; RAM does not change it."
+   },
+   {
+    "answer": "B",
+    "why": "Access time per se is unchanged; the win comes from avoiding faults, not faster RAM."
+   }
+  ],
+  "blocks": [
+   "fault-service",
+   "emat-fault"
+  ],
+  "source": "nexora"
+ }
+]

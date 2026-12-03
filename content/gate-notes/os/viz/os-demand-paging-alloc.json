@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "title": "Frame allocation: equal vs proportional, global vs local",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "100 free frames to split between two processes. Equal gives each 50; proportional gives P1 25 and P2 75 in ratio 10:30.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "100 frames, 2 processes (VA 10 MB and 30 MB)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 66,
+   "w": 600,
+   "h": 170,
+   "bars": [
+    {
+     "label": "equal P1",
+     "value": 0,
+     "tone": "accent"
+    },
+    {
+     "label": "equal P2",
+     "value": 0,
+     "tone": "accent"
+    },
+    {
+     "label": "prop. P1",
+     "value": 0,
+     "tone": "info"
+    },
+    {
+     "label": "prop. P2",
+     "value": 0,
+     "tone": "info"
+    }
+   ],
+   "max": 100,
+   "unit": " frames",
+   "label": "frame allocation",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "mode",
+   "type": "text",
+   "x": 20,
+   "y": 280,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 380,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The OS must decide how many of the 100 frames each process gets. Two axes: HOW MANY (equal vs proportional) and WHOSE frames may be taken on a fault (global vs local replacement).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "two decisions: amount (equal/proportional) + scope (global/local)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Equal allocation: 100 frames / 2 processes = 50 each. Simple and fair by count, but blind to need — P1 (10 MB) wastes frames it never uses while P2 (30 MB) faults constantly.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "equal P1",
+        "value": 50,
+        "tone": "accent"
+       },
+       {
+        "label": "equal P2",
+        "value": 50,
+        "tone": "accent"
+       },
+       {
+        "label": "prop. P1",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "prop. P2",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "equal: 50 + 50 frames, regardless of size"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Proportional allocation: frames in the ratio of address-space sizes 10:30 = 1:3. P1 gets 100x10/40 = 25, P2 gets 75. A big process gets more frames — fewer faults for it.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "equal P1",
+        "value": 50,
+        "tone": "muted"
+       },
+       {
+        "label": "equal P2",
+        "value": 50,
+        "tone": "muted"
+       },
+       {
+        "label": "prop. P1",
+        "value": 25,
+        "tone": "info"
+       },
+       {
+        "label": "prop. P2",
+        "value": 75,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "proportional: 25 + 75 = 100 frames in ratio 1:3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GLOBAL replacement: a faulting process may steal a frame from ANY process (the victim is chosen among all frames). The total frames per process then drift with demand — proportional allocation is only the starting point.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "replacement scope: GLOBAL — victim from all frames"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "global: a process can take another's frame"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LOCAL replacement: a process may only evict its OWN pages; its allocation is fixed (equal or proportional). Local is predictable — a process's fault rate cannot be ruined by others — but it cannot borrow idle frames either.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "replacement scope: LOCAL — victim from own frames only"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "local: fixed allocation, predictable fault rate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process also needs a MINIMUM number of frames, set by the instruction set architecture: e.g. an instruction that can move a word spanning a page boundary needs 2 frames for the source and 2 for the destination (GATE 2004's answer: the ISA decides). Below that minimum the process cannot run at all — faults would recur forever.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "min frames per process: set by the ISA"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "too few frames -> every access faults (thrashing)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Worked check with 3 processes of sizes 10, 30, 60 MB sharing 100 frames proportionally: shares are 10%, 30%, 60% -> 10, 30, 60 frames (largest-remainder rounding keeps the sum at exactly 100).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "100 frames, sizes 10/30/60 -> 10/30/60 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: equal gives 50/50 frames here; proportional gives 25/75 in the ratio 1:3. Global lets a faulting process borrow any frame; local keeps allocations fixed. Most real systems use global replacement with per-process minimums.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "equal 50+50 vs proportional 25+75; global vs local scope",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

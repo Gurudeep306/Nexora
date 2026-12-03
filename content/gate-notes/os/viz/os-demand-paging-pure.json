@@ -1,0 +1,985 @@
+{
+ "version": 1,
+ "title": "Pure demand paging: start empty, load on first touch",
+ "width": 640,
+ "height": 560,
+ "narrow": {
+  "width": 340,
+  "height": 590,
+  "below": 560
+ },
+ "intro": "A process starts with no pages in memory. References to pages 1 2 3 4 1 2 5 1 2 3 4 5 arrive; the first touch of each page faults, afterwards they hit.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "pure demand paging: start with ZERO pages",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 58,
+   "cellW": 200,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "page",
+     "event"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 380,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "fault rate so far",
+     "value": 0
+    }
+   ],
+   "max": 1.0,
+   "unit": "",
+   "label": "share of references that faulted",
+   "narrow": {
+    "x": 10,
+    "y": 400,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 520,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 540,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Reference 1 to page 1: the page has never been loaded, so it faults and is read from disk.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 1.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1: page 1 -> FAULT; fault rate now 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 2 to page 2: the page has never been loaded, so it faults and is read from disk.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 1.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2: page 2 -> FAULT; fault rate now 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 3 to page 3: the page has never been loaded, so it faults and is read from disk.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 1.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3: page 3 -> FAULT; fault rate now 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 4 to page 4: the page has never been loaded, so it faults and is read from disk.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 1.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4: page 4 -> FAULT; fault rate now 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 5 to page 1: the page is already resident: a hit, no disk I/O.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.8,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5: page 1 -> hit; fault rate now 0.8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 6 to page 2: the page is already resident: a hit, no disk I/O.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.6666666666666666,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6: page 2 -> hit; fault rate now 0.6667"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 7 to page 5: it faults — page 5 enters frame 3.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.7142857142857143,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7: page 5 -> FAULT; fault rate now 0.7143"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 8 to page 1: it faults — page 5 enters frame 3.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ],
+       [
+        "8",
+        "1",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.75,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8: page 1 -> FAULT; fault rate now 0.75"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 9 to page 2: the page is already resident: a hit, no disk I/O.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ],
+       [
+        "8",
+        "1",
+        "FAULT"
+       ],
+       [
+        "9",
+        "2",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.6666666666666666,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9: page 2 -> hit; fault rate now 0.6667"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 10 to page 3: the page is already resident: a hit, no disk I/O.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ],
+       [
+        "8",
+        "1",
+        "FAULT"
+       ],
+       [
+        "9",
+        "2",
+        "hit"
+       ],
+       [
+        "10",
+        "3",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.6,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10: page 3 -> hit; fault rate now 0.6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 11 to page 4: the page is already resident: a hit, no disk I/O.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ],
+       [
+        "8",
+        "1",
+        "FAULT"
+       ],
+       [
+        "9",
+        "2",
+        "hit"
+       ],
+       [
+        "10",
+        "3",
+        "hit"
+       ],
+       [
+        "11",
+        "4",
+        "hit"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.5454545454545454,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11: page 4 -> hit; fault rate now 0.5455"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 12 to page 5: it faults — page 5 enters frame 3.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "page",
+        "event"
+       ],
+       [
+        "1",
+        "1",
+        "FAULT"
+       ],
+       [
+        "2",
+        "2",
+        "FAULT"
+       ],
+       [
+        "3",
+        "3",
+        "FAULT"
+       ],
+       [
+        "4",
+        "4",
+        "FAULT"
+       ],
+       [
+        "5",
+        "1",
+        "hit"
+       ],
+       [
+        "6",
+        "2",
+        "hit"
+       ],
+       [
+        "7",
+        "5",
+        "FAULT"
+       ],
+       [
+        "8",
+        "1",
+        "FAULT"
+       ],
+       [
+        "9",
+        "2",
+        "hit"
+       ],
+       [
+        "10",
+        "3",
+        "hit"
+       ],
+       [
+        "11",
+        "4",
+        "hit"
+       ],
+       [
+        "12",
+        "5",
+        "FAULT"
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fault rate",
+        "value": 0.5833333333333334,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12: page 5 -> FAULT; fault rate now 0.5833"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the first pass loads the working set [1, 2, 3, 4, 5], every later reference hits: 7 faults in 12 references. Pure demand paging never loads a page before it is needed — the first reference to any page always faults.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "7 faults in 12 refs; after warm-up all hits (locality)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
