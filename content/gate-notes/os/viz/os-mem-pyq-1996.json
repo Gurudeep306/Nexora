@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "PYQ 1996 walkthrough: smallest request that can be denied = 181 KB",
+ "width": 640,
+ "height": 337,
+ "narrow": {
+  "width": 340,
+  "height": 337,
+  "below": 560
+ },
+ "intro": "GATE 1996: a 1000 KB memory, variable partitions, no compaction; partitions of 200 KB and 260 KB are in use. What is the smallest request that could be denied? Answer: 181 KB.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 46,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 12,
+   "label": "memory (KB addresses)",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 16,
+   "y": 172,
+   "w": 608,
+   "h": 104,
+   "max": 600,
+   "unit": "K",
+   "bars": [
+    {
+     "label": "largest hole",
+     "value": 180
+    },
+    {
+     "label": "req 180: fits",
+     "value": 180
+    },
+    {
+     "label": "req 181: denied",
+     "value": 181
+    }
+   ],
+   "label": "KB",
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 302,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 328,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1996's setup: a 1000 KB memory with variable partitions, no compaction, and two partitions of 200 KB and 260 KB in use. Free memory = 1000 - 460 = 540 KB.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 180,
+        "label": "180",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 180,
+        "to": 380,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 380,
+        "to": 560,
+        "label": "180",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 560,
+        "to": 820,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 820,
+        "to": 1000,
+        "label": "180",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "used 200 + 260 = 460 KB; free = 540 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The two used partitions split the free 540 KB into at most 3 holes. To make the largest hole as SMALL as possible the holes must be as equal as possible: 540/3 = 180 KB each — the worst case for a new request.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 180,
+        "label": "180",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 180,
+        "to": 380,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 380,
+        "to": 560,
+        "label": "180",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 560,
+        "to": 820,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 820,
+        "to": 1000,
+        "label": "180",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "worst case: 3 holes of 180 KB each (180 + 180 +"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "180 = 540)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why at most 3 holes? The free memory is split by the two used partitions: one hole before the first, one between them, one after the second — two used blocks can create at most 3 free regions.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2 used blocks => at most 3 holes around them"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So in the worst case the largest hole is exactly 180 KB: any request of 180 KB or less is guaranteed to fit somewhere, but a request of 181 KB can exceed every hole.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "largest hole >= ceil(540/3) = 180 KB; a request of 180 KB always fits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A request of 181 KB needs one hole >= 181; the largest hole is only 180, so the request is DENIED even though 540 KB are free in total — external fragmentation at its worst.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "largest hole",
+        "value": 180,
+        "tone": "warning"
+       },
+       {
+        "label": "req 180: fits",
+        "value": 180,
+        "tone": "success"
+       },
+       {
+        "label": "req 181: denied",
+        "value": 181,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "181 > 180: denied; 180 KB would fit",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The general formula: with free memory F spread over at most k holes, the largest hole is at least ceil(F/k), so the smallest request that could be denied is ceil(F/k) + 1. Here ceil(540/3) + 1 = 181.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "smallest possibly-denied = ceil(540/3) + 1 = 181 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1996's answer is 181 KB. The traps: answering 540 (total free) or 180 (forgetting the +1 — a request of exactly ceil(F/k) still fits, the denial starts one KB above it).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 181: ceil(540/3) + 1 — not 540 and not 180",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: free 540 KB over at most 3 holes, so the largest hole is at least 180 KB and the smallest possibly-denied request is 181 KB. Compaction (or non-contiguous allocation) is what removes this limit.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 180,
+        "label": "180",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 180,
+        "to": 380,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 380,
+        "to": 560,
+        "label": "180",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 560,
+        "to": 820,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 820,
+        "to": 1000,
+        "label": "180",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "free 540, k=3 holes, largest >= 180, smallest",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "denied = 181 KB"
+     }
+    }
+   ]
+  }
+ ]
+}

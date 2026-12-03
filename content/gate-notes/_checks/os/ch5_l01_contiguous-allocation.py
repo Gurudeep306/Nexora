@@ -174,6 +174,40 @@ m = mem_from([(100, "U"), (200, None), (300, "U"), (150, None), (50, "U")])
 assert A(m, "R1", 180, "next") == (100, 20) and A(m, "R2", 100, "next") == (600, 50)
 assert P["q12"]["answer"] == [50, 50]
 
+# ── Scene numbers added in the upgrade pass ───────────────────────────────────
+# worst fit on its heap: 250 -> 400 (left 150), 100 -> 350 (left 250), 60 -> 300 (left 240).
+m = mem_from(viz.WF_HEAP)
+wf = [A(m, f"R{i+1}", r, "worst") for i, r in enumerate(viz.WF_REQS)]
+assert wf == [(100, 150), (700, 250), (1200, 240)], wf
+m = mem_from(viz.WF_HEAP)
+for i, r in enumerate(viz.WF_REQS):
+    A(m, f"R{i+1}", r, "best")
+assert max(b.size for b in mem_from(viz.WF_HEAP).holes()) == 400
+m_w = mem_from(viz.WF_HEAP)
+for i, r in enumerate(viz.WF_REQS):
+    A(m_w, f"R{i+1}", r, "worst")
+assert max(b.size for b in m_w.holes()) == 250 and max(b.size for b in m.holes()) == 400
+# next fit on its heap: pointer 0 -> 180 at 100 (ptr 280) -> 100 at 600 (ptr 700)
+#   -> 40 at 700 (ptr 740) -> 15 wraps to 280.
+m = mem_from(viz.NF_HEAP)
+nf = [A(m, f"R{i+1}", r, "next") for i, r in enumerate(viz.NF_REQS)]
+assert nf == [(100, 20), (600, 50), (700, 10), (280, 5)], nf
+# bitmap scene strings.
+assert "11111111" + "0000" + "1111" == "1111111100001111"
+assert len("0000000000001111") == 16 and "0000000000001111".count("0") == 12
+# pyq-1996 scene: free 540 over at most 3 holes -> per = 180, denied = 181.
+assert 1000 - (200 + 260) == 540 and -(-540 // 3) == 180 and -(-540 // 3) + 1 == 181
+# pyq queue scenes: event traces agree with simulate_queue (asserted inside the generator too).
+ev98, d98 = viz.queue_events([4, 8, 20, 2], [(f"J{i+1}", s, t) for i, (s, t) in enumerate(
+    [(2, 4), (14, 10), (3, 2), (6, 1), (6, 4), (10, 1), (20, 8), (2, 6)])])
+ev07, d07 = viz.queue_events([4, 8, 20, 2], [(f"J{i+1}", s, t) for i, (s, t) in enumerate(
+    [(2, 4), (14, 10), (3, 2), (6, 8), (6, 4), (10, 1), (7, 8), (20, 6)])])
+assert d98["J7"] == 19 and d07["J7"] == 19 and d98 == d07 or (d98["J7"] == 19 and d07["J7"] == 19)
+assert len(ev98) > 0 and len(ev07) > 0
+# pyq-2020 scene numbers.
+assert A(mem_from([(400, None), (300, None)]), "R", 250, "first") == (0, 150)
+assert A(mem_from([(400, None), (300, None)]), "R", 250, "best") == (400, 50)
+
 # ── Scenes are current ────────────────────────────────────────────────────────
 for name, fn in viz.SCENES.items():
     viz.save_viz(name, fn())

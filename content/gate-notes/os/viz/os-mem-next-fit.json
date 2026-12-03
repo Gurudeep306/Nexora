@@ -1,0 +1,1119 @@
+{
+ "version": 1,
+ "title": "Next fit: first fit, but the scan starts at a rotating pointer",
+ "width": 640,
+ "height": 584,
+ "narrow": {
+  "width": 340,
+  "height": 584,
+  "below": 560
+ },
+ "intro": "Memory of 800 KB: used 100, hole 200, used 300, hole 150, used 50. The next-fit pointer starts at 0. Requests of 180, 100, 40 and 15 KB arrive; the scan starts at the pointer and wraps around.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 50,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "size": 12,
+   "label": "memory (KB addresses)",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row1",
+   "type": "gantt",
+   "x": 14,
+   "y": 106,
+   "w": 612,
+   "h": 30,
+   "t0": 100,
+   "t1": 280,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row2",
+   "type": "gantt",
+   "x": 14,
+   "y": 162,
+   "w": 612,
+   "h": 30,
+   "t0": 280,
+   "t1": 300,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row3",
+   "type": "gantt",
+   "x": 14,
+   "y": 218,
+   "w": 612,
+   "h": 30,
+   "t0": 300,
+   "t1": 600,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row4",
+   "type": "gantt",
+   "x": 14,
+   "y": 274,
+   "w": 612,
+   "h": 30,
+   "t0": 600,
+   "t1": 700,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row5",
+   "type": "gantt",
+   "x": 14,
+   "y": 330,
+   "w": 612,
+   "h": 30,
+   "t0": 700,
+   "t1": 740,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row6",
+   "type": "gantt",
+   "x": 14,
+   "y": 386,
+   "w": 612,
+   "h": 30,
+   "t0": 740,
+   "t1": 800,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "ptr",
+   "type": "text",
+   "x": 16,
+   "y": 510,
+   "text": "next-fit pointer: 0",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold",
+   "mono": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 538,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 564,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Request R1 of 180 KB. Next fit does not start from address 0: its rotating pointer sits at 0, so the scan begins there and the first hole big enough after the pointer is 200 KB at 100.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scan from pointer 0: holes 200K@100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R1 (180 KB) is placed at address 100, leaving 20 KB, and the pointer moves to 280. Because the pointer advanced, the NEXT request will not reuse the low holes — allocations spread across memory.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ptr",
+     "set": {
+      "text": "next-fit pointer: 280"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R1 at 100, leftover 20 KB, pointer -> 280"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R2 of 100 KB. Next fit does not start from address 0: its rotating pointer sits at 280, so the scan begins there and the first hole big enough after the pointer is 150 KB at 600.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scan from pointer 280: holes 150K@600"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R2 (100 KB) is placed at address 600, leaving 50 KB, and the pointer moves to 700. Because the pointer advanced, the NEXT request will not reuse the low holes — allocations spread across memory.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ptr",
+     "set": {
+      "text": "next-fit pointer: 700"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R2 at 600, leftover 50 KB, pointer -> 700"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R3 of 40 KB. Next fit does not start from address 0: its rotating pointer sits at 700, so the scan begins there and the first hole big enough after the pointer is 50 KB at 700.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scan from pointer 700: holes 50K@700"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R3 (40 KB) is placed at address 700, leaving 10 KB, and the pointer moves to 740. Because the pointer advanced, the NEXT request will not reuse the low holes — allocations spread across memory.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 740,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 740,
+        "to": 750,
+        "label": "10",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ptr",
+     "set": {
+      "text": "next-fit pointer: 740"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R3 at 700, leftover 10 KB, pointer -> 740"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R4 of 15 KB. Next fit does not start from address 0: its rotating pointer sits at 740, so the scan begins there finds nothing and WRAPS AROUND to the start of memory.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 300,
+        "label": "20",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 740,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 740,
+        "to": 750,
+        "label": "10",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "scan from pointer 740: holes 20K@280"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R4 (15 KB) is placed at address 280, leaving 5 KB, and the pointer moves to 295. Because the pointer advanced, the NEXT request will not reuse the low holes — allocations spread across memory.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 295,
+        "label": "R4",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 295,
+        "to": 300,
+        "label": "5",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 740,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 740,
+        "to": 750,
+        "label": "10",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ptr",
+     "set": {
+      "text": "next-fit pointer: 295"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R4 at 280, leftover 5 KB, pointer -> 295"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: next fit placed 180 at 100, 100 at 600, 40 at 700 and 15 at 280 (after wrapping). It behaves like first fit but spreads allocations, avoiding one hot low region — at the price of a pointer that must be saved per process.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 100,
+        "to": 280,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 280,
+        "to": 295,
+        "label": "R4",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 295,
+        "to": 300,
+        "label": "5",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 300,
+        "to": 600,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row4",
+     "set": {
+      "bars": [
+       {
+        "from": 600,
+        "to": 700,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row5",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 740,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row6",
+     "set": {
+      "bars": [
+       {
+        "from": 740,
+        "to": 750,
+        "label": "10",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 750,
+        "to": 800,
+        "label": "U",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "next fit: 4/4 placed, pointer wrapped once",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

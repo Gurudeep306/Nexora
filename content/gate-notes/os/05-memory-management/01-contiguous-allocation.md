@@ -150,6 +150,14 @@ swapping and compaction.
 
 ## The MMU: base and limit registers
 
+:::intuition{#mmu-intuition title="A toll booth that checks and redirects every car" depth="standard"}
+Think of every memory access as a car arriving at a toll booth. The booth has two pieces of
+information: a **pass limit** (how far the car may go) and a **starting gate number** (where this
+car's journey begins in the real city). If the car's requested kilometre exceeds the pass limit,
+the booth **stops it** — no exception. Otherwise the booth stamps it with gate number + kilometre
+and waves it through. The booth is the MMU; the stamp is the physical address.
+:::
+
 :::definition{#base-limit-mmu term="Base and limit registers, and the MMU's two jobs" depth="standard"}
 For contiguous allocation the MMU needs only two registers per process:
 
@@ -181,6 +189,12 @@ choosing victims are **OS** jobs, done in software.
 Translation and legality checks must happen on every access, millions of times per second; only hardware
 can do that without slowing the CPU. Anything the OS does happens on traps and system calls, which are
 rare by comparison. Hence the split: MMU = per-access mechanism, OS = policy.
+:::
+
+:::note{#mmu-why title="Why it matters in GATE" depth="quick"}
+GATE 2024 (below) asks exactly which of these jobs belong to the MMU and which to the OS. The common
+mistake is saying "the OS translates addresses" — it does not; it only loads the registers. Another
+mistake is treating the limit as an end address (see the trap below): it is a **size**.
 :::
 
 :::trap{#trap-limit-size title="The limit register is a size, not an end address" depth="quick"}
@@ -299,6 +313,18 @@ counted twice if the process comes back. Run-time binding is what makes it possi
 register changes when a process moves.
 :::
 
+:::note{#swap-why title="Why it matters in GATE" depth="quick"}
+GATE 2001 and 2005 (below) test where the swap space lives and what it holds — on the **disk**, holding
+process data. The common mistake in numeric questions is counting the swap time **once** instead of
+twice (out and back in).
+:::
+
+:::trick{#swap-trick title="Swap time in one line" depth="quick"}
+Swap time = process size ÷ disk transfer rate. If the process later comes back, multiply by 2.
+Worked use: a 400 KB process on a disk that sustains 100 KB/ms takes 400/100 = 4 ms one way and
+8 ms for a full out-and-back — see example ex-swap-1.
+:::
+
 ### Worked examples: swapping
 
 ::::example{#ex-swap-1 level="easy" title="Swap time one way" depth="quick"}
@@ -366,6 +392,13 @@ on the disk and holds process data.)
 
 ## Contiguous allocation
 
+:::intuition{#contig-intuition title="One locker per student, all in a row" depth="standard"}
+A cloakroom assigns each student one locker, and a student's belongings must all fit inside that
+single locker — you cannot split them across two lockers. Memory with contiguous allocation works the
+same way: each process gets one unbroken stretch of addresses, and the OS must find a gap big enough
+for the whole process before it can be loaded.
+:::
+
 With contiguous allocation, each process occupies **one single block** of memory: no holes inside, no
 pieces elsewhere. The OS keeps a table of which byte ranges are free and which are allocated —
 classically two lists (allocated partitions and holes) or one list of all blocks in address order.
@@ -398,6 +431,12 @@ an allocated region and no other process can ever use it. With fixed partitions 
 jobs of sizes $s_i$ placed in them, the internal fragmentation is $\sum (p_i - s_i)$.
 :::
 
+:::note{#internal-why title="Why it matters in GATE" depth="quick"}
+GATE 1998, 2007-IT and 2015 (below) all run jobs on fixed partitions with best fit and ask which
+partition stays empty or when a job completes. The common mistake: treating a fixed partition as
+splittable — it never is, so its leftover is internal fragmentation, not a hole.
+:::
+
 ### Variable partitions
 
 :::definition{#variable-partitions-def term="Variable partitions (MVT) and holes" depth="standard"}
@@ -413,7 +452,21 @@ address, which makes merging easy).
 :::viz{#best-fit-viz spec="os-mem-best-fit" mode="animate" depth="standard"}
 :::
 
+:::viz{#worst-fit-viz spec="os-mem-worst-fit" mode="animate" depth="standard"}
+:::
+
+:::viz{#next-fit-viz spec="os-mem-next-fit" mode="animate" depth="standard"}
+:::
+
 ### The four fit strategies
+
+:::intuition{#fit-intuition title="Choosing a gap on a crowded shelf" depth="standard"}
+A shelf has gaps of different widths between the books. A new book of width $r$ must go into ONE gap
+of at least $r$; if the gap is wider, the leftover stays as a narrower gap. Which gap do you choose?
+The first one that fits (fast, but uses up low gaps), the smallest that fits (neatest leftover, but
+creates slivers), the largest (keeps big gaps big), or the first after where you last put a book
+(spreads the wear). Those four choices are exactly the four fit strategies.
+:::
 
 Given a request of size $r$ and a list of holes, the strategies differ only in **which** hole they pick:
 
@@ -445,6 +498,13 @@ fails only when no hole is big enough.
 
 ### Keeping track of free memory: the free-space list
 
+:::intuition{#freelist-intuition title="The library's gap ledger" depth="standard"}
+A library that lends out shelf space keeps a ledger of every empty stretch of shelf, written in order
+of position so that when a section is returned, the librarian can instantly see whether it touches
+another empty stretch and merge them. The OS does the same with its list of holes — as a linked list
+of (start, size) entries, or as a bitmap with one bit per unit.
+:::
+
 The OS must remember where the holes are. Two classic structures do this.
 
 :::definition{#free-space-list term="Free-space list: linked list vs bitmap" depth="standard"}
@@ -458,6 +518,9 @@ The OS must remember where the holes are. Two classic structures do this.
 
 Deallocation always **merges** the freed block with any free neighbour — otherwise holes would multiply
 and fragmentation would be far worse than it already is.
+
+:::viz{#bitmap-viz spec="os-mem-bitmap" mode="animate" depth="standard"}
+:::
 
 :::trick{#merge-trick title="Always merge on free" depth="quick"}
 When a process terminates or is swapped out, its block is returned to the free list and immediately
@@ -484,6 +547,19 @@ on the single-request leftover — because best fit's slivers are exactly what l
 Worst fit needs the full scan and destroys large holes, so it is used rarely. In practice most systems
 use first fit or next fit (or a buddy system, a tree-based variant of contiguous allocation that splits
 holes only into halves).
+
+:::note{#fit-why title="Why it matters in GATE" depth="quick"}
+GATE 1994, 1995, 2020 and 2026 (below) are all fit-strategy simulations on a given heap. The common
+mistake is answering from the strategy's **name** instead of simulating: best fit gives the smallest
+leftover but can fail a later request that first fit would place.
+:::
+
+:::trick{#queue-trick title="Simulate fixed-partition queues event by event" depth="quick"}
+When jobs queue for fixed partitions: at t=0 place every job that fits (best fit among free
+partitions); each time a job finishes, free its partition and immediately start the first waiting job
+that fits. Worked use: in example ex-fixed-3 this gives J4 completing at t = 3 — the same pattern as
+GATE 1998 and 2007-IT below, whose scenes os-mem-pyq-1998 and os-mem-pyq-2007 walk every event.
+:::
 
 :::trap{#trap-fit-choice title="Best fit is not always best" depth="standard"}
 If a question asks which strategy leaves the smallest hole, the answer is best fit. If it asks which
@@ -746,7 +822,27 @@ fraction of holes is $ns / (2ns) = 1/2$. Measured first-fit behaviour wastes les
 average in classic simulations), but the worst case is exactly one half.
 :::
 
+:::note{#ext-why title="Why it matters in GATE" depth="quick"}
+GATE 1996 and 2026 (below) are external-fragmentation counts. The common mistakes: forgetting that the
+worst-case split is into **equal** holes (largest hole = ceil(F/k)), and forgetting the **+1** — a
+request of exactly ceil(F/k) still fits; the denial starts one KB above it.
+:::
+
+:::trick{#denied-trick title="Smallest request that can be denied" depth="quick"}
+If free memory is $F$ and the used blocks can split it into at most $k$ holes, the largest hole is at
+least $\lceil F/k \rceil$, so the smallest request that could be denied is $\lceil F/k \rceil + 1$.
+Worked use (GATE 1996): $F = 540$ KB, $k = 3$ holes, so the answer is $\lceil 540/3 \rceil + 1 = 181$ KB —
+see the walkthrough scene os-mem-pyq-1996.
+:::
+
 ### Compaction
+
+:::intuition{#compact-intuition title="Sliding the books to one end of the shelf" depth="standard"}
+A shelf has books scattered with small gaps between them; a long encyclopedia does not fit in any gap,
+though the total empty space is more than enough. Slide every book to the left end of the shelf and all
+the gaps merge into one big gap at the right. Compaction does exactly that to memory — and it can only
+work because every book (process) is labelled with its new position (base register).
+:::
 
 :::definition{#compaction-def term="Compaction" depth="standard"}
 **Compaction** removes external fragmentation by moving all allocated blocks to one end of memory
@@ -762,6 +858,19 @@ OS copies.
 Compaction is worth doing only when fragmentation is severe; otherwise the copying costs more than the
 recovered space. The alternative — never compact — is to allow non-contiguous allocation, which is
 what paging (the next lessons) does.
+
+:::note{#compact-why title="Why it matters in GATE" depth="quick"}
+Compaction questions test two facts: it needs **run-time binding** (only base registers change), and it
+removes **external** fragmentation only — internal fragmentation inside fixed partitions is untouched.
+The common mistake is claiming compaction also fixes internal fragmentation.
+:::
+
+:::trick{#leftover-trick title="Best fit's leftover is never larger" depth="quick"}
+For the same request $r$, best fit's leftover is $\le$ any other strategy's leftover, because best fit
+picks the smallest fitting hole $h_{min}$ and every other strategy picks some fitting hole $h \ge h_{min}$:
+$h_{min} - r \le h - r$. Worked use (GATE 2020): holes 400 and 300 KB, request 250 KB — first fit leaves
+150, best fit leaves 50 (scene os-mem-pyq-2020).
+:::
 
 :::note{#recap-frag title="Recap" depth="quick"}
 Internal fragmentation is waste inside a fixed partition; external fragmentation is free space
@@ -850,7 +959,21 @@ Count = 2.
 
 ## GATE questions on this lesson
 
+Each question below is preceded by one line on what it tests and what to revise, plus an animated
+walkthrough of the exact computation.
+
+This one tests first fit vs best fit on a fixed heap — revise the fit strategies and watch
+scene os-mem-pyq-1994.
+
+:::viz{#pyq-1994-viz spec="os-mem-pyq-1994" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-1994-a-24" tests="first-fit,best-fit,leftover-rule" depth="standard"}
+:::
+
+These two test a job sequence on variable partitions: first fit places all later jobs, best fit fails one — revise the fit strategies and scene os-mem-pyq-1995.
+
+:::viz{#pyq-1995-viz spec="os-mem-pyq-1995" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1995-a-53-a" tests="first-fit,best-fit,variable-partitions" depth="standard"}
@@ -859,11 +982,23 @@ Count = 2.
 :::pyq{id="cse-1995-a-53-b" tests="first-fit,best-fit" depth="standard"}
 :::
 
+This one tests the smallest request that can be denied without compaction — revise external fragmentation, the trick above and scene os-mem-pyq-1996.
+
+:::viz{#pyq-1996-viz spec="os-mem-pyq-1996" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-1996-a-43" tests="external-fragmentation,variable-partitions,compaction" depth="standard"}
+:::
+
+This one tests the fixed-partition best-fit queue and when the last job completes — revise fixed partitions, the queue trick and scene os-mem-pyq-1998.
+
+:::viz{#pyq-1998-viz spec="os-mem-pyq-1998" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1998-a-59-b" tests="fixed-partitions,best-fit,internal-fragmentation" depth="standard"}
 :::
+
+These two are conceptual: where the swap space lives and what it holds — revise the swapping section and its recap note.
 
 :::pyq{id="cse-2001-a-20" tests="swapping,swap-space" depth="standard"}
 :::
@@ -871,16 +1006,38 @@ Count = 2.
 :::pyq{id="cse-2005-cs-21" tests="swap-space,swapping" depth="standard"}
 :::
 
+This one tests best fit over six fixed partitions and which partitions stay empty — revise fixed partitions and scene os-mem-pyq-2015.
+
+:::viz{#pyq-2015-viz spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="cse-2015-2-cs-30" tests="best-fit,fixed-partitions" depth="standard"}
+:::
+
+This one tests that best fit's leftover is never larger than first fit's — revise the leftover theorem and scene os-mem-pyq-2020.
+
+:::viz{#pyq-2020-viz spec="os-mem-pyq-2020" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2020-cs-11" tests="leftover-rule,best-fit,first-fit" depth="standard"}
 :::
 
+This one is the same queue pattern as 1998 with different numbers — revise scene os-mem-pyq-2007.
+
+:::viz{#pyq-2007-viz spec="os-mem-pyq-2007" mode="animate" depth="standard"}
+:::
+
 :::pyq{id="it-2007-cs-11" tests="best-fit,fixed-partitions,internal-fragmentation" depth="standard"}
 :::
 
+This one tests which jobs the MMU traps on and which it translates — revise the MMU section and its two-jobs theorem.
+
 :::pyq{id="cse-2024-2-cs-14" tests="base-limit-mmu,mmu-tasks" depth="standard"}
+:::
+
+This one tests how many small holes best fit leaves behind — revise holes and splitting and scene os-mem-pyq-2026.
+
+:::viz{#pyq-2026-viz spec="os-mem-pyq-2026" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2026-2-cs-45" tests="best-fit,holes,external-fragmentation" depth="standard"}

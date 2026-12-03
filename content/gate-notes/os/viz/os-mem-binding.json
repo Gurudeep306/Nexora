@@ -8,7 +8,7 @@
   "height": 470,
   "below": 560
  },
- "intro": "A program refers to its variable x by some address. When that address becomes a real memory location is the binding time. Compile-time binding fixes it forever; load-time binding fixes it once when the program is loaded; run-time binding adds the base register on every access.",
+ "intro": "A program refers to its variable x by some address. When that address becomes a real memory location is the binding time: compile-time fixes it forever, load-time fixes it once at load, run-time adds the base register on every access.",
  "elements": [
   {
    "id": "src",
@@ -134,7 +134,7 @@
  ],
  "steps": [
   {
-   "caption": "The compiler turns source into object code. If it binds addresses now, every reference to x becomes a fixed absolute address, here 100. The program can then only ever run at physical address 100: compile-time binding cannot be moved later.",
+   "caption": "The compiler turns source into object code. With compile-time binding every reference to x is baked in as a fixed absolute address — here 100. The program can then only ever run at physical address 100, so the OS cannot place it anywhere else.",
    "patches": [
     {
      "id": "obj",
@@ -152,7 +152,20 @@
    ]
   },
   {
-   "caption": "The loader places the program at base 5000 and adds a relocation constant: the reference becomes 5100. This is load-time binding — fixed once, when the program is loaded; moving the program means reloading it.",
+   "caption": "Compile-time binding also means two such programs cannot coexist: if a second program also binds its variable to physical 100, both would use the same memory. That is why compile-time binding survives only in embedded systems, where the program and the memory layout are both known in advance.",
+   "patches": [
+    {
+     "id": "obj",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "two progs -> same 100!"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With load-time binding the compiler emits addresses relative to 0 and the loader adds one relocation constant when the program is loaded. Placed at base 5000, the reference becomes 5100. The address is now fixed — but the whole program can be placed anywhere at load time.",
    "patches": [
     {
      "id": "obj",
@@ -184,8 +197,39 @@
    ]
   },
   {
-   "caption": "With run-time binding the code keeps the logical address 100 and the MMU adds the base register on every access: physical = base + logical = 5000 + 100 = 5100. If the OS later swaps the process to base 40000, the same instruction reads 40100 — no change to the code.",
+   "caption": "If the OS later reloads the same program at base 9000, the loader recomputes every address once more: the reference becomes 9100. Moving the program means reloading it — the addresses are regenerated each load.",
    "patches": [
+    {
+     "id": "ldr",
+     "set": {
+      "label": "loader: base = 9000"
+     }
+    },
+    {
+     "id": "obj",
+     "set": {
+      "label": "load [9100], R1"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "text": "physical address = 9100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Run-time binding is different: the code keeps the logical address 100 forever, and the MMU adds the base register on every access — physical = base + logical = 5000 + 100 = 5100. Nothing in the program changes.",
+   "patches": [
+    {
+     "id": "ldr",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "base register = 5000"
+     }
+    },
     {
      "id": "obj",
      "set": {
@@ -193,10 +237,25 @@
      }
     },
     {
+     "id": "phys",
+     "set": {
+      "text": "physical address = 5100"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the OS swaps the running process to base 40000. The same instruction load [100] reads physical 40100 — only the base register changed. This is why run-time binding is what makes swapping and compaction possible.",
+   "patches": [
+    {
      "id": "ldr",
      "set": {
-      "tone": "warning",
-      "fill": "warning",
       "label": "base register = 40000"
      }
     },
@@ -205,11 +264,34 @@
      "set": {
       "text": "physical address = 40100"
      }
+    }
+   ]
+  },
+  {
+   "caption": "Compare the three: compile-time = one fixed address, forever; load-time = one relocation pass at load, then fixed; run-time = one addition per access in hardware. The per-access cost is a register read, so it is effectively free — that is why general-purpose systems use run-time binding.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "text": "compile 100 | load 5100/9100 | run base+100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: run-time binding (base register + MMU) is the only scheme in which a process can move in physical memory while it runs. The next scene shows exactly what the MMU does with the base and limit registers on every access.",
+   "patches": [
+    {
+     "id": "mmu",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
     },
     {
-     "id": "code",
+     "id": "phys",
      "set": {
-      "current": 4
+      "text": "run-time binding: physical = base + logical, always"
      }
     }
    ]

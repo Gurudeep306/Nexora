@@ -8,7 +8,7 @@
   "height": 380,
   "below": 560
  },
- "intro": "A process loaded at physical base 1000 has a logical address space of 500 bytes. On every memory access the MMU adds the base register and checks the limit register.",
+ "intro": "A process loaded at physical base 1000 has a logical address space of 500 bytes (limit = 500). On every memory access the MMU checks the limit and adds the base. Watch one legal access, the boundary, and one illegal access.",
  "elements": [
   {
    "id": "log",
@@ -172,11 +172,25 @@
     "y": 330,
     "size": 12
    }
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 20,
+   "y": 336,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "narrow": {
+    "x": 14,
+    "y": 356,
+    "size": 12
+   }
   }
  ],
  "steps": [
   {
-   "caption": "The CPU emits logical address 346 for its variable. The MMU first checks the limit register: is 346 < 500? Yes, the access is legal, so the limit check passes.",
+   "caption": "The CPU emits logical address 346 for its variable. The MMU's first job is protection: it compares 346 against the limit register. 346 < 500, so the access is legal and the check passes.",
    "patches": [
     {
      "id": "log",
@@ -200,7 +214,7 @@
    ]
   },
   {
-   "caption": "The MMU adds the base register: physical = 1000 + 346 = 1346. This happens in hardware on every single access, so it costs almost no time. The process believes it owns addresses 0..499, but they are really 1000..1499.",
+   "caption": "The MMU's second job is translation: physical = base + logical = 1000 + 346 = 1346. This happens in hardware on every single access, in parallel with the memory access itself, so it costs the CPU essentially nothing.",
    "patches": [
     {
      "id": "log",
@@ -224,14 +238,39 @@
    ]
   },
   {
-   "caption": "Now the program accesses logical address 612. The limit check fails: 612 is not < 500, so the MMU raises a trap (an interrupt) to the OS instead of touching memory. The process can never read or write another process's memory: this is hardware memory protection.",
+   "caption": "The boundary works the same way: logical 499 is the last legal address (499 < 500), and it maps to physical 1499, the last byte of the process. The process believes it owns 0..499, but those are really 1000..1499.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "logical = 499"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "physical = 1499"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "499 < 500: legal, physical = 1499 (last byte)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the program accesses logical 500. The limit register holds a SIZE, not an end address: the check is 500 < 500, which fails, so the MMU raises a trap to the OS and no memory is touched. Logical 500 would be physical 1500 — the first byte AFTER the process.",
    "patches": [
     {
      "id": "log",
      "set": {
       "tone": "danger",
       "fill": "danger",
-      "label": "logical = 612"
+      "label": "logical = 500"
      }
     },
     {
@@ -264,7 +303,120 @@
     {
      "id": "note",
      "set": {
-      "text": "612 >= 500: trap; the OS stops the process"
+      "text": "500 >= 500: trap; the OS stops the process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A larger address, say 612, traps the same way. This is hardware memory protection: a process can never read or overwrite another process's memory, because every address it generates is checked before it reaches the bus.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "label": "logical = 612"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "612 >= 500: trap; isolation per access"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Concrete isolation: P1 has base 0, limit 400; P2 has base 400, limit 600. P1's load [450] fails its check (450 >= 400) and traps — it cannot reach P2's memory at physical 450. P2's load [100] passes (100 < 600) and reads physical 500, inside its own block.",
+   "patches": [
+    {
+     "id": "log",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "P1: logical = 450"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "P2: physical = 500",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 450>=400 traps; P2 100<600 reads physical 500"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The registers are per-process: the OS keeps them in each PCB and reloads them on every context switch. If P1 (base 0, limit 400) and P2 (base 400, limit 600) alternate, each one's accesses are checked against its own pair — forgetting the reload would let P2 run with P1's address space.",
+   "patches": [
+    {
+     "id": "base",
+     "set": {
+      "label": "P2: base = 400"
+     }
+    },
+    {
+     "id": "lim",
+     "set": {
+      "label": "P2: limit = 600"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "context switch reloads base/limit from the PCB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the MMU does two things on every access — check logical < limit (else trap) and compute physical = base + logical. Translation and protection are hardware jobs; deciding WHERE to load a process is the OS's job.",
+   "patches": [
+    {
+     "id": "mmu",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "trap",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "log",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "logical = 346"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "physical = 1346"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MMU: logical < limit, then base + logical"
      }
     }
    ]

@@ -1,0 +1,2714 @@
+{
+ "version": 1,
+ "title": "PYQ 2007-IT walkthrough: same pattern, different job list — J7 finishes at t=19",
+ "width": 640,
+ "height": 876,
+ "narrow": {
+  "width": 340,
+  "height": 876,
+  "below": 560
+ },
+ "intro": "GATE 2007-IT: fixed partitions of 4, 8, 20 and 2 K with a different job list. Best-fit placement in queue order; the 20K job J7 again completes at t=19 — the pattern to recognise in the exam.",
+ "elements": [
+  {
+   "id": "pl0",
+   "type": "text",
+   "x": 14,
+   "y": 48,
+   "text": "partition 4K",
+   "size": 12,
+   "anchor": "start",
+   "mono": true
+  },
+  {
+   "id": "p0r0",
+   "type": "gantt",
+   "x": 14,
+   "y": 64,
+   "w": 612,
+   "h": 26,
+   "t0": 0,
+   "t1": 2,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "pl1",
+   "type": "text",
+   "x": 14,
+   "y": 150,
+   "text": "partition 8K",
+   "size": 12,
+   "anchor": "start",
+   "mono": true
+  },
+  {
+   "id": "p1r0",
+   "type": "gantt",
+   "x": 14,
+   "y": 166,
+   "w": 612,
+   "h": 26,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "pl2",
+   "type": "text",
+   "x": 14,
+   "y": 252,
+   "text": "partition 20K",
+   "size": 12,
+   "anchor": "start",
+   "mono": true
+  },
+  {
+   "id": "p2r0",
+   "type": "gantt",
+   "x": 14,
+   "y": 268,
+   "w": 612,
+   "h": 26,
+   "t0": 0,
+   "t1": 11,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "p2r1",
+   "type": "gantt",
+   "x": 14,
+   "y": 268,
+   "w": 612,
+   "h": 26,
+   "t0": 11,
+   "t1": 25,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "pl3",
+   "type": "text",
+   "x": 14,
+   "y": 400,
+   "text": "partition 2K",
+   "size": 12,
+   "anchor": "start",
+   "mono": true
+  },
+  {
+   "id": "p3r0",
+   "type": "gantt",
+   "x": 14,
+   "y": 416,
+   "w": 612,
+   "h": 26,
+   "t0": 0,
+   "t1": 4,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 104,
+   "y": 524,
+   "cell": 40,
+   "cap": 8,
+   "items": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8"
+   ],
+   "label": "waiting queue",
+   "mono": true
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 14,
+   "y": 550,
+   "text": "queue",
+   "size": 12,
+   "anchor": "start"
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 104,
+   "y": 590,
+   "cellW": 64,
+   "cellH": 22,
+   "rows": [
+    [
+     "job",
+     "finishes at"
+    ],
+    [
+     "J1",
+     "?"
+    ],
+    [
+     "J2",
+     "?"
+    ],
+    [
+     "J3",
+     "?"
+    ],
+    [
+     "J4",
+     "?"
+    ],
+    [
+     "J5",
+     "?"
+    ],
+    [
+     "J6",
+     "?"
+    ],
+    [
+     "J7",
+     "?"
+    ],
+    [
+     "J8",
+     "?"
+    ]
+   ],
+   "header": true,
+   "mono": true
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 14,
+   "y": 620,
+   "text": "completion",
+   "size": 12,
+   "anchor": "start"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 14,
+   "y": 810,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 14,
+   "y": 836,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At t=0 all jobs are queued and every partition is free. Jobs are placed best fit (smallest free partition that fits) as soon as one is available, and each runs once for its given time.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J1",
+       "J2",
+       "J3",
+       "J4",
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "?"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=0: 8 jobs queued; partitions [4, 8, 20, 2]K"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=0: J1 (2K) gets the 2K partition — the smallest free one that fits — and runs from 0 to 4.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J2",
+       "J3",
+       "J4",
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "?"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=0: J1 -> 2K partition, runs 0..4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=0: J2 (14K) gets the 20K partition — the smallest free one that fits — and runs from 0 to 10.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J3",
+       "J4",
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "?"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=0: J2 -> 20K partition, runs 0..10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=0: J3 (3K) gets the 4K partition — the smallest free one that fits — and runs from 0 to 2.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J4",
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "?"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=0: J3 -> 4K partition, runs 0..2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=0: J4 (6K) gets the 8K partition — the smallest free one that fits — and runs from 0 to 8.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "?"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=0: J4 -> 8K partition, runs 0..8"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=2: J3 finishes and frees the 4K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "?"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=2: J3 done, 4K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=4: J1 finishes and frees the 2K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "?"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=4: J1 done, 2K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=8: J4 finishes and frees the 8K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J5",
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=8: J4 done, 8K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=8: J5 (6K) gets the 8K partition — the smallest free one that fits — and runs from 8 to 12.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "?"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=8: J5 -> 8K partition, runs 8..12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=10: J2 finishes and frees the 20K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J6",
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=10: J2 done, 20K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=10: J6 (10K) gets the 20K partition — the smallest free one that fits — and runs from 10 to 11.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "?"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=10: J6 -> 20K partition, runs 10..11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=11: J6 finishes and frees the 20K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J7",
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=11: J6 done, 20K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=11: J7 (7K) gets the 20K partition — the smallest free one that fits — and runs from 11 to 19.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "?"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=11: J7 -> 20K partition, runs 11..19"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=12: J5 finishes and frees the 8K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "?"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=12: J5 done, 8K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=19: J7 finishes and frees the 20K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "19"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=19: J7 done, 20K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=19: J8 (20K) gets the 20K partition — the smallest free one that fits — and runs from 19 to 25.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 19,
+        "to": 25,
+        "label": "J8",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "19"
+       ],
+       [
+        "J8",
+        "?"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=19: J8 -> 20K partition, runs 19..25"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t=25: J8 finishes and frees the 20K partition. The waiting queue is scanned in order and the first job that fits starts now.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 19,
+        "to": 25,
+        "label": "J8",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "19"
+       ],
+       [
+        "J8",
+        "25"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=25: J8 done, 20K partition free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All jobs done. J7 finishes at t=19 — that is the answer. The queue emptied only because each freed partition was immediately reused by the best-fitting waiter.",
+   "patches": [
+    {
+     "id": "p0r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "J4",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "J5",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "J2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "J6",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2r1",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 19,
+        "label": "J7",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 19,
+        "to": 25,
+        "label": "J8",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3r0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "J1",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "19"
+       ],
+       [
+        "J8",
+        "25"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "finishes at"
+       ],
+       [
+        "J1",
+        "4"
+       ],
+       [
+        "J2",
+        "10"
+       ],
+       [
+        "J3",
+        "2"
+       ],
+       [
+        "J4",
+        "8"
+       ],
+       [
+        "J5",
+        "12"
+       ],
+       [
+        "J6",
+        "11"
+       ],
+       [
+        "J7",
+        "19"
+       ],
+       [
+        "J8",
+        "25"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "J7 completes at t=19",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

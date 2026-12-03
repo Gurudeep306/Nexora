@@ -1,0 +1,760 @@
+{
+ "version": 1,
+ "title": "Worst fit: take the largest hole, keep the leftover big",
+ "width": 640,
+ "height": 407,
+ "narrow": {
+  "width": 340,
+  "height": 407,
+  "below": 560
+ },
+ "intro": "Memory of 1500 KB with three holes of 400, 350 and 300 KB. Requests of 250, 100 and 60 KB arrive. Worst fit always takes the largest hole that fits, so the remainder stays as large as possible.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 50,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 700,
+   "bars": [],
+   "size": 12,
+   "label": "memory (KB addresses)",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row1",
+   "type": "gantt",
+   "x": 14,
+   "y": 106,
+   "w": 612,
+   "h": 30,
+   "t0": 700,
+   "t1": 1500,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 16,
+   "y": 232,
+   "w": 608,
+   "h": 104,
+   "max": 300,
+   "unit": "K",
+   "bars": [
+    {
+     "label": "worst: biggest hole",
+     "value": 0
+    },
+    {
+     "label": "best: biggest hole",
+     "value": 0
+    }
+   ],
+   "label": "largest remaining hole after all 3 requests (KB)",
+   "narrow": {
+    "w": 308
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 362,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 388,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Request of 250 KB. Fitting holes: 400 KB at 100, 350 KB at 700, 300 KB at 1200. Worst fit deliberately takes the LARGEST of them — the point is to leave the biggest possible remainder for future requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 500,
+        "label": "400",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 1050,
+        "label": "350",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1500,
+        "label": "300",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R1 250 KB: worst fit picks the largest fitting hole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R1 (250 KB) goes into the hole at address 100, leaving 150 KB — the largest leftover of all strategies, so it can still serve later requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 1050,
+        "label": "350",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1500,
+        "label": "300",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "worst fit: R1 at 100, leftover 150 KB (large on"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "purpose)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request of 100 KB. Fitting holes: 150 KB at 350, 350 KB at 700, 300 KB at 1200. Worst fit deliberately takes the LARGEST of them — the point is to leave the biggest possible remainder for future requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 1050,
+        "label": "350",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1500,
+        "label": "300",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R2 100 KB: worst fit picks the largest fitting hole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R2 (100 KB) goes into the hole at address 700, leaving 250 KB — the largest leftover of all strategies, so it can still serve later requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 800,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 1050,
+        "label": "250",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1500,
+        "label": "300",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "worst fit: R2 at 700, leftover 250 KB (large on"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "purpose)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request of 60 KB. Fitting holes: 150 KB at 350, 250 KB at 800, 300 KB at 1200. Worst fit deliberately takes the LARGEST of them — the point is to leave the biggest possible remainder for future requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 800,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1050,
+        "label": "250",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1500,
+        "label": "300",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R3 60 KB: worst fit picks the largest fitting hole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R3 (60 KB) goes into the hole at address 1200, leaving 240 KB — the largest leftover of all strategies, so it can still serve later requests.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 800,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1050,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1260,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1260,
+        "to": 1500,
+        "label": "240",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "worst fit: R3 at 1200, leftover 240 KB (large on"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "purpose)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After all three requests, the largest remaining hole is 250 KB under worst fit but only 400 KB under best fit — worst fit keeps big holes big, best fit shatters them. The chart compares the two.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 800,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 1050,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1260,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1260,
+        "to": 1500,
+        "label": "240",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "worst: biggest hole",
+        "value": 250,
+        "tone": "info"
+       },
+       {
+        "label": "best: biggest hole",
+        "value": 400,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: worst fit scanned all holes every time and took the largest (400, then 350, then 300), leaving leftovers 150, 250, 240 KB. It is rarely used because it burns the big holes, but its leftovers stay usable — best fit's slivers often do not.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 100,
+        "to": 350,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 350,
+        "to": 500,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 500,
+        "to": 700,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 700,
+        "to": 800,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 1050,
+        "label": "250",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 1050,
+        "to": 1200,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 1200,
+        "to": 1260,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 1260,
+        "to": 1500,
+        "label": "240",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "worst fit leftovers: 150, 250, 240 KB",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

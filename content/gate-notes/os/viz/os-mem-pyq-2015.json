@@ -1,0 +1,618 @@
+{
+ "version": 1,
+ "title": "PYQ 2015 walkthrough: best fit over six partitions leaves 200K and 300K empty",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "GATE 2015: fixed partitions 200, 400, 600, 500, 300, 250 KB; processes 357, 210, 468, 491 KB placed best fit. Which partitions are never allotted? Answer: the 200 KB and 300 KB ones.",
+ "elements": [
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 16.0,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "200K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 118.66666666666667,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "400K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "x": 68.66666666666666,
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 221.33333333333334,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "600K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "x": 121.33333333333333,
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 324.0,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "500K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "x": 174.0,
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "p4",
+   "type": "box",
+   "x": 426.6666666666667,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "300K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "x": 226.66666666666666,
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "p5",
+   "type": "box",
+   "x": 529.3333333333334,
+   "y": 60,
+   "w": 94.66666666666667,
+   "h": 52,
+   "label": "250K",
+   "mono": true,
+   "size": 13,
+   "tone": "muted",
+   "fill": "none",
+   "narrow": {
+    "x": 279.3333333333333,
+    "w": 44.666666666666664
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 150,
+   "cellW": 80,
+   "cellH": 24,
+   "rows": [
+    [
+     "job",
+     "size",
+     "partition"
+    ],
+    [
+     "P1",
+     "357K",
+     "-"
+    ],
+    [
+     "P2",
+     "210K",
+     "-"
+    ],
+    [
+     "P3",
+     "468K",
+     "-"
+    ],
+    [
+     "P4",
+     "491K",
+     "-"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 70
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 288,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 314,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2015: six fixed partitions of 200, 400, 600, 500, 300 and 250 KB. Four processes arrive: P1 357, P2 210, P3 468, P4 491 KB. Each takes the SMALLEST free partition that fits (best fit).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "partitions: 200, 400, 600, 500, 300, 250 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 needs 357 KB. Free partitions that fit: 400, 600, 500. Best fit picks the smallest of them: the 400 KB partition.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "size",
+        "partition"
+       ],
+       [
+        "P1",
+        "357K",
+        "400K"
+       ],
+       [
+        "P2",
+        "210K",
+        "-"
+       ],
+       [
+        "P3",
+        "468K",
+        "-"
+       ],
+       [
+        "P4",
+        "491K",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 (357 KB) is placed in the 400 KB partition, wasting 43 KB inside it (internal fragmentation). The partition is taken and never split.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 -> 400K partition (waste 43 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 needs 210 KB. Free partitions that fit: 600, 500, 300, 250. Best fit picks the smallest of them: the 250 KB partition.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "size",
+        "partition"
+       ],
+       [
+        "P1",
+        "357K",
+        "400K"
+       ],
+       [
+        "P2",
+        "210K",
+        "250K"
+       ],
+       [
+        "P3",
+        "468K",
+        "-"
+       ],
+       [
+        "P4",
+        "491K",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 (210 KB) is placed in the 250 KB partition, wasting 40 KB inside it (internal fragmentation). The partition is taken and never split.",
+   "patches": [
+    {
+     "id": "p5",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 -> 250K partition (waste 40 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 needs 468 KB. Free partitions that fit: 600, 500. Best fit picks the smallest of them: the 500 KB partition.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "size",
+        "partition"
+       ],
+       [
+        "P1",
+        "357K",
+        "400K"
+       ],
+       [
+        "P2",
+        "210K",
+        "250K"
+       ],
+       [
+        "P3",
+        "468K",
+        "500K"
+       ],
+       [
+        "P4",
+        "491K",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 (468 KB) is placed in the 500 KB partition, wasting 32 KB inside it (internal fragmentation). The partition is taken and never split.",
+   "patches": [
+    {
+     "id": "p3",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P3 -> 500K partition (waste 32 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 needs 491 KB. Free partitions that fit: 600. Best fit picks the smallest of them: the 600 KB partition.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "size",
+        "partition"
+       ],
+       [
+        "P1",
+        "357K",
+        "400K"
+       ],
+       [
+        "P2",
+        "210K",
+        "250K"
+       ],
+       [
+        "P3",
+        "468K",
+        "500K"
+       ],
+       [
+        "P4",
+        "491K",
+        "600K"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 (491 KB) is placed in the 600 KB partition, wasting 109 KB inside it (internal fragmentation). The partition is taken and never split.",
+   "patches": [
+    {
+     "id": "p2",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P4 -> 600K partition (waste 109 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After all four placements the 200 KB and 300 KB partitions were never allotted — that is GATE 2015's answer (option A): P2 (210 KB) took the 250 KB partition because it is smaller than 300, and no job was small enough for the 200 KB one.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "danger",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "never allotted: 200K, 300K",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: P1 357 -> 400K, P2 210 -> 250K, P3 468 -> 500K, P4 491 -> 600K. The 200K and 300K partitions stay empty; internal fragmentation = (400-357) + (250-210) + (500-468) + (600-491) = 224 KB.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "unallotted 200K & 300K; internal fragmentation",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "224 KB"
+     }
+    }
+   ]
+  }
+ ]
+}
