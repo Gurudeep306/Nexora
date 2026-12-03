@@ -17,6 +17,7 @@ import { TWEEN_MS, interpolateFrames } from './tween'
 import { useVizLayout } from './useVizLayout'
 import { VizScene } from './VizScene'
 import { useSketcher } from './sketch'
+import { useLectureCue } from './lectureBus'
 import './viz.css'
 
 const STEP_MS = 2400
@@ -88,7 +89,20 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
   }, [cover])
   const sketch = useSketcher(!cleanLines)
   const uid = useId()
-  const frame = frames[isStatic ? last : i]!
+  // A lecture playing on the page may hold this animation on a frame (lectureBus).
+  const cue = useLectureCue()
+  const [blockId, setBlockId] = useState<string | null>(null)
+  useEffect(() => setBlockId(figRef.current?.closest('[data-block-id]')?.getAttribute('data-block-id') ?? null), [])
+  const cued = cue && blockId && cue.blockId === blockId ? cue : null
+  const cuedStep = cued ? Math.max(0, Math.min(cued.step, last)) : null
+  useEffect(() => {
+    if (cuedStep === null) return
+    // The lecture has the controls now; afterwards the reader carries on from here.
+    setPlaying(false)
+    setTouched(true)
+    setI(cuedStep)
+  }, [cuedStep])
+  const frame = frames[cuedStep ?? (isStatic ? last : i)]!
 
   // The frame actually drawn. When the step changes (and motion is allowed),
   // it glides from the previous frame to the target over TWEEN_MS via rAF;
@@ -190,7 +204,7 @@ export function VizPlayer({ spec, mode = 'animate', caption, cleanLines, onClean
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="nxv-stage">
-        <VizScene spec={spec} layout={layout} frame={shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
+        <VizScene spec={spec} layout={layout} frame={cued?.spot?.length ? { ...shown, changed: cued.spot } : shown} sketch={sketch} titleId={`${uid}-t`} descId={`${uid}-d`} />
       </div>
 
       {!isStatic && (

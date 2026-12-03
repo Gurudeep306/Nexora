@@ -1,0 +1,1918 @@
+{
+  "version": 1,
+  "lesson": "round-robin",
+  "lang": "hinglish",
+  "parts": [
+    {
+      "at": "where-this-fits",
+      "say": "Welcome to round robin, woh scheduling policy jo har time-sharing system ke peeche hai. Yeh lesson Lesson 1 par build karta hai: ready queue, dispatcher, timer interrupt se preemption, Gantt charts aur context switch ka kharcha. Agar kuch rusty lage toh pause karke revisit karo. Hum round robin ko Lesson 2 ke FCFS, SJF aur SRTF se bhi compare karenge. Is lesson par nau GATE questions map hote hain, toh bahut kuch cover karna hai. Chalo shuru karte hain."
+    },
+    {
+      "at": "the-idea-fcfs-plus-a-timer",
+      "say": "Poora idea ek line mein: round robin hai FCFS plus ek timer. Dispatcher ready queue ke front wala process leta hai aur timer ko quantum q par set karta hai. Phir bilkul do mein se ek hota hai: burst pehle khatam ho aur process voluntarily chhod de, ya timer pehle fire ho aur process queue ke peeche chala jaye. Naye arrivals bhi peeche judte hain. Ab animation dekho: yeh Lesson 1 ka running example hai, P1 se P4, q = 2 ke saath.",
+      "speak": "Poora idea ek line mein: round robin hai FCFS plus ek timer. Dispatcher ready queue ke front wala process leta hai aur timer ko quantum q par set karta hai. Phir bilkul do mein se ek hota hai: burst pehle khatam ho aur process voluntarily chhod de, ya timer pehle fire ho aur process queue ke peeche chala jaye. Naye arrivals bhi peeche judte hain. Ab animation dekho: yeh Lesson 1 ka running example hai, P one se P four, quantum 2 ke saath."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 1,
+      "spot": [
+        "cpu",
+        "timer",
+        "rq"
+      ],
+      "say": "Step 0. CPU box aur timer dekho. t = 0 par dispatcher queue ke front se P1 leta hai aur timer ko 2 par set karta hai. P1 ke paas 5 units bache hain, queue khaali hai. Kyun? Kyunki queue FIFO hai: front pehle jata hai.",
+      "speak": "Step 0. CPU box aur timer dekho. time 0 par dispatcher queue ke front se P one leta hai aur timer ko 2 par set karta hai. P one ke paas 5 units bache hain, queue khaali hai. Kyun? Kyunki queue FIFO hai: front pehle jata hai."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 2,
+      "spot": [
+        "timer",
+        "rq",
+        "g"
+      ],
+      "say": "t = 2 par timer zero hit karta hai. P1 3 bache ke saath preempt hota hai aur peeche chala jata hai. Magar order dekho: P2 slice mein pehle aaya tha, aur P3 bilkul isi instant aata hai, isliye newcomer P3, P1 ke aage queue karta hai. Queue: P2, P3, P1. Yeh same-instant rule matter karta hai; hum is par wapas aayenge.",
+      "speak": "time 2 par timer zero hit karta hai. P one 3 bache ke saath preempt hota hai aur peeche chala jata hai. Magar order dekho: P two slice mein pehle aaya tha, aur P three bilkul isi instant aata hai, isliye newcomer P three, P one ke aage queue karta hai. Queue: P two, P three, P one. Yeh same-instant rule matter karta hai; hum is par wapas aayenge."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 3,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 2: dispatcher P2 leta hai aur naya timer 2 par set karta hai. P2 ke paas 3 bache hain. Ek fresh poora quantum: P1 ke quantum ka leftover aage nahi diya jata.",
+      "speak": "time 2: dispatcher P two leta hai aur naya timer 2 par set karta hai. P two ke paas 3 bache hain. Ek fresh poora quantum: P one ke quantum ka leftover aage nahi diya jata."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 4,
+      "spot": [
+        "timer",
+        "rq",
+        "g"
+      ],
+      "say": "t = 4: timer fire hota hai. P2 1 bache ke saath peeche jata hai; P4 bilkul 4 par aata hai aur uske aage judta hai. Queue: P3, P1, P4, P2.",
+      "speak": "time 4: timer fire hota hai. P two 1 bache ke saath peeche jata hai; P four bilkul 4 par aata hai aur uske aage judta hai. Queue: P three, P one, P four, P two."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 5,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 4: P3 chalta hai timer 2 ke saath. P3 ke paas 8 bache hain, chaaron mein sabse lamba job.",
+      "speak": "time 4: P three chalta hai timer 2 ke saath. P three ke paas 8 bache hain, chaaron mein sabse lamba job."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 6,
+      "spot": [
+        "timer",
+        "rq"
+      ],
+      "say": "t = 6: P3 6 bache ke saath preempt hota hai aur peeche chala jata hai. Queue: P1, P4, P2, P3. Koi skip nahi hota; sab cycle karte hain.",
+      "speak": "time 6: P three 6 bache ke saath preempt hota hai aur peeche chala jata hai. Queue: P one, P four, P two, P three. Koi skip nahi hota; sab cycle karte hain."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 7,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 6: P1 dobara chalta hai, 3 bache, timer 2. Iska doosra turn.",
+      "speak": "time 6: P one dobara chalta hai, 3 bache, timer 2. Iska doosra turn."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 8,
+      "spot": [
+        "timer",
+        "rq"
+      ],
+      "say": "t = 8: P1 1 bache ke saath preempt hota hai. Queue: P4, P2, P3, P1.",
+      "speak": "time 8: P one 1 bache ke saath preempt hota hai. Queue: P four, P two, P three, P one."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 9,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 8: P4 chalta hai. Use bilkul 2 chahiye, toh yeh uska aakhri turn hona chahiye.",
+      "speak": "time 8: P four chalta hai. Use bilkul 2 chahiye, toh yeh uska aakhri turn hona chahiye."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 10,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "t = 10: P4 bilkul quantum ke end par khatam hota hai aur system chhod deta hai. Bacha hua time carry nahi hota; ek quantum ek maximum hai, fixed length nahi. Queue: P2, P3, P1.",
+      "speak": "time 10: P four bilkul quantum ke end par khatam hota hai aur system chhod deta hai. Bacha hua time carry nahi hota; ek quantum ek maximum hai, fixed length nahi. Queue: P two, P three, P one."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 11,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 10: P2 sirf 1 unit bache ke saath chalta hai.",
+      "speak": "time 10: P two sirf 1 unit bache ke saath chalta hai."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 12,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "t = 11: P2 sirf apne quantum ke 1 unit ke baad khatam ho jata hai aur turant chala jata hai. Leftover kho jata hai, aur agla process poora quantum leta hai. Yeh woh trap hai jisme students girte hain.",
+      "speak": "time 11: P two sirf apne quantum ke 1 unit ke baad khatam ho jata hai aur turant chala jata hai. Leftover kho jata hai, aur agla process poora quantum leta hai. Yeh woh trap hai jisme students girte hain."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 13,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 11: P3 chalta hai, 6 bache, timer 2.",
+      "speak": "time 11: P three chalta hai, 6 bache, timer 2."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 14,
+      "spot": [
+        "timer",
+        "rq"
+      ],
+      "say": "t = 13: P3 4 bache ke saath preempt hota hai. Queue: P1, P3.",
+      "speak": "time 13: P three 4 bache ke saath preempt hota hai. Queue: P one, P three."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 15,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 13: P1 chalta hai, 1 bacha.",
+      "speak": "time 13: P one chalta hai, 1 bacha."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 16,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "t = 14: P1 1 unit ke baad khatam hota hai; completion time 14. Queue: sirf P3.",
+      "speak": "time 14: P one 1 unit ke baad khatam hota hai; completion time 14. Queue: sirf P three."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 17,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 14: P3 akela chalta hai 4 bache ke saath. Jab ek process akela ho toh uske turns merge ho jate hain aur koi asli context switch nahi hota.",
+      "speak": "time 14: P three akela chalta hai 4 bache ke saath. Jab ek process akela ho toh uske turns merge ho jate hain aur koi asli context switch nahi hota."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 18,
+      "spot": [
+        "timer",
+        "rq"
+      ],
+      "say": "t = 16: P3 2 bache ke saath preempt hota hai aur ek aisi queue ke peeche jata hai jisme sirf woh hai.",
+      "speak": "time 16: P three 2 bache ke saath preempt hota hai aur ek aisi queue ke peeche jata hai jisme sirf woh hai."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 19,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "t = 16: P3 turant dobara dispatch hota hai. Wahi process, koi switch nahi.",
+      "speak": "time 16: P three turant dobara dispatch hota hai. Wahi process, koi switch nahi."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 20,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "t = 18: P3 bilkul quantum ke end par khatam hota hai. Sab 18 par khatam.",
+      "speak": "time 18: P three bilkul quantum ke end par khatam hota hai. Sab 18 par khatam."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "step": 21,
+      "spot": [
+        "tb",
+        "g"
+      ],
+      "say": "Table dekho: turnarounds 14, 10, 16, 6, average 11.5; waiting 7; response 1.75. Inhi jobs par FCFS ne turnaround 10 aur response 5.5 diya tha. Takeaway: round robin sabke liye bahut jaldi jawab deta hai, lekin average mein baad mein khatam karta hai, kyunki har job har doosre ke saath interleave hota hai."
+    },
+    {
+      "at": "rr-gantt-viz",
+      "say": "Is animation ka one-line takeaway: round robin har process ko bounded wait ke andar ek jaldi pehla turn deta hai, jo terminal par type karne wale ko chahiye, aur iska daam baad mein completions ke roop mein milta hai."
+    },
+    {
+      "at": "worked-examples-drawing-round-robin-charts",
+      "say": "Do worked examples mechanics ko pakka karte hain. Pehla: A, B, C sab 0 par present, bursts 4, 2, 3, q = 2 ke saath. A 0 se 2 chalta hai, B 2 se 4 done, C 4 se 6, phir A 6 se 8, C 8 se 9. Average turnaround 7, response 2. Dhyan do B, sabse chhota job, pehle khatam hua halanki woh line mein doosra tha; round robin chhote jobs ko lengths jaane bina jaldi nikalne deta hai. Doosra: arrivals slice ke beech mein aate hain. P2, P1 ke slice ke dauraan aata hai, isliye t = 2 par queue P2, P1 hai, P1, P2 nahi. Aadat banani chahiye: har slice ke baad poori queue likho. Ek chhoot gaya queue update poora jawab badal deta hai.",
+      "speak": "Do worked examples mechanics ko pakka karte hain. Pehla: A, B, C sab 0 par present, bursts 4, 2, 3, quantum 2 ke saath. A 0 se 2 chalta hai, B 2 se 4 done, C 4 se 6, phir A 6 se 8, C 8 se 9. Average turnaround 7, response 2. Dhyan do B, sabse chhota job, pehle khatam hua halanki woh line mein doosra tha; round robin chhote jobs ko lengths jaane bina jaldi nikalne deta hai. Doosra: arrivals slice ke beech mein aate hain. P two, P one ke slice ke dauraan aata hai, isliye time 2 par queue P two, P one hai, P one, P two nahi. Aadat banani chahiye: har slice ke baad poori queue likho. Ek chhoot gaya queue update poora jawab badal deta hai."
+    },
+    {
+      "at": "when-two-processes-join-the-queue-at-the-same-in",
+      "say": "Ab subtle wala part. Agar ek process bilkul usi instant aaye jab ek quantum expire ho toh kya hoga? Do conventions hain: newcomer first, ya preempted first, aur dono alag numeric answers dete hain. GATE ke answer keys newcomer first use karti hain jab tak question kuch aur na kahe. Animation dekho; do charts t = 2 se alag ho jate hain aur dobara nahi milte.",
+      "speak": "Ab subtle wala part. Agar ek process bilkul usi instant aaye jab ek quantum expire ho toh kya hoga? Do conventions hain: newcomer first, ya preempted first, aur dono alag numeric answers dete hain. GATE ke answer keys newcomer first use karti hain jab tak question kuch aur na kahe. Animation dekho; do charts time 2 se alag ho jate hain aur dobara nahi milte."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 1,
+      "spot": [
+        "ga",
+        "qa",
+        "gb",
+        "qb"
+      ],
+      "say": "Step 0. Do charts, wahi jobs. Upar newcomer pehle judta hai; neeche preempted process pehle wapas jata hai. t = 2 par P1 ka expiry aur P3 ka arrival ek hi instant fire hote hain; diagram dikhata hai kaun pehle tail mein judta hai.",
+      "speak": "Step 0. Do charts, wahi jobs. Upar newcomer pehle judta hai; neeche preempted process pehle wapas jata hai. time 2 par P one ka expiry aur P three ka arrival ek hi instant fire hote hain; diagram dikhata hai kaun pehle tail mein judta hai."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 2,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 4: wahi kahani. P2 expire hota hai jab P4 aata hai. Upar: P4, P2 ke aage. Neeche: P2, P4 ke aage.",
+      "speak": "time 4: wahi kahani. P two expire hota hai jab P four aata hai. Upar: P four, P two ke aage. Neeche: P two, P four ke aage."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 3,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 6: charts pehle se alag hain. Upar P3 expire hota hai; neeche P1.",
+      "speak": "time 6: charts pehle se alag hain. Upar P three expire hota hai; neeche P one."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 4,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 8: upar P1 expire hota hai, neeche P3. Orders ab bilkul alag ho chuke hain.",
+      "speak": "time 8: upar P one expire hota hai, neeche P three. Orders ab bilkul alag ho chuke hain."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 5,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 10: upar P4 khatam hota hai; neeche P2 9 par pehle hi khatam ho gaya tha.",
+      "speak": "time 10: upar P four khatam hota hai; neeche P two 9 par pehle hi khatam ho gaya tha."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 6,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 12: upar P2 11 par khatam hota hai; neeche P4 11 par aur P1 12 par khatam hote hain.",
+      "speak": "time 12: upar P two 11 par khatam hota hai; neeche P four 11 par aur P one 12 par khatam hote hain."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 7,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 14: upar P3 13 par expire hota hai aur P1 14 par khatam; neeche P3 14 par expire hota hai.",
+      "speak": "time 14: upar P three 13 par expire hota hai aur P one 14 par khatam; neeche P three 14 par expire hota hai."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 8,
+      "spot": [
+        "ga",
+        "gb"
+      ],
+      "say": "t = 18: dono charts khatam. P3 16 par expire hota hai aur 18 par khatam, dono mein.",
+      "speak": "time 18: dono charts khatam. P three 16 par expire hota hai aur 18 par khatam, dono mein."
+    },
+    {
+      "at": "tie-rule-viz",
+      "step": 9,
+      "spot": [
+        "note"
+      ],
+      "say": "Dono 18 par khatam hote hain, magar averages alag hain: turnaround 11.5 upar vs 10.75 neeche; waiting 7 vs 6.25. Takeaway: convention koi chhoti baat nahi; yeh numeric answers badal deta hai. Question padho. GATE aam taur par upar wala maanta hai, newcomer first."
+    },
+    {
+      "at": "how-long-can-a-process-wait-the-response-time-bo",
+      "say": "Ek process kitni der wait kar sakta hai? n processes aur quantum q ke saath, aapka turn khatam hone ke baad aapko (n - 1)q ke andar dobara CPU mil jata hai: doosre n - 1 processes mein se har ek zyada se zyada ek baar, zyada se zyada q ke liye chalta hai. Agar har switch ka kharcha s hai toh gap zyada se zyada (n - 1)q + ns hai. Chaar processes dekho, har ek ko 6 chahiye, q = 3 aur s = 1 ke saath.",
+      "speak": "Ek process kitni der wait kar sakta hai? n processes aur quantum q ke saath, aapka turn khatam hone ke baad aapko n minus one q ke andar dobara CPU mil jata hai: doosre n - 1 processes mein se har ek zyada se zyada ek baar, zyada se zyada q ke liye chalta hai. Agar har switch ka kharcha s hai toh gap zyada se zyada n minus one q plus n s hai. Chaar processes dekho, har ek ko 6 chahiye, quantum 3 aur s = 1 ke saath."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 1,
+      "spot": [
+        "rq",
+        "g"
+      ],
+      "say": "Step 0. Chaar processes, har ek ko 6 chahiye, sab 0 par ready. Dispatcher P1 leta hai aur timer ko q = 3 par set karta hai.",
+      "speak": "Step 0. Chaar processes, har ek ko 6 chahiye, sab 0 par ready. Dispatcher P one leta hai aur timer ko quantum 3 par set karta hai."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 2,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "P1 0 se 3 tak chalta hai, ek poora quantum, aur queue ke peeche chala jata hai.",
+      "speak": "P one 0 se 3 tak chalta hai, ek poora quantum, aur queue ke peeche chala jata hai."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 3,
+      "spot": [
+        "g"
+      ],
+      "say": "Switch 3 se 4: process badalne ka kharcha s = 1 shudh overhead hai; wohi orange bar hai."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 4,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "P2 4 se 7 tak chalta hai, phir peeche.",
+      "speak": "P two 4 se 7 tak chalta hai, phir peeche."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 5,
+      "spot": [
+        "g"
+      ],
+      "say": "Switch 7 se 8: ek aur unit overhead."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 6,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "P3 8 se 11 tak chalta hai, phir peeche.",
+      "speak": "P three 8 se 11 tak chalta hai, phir peeche."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 7,
+      "spot": [
+        "g"
+      ],
+      "say": "Switch 11 se 12: dobara overhead."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 8,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "P4 12 se 15 tak chalta hai, phir peeche.",
+      "speak": "P four 12 se 15 tak chalta hai, phir peeche."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 9,
+      "spot": [
+        "g"
+      ],
+      "say": "Switch 15 se 16: P1 ke wapas aane se pehle aakhri switch.",
+      "speak": "Switch 15 se 16: P one ke wapas aane se pehle aakhri switch."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 10,
+      "spot": [
+        "gap",
+        "g"
+      ],
+      "say": "P1 ko 16 par dobara dispatch kiya jata hai. Uska turn 3 par khatam hua tha, isliye gap bilkul 13 hai, aur ab poora gap dikh raha hai.",
+      "speak": "P one ko 16 par dobara dispatch kiya jata hai. Uska turn 3 par khatam hua tha, isliye gap bilkul 13 hai, aur ab poora gap dikh raha hai."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 11,
+      "spot": [
+        "gap",
+        "f1"
+      ],
+      "say": "Gap mein kya fit hota hai gino: doosre 3 processes har ek ek quantum chalate hain, 3 guna 3 = 9, plus 4 switches s = 1 ke. Total: (n - 1)q + ns = 13. Agar s = 0 ho toh yeh textbook bound (n - 1)q hai.",
+      "speak": "Gap mein kya fit hota hai gino: doosre 3 processes har ek ek quantum chalate hain, 3 guna 3 = 9, plus 4 switches s = 1 ke. Total: n minus one q plus n s = 13. Agar s = 0 ho toh yeh textbook bound n minus one q hai."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 12,
+      "spot": [
+        "f2",
+        "f3"
+      ],
+      "say": "Ek P1 turn ke start se agle turn ke start tak cycle hai n(q + s) = 4 guna 4 = 16. GATE 1998 turn ke khatam hone ke baad wala gap ginti hai, jisse (n - 1)q + ns <= t milta hai. Jab question options de toh dekho woh kis reading se aate hain.",
+      "speak": "Ek P one turn ke start se agle turn ke start tak cycle hai n times q plus s = 4 guna 4 = 16. GATE 1998 turn ke khatam hone ke baad wala gap ginti hai, jisse n minus one q plus n s at most t milta hai. Jab question options de toh dekho woh kis reading se aate hain."
+    },
+    {
+      "at": "response-bound-viz",
+      "step": 13,
+      "spot": [
+        "g"
+      ],
+      "say": "Sab kuch 31 par khatam hota hai: 24 units useful kaam aur 7 switching mein, isliye utilisation 77.4 percent hai. Takeaway: agle turn ki wait (n - 1)q + ns se bounded hai, aur us bound ko q ke liye solve karna hi GATE 1998 poochhta hai.",
+      "speak": "Sab kuch 31 par khatam hota hai: 24 units useful kaam aur 7 switching mein, isliye utilisation 77.4 percent hai. Takeaway: agle turn ki wait n minus one q plus n s se bounded hai, aur us bound ko q ke liye solve karna hi GATE 1998 poochhta hai."
+    },
+    {
+      "at": "choosing-the-quantum",
+      "say": "Quantum round robin ka ek hi knob hai, aur uski range ke dono chhor bure hain. Bahut bada ho toh round robin FCFS ban jata hai; bahut chhota ho toh CPU switches mein doob jata hai. Jab har quantum poora use ho toh useful fraction q/(q + s) hai. 4 units ke teen jobs dekho, switch cost 1 ke saath, pehle q = 2, phir q = 4.",
+      "speak": "Quantum round robin ka ek hi knob hai, aur uski range ke dono chhor bure hain. Bahut bada ho toh round robin FCFS ban jata hai; bahut chhota ho toh CPU switches mein doob jata hai. Jab har quantum poora use ho toh useful fraction q over q plus s hai. 4 units ke teen jobs dekho, switch cost 1 ke saath, pehle quantum 2, phir quantum 4."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 1,
+      "spot": [
+        "g2"
+      ],
+      "say": "q = 2: A 0 se 2 tak chalta hai. Har job ko do slices chahiye, isliye CPU aksar process badalta hai.",
+      "speak": "quantum 2: A 0 se 2 tak chalta hai. Har job ko do slices chahiye, isliye CPU aksar process badalta hai."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 2,
+      "spot": [
+        "g2"
+      ],
+      "say": "Switch 2 se 3: ek unit shudh overhead, orange."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 3,
+      "spot": [
+        "g2"
+      ],
+      "say": "B 3 se 5 tak chalta hai."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 4,
+      "spot": [
+        "g2"
+      ],
+      "say": "Switch 5 se 6: overhead."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 5,
+      "spot": [
+        "g2"
+      ],
+      "say": "C 6 se 8 tak chalta hai."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 6,
+      "spot": [
+        "g2"
+      ],
+      "say": "Switch 8 se 9: overhead."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 7,
+      "spot": [
+        "g2"
+      ],
+      "say": "A dobara, 9 se 11."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 8,
+      "spot": [
+        "g2"
+      ],
+      "say": "Switch 11 se 12: overhead."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 9,
+      "spot": [
+        "g2"
+      ],
+      "say": "B 12 se 14 tak chalta hai."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 10,
+      "spot": [
+        "g2"
+      ],
+      "say": "Switch 14 se 15: overhead."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 11,
+      "spot": [
+        "g2"
+      ],
+      "say": "C 15 se 17 tak chalta hai."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 12,
+      "spot": [
+        "g2",
+        "g4"
+      ],
+      "say": "q = 2 poora: 12 units kaam, 5 switching, sab 17 par khatam, utilisation sirf 70.6 percent. Ab q = 4: har job ek slice mein khatam, sirf 2 switches, 14 par khatam, utilisation 85.7 percent.",
+      "speak": "quantum 2 poora: 12 units kaam, 5 switching, sab 17 par khatam, utilisation sirf 70.6 percent. Ab quantum 4: har job ek slice mein khatam, sirf 2 switches, 14 par khatam, utilisation 85.7 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 13,
+      "spot": [
+        "ch"
+      ],
+      "say": "Long run mein poore quanta ke saath, har q units kaam ke baad s = 1 ka ek switch aata hai. Useful share q/(q + s). q = 1 ke liye: 50 percent.",
+      "speak": "Long run mein poore quanta ke saath, har q units kaam ke baad s = 1 ka ek switch aata hai. Useful share q over q plus s. quantum 1 ke liye: 50 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 14,
+      "spot": [
+        "ch"
+      ],
+      "say": "q = 2 ke liye: 66.7 percent.",
+      "speak": "quantum 2 ke liye: 66.7 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 15,
+      "spot": [
+        "ch"
+      ],
+      "say": "q = 4 ke liye: 80 percent.",
+      "speak": "quantum 4 ke liye: 80 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 16,
+      "spot": [
+        "ch"
+      ],
+      "say": "q = 8 ke liye: 88.9 percent.",
+      "speak": "quantum 8 ke liye: 88.9 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 17,
+      "spot": [
+        "ch"
+      ],
+      "say": "q = 16 ke liye: 94.1 percent.",
+      "speak": "quantum 16 ke liye: 94.1 percent."
+    },
+    {
+      "at": "overhead-viz",
+      "step": 18,
+      "spot": [
+        "ch",
+        "know"
+      ],
+      "say": "q ko do baar badhane se waste lagbhag aadha ho jata hai, magar har extra unit q doosron ke agle turn ko (n - 1)q tak delay karta hai. Takeaway: q ko switch time s ke muqable mein bada rakho lekin response target ke muqable mein chhota; kabhi jitna ho sake utna bada nahi.",
+      "speak": "q ko do baar badhane se waste lagbhag aadha ho jata hai, magar har extra unit q doosron ke agle turn ko n minus one q tak delay karta hai. Takeaway: q ko switch time s ke muqable mein bada rakho lekin response target ke muqable mein chhota; kabhi jitna ho sake utna bada nahi."
+    },
+    {
+      "at": "turnaround-time-against-the-quantum",
+      "say": "Kya bada quantum hamesha kam average turnaround deta hai? Nahi, aur GATE bilkul yahi test karta hai. Running example ko q = 1 se 8 tak sweep karte dekho.",
+      "speak": "Kya bada quantum hamesha kam average turnaround deta hai? Nahi, aur GATE bilkul yahi test karta hai. Running example ko quantum 1 se 8 tak sweep karte dekho."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 1,
+      "spot": [
+        "g",
+        "ch"
+      ],
+      "say": "q = 1: average turnaround 11, 13 switches ke saath.",
+      "speak": "quantum 1: average turnaround 11, 13 switches ke saath."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 2,
+      "spot": [
+        "g",
+        "ch"
+      ],
+      "say": "q = 2: average 11.5, q = 1 se kharab.",
+      "speak": "quantum 2: average 11.5, quantum 1 se kharab."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 3,
+      "spot": [
+        "g",
+        "ch"
+      ],
+      "say": "q = 3: 10.25, q = 2 se behtar.",
+      "speak": "quantum 3: 10.25, quantum 2 se behtar."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 4,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "q = 4: 11.25, q = 3 se kharab.",
+      "speak": "quantum 4: 11.25, quantum 3 se kharab."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 5,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "q = 5: 9.75, behtar; P1 aur P2 ab apni pehli slice mein khatam hote hain.",
+      "speak": "quantum 5: 9.75, behtar; P one aur P two ab apni pehli slice mein khatam hote hain."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 6,
+      "spot": [
+        "g",
+        "ch"
+      ],
+      "say": "q = 6: 10, dobara kharab; P3 P4 se pehle 6 units ek hi baar mein chalata hai aur P4 ko peeche dhekel deta hai.",
+      "speak": "quantum 6: 10, dobara kharab; P three P four se pehle 6 units ek hi baar mein chalata hai aur P four ko peeche dhekel deta hai."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 7,
+      "spot": [
+        "g",
+        "ch"
+      ],
+      "say": "q = 7: 10.25, aur kharab.",
+      "speak": "quantum 7: 10.25, aur kharab."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 8,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "q = 8: 10; har burst ek quantum mein fit ho jata hai, isliye yeh bilkul FCFS chart hai.",
+      "speak": "quantum 8: 10; har burst ek quantum mein fit ho jata hai, isliye yeh bilkul FCFS chart hai."
+    },
+    {
+      "at": "quantum-sweep-viz",
+      "step": 9,
+      "spot": [
+        "ch"
+      ],
+      "say": "Curve upar-neeche jata hai: 2, 1 se kharab hai, 4, 3 se kharab, 6 aur 7, 5 se kharab. Takeaway: turnaround q mein monotonic nahi hai; jab zyada bursts ek quantum mein fit hote hain toh yeh behtar hota hai, jabki switch count q badhne ke saath sirf girta hai."
+    },
+    {
+      "at": "completion-time-of-one-job-a-shortcut",
+      "say": "GATE 1993 aur 1996 sirf q = 1 ke neeche ek job ka completion time poochhte hain. Shortcut: sab 0 par present hon aur q = 1 ho, toh job p ka finish time hai: p se pehle wale jobs ke min(b_j, b_p) ka sum, plus b_p, plus p ke baad wale jobs ke min(b_j, b_p - 1) ka sum. Matlab: gino ki p ke aakhri unit se pehle doosron ko kitne units mile. Bade quantum ke saath units per round uneven hote hain, isliye turns dhyan se gino ya chart banao.",
+      "speak": "GATE 1993 aur 1996 sirf quantum 1 ke neeche ek job ka completion time poochhte hain. Shortcut: sab 0 par present hon aur quantum 1 ho, toh job p ka finish time hai: p se pehle wale jobs ke min(b_j, b_p) ka sum, plus b_p, plus p ke baad wale jobs ke min(b_j, b_p - 1) ka sum. Matlab: gino ki p ke aakhri unit se pehle doosron ko kitne units mile. Bade quantum ke saath units per round uneven hote hain, isliye turns dhyan se gino ya chart banao."
+    },
+    {
+      "at": "counting-context-switches",
+      "say": "Context switch tab hota hai jab CPU kisi doosre process par badalta hai: ek quantum expire hone ke baad, ya process ke khatam hone ya block hone ke baad. Agar wahi process dobara dispatch ho kyunki woh akela tha, toh koi switch nahi hota. Count hai: merged Gantt chart ke pieces minus ek. P, Q, R, S dekho bursts 4, 7, 3, 5 ke saath aur q = 3.",
+      "speak": "Context switch tab hota hai jab CPU kisi doosre process par badalta hai: ek quantum expire hone ke baad, ya process ke khatam hone ya block hone ke baad. Agar wahi process dobara dispatch ho kyunki woh akela tha, toh koi switch nahi hota. Count hai: merged Gantt chart ke pieces minus ek. P, Q, R, S dekho bursts 4, 7, 3, 5 ke saath aur quantum 3."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 1,
+      "spot": [
+        "g"
+      ],
+      "say": "P 0 se 3 tak chalta hai. Bilkul pehla dispatch yahan count nahi hota; questions convention state karti hain."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 2,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 1: P se Q at 3, P ka quantum expire hua. Q 3 se 6 tak chalta hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 3,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 2: Q se R at 6. R 6 se 9 tak chalta hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 4,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 3: R se S at 9, kyunki R khatam ho gaya tha. S 9 se 12 tak chalta hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 5,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 4: S se P at 12. P 12 se 13 tak chalta hai aur khatam ho jata hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 6,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 5: P se Q at 13, kyunki P khatam ho gaya tha. Q 13 se 16 tak chalta hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 7,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 6: Q se S at 16. S 16 se 18 tak chalta hai."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 8,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 7: S se Q at 18, kyunki S khatam ho gaya tha. Q 18 se 19 tak chalta hai aur khatam."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 9,
+      "spot": [
+        "cnt",
+        "tb"
+      ],
+      "say": "Total: 7 switches, chart ke 8 pieces se ek kam. Takeaway: merged-chart pieces minus ek gino, aur akela process ke aakhri turns pehle merge karo. GATE 2022 ise ulta karta hai: switch counts se turns ka order, phir bursts par inequalities."
+    },
+    {
+      "at": "round-robin-with-i-o",
+      "say": "Real processes CPU aur I/O alternate karte hain. Koi naya rule nahi: jo process I/O shuru kare woh ready queue chhod deta hai aur apne quantum ka baaki hissa chhod deta hai; jab uska I/O khatam hota hai woh tail par dobara judta hai, bilkul naye arrival ki tarah. A, B, C ko unke I/O blocks ke saath dekho."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 1,
+      "spot": [
+        "cpu",
+        "rq",
+        "ioA"
+      ],
+      "say": "A 0 se 2 tak chalta hai. Uska CPU burst 2 par khatam hota hai: woh 8 tak I/O shuru karta hai aur ready queue chhod deta hai, quantum ka baaki hissa chhodkar."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 2,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "B 2 se 4 tak chalta hai; quantum khatam, B ke paas ab bhi CPU ka kaam hai, toh woh peeche chala jata hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 3,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "C 4 se 6 tak chalta hai; wahi baat, queue mein peeche."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 4,
+      "spot": [
+        "cpu",
+        "rq",
+        "ioA"
+      ],
+      "say": "B 6 se 8 tak chalta hai. Isi beech A ka I/O 8 par khatam hua aur A dobara jud gaya; woh bilkul usi instant aaya jab quantum expire hua, isliye A B ke aage judta hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 5,
+      "spot": [
+        "cpu",
+        "ioC"
+      ],
+      "say": "C 8 se 10 tak chalta hai; uska burst khatam, C 14 tak I/O shuru karta hai aur queue chhod deta hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 6,
+      "spot": [
+        "cpu"
+      ],
+      "say": "A 10 se 12 tak chalta hai aur complete ho jata hai; uska aakhri burst khatam."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 7,
+      "spot": [
+        "cpu",
+        "ioB"
+      ],
+      "say": "B 12 se 13 tak chalta hai; uska burst khatam, 15 tak I/O shuru, queue chhod deta hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 8,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "13 se 14: jo bache hain sab I/O kar rahe hain, isliye CPU idle rehta hai. Round robin yahan kuch nahi kar sakta; sirf zyada ready kaam madad karega."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 9,
+      "spot": [
+        "cpu",
+        "ioB"
+      ],
+      "say": "C 14 se 16 tak chalta hai aur complete ho jata hai. Isi beech B ka I/O khatam hua aur B queue mein wapas jud gaya."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 10,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "B 16 se 18 tak chalta hai; quantum khatam, B ke paas ab bhi kaam hai aur woh akela queue mein peeche chala jata hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 11,
+      "spot": [
+        "cpu"
+      ],
+      "say": "B 18 se 20 tak chalta hai; uske turns merge ho jate hain kyunki woh akela hai, koi switch nahi, aur woh 20 par complete ho jata hai."
+    },
+    {
+      "at": "rr-io-viz",
+      "step": 12,
+      "spot": [
+        "rq",
+        "cpu"
+      ],
+      "say": "Completions: A 12, B 20, C 16; CPU 20 mein se 19 units busy tha. Takeaway: I/O mein jo process hai woh koi turn nahi leta, aur I/O se wapas aane wala process bilkul naye arrival jaisa hai: tail pehle, aur tie mein pehle."
+    },
+    {
+      "at": "round-robin-and-i-o-bound-processes-virtual-roun",
+      "say": "Ek unfairness baaki hai: I/O-bound process peeche judta hai, sab CPU-bound processes ke peeche, isliye use CPU ka bahut chhota share milta hai. Virtual round robin, jo GATE syllabus ke bahar hai, ise auxiliary queue se fix karta hai jo pehle serve hota hai; wapas aane wala process sirf apne bache hue quantum ke liye chalta hai. Worked example mein, process B ka share plain round robin ke 6.3 percent se badhkar virtual round robin ke 16.7 percent ho jata hai."
+    },
+    {
+      "at": "round-robin-against-fcfs-sjf-and-srtf",
+      "say": "Aakhri mein, round robin doosri teen policies ke against, usi running example par. Chaar charts dekho."
+    },
+    {
+      "at": "compare-viz",
+      "step": 1,
+      "spot": [
+        "g0",
+        "tb"
+      ],
+      "say": "FCFS: waiting 5.5, turnaround 10, response 5.5. Preemptive nahi, aur burst lengths ki zaroorat nahi."
+    },
+    {
+      "at": "compare-viz",
+      "step": 2,
+      "spot": [
+        "g1",
+        "tb"
+      ],
+      "say": "SJF: waiting 3.75, turnaround 8.25, response 3.75. Waiting ke liye optimal, magar burst lengths pehle se chahiye."
+    },
+    {
+      "at": "compare-viz",
+      "step": 3,
+      "spot": [
+        "g2",
+        "tb"
+      ],
+      "say": "SRTF: waiting 3.25, turnaround 7.75, response 2. Preemptive, phir bhi lengths chahiye."
+    },
+    {
+      "at": "compare-viz",
+      "step": 4,
+      "spot": [
+        "g3",
+        "tb"
+      ],
+      "say": "Round robin q = 2 ke saath: waiting 7, turnaround 11.5, response 1.75. Timer se preemptive, aur koi burst lengths nahi chahiye.",
+      "speak": "Round robin quantum 2 ke saath: waiting 7, turnaround 11.5, response 1.75. Timer se preemptive, aur koi burst lengths nahi chahiye."
+    },
+    {
+      "at": "compare-viz",
+      "step": 5,
+      "spot": [
+        "cw",
+        "cr"
+      ],
+      "say": "Comparison bars par: FCFS waiting 5.5, response 5.5."
+    },
+    {
+      "at": "compare-viz",
+      "step": 6,
+      "spot": [
+        "cw",
+        "cr"
+      ],
+      "say": "SJF: waiting 3.75, response 3.75."
+    },
+    {
+      "at": "compare-viz",
+      "step": 7,
+      "spot": [
+        "cw",
+        "cr"
+      ],
+      "say": "SRTF: waiting 3.25, response 2."
+    },
+    {
+      "at": "compare-viz",
+      "step": 8,
+      "spot": [
+        "cw",
+        "cr"
+      ],
+      "say": "Round robin: waiting 7, response 1.75, chaaron mein se pehle se sabse accha response."
+    },
+    {
+      "at": "compare-viz",
+      "step": 9,
+      "spot": [
+        "tb"
+      ],
+      "say": "Takeaway: round robin ka average waiting sabse kharab hai lekin response sabse accha aur bounded hai, use koi burst lengths nahi chahiye, aur koi starve nahi hota. Isi liye time-sharing systems iska use karte hain, aur GATE time sharing ko round robin ke saath jodta hai."
+    },
+    {
+      "at": "gate-questions-on-this-lesson",
+      "say": "Neeche nau GATE questions hain, har ek ka apna animated walkthrough hai. Har walkthrough dekho, phir question khud try karne ke liye pause karo. Main animations walk karunga; questions main tumhe nahi padhunga."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 1,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "GATE 1993 walkthrough. t = 0 se 1: p 1 unit chalata hai; quantum expire hota hai 3 bache ke saath, toh p tail par chala jata hai. Queue: q, r, s, t, p.",
+      "speak": "GATE 1993 walkthrough. time 0 se 1: p 1 unit chalata hai; quantum expire hota hai 3 bache ke saath, toh p tail par chala jata hai. Queue: q, r, s, t, p."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 2,
+      "spot": [
+        "rq",
+        "g"
+      ],
+      "say": "t = 1 se 2: q 1 unit chalata hai aur khatam. Queue: r, s, t, p.",
+      "speak": "time 1 se 2: q 1 unit chalata hai aur khatam. Queue: r, s, t, p."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 3,
+      "spot": [
+        "rq",
+        "g"
+      ],
+      "say": "t = 2 se 3: r 1 unit chalata hai, 7 bache, tail par. Queue: s, t, p, r.",
+      "speak": "time 2 se 3: r 1 unit chalata hai, 7 bache, tail par. Queue: s, t, p, r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 4,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 3 se 4: s 1 unit chalata hai aur khatam. Queue: t, p, r.",
+      "speak": "time 3 se 4: s 1 unit chalata hai aur khatam. Queue: t, p, r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 5,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 4 se 5: t 1 unit chalata hai, 1 bacha, tail par. Queue: p, r, t.",
+      "speak": "time 4 se 5: t 1 unit chalata hai, 1 bacha, tail par. Queue: p, r, t."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 6,
+      "spot": [
+        "rq",
+        "tb"
+      ],
+      "say": "t = 5 se 6: p ka doosra unit; 2 bache, tail par. Queue: r, t, p.",
+      "speak": "time 5 se 6: p ka doosra unit; 2 bache, tail par. Queue: r, t, p."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 7,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 6 se 7: r chalata hai, 6 bache, tail par. Queue: t, p, r.",
+      "speak": "time 6 se 7: r chalata hai, 6 bache, tail par. Queue: t, p, r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 8,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 7 se 8: t apna burst 8 par khatam karta hai. Queue: p, r.",
+      "speak": "time 7 se 8: t apna burst 8 par khatam karta hai. Queue: p, r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 9,
+      "spot": [
+        "rq",
+        "tb"
+      ],
+      "say": "t = 8 se 9: p ka teesra unit; 1 bacha, tail par. Queue: r, p.",
+      "speak": "time 8 se 9: p ka teesra unit; 1 bacha, tail par. Queue: r, p."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 10,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 9 se 10: r chalata hai, 5 bache, tail par. Queue: p, r.",
+      "speak": "time 9 se 10: r chalata hai, 5 bache, tail par. Queue: p, r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 11,
+      "spot": [
+        "tb",
+        "g"
+      ],
+      "say": "t = 10 se 11: p ka chautha aur aakhri unit; p 11 par khatam. Queue: r.",
+      "speak": "time 10 se 11: p ka chautha aur aakhri unit; p 11 par khatam. Queue: r."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 12,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 11 se 12: r ab akela hai; har unit expire hota hai aur woh apni hi queue mein judta hai. 4 bache.",
+      "speak": "time 11 se 12: r ab akela hai; har unit expire hota hai aur woh apni hi queue mein judta hai. 4 bache."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 13,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 12 se 13: r chalata hai, 3 bache.",
+      "speak": "time 12 se 13: r chalata hai, 3 bache."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 14,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 13 se 14: r chalata hai, 2 bache.",
+      "speak": "time 13 se 14: r chalata hai, 2 bache."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 15,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 14 se 15: r chalata hai, 1 bacha.",
+      "speak": "time 14 se 15: r chalata hai, 1 bacha."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 16,
+      "spot": [
+        "g"
+      ],
+      "say": "t = 15 se 16: r 16 par khatam. Sab khatam.",
+      "speak": "time 15 se 16: r 16 par khatam. Sab khatam."
+    },
+    {
+      "at": "pyq-1993-viz",
+      "step": 17,
+      "spot": [
+        "tb",
+        "know"
+      ],
+      "say": "p 11 par depart karta hai, option C. Quantum-1 shortcut se cross-check: 4 plus min(1,3) plus min(8,3) plus min(1,3) plus min(2,3) = 11."
+    },
+    {
+      "at": "pyq-cse-1993-ii-a-7-10",
+      "say": "Yahan pause karo aur 1993 ka question khud try karo. Chart banao ya shortcut use karo; dekho kaun sa option tumhare jawab se match karta hai."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 1,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "GATE 1996 walkthrough, chaar jobs A, B, C, D bursts 4, 1, 8, 1 ke saath. t = 0 se 1: A 1 unit chalata hai, 3 bache, tail par. Queue: B, C, D, A.",
+      "speak": "GATE 1996 walkthrough, chaar jobs A, B, C, D bursts 4, 1, 8, 1 ke saath. time 0 se 1: A 1 unit chalata hai, 3 bache, tail par. Queue: B, C, D, A."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 2,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 1 se 2: B chalata hai aur 2 par khatam. Queue: C, D, A.",
+      "speak": "time 1 se 2: B chalata hai aur 2 par khatam. Queue: C, D, A."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 3,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 2 se 3: C chalata hai, 7 bache, tail par. Queue: D, A, C.",
+      "speak": "time 2 se 3: C chalata hai, 7 bache, tail par. Queue: D, A, C."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 4,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 3 se 4: D chalata hai aur 4 par khatam. Queue: A, C.",
+      "speak": "time 3 se 4: D chalata hai aur 4 par khatam. Queue: A, C."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 5,
+      "spot": [
+        "rq",
+        "tb"
+      ],
+      "say": "t = 4 se 5: A ka doosra unit, 2 bache. Queue: C, A.",
+      "speak": "time 4 se 5: A ka doosra unit, 2 bache. Queue: C, A."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 6,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 5 se 6: C chalata hai, 6 bache. Queue: A, C.",
+      "speak": "time 5 se 6: C chalata hai, 6 bache. Queue: A, C."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 7,
+      "spot": [
+        "rq",
+        "tb"
+      ],
+      "say": "t = 6 se 7: A ka teesra unit, 1 bacha. Queue: C, A.",
+      "speak": "time 6 se 7: A ka teesra unit, 1 bacha. Queue: C, A."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 8,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 7 se 8: C chalata hai, 5 bache. Queue: A, C.",
+      "speak": "time 7 se 8: C chalata hai, 5 bache. Queue: A, C."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 9,
+      "spot": [
+        "tb",
+        "g"
+      ],
+      "say": "t = 8 se 9: A ka aakhri unit; A 9 par complete hota hai. Queue: C.",
+      "speak": "time 8 se 9: A ka aakhri unit; A 9 par complete hota hai. Queue: C."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 10,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 9 se 10: C akela, 1 unit chalata hai, 4 bache.",
+      "speak": "time 9 se 10: C akela, 1 unit chalata hai, 4 bache."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 11,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 10 se 11: C chalata hai, 3 bache.",
+      "speak": "time 10 se 11: C chalata hai, 3 bache."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 12,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 11 se 12: C chalata hai, 2 bache.",
+      "speak": "time 11 se 12: C chalata hai, 2 bache."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 13,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 12 se 13: C chalata hai, 1 bacha.",
+      "speak": "time 12 se 13: C chalata hai, 1 bacha."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 14,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 13 se 14: C 14 par khatam.",
+      "speak": "time 13 se 14: C 14 par khatam."
+    },
+    {
+      "at": "pyq-1996-viz",
+      "step": 15,
+      "spot": [
+        "tb",
+        "know"
+      ],
+      "say": "A 9 par complete hota hai, option D. Shortcut: 4 plus min(1,3) plus min(8,3) plus min(1,3) = 9."
+    },
+    {
+      "at": "pyq-cse-1996-a-45",
+      "say": "Pause karo aur 1996 ka question khud try karo. Wahi pattern, ek job kam; shortcut tumhe usi option par pahunchana chahiye."
+    },
+    {
+      "at": "pyq-cse-1997-a-21",
+      "say": "1997 ke question ka koi walkthrough nahi hai: yeh poochhta hai kaunsa discipline kaunse job ke saath jata hai. Pause karo, time-sharing, batch, disk arm movement aur nested interrupts ko table se unki policies ke saath match karo, phir check karo."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 1,
+      "spot": [
+        "cd"
+      ],
+      "say": "GATE 1998 walkthrough. Ek turn ke khatam hone ke baad, doosre n - 1 processes har ek zyada se zyada ek quantum chalate hain, aur n switches hote hain, isliye gap zyada se zyada (n - 1)q + ns hai.",
+      "speak": "GATE 1998 walkthrough. Ek turn ke khatam hone ke baad, doosre n - 1 processes har ek zyada se zyada ek quantum chalate hain, aur n switches hote hain, isliye gap zyada se zyada n minus one q plus n s hai."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 2,
+      "spot": [
+        "cd"
+      ],
+      "say": "Wada 'har t seconds mein kam se kam ek baar turn' ka matlab hai ki yeh gap t se zyada nahi ho sakta."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 3,
+      "spot": [
+        "cd"
+      ],
+      "say": "Worst-case gap ko wade ke against set karna: (n - 1)q + ns <= t.",
+      "speak": "Worst-case gap ko wade ke against set karna: n minus one q plus n s at most t."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 4,
+      "spot": [
+        "cd"
+      ],
+      "say": "q alag karna: (n - 1)q <= t - ns.",
+      "speak": "q alag karna: n minus one q at most t - ns."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 5,
+      "spot": [
+        "cd",
+        "tb"
+      ],
+      "say": "Isliye q <= (t - ns)/(n - 1), option A. Overhead minimum karne ka matlab hai sabse bada allowed q, isliye inequality ki direction matter karti hai: q at most hona chahiye, at least nahi.",
+      "speak": "Isliye q at most (t - ns)/(n - 1), option A. Overhead minimum karne ka matlab hai sabse bada allowed q, isliye inequality ki direction matter karti hai: q at most hona chahiye, at least nahi."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 6,
+      "spot": [
+        "tb"
+      ],
+      "say": "t = 100 seconds aur s = 1 ke saath, n = 4 processes zyada se zyada q = (100 - 4) / 3 = 32 seconds allow karte hain.",
+      "speak": "time 100 seconds aur s = 1 ke saath, n = 4 processes zyada se zyada q = (100 - 4) / 3 = 32 seconds allow karte hain."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 7,
+      "spot": [
+        "tb"
+      ],
+      "say": "n = 6: zyada se zyada q = (100 - 6) / 5 = 18.8 seconds. Zyada processes ka matlab chhota allowed quantum."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 8,
+      "spot": [
+        "tb"
+      ],
+      "say": "n = 8: zyada se zyada q = (100 - 8) / 7 = 13.1429 seconds."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 9,
+      "spot": [
+        "tb"
+      ],
+      "say": "n = 10: zyada se zyada q = (100 - 10) / 9 = 10 seconds."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 10,
+      "spot": [
+        "tb"
+      ],
+      "say": "n = 12: zyada se zyada q = (100 - 12) / 11 = 8 seconds. Wahi t zyada turns aur zyada switches mein baanta hai."
+    },
+    {
+      "at": "pyq-1998-viz",
+      "step": 11,
+      "spot": [
+        "know"
+      ],
+      "say": "Jawab hai q <= (t - ns)/(n - 1), option A. Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide hai; inme se koi gap count (n - 1)q + ns se nahi aata.",
+      "speak": "Jawab hai q at most (t - ns)/(n - 1), option A. Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide hai; inme se koi gap count n minus one q plus n s se nahi aata."
+    },
+    {
+      "at": "pyq-cse-1998-a-52",
+      "say": "Pause karo aur 1998 ka question khud try karo: (n - 1)q + ns <= t ko q ke liye solve karo, aur dekho options promise ki kis reading se match karti hain.",
+      "speak": "Pause karo aur 1998 ka question khud try karo: n minus one q plus n s at most t ko q ke liye solve karo, aur dekho options promise ki kis reading se match karti hain."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 1,
+      "spot": [
+        "g2"
+      ],
+      "say": "IT 2008 walkthrough. Upar ka chart, q = 2: P1 0 se 2 tak chalata hai; timer 3 bache ke saath fire hota hai aur P1 peeche chala jata hai.",
+      "speak": "IT 2008 walkthrough. Upar ka chart, quantum 2: P one 0 se 2 tak chalata hai; timer 3 bache ke saath fire hota hai aur P one peeche chala jata hai."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 2,
+      "spot": [
+        "g2"
+      ],
+      "say": "P2 2 se 4 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche.",
+      "speak": "P two 2 se 4 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 3,
+      "spot": [
+        "g2"
+      ],
+      "say": "P3 4 se 6 tak chalata hai; timer 6 bache ke saath fire hota hai, peeche.",
+      "speak": "P three 4 se 6 tak chalata hai; timer 6 bache ke saath fire hota hai, peeche."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 4,
+      "spot": [
+        "g2"
+      ],
+      "say": "P1 6 se 8 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche.",
+      "speak": "P one 6 se 8 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 5,
+      "spot": [
+        "g2"
+      ],
+      "say": "P4 8 se 10 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P four 8 se 10 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 6,
+      "spot": [
+        "g2"
+      ],
+      "say": "P2 10 se 11 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P two 10 se 11 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 7,
+      "spot": [
+        "g2"
+      ],
+      "say": "P3 11 se 13 tak chalata hai; timer 4 bache ke saath fire hota hai, peeche.",
+      "speak": "P three 11 se 13 tak chalata hai; timer 4 bache ke saath fire hota hai, peeche."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 8,
+      "spot": [
+        "g2"
+      ],
+      "say": "P1 13 se 14 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P one 13 se 14 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 9,
+      "spot": [
+        "g2"
+      ],
+      "say": "P3 14 se 16 tak chalata hai; timer 2 bache ke saath fire hota hai, peeche.",
+      "speak": "P three 14 se 16 tak chalata hai; timer 2 bache ke saath fire hota hai, peeche."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 10,
+      "spot": [
+        "g2"
+      ],
+      "say": "P3 16 se 18 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P three 16 se 18 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2008-viz",
+      "step": 11,
+      "spot": [
+        "g10",
+        "know"
+      ],
+      "say": "Neeche ka chart, q = 10: quantum har burst se lamba hai, isliye timer kabhi fire nahi hota. Har process apna poora burst arrival order mein chalata hai; chart bilkul FCFS hai. Policy first come first serve mein degenerate ho jati hai, option C.",
+      "speak": "Neeche ka chart, quantum 10: quantum har burst se lamba hai, isliye timer kabhi fire nahi hota. Har process apna poora burst arrival order mein chalata hai; chart bilkul FCFS hai. Policy first come first serve mein degenerate ho jati hai, option C."
+    },
+    {
+      "at": "pyq-it-2008-it-55",
+      "say": "Pause karo aur IT 2008 ka question khud try karo: socho kya hota hai jab time slice sabse lambi burst se bhi zyada ho."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 1,
+      "spot": [
+        "cpu",
+        "rq"
+      ],
+      "say": "GATE 2012 walkthrough. t = 0 se 2: P1 zyada se zyada q = 2 mein se 2 chalata hai; 3 bache, tail par. Queue: P2, P1, kyunki P2 1 par mid-slice aaya tha.",
+      "speak": "GATE 2012 walkthrough. time 0 se 2: P one zyada se zyada quantum 2 mein se 2 chalata hai; 3 bache, tail par. Queue: P two, P one, kyunki P two 1 par mid-slice aaya tha."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 2,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 2 se 4: P2 2 chalata hai; 5 bache, tail par. P3 3 par aaya, isliye queue hai P1, P3, P2.",
+      "speak": "time 2 se 4: P two 2 chalata hai; 5 bache, tail par. P three 3 par aaya, isliye queue hai P one, P three, P two."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 3,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 4 se 6: P1 2 chalata hai; 1 bacha, tail par. Queue: P3, P2, P1.",
+      "speak": "time 4 se 6: P one 2 chalata hai; 1 bacha, tail par. Queue: P three, P two, P one."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 4,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 6 se 8: P3 2 chalata hai; 2 bache, tail par. Queue: P2, P1, P3.",
+      "speak": "time 6 se 8: P three 2 chalata hai; 2 bache, tail par. Queue: P two, P one, P three."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 5,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 8 se 10: P2 2 chalata hai; 3 bache, tail par. Queue: P1, P3, P2.",
+      "speak": "time 8 se 10: P two 2 chalata hai; 3 bache, tail par. Queue: P one, P three, P two."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 6,
+      "spot": [
+        "g",
+        "tb"
+      ],
+      "say": "t = 10 se 11: P1 1 chalata hai aur 11 par khatam; leftover quantum kho jata hai. Queue: P3, P2.",
+      "speak": "time 10 se 11: P one 1 chalata hai aur 11 par khatam; leftover quantum kho jata hai. Queue: P three, P two."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 7,
+      "spot": [
+        "g"
+      ],
+      "say": "t = 11 se 13: P3 2 chalata hai aur 13 par khatam. Queue: P2.",
+      "speak": "time 11 se 13: P three 2 chalata hai aur 13 par khatam. Queue: P two."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 8,
+      "spot": [
+        "rq"
+      ],
+      "say": "t = 13 se 15: P2 2 chalata hai; 1 bacha, akela tail par.",
+      "speak": "time 13 se 15: P two 2 chalata hai; 1 bacha, akela tail par."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 9,
+      "spot": [
+        "g"
+      ],
+      "say": "t = 15 se 16: P2 apna aakhri unit chalata hai aur 16 par khatam.",
+      "speak": "time 15 se 16: P two apna aakhri unit chalata hai aur 16 par khatam."
+    },
+    {
+      "at": "pyq-2012-viz",
+      "step": 10,
+      "spot": [
+        "tb",
+        "know"
+      ],
+      "say": "RR completion order: P1, P3, P2. FCFS order: P1, P2, P3. Option C. Chhota P3 round robin ke neeche lamba P2 ko paar kar jata hai; koi arrival expiry ke saath coincide nahi karta, isliye dono conventions ek jaise hain.",
+      "speak": "RR completion order: P one, P three, P two. FCFS order: P one, P two, P three. Option C. Chhota P three round robin ke neeche lamba P two ko paar kar jata hai; koi arrival expiry ke saath coincide nahi karta, isliye dono conventions ek jaise hain."
+    },
+    {
+      "at": "pyq-cse-2012-cs-31",
+      "say": "Pause karo aur 2012 ka question khud try karo: dono charts banao aur completion orders compare karo."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 1,
+      "spot": [
+        "gs"
+      ],
+      "say": "GATE 2020 walkthrough. Upar SJF: P3 0 se 2 tak chalata hai, sabse chhota pehle.",
+      "speak": "GATE 2020 walkthrough. Upar SJF: P three 0 se 2 tak chalata hai, sabse chhota pehle."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 2,
+      "spot": [
+        "gs"
+      ],
+      "say": "P4 2 se 6 tak chalata hai.",
+      "speak": "P four 2 se 6 tak chalata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 3,
+      "spot": [
+        "gs"
+      ],
+      "say": "P2 6 se 13 tak chalata hai.",
+      "speak": "P two 6 se 13 tak chalata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 4,
+      "spot": [
+        "gs"
+      ],
+      "say": "P1 13 se 21 tak chalata hai. SJF average turnaround: 10.5 ms.",
+      "speak": "P one 13 se 21 tak chalata hai. SJF average turnaround: 10.5 ms."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 5,
+      "spot": [
+        "gr"
+      ],
+      "say": "Neeche RR q = 4: P1 0 se 4 tak chalata hai, 4 bache, tail par.",
+      "speak": "Neeche RR quantum 4: P one 0 se 4 tak chalata hai, 4 bache, tail par."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 6,
+      "spot": [
+        "gr"
+      ],
+      "say": "P2 4 se 8 tak chalata hai, 3 bache, tail par.",
+      "speak": "P two 4 se 8 tak chalata hai, 3 bache, tail par."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 7,
+      "spot": [
+        "gr"
+      ],
+      "say": "P3 8 se 10 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P three 8 se 10 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 8,
+      "spot": [
+        "gr"
+      ],
+      "say": "P4 10 se 14 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P four 10 se 14 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 9,
+      "spot": [
+        "gr"
+      ],
+      "say": "P1 14 se 18 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P one 14 se 18 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 10,
+      "spot": [
+        "gr"
+      ],
+      "say": "P2 18 se 21 tak chalata hai aur khatam ho jata hai.",
+      "speak": "P two 18 se 21 tak chalata hai aur khatam ho jata hai."
+    },
+    {
+      "at": "pyq-2020-viz",
+      "step": 11,
+      "spot": [
+        "ch",
+        "know"
+      ],
+      "say": "Average turnaround: SJF 10.5 ms, RR 15.75 ms. Absolute difference 5.25 ms hai, yahi jawab hai."
+    },
+    {
+      "at": "pyq-cse-2020-cs-50",
+      "say": "Pause karo aur 2020 ka question khud try karo: dono average turnarounds nikalo aur absolute difference lo."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 1,
+      "spot": [
+        "cpu"
+      ],
+      "say": "GATE 2014 walkthrough. A 0 se 50 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 2,
+      "spot": [
+        "cpu"
+      ],
+      "say": "B 50 se 100 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 3,
+      "spot": [
+        "cpu"
+      ],
+      "say": "C 100 se 150 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 4,
+      "spot": [
+        "cpu",
+        "ioA"
+      ],
+      "say": "A 150 se 200 tak chalata hai; uski pehli 100 ms computation ho gayi, isliye A 500 ms I/O shuru karta hai aur ready queue chhod deta hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 5,
+      "spot": [
+        "cpu"
+      ],
+      "say": "B 200 se 250 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 6,
+      "spot": [
+        "cpu"
+      ],
+      "say": "C 250 se 300 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 7,
+      "spot": [
+        "cpu"
+      ],
+      "say": "B 300 se 350 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 8,
+      "spot": [
+        "cpu"
+      ],
+      "say": "C 350 se 400 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 9,
+      "spot": [
+        "cpu"
+      ],
+      "say": "B 400 se 450 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 10,
+      "spot": [
+        "cpu",
+        "ioC"
+      ],
+      "say": "C 450 se 500 tak chalata hai; uski 200 ms computation ho gayi, isliye C 500 ms I/O shuru karta hai aur queue chhod deta hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 11,
+      "spot": [
+        "ioC",
+        "know"
+      ],
+      "say": "C ki computation 500 par khatam hoti hai; uska I/O 500 se 1000 tak chalta hai, isliye C apna pehla I/O 1000 ms par complete karta hai, jawab. I/O mein jo process hai woh koi turn nahi leta, isi liye B aur C ko jaldi slices milte hain."
+    },
+    {
+      "at": "pyq-cse-2014-2-cs-32",
+      "say": "Pause karo aur 2014 ka question khud try karo: yaad rakho C ki computation ke end mein 500 ms I/O jodo, uske start mein nahi."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 1,
+      "spot": [
+        "g",
+        "rq"
+      ],
+      "say": "GATE 2022 walkthrough, quantum 4. P 0 se 3 tak chalata hai aur khatam. Queue: Q, R, S."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 2,
+      "spot": [
+        "rq"
+      ],
+      "say": "Q 3 se 7 tak chalata hai; 3 bache, tail par. Queue: R, S, Q."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 3,
+      "spot": [
+        "rq"
+      ],
+      "say": "R 7 se 11 tak chalata hai; 3 bache, tail par. Queue: S, Q, R."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 4,
+      "spot": [
+        "rq"
+      ],
+      "say": "S 11 se 14 tak chalata hai aur khatam. Queue: Q, R."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 5,
+      "spot": [
+        "rq"
+      ],
+      "say": "Q 14 se 17 tak chalata hai aur khatam. Queue: R."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 6,
+      "spot": [
+        "g"
+      ],
+      "say": "R 17 se 20 tak chalata hai aur khatam."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 7,
+      "spot": [
+        "ot"
+      ],
+      "say": "Option D ke switch counts: P se Q ek baar, Q se R do baar, R se S ek baar, S se Q ek baar; requirement chahti hai R se Q ek baar aur S se P kabhi nahi. Yeh match nahi karta."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 8,
+      "spot": [
+        "ot"
+      ],
+      "say": "Option A, P=4, Q=10, R=6, S=2: counts match karte hain, possible."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 9,
+      "spot": [
+        "ot"
+      ],
+      "say": "Option B, P=2, Q=9, R=5, S=1: match karta hai, possible."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 10,
+      "spot": [
+        "ot"
+      ],
+      "say": "Option C, P=4, Q=12, R=5, S=4: match karta hai, possible."
+    },
+    {
+      "at": "pyq-2022-viz",
+      "step": 11,
+      "spot": [
+        "ot",
+        "tb"
+      ],
+      "say": "Option D counts ko contradict karta hai, isliye possible nahi hai; jawab hai option D."
+    },
+    {
+      "at": "pyq-cse-2022-cs-32",
+      "say": "Pause karo aur 2022 ka question khud try karo: required switch counts ko turns ke order mein badlo, phir bursts par inequalities mein, aur woh option dhoondo jo unhe todta hai."
+    },
+    {
+      "at": "practice",
+      "say": "Neeche GATE formats mein barah practice questions hain, pehle warm-ups phir exam-level. Yahan pause karo aur unhe khud solve karo; main unhe tumhe nahi padhunga ya answer nahi karunga."
+    },
+    {
+      "at": "summary",
+      "say": "Chalo lesson recap karte hain. Round robin hai FCFS plus timer: front wala process zyada se zyada ek quantum q tak chalao, phir use tail par bhejo; jo jaldi khatam ho woh turant chala jata hai aur uska unused quantum kho jata hai. Same-instant tie par GATE newcomer ko pehle queue karta hai. Response bound hai (n - 1)q, ya s ke saath (n - 1)q + ns. Poore quanta ke liye useful share q/(q + s) hai. Bada quantum FCFS ban jata hai, chhota quantum processor sharing with overhead. Turnaround q mein monotonic nahi hai. Context switches hain chart ke pieces minus ek. I/O ke saath process circle chhod deta hai, wapas aane par tail mein judta hai. Ab tumhare paas har GATE tool hai.",
+      "speak": "Chalo lesson recap karte hain. Round robin hai FCFS plus timer: front wala process zyada se zyada ek quantum q tak chalao, phir use tail par bhejo; jo jaldi khatam ho woh turant chala jata hai aur uska unused quantum kho jata hai. Same-instant tie par GATE newcomer ko pehle queue karta hai. Response bound hai n minus one q, ya s ke saath n minus one q plus n s. Poore quanta ke liye useful share q over q plus s hai. Bada quantum FCFS ban jata hai, chhota quantum processor sharing with overhead. Turnaround q mein monotonic nahi hai. Context switches hain chart ke pieces minus ek. I/O ke saath process circle chhod deta hai, wapas aane par tail mein judta hai. Ab tumhare paas har GATE tool hai."
+    }
+  ]
+}
