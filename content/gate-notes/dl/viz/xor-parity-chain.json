@@ -83,7 +83,7 @@
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 20,
+    "x": 36,
     "y": 62.67,
     "size": 11
    }
@@ -125,7 +125,7 @@
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 20,
+    "x": 36,
     "y": 93.33,
     "size": 11
    }
@@ -240,7 +240,7 @@
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 20,
+    "x": 36,
     "y": 153.33,
     "size": 11
    }
@@ -355,7 +355,7 @@
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 20,
+    "x": 36,
     "y": 213.33,
     "size": 11
    }

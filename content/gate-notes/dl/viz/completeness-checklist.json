@@ -115,9 +115,9 @@
    "header": true,
    "mono": true,
    "narrow": {
-    "x": 4,
+    "x": 10,
     "y": 56,
-    "cellW": 50,
+    "cellW": 48,
     "cellH": 28
    }
   },
@@ -125,8 +125,18 @@
    "id": "leg",
    "type": "text",
    "x": 330.0,
-   "y": 320,
-   "text": "T0: 0-preserving · T1: 1-preserving · S: self-dual · M: monotone · A: affine. ✓ = some member is outside the class.",
+   "y": 312,
+   "text": "T0: 0-preserving · T1: 1-preserving · S: self-dual · M: monotone · A: affine.",
+   "anchor": "middle",
+   "size": 12,
+   "only": "wide"
+  },
+  {
+   "id": "leg2",
+   "type": "text",
+   "x": 330.0,
+   "y": 330,
+   "text": "✓ = some member is outside the class",
    "anchor": "middle",
    "size": 12,
    "only": "wide"

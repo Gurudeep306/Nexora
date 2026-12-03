@@ -211,12 +211,12 @@ def ieee_layout():
     assert fp.hexs(d, 64) == "C01B000000000000" and fp.split_fields(d, *fp.DOUBLE)[1] == "10000000001"
     c, x0, y0 = 22, 28, 96
     els = [*heads("IEEE-754 layouts: −6.75 in single, then in double", "IEEE-754: −6.75", 760),
-           text("sgl", x0, 52, "single precision: 32 bits", {"x": 24, "y": 54}, size=15, tone="muted"),
+           text("sgl", x0, 52, "single precision: 32 bits", {"x": 24, "y": 50}, size=15, tone="muted"),
            bits("sgn", x0, y0, s, c, "wide", fill="danger", labels=["31"]),
            bits("exp", x0 + c, y0, e, c, "wide", fill="info", labels=idx_labels(8, 30, {30, 23})),
            bits("frc", x0 + 9 * c, y0, f, c, "wide", fill="success", labels=idx_labels(23, 22, {22, 0})),
            text("tsg", x0 + c / 2, y0 + c + 20, "s", "wide", anchor="middle", size=14, tone="danger"),
-           text("tex", x0 + 5 * c, y0 + c + 20, "exponent e: 8 bits, bias 127", "wide", anchor="middle", size=14, tone="info"),
+           text("tex", x0 + 6.5 * c, y0 + c + 20, "exponent e: 8 bits, bias 127", "wide", anchor="middle", size=14, tone="info"),
            text("tfr", x0 + 20.5 * c, y0 + c + 20, "fraction f: 23 bits (hidden 1 not stored)", "wide", anchor="middle", size=14, tone="success"),
            # narrow: sign + exponent on one row, the fraction on two rows
            bits("nsgn", 30, 84, s, 30, "narrow", fill="danger", labels=["31"]),
@@ -225,7 +225,10 @@ def ieee_layout():
            bits("nfr1", 24, 172, f[:12], 26, "narrow", fill="success", labels=idx_labels(12, 22, {22, 11})),
            bits("nfr2", 24, 214, f[12:], 26, "narrow", fill="success", labels=[""] * 11),
            text("ntfr", 24, 258, "fraction f (23 bits)", "narrow", size=13, tone="success"),
-           text("val", 380, 174, "value = −1.1011₂ × 2^(129 − 127) = −1.6875 × 4 = −6.75", {"x": 180, "y": 290, "size": 14}, anchor="middle", size=16, mono=True, hidden=True),
+           text("val", 380, 174, "value = −1.1011₂ × 2^(129 − 127) = −1.6875 × 4 = −6.75", "wide", anchor="middle", size=16, mono=True, hidden=True),
+           # narrow: the same value on two lines, so it fits the 360 px canvas
+           text("va1", 180, 284, "value = −1.1011₂ × 2^(129 − 127)", "narrow", anchor="middle", size=13, mono=True, hidden=True),
+           text("va2", 180, 304, "= −1.6875 × 4 = −6.75", "narrow", anchor="middle", size=13, mono=True, hidden=True),
            text("dbl", x0, 218, "double precision: 64 bits", {"x": 24, "y": 330}, size=15, tone="muted", hidden=True),
            box("dsg", x0, 234, 11, 36, None, {"x": 24, "y": 346, "w": 24, "h": 36}, fill="danger", hidden=True),
            box("dex", x0 + 11, 234, 121, 36, "e: 11 bits", {"x": 48, "y": 346, "w": 80, "h": 36, "size": 13}, fill="info", size=14, hidden=True),
@@ -241,7 +244,7 @@ def ieee_layout():
         step("Bits 22–0 hold the fraction f = 1011 followed by zeros. The leading 1 of the significand is hidden, so the significand is 1.1011₂ = 1.6875.",
              ("exp", {"highlight": []}), ("nexp", {"highlight": []}), ("frc", {"highlight": [0, 1, 2, 3]}), ("nfr1", {"highlight": [0, 1, 2, 3]})),
         step("Put it together: (−1)¹ × 1.1011₂ × 2² = −110.11₂ = −6.75. In hex the word is 0xC0D80000.",
-             ("val", {"hidden": False})),
+             ("val", {"hidden": False}), ("va1", {"hidden": False}), ("va2", {"hidden": False})),
         step("Double precision keeps the same three fields, only wider: 1 sign bit, an 11-bit exponent with bias 1023, and a 52-bit fraction.",
              ("dbl", {"hidden": False}), ("dsg", {"hidden": False}), ("dex", {"hidden": False}), ("dfr", {"hidden": False})),
         step("The same −6.75 as a double: the true exponent is still 2, so e = 1025; the fraction 1011 is padded with 48 zeros. The word is 0xC01B000000000000.",

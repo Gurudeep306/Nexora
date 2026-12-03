@@ -41,7 +41,7 @@
    "tone": "muted",
    "narrow": {
     "x": 24,
-    "y": 54
+    "y": 50
    }
   },
   {
@@ -126,7 +126,7 @@
   {
    "id": "tex",
    "type": "text",
-   "x": 138,
+   "x": 171.0,
    "y": 138,
    "text": "exponent e: 8 bits, bias 127",
    "anchor": "middle",
@@ -255,11 +255,31 @@
    "size": 16,
    "mono": true,
    "hidden": true,
-   "narrow": {
-    "x": 180,
-    "y": 290,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "va1",
+   "type": "text",
+   "x": 180,
+   "y": 284,
+   "text": "value = −1.1011₂ × 2^(129 − 127)",
+   "anchor": "middle",
+   "size": 13,
+   "mono": true,
+   "hidden": true,
+   "only": "narrow"
+  },
+  {
+   "id": "va2",
+   "type": "text",
+   "x": 180,
+   "y": 304,
+   "text": "= −1.6875 × 4 = −6.75",
+   "anchor": "middle",
+   "size": 13,
+   "mono": true,
+   "hidden": true,
+   "only": "narrow"
   },
   {
    "id": "dbl",
@@ -476,6 +496,18 @@
    "patches": [
     {
      "id": "val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "va1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "va2",
      "set": {
       "hidden": false
      }
