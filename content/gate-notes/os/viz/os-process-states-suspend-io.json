@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Suspended while its I/O is pending (worked example)",
  "width": 640,
- "height": 300,
+ "height": 200,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 460,
   "below": 560
  },
  "intro": "P asks the disk for data, is swapped out while waiting, the disk finishes meanwhile, and P is swapped back in. Follow the six boxes.",
@@ -14,14 +14,14 @@
    "id": "b0",
    "type": "box",
    "x": 20,
-   "y": 90,
-   "w": 92,
-   "h": 40,
+   "y": 80,
+   "w": 94,
+   "h": 56,
    "label": "running",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
+    "x": 95,
     "y": 40,
     "w": 150
    }
@@ -29,47 +29,45 @@
   {
    "id": "tt0",
    "type": "text",
-   "x": 66,
-   "y": 146,
-   "text": "t=8: read()",
+   "x": 67,
+   "y": 126,
+   "text": "t=8 read()",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 64,
-    "anchor": "start"
+    "x": 170,
+    "y": 86
    }
   },
   {
    "id": "b1",
    "type": "box",
    "x": 122,
-   "y": 90,
-   "w": 92,
-   "h": 40,
+   "y": 80,
+   "w": 94,
+   "h": 56,
    "label": "waiting",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
-    "y": 102,
+    "x": 95,
+    "y": 106,
     "w": 150
    }
   },
   {
    "id": "tt1",
    "type": "text",
-   "x": 168,
-   "y": 146,
+   "x": 169,
+   "y": 126,
    "text": "t=8",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 126,
-    "anchor": "start"
+    "x": 170,
+    "y": 152
    }
   },
   {
@@ -84,31 +82,30 @@
    "id": "b2",
    "type": "box",
    "x": 224,
-   "y": 90,
-   "w": 92,
-   "h": 40,
-   "label": "waiting suspend",
-   "size": 11,
+   "y": 80,
+   "w": 94,
+   "h": 56,
+   "label": "w-suspend",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
-    "y": 164,
+    "x": 95,
+    "y": 172,
     "w": 150
    }
   },
   {
    "id": "tt2",
    "type": "text",
-   "x": 270,
-   "y": 146,
-   "text": "t=9: swap out",
+   "x": 271,
+   "y": 126,
+   "text": "t=9 swap out",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 188,
-    "anchor": "start"
+    "x": 170,
+    "y": 218
    }
   },
   {
@@ -123,31 +120,30 @@
    "id": "b3",
    "type": "box",
    "x": 326,
-   "y": 90,
-   "w": 92,
-   "h": 40,
-   "label": "ready suspend",
-   "size": 11,
+   "y": 80,
+   "w": 94,
+   "h": 56,
+   "label": "r-suspend",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
-    "y": 226,
+    "x": 95,
+    "y": 238,
     "w": 150
    }
   },
   {
    "id": "tt3",
    "type": "text",
-   "x": 372,
-   "y": 146,
-   "text": "t=13: I/O done",
+   "x": 373,
+   "y": 126,
+   "text": "t=13 I/O done",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 250,
-    "anchor": "start"
+    "x": 170,
+    "y": 284
    }
   },
   {
@@ -162,31 +158,30 @@
    "id": "b4",
    "type": "box",
    "x": 428,
-   "y": 90,
-   "w": 92,
-   "h": 40,
+   "y": 80,
+   "w": 94,
+   "h": 56,
    "label": "ready",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
-    "y": 288,
+    "x": 95,
+    "y": 304,
     "w": 150
    }
   },
   {
    "id": "tt4",
    "type": "text",
-   "x": 474,
-   "y": 146,
-   "text": "t=15: swap in",
+   "x": 475,
+   "y": 126,
+   "text": "t=15 swap in",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 312,
-    "anchor": "start"
+    "x": 170,
+    "y": 350
    }
   },
   {
@@ -201,31 +196,30 @@
    "id": "b5",
    "type": "box",
    "x": 530,
-   "y": 90,
-   "w": 92,
-   "h": 40,
+   "y": 80,
+   "w": 94,
+   "h": 56,
    "label": "running",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 110,
-    "y": 350,
+    "x": 95,
+    "y": 370,
     "w": 150
    }
   },
   {
    "id": "tt5",
    "type": "text",
-   "x": 576,
-   "y": 146,
+   "x": 577,
+   "y": 126,
    "text": "t=15",
    "anchor": "middle",
-   "size": 10,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "x": 268,
-    "y": 374,
-    "anchor": "start"
+    "x": 170,
+    "y": 416
    }
   },
   {
@@ -240,12 +234,12 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 278,
+   "y": 178,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 408
+    "y": 438
    }
   }
  ],

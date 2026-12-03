@@ -14,145 +14,75 @@
    "id": "new",
    "type": "node",
    "cx": 70,
-   "cy": 90,
-   "r": 32,
+   "cy": 115,
+   "r": 30,
    "label": "new",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
     "cy": 50,
-    "r": 27
-   }
-  },
-  {
-   "id": "new-t",
-   "type": "text",
-   "x": 70,
-   "y": 135,
-   "text": "new",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 170,
-    "y": -100
+    "r": 26
    }
   },
   {
    "id": "ready",
    "type": "node",
-   "cx": 245,
-   "cy": 80,
-   "r": 32,
+   "cx": 235,
+   "cy": 115,
+   "r": 30,
    "label": "ready",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 145,
-    "r": 27
-   }
-  },
-  {
-   "id": "ready-t",
-   "type": "text",
-   "x": 245,
-   "y": 125,
-   "text": "ready",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 170,
-    "y": -100
+    "cy": 140,
+    "r": 26
    }
   },
   {
    "id": "run",
    "type": "node",
-   "cx": 425,
-   "cy": 90,
-   "r": 32,
-   "label": "run",
-   "size": 11,
+   "cx": 400,
+   "cy": 115,
+   "r": 30,
+   "label": "running",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 240,
-    "r": 27
-   }
-  },
-  {
-   "id": "run-t",
-   "type": "text",
-   "x": 425,
-   "y": 135,
-   "text": "running",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 170,
-    "y": -100
+    "cy": 230,
+    "r": 26
    }
   },
   {
    "id": "wait",
    "type": "node",
-   "cx": 245,
-   "cy": 245,
-   "r": 32,
-   "label": "wait",
-   "size": 11,
+   "cx": 400,
+   "cy": 270,
+   "r": 30,
+   "label": "waiting",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 335,
-    "r": 27
-   }
-  },
-  {
-   "id": "wait-t",
-   "type": "text",
-   "x": 245,
-   "y": 290,
-   "text": "waiting",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 170,
-    "y": -100
+    "cy": 320,
+    "r": 26
    }
   },
   {
    "id": "term",
    "type": "node",
-   "cx": 430,
-   "cy": 245,
-   "r": 32,
-   "label": "exit",
-   "size": 11,
+   "cx": 565,
+   "cy": 115,
+   "r": 40,
+   "label": "terminated",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 430,
-    "r": 27
-   }
-  },
-  {
-   "id": "term-t",
-   "type": "text",
-   "x": 430,
-   "y": 290,
-   "text": "terminated",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 170,
-    "y": -100
+    "cy": 410,
+    "r": 26
    }
   },
   {
@@ -166,15 +96,16 @@
   {
    "id": "e-admit-l",
    "type": "text",
-   "x": 158.4698464391547,
-   "y": 105.9723126852076,
+   "x": 152.5,
+   "y": 138.0,
    "text": "admit",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -192,15 +123,16 @@
   {
    "id": "e-disp-l",
    "type": "text",
-   "x": 334.0570096664171,
-   "y": 105.97382600449201,
+   "x": 317.5,
+   "y": 147.075,
    "text": "dispatch",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "start"
    }
   },
   {
@@ -210,7 +142,7 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": 0.15,
+   "curve": -0.15,
    "narrow": {
     "curve": -0.45
    }
@@ -218,11 +150,11 @@
   {
    "id": "e-io-l",
    "type": "text",
-   "x": 346.0928933011179,
-   "y": 184.3820696400079,
+   "x": 424.8125,
+   "y": 196.5,
    "text": "I/O wait",
-   "anchor": "middle",
-   "size": 11,
+   "anchor": "start",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -236,7 +168,7 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.2,
+   "curve": 0.25,
    "narrow": {
     "curve": 0.45
    }
@@ -244,11 +176,11 @@
   {
    "id": "e-ev-l",
    "type": "text",
-   "x": 262.0,
-   "y": 166.5,
+   "x": 294.80366622838307,
+   "y": 220.66061336978575,
    "text": "event done",
-   "anchor": "middle",
-   "size": 11,
+   "anchor": "end",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -269,15 +201,16 @@
   {
    "id": "e-exit-l",
    "type": "text",
-   "x": 410.5088380562251,
-   "y": 172.0481019981863,
+   "x": 482.5,
+   "y": 138.0,
    "text": "exit",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -301,7 +234,7 @@
    "x": 20,
    "y": 328,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
     "y": 488
@@ -319,19 +252,7 @@
      }
     },
     {
-     "id": "new-t",
-     "set": {
-      "tone": "ink"
-     }
-    },
-    {
      "id": "ready",
-     "set": {
-      "tone": "ink"
-     }
-    },
-    {
-     "id": "ready-t",
      "set": {
       "tone": "ink"
      }
@@ -343,31 +264,13 @@
      }
     },
     {
-     "id": "run-t",
-     "set": {
-      "tone": "ink"
-     }
-    },
-    {
      "id": "wait",
      "set": {
       "tone": "ink"
      }
     },
     {
-     "id": "wait-t",
-     "set": {
-      "tone": "ink"
-     }
-    },
-    {
      "id": "term",
-     "set": {
-      "tone": "ink"
-     }
-    },
-    {
-     "id": "term-t",
      "set": {
       "tone": "ink"
      }
