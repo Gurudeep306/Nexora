@@ -1,21 +1,21 @@
 {
-  "title": "GATE 1996: A ka completion time (time slice 1)",
-  "intro": "Chaar jobs A, B, C, D 0+ par bursts 4, 1, 8, 1 ke saath aate hain time slice 1 ke saath round robin mein. Chhote jobs B aur D ek single unit ke baad chhod dete hain, isliye woh jaldi turns lena band kar dete hain — A ka remaining time har round ek kam hota dekho.",
+  "title": "GATE 1996: A का पूरा होने का समय (time slice 1)",
+  "intro": "चार jobs A, B, C, D, 0+ पर bursts 4, 1, 8, 1 के साथ आते हैं; time slice 1 वाला Round robin। छोटे jobs B और D एक ही unit के बाद निकल जाते हैं, इसलिए वे जल्दी turn लेना बंद कर देते हैं—A का शेष समय हर round में एक unit घटता देखें।",
   "captions": [
-    "t = 0–1: A zyada se zyada q = 1 mein se 1 chalata hai. quantum 1 par expire hota hai: A ke paas ab bhi 3 bache hain aur woh tail par chala jata hai. Queue ab: B, C, D, A.",
-    "t = 1–2: B zyada se zyada q = 1 mein se 1 chalata hai. B apna burst 2 par khatam karta hai. Queue ab: C, D, A.",
-    "t = 2–3: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 3 par expire hota hai: C ke paas ab bhi 7 bache hain aur woh tail par chala jata hai. Queue ab: D, A, C.",
-    "t = 3–4: D zyada se zyada q = 1 mein se 1 chalata hai. D apna burst 4 par khatam karta hai. Queue ab: A, C.",
-    "t = 4–5: A zyada se zyada q = 1 mein se 1 chalata hai. quantum 5 par expire hota hai: A ke paas ab bhi 2 bache hain aur woh tail par chala jata hai. Queue ab: C, A.",
-    "t = 5–6: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 6 par expire hota hai: C ke paas ab bhi 6 bache hain aur woh tail par chala jata hai. Queue ab: A, C.",
-    "t = 6–7: A zyada se zyada q = 1 mein se 1 chalata hai. quantum 7 par expire hota hai: A ke paas ab bhi 1 bacha hai aur woh tail par chala jata hai. Queue ab: C, A.",
-    "t = 7–8: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 8 par expire hota hai: C ke paas ab bhi 5 bache hain aur woh tail par chala jata hai. Queue ab: A, C.",
-    "t = 8–9: A zyada se zyada q = 1 mein se 1 chalata hai. A apna burst 9 par khatam karta hai. Queue ab: C.",
-    "t = 9–10: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 10 par expire hota hai: C ke paas ab bhi 4 bache hain aur woh tail par chala jata hai. Queue ab: C.",
-    "t = 10–11: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 11 par expire hota hai: C ke paas ab bhi 3 bache hain aur woh tail par chala jata hai. Queue ab: C.",
-    "t = 11–12: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 12 par expire hota hai: C ke paas ab bhi 2 bache hain aur woh tail par chala jata hai. Queue ab: C.",
-    "t = 12–13: C zyada se zyada q = 1 mein se 1 chalata hai. quantum 13 par expire hota hai: C ke paas ab bhi 1 bacha hai aur woh tail par chala jata hai. Queue ab: C.",
-    "t = 13–14: C zyada se zyada q = 1 mein se 1 chalata hai. C apna burst 14 par khatam karta hai. Queue ab: koi nahi.",
-    "A 9 par complete hota hai — option D. Shortcut: 4 + min(1,3) + min(8,3) + min(1,3) = 9."
+    "t = 0–1: A अधिकतम q = 1 में से 1 unit चलता है। 1 पर quantum समाप्त होता है: A के 3 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: B, C, D, A।",
+    "t = 1–2: B अधिकतम q = 1 में से 1 unit चलता है। B अपना burst 2 पर पूरा करता है। अब queue: C, D, A।",
+    "t = 2–3: C अधिकतम q = 1 में से 1 unit चलता है। 3 पर quantum समाप्त होता है: C के 7 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: D, A, C।",
+    "t = 3–4: D अधिकतम q = 1 में से 1 unit चलता है। D अपना burst 4 पर पूरा करता है। अब queue: A, C।",
+    "t = 4–5: A अधिकतम q = 1 में से 1 unit चलता है। 5 पर quantum समाप्त होता है: A के 2 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: C, A।",
+    "t = 5–6: C अधिकतम q = 1 में से 1 unit चलता है। 6 पर quantum समाप्त होता है: C के 6 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: A, C।",
+    "t = 6–7: A अधिकतम q = 1 में से 1 unit चलता है। 7 पर quantum समाप्त होता है: A का 1 unit शेष है और वह queue के अंत में चला जाता है। अब queue: C, A।",
+    "t = 7–8: C अधिकतम q = 1 में से 1 unit चलता है। 8 पर quantum समाप्त होता है: C के 5 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: A, C।",
+    "t = 8–9: A अधिकतम q = 1 में से 1 unit चलता है। A अपना burst 9 पर पूरा करता है। अब queue: C।",
+    "t = 9–10: C अधिकतम q = 1 में से 1 unit चलता है। 10 पर quantum समाप्त होता है: C के 4 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: C।",
+    "t = 10–11: C अधिकतम q = 1 में से 1 unit चलता है। 11 पर quantum समाप्त होता है: C के 3 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: C।",
+    "t = 11–12: C अधिकतम q = 1 में से 1 unit चलता है। 12 पर quantum समाप्त होता है: C के 2 units शेष हैं और वह queue के अंत में चला जाता है। अब queue: C।",
+    "t = 12–13: C अधिकतम q = 1 में से 1 unit चलता है। 13 पर quantum समाप्त होता है: C का 1 unit शेष है और वह queue के अंत में चला जाता है। अब queue: C।",
+    "t = 13–14: C अधिकतम q = 1 में से 1 unit चलता है। C अपना burst 14 पर पूरा करता है। अब queue: कोई नहीं।",
+    "A, 9 पर पूरा होता है—विकल्प D। Shortcut: 4 + min(1,3) + min(8,3) + min(1,3) = 9।"
   ]
 }

@@ -1,15 +1,15 @@
 {
-  "title": "Chart se context switches ginna",
-  "intro": "P, Q, R, S 0 par isi order mein aate hain bursts 4, 7, 3, 5 ke saath; q = 3. Hum har process change ginti hain, aur record karte hain kisne kiske liye switch kiya.",
+  "title": "Chart से context switches गिनना",
+  "intro": "P, Q, R, S इसी क्रम में 0 पर आते हैं; उनके bursts 4, 7, 3, 5 हैं और q = 3 है। हम process के हर बदलाव को गिनते हैं और यह भी लिखते हैं कि किस process से किस process में switch हुआ।",
   "captions": [
-    "P pehle chalta hai, 0 se 3 tak. Kya yeh pehla dispatch bhi switch gina jata hai yeh ek convention hai; yahan nahi.",
-    "Switch 1: P → Q at 3 (P ka quantum expire hua). Q 3 se 6 tak chalta hai.",
-    "Switch 2: Q → R at 6 (Q ka quantum expire hua). R 6 se 9 tak chalta hai.",
-    "Switch 3: R → S at 9 (R khatam ho gaya tha). S 9 se 12 tak chalta hai.",
-    "Switch 4: S → P at 12 (S ka quantum expire hua). P 12 se 13 tak chalta hai.",
-    "Switch 5: P → Q at 13 (P khatam ho gaya tha). Q 13 se 16 tak chalta hai.",
-    "Switch 6: Q → S at 16 (Q ka quantum expire hua). S 16 se 18 tak chalta hai.",
-    "Switch 7: S → Q at 18 (S khatam ho gaya tha). Q 18 se 19 tak chalta hai.",
-    "Total: 7 switches (chart ke 8 pieces se ek kam). Table GATE 2022 jaise questions ka jawab deta hai: Q → R ek baar, S → Q ek baar, S → P ek baar hua. Agar pehla dispatch bhi ginenge toh 8 honge."
+    "P सबसे पहले 0 से 3 तक चलता है। पहले dispatch को switch गिनना है या नहीं, यह convention पर निर्भर करता है; यहाँ इसे switch नहीं गिना गया है।",
+    "Switch 1: 3 पर P → Q (P का quantum समाप्त हो गया)। Q, 3 से 6 तक चलता है।",
+    "Switch 2: 6 पर Q → R (Q का quantum समाप्त हो गया)। R, 6 से 9 तक चलता है।",
+    "Switch 3: 9 पर R → S (R पूरा हो चुका था)। S, 9 से 12 तक चलता है।",
+    "Switch 4: 12 पर S → P (S का quantum समाप्त हो गया)। P, 12 से 13 तक चलता है।",
+    "Switch 5: 13 पर P → Q (P पूरा हो चुका था)। Q, 13 से 16 तक चलता है।",
+    "Switch 6: 16 पर Q → S (Q का quantum समाप्त हो गया)। S, 16 से 18 तक चलता है।",
+    "Switch 7: 18 पर S → Q (S पूरा हो चुका था)। Q, 18 से 19 तक चलता है।",
+    "कुल: 7 switches (chart के 8 हिस्सों से एक कम)। तालिका GATE 2022 जैसे प्रश्नों का उत्तर देती है: Q → R एक बार, S → Q एक बार और S → P एक बार हुआ। पहले dispatch को भी गिनने पर कुल 8 switches हो जाएँगे।"
   ]
 }

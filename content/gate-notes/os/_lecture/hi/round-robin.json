@@ -5,12 +5,13 @@
   "parts": [
     {
       "at": "where-this-fits",
-      "say": "Round robin mein aapka swagat hai, woh scheduling policy jo har time-sharing system ke peeche hai. Yeh lesson Lesson 1 par nirbhar hai: ready queue, dispatcher, timer interrupt se preemption, Gantt charts aur context switch ka kharcha. Agar kuch yaad na ho toh ruk kar dobara dekho. Hum round robin ko Lesson 2 ke FCFS, SJF aur SRTF se bhi compare karenge. Is lesson par nau GATE questions hain, toh bahut kuch seekhna hai. Chalo shuru karte hain."
+      "say": "Round robin में आपका स्वागत है। यह वही scheduling policy है जो हर time-sharing system के पीछे काम करती है। यह पाठ, पाठ 1 पर आधारित है: ready queue, dispatcher, timer interrupt से preemption, Gantt chart और context switch का खर्च। अगर कोई बात धुंधली लगे, तो रुककर उसे दोबारा देख लीजिए। हम round robin की तुलना पाठ 2 के FCFS, SJF और SRTF से भी करेंगे। इस पाठ से 9 GATE प्रश्न जुड़े हैं, इसलिए हमें काफी कुछ सीखना है। आइए शुरू करते हैं।",
+      "speak": "Round robin में आपका स्वागत है। यह वही scheduling policy है जो हर time-sharing system के पीछे काम करती है। यह पाठ, पाठ 1 पर आधारित है: ready queue, dispatcher, timer interrupt से preemption, Gantt chart और context switch का खर्च। अगर कोई बात धुंधली लगे, तो रुककर उसे दोबारा देख लीजिए। हम round robin की तुलना पाठ 2 के FCFS, SJF और SRTF से भी करेंगे। इस पाठ से 9 GATE प्रश्न जुड़े हैं, इसलिए हमें काफी कुछ सीखना है। आइए शुरू करते हैं।"
     },
     {
       "at": "the-idea-fcfs-plus-a-timer",
-      "say": "Poora idea ek line mein: round robin hai FCFS plus ek timer. Dispatcher ready queue ke front wala process leta hai aur timer ko quantum q par set karta hai. Phir do mein se ek hi hota hai: burst pehle khatam ho aur process khud chhod de, ya timer pehle fire ho aur process queue ke peeche chala jaye. Naye arrivals bhi peeche judte hain. Ab animation dekho: yeh Lesson 1 ka running example hai, P1 se P4, q = 2 ke saath.",
-      "speak": "Poora idea ek line mein: round robin hai FCFS plus ek timer. Dispatcher ready queue ke front wala process leta hai aur timer ko quantum q par set karta hai. Phir do mein se ek hi hota hai: burst pehle khatam ho aur process khud chhod de, ya timer pehle fire ho aur process queue ke peeche chala jaye. Naye arrivals bhi peeche judte hain. Ab animation dekho: yeh Lesson 1 ka running example hai, पी वन se पी फोर, quantum 2 ke saath."
+      "say": "पूरा विचार एक पंक्ति में समझिए: round robin यानी FCFS के साथ एक timer। Dispatcher ready queue के सबसे आगे वाले process को लेता है और timer को quantum q पर set करता है। फिर दो में से एक घटना होती है: या burst पहले समाप्त होता है और process स्वयं CPU छोड़ देता है, या timer पहले fire होता है और process queue के अंत में चला जाता है। नए arrivals भी अंत में जुड़ते हैं। अब animation देखिए। यह पाठ 1 का पुराना उदाहरण है, जिसमें P1 से P4 तक processes हैं और q = 2 है।",
+      "speak": "पूरा विचार एक पंक्ति में समझिए: round robin यानी FCFS के साथ एक timer। Dispatcher ready queue के सबसे आगे वाले process को लेता है और timer को quantum q पर set करता है। फिर दो में से एक घटना होती है: या burst पहले समाप्त होता है और process स्वयं CPU छोड़ देता है, या timer पहले fire होता है और process queue के अंत में चला जाता है। नए arrivals भी अंत में जुड़ते हैं। अब animation देखिए। यह पाठ 1 का पुराना उदाहरण है, जिसमें P 1 से P 4 तक processes हैं और quantum 2 है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -20,8 +21,8 @@
         "timer",
         "rq"
       ],
-      "say": "Step 0. CPU box aur timer dekho. t = 0 par dispatcher queue ke front se P1 leta hai aur timer ko 2 par set karta hai. P1 ke paas 5 units bache hain, queue khaali hai. Kyun? Kyunki queue FIFO hai: front pehle jata hai.",
-      "speak": "Step 0. CPU box aur timer dekho. समय 0 par dispatcher queue ke front se पी वन leta hai aur timer ko 2 par set karta hai. पी वन ke paas 5 units bache hain, queue khaali hai. Kyun? Kyunki queue FIFO hai: front pehle jata hai."
+      "say": "CPU box और timer देखिए। t = 0 पर dispatcher queue के सबसे आगे से P1 को लेता है और timer को 2 पर set करता है। P1 का 5 units काम बाकी है और queue खाली है। ऐसा क्यों? क्योंकि queue FIFO है: जो सबसे आगे है, वही पहले चलता है।",
+      "speak": "CPU box और timer देखिए। समय 0 पर dispatcher queue के सबसे आगे से P 1 को लेता है और timer को 2 पर set करता है। P 1 का 5 units काम बाकी है और queue खाली है। ऐसा क्यों? क्योंकि queue FIFO है: जो सबसे आगे है, वही पहले चलता है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -31,8 +32,8 @@
         "rq",
         "g"
       ],
-      "say": "t = 2 par timer zero par pahunchta hai. P1 3 bache ke saath preempt hota hai aur peeche chala jata hai. Magar order dekho: P2 slice mein pehle aaya tha, aur P3 bilkul isi instant aata hai, isliye naya P3, P1 ke aage queue karta hai. Queue: P2, P3, P1. Yeh same-instant rule matter karta hai; hum is par wapas aayenge.",
-      "speak": "समय 2 par timer zero par pahunchta hai. पी वन 3 bache ke saath preempt hota hai aur peeche chala jata hai. Magar order dekho: पी टू slice mein pehle aaya tha, aur पी थ्री bilkul isi instant aata hai, isliye naya पी थ्री, पी वन ke aage queue karta hai. Queue: पी टू, पी थ्री, पी वन. Yeh same-instant rule matter karta hai; hum is par wapas aayenge."
+      "say": "t = 2 पर timer शून्य हो जाता है। P1 preempt होता है, उसका 3 units काम बचता है और वह queue के अंत में जाता है। लेकिन क्रम ध्यान से देखिए: P2 इस slice के दौरान पहले आ चुका था और P3 ठीक इसी क्षण आता है। इसलिए नया आया P3, preempt हुए P1 से पहले queue में जुड़ता है। अब queue है P2, P3, P1। एक ही क्षण पर होने वाले arrivals का यह नियम महत्वपूर्ण है; हम इस पर फिर आएँगे।",
+      "speak": "समय 2 पर timer शून्य हो जाता है। P 1 preempt होता है, उसका 3 units काम बचता है और वह queue के अंत में जाता है। लेकिन क्रम ध्यान से देखिए: P 2 इस slice के दौरान पहले आ चुका था और P 3 ठीक इसी क्षण आता है। इसलिए नया आया P 3, preempt हुए P 1 से पहले queue में जुड़ता है। अब queue है P 2, P 3, P 1। एक ही क्षण पर होने वाले arrivals का यह नियम महत्वपूर्ण है; हम इस पर फिर आएँगे।"
     },
     {
       "at": "rr-gantt-viz",
@@ -41,8 +42,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 2: dispatcher P2 leta hai aur naya timer 2 par set karta hai. P2 ke paas 3 bache hain. Ek fresh poora quantum: P1 ke quantum ka bacha hua part aage nahi diya jata.",
-      "speak": "समय 2: dispatcher पी टू leta hai aur naya timer 2 par set karta hai. पी टू ke paas 3 bache hain. Ek fresh poora quantum: पी वन ke quantum ka bacha hua part aage nahi diya jata."
+      "say": "t = 2 पर dispatcher P2 को लेता है और नया timer 2 पर set करता है। P2 का 3 units काम बाकी है। उसे पूरा नया quantum मिलता है; P1 के quantum का बचा समय आगे नहीं जाता।",
+      "speak": "समय 2 पर dispatcher P 2 को लेता है और नया timer 2 पर set करता है। P 2 का 3 units काम बाकी है। उसे पूरा नया quantum मिलता है; P 1 के quantum का बचा समय आगे नहीं जाता।"
     },
     {
       "at": "rr-gantt-viz",
@@ -52,8 +53,8 @@
         "rq",
         "g"
       ],
-      "say": "t = 4: timer fire hota hai. P2 1 bache ke saath peeche jata hai; P4 bilkul 4 par aata hai aur uske aage judta hai. Queue: P3, P1, P4, P2.",
-      "speak": "समय 4: timer fire hota hai. पी टू 1 bache ke saath peeche jata hai; पी फोर bilkul 4 par aata hai aur uske aage judta hai. Queue: पी थ्री, पी वन, पी फोर, पी टू."
+      "say": "t = 4 पर timer fire होता है। P2 का 1 unit काम बचता है और वह queue के अंत में जाता है। P4 ठीक 4 पर आता है और P2 से पहले जुड़ता है। अब queue है P3, P1, P4, P2।",
+      "speak": "समय 4 पर timer fire होता है। P 2 का 1 unit काम बचता है और वह queue के अंत में जाता है। P 4 ठीक 4 पर आता है और P 2 से पहले जुड़ता है। अब queue है P 3, P 1, P 4, P 2।"
     },
     {
       "at": "rr-gantt-viz",
@@ -62,8 +63,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 4: P3 timer 2 ke saath chalta hai. P3 ke paas 8 bache hain, chaaron mein sabse lamba job.",
-      "speak": "समय 4: पी थ्री timer 2 ke saath chalta hai. पी थ्री ke paas 8 bache hain, chaaron mein sabse lamba job."
+      "say": "t = 4 पर P3, timer 2 के साथ चलता है। P3 का 8 units काम बाकी है; यह चारों में सबसे लंबा job है।",
+      "speak": "समय 4 पर P 3, timer 2 के साथ चलता है। P 3 का 8 units काम बाकी है; यह चारों में सबसे लंबा job है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -72,8 +73,8 @@
         "timer",
         "rq"
       ],
-      "say": "t = 6: P3 6 bache ke saath preempt hota hai aur peeche chala jata hai. Queue: P1, P4, P2, P3. Koi skip nahi hota; sab ghoomte hain.",
-      "speak": "समय 6: पी थ्री 6 bache ke saath preempt hota hai aur peeche chala jata hai. Queue: पी वन, पी फोर, पी टू, पी थ्री. Koi skip nahi hota; sab ghoomte hain."
+      "say": "t = 6 पर P3 preempt होता है, उसका 6 units काम बचता है और वह queue के अंत में जाता है। अब queue है P1, P4, P2, P3। कोई process छूटता नहीं; सभी को क्रम से बारी मिलती है।",
+      "speak": "समय 6 पर P 3 preempt होता है, उसका 6 units काम बचता है और वह queue के अंत में जाता है। अब queue है P 1, P 4, P 2, P 3। कोई process छूटता नहीं; सभी को क्रम से बारी मिलती है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -82,8 +83,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 6: P1 dobara chalta hai, 3 bache, timer 2. Iska doosra turn.",
-      "speak": "समय 6: पी वन dobara chalta hai, 3 bache, timer 2. Iska doosra turn."
+      "say": "t = 6 पर P1 दोबारा चलता है। उसका 3 units काम बाकी है और timer फिर 2 है। यह उसका दूसरा turn है।",
+      "speak": "समय 6 पर P 1 दोबारा चलता है। उसका 3 units काम बाकी है और timer फिर 2 है। यह उसका दूसरा turn है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -92,8 +93,8 @@
         "timer",
         "rq"
       ],
-      "say": "t = 8: P1 1 bache ke saath preempt hota hai. Queue: P4, P2, P3, P1.",
-      "speak": "समय 8: पी वन 1 bache ke saath preempt hota hai. Queue: पी फोर, पी टू, पी थ्री, पी वन."
+      "say": "t = 8 पर P1 preempt होता है और उसका 1 unit काम बचता है। अब queue है P4, P2, P3, P1।",
+      "speak": "समय 8 पर P 1 preempt होता है और उसका 1 unit काम बचता है। अब queue है P 4, P 2, P 3, P 1।"
     },
     {
       "at": "rr-gantt-viz",
@@ -102,8 +103,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 8: P4 chalta hai. Use bilkul 2 chahiye, toh yeh uska aakhri turn hona chahiye.",
-      "speak": "समय 8: पी फोर chalta hai. Use bilkul 2 chahiye, toh yeh uska aakhri turn hona chahiye."
+      "say": "t = 8 पर P4 चलता है। उसे ठीक 2 units चाहिए, इसलिए यह उसका अंतिम turn होना चाहिए।",
+      "speak": "समय 8 पर P 4 चलता है। उसे ठीक 2 units चाहिए, इसलिए यह उसका अंतिम turn होना चाहिए।"
     },
     {
       "at": "rr-gantt-viz",
@@ -112,8 +113,8 @@
         "g",
         "rq"
       ],
-      "say": "t = 10: P4 bilkul quantum ke end par khatam hota hai aur system chhod deta hai. Bacha hua time aage nahi le jaaya jata; ek quantum ek maximum hai, fixed length nahi. Queue: P2, P3, P1.",
-      "speak": "समय 10: पी फोर bilkul quantum ke end par khatam hota hai aur system chhod deta hai. Bacha hua time aage nahi le jaaya jata; ek quantum ek maximum hai, fixed length nahi. Queue: पी टू, पी थ्री, पी वन."
+      "say": "t = 10 पर P4 ठीक quantum के अंत में समाप्त होकर system छोड़ देता है। कोई समय बचता नहीं, इसलिए आगे आगे ले जाने का प्रश्न ही नहीं उठता। quantum अधिकतम सीमा है, हर turn की अनिवार्य अवधि नहीं। अब queue है P2, P3, P1।",
+      "speak": "समय 10 पर P 4 ठीक quantum के अंत में समाप्त होकर system छोड़ देता है। कोई समय बचता नहीं, इसलिए आगे आगे ले जाने का प्रश्न ही नहीं उठता। quantum अधिकतम सीमा है, हर turn की अनिवार्य अवधि नहीं। अब queue है P 2, P 3, P 1।"
     },
     {
       "at": "rr-gantt-viz",
@@ -122,8 +123,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 10: P2 sirf 1 unit bache ke saath chalta hai.",
-      "speak": "समय 10: पी टू sirf 1 unit bache ke saath chalta hai."
+      "say": "t = 10 पर P2 चलता है और उसका केवल 1 unit काम बाकी है।",
+      "speak": "समय 10 पर P 2 चलता है और उसका केवल 1 unit काम बाकी है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -132,8 +133,8 @@
         "g",
         "tb"
       ],
-      "say": "t = 11: P2 sirf apne quantum ke 1 unit ke baad khatam ho jata hai aur turant chala jata hai. Bacha hua kho jata hai, aur agla process poora quantum leta hai. Yeh woh galti hai jisme students phanste hain.",
-      "speak": "समय 11: पी टू sirf apne quantum ke 1 unit ke baad khatam ho jata hai aur turant chala jata hai. Bacha hua kho jata hai, aur agla process poora quantum leta hai. Yeh woh galti hai jisme students phanste hain."
+      "say": "t = 11 पर P2 अपने quantum का केवल 1 unit इस्तेमाल करके समाप्त हो जाता है और तुरंत system छोड़ देता है। बचा हुआ quantum समय व्यर्थ जाता है और अगले process को पूरा नया quantum मिलता है। यहीं विद्यार्थी अक्सर गलती करते हैं।",
+      "speak": "समय 11 पर P 2 अपने quantum का केवल 1 unit इस्तेमाल करके समाप्त हो जाता है और तुरंत system छोड़ देता है। बचा हुआ quantum समय व्यर्थ जाता है और अगले process को पूरा नया quantum मिलता है। यहीं विद्यार्थी अक्सर गलती करते हैं।"
     },
     {
       "at": "rr-gantt-viz",
@@ -142,8 +143,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 11: P3 chalta hai, 6 bache, timer 2.",
-      "speak": "समय 11: पी थ्री chalta hai, 6 bache, timer 2."
+      "say": "t = 11 पर P3 चलता है। उसका 6 units काम बाकी है और timer 2 है।",
+      "speak": "समय 11 पर P 3 चलता है। उसका 6 units काम बाकी है और timer 2 है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -152,8 +153,8 @@
         "timer",
         "rq"
       ],
-      "say": "t = 13: P3 4 bache ke saath preempt hota hai. Queue: P1, P3.",
-      "speak": "समय 13: पी थ्री 4 bache ke saath preempt hota hai. Queue: पी वन, पी थ्री."
+      "say": "t = 13 पर P3 preempt होता है और उसका 4 units काम बचता है। अब queue है P1, P3।",
+      "speak": "समय 13 पर P 3 preempt होता है और उसका 4 units काम बचता है। अब queue है P 1, P 3।"
     },
     {
       "at": "rr-gantt-viz",
@@ -162,8 +163,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 13: P1 chalta hai, 1 bacha.",
-      "speak": "समय 13: पी वन chalta hai, 1 bacha."
+      "say": "t = 13 पर P1 चलता है और उसका केवल 1 unit काम बाकी है।",
+      "speak": "समय 13 पर P 1 चलता है और उसका केवल 1 unit काम बाकी है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -172,8 +173,8 @@
         "g",
         "tb"
       ],
-      "say": "t = 14: P1 1 unit ke baad khatam hota hai; completion time 14. Queue: sirf P3.",
-      "speak": "समय 14: पी वन 1 unit ke baad khatam hota hai; completion time 14. Queue: sirf पी थ्री."
+      "say": "t = 14 पर P1 1 unit के बाद समाप्त हो जाता है, इसलिए उसका completion time 14 है। अब queue में केवल P3 है।",
+      "speak": "समय 14 पर P 1 1 unit के बाद समाप्त हो जाता है, इसलिए उसका completion time 14 है। अब queue में केवल P 3 है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -182,8 +183,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 14: P3 akela chalta hai 4 bache ke saath. Jab ek process akela ho toh uske turns merge ho jate hain aur koi asli context switch nahi hota.",
-      "speak": "समय 14: पी थ्री akela chalta hai 4 bache ke saath. Jab ek process akela ho toh uske turns merge ho jate hain aur koi asli context switch nahi hota."
+      "say": "t = 14 पर P3 अकेला चलता है और उसका 4 units काम बाकी है। जब केवल एक process बचता है, तो उसके लगातार turns जुड़ जाते हैं और वास्तविक context switch नहीं होता।",
+      "speak": "समय 14 पर P 3 अकेला चलता है और उसका 4 units काम बाकी है। जब केवल एक process बचता है, तो उसके लगातार turns जुड़ जाते हैं और वास्तविक context switch नहीं होता।"
     },
     {
       "at": "rr-gantt-viz",
@@ -192,8 +193,8 @@
         "timer",
         "rq"
       ],
-      "say": "t = 16: P3 2 bache ke saath preempt hota hai aur ek aisi queue ke peeche jata hai jisme sirf woh hai.",
-      "speak": "समय 16: पी थ्री 2 bache ke saath preempt hota hai aur ek aisi queue ke peeche jata hai jisme sirf woh hai."
+      "say": "t = 16 पर P3 preempt होता है और उसका 2 units काम बचता है। वह queue के अंत में जाता है, लेकिन उस queue में केवल वही है।",
+      "speak": "समय 16 पर P 3 preempt होता है और उसका 2 units काम बचता है। वह queue के अंत में जाता है, लेकिन उस queue में केवल वही है।"
     },
     {
       "at": "rr-gantt-viz",
@@ -202,8 +203,8 @@
         "cpu",
         "rq"
       ],
-      "say": "t = 16: P3 turant dobara dispatch hota hai. Wahi process, koi switch nahi.",
-      "speak": "समय 16: पी थ्री turant dobara dispatch hota hai. Wahi process, koi switch nahi."
+      "say": "t = 16 पर P3 तुरंत दोबारा dispatch होता है। process वही है, इसलिए कोई वास्तविक switch नहीं हुआ।",
+      "speak": "समय 16 पर P 3 तुरंत दोबारा dispatch होता है। process वही है, इसलिए कोई वास्तविक switch नहीं हुआ।"
     },
     {
       "at": "rr-gantt-viz",
@@ -212,8 +213,8 @@
         "g",
         "tb"
       ],
-      "say": "t = 18: P3 bilkul quantum ke end par khatam hota hai. Sab 18 par khatam.",
-      "speak": "समय 18: पी थ्री bilkul quantum ke end par khatam hota hai. Sab 18 par khatam."
+      "say": "t = 18 पर P3 ठीक quantum के अंत में समाप्त होता है। इस तरह सभी processes 18 पर समाप्त हो जाते हैं।",
+      "speak": "समय 18 पर P 3 ठीक quantum के अंत में समाप्त होता है। इस तरह सभी processes 18 पर समाप्त हो जाते हैं।"
     },
     {
       "at": "rr-gantt-viz",
@@ -222,21 +223,23 @@
         "tb",
         "g"
       ],
-      "say": "Table dekho: turnarounds 14, 10, 16, 6, average 11.5; waiting 7; response 1.75. Inhi jobs par FCFS ne turnaround 10 aur response 5.5 diya tha. Seekh: round robin sabke liye bahut jaldi jawab deta hai, lekin average mein baad mein khatam karta hai, kyunki har job har doosre ke saath milkar chalta hai."
+      "say": "तालिका देखिए: turnaround times हैं 14, 10, 16, 6 और औसत 11.5; औसत waiting time 7 और औसत response time 1.75 है। इन्हीं jobs पर FCFS ने औसत turnaround time 10 और औसत response time 5.5 दिया था। मुख्य बात यह है कि round robin सभी processes को बहुत जल्दी पहली प्रतिक्रिया देता है, लेकिन औसतन completion देर से होता है, क्योंकि हर job बाकी jobs के साथ interleave होता है।",
+      "speak": "तालिका देखिए: turnaround times हैं 14, 10, 16, 6 और औसत 11 दशमलव 5; औसत waiting time 7 और औसत response time 1 दशमलव 7 5 है। इन्हीं jobs पर FCFS ने औसत turnaround time 10 और औसत response time 5 दशमलव 5 दिया था। मुख्य बात यह है कि round robin सभी processes को बहुत जल्दी पहली प्रतिक्रिया देता है, लेकिन औसतन completion देर से होता है, क्योंकि हर job बाकी jobs के साथ interleave होता है।"
     },
     {
       "at": "rr-gantt-viz",
-      "say": "Is animation ka ek line ka seekh: round robin har process ko bounded wait ke andar ek jaldi pehla turn deta hai, jo terminal par type karne wale ko chahiye, aur iska daam baad mein completions ke roop mein milta hai."
+      "say": "इस animation की मुख्य बात एक पंक्ति में: round robin हर process को सीमित प्रतीक्षा के भीतर जल्दी पहला turn देता है, जैसा terminal पर type करने वाले उपयोगकर्ता को चाहिए। इसकी कीमत completions में देरी के रूप में चुकानी पड़ती है।",
+      "speak": "इस animation की मुख्य बात एक पंक्ति में: round robin हर process को सीमित प्रतीक्षा के भीतर जल्दी पहला turn देता है, जैसा terminal पर type करने वाले उपयोगकर्ता को चाहिए। इसकी कीमत completions में देरी के रूप में चुकानी पड़ती है।"
     },
     {
       "at": "worked-examples-drawing-round-robin-charts",
-      "say": "Do worked examples is mechanism ko pakka karte hain. Pehla: A, B, C sab 0 par maujood, bursts 4, 2, 3, q = 2 ke saath. A 0 se 2 chalta hai, B 2 se 4 done, C 4 se 6, phir A 6 se 8, C 8 se 9. Average turnaround 7, response 2. Dhyan do B, sabse chhota job, pehle khatam hua halanki woh line mein doosra tha; round robin chhote jobs ko unki length jaane bina jaldi nikalne deta hai. Doosra: arrivals slice ke beech aate hain. P2, P1 ke slice ke dauraan aata hai, isliye t = 2 par queue P2, P1 hai, P1, P2 nahi. Aadat banani chahiye: har slice ke baad poori queue likho. Ek chhoot gaya queue update poora jawab badal deta hai.",
-      "speak": "Do worked examples is mechanism ko pakka karte hain. Pehla: A, B, C sab 0 par maujood, bursts 4, 2, 3, quantum 2 ke saath. A 0 se 2 chalta hai, B 2 se 4 done, C 4 se 6, phir A 6 se 8, C 8 se 9. Average turnaround 7, response 2. Dhyan do B, sabse chhota job, pehle khatam hua halanki woh line mein doosra tha; round robin chhote jobs ko unki length jaane bina jaldi nikalne deta hai. Doosra: arrivals slice ke beech aate hain. पी टू, पी वन ke slice ke dauraan aata hai, isliye समय 2 par queue पी टू, पी वन hai, पी वन, पी टू nahi. Aadat banani chahiye: har slice ke baad poori queue likho. Ek chhoot gaya queue update poora jawab badal deta hai."
+      "say": "2 हल किए गए उदाहरणों से क्रिया-विधि स्पष्ट करते हैं। पहले उदाहरण में A, B, C तीनों 0 पर मौजूद हैं, bursts 4, 2, 3 हैं और q = 2 है। A 0 से 2 तक चलता है, B 2 से 4 तक चलकर समाप्त होता है, C 4 से 6 तक, फिर A 6 से 8 तक और C 8 से 9 तक चलता है। औसत turnaround time 7 और औसत response time 2 है। ध्यान दीजिए, सबसे छोटा job B पहले समाप्त हुआ, भले वह queue में दूसरे स्थान पर था। Round robin छोटे jobs को उनकी लंबाई जाने बिना जल्दी समाप्त कर देता है। दूसरे उदाहरण में arrivals slice के बीच आते हैं। P2, P1 की slice के दौरान आता है, इसलिए t = 2 पर queue P2, P1 है, P1, P2 नहीं। हर slice के बाद पूरी queue लिखने की आदत बनाइए; queue का एक update छूटना भी पूरा उत्तर बदल सकता है।",
+      "speak": "2 हल किए गए उदाहरणों से क्रिया-विधि स्पष्ट करते हैं। पहले उदाहरण में A, B, C तीनों 0 पर मौजूद हैं, bursts 4, 2, 3 हैं और quantum 2 है। A 0 से 2 तक चलता है, B 2 से 4 तक चलकर समाप्त होता है, C 4 से 6 तक, फिर A 6 से 8 तक और C 8 से 9 तक चलता है। औसत turnaround time 7 और औसत response time 2 है। ध्यान दीजिए, सबसे छोटा job B पहले समाप्त हुआ, भले वह queue में दूसरे स्थान पर था। Round robin छोटे jobs को उनकी लंबाई जाने बिना जल्दी समाप्त कर देता है। दूसरे उदाहरण में arrivals slice के बीच आते हैं। P 2, P 1 की slice के दौरान आता है, इसलिए समय 2 पर queue P 2, P 1 है, P 1, P 2 नहीं। हर slice के बाद पूरी queue लिखने की आदत बनाइए; queue का एक update छूटना भी पूरा उत्तर बदल सकता है।"
     },
     {
       "at": "when-two-processes-join-the-queue-at-the-same-in",
-      "say": "Ab thoda subtle wala hissa. Agar ek process bilkul usi instant aaye jab ek quantum expire ho toh kya hoga? Do conventions hain: newcomer first, ya preempted first, aur dono alag sankhyaatmak jawab dete hain. GATE ke answer keys newcomer first use karti hain jab tak question kuch aur na kahe. Animation dekho; do charts t = 2 se alag ho jate hain aur dobara nahi milte.",
-      "speak": "Ab thoda subtle wala hissa. Agar ek process bilkul usi instant aaye jab ek quantum expire ho toh kya hoga? Do conventions hain: newcomer first, ya preempted first, aur dono alag sankhyaatmak jawab dete hain. GATE ke answer keys newcomer first use karti hain jab tak question kuch aur na kahe. Animation dekho; do charts समय 2 se alag ho jate hain aur dobara nahi milte."
+      "say": "अब एक सूक्ष्म बात समझिए। अगर कोई process ठीक उसी क्षण आए, जब quantum expire हो, तो क्या होगा? 2 परिपाटियाँ हैं: नए process को पहले queue में जोड़ें, या preempt किए process को पहले वापस भेजें। दोनों से अलग संख्यात्मक उत्तर मिलते हैं। जब तक प्रश्न कुछ और न कहे, GATE की उत्तर-सूचियाँ नए process को पहले मानती हैं। Animation देखिए; दोनों charts t = 2 से अलग हो जाते हैं और फिर नहीं मिलते।",
+      "speak": "अब एक सूक्ष्म बात समझिए। अगर कोई process ठीक उसी क्षण आए, जब quantum expire हो, तो क्या होगा? 2 परिपाटियाँ हैं: नए process को पहले queue में जोड़ें, या preempt किए process को पहले वापस भेजें। दोनों से अलग संख्यात्मक उत्तर मिलते हैं। जब तक प्रश्न कुछ और न कहे, GATE की उत्तर-सूचियाँ नए process को पहले मानती हैं। Animation देखिए; दोनों charts समय 2 से अलग हो जाते हैं और फिर नहीं मिलते।"
     },
     {
       "at": "tie-rule-viz",
@@ -247,8 +250,8 @@
         "gb",
         "qb"
       ],
-      "say": "Step 0. Do charts, wahi jobs. Upar naya aadmi pehle judta hai; neeche preempted process pehle wapas jata hai. t = 2 par P1 ka expiry aur P3 ka arrival ek hi instant fire hote hain; diagram dikhata hai kaun pehle tail mein judta hai.",
-      "speak": "Step 0. Do charts, wahi jobs. Upar naya aadmi pehle judta hai; neeche preempted process pehle wapas jata hai. समय 2 par पी वन ka expiry aur पी थ्री ka arrival ek hi instant fire hote hain; diagram dikhata hai kaun pehle tail mein judta hai."
+      "say": "यहाँ 2 charts हैं, लेकिन jobs वही हैं। ऊपर नया process पहले जुड़ता है; नीचे preempt किया process पहले वापस जाता है। t = 2 पर P1 का quantum expire होना और P3 का arrival एक ही क्षण होते हैं। चित्र दिखाता है कि कौन queue के अंत में पहले जुड़ता है।",
+      "speak": "यहाँ 2 charts हैं, लेकिन jobs वही हैं। ऊपर नया process पहले जुड़ता है; नीचे preempt किया process पहले वापस जाता है। समय 2 पर P 1 का quantum expire होना और P 3 का arrival एक ही क्षण होते हैं। चित्र दिखाता है कि कौन queue के अंत में पहले जुड़ता है।"
     },
     {
       "at": "tie-rule-viz",
@@ -257,8 +260,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 4: wahi kahani. P2 expire hota hai jab P4 aata hai. Upar: P4, P2 ke aage. Neeche: P2, P4 ke aage.",
-      "speak": "समय 4: wahi kahani. पी टू expire hota hai jab पी फोर aata hai. Upar: पी फोर, पी टू ke aage. Neeche: पी टू, पी फोर ke aage."
+      "say": "t = 4 पर वही स्थिति है। P2 का quantum expire होता है, जब P4 आता है। ऊपर P4, P2 से आगे है। नीचे P2, P4 से आगे है।",
+      "speak": "समय 4 पर वही स्थिति है। P 2 का quantum expire होता है, जब P 4 आता है। ऊपर P 4, P 2 से आगे है। नीचे P 2, P 4 से आगे है।"
     },
     {
       "at": "tie-rule-viz",
@@ -267,8 +270,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 6: charts pehle se alag hain. Upar P3 expire hota hai; neeche P1.",
-      "speak": "समय 6: charts pehle se alag hain. Upar पी थ्री expire hota hai; neeche पी वन."
+      "say": "t = 6 पर charts पहले ही अलग हो चुके हैं। ऊपर P3 का quantum expire होता है; नीचे P1 का।",
+      "speak": "समय 6 पर charts पहले ही अलग हो चुके हैं। ऊपर P 3 का quantum expire होता है; नीचे P 1 का।"
     },
     {
       "at": "tie-rule-viz",
@@ -277,8 +280,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 8: upar P1 expire hota hai, neeche P3. Orders ab bilkul alag ho chuke hain.",
-      "speak": "समय 8: upar पी वन expire hota hai, neeche पी थ्री. Orders ab bilkul alag ho chuke hain."
+      "say": "t = 8 पर ऊपर P1 का quantum expire होता है और नीचे P3 का। अब दोनों का क्रम पूरी तरह अलग हो चुका है।",
+      "speak": "समय 8 पर ऊपर P 1 का quantum expire होता है और नीचे P 3 का। अब दोनों का क्रम पूरी तरह अलग हो चुका है।"
     },
     {
       "at": "tie-rule-viz",
@@ -287,8 +290,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 10: upar P4 khatam hota hai; neeche P2 9 par pehle hi khatam ho gaya tha.",
-      "speak": "समय 10: upar पी फोर khatam hota hai; neeche पी टू 9 par pehle hi khatam ho gaya tha."
+      "say": "t = 10 पर ऊपर P4 समाप्त होता है। नीचे P2 तो 9 पर ही समाप्त हो चुका था।",
+      "speak": "समय 10 पर ऊपर P 4 समाप्त होता है। नीचे P 2 तो 9 पर ही समाप्त हो चुका था।"
     },
     {
       "at": "tie-rule-viz",
@@ -297,8 +300,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 12: upar P2 11 par khatam hota hai; neeche P4 11 par aur P1 12 par khatam hote hain.",
-      "speak": "समय 12: upar पी टू 11 par khatam hota hai; neeche पी फोर 11 par aur पी वन 12 par khatam hote hain."
+      "say": "t = 12 तक ऊपर P2, 11 पर समाप्त हो चुका है। नीचे P4, 11 पर और P1, 12 पर समाप्त होते हैं।",
+      "speak": "समय 12 तक ऊपर P 2, 11 पर समाप्त हो चुका है। नीचे P 4, 11 पर और P 1, 12 पर समाप्त होते हैं।"
     },
     {
       "at": "tie-rule-viz",
@@ -307,8 +310,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 14: upar P3 13 par expire hota hai aur P1 14 par khatam; neeche P3 14 par expire hota hai.",
-      "speak": "समय 14: upar पी थ्री 13 par expire hota hai aur पी वन 14 par khatam; neeche पी थ्री 14 par expire hota hai."
+      "say": "t = 14 पर ऊपर P3 का quantum 13 पर expire हुआ और P1, 14 पर समाप्त होता है। नीचे P3 का quantum 14 पर expire होता है।",
+      "speak": "समय 14 पर ऊपर P 3 का quantum 13 पर expire हुआ और P 1, 14 पर समाप्त होता है। नीचे P 3 का quantum 14 पर expire होता है।"
     },
     {
       "at": "tie-rule-viz",
@@ -317,8 +320,8 @@
         "ga",
         "gb"
       ],
-      "say": "t = 18: dono charts khatam. P3 16 par expire hota hai aur 18 par khatam, dono mein.",
-      "speak": "समय 18: dono charts khatam. पी थ्री 16 par expire hota hai aur 18 par khatam, dono mein."
+      "say": "t = 18 पर दोनों charts समाप्त होते हैं। दोनों में P3 का quantum 16 पर expire होता है और वह 18 पर समाप्त होता है।",
+      "speak": "समय 18 पर दोनों charts समाप्त होते हैं। दोनों में P 3 का quantum 16 पर expire होता है और वह 18 पर समाप्त होता है।"
     },
     {
       "at": "tie-rule-viz",
@@ -326,12 +329,13 @@
       "spot": [
         "note"
       ],
-      "say": "Dono 18 par khatam hote hain, magar averages alag hain: turnaround 11.5 upar vs 10.75 neeche; waiting 7 vs 6.25. Seekh: convention koi chhoti baat nahi; yeh sankhyaatmak jawab badal deta hai. Question padho. GATE aam taur par upar wala maanta hai, newcomer first."
+      "say": "दोनों charts 18 पर समाप्त होते हैं, फिर भी औसतs अलग हैं। औसत turnaround time ऊपर 11.5 और नीचे 10.75 है; औसत waiting time क्रमशः 7 और 6.25 है। मुख्य बात: परिपाटी छोटी बात नहीं है, यह संख्यात्मक उत्तर बदल देता है। प्रश्न ध्यान से पढ़िए। GATE सामान्यतः ऊपर वाला परिपाटी मानता है, यानी नया process पहले।",
+      "speak": "दोनों charts 18 पर समाप्त होते हैं, फिर भी औसतs अलग हैं। औसत turnaround time ऊपर 11 दशमलव 5 और नीचे 10 दशमलव 7 5 है; औसत waiting time क्रमशः 7 और 6 दशमलव 2 5 है। मुख्य बात: परिपाटी छोटी बात नहीं है, यह संख्यात्मक उत्तर बदल देता है। प्रश्न ध्यान से पढ़िए। GATE सामान्यतः ऊपर वाला परिपाटी मानता है, यानी नया process पहले।"
     },
     {
       "at": "how-long-can-a-process-wait-the-response-time-bo",
-      "say": "Ek process kitni der wait kar sakta hai? n processes aur quantum q ke saath, aapka turn khatam hone ke baad aapko (n - 1)q ke andar dobara CPU mil jata hai: doosre n - 1 processes mein se har ek zyada se zyada ek baar, zyada se zyada q ke liye chalta hai. Agar har switch ka kharcha s hai toh gap zyada se zyada (n - 1)q + ns hai. Chaar processes dekho, har ek ko 6 chahiye, q = 3 aur s = 1 ke saath.",
-      "speak": "Ek process kitni der wait kar sakta hai? n processes aur quantum q ke saath, aapka turn khatam hone ke baad aapko n minus one q ke andar dobara CPU mil jata hai: doosre n - 1 processes mein se har ek zyada se zyada ek baar, zyada se zyada q ke liye chalta hai. Agar har switch ka kharcha s hai toh gap zyada se zyada n minus one q plus n s hai. Chaar processes dekho, har ek ko 6 chahiye, quantum 3 aur s = 1 ke saath."
+      "say": "एक process कितनी देर तक wait कर सकता है? n processes और quantum q के साथ, आपका turn समाप्त होने के बाद आपको (n - 1)q के भीतर फिर CPU मिल जाता है। इसका कारण है कि बाकी n - 1 processes में से हर एक अधिकतम 1 बार और अधिकतम q समय तक चलता है। अगर हर switch का खर्च s है, तो यह gap अधिकतम (n - 1)q + ns होता है। अब 4 processes देखिए। हर एक को 6 units चाहिए, q = 3 और s = 1 है।",
+      "speak": "एक process कितनी देर तक wait कर सकता है? n processes और quantum q के साथ, आपका turn समाप्त होने के बाद आपको n घटा 1, गुणा q के भीतर फिर CPU मिल जाता है। इसका कारण है कि बाकी n घटा 1 processes में से हर एक अधिकतम 1 बार और अधिकतम q समय तक चलता है। अगर हर switch का खर्च s है, तो यह gap अधिकतम n घटा 1, गुणा q, जोड़ n गुणा s होता है। अब 4 processes देखिए। हर एक को 6 units चाहिए, quantum 3 और s बराबर 1 है।"
     },
     {
       "at": "response-bound-viz",
@@ -340,8 +344,8 @@
         "rq",
         "g"
       ],
-      "say": "Step 0. Chaar processes, har ek ko 6 chahiye, sab 0 par ready. Dispatcher P1 leta hai aur timer ko q = 3 par set karta hai.",
-      "speak": "Step 0. Chaar processes, har ek ko 6 chahiye, sab 0 par ready. Dispatcher पी वन leta hai aur timer ko quantum 3 par set karta hai."
+      "say": "4 processes हैं, हर एक को 6 units चाहिए और सभी 0 पर ready हैं। Dispatcher P1 को लेता है और timer को q = 3 पर set करता है।",
+      "speak": "4 processes हैं, हर एक को 6 units चाहिए और सभी 0 पर ready हैं। Dispatcher P 1 को लेता है और timer को quantum 3 पर set करता है।"
     },
     {
       "at": "response-bound-viz",
@@ -350,8 +354,8 @@
         "g",
         "rq"
       ],
-      "say": "P1 0 se 3 tak chalta hai, ek poora quantum, aur queue ke peeche chala jata hai.",
-      "speak": "पी वन 0 se 3 tak chalta hai, ek poora quantum, aur queue ke peeche chala jata hai."
+      "say": "P1, 0 से 3 तक चलता है, यानी पूरा quantum। फिर वह queue के अंत में चला जाता है।",
+      "speak": "P 1, 0 से 3 तक चलता है, यानी पूरा quantum। फिर वह queue के अंत में चला जाता है।"
     },
     {
       "at": "response-bound-viz",
@@ -359,7 +363,8 @@
       "spot": [
         "g"
       ],
-      "say": "Switch 3 se 4: process badalne ka kharcha s = 1 shudh overhead hai; wohi orange bar hai."
+      "say": "3 से 4 तक switch होता है। Process बदलने का खर्च s = 1 शुद्ध overhead है; यही नारंगी पट्टी दिखा रहा है।",
+      "speak": "3 से 4 तक switch होता है। Process बदलने का खर्च s बराबर 1 शुद्ध overhead है; यही नारंगी पट्टी दिखा रहा है।"
     },
     {
       "at": "response-bound-viz",
@@ -368,8 +373,8 @@
         "g",
         "rq"
       ],
-      "say": "P2 4 se 7 tak chalta hai, phir peeche.",
-      "speak": "पी टू 4 se 7 tak chalta hai, phir peeche."
+      "say": "P2, 4 से 7 तक चलता है और फिर queue के अंत में जाता है।",
+      "speak": "P 2, 4 से 7 तक चलता है और फिर queue के अंत में जाता है।"
     },
     {
       "at": "response-bound-viz",
@@ -377,7 +382,8 @@
       "spot": [
         "g"
       ],
-      "say": "Switch 7 se 8: ek aur unit overhead."
+      "say": "7 से 8 तक switch होता है। यह 1 और unit overhead है।",
+      "speak": "7 से 8 तक switch होता है। यह 1 और unit overhead है।"
     },
     {
       "at": "response-bound-viz",
@@ -386,8 +392,8 @@
         "g",
         "rq"
       ],
-      "say": "P3 8 se 11 tak chalta hai, phir peeche.",
-      "speak": "पी थ्री 8 se 11 tak chalta hai, phir peeche."
+      "say": "P3, 8 से 11 तक चलता है और फिर queue के अंत में जाता है।",
+      "speak": "P 3, 8 से 11 तक चलता है और फिर queue के अंत में जाता है।"
     },
     {
       "at": "response-bound-viz",
@@ -395,7 +401,8 @@
       "spot": [
         "g"
       ],
-      "say": "Switch 11 se 12: dobara overhead."
+      "say": "11 से 12 तक switch होता है। यह फिर से overhead है।",
+      "speak": "11 से 12 तक switch होता है। यह फिर से overhead है।"
     },
     {
       "at": "response-bound-viz",
@@ -404,8 +411,8 @@
         "g",
         "rq"
       ],
-      "say": "P4 12 se 15 tak chalta hai, phir peeche.",
-      "speak": "पी फोर 12 se 15 tak chalta hai, phir peeche."
+      "say": "P4, 12 से 15 तक चलता है और फिर queue के अंत में जाता है।",
+      "speak": "P 4, 12 से 15 तक चलता है और फिर queue के अंत में जाता है।"
     },
     {
       "at": "response-bound-viz",
@@ -413,8 +420,8 @@
       "spot": [
         "g"
       ],
-      "say": "Switch 15 se 16: P1 ke wapas aane se pehle aakhri switch.",
-      "speak": "Switch 15 se 16: पी वन ke wapas aane se pehle aakhri switch."
+      "say": "15 से 16 तक switch होता है। P1 के वापस आने से पहले यह अंतिम switch है।",
+      "speak": "15 से 16 तक switch होता है। P 1 के वापस आने से पहले यह अंतिम switch है।"
     },
     {
       "at": "response-bound-viz",
@@ -423,8 +430,8 @@
         "gap",
         "g"
       ],
-      "say": "P1 ko 16 par dobara dispatch kiya jata hai. Uska turn 3 par khatam hua tha, isliye gap bilkul 13 hai, aur ab poora gap dikh raha hai.",
-      "speak": "पी वन ko 16 par dobara dispatch kiya jata hai. Uska turn 3 par khatam hua tha, isliye gap bilkul 13 hai, aur ab poora gap dikh raha hai."
+      "say": "P1 को 16 पर दोबारा dispatch किया जाता है। उसका पिछला turn 3 पर समाप्त हुआ था, इसलिए gap ठीक 13 है। अब पूरा gap स्पष्ट दिख रहा है।",
+      "speak": "P 1 को 16 पर दोबारा dispatch किया जाता है। उसका पिछला turn 3 पर समाप्त हुआ था, इसलिए gap ठीक 13 है। अब पूरा gap स्पष्ट दिख रहा है।"
     },
     {
       "at": "response-bound-viz",
@@ -433,8 +440,8 @@
         "gap",
         "f1"
       ],
-      "say": "Gap mein kya fit hota hai gino: doosre 3 processes har ek ek quantum chalate hain, 3 guna 3 = 9, plus 4 switches s = 1 ke. Total: (n - 1)q + ns = 13. Agar s = 0 ho toh yeh textbook bound (n - 1)q hai.",
-      "speak": "Gap mein kya fit hota hai gino: doosre 3 processes har ek ek quantum chalate hain, 3 guna 3 = 9, plus 4 switches s = 1 ke. Total: n minus one q plus n s = 13. Agar s = 0 ho toh yeh textbook bound n minus one q hai."
+      "say": "इस gap में क्या-क्या आता है, गिनिए। बाकी 3 processes में से हर एक 1 quantum चलता है: 3 गुणा 3 = 9। साथ में s = 1 वाले 4 switches हैं। कुल gap (n - 1)q + ns = 13 है। अगर s = 0 हो, तो यही पाठ्यपुस्तक bound (n - 1)q बन जाता है।",
+      "speak": "इस gap में क्या-क्या आता है, गिनिए। बाकी 3 processes में से हर एक 1 quantum चलता है: 3 गुणा 3 बराबर 9। साथ में s बराबर 1 वाले 4 switches हैं। कुल gap n घटा 1, गुणा q, जोड़ n गुणा s बराबर 13 है। अगर s बराबर 0 हो, तो यही पाठ्यपुस्तक bound n घटा 1, गुणा q बन जाता है।"
     },
     {
       "at": "response-bound-viz",
@@ -443,8 +450,8 @@
         "f2",
         "f3"
       ],
-      "say": "Ek P1 turn ke start se agle turn ke start tak cycle hai n(q + s) = 4 guna 4 = 16. GATE 1998 turn ke khatam hone ke baad wala gap ginti hai, jisse (n - 1)q + ns <= t milta hai. Jab question options de toh dekho woh kis reading se aate hain.",
-      "speak": "Ek पी वन turn ke start se agle turn ke start tak cycle hai n times q plus s = 4 guna 4 = 16. GATE 1998 turn ke khatam hone ke baad wala gap ginti hai, jisse n minus one q plus n s at most t milta hai. Jab question options de toh dekho woh kis reading se aate hain."
+      "say": "P1 के एक turn की शुरुआत से अगले turn की शुरुआत तक cycle n(q + s) = 4 गुणा 4 = 16 है। GATE 1998 turn समाप्त होने के बाद का gap गिनता है, जिससे (n - 1)q + ns <= t मिलता है। जब प्रश्न विकल्प दे, तो देखिए कि वे किस व्याख्या पर आधारित हैं।",
+      "speak": "P 1 के एक turn की शुरुआत से अगले turn की शुरुआत तक cycle n गुणा, q जोड़ s बराबर 4 गुणा 4 बराबर 16 है। GATE 1998 turn समाप्त होने के बाद का gap गिनता है, जिससे n घटा 1, गुणा q, जोड़ n गुणा s, t से कम या उसके बराबर मिलता है। जब प्रश्न विकल्प दे, तो देखिए कि वे किस व्याख्या पर आधारित हैं।"
     },
     {
       "at": "response-bound-viz",
@@ -452,13 +459,13 @@
       "spot": [
         "g"
       ],
-      "say": "Sab kuch 31 par khatam hota hai: 24 units useful kaam aur 7 switching mein, isliye utilisation 77.4 percent hai. Seekh: agle turn ki wait (n - 1)q + ns se bounded hai, aur us bound ko q ke liye solve karna hi GATE 1998 poochhta hai.",
-      "speak": "Sab kuch 31 par khatam hota hai: 24 units useful kaam aur 7 switching mein, isliye utilisation 77.4 percent hai. Seekh: agle turn ki wait n minus one q plus n s se bounded hai, aur us bound ko q ke liye solve karna hi GATE 1998 poochhta hai."
+      "say": "सब कुछ 31 पर समाप्त होता है: 24 units उपयोगी काम और 7 units switching में जाते हैं, इसलिए utilisation 77.4 प्रतिशत है। मुख्य बात: अगले turn तक की wait, (n - 1)q + ns से bounded है। GATE 1998 इसी bound को q के लिए हल करने को कहता है।",
+      "speak": "सब कुछ 31 पर समाप्त होता है: 24 units उपयोगी काम और 7 units switching में जाते हैं, इसलिए utilisation 77 दशमलव 4 प्रतिशत है। मुख्य बात: अगले turn तक की wait, n घटा 1, गुणा q, जोड़ n गुणा s से bounded है। GATE 1998 इसी bound को q के लिए हल करने को कहता है।"
     },
     {
       "at": "choosing-the-quantum",
-      "say": "Quantum round robin ka ek hi knob hai, aur uski range ke dono chhor bure hain. Bahut bada ho toh round robin FCFS ban jata hai; bahut chhota ho toh CPU switches mein doob jata hai. Jab har quantum poora use ho toh useful fraction q/(q + s) hai. 4 units ke teen jobs dekho, switch cost 1 ke saath, pehle q = 2, phir q = 4.",
-      "speak": "Quantum round robin ka ek hi knob hai, aur uski range ke dono chhor bure hain. Bahut bada ho toh round robin FCFS ban jata hai; bahut chhota ho toh CPU switches mein doob jata hai. Jab har quantum poora use ho toh useful fraction q over q plus s hai. 4 units ke teen jobs dekho, switch cost 1 ke saath, pehle quantum 2, phir quantum 4."
+      "say": "Quantum round robin का एकमात्र नियंत्रण है, और इसके दोनों चरम मान हानिकारक हैं। बहुत बड़ा quantum round robin को FCFS बना देता है; बहुत छोटा quantum CPU को switches में उलझा देता है। जब हर quantum पूरा इस्तेमाल हो, तो उपयोगी समय का अंश q/(q + s) होता है। 4 units वाले 3 jobs देखिए, जिनमें switch cost 1 है। पहले q = 2 और फिर q = 4 लेंगे।",
+      "speak": "Quantum round robin का एकमात्र नियंत्रण है, और इसके दोनों चरम मान हानिकारक हैं। बहुत बड़ा quantum round robin को FCFS बना देता है; बहुत छोटा quantum CPU को switches में उलझा देता है। जब हर quantum पूरा इस्तेमाल हो, तो उपयोगी समय का अंश q बटा, q जोड़ s होता है। 4 units वाले 3 jobs देखिए, जिनमें switch cost 1 है। पहले quantum 2 और फिर quantum 4 लेंगे।"
     },
     {
       "at": "overhead-viz",
@@ -466,8 +473,8 @@
       "spot": [
         "g2"
       ],
-      "say": "q = 2: A 0 se 2 tak chalta hai. Har job ko do slices chahiye, isliye CPU aksar process badalta hai.",
-      "speak": "quantum 2: A 0 se 2 tak chalta hai. Har job ko do slices chahiye, isliye CPU aksar process badalta hai."
+      "say": "q = 2 पर A, 0 से 2 तक चलता है। हर job को 2 slices चाहिए, इसलिए CPU को बार-बार process बदलना पड़ता है।",
+      "speak": "quantum 2 पर A, 0 से 2 तक चलता है। हर job को 2 slices चाहिए, इसलिए CPU को बार-बार process बदलना पड़ता है।"
     },
     {
       "at": "overhead-viz",
@@ -475,7 +482,8 @@
       "spot": [
         "g2"
       ],
-      "say": "Switch 2 se 3: ek unit shudh overhead, orange."
+      "say": "2 से 3 तक switch होता है। यह 1 unit शुद्ध overhead है, जिसे नारंगी रंग में दिखाया गया है।",
+      "speak": "2 से 3 तक switch होता है। यह 1 unit शुद्ध overhead है, जिसे नारंगी रंग में दिखाया गया है।"
     },
     {
       "at": "overhead-viz",
@@ -483,7 +491,8 @@
       "spot": [
         "g2"
       ],
-      "say": "B 3 se 5 tak chalta hai."
+      "say": "B, 3 से 5 तक चलता है।",
+      "speak": "B, 3 से 5 तक चलता है।"
     },
     {
       "at": "overhead-viz",
@@ -491,7 +500,8 @@
       "spot": [
         "g2"
       ],
-      "say": "Switch 5 se 6: overhead."
+      "say": "5 से 6 तक switch होता है। यह समय overhead है।",
+      "speak": "5 से 6 तक switch होता है। यह समय overhead है।"
     },
     {
       "at": "overhead-viz",
@@ -499,7 +509,8 @@
       "spot": [
         "g2"
       ],
-      "say": "C 6 se 8 tak chalta hai."
+      "say": "C, 6 से 8 तक चलता है।",
+      "speak": "C, 6 से 8 तक चलता है।"
     },
     {
       "at": "overhead-viz",
@@ -507,7 +518,8 @@
       "spot": [
         "g2"
       ],
-      "say": "Switch 8 se 9: overhead."
+      "say": "8 से 9 तक switch होता है। यह समय overhead है।",
+      "speak": "8 से 9 तक switch होता है। यह समय overhead है।"
     },
     {
       "at": "overhead-viz",
@@ -515,7 +527,8 @@
       "spot": [
         "g2"
       ],
-      "say": "A dobara, 9 se 11."
+      "say": "A दोबारा 9 से 11 तक चलता है।",
+      "speak": "A दोबारा 9 से 11 तक चलता है।"
     },
     {
       "at": "overhead-viz",
@@ -523,7 +536,8 @@
       "spot": [
         "g2"
       ],
-      "say": "Switch 11 se 12: overhead."
+      "say": "11 से 12 तक switch होता है। यह समय overhead है।",
+      "speak": "11 से 12 तक switch होता है। यह समय overhead है।"
     },
     {
       "at": "overhead-viz",
@@ -531,7 +545,8 @@
       "spot": [
         "g2"
       ],
-      "say": "B 12 se 14 tak chalta hai."
+      "say": "B, 12 से 14 तक चलता है।",
+      "speak": "B, 12 से 14 तक चलता है।"
     },
     {
       "at": "overhead-viz",
@@ -539,7 +554,8 @@
       "spot": [
         "g2"
       ],
-      "say": "Switch 14 se 15: overhead."
+      "say": "14 से 15 तक switch होता है। यह समय overhead है।",
+      "speak": "14 से 15 तक switch होता है। यह समय overhead है।"
     },
     {
       "at": "overhead-viz",
@@ -547,7 +563,8 @@
       "spot": [
         "g2"
       ],
-      "say": "C 15 se 17 tak chalta hai."
+      "say": "C, 15 से 17 तक चलता है।",
+      "speak": "C, 15 से 17 तक चलता है।"
     },
     {
       "at": "overhead-viz",
@@ -556,8 +573,8 @@
         "g2",
         "g4"
       ],
-      "say": "q = 2 poora: 12 units kaam, 5 switching, sab 17 par khatam, utilisation sirf 70.6 percent. Ab q = 4: har job ek slice mein khatam, sirf 2 switches, 14 par khatam, utilisation 85.7 percent.",
-      "speak": "quantum 2 poora: 12 units kaam, 5 switching, sab 17 par khatam, utilisation sirf 70.6 percent. Ab quantum 4: har job ek slice mein khatam, sirf 2 switches, 14 par khatam, utilisation 85.7 percent."
+      "say": "q = 2 का पूरा chart देखिए: 12 units काम, 5 units switching, सभी jobs 17 पर समाप्त और utilisation केवल 70.6 प्रतिशत। अब q = 4 है। हर job 1 slice में समाप्त होता है, केवल 2 switches होते हैं, सब 14 पर समाप्त होते हैं और utilisation 85.7 प्रतिशत है।",
+      "speak": "quantum 2 का पूरा chart देखिए: 12 units काम, 5 units switching, सभी jobs 17 पर समाप्त और utilisation केवल 70 दशमलव 6 प्रतिशत। अब quantum 4 है। हर job 1 slice में समाप्त होता है, केवल 2 switches होते हैं, सब 14 पर समाप्त होते हैं और utilisation 85 दशमलव 7 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -565,8 +582,8 @@
       "spot": [
         "ch"
       ],
-      "say": "Long run mein poore quanta ke saath, har q units kaam ke baad s = 1 ka ek switch aata hai. Useful share q/(q + s). q = 1 ke liye: 50 percent.",
-      "speak": "Long run mein poore quanta ke saath, har q units kaam ke baad s = 1 ka ek switch aata hai. Useful share q over q plus s. quantum 1 ke liye: 50 percent."
+      "say": "दीर्घकाल में, जब quanta पूरे चलें, तो हर q units काम के बाद s = 1 का 1 switch आता है। उपयोगी समय का अंश q/(q + s) है। q = 1 के लिए यह 50 प्रतिशत है।",
+      "speak": "दीर्घकाल में, जब quanta पूरे चलें, तो हर q units काम के बाद s बराबर 1 का 1 switch आता है। उपयोगी समय का अंश q बटा, q जोड़ s है। quantum 1 के लिए यह 50 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -574,8 +591,8 @@
       "spot": [
         "ch"
       ],
-      "say": "q = 2 ke liye: 66.7 percent.",
-      "speak": "quantum 2 ke liye: 66.7 percent."
+      "say": "q = 2 के लिए उपयोगी अंश 66.7 प्रतिशत है।",
+      "speak": "quantum 2 के लिए उपयोगी अंश 66 दशमलव 7 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -583,8 +600,8 @@
       "spot": [
         "ch"
       ],
-      "say": "q = 4 ke liye: 80 percent.",
-      "speak": "quantum 4 ke liye: 80 percent."
+      "say": "q = 4 के लिए उपयोगी अंश 80 प्रतिशत है।",
+      "speak": "quantum 4 के लिए उपयोगी अंश 80 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -592,8 +609,8 @@
       "spot": [
         "ch"
       ],
-      "say": "q = 8 ke liye: 88.9 percent.",
-      "speak": "quantum 8 ke liye: 88.9 percent."
+      "say": "q = 8 के लिए उपयोगी अंश 88.9 प्रतिशत है।",
+      "speak": "quantum 8 के लिए उपयोगी अंश 88 दशमलव 9 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -601,8 +618,8 @@
       "spot": [
         "ch"
       ],
-      "say": "q = 16 ke liye: 94.1 percent.",
-      "speak": "quantum 16 ke liye: 94.1 percent."
+      "say": "q = 16 के लिए उपयोगी अंश 94.1 प्रतिशत है।",
+      "speak": "quantum 16 के लिए उपयोगी अंश 94 दशमलव 1 प्रतिशत है।"
     },
     {
       "at": "overhead-viz",
@@ -611,13 +628,13 @@
         "ch",
         "know"
       ],
-      "say": "q ko do baar badhane se waste lagbhag aadha ho jata hai, magar har extra unit q doosron ke agle turn ko (n - 1)q tak delay karta hai. Seekh: q ko switch time s ke muqable mein bada rakho lekin response target ke muqable mein chhota; kabhi jitna ho sake utna bada nahi.",
-      "speak": "q ko do baar badhane se waste lagbhag aadha ho jata hai, magar har extra unit q doosron ke agle turn ko n minus one q tak delay karta hai. Seekh: q ko switch time s ke muqable mein bada rakho lekin response target ke muqable mein chhota; kabhi jitna ho sake utna bada nahi."
+      "say": "q को 2 गुना करने से बर्बादी लगभग आधी हो जाती है। लेकिन q का हर अतिरिक्त unit दूसरों की प्रतीक्षा बढ़ाता है; अगले turn की सीमा (n - 1)q है। मुख्य बात: q को switch time s की तुलना में बड़ा, लेकिन response लक्ष्य की तुलना में छोटा रखिए। इसे जितना हो सके उतना बड़ा न करें।",
+      "speak": "q को 2 गुना करने से बर्बादी लगभग आधी हो जाती है। लेकिन q का हर अतिरिक्त unit दूसरों की प्रतीक्षा बढ़ाता है; अगले turn की सीमा n घटा 1, गुणा q है। मुख्य बात: q को switch time s की तुलना में बड़ा, लेकिन response लक्ष्य की तुलना में छोटा रखिए। इसे जितना हो सके उतना बड़ा न करें।"
     },
     {
       "at": "turnaround-time-against-the-quantum",
-      "say": "Kya bada quantum hamesha kam average turnaround deta hai? Nahi, aur GATE bilkul yahi test karta hai. Running example ko q = 1 se 8 tak sweep karte dekho.",
-      "speak": "Kya bada quantum hamesha kam average turnaround deta hai? Nahi, aur GATE bilkul yahi test karta hai. Running example ko quantum 1 se 8 tak sweep karte dekho."
+      "say": "क्या बड़ा quantum हमेशा औसत turnaround time घटाता है? नहीं, और GATE ठीक यही जाँचता है। पुराना उदाहरण में q = 1 से 8 तक बदलते हुए परिणाम देखिए।",
+      "speak": "क्या बड़ा quantum हमेशा औसत turnaround time घटाता है? नहीं, और GATE ठीक यही जाँचता है। पुराना उदाहरण में quantum 1 से 8 तक बदलते हुए परिणाम देखिए।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -626,8 +643,8 @@
         "g",
         "ch"
       ],
-      "say": "q = 1: average turnaround 11, 13 switches ke saath.",
-      "speak": "quantum 1: average turnaround 11, 13 switches ke saath."
+      "say": "q = 1 पर औसत turnaround time 11 है और 13 switches होते हैं।",
+      "speak": "quantum 1 पर औसत turnaround time 11 है और 13 switches होते हैं।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -636,8 +653,8 @@
         "g",
         "ch"
       ],
-      "say": "q = 2: average 11.5, q = 1 se kharab.",
-      "speak": "quantum 2: average 11.5, quantum 1 se kharab."
+      "say": "q = 2 पर औसत turnaround time 11.5 है, यानी q = 1 से बदतर।",
+      "speak": "quantum 2 पर औसत turnaround time 11 दशमलव 5 है, यानी quantum 1 से बदतर।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -646,8 +663,8 @@
         "g",
         "ch"
       ],
-      "say": "q = 3: 10.25, q = 2 se behtar.",
-      "speak": "quantum 3: 10.25, quantum 2 se behtar."
+      "say": "q = 3 पर यह 10.25 है, यानी q = 2 से बेहतर।",
+      "speak": "quantum 3 पर यह 10 दशमलव 2 5 है, यानी quantum 2 से बेहतर।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -656,8 +673,8 @@
         "g",
         "tb"
       ],
-      "say": "q = 4: 11.25, q = 3 se kharab.",
-      "speak": "quantum 4: 11.25, quantum 3 se kharab."
+      "say": "q = 4 पर यह 11.25 है, यानी q = 3 से बदतर।",
+      "speak": "quantum 4 पर यह 11 दशमलव 2 5 है, यानी quantum 3 से बदतर।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -666,8 +683,8 @@
         "g",
         "tb"
       ],
-      "say": "q = 5: 9.75, behtar; P1 aur P2 ab apni pehli slice mein khatam hote hain.",
-      "speak": "quantum 5: 9.75, behtar; पी वन aur पी टू ab apni pehli slice mein khatam hote hain."
+      "say": "q = 5 पर यह 9.75 है, यानी बेहतर। P1 और P2 अब अपनी पहली slice में ही समाप्त हो जाते हैं।",
+      "speak": "quantum 5 पर यह 9 दशमलव 7 5 है, यानी बेहतर। P 1 और P 2 अब अपनी पहली slice में ही समाप्त हो जाते हैं।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -676,8 +693,8 @@
         "g",
         "ch"
       ],
-      "say": "q = 6: 10, dobara kharab; P3 P4 se pehle 6 units ek hi baar mein chalata hai aur P4 ko peeche dhekel deta hai.",
-      "speak": "quantum 6: 10, dobara kharab; पी थ्री पी फोर se pehle 6 units ek hi baar mein chalata hai aur पी फोर ko peeche dhekel deta hai."
+      "say": "q = 6 पर यह 10 है, यानी फिर बदतर। P3, P4 से पहले 6 units लगातार चलता है और इस वजह से P4 पीछे धकेल जाता है।",
+      "speak": "quantum 6 पर यह 10 है, यानी फिर बदतर। P 3, P 4 से पहले 6 units लगातार चलता है और इस वजह से P 4 पीछे धकेल जाता है।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -686,8 +703,8 @@
         "g",
         "ch"
       ],
-      "say": "q = 7: 10.25, aur kharab.",
-      "speak": "quantum 7: 10.25, aur kharab."
+      "say": "q = 7 पर यह 10.25 है, यानी और बदतर।",
+      "speak": "quantum 7 पर यह 10 दशमलव 2 5 है, यानी और बदतर।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -696,8 +713,8 @@
         "g",
         "tb"
       ],
-      "say": "q = 8: 10; har burst ek quantum mein fit ho jata hai, isliye yeh bilkul FCFS chart hai.",
-      "speak": "quantum 8: 10; har burst ek quantum mein fit ho jata hai, isliye yeh bilkul FCFS chart hai."
+      "say": "q = 8 पर यह 10 है। हर burst 1 quantum में समा जाता है, इसलिए chart बिल्कुल FCFS जैसा बन जाता है।",
+      "speak": "quantum 8 पर यह 10 है। हर burst 1 quantum में समा जाता है, इसलिए chart बिल्कुल FCFS जैसा बन जाता है।"
     },
     {
       "at": "quantum-sweep-viz",
@@ -705,17 +722,18 @@
       "spot": [
         "ch"
       ],
-      "say": "Curve upar-neeche jata hai: 2, 1 se kharab hai, 4, 3 se kharab, 6 aur 7, 5 se kharab. Seekh: turnaround q mein monotonic nahi hai; jab zyada bursts ek quantum mein fit hote hain toh yeh behtar hota hai, jabki switch count q badhne ke saath sirf girta hai."
+      "say": "वक्र ऊपर-नीचे जाता है: q = 2, q = 1 से बदतर है; q = 4, q = 3 से बदतर; q = 6 और q = 7, q = 5 से बदतर हैं। मुख्य बात: turnaround time, q के साथ monotonic नहीं है। जब अधिक bursts 1 quantum में समा जाते हैं, तब यह सुधरता है। दूसरी ओर, q बढ़ने पर switch count केवल घटता है।",
+      "speak": "वक्र ऊपर-नीचे जाता है: quantum 2, quantum 1 से बदतर है; quantum 4, quantum 3 से बदतर; quantum 6 और quantum 7, quantum 5 से बदतर हैं। मुख्य बात: turnaround time, q के साथ monotonic नहीं है। जब अधिक bursts 1 quantum में समा जाते हैं, तब यह सुधरता है। दूसरी ओर, q बढ़ने पर switch count केवल घटता है।"
     },
     {
       "at": "completion-time-of-one-job-a-shortcut",
-      "say": "GATE 1993 aur 1996 sirf q = 1 ke neeche ek job ka completion time poochhte hain. Shortcut: sab 0 par maujood hon aur q = 1 ho, toh job p ka finish time hai: p se pehle wale jobs ke min(b_j, b_p) ka yog, plus b_p, plus p ke baad wale jobs ke min(b_j, b_p - 1) ka yog. Matlab: gino ki p ke aakhri unit se pehle doosron ko kitne units mile. Bade quantum ke saath units per round uneven hote hain, isliye turns dhyan se gino ya chart banao.",
-      "speak": "GATE 1993 aur 1996 sirf quantum 1 ke neeche ek job ka completion time poochhte hain. Shortcut: sab 0 par maujood hon aur quantum 1 ho, toh job p ka finish time hai: p se pehle wale jobs ke min(b_j, b_p) ka yog, plus b_p, plus p ke baad wale jobs ke min(b_j, b_p - 1) ka yog. Matlab: gino ki p ke aakhri unit se pehle doosron ko kitne units mile. Bade quantum ke saath units per round uneven hote hain, isliye turns dhyan se gino ya chart banao."
+      "say": "GATE 1993 और 1996 में q = 1 के लिए केवल 1 job का completion time पूछा गया है। संक्षिप्त विधि समझिए: सभी jobs 0 पर मौजूद हों और q = 1 हो, तो job p का finish time है: p से पहले वाले jobs के min(b_j, b_p) का योग, जोड़ b_p, जोड़ p के बाद वाले jobs के min(b_j, b_p - 1) का योग। अर्थात, p के अंतिम unit से पहले दूसरों को कितने units मिले, यह गिनिए। बड़े quantum में हर round के units असमान होते हैं, इसलिए turns ध्यान से गिनिए या chart बनाइए।",
+      "speak": "GATE 1993 और 1996 में quantum 1 के लिए केवल 1 job का completion time पूछा गया है। संक्षिप्त विधि समझिए: सभी jobs 0 पर मौजूद हों और quantum 1 हो, तो job p का finish time है: p से पहले वाले jobs के b j और b p में से छोटा का योग, जोड़ b p, जोड़ p के बाद वाले jobs के b j और b p घटा 1 में से छोटा का योग। अर्थात, p के अंतिम unit से पहले दूसरों को कितने units मिले, यह गिनिए। बड़े quantum में हर round के units असमान होते हैं, इसलिए turns ध्यान से गिनिए या chart बनाइए।"
     },
     {
       "at": "counting-context-switches",
-      "say": "Context switch tab hota hai jab CPU kisi doosre process par badalta hai: ek quantum expire hone ke baad, ya process ke khatam hone ya block hone ke baad. Agar wahi process dobara dispatch ho kyunki woh akela tha, toh koi switch nahi hota. Count hai: merged Gantt chart ke pieces minus ek. P, Q, R, S dekho bursts 4, 7, 3, 5 ke saath aur q = 3.",
-      "speak": "Context switch tab hota hai jab CPU kisi doosre process par badalta hai: ek quantum expire hone ke baad, ya process ke khatam hone ya block hone ke baad. Agar wahi process dobara dispatch ho kyunki woh akela tha, toh koi switch nahi hota. Count hai: merged Gantt chart ke pieces minus ek. P, Q, R, S dekho bursts 4, 7, 3, 5 ke saath aur quantum 3."
+      "say": "Context switch तब होता है जब CPU किसी दूसरे process पर बदलता है: quantum expire होने के बाद, या process के समाप्त होने या block होने के बाद। अगर अकेला होने के कारण वही process दोबारा dispatch हो, तो कोई switch नहीं होता। गिनने का नियम है: merged Gantt chart के pieces की संख्या घटा 1। अब P, Q, R, S को देखिए; उनके bursts 4, 7, 3, 5 हैं और q = 3 है।",
+      "speak": "Context switch तब होता है जब CPU किसी दूसरे process पर बदलता है: quantum expire होने के बाद, या process के समाप्त होने या block होने के बाद। अगर अकेला होने के कारण वही process दोबारा dispatch हो, तो कोई switch नहीं होता। गिनने का नियम है: merged Gantt chart के pieces की संख्या घटा 1। अब P, Q, R, S को देखिए; उनके bursts 4, 7, 3, 5 हैं और quantum 3 है।"
     },
     {
       "at": "cs-count-viz",
@@ -723,7 +741,8 @@
       "spot": [
         "g"
       ],
-      "say": "P 0 se 3 tak chalta hai. Bilkul pehla dispatch yahan count nahi hota; questions convention batati hain."
+      "say": "P, 0 से 3 तक चलता है। बिल्कुल पहला dispatch यहाँ गिना नहीं जाता; प्रश्न अपना परिपाटी बताते हैं।",
+      "speak": "P, 0 से 3 तक चलता है। बिल्कुल पहला dispatch यहाँ गिना नहीं जाता; प्रश्न अपना परिपाटी बताते हैं।"
     },
     {
       "at": "cs-count-viz",
@@ -732,7 +751,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 1: P se Q at 3, P ka quantum expire hua. Q 3 se 6 tak chalta hai."
+      "say": "Switch 1: 3 पर P से Q। P का quantum expire हुआ है। अब Q, 3 से 6 तक चलता है।",
+      "speak": "Switch 1: 3 पर P से Q। P का quantum expire हुआ है। अब Q, 3 से 6 तक चलता है।"
     },
     {
       "at": "cs-count-viz",
@@ -741,7 +761,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 2: Q se R at 6. R 6 se 9 tak chalta hai."
+      "say": "Switch 2: 6 पर Q से R। अब R, 6 से 9 तक चलता है।",
+      "speak": "Switch 2: 6 पर Q से R। अब R, 6 से 9 तक चलता है।"
     },
     {
       "at": "cs-count-viz",
@@ -750,7 +771,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 3: R se S at 9, kyunki R khatam ho gaya tha. S 9 se 12 tak chalta hai."
+      "say": "Switch 3: 9 पर R से S, क्योंकि R समाप्त हो गया था। अब S, 9 से 12 तक चलता है।",
+      "speak": "Switch 3: 9 पर R से S, क्योंकि R समाप्त हो गया था। अब S, 9 से 12 तक चलता है।"
     },
     {
       "at": "cs-count-viz",
@@ -759,7 +781,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 4: S se P at 12. P 12 se 13 tak chalta hai aur khatam ho jata hai."
+      "say": "Switch 4: 12 पर S से P। P, 12 से 13 तक चलकर समाप्त हो जाता है।",
+      "speak": "Switch 4: 12 पर S से P। P, 12 से 13 तक चलकर समाप्त हो जाता है।"
     },
     {
       "at": "cs-count-viz",
@@ -768,7 +791,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 5: P se Q at 13, kyunki P khatam ho gaya tha. Q 13 se 16 tak chalta hai."
+      "say": "Switch 5: 13 पर P से Q, क्योंकि P समाप्त हो गया था। अब Q, 13 से 16 तक चलता है।",
+      "speak": "Switch 5: 13 पर P से Q, क्योंकि P समाप्त हो गया था। अब Q, 13 से 16 तक चलता है।"
     },
     {
       "at": "cs-count-viz",
@@ -777,7 +801,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 6: Q se S at 16. S 16 se 18 tak chalta hai."
+      "say": "Switch 6: 16 पर Q से S। अब S, 16 से 18 तक चलता है।",
+      "speak": "Switch 6: 16 पर Q से S। अब S, 16 से 18 तक चलता है।"
     },
     {
       "at": "cs-count-viz",
@@ -786,7 +811,8 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 7: S se Q at 18, kyunki S khatam ho gaya tha. Q 18 se 19 tak chalta hai aur khatam."
+      "say": "Switch 7: 18 पर S से Q, क्योंकि S समाप्त हो गया था। Q, 18 से 19 तक चलकर समाप्त हो जाता है।",
+      "speak": "Switch 7: 18 पर S से Q, क्योंकि S समाप्त हो गया था। Q, 18 से 19 तक चलकर समाप्त हो जाता है।"
     },
     {
       "at": "cs-count-viz",
@@ -795,11 +821,13 @@
         "cnt",
         "tb"
       ],
-      "say": "Total: 7 switches, chart ke 8 pieces se ek kam. Seekh: merged-chart pieces minus ek gino, aur akela process ke aakhri turns pehle merge karo. GATE 2022 ise ulta karta hai: switch counts se turns ka order, phir bursts par inequalities."
+      "say": "कुल 7 switches हैं, यानी chart के 8 pieces से 1 कम। मुख्य बात: merged chart के pieces घटा 1 गिनिए और अकेले process के अंतिम turns को पहले merge कीजिए। GATE 2022 इसे उल्टा करता है: switch counts से turns का क्रम निकालिए और फिर bursts पर inequalities लगाइए।",
+      "speak": "कुल 7 switches हैं, यानी chart के 8 pieces से 1 कम। मुख्य बात: merged chart के pieces घटा 1 गिनिए और अकेले process के अंतिम turns को पहले merge कीजिए। GATE 2022 इसे उल्टा करता है: switch counts से turns का क्रम निकालिए और फिर bursts पर inequalities लगाइए।"
     },
     {
       "at": "round-robin-with-i-o",
-      "say": "Real processes CPU aur I/O ko badalte rehte hain. Koi naya rule nahi: jo process I/O shuru kare woh ready queue chhod deta hai aur apne quantum ka baaki hissa chhod deta hai; jab uska I/O khatam hota hai woh tail par dobara judta hai, bilkul naye arrival ki tarah. A, B, C ko unke I/O blocks ke saath dekho."
+      "say": "वास्तविक processes, CPU और I/O के बीच बारी-बारी से काम करते हैं। यहाँ कोई नया नियम नहीं है। जो process I/O शुरू करता है, वह ready queue छोड़ देता है और अपने quantum का बचा हिस्सा भी छोड़ देता है। I/O समाप्त होने पर वह queue के अंत में दोबारा जुड़ता है, बिल्कुल नए arrival की तरह। अब A, B, C को उनके I/O blocks के साथ देखिए।",
+      "speak": "वास्तविक processes, CPU और I O के बीच बारी-बारी से काम करते हैं। यहाँ कोई नया नियम नहीं है। जो process I O शुरू करता है, वह ready queue छोड़ देता है और अपने quantum का बचा हिस्सा भी छोड़ देता है। I O समाप्त होने पर वह queue के अंत में दोबारा जुड़ता है, बिल्कुल नए arrival की तरह। अब A, B, C को उनके I O blocks के साथ देखिए।"
     },
     {
       "at": "rr-io-viz",
@@ -809,7 +837,8 @@
         "rq",
         "ioA"
       ],
-      "say": "A 0 se 2 tak chalta hai. Uska CPU burst 2 par khatam hota hai: woh 8 tak I/O shuru karta hai aur ready queue chhod deta hai, quantum ka baaki hissa chhodkar."
+      "say": "A, 0 से 2 तक चलता है। 2 पर उसका CPU burst समाप्त होता है। वह 8 तक चलने वाला I/O शुरू करता है और ready queue छोड़ देता है; quantum का बचा हिस्सा भी छूट जाता है।",
+      "speak": "A, 0 से 2 तक चलता है। 2 पर उसका CPU burst समाप्त होता है। वह 8 तक चलने वाला I O शुरू करता है और ready queue छोड़ देता है; quantum का बचा हिस्सा भी छूट जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -818,7 +847,8 @@
         "cpu",
         "rq"
       ],
-      "say": "B 2 se 4 tak chalta hai; quantum khatam, B ke paas ab bhi CPU ka kaam hai, toh woh peeche chala jata hai."
+      "say": "B, 2 से 4 तक चलता है। Quantum समाप्त होता है, लेकिन B का CPU काम बाकी है, इसलिए वह queue के अंत में चला जाता है।",
+      "speak": "B, 2 से 4 तक चलता है। Quantum समाप्त होता है, लेकिन B का CPU काम बाकी है, इसलिए वह queue के अंत में चला जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -827,7 +857,8 @@
         "cpu",
         "rq"
       ],
-      "say": "C 4 se 6 tak chalta hai; wahi baat, queue mein peeche."
+      "say": "C, 4 से 6 तक चलता है। यही स्थिति है: quantum समाप्त, काम बाकी, इसलिए C queue के अंत में जाता है।",
+      "speak": "C, 4 से 6 तक चलता है। यही स्थिति है: quantum समाप्त, काम बाकी, इसलिए C queue के अंत में जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -837,7 +868,8 @@
         "rq",
         "ioA"
       ],
-      "say": "B 6 se 8 tak chalta hai. Isi beech A ka I/O 8 par khatam hua aur A dobara jud gaya; woh bilkul usi instant aaya jab quantum expire hua, isliye A B ke aage judta hai."
+      "say": "B, 6 से 8 तक चलता है। इसी बीच 8 पर A का I/O समाप्त होता है और A दोबारा queue में जुड़ता है। A ठीक उसी क्षण आया जब B का quantum expire हुआ, इसलिए A, B से पहले जुड़ता है।",
+      "speak": "B, 6 से 8 तक चलता है। इसी बीच 8 पर A का I O समाप्त होता है और A दोबारा queue में जुड़ता है। A ठीक उसी क्षण आया जब B का quantum expire हुआ, इसलिए A, B से पहले जुड़ता है।"
     },
     {
       "at": "rr-io-viz",
@@ -846,7 +878,8 @@
         "cpu",
         "ioC"
       ],
-      "say": "C 8 se 10 tak chalta hai; uska burst khatam, C 14 tak I/O shuru karta hai aur queue chhod deta hai."
+      "say": "C, 8 से 10 तक चलता है। उसका burst समाप्त होता है, इसलिए C, 14 तक चलने वाला I/O शुरू करता है और queue छोड़ देता है।",
+      "speak": "C, 8 से 10 तक चलता है। उसका burst समाप्त होता है, इसलिए C, 14 तक चलने वाला I O शुरू करता है और queue छोड़ देता है।"
     },
     {
       "at": "rr-io-viz",
@@ -854,7 +887,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "A 10 se 12 tak chalta hai aur complete ho jata hai; uska aakhri burst khatam."
+      "say": "A, 10 से 12 तक चलता है और पूरी तरह समाप्त हो जाता है, क्योंकि उसका अंतिम burst समाप्त हो गया।",
+      "speak": "A, 10 से 12 तक चलता है और पूरी तरह समाप्त हो जाता है, क्योंकि उसका अंतिम burst समाप्त हो गया।"
     },
     {
       "at": "rr-io-viz",
@@ -863,7 +897,8 @@
         "cpu",
         "ioB"
       ],
-      "say": "B 12 se 13 tak chalta hai; uska burst khatam, 15 tak I/O shuru, queue chhod deta hai."
+      "say": "B, 12 से 13 तक चलता है। उसका burst समाप्त होता है, इसलिए वह 15 तक चलने वाला I/O शुरू करता है और queue छोड़ देता है।",
+      "speak": "B, 12 से 13 तक चलता है। उसका burst समाप्त होता है, इसलिए वह 15 तक चलने वाला I O शुरू करता है और queue छोड़ देता है।"
     },
     {
       "at": "rr-io-viz",
@@ -872,7 +907,8 @@
         "cpu",
         "rq"
       ],
-      "say": "13 se 14: jo bache hain sab I/O kar rahe hain, isliye CPU idle rehta hai. Round robin yahan kuch nahi kar sakta; sirf zyada ready kaam madad karega."
+      "say": "13 से 14 तक जो processes बचे हैं, वे सभी I/O कर रहे हैं, इसलिए CPU idle रहता है। Round robin यहाँ कुछ नहीं कर सकता; केवल अधिक processes के ready होने से मदद मिलेगी।",
+      "speak": "13 से 14 तक जो processes बचे हैं, वे सभी I O कर रहे हैं, इसलिए CPU idle रहता है। Round robin यहाँ कुछ नहीं कर सकता; केवल अधिक processes के ready होने से मदद मिलेगी।"
     },
     {
       "at": "rr-io-viz",
@@ -881,7 +917,8 @@
         "cpu",
         "ioB"
       ],
-      "say": "C 14 se 16 tak chalta hai aur complete ho jata hai. Isi beech B ka I/O khatam hua aur B queue mein wapas jud gaya."
+      "say": "C, 14 से 16 तक चलता है और पूरी तरह समाप्त हो जाता है। इसी बीच B का I/O समाप्त होता है और B दोबारा queue में जुड़ जाता है।",
+      "speak": "C, 14 से 16 तक चलता है और पूरी तरह समाप्त हो जाता है। इसी बीच B का I O समाप्त होता है और B दोबारा queue में जुड़ जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -890,7 +927,8 @@
         "cpu",
         "rq"
       ],
-      "say": "B 16 se 18 tak chalta hai; quantum khatam, B ke paas ab bhi kaam hai aur woh akela queue mein peeche chala jata hai."
+      "say": "B, 16 से 18 तक चलता है। Quantum समाप्त होता है, B का काम अभी बाकी है और वह अकेले queue के अंत में चला जाता है।",
+      "speak": "B, 16 से 18 तक चलता है। Quantum समाप्त होता है, B का काम अभी बाकी है और वह अकेले queue के अंत में चला जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -898,7 +936,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 18 se 20 tak chalta hai; uske turns merge ho jate hain kyunki woh akela hai, koi switch nahi, aur woh 20 par complete ho jata hai."
+      "say": "B, 18 से 20 तक चलता है। वह अकेला है, इसलिए उसके turns merge हो जाते हैं और कोई switch नहीं होता। B, 20 पर पूरी तरह समाप्त हो जाता है।",
+      "speak": "B, 18 से 20 तक चलता है। वह अकेला है, इसलिए उसके turns merge हो जाते हैं और कोई switch नहीं होता। B, 20 पर पूरी तरह समाप्त हो जाता है।"
     },
     {
       "at": "rr-io-viz",
@@ -907,15 +946,18 @@
         "rq",
         "cpu"
       ],
-      "say": "Completions: A 12, B 20, C 16; CPU 20 mein se 19 units busy tha. Seekh: I/O mein jo process hai woh koi turn nahi leta, aur I/O se wapas aane wala process bilkul naye arrival jaisa hai: tail pehle, aur tie mein pehle."
+      "say": "Completion times हैं: A 12, B 20, C 16। CPU, 20 में से 19 units busy रहा। मुख्य बात: I/O में रहा process कोई turn नहीं लेता। I/O से लौटने वाला process नए arrival की तरह queue के अंत में जुड़ता है और एक ही क्षण की tie में preempted process से पहले आता है।",
+      "speak": "Completion times हैं: A 12, B 20, C 16। CPU, 20 में से 19 units busy रहा। मुख्य बात: I O में रहा process कोई turn नहीं लेता। I O से लौटने वाला process नए arrival की तरह queue के अंत में जुड़ता है और एक ही क्षण की tie में preempted process से पहले आता है।"
     },
     {
       "at": "round-robin-and-i-o-bound-processes-virtual-roun",
-      "say": "Ek unfairness baaki hai: I/O-bound process peeche judta hai, sab CPU-bound processes ke peeche, isliye use CPU ka bahut chhota hissa milta hai. Virtual round robin, jo GATE syllabus ke bahar hai, ise auxiliary queue se theek karta hai jo pehle serve hota hai; wapas aane wala process sirf apne bache hue quantum ke liye chalta hai. Example mein, process B ka hissa plain round robin ke 6.3 percent se badhkar virtual round robin ke 16.7 percent ho jata hai."
+      "say": "एक असमानता अभी बचती है। I/O-bound process queue के अंत में जुड़ता है, सभी CPU-bound processes के पीछे, इसलिए उसे CPU का बहुत छोटा हिस्सा मिलता है। Virtual round robin, जो GATE पाठ्यक्रम से बाहर है, इसे auxiliary queue से ठीक करता है जिसे पहले serve किया जाता है। लौटने वाला process केवल अपने बचे quantum तक चलता है। हल किए गए उदाहरण में process B का हिस्सा सामान्य round robin के 6.3 प्रतिशत से बढ़कर virtual round robin में 16.7 प्रतिशत हो जाता है।",
+      "speak": "एक असमानता अभी बचती है। I O-bound process queue के अंत में जुड़ता है, सभी CPU-bound processes के पीछे, इसलिए उसे CPU का बहुत छोटा हिस्सा मिलता है। Virtual round robin, जो GATE पाठ्यक्रम से बाहर है, इसे auxiliary queue से ठीक करता है जिसे पहले serve किया जाता है। लौटने वाला process केवल अपने बचे quantum तक चलता है। हल किए गए उदाहरण में process B का हिस्सा सामान्य round robin के 6 दशमलव 3 प्रतिशत से बढ़कर virtual round robin में 16 दशमलव 7 प्रतिशत हो जाता है।"
     },
     {
       "at": "round-robin-against-fcfs-sjf-and-srtf",
-      "say": "Aakhri mein, round robin doosri teen policies ke muqable, usi running example par. Chaar charts dekho."
+      "say": "अंत में, उसी पुराना उदाहरण पर round robin की तुलना अन्य 3 policies से करते हैं। 4 charts देखिए।",
+      "speak": "अंत में, उसी पुराना उदाहरण पर round robin की तुलना अन्य 3 policies से करते हैं। 4 charts देखिए।"
     },
     {
       "at": "compare-viz",
@@ -924,7 +966,8 @@
         "g0",
         "tb"
       ],
-      "say": "FCFS: waiting 5.5, turnaround 10, response 5.5. Preemptive nahi, aur burst lengths ki zaroorat nahi."
+      "say": "FCFS: औसत waiting time 5.5, औसत turnaround time 10 और औसत response time 5.5 है। यह non-preemptive है और burst lengths की जरूरत नहीं होती।",
+      "speak": "FCFS: औसत waiting time 5 दशमलव 5, औसत turnaround time 10 और औसत response time 5 दशमलव 5 है। यह non-preemptive है और burst lengths की जरूरत नहीं होती।"
     },
     {
       "at": "compare-viz",
@@ -933,7 +976,8 @@
         "g1",
         "tb"
       ],
-      "say": "SJF: waiting 3.75, turnaround 8.25, response 3.75. Waiting ke liye best, magar burst lengths pehle se chahiye."
+      "say": "SJF: औसत waiting time 3.75, औसत turnaround time 8.25 और औसत response time 3.75 है। Waiting time के लिए यह optimal है, लेकिन burst lengths पहले से जाननी पड़ती हैं।",
+      "speak": "SJF: औसत waiting time 3 दशमलव 7 5, औसत turnaround time 8 दशमलव 2 5 और औसत response time 3 दशमलव 7 5 है। Waiting time के लिए यह optimal है, लेकिन burst lengths पहले से जाननी पड़ती हैं।"
     },
     {
       "at": "compare-viz",
@@ -942,7 +986,8 @@
         "g2",
         "tb"
       ],
-      "say": "SRTF: waiting 3.25, turnaround 7.75, response 2. Preemptive, phir bhi lengths chahiye."
+      "say": "SRTF: औसत waiting time 3.25, औसत turnaround time 7.75 और औसत response time 2 है। यह preemptive है, फिर भी burst lengths पहले से जाननी पड़ती हैं।",
+      "speak": "SRTF: औसत waiting time 3 दशमलव 2 5, औसत turnaround time 7 दशमलव 7 5 और औसत response time 2 है। यह preemptive है, फिर भी burst lengths पहले से जाननी पड़ती हैं।"
     },
     {
       "at": "compare-viz",
@@ -951,8 +996,8 @@
         "g3",
         "tb"
       ],
-      "say": "Round robin q = 2 ke saath: waiting 7, turnaround 11.5, response 1.75. Timer se preemptive, aur koi burst lengths nahi chahiye.",
-      "speak": "Round robin quantum 2 ke saath: waiting 7, turnaround 11.5, response 1.75. Timer se preemptive, aur koi burst lengths nahi chahiye."
+      "say": "q = 2 वाला round robin: औसत waiting time 7, औसत turnaround time 11.5 और औसत response time 1.75 है। यह timer के कारण preemptive है और burst lengths नहीं चाहिए।",
+      "speak": "quantum 2 वाला round robin: औसत waiting time 7, औसत turnaround time 11 दशमलव 5 और औसत response time 1 दशमलव 7 5 है। यह timer के कारण preemptive है और burst lengths नहीं चाहिए।"
     },
     {
       "at": "compare-viz",
@@ -961,7 +1006,8 @@
         "cw",
         "cr"
       ],
-      "say": "Comparison bars par: FCFS waiting 5.5, response 5.5."
+      "say": "अब तुलना पट्टियाँ देखिए। FCFS में औसत waiting time 5.5 और औसत response time 5.5 है।",
+      "speak": "अब तुलना पट्टियाँ देखिए। FCFS में औसत waiting time 5 दशमलव 5 और औसत response time 5 दशमलव 5 है।"
     },
     {
       "at": "compare-viz",
@@ -970,7 +1016,8 @@
         "cw",
         "cr"
       ],
-      "say": "SJF: waiting 3.75, response 3.75."
+      "say": "SJF में औसत waiting time 3.75 और औसत response time 3.75 है।",
+      "speak": "SJF में औसत waiting time 3 दशमलव 7 5 और औसत response time 3 दशमलव 7 5 है।"
     },
     {
       "at": "compare-viz",
@@ -979,7 +1026,8 @@
         "cw",
         "cr"
       ],
-      "say": "SRTF: waiting 3.25, response 2."
+      "say": "SRTF में औसत waiting time 3.25 और औसत response time 2 है।",
+      "speak": "SRTF में औसत waiting time 3 दशमलव 2 5 और औसत response time 2 है।"
     },
     {
       "at": "compare-viz",
@@ -988,7 +1036,8 @@
         "cw",
         "cr"
       ],
-      "say": "Round robin: waiting 7, response 1.75, chaaron mein se pehle se sabse accha response."
+      "say": "Round robin में औसत waiting time 7 और औसत response time 1.75 है। इसका response time चारों में सबसे अच्छा है।",
+      "speak": "Round robin में औसत waiting time 7 और औसत response time 1 दशमलव 7 5 है। इसका response time चारों में सबसे अच्छा है।"
     },
     {
       "at": "compare-viz",
@@ -996,11 +1045,13 @@
       "spot": [
         "tb"
       ],
-      "say": "Seekh: round robin ka average waiting sabse kharab hai lekin response sabse accha aur bounded hai, use koi burst lengths nahi chahiye, aur koi bhi starve nahi hota. Isi liye time-sharing systems iska use karte hain, aur GATE time sharing ko round robin ke saath jodta hai."
+      "say": "मुख्य बात: round robin का औसत waiting time सबसे खराब है, लेकिन response time सबसे अच्छा और bounded है। इसे burst lengths नहीं चाहिए और कोई process starve नहीं होता। इसीलिए time-sharing systems इसका उपयोग करते हैं और GATE, time sharing को round robin से जोड़ता है।",
+      "speak": "मुख्य बात: round robin का औसत waiting time सबसे खराब है, लेकिन response time सबसे अच्छा और bounded है। इसे burst lengths नहीं चाहिए और कोई process starve नहीं होता। इसीलिए time-sharing systems इसका उपयोग करते हैं और GATE, time sharing को round robin से जोड़ता है।"
     },
     {
       "at": "gate-questions-on-this-lesson",
-      "say": "Neeche nau GATE questions hain, har ek ka apna animated walkthrough hai. Har walkthrough dekho, phir question khud try karne ke liye ruko. Main animations samjhata hoon; questions main tumhe nahi padhunga."
+      "say": "नीचे 9 GATE प्रश्न हैं और हर एक का animation सहित चरण-दर-चरण समाधान है। हर चरण-दर-चरण समाधान देखिए और फिर प्रश्न स्वयं हल करने के लिए रुकिए। मैं animations समझाऊँगा; प्रश्न आपको पढ़कर नहीं सुनाऊँगा।",
+      "speak": "नीचे 9 GATE प्रश्न हैं और हर एक का animation सहित चरण-दर-चरण समाधान है। हर चरण-दर-चरण समाधान देखिए और फिर प्रश्न स्वयं हल करने के लिए रुकिए। मैं animations समझाऊँगा; प्रश्न आपको पढ़कर नहीं सुनाऊँगा।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1009,8 +1060,8 @@
         "cpu",
         "rq"
       ],
-      "say": "GATE 1993 walkthrough. t = 0 se 1: p 1 unit chalata hai; quantum expire hota hai 3 bache ke saath, toh p tail par chala jata hai. Queue: q, r, s, t, p.",
-      "speak": "GATE 1993 walkthrough. समय 0 se 1: p 1 unit chalata hai; quantum expire hota hai 3 bache ke saath, toh p tail par chala jata hai. Queue: q, r, s, t, p."
+      "say": "GATE 1993 का चरण-दर-चरण समाधान। t = 0 से 1 तक p, 1 unit चलता है। Quantum expire होने पर उसका 3 units काम बचता है, इसलिए p queue के अंत में जाता है। अब queue है q, r, s, t, p।",
+      "speak": "GATE 1993 का चरण-दर-चरण समाधान। समय 0 से 1 तक p, 1 unit चलता है। Quantum expire होने पर उसका 3 units काम बचता है, इसलिए p queue के अंत में जाता है। अब queue है q, r, s, t, p।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1019,8 +1070,8 @@
         "rq",
         "g"
       ],
-      "say": "t = 1 se 2: q 1 unit chalata hai aur khatam. Queue: r, s, t, p.",
-      "speak": "समय 1 se 2: q 1 unit chalata hai aur khatam. Queue: r, s, t, p."
+      "say": "t = 1 से 2 तक q, 1 unit चलता है और समाप्त हो जाता है। अब queue है r, s, t, p।",
+      "speak": "समय 1 से 2 तक q, 1 unit चलता है और समाप्त हो जाता है। अब queue है r, s, t, p।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1029,8 +1080,8 @@
         "rq",
         "g"
       ],
-      "say": "t = 2 se 3: r 1 unit chalata hai, 7 bache, tail par. Queue: s, t, p, r.",
-      "speak": "समय 2 se 3: r 1 unit chalata hai, 7 bache, tail par. Queue: s, t, p, r."
+      "say": "t = 2 से 3 तक r, 1 unit चलता है। उसका 7 units काम बचता है और वह queue के अंत में जाता है। अब queue है s, t, p, r।",
+      "speak": "समय 2 से 3 तक r, 1 unit चलता है। उसका 7 units काम बचता है और वह queue के अंत में जाता है। अब queue है s, t, p, r।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1038,8 +1089,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 3 se 4: s 1 unit chalata hai aur khatam. Queue: t, p, r.",
-      "speak": "समय 3 se 4: s 1 unit chalata hai aur khatam. Queue: t, p, r."
+      "say": "t = 3 से 4 तक s, 1 unit चलता है और समाप्त हो जाता है। अब queue है t, p, r।",
+      "speak": "समय 3 से 4 तक s, 1 unit चलता है और समाप्त हो जाता है। अब queue है t, p, r।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1047,8 +1098,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 4 se 5: t 1 unit chalata hai, 1 bacha, tail par. Queue: p, r, t.",
-      "speak": "समय 4 se 5: t 1 unit chalata hai, 1 bacha, tail par. Queue: p, r, t."
+      "say": "t = 4 से 5 तक t, 1 unit चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue है p, r, t।",
+      "speak": "समय 4 से 5 तक t, 1 unit चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue है p, r, t।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1057,8 +1108,8 @@
         "rq",
         "tb"
       ],
-      "say": "t = 5 se 6: p ka doosra unit; 2 bache, tail par. Queue: r, t, p.",
-      "speak": "समय 5 se 6: p ka doosra unit; 2 bache, tail par. Queue: r, t, p."
+      "say": "t = 5 से 6 तक p का दूसरा unit चलता है। उसका 2 units काम बचता है और वह queue के अंत में जाता है। अब queue है r, t, p।",
+      "speak": "समय 5 से 6 तक p का दूसरा unit चलता है। उसका 2 units काम बचता है और वह queue के अंत में जाता है। अब queue है r, t, p।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1066,8 +1117,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 6 se 7: r chalata hai, 6 bache, tail par. Queue: t, p, r.",
-      "speak": "समय 6 se 7: r chalata hai, 6 bache, tail par. Queue: t, p, r."
+      "say": "t = 6 से 7 तक r चलता है। उसका 6 units काम बचता है और वह queue के अंत में जाता है। अब queue है t, p, r।",
+      "speak": "समय 6 से 7 तक r चलता है। उसका 6 units काम बचता है और वह queue के अंत में जाता है। अब queue है t, p, r।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1075,8 +1126,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 7 se 8: t apna burst 8 par khatam karta hai. Queue: p, r.",
-      "speak": "समय 7 se 8: t apna burst 8 par khatam karta hai. Queue: p, r."
+      "say": "t = 7 से 8 तक t चलता है और 8 पर अपना burst समाप्त करता है। अब queue है p, r।",
+      "speak": "समय 7 से 8 तक t चलता है और 8 पर अपना burst समाप्त करता है। अब queue है p, r।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1085,8 +1136,8 @@
         "rq",
         "tb"
       ],
-      "say": "t = 8 se 9: p ka teesra unit; 1 bacha, tail par. Queue: r, p.",
-      "speak": "समय 8 se 9: p ka teesra unit; 1 bacha, tail par. Queue: r, p."
+      "say": "t = 8 से 9 तक p का तीसरा unit चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue है r, p।",
+      "speak": "समय 8 से 9 तक p का तीसरा unit चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue है r, p।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1094,8 +1145,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 9 se 10: r chalata hai, 5 bache, tail par. Queue: p, r.",
-      "speak": "समय 9 se 10: r chalata hai, 5 bache, tail par. Queue: p, r."
+      "say": "t = 9 से 10 तक r चलता है। उसका 5 units काम बचता है और वह queue के अंत में जाता है। अब queue है p, r।",
+      "speak": "समय 9 से 10 तक r चलता है। उसका 5 units काम बचता है और वह queue के अंत में जाता है। अब queue है p, r।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1104,8 +1155,8 @@
         "tb",
         "g"
       ],
-      "say": "t = 10 se 11: p ka chautha aur aakhri unit; p 11 par khatam. Queue: r.",
-      "speak": "समय 10 se 11: p ka chautha aur aakhri unit; p 11 par khatam. Queue: r."
+      "say": "t = 10 से 11 तक p का चौथा और अंतिम unit चलता है। p, 11 पर समाप्त हो जाता है। अब queue में केवल r है।",
+      "speak": "समय 10 से 11 तक p का चौथा और अंतिम unit चलता है। p, 11 पर समाप्त हो जाता है। अब queue में केवल r है।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1113,8 +1164,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 11 se 12: r ab akela hai; har unit expire hota hai aur woh apni hi queue mein judta hai. 4 bache.",
-      "speak": "समय 11 se 12: r ab akela hai; har unit expire hota hai aur woh apni hi queue mein judta hai. 4 bache."
+      "say": "t = 11 से 12 तक r अब अकेला है। हर unit पर quantum expire होता है और वह अपनी ही queue में दोबारा जुड़ता है। उसका 4 units काम बचता है।",
+      "speak": "समय 11 से 12 तक r अब अकेला है। हर unit पर quantum expire होता है और वह अपनी ही queue में दोबारा जुड़ता है। उसका 4 units काम बचता है।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1122,8 +1173,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 12 se 13: r chalata hai, 3 bache.",
-      "speak": "समय 12 se 13: r chalata hai, 3 bache."
+      "say": "t = 12 से 13 तक r चलता है और उसका 3 units काम बचता है।",
+      "speak": "समय 12 से 13 तक r चलता है और उसका 3 units काम बचता है।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1131,8 +1182,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 13 se 14: r chalata hai, 2 bache.",
-      "speak": "समय 13 se 14: r chalata hai, 2 bache."
+      "say": "t = 13 से 14 तक r चलता है और उसका 2 units काम बचता है।",
+      "speak": "समय 13 से 14 तक r चलता है और उसका 2 units काम बचता है।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1140,8 +1191,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 14 se 15: r chalata hai, 1 bacha.",
-      "speak": "समय 14 se 15: r chalata hai, 1 bacha."
+      "say": "t = 14 से 15 तक r चलता है और उसका 1 unit काम बचता है।",
+      "speak": "समय 14 से 15 तक r चलता है और उसका 1 unit काम बचता है।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1149,8 +1200,8 @@
       "spot": [
         "g"
       ],
-      "say": "t = 15 se 16: r 16 par khatam. Sab khatam.",
-      "speak": "समय 15 se 16: r 16 par khatam. Sab khatam."
+      "say": "t = 15 से 16 तक r चलता है और 16 पर समाप्त हो जाता है। अब सभी processes समाप्त हैं।",
+      "speak": "समय 15 से 16 तक r चलता है और 16 पर समाप्त हो जाता है। अब सभी processes समाप्त हैं।"
     },
     {
       "at": "pyq-1993-viz",
@@ -1159,11 +1210,13 @@
         "tb",
         "know"
       ],
-      "say": "p 11 par depart karta hai, option C. Quantum-1 shortcut se check: 4 plus min(1,3) plus min(8,3) plus min(1,3) plus min(2,3) = 11."
+      "say": "p, 11 पर system छोड़ता है, इसलिए विकल्प C सही है। Quantum 1 वाली संक्षिप्त विधि से दोबारा जाँचिए: 4 जोड़ min(1,3) जोड़ min(8,3) जोड़ min(1,3) जोड़ min(2,3) = 11।",
+      "speak": "p, 11 पर system छोड़ता है, इसलिए विकल्प C सही है। Quantum 1 वाली संक्षिप्त विधि से दोबारा जाँचिए: 4 जोड़ 1 और 3 में से छोटा जोड़ 8 और 3 में से छोटा जोड़ 1 और 3 में से छोटा जोड़ 2 और 3 में से छोटा बराबर 11।"
     },
     {
       "at": "pyq-cse-1993-ii-a-7-10",
-      "say": "Yahan ruko aur 1993 ka question khud try karo. Chart banao ya shortcut use karo; dekho kaun sa option tumhare jawab se match karta hai."
+      "say": "यहाँ रुकिए और 1993 का प्रश्न स्वयं हल कीजिए। Chart बनाइए या संक्षिप्त विधि अपनाइए; फिर देखिए कि कौन-सा विकल्प आपके उत्तर से मेल खाता है।",
+      "speak": "यहाँ रुकिए और 1993 का प्रश्न स्वयं हल कीजिए। Chart बनाइए या संक्षिप्त विधि अपनाइए; फिर देखिए कि कौन-सा विकल्प आपके उत्तर से मेल खाता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1172,8 +1225,8 @@
         "cpu",
         "rq"
       ],
-      "say": "GATE 1996 walkthrough, chaar jobs A, B, C, D bursts 4, 1, 8, 1 ke saath. t = 0 se 1: A 1 unit chalata hai, 3 bache, tail par. Queue: B, C, D, A.",
-      "speak": "GATE 1996 walkthrough, chaar jobs A, B, C, D bursts 4, 1, 8, 1 ke saath. समय 0 se 1: A 1 unit chalata hai, 3 bache, tail par. Queue: B, C, D, A."
+      "say": "GATE 1996 का चरण-दर-चरण समाधान। 4 jobs A, B, C, D हैं और उनके bursts 4, 1, 8, 1 हैं। t = 0 से 1 तक A, 1 unit चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue है B, C, D, A।",
+      "speak": "GATE 1996 का चरण-दर-चरण समाधान। 4 jobs A, B, C, D हैं और उनके bursts 4, 1, 8, 1 हैं। समय 0 से 1 तक A, 1 unit चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue है B, C, D, A।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1181,8 +1234,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 1 se 2: B chalata hai aur 2 par khatam. Queue: C, D, A.",
-      "speak": "समय 1 se 2: B chalata hai aur 2 par khatam. Queue: C, D, A."
+      "say": "t = 1 से 2 तक B चलता है और 2 पर समाप्त हो जाता है। अब queue है C, D, A।",
+      "speak": "समय 1 से 2 तक B चलता है और 2 पर समाप्त हो जाता है। अब queue है C, D, A।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1190,8 +1243,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 2 se 3: C chalata hai, 7 bache, tail par. Queue: D, A, C.",
-      "speak": "समय 2 se 3: C chalata hai, 7 bache, tail par. Queue: D, A, C."
+      "say": "t = 2 से 3 तक C चलता है। उसका 7 units काम बचता है और वह queue के अंत में जाता है। अब queue है D, A, C।",
+      "speak": "समय 2 से 3 तक C चलता है। उसका 7 units काम बचता है और वह queue के अंत में जाता है। अब queue है D, A, C।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1199,8 +1252,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 3 se 4: D chalata hai aur 4 par khatam. Queue: A, C.",
-      "speak": "समय 3 se 4: D chalata hai aur 4 par khatam. Queue: A, C."
+      "say": "t = 3 से 4 तक D चलता है और 4 पर समाप्त हो जाता है। अब queue है A, C।",
+      "speak": "समय 3 से 4 तक D चलता है और 4 पर समाप्त हो जाता है। अब queue है A, C।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1209,8 +1262,8 @@
         "rq",
         "tb"
       ],
-      "say": "t = 4 se 5: A ka doosra unit, 2 bache. Queue: C, A.",
-      "speak": "समय 4 se 5: A ka doosra unit, 2 bache. Queue: C, A."
+      "say": "t = 4 से 5 तक A का दूसरा unit चलता है और उसका 2 units काम बचता है। अब queue है C, A।",
+      "speak": "समय 4 से 5 तक A का दूसरा unit चलता है और उसका 2 units काम बचता है। अब queue है C, A।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1218,8 +1271,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 5 se 6: C chalata hai, 6 bache. Queue: A, C.",
-      "speak": "समय 5 se 6: C chalata hai, 6 bache. Queue: A, C."
+      "say": "t = 5 से 6 तक C चलता है और उसका 6 units काम बचता है। अब queue है A, C।",
+      "speak": "समय 5 से 6 तक C चलता है और उसका 6 units काम बचता है। अब queue है A, C।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1228,8 +1281,8 @@
         "rq",
         "tb"
       ],
-      "say": "t = 6 se 7: A ka teesra unit, 1 bacha. Queue: C, A.",
-      "speak": "समय 6 se 7: A ka teesra unit, 1 bacha. Queue: C, A."
+      "say": "t = 6 से 7 तक A का तीसरा unit चलता है और उसका 1 unit काम बचता है। अब queue है C, A।",
+      "speak": "समय 6 से 7 तक A का तीसरा unit चलता है और उसका 1 unit काम बचता है। अब queue है C, A।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1237,8 +1290,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 7 se 8: C chalata hai, 5 bache. Queue: A, C.",
-      "speak": "समय 7 se 8: C chalata hai, 5 bache. Queue: A, C."
+      "say": "t = 7 से 8 तक C चलता है और उसका 5 units काम बचता है। अब queue है A, C।",
+      "speak": "समय 7 से 8 तक C चलता है और उसका 5 units काम बचता है। अब queue है A, C।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1247,8 +1300,8 @@
         "tb",
         "g"
       ],
-      "say": "t = 8 se 9: A ka aakhri unit; A 9 par complete hota hai. Queue: C.",
-      "speak": "समय 8 se 9: A ka aakhri unit; A 9 par complete hota hai. Queue: C."
+      "say": "t = 8 से 9 तक A का अंतिम unit चलता है। A, 9 पर पूरी तरह समाप्त हो जाता है। अब queue में केवल C है।",
+      "speak": "समय 8 से 9 तक A का अंतिम unit चलता है। A, 9 पर पूरी तरह समाप्त हो जाता है। अब queue में केवल C है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1256,8 +1309,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 9 se 10: C akela, 1 unit chalata hai, 4 bache.",
-      "speak": "समय 9 se 10: C akela, 1 unit chalata hai, 4 bache."
+      "say": "t = 9 से 10 तक C अकेला 1 unit चलता है और उसका 4 units काम बचता है।",
+      "speak": "समय 9 से 10 तक C अकेला 1 unit चलता है और उसका 4 units काम बचता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1265,8 +1318,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 10 se 11: C chalata hai, 3 bache.",
-      "speak": "समय 10 se 11: C chalata hai, 3 bache."
+      "say": "t = 10 से 11 तक C चलता है और उसका 3 units काम बचता है।",
+      "speak": "समय 10 से 11 तक C चलता है और उसका 3 units काम बचता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1274,8 +1327,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 11 se 12: C chalata hai, 2 bache.",
-      "speak": "समय 11 se 12: C chalata hai, 2 bache."
+      "say": "t = 11 से 12 तक C चलता है और उसका 2 units काम बचता है।",
+      "speak": "समय 11 से 12 तक C चलता है और उसका 2 units काम बचता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1283,8 +1336,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 12 se 13: C chalata hai, 1 bacha.",
-      "speak": "समय 12 se 13: C chalata hai, 1 bacha."
+      "say": "t = 12 से 13 तक C चलता है और उसका 1 unit काम बचता है।",
+      "speak": "समय 12 से 13 तक C चलता है और उसका 1 unit काम बचता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1292,8 +1345,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 13 se 14: C 14 par khatam.",
-      "speak": "समय 13 se 14: C 14 par khatam."
+      "say": "t = 13 से 14 तक C चलता है और 14 पर समाप्त हो जाता है।",
+      "speak": "समय 13 से 14 तक C चलता है और 14 पर समाप्त हो जाता है।"
     },
     {
       "at": "pyq-1996-viz",
@@ -1302,15 +1355,18 @@
         "tb",
         "know"
       ],
-      "say": "A 9 par complete hota hai, option D. Shortcut: 4 plus min(1,3) plus min(8,3) plus min(1,3) = 9."
+      "say": "A, 9 पर पूरी तरह समाप्त होता है, इसलिए विकल्प D सही है। संक्षिप्त विधि से जाँचिए: 4 जोड़ min(1,3) जोड़ min(8,3) जोड़ min(1,3) = 9।",
+      "speak": "A, 9 पर पूरी तरह समाप्त होता है, इसलिए विकल्प D सही है। संक्षिप्त विधि से जाँचिए: 4 जोड़ 1 और 3 में से छोटा जोड़ 8 और 3 में से छोटा जोड़ 1 और 3 में से छोटा बराबर 9।"
     },
     {
       "at": "pyq-cse-1996-a-45",
-      "say": "Ruko aur 1996 ka question khud try karo. Wahi pattern, ek job kam; shortcut tumhe usi option par pahunchana chahiye."
+      "say": "रुकिए और 1996 का प्रश्न स्वयं हल कीजिए। तरीका वही है, बस 1 job कम है। संक्षिप्त विधि आपको उसी सही विकल्प तक पहुँचाना चाहिए।",
+      "speak": "रुकिए और 1996 का प्रश्न स्वयं हल कीजिए। तरीका वही है, बस 1 job कम है। संक्षिप्त विधि आपको उसी सही विकल्प तक पहुँचाना चाहिए।"
     },
     {
       "at": "pyq-cse-1997-a-21",
-      "say": "1997 ke question ka koi walkthrough nahi hai: yeh poochhta hai kaunsa discipline kaunse kaam ke saath jata hai. Ruko, time-sharing, batch, disk arm movement aur nested interrupts ko table se unki policies ke saath match karo, phir check karo."
+      "say": "1997 के प्रश्न का कोई चरण-दर-चरण समाधान नहीं है। यह पूछता है कि कौन-सा discipline किस job के साथ जाता है। रुकिए और time-sharing, batch, disk arm movement तथा nested interrupts को तालिका में उनकी policies से मिलान कीजिए। फिर उत्तर जाँचिए।",
+      "speak": "1997 के प्रश्न का कोई चरण-दर-चरण समाधान नहीं है। यह पूछता है कि कौन-सा discipline किस job के साथ जाता है। रुकिए और time-sharing, batch, disk arm movement तथा nested interrupts को तालिका में उनकी policies से मिलान कीजिए। फिर उत्तर जाँचिए।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1318,8 +1374,8 @@
       "spot": [
         "cd"
       ],
-      "say": "GATE 1998 walkthrough. Ek turn ke khatam hone ke baad, doosre n - 1 processes har ek zyada se zyada ek quantum chalate hain, aur n switches hote hain, isliye gap zyada se zyada (n - 1)q + ns hai.",
-      "speak": "GATE 1998 walkthrough. Ek turn ke khatam hone ke baad, doosre n - 1 processes har ek zyada se zyada ek quantum chalate hain, aur n switches hote hain, isliye gap zyada se zyada n minus one q plus n s hai."
+      "say": "GATE 1998 का चरण-दर-चरण समाधान। एक turn समाप्त होने के बाद, बाकी n - 1 processes में से हर एक अधिकतम 1 quantum चलता है और n switches होते हैं। इसलिए gap अधिकतम (n - 1)q + ns होता है।",
+      "speak": "GATE 1998 का चरण-दर-चरण समाधान। एक turn समाप्त होने के बाद, बाकी n घटा 1 processes में से हर एक अधिकतम 1 quantum चलता है और n switches होते हैं। इसलिए gap अधिकतम n घटा 1, गुणा q, जोड़ n गुणा s होता है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1327,7 +1383,8 @@
       "spot": [
         "cd"
       ],
-      "say": "Wada 'har t seconds mein kam se kam ek baar turn' ka matlab hai ki yeh gap t se zyada nahi ho sakta."
+      "say": "'हर t seconds में कम से कम 1 बार turn' मिलने के वादे का अर्थ है कि यह gap t से अधिक नहीं हो सकता।",
+      "speak": "'हर t सेकंड में कम से कम 1 बार turn' मिलने के वादे का अर्थ है कि यह gap t से अधिक नहीं हो सकता।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1335,8 +1392,8 @@
       "spot": [
         "cd"
       ],
-      "say": "Worst-case gap ko wade ke against set karna: (n - 1)q + ns <= t.",
-      "speak": "Worst-case gap ko wade ke against set karna: n minus one q plus n s at most t."
+      "say": "Worst-case gap को वादे की सीमा के साथ लिखिए: (n - 1)q + ns <= t।",
+      "speak": "Worst-case gap को वादे की सीमा के साथ लिखिए: n घटा 1, गुणा q, जोड़ n गुणा s, t से कम या उसके बराबर।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1344,8 +1401,8 @@
       "spot": [
         "cd"
       ],
-      "say": "q alag karna: (n - 1)q <= t - ns.",
-      "speak": "q alag karna: n minus one q at most t - ns."
+      "say": "q को अलग करने पर मिलता है: (n - 1)q <= t - ns।",
+      "speak": "q को अलग करने पर मिलता है: n घटा 1, गुणा q, t घटा n गुणा s से कम या उसके बराबर।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1354,8 +1411,8 @@
         "cd",
         "tb"
       ],
-      "say": "Isliye q <= (t - ns)/(n - 1), option A. Overhead minimum karne ka matlab hai sabse bada allowed q, isliye inequality ki direction matter karti hai: q at most hona chahiye, at least nahi.",
-      "speak": "Isliye q at most (t - ns)/(n - 1), option A. Overhead minimum karne ka matlab hai sabse bada allowed q, isliye inequality ki direction matter karti hai: q at most hona chahiye, at least nahi."
+      "say": "इसलिए q <= (t - ns)/(n - 1), यानी विकल्प A। Overhead कम करने के लिए सबसे बड़ा अनुमत q चाहिए, इसलिए inequality की दिशा महत्वपूर्ण है। q की एक अधिकतम सीमा है, न्यूनतम सीमा नहीं।",
+      "speak": "इसलिए q, t घटा n गुणा s बटा n घटा 1 से कम या उसके बराबर, यानी विकल्प A। Overhead कम करने के लिए सबसे बड़ा अनुमत q चाहिए, इसलिए inequality की दिशा महत्वपूर्ण है। q की एक अधिकतम सीमा है, न्यूनतम सीमा नहीं।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1363,8 +1420,8 @@
       "spot": [
         "tb"
       ],
-      "say": "t = 100 seconds aur s = 1 ke saath, n = 4 processes zyada se zyada q = (100 - 4) / 3 = 32 seconds allow karte hain.",
-      "speak": "समय 100 seconds aur s = 1 ke saath, n = 4 processes zyada se zyada q = (100 - 4) / 3 = 32 seconds allow karte hain."
+      "say": "t = 100 seconds और s = 1 हो, तो n = 4 processes के लिए अधिकतम q = (100 - 4) / 3 = 32 seconds है।",
+      "speak": "समय 100 सेकंड और s बराबर 1 हो, तो n बराबर 4 processes के लिए अधिकतम q बराबर 100 घटा 4 बटा 3 बराबर 32 सेकंड है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1372,7 +1429,8 @@
       "spot": [
         "tb"
       ],
-      "say": "n = 6: zyada se zyada q = (100 - 6) / 5 = 18.8 seconds. Zyada processes ka matlab chhota allowed quantum."
+      "say": "n = 6 हो, तो अधिकतम q = (100 - 6) / 5 = 18.8 seconds है। अधिक processes होने पर अनुमत quantum छोटा हो जाता है।",
+      "speak": "n बराबर 6 हो, तो अधिकतम q बराबर 100 घटा 6 बटा 5 बराबर 18 दशमलव 8 सेकंड है। अधिक processes होने पर अनुमत quantum छोटा हो जाता है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1380,7 +1438,8 @@
       "spot": [
         "tb"
       ],
-      "say": "n = 8: zyada se zyada q = (100 - 8) / 7 = 13.1429 seconds."
+      "say": "n = 8 हो, तो अधिकतम q = (100 - 8) / 7 = 13.1429 seconds है।",
+      "speak": "n बराबर 8 हो, तो अधिकतम q बराबर 100 घटा 8 बटा 7 बराबर 13 दशमलव 1 4 2 9 सेकंड है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1388,7 +1447,8 @@
       "spot": [
         "tb"
       ],
-      "say": "n = 10: zyada se zyada q = (100 - 10) / 9 = 10 seconds."
+      "say": "n = 10 हो, तो अधिकतम q = (100 - 10) / 9 = 10 seconds है।",
+      "speak": "n बराबर 10 हो, तो अधिकतम q बराबर 100 घटा 10 बटा 9 बराबर 10 सेकंड है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1396,7 +1456,8 @@
       "spot": [
         "tb"
       ],
-      "say": "n = 12: zyada se zyada q = (100 - 12) / 11 = 8 seconds. Wahi t zyada turns aur zyada switches mein baanta hai."
+      "say": "n = 12 हो, तो अधिकतम q = (100 - 12) / 11 = 8 seconds है। वही t अब अधिक turns और अधिक switches में बँटता है।",
+      "speak": "n बराबर 12 हो, तो अधिकतम q बराबर 100 घटा 12 बटा 11 बराबर 8 सेकंड है। वही t अब अधिक turns और अधिक switches में बँटता है।"
     },
     {
       "at": "pyq-1998-viz",
@@ -1404,13 +1465,13 @@
       "spot": [
         "know"
       ],
-      "say": "Jawab hai q <= (t - ns)/(n - 1), option A. Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide hai; inme se koi gap count (n - 1)q + ns se nahi aata.",
-      "speak": "Jawab hai q at most (t - ns)/(n - 1), option A. Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide hai; inme se koi gap count n minus one q plus n s se nahi aata."
+      "say": "उत्तर q <= (t - ns)/(n - 1), यानी विकल्प A है। विकल्प B और D में inequality उल्टी है, जबकि C में n + 1 से भाग दिया गया है। इनमें से कोई भी gap count (n - 1)q + ns से नहीं निकलता।",
+      "speak": "उत्तर q, t घटा n गुणा s बटा n घटा 1 से कम या उसके बराबर, यानी विकल्प A है। विकल्प B और D में inequality उल्टी है, जबकि C में n जोड़ 1 से भाग दिया गया है। इनमें से कोई भी gap count n घटा 1, गुणा q, जोड़ n गुणा s से नहीं निकलता।"
     },
     {
       "at": "pyq-cse-1998-a-52",
-      "say": "Ruko aur 1998 ka question khud try karo: (n - 1)q + ns <= t ko q ke liye solve karo, aur dekho options wade ki kis reading se match karti hain.",
-      "speak": "Ruko aur 1998 ka question khud try karo: n minus one q plus n s at most t ko q ke liye solve karo, aur dekho options wade ki kis reading se match karti hain."
+      "say": "रुकिए और 1998 का प्रश्न स्वयं हल कीजिए। (n - 1)q + ns <= t को q के लिए हल कीजिए और देखिए कि विकल्प, वादे की किस व्याख्या से मेल खाते हैं।",
+      "speak": "रुकिए और 1998 का प्रश्न स्वयं हल कीजिए। n घटा 1, गुणा q, जोड़ n गुणा s, t से कम या उसके बराबर को q के लिए हल कीजिए और देखिए कि विकल्प, वादे की किस व्याख्या से मेल खाते हैं।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1418,8 +1479,8 @@
       "spot": [
         "g2"
       ],
-      "say": "IT 2008 walkthrough. Upar ka chart, q = 2: P1 0 se 2 tak chalata hai; timer 3 bache ke saath fire hota hai aur P1 peeche chala jata hai.",
-      "speak": "IT 2008 walkthrough. Upar ka chart, quantum 2: पी वन 0 se 2 tak chalata hai; timer 3 bache ke saath fire hota hai aur पी वन peeche chala jata hai."
+      "say": "IT 2008 का चरण-दर-चरण समाधान। ऊपर के chart में q = 2 है। P1, 0 से 2 तक चलता है। Timer fire होता है, P1 का 3 units काम बचता है और वह queue के अंत में चला जाता है।",
+      "speak": "IT 2008 का चरण-दर-चरण समाधान। ऊपर के chart में quantum 2 है। P 1, 0 से 2 तक चलता है। Timer fire होता है, P 1 का 3 units काम बचता है और वह queue के अंत में चला जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1427,8 +1488,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P2 2 se 4 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche.",
-      "speak": "पी टू 2 se 4 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche."
+      "say": "P2, 2 से 4 तक चलता है। Timer fire होता है, उसका 1 unit काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 2, 2 से 4 तक चलता है। Timer fire होता है, उसका 1 unit काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1436,8 +1497,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P3 4 se 6 tak chalata hai; timer 6 bache ke saath fire hota hai, peeche.",
-      "speak": "पी थ्री 4 se 6 tak chalata hai; timer 6 bache ke saath fire hota hai, peeche."
+      "say": "P3, 4 से 6 तक चलता है। Timer fire होता है, उसका 6 units काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 3, 4 से 6 तक चलता है। Timer fire होता है, उसका 6 units काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1445,8 +1506,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P1 6 se 8 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche.",
-      "speak": "पी वन 6 se 8 tak chalata hai; timer 1 bache ke saath fire hota hai, peeche."
+      "say": "P1, 6 से 8 तक चलता है। Timer fire होता है, उसका 1 unit काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 1, 6 से 8 तक चलता है। Timer fire होता है, उसका 1 unit काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1454,8 +1515,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P4 8 se 10 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी फोर 8 se 10 tak chalata hai aur khatam ho jata hai."
+      "say": "P4, 8 से 10 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 4, 8 से 10 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1463,8 +1524,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P2 10 se 11 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी टू 10 se 11 tak chalata hai aur khatam ho jata hai."
+      "say": "P2, 10 से 11 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 2, 10 से 11 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1472,8 +1533,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P3 11 se 13 tak chalata hai; timer 4 bache ke saath fire hota hai, peeche.",
-      "speak": "पी थ्री 11 se 13 tak chalata hai; timer 4 bache ke saath fire hota hai, peeche."
+      "say": "P3, 11 से 13 तक चलता है। Timer fire होता है, उसका 4 units काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 3, 11 से 13 तक चलता है। Timer fire होता है, उसका 4 units काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1481,8 +1542,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P1 13 se 14 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी वन 13 se 14 tak chalata hai aur khatam ho jata hai."
+      "say": "P1, 13 से 14 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 1, 13 से 14 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1490,8 +1551,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P3 14 se 16 tak chalata hai; timer 2 bache ke saath fire hota hai, peeche.",
-      "speak": "पी थ्री 14 se 16 tak chalata hai; timer 2 bache ke saath fire hota hai, peeche."
+      "say": "P3, 14 से 16 तक चलता है। Timer fire होता है, उसका 2 units काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 3, 14 से 16 तक चलता है। Timer fire होता है, उसका 2 units काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1499,8 +1560,8 @@
       "spot": [
         "g2"
       ],
-      "say": "P3 16 se 18 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी थ्री 16 se 18 tak chalata hai aur khatam ho jata hai."
+      "say": "P3, 16 से 18 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 3, 16 से 18 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2008-viz",
@@ -1509,12 +1570,13 @@
         "g10",
         "know"
       ],
-      "say": "Neeche ka chart, q = 10: quantum har burst se lamba hai, isliye timer kabhi fire nahi hota. Har process apna poora burst arrival order mein chalata hai; chart bilkul FCFS hai. Policy first come first serve mein badal jati hai, option C.",
-      "speak": "Neeche ka chart, quantum 10: quantum har burst se lamba hai, isliye timer kabhi fire nahi hota. Har process apna poora burst arrival order mein chalata hai; chart bilkul FCFS hai. Policy first come first serve mein badal jati hai, option C."
+      "say": "नीचे के chart में q = 10 है। Quantum हर burst से लंबा है, इसलिए timer कभी fire नहीं होता। हर process arrival क्रम में अपना पूरा burst चलाता है। इसलिए chart बिल्कुल FCFS है। Policy first come first serve में degenerate हो जाती है, इसलिए विकल्प C सही है।",
+      "speak": "नीचे के chart में quantum 10 है। Quantum हर burst से लंबा है, इसलिए timer कभी fire नहीं होता। हर process arrival क्रम में अपना पूरा burst चलाता है। इसलिए chart बिल्कुल FCFS है। Policy first come first serve में degenerate हो जाती है, इसलिए विकल्प C सही है।"
     },
     {
       "at": "pyq-it-2008-it-55",
-      "say": "Ruko aur IT 2008 ka question khud try karo: socho kya hota hai jab time slice sabse lambi burst se bhi zyada ho."
+      "say": "रुकिए और IT 2008 का प्रश्न स्वयं हल कीजिए। सोचिए, क्या होगा जब time slice सबसे लंबे burst से भी बड़ी हो?",
+      "speak": "रुकिए और IT 2008 का प्रश्न स्वयं हल कीजिए। सोचिए, क्या होगा जब time slice सबसे लंबे burst से भी बड़ी हो?"
     },
     {
       "at": "pyq-2012-viz",
@@ -1523,8 +1585,8 @@
         "cpu",
         "rq"
       ],
-      "say": "GATE 2012 walkthrough. t = 0 se 2: P1 zyada se zyada q = 2 mein se 2 chalata hai; 3 bache, tail par. Queue: P2, P1, kyunki P2 1 par beech mein aaya tha.",
-      "speak": "GATE 2012 walkthrough. समय 0 se 2: पी वन zyada se zyada quantum 2 mein se 2 chalata hai; 3 bache, tail par. Queue: पी टू, पी वन, kyunki पी टू 1 par beech mein aaya tha."
+      "say": "GATE 2012 का चरण-दर-चरण समाधान। t = 0 से 2 तक P1, अधिकतम q = 2 में से 2 units चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue P2, P1 है, क्योंकि P2, 1 पर slice के बीच आया था।",
+      "speak": "GATE 2012 का चरण-दर-चरण समाधान। समय 0 से 2 तक P 1, अधिकतम quantum 2 में से 2 units चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue P 2, P 1 है, क्योंकि P 2, 1 पर slice के बीच आया था।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1532,8 +1594,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 2 se 4: P2 2 chalata hai; 5 bache, tail par. P3 3 par aaya, isliye queue hai P1, P3, P2.",
-      "speak": "समय 2 se 4: पी टू 2 chalata hai; 5 bache, tail par. पी थ्री 3 par aaya, isliye queue hai पी वन, पी थ्री, पी टू."
+      "say": "t = 2 से 4 तक P2, 2 units चलता है। उसका 5 units काम बचता है और वह queue के अंत में जाता है। P3, 3 पर आया था, इसलिए अब queue P1, P3, P2 है।",
+      "speak": "समय 2 से 4 तक P 2, 2 units चलता है। उसका 5 units काम बचता है और वह queue के अंत में जाता है। P 3, 3 पर आया था, इसलिए अब queue P 1, P 3, P 2 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1541,8 +1603,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 4 se 6: P1 2 chalata hai; 1 bacha, tail par. Queue: P3, P2, P1.",
-      "speak": "समय 4 se 6: पी वन 2 chalata hai; 1 bacha, tail par. Queue: पी थ्री, पी टू, पी वन."
+      "say": "t = 4 से 6 तक P1, 2 units चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue P3, P2, P1 है।",
+      "speak": "समय 4 से 6 तक P 1, 2 units चलता है। उसका 1 unit काम बचता है और वह queue के अंत में जाता है। अब queue P 3, P 2, P 1 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1550,8 +1612,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 6 se 8: P3 2 chalata hai; 2 bache, tail par. Queue: P2, P1, P3.",
-      "speak": "समय 6 se 8: पी थ्री 2 chalata hai; 2 bache, tail par. Queue: पी टू, पी वन, पी थ्री."
+      "say": "t = 6 से 8 तक P3, 2 units चलता है। उसका 2 units काम बचता है और वह queue के अंत में जाता है। अब queue P2, P1, P3 है।",
+      "speak": "समय 6 से 8 तक P 3, 2 units चलता है। उसका 2 units काम बचता है और वह queue के अंत में जाता है। अब queue P 2, P 1, P 3 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1559,8 +1621,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 8 se 10: P2 2 chalata hai; 3 bache, tail par. Queue: P1, P3, P2.",
-      "speak": "समय 8 se 10: पी टू 2 chalata hai; 3 bache, tail par. Queue: पी वन, पी थ्री, पी टू."
+      "say": "t = 8 से 10 तक P2, 2 units चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue P1, P3, P2 है।",
+      "speak": "समय 8 से 10 तक P 2, 2 units चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue P 1, P 3, P 2 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1569,8 +1631,8 @@
         "g",
         "tb"
       ],
-      "say": "t = 10 se 11: P1 1 chalata hai aur 11 par khatam; bacha hua quantum kho jata hai. Queue: P3, P2.",
-      "speak": "समय 10 se 11: पी वन 1 chalata hai aur 11 par khatam; bacha hua quantum kho jata hai. Queue: पी थ्री, पी टू."
+      "say": "t = 10 से 11 तक P1, 1 unit चलता है और 11 पर समाप्त हो जाता है। बचा हुआ quantum समय व्यर्थ जाता है। अब queue P3, P2 है।",
+      "speak": "समय 10 से 11 तक P 1, 1 unit चलता है और 11 पर समाप्त हो जाता है। बचा हुआ quantum समय व्यर्थ जाता है। अब queue P 3, P 2 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1578,8 +1640,8 @@
       "spot": [
         "g"
       ],
-      "say": "t = 11 se 13: P3 2 chalata hai aur 13 par khatam. Queue: P2.",
-      "speak": "समय 11 se 13: पी थ्री 2 chalata hai aur 13 par khatam. Queue: पी टू."
+      "say": "t = 11 से 13 तक P3, 2 units चलता है और 13 पर समाप्त हो जाता है। अब queue में केवल P2 है।",
+      "speak": "समय 11 से 13 तक P 3, 2 units चलता है और 13 पर समाप्त हो जाता है। अब queue में केवल P 2 है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1587,8 +1649,8 @@
       "spot": [
         "rq"
       ],
-      "say": "t = 13 se 15: P2 2 chalata hai; 1 bacha, akela tail par.",
-      "speak": "समय 13 se 15: पी टू 2 chalata hai; 1 bacha, akela tail par."
+      "say": "t = 13 से 15 तक P2, 2 units चलता है। उसका 1 unit काम बचता है और वह अकेले queue के अंत में जाता है।",
+      "speak": "समय 13 से 15 तक P 2, 2 units चलता है। उसका 1 unit काम बचता है और वह अकेले queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1596,8 +1658,8 @@
       "spot": [
         "g"
       ],
-      "say": "t = 15 se 16: P2 apna aakhri unit chalata hai aur 16 par khatam.",
-      "speak": "समय 15 se 16: पी टू apna aakhri unit chalata hai aur 16 par khatam."
+      "say": "t = 15 से 16 तक P2 अपना अंतिम unit चलता है और 16 पर समाप्त हो जाता है।",
+      "speak": "समय 15 से 16 तक P 2 अपना अंतिम unit चलता है और 16 पर समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2012-viz",
@@ -1606,12 +1668,13 @@
         "tb",
         "know"
       ],
-      "say": "RR completion order: P1, P3, P2. FCFS order: P1, P2, P3. Option C. Chhota P3 round robin ke neeche lamba P2 ko paar kar jata hai; koi arrival expiry ke saath coincide nahi karta, isliye dono conventions ek jaise hain.",
-      "speak": "RR completion order: पी वन, पी थ्री, पी टू. FCFS order: पी वन, पी टू, पी थ्री. Option C. Chhota पी थ्री round robin ke neeche lamba पी टू ko paar kar jata hai; koi arrival expiry ke saath coincide nahi karta, isliye dono conventions ek jaise hain."
+      "say": "RR completion क्रम है P1, P3, P2। FCFS क्रम है P1, P2, P3। इसलिए विकल्प C सही है। Round robin में छोटा P3, लंबे P2 से आगे निकलकर पहले समाप्त होता है। कोई arrival quantum expiry के क्षण पर नहीं आता, इसलिए दोनों परिपाटियाँ से समान परिणाम मिलता है।",
+      "speak": "RR completion क्रम है P 1, P 3, P 2। FCFS क्रम है P 1, P 2, P 3। इसलिए विकल्प C सही है। Round robin में छोटा P 3, लंबे P 2 से आगे निकलकर पहले समाप्त होता है। कोई arrival quantum expiry के क्षण पर नहीं आता, इसलिए दोनों परिपाटियाँ से समान परिणाम मिलता है।"
     },
     {
       "at": "pyq-cse-2012-cs-31",
-      "say": "Ruko aur 2012 ka question khud try karo: dono charts banao aur completion orders compare karo."
+      "say": "रुकिए और 2012 का प्रश्न स्वयं हल कीजिए। दोनों charts बनाइए और completion क्रमों की तुलना कीजिए।",
+      "speak": "रुकिए और 2012 का प्रश्न स्वयं हल कीजिए। दोनों charts बनाइए और completion क्रमों की तुलना कीजिए।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1619,8 +1682,8 @@
       "spot": [
         "gs"
       ],
-      "say": "GATE 2020 walkthrough. Upar SJF: P3 0 se 2 tak chalata hai, sabse chhota pehle.",
-      "speak": "GATE 2020 walkthrough. Upar SJF: पी थ्री 0 se 2 tak chalata hai, sabse chhota pehle."
+      "say": "GATE 2020 का चरण-दर-चरण समाधान। ऊपर SJF है। P3, 0 से 2 तक चलता है, क्योंकि सबसे छोटा job पहले चलता है।",
+      "speak": "GATE 2020 का चरण-दर-चरण समाधान। ऊपर SJF है। P 3, 0 से 2 तक चलता है, क्योंकि सबसे छोटा job पहले चलता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1628,8 +1691,8 @@
       "spot": [
         "gs"
       ],
-      "say": "P4 2 se 6 tak chalata hai.",
-      "speak": "पी फोर 2 se 6 tak chalata hai."
+      "say": "P4, 2 से 6 तक चलता है।",
+      "speak": "P 4, 2 से 6 तक चलता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1637,8 +1700,8 @@
       "spot": [
         "gs"
       ],
-      "say": "P2 6 se 13 tak chalata hai.",
-      "speak": "पी टू 6 se 13 tak chalata hai."
+      "say": "P2, 6 से 13 तक चलता है।",
+      "speak": "P 2, 6 से 13 तक चलता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1646,8 +1709,8 @@
       "spot": [
         "gs"
       ],
-      "say": "P1 13 se 21 tak chalata hai. SJF average turnaround: 10.5 ms.",
-      "speak": "पी वन 13 se 21 tak chalata hai. SJF average turnaround: 10.5 ms."
+      "say": "P1, 13 से 21 तक चलता है। SJF का औसत turnaround time 10.5 ms है।",
+      "speak": "P 1, 13 से 21 तक चलता है। SJF का औसत turnaround time 10 दशमलव 5 मिलीसेकंड है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1655,8 +1718,8 @@
       "spot": [
         "gr"
       ],
-      "say": "Neeche RR q = 4: P1 0 se 4 tak chalata hai, 4 bache, tail par.",
-      "speak": "Neeche RR quantum 4: पी वन 0 se 4 tak chalata hai, 4 bache, tail par."
+      "say": "नीचे q = 4 वाला RR है। P1, 0 से 4 तक चलता है। उसका 4 units काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "नीचे quantum 4 वाला RR है। P 1, 0 से 4 तक चलता है। उसका 4 units काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1664,8 +1727,8 @@
       "spot": [
         "gr"
       ],
-      "say": "P2 4 se 8 tak chalata hai, 3 bache, tail par.",
-      "speak": "पी टू 4 se 8 tak chalata hai, 3 bache, tail par."
+      "say": "P2, 4 से 8 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है।",
+      "speak": "P 2, 4 से 8 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1673,8 +1736,8 @@
       "spot": [
         "gr"
       ],
-      "say": "P3 8 se 10 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी थ्री 8 se 10 tak chalata hai aur khatam ho jata hai."
+      "say": "P3, 8 से 10 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 3, 8 से 10 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1682,8 +1745,8 @@
       "spot": [
         "gr"
       ],
-      "say": "P4 10 se 14 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी फोर 10 se 14 tak chalata hai aur khatam ho jata hai."
+      "say": "P4, 10 से 14 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 4, 10 से 14 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1691,8 +1754,8 @@
       "spot": [
         "gr"
       ],
-      "say": "P1 14 se 18 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी वन 14 se 18 tak chalata hai aur khatam ho jata hai."
+      "say": "P1, 14 से 18 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 1, 14 से 18 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1700,8 +1763,8 @@
       "spot": [
         "gr"
       ],
-      "say": "P2 18 se 21 tak chalata hai aur khatam ho jata hai.",
-      "speak": "पी टू 18 se 21 tak chalata hai aur khatam ho jata hai."
+      "say": "P2, 18 से 21 तक चलता है और समाप्त हो जाता है।",
+      "speak": "P 2, 18 से 21 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2020-viz",
@@ -1710,11 +1773,13 @@
         "ch",
         "know"
       ],
-      "say": "Average turnaround: SJF 10.5 ms, RR 15.75 ms. Absolute difference 5.25 ms hai, yahi jawab hai."
+      "say": "औसत turnaround time: SJF में 10.5 ms और RR में 15.75 ms है। इनका निरपेक्ष अंतर 5.25 ms है; यही उत्तर है।",
+      "speak": "औसत turnaround time: SJF में 10 दशमलव 5 मिलीसेकंड और RR में 15 दशमलव 7 5 मिलीसेकंड है। इनका निरपेक्ष अंतर 5 दशमलव 2 5 मिलीसेकंड है; यही उत्तर है।"
     },
     {
       "at": "pyq-cse-2020-cs-50",
-      "say": "Ruko aur 2020 ka question khud try karo: dono average turnarounds nikalo aur absolute difference lo."
+      "say": "रुकिए और 2020 का प्रश्न स्वयं हल कीजिए। दोनों औसत turnaround times निकालिए और उनका निरपेक्ष अंतर लीजिए।",
+      "speak": "रुकिए और 2020 का प्रश्न स्वयं हल कीजिए। दोनों औसत turnaround times निकालिए और उनका निरपेक्ष अंतर लीजिए।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1722,7 +1787,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "GATE 2014 walkthrough. A 0 se 50 tak chalata hai."
+      "say": "GATE 2014 का चरण-दर-चरण समाधान। A, 0 से 50 तक चलता है।",
+      "speak": "GATE 2014 का चरण-दर-चरण समाधान। A, 0 से 50 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1730,7 +1796,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 50 se 100 tak chalata hai."
+      "say": "B, 50 से 100 तक चलता है।",
+      "speak": "B, 50 से 100 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1738,7 +1805,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "C 100 se 150 tak chalata hai."
+      "say": "C, 100 से 150 तक चलता है।",
+      "speak": "C, 100 से 150 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1747,7 +1815,8 @@
         "cpu",
         "ioA"
       ],
-      "say": "A 150 se 200 tak chalata hai; uski pehli 100 ms computation ho gayi, isliye A 500 ms I/O shuru karta hai aur ready queue chhod deta hai."
+      "say": "A, 150 से 200 तक चलता है। उसकी पहली 100 ms computation पूरी हो जाती है, इसलिए A, 500 ms का I/O शुरू करता है और ready queue छोड़ देता है।",
+      "speak": "A, 150 से 200 तक चलता है। उसकी पहली 100 मिलीसेकंड computation पूरी हो जाती है, इसलिए A, 500 मिलीसेकंड का I O शुरू करता है और ready queue छोड़ देता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1755,7 +1824,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 200 se 250 tak chalata hai."
+      "say": "B, 200 से 250 तक चलता है।",
+      "speak": "B, 200 से 250 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1763,7 +1833,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "C 250 se 300 tak chalata hai."
+      "say": "C, 250 से 300 तक चलता है।",
+      "speak": "C, 250 से 300 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1771,7 +1842,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 300 se 350 tak chalata hai."
+      "say": "B, 300 से 350 तक चलता है।",
+      "speak": "B, 300 से 350 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1779,7 +1851,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "C 350 se 400 tak chalata hai."
+      "say": "C, 350 से 400 तक चलता है।",
+      "speak": "C, 350 से 400 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1787,7 +1860,8 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 400 se 450 tak chalata hai."
+      "say": "B, 400 से 450 तक चलता है।",
+      "speak": "B, 400 से 450 तक चलता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1796,7 +1870,8 @@
         "cpu",
         "ioC"
       ],
-      "say": "C 450 se 500 tak chalata hai; uski 200 ms computation ho gayi, isliye C 500 ms I/O shuru karta hai aur queue chhod deta hai."
+      "say": "C, 450 से 500 तक चलता है। उसकी 200 ms computation पूरी हो जाती है, इसलिए C, 500 ms का I/O शुरू करता है और queue छोड़ देता है।",
+      "speak": "C, 450 से 500 तक चलता है। उसकी 200 मिलीसेकंड computation पूरी हो जाती है, इसलिए C, 500 मिलीसेकंड का I O शुरू करता है और queue छोड़ देता है।"
     },
     {
       "at": "pyq-2014-viz",
@@ -1805,11 +1880,13 @@
         "ioC",
         "know"
       ],
-      "say": "C ki computation 500 par khatam hoti hai; uska I/O 500 se 1000 tak chalta hai, isliye C apna pehla I/O 1000 ms par complete karta hai, jawab. I/O mein jo process hai woh koi turn nahi leta, isi liye B aur C ko jaldi slices milte hain."
+      "say": "C की computation 500 पर समाप्त होती है। उसका I/O 500 से 1000 तक चलता है, इसलिए C अपना पहला I/O, 1000 ms पर पूरा करता है। यही उत्तर है। I/O में रहा process कोई turn नहीं लेता, इसीलिए B और C को जल्दी slices मिलती हैं।",
+      "speak": "C की computation 500 पर समाप्त होती है। उसका I O 500 से 1000 तक चलता है, इसलिए C अपना पहला I O, 1000 मिलीसेकंड पर पूरा करता है। यही उत्तर है। I O में रहा process कोई turn नहीं लेता, इसीलिए B और C को जल्दी slices मिलती हैं।"
     },
     {
       "at": "pyq-cse-2014-2-cs-32",
-      "say": "Ruko aur 2014 ka question khud try karo: yaad rakho C ki computation ke end mein 500 ms I/O jodo, uske start mein nahi."
+      "say": "रुकिए और 2014 का प्रश्न स्वयं हल कीजिए। ध्यान रखिए: C की computation समाप्त होने के बाद 500 ms का I/O जोड़ना है, शुरुआत में नहीं।",
+      "speak": "रुकिए और 2014 का प्रश्न स्वयं हल कीजिए। ध्यान रखिए: C की computation समाप्त होने के बाद 500 मिलीसेकंड का I O जोड़ना है, शुरुआत में नहीं।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1818,7 +1895,8 @@
         "g",
         "rq"
       ],
-      "say": "GATE 2022 walkthrough, quantum 4. P 0 se 3 tak chalata hai aur khatam. Queue: Q, R, S."
+      "say": "GATE 2022 का चरण-दर-चरण समाधान, quantum 4 के साथ। P, 0 से 3 तक चलता है और समाप्त हो जाता है। अब queue Q, R, S है।",
+      "speak": "GATE 2022 का चरण-दर-चरण समाधान, quantum 4 के साथ। P, 0 से 3 तक चलता है और समाप्त हो जाता है। अब queue Q, R, S है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1826,7 +1904,8 @@
       "spot": [
         "rq"
       ],
-      "say": "Q 3 se 7 tak chalata hai; 3 bache, tail par. Queue: R, S, Q."
+      "say": "Q, 3 से 7 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue R, S, Q है।",
+      "speak": "Q, 3 से 7 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue R, S, Q है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1834,7 +1913,8 @@
       "spot": [
         "rq"
       ],
-      "say": "R 7 se 11 tak chalata hai; 3 bache, tail par. Queue: S, Q, R."
+      "say": "R, 7 से 11 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue S, Q, R है।",
+      "speak": "R, 7 से 11 तक चलता है। उसका 3 units काम बचता है और वह queue के अंत में जाता है। अब queue S, Q, R है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1842,7 +1922,8 @@
       "spot": [
         "rq"
       ],
-      "say": "S 11 se 14 tak chalata hai aur khatam. Queue: Q, R."
+      "say": "S, 11 से 14 तक चलता है और समाप्त हो जाता है। अब queue Q, R है।",
+      "speak": "S, 11 से 14 तक चलता है और समाप्त हो जाता है। अब queue Q, R है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1850,7 +1931,8 @@
       "spot": [
         "rq"
       ],
-      "say": "Q 14 se 17 tak chalata hai aur khatam. Queue: R."
+      "say": "Q, 14 से 17 तक चलता है और समाप्त हो जाता है। अब queue में केवल R है।",
+      "speak": "Q, 14 से 17 तक चलता है और समाप्त हो जाता है। अब queue में केवल R है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1858,7 +1940,8 @@
       "spot": [
         "g"
       ],
-      "say": "R 17 se 20 tak chalata hai aur khatam."
+      "say": "R, 17 से 20 तक चलता है और समाप्त हो जाता है।",
+      "speak": "R, 17 से 20 तक चलता है और समाप्त हो जाता है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1866,7 +1949,8 @@
       "spot": [
         "ot"
       ],
-      "say": "Option D ke switch counts: P se Q ek baar, Q se R do baar, R se S ek baar, S se Q ek baar; requirement chahti hai R se Q ek baar aur S se P kabhi nahi. Yeh match nahi karta."
+      "say": "विकल्प D के switch counts देखिए: P से Q 1 बार, Q से R 2 बार, R से S 1 बार और S से Q 1 बार। शर्त में R से Q 1 बार चाहिए और S से P कभी नहीं। ये switch counts शर्त से मेल नहीं खाते।",
+      "speak": "विकल्प D के switch counts देखिए: P से Q 1 बार, Q से R 2 बार, R से S 1 बार और S से Q 1 बार। शर्त में R से Q 1 बार चाहिए और S से P कभी नहीं। ये switch counts शर्त से मेल नहीं खाते।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1874,7 +1958,8 @@
       "spot": [
         "ot"
       ],
-      "say": "Option A, P=4, Q=10, R=6, S=2: counts match karte hain, possible."
+      "say": "विकल्प A में P=4, Q=10, R=6, S=2 है। Switch counts मेल खाते हैं, इसलिए यह संभव है।",
+      "speak": "विकल्प A में P बराबर 4, Q बराबर 10, R बराबर 6, S बराबर 2 है। Switch counts मेल खाते हैं, इसलिए यह संभव है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1882,7 +1967,8 @@
       "spot": [
         "ot"
       ],
-      "say": "Option B, P=2, Q=9, R=5, S=1: match karta hai, possible."
+      "say": "विकल्प B में P=2, Q=9, R=5, S=1 है। यह मेल खाता है, इसलिए संभव है।",
+      "speak": "विकल्प B में P बराबर 2, Q बराबर 9, R बराबर 5, S बराबर 1 है। यह मेल खाता है, इसलिए संभव है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1890,7 +1976,8 @@
       "spot": [
         "ot"
       ],
-      "say": "Option C, P=4, Q=12, R=5, S=4: match karta hai, possible."
+      "say": "विकल्प C में P=4, Q=12, R=5, S=4 है। यह मेल खाता है, इसलिए संभव है।",
+      "speak": "विकल्प C में P बराबर 4, Q बराबर 12, R बराबर 5, S बराबर 4 है। यह मेल खाता है, इसलिए संभव है।"
     },
     {
       "at": "pyq-2022-viz",
@@ -1899,19 +1986,23 @@
         "ot",
         "tb"
       ],
-      "say": "Option D counts ko contradict karta hai, isliye possible nahi hai; jawab hai option D."
+      "say": "विकल्प D दिए गए switch counts का विरोध करता है, इसलिए संभव नहीं है। सही उत्तर विकल्प D है।",
+      "speak": "विकल्प D दिए गए switch counts का विरोध करता है, इसलिए संभव नहीं है। सही उत्तर विकल्प D है।"
     },
     {
       "at": "pyq-cse-2022-cs-32",
-      "say": "Ruko aur 2022 ka question khud try karo: required switch counts ko turns ke order mein badlo, phir bursts par inequalities mein, aur woh option dhoondo jo unhe todta hai."
+      "say": "रुकिए और 2022 का प्रश्न स्वयं हल कीजिए। आवश्यक switch counts को turns के क्रम में बदलिए, फिर bursts पर inequalities बनाइए। अब वह विकल्प खोजिए जो उन्हें तोड़ता है।",
+      "speak": "रुकिए और 2022 का प्रश्न स्वयं हल कीजिए। आवश्यक switch counts को turns के क्रम में बदलिए, फिर bursts पर inequalities बनाइए। अब वह विकल्प खोजिए जो उन्हें तोड़ता है।"
     },
     {
       "at": "practice",
-      "say": "Neeche GATE formats mein barah practice questions hain, pehle warm-ups phir exam-level. Yahan ruko aur unhe khud solve karo; main unhe tumhe nahi padhunga ya unka jawab nahi dunga."
+      "say": "नीचे GATE प्रारूपों में 12 अभ्यास प्रश्न हैं: पहले आरंभिक अभ्यास और फिर परीक्षा-स्तर के प्रश्न। यहाँ रुकिए और इन्हें स्वयं हल कीजिए। मैं इन्हें पढ़कर नहीं सुनाऊँगा या उनके उत्तर नहीं दूँगा।",
+      "speak": "नीचे GATE प्रारूपों में 12 अभ्यास प्रश्न हैं: पहले आरंभिक अभ्यास और फिर परीक्षा-स्तर के प्रश्न। यहाँ रुकिए और इन्हें स्वयं हल कीजिए। मैं इन्हें पढ़कर नहीं सुनाऊँगा या उनके उत्तर नहीं दूँगा।"
     },
     {
       "at": "summary",
-      "say": "Chalo lesson dobara yaad karte hain. Round robin hai FCFS plus timer: front wala process zyada se zyada ek quantum q tak chalao, phir use tail par bhejo; jo jaldi khatam ho woh turant chala jata hai aur uska bacha hua quantum kho jata hai. Same-instant tie par GATE naye aadmi ko pehle queue karta hai. Response bound hai (n - 1)q, ya s ke saath (n - 1)q + ns. Poore quanta ke liye useful share q/(q + s) hai. Bada quantum FCFS ban jata hai, chhota quantum overhead ke saath processor sharing. Turnaround q mein monotonic nahi hai. Context switches hain chart ke pieces minus ek. I/O ke saath process circle chhod deta hai, wapas aane par tail mein judta hai. Ab tumhare paas har GATE tool hai."
+      "say": "आइए पाठ दोहराते हैं। Round robin यानी FCFS के साथ timer: सबसे आगे के process को अधिकतम quantum q तक चलाइए और फिर queue के अंत में भेजिए। जल्दी समाप्त process तुरंत चला जाता है और उसका अप्रयुक्त quantum व्यर्थ जाता है। एक ही क्षण की tie में GATE नए process को पहले queue करता है। Response bound (n - 1)q है और s सहित (n - 1)q + ns है। पूरे quanta के लिए उपयोगी अंश q/(q + s) है। बड़ा quantum FCFS बन जाता है; छोटा quantum overhead सहित processor sharing बनता है। Turnaround time, q में monotonic नहीं है। Context switches, chart के pieces घटा 1 हैं। I/O पर process cycle छोड़ता है और लौटकर queue के अंत में जुड़ता है। अब आपके पास GATE के लिए हर साधन है।",
+      "speak": "आइए पाठ दोहराते हैं। Round robin यानी FCFS के साथ timer: सबसे आगे के process को अधिकतम quantum q तक चलाइए और फिर queue के अंत में भेजिए। जल्दी समाप्त process तुरंत चला जाता है और उसका अप्रयुक्त quantum व्यर्थ जाता है। एक ही क्षण की tie में GATE नए process को पहले queue करता है। Response bound n घटा 1, गुणा q है और s सहित n घटा 1, गुणा q, जोड़ n गुणा s है। पूरे quanta के लिए उपयोगी अंश q बटा, q जोड़ s है। बड़ा quantum FCFS बन जाता है; छोटा quantum overhead सहित processor sharing बनता है। Turnaround time, q में monotonic नहीं है। Context switches, chart के pieces घटा 1 हैं। I O पर process cycle छोड़ता है और लौटकर queue के अंत में जुड़ता है। अब आपके पास GATE के लिए हर साधन है।"
     }
   ]
 }

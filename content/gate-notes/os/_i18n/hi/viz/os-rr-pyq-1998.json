@@ -1,17 +1,17 @@
 {
-  "title": "GATE 1998: switching overhead ko minimum karne wala quantum",
-  "intro": "n processes CPU ko round-robin mein share karte hain, har switch ka kharcha s seconds hai, aur har process ko har t seconds mein kam se kam ek baar turn milna chahiye. Overhead sabse bada allowed q se minimum hota hai, isliye hum guarantee ko q ke liye solve karte hain. Yahan t = 100 s, s = 1 s.",
+  "title": "GATE 1998: switching overhead न्यूनतम करने वाला quantum",
+  "intro": "n processes CPU को Round robin से साझा करते हैं; हर switch की लागत s seconds है और हर process को कम से कम हर t seconds में turn मिलना चाहिए। Overhead सबसे बड़े अनुमत q से न्यूनतम होता है, इसलिए इस गारंटी को q के लिए हल करते हैं। यहाँ t = 100 s, s = 1 s।",
   "captions": [
-    "Ek process ka turn khatam hone ke baad, doosre n − 1 processes har ek zyada se zyada ek quantum chalate hain aur n switches hote hain, isliye gap zyada se zyada (n − 1)q + ns hai.",
-    "Wada 'har t seconds mein kam se kam ek baar turn' ka matlab hai ki yeh gap t se zyada nahi ho sakta.",
-    "Worst-case gap ko wade ke against set karna: (n − 1)q + ns ≤ t.",
-    "q ko alag karna: (n − 1)q ≤ t − ns.",
-    "Isliye q ≤ (t − ns)/(n − 1) — option A. Overhead minimum karne ka matlab hai q ko jitna bada allowed ho utna bada banana, isliye inequality ki direction matter karti hai: q ≤ hona chahiye, ≥ nahi.",
-    "t = 100 s aur s = 1 s ke saath, n = 4 processes zyada se zyada q = (100 − 4·1)/(4 − 1) = 32 s allow karte hain. Zyada processes ka matlab hai chhota allowed quantum — wahi t zyada turns aur zyada switches mein baantna padta hai.",
-    "t = 100 s aur s = 1 s ke saath, n = 6 processes zyada se zyada q = (100 − 6·1)/(6 − 1) = 18.8 s allow karte hain. Zyada processes ka matlab hai chhota allowed quantum — wahi t zyada turns aur zyada switches mein baantna padta hai.",
-    "t = 100 s aur s = 1 s ke saath, n = 8 processes zyada se zyada q = (100 − 8·1)/(8 − 1) = 13.1429 s allow karte hain. Zyada processes ka matlab hai chhota allowed quantum — wahi t zyada turns aur zyada switches mein baantna padta hai.",
-    "t = 100 s aur s = 1 s ke saath, n = 10 processes zyada se zyada q = (100 − 10·1)/(10 − 1) = 10 s allow karte hain. Zyada processes ka matlab hai chhota allowed quantum — wahi t zyada turns aur zyada switches mein baantna padta hai.",
-    "t = 100 s aur s = 1 s ke saath, n = 12 processes zyada se zyada q = (100 − 12·1)/(12 − 1) = 8 s allow karte hain. Zyada processes ka matlab hai chhota allowed quantum — wahi t zyada turns aur zyada switches mein baantna padta hai.",
-    "Jawab hai q ≤ (t − ns)/(n − 1) (option A). Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide kiya hai: inme se koi bhi gap count (n − 1)q + ns se nahi aata."
+    "किसी process का turn समाप्त होने के बाद, अन्य n − 1 processes में से हर एक अधिकतम एक quantum चलता है और n switches होते हैं, इसलिए अंतराल अधिकतम (n − 1)q + ns होता है।",
+    "'हर t seconds में कम से कम एक turn' की गारंटी का अर्थ है कि यह अंतराल t से अधिक नहीं होना चाहिए।",
+    "सबसे खराब स्थिति के अंतराल को गारंटी के अनुरूप रखने पर: (n − 1)q + ns ≤ t।",
+    "q को अलग करने पर: (n − 1)q ≤ t − ns।",
+    "अतः q ≤ (t − ns)/(n − 1)—विकल्प A। Overhead न्यूनतम करने के लिए q को जितना बड़ा अनुमत हो उतना बड़ा रखना होगा; इसलिए inequality की दिशा महत्वपूर्ण है: q ≤ होना चाहिए, ≥ नहीं।",
+    "t = 100 s और s = 1 s होने पर, n = 4 processes के लिए अधिकतम q = (100 − 4·1)/(4 − 1) = 32 s हो सकता है। Processes अधिक होने पर अनुमत quantum छोटा होता है—वही t अधिक turns और switches में बाँटना पड़ता है।",
+    "t = 100 s और s = 1 s होने पर, n = 6 processes के लिए अधिकतम q = (100 − 6·1)/(6 − 1) = 18.8 s हो सकता है। Processes अधिक होने पर अनुमत quantum छोटा होता है—वही t अधिक turns और switches में बाँटना पड़ता है।",
+    "t = 100 s और s = 1 s होने पर, n = 8 processes के लिए अधिकतम q = (100 − 8·1)/(8 − 1) = 13.1429 s हो सकता है। Processes अधिक होने पर अनुमत quantum छोटा होता है—वही t अधिक turns और switches में बाँटना पड़ता है।",
+    "t = 100 s और s = 1 s होने पर, n = 10 processes के लिए अधिकतम q = (100 − 10·1)/(10 − 1) = 10 s हो सकता है। Processes अधिक होने पर अनुमत quantum छोटा होता है—वही t अधिक turns और switches में बाँटना पड़ता है।",
+    "t = 100 s और s = 1 s होने पर, n = 12 processes के लिए अधिकतम q = (100 − 12·1)/(12 − 1) = 8 s हो सकता है। Processes अधिक होने पर अनुमत quantum छोटा होता है—वही t अधिक turns और switches में बाँटना पड़ता है।",
+    "उत्तर q ≤ (t − ns)/(n − 1) है (विकल्प A)। विकल्प B और D में inequality उल्टी है, और C में n + 1 से भाग दिया गया है: इनमें से कोई भी अंतराल की गिनती (n − 1)q + ns से नहीं निकलता।"
   ]
 }

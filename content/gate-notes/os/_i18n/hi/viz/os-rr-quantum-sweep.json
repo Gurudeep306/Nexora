@@ -1,15 +1,15 @@
 {
-  "title": "Average turnaround quantum ke saath lagataar nahi girta",
-  "intro": "Running example (P1 0/5, P2 1/3, P3 2/8, P4 4/2) round robin ke neeche har quantum 1 se 8 tak. Chart aur table ek-ek quantum par bharte hain.",
+  "title": "Quantum बढ़ाने पर औसत turnaround time लगातार नहीं घटता",
+  "intro": "वही उदाहरण (P1 0/5, P2 1/3, P3 2/8, P4 4/2), Round robin में 1 से 8 तक हर quantum के लिए। Chart और तालिका एक-एक quantum करके भराए जाते हैं।",
   "captions": [
-    "q = 1: completion order P2, P4, P1, P3, average turnaround 11, 13 switches.",
-    "q = 2: completion order P4, P2, P1, P3, average turnaround 11.5, 8 switches — q = 1 se kharab!",
-    "q = 3: completion order P2, P1, P4, P3, average turnaround 10.25, 5 switches — q = 2 se behtar.",
-    "q = 4: completion order P2, P4, P1, P3, average turnaround 11.25, 5 switches — q = 3 se kharab!",
-    "q = 5: completion order P1, P2, P4, P3, average turnaround 9.75, 4 switches — q = 4 se behtar.",
-    "q = 6: completion order P1, P2, P4, P3, average turnaround 10, 4 switches — q = 5 se kharab!",
-    "q = 7: completion order P1, P2, P4, P3, average turnaround 10.25, 4 switches — q = 6 se kharab!",
-    "q = 8: completion order P1, P2, P3, P4, average turnaround 10, 3 switches — q = 7 se behtar. Har burst ab ek quantum mein fit hota hai, isliye yeh bilkul FCFS chart hai.",
-    "Curve upar-neeche jata hai: 2, 1 se kharab hai, 4, 3 se kharab, 6 aur 7, 5 se kharab. Yahan sabse accha q = 5 hai (9.75), jahan P1 aur P2 apni pehli slice mein khatam hote hain. Switches, iske vipreet, q badhne ke saath sirf girte hain."
+    "q = 1: पूरा होने का क्रम P2, P4, P1, P3; औसत turnaround time 11, 13 switches।",
+    "q = 2: पूरा होने का क्रम P4, P2, P1, P3; औसत turnaround time 11.5, 8 switches—q = 1 से खराब!",
+    "q = 3: पूरा होने का क्रम P2, P1, P4, P3; औसत turnaround time 10.25, 5 switches—q = 2 से बेहतर।",
+    "q = 4: पूरा होने का क्रम P2, P4, P1, P3; औसत turnaround time 11.25, 5 switches—q = 3 से खराब!",
+    "q = 5: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 9.75, 4 switches—q = 4 से बेहतर।",
+    "q = 6: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 10, 4 switches—q = 5 से खराब!",
+    "q = 7: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 10.25, 4 switches—q = 6 से खराब!",
+    "q = 8: पूरा होने का क्रम P1, P2, P3, P4; औसत turnaround time 10, 3 switches—q = 7 से बेहतर। अब हर burst एक quantum में समा जाता है, इसलिए यह पूरी तरह FCFS chart है।",
+    "Curve ऊपर-नीचे जाता है: q = 2, q = 1 से खराब; q = 4, q = 3 से खराब; q = 6 और q = 7, q = 5 से खराब हैं। यहाँ सबसे अच्छा q = 5 (9.75) है, जिसमें P1 और P2 अपनी पहली slice में ही पूरे हो जाते हैं। इसके विपरीत, switches q बढ़ने पर केवल घटते हैं।"
   ]
 }

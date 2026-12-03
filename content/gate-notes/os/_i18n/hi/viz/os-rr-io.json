@@ -1,18 +1,18 @@
 {
-  "title": "I/O karne wale processes ke saath round robin",
-  "intro": "A (0 par aata hai): CPU 2, I/O 6, CPU 2. B (1 par): CPU 5, I/O 2, CPU 4. C (2 par): CPU 4, I/O 4, CPU 2. q = 2; har process ka apna device hai, isliye I/O parallel chalta hai.",
+  "title": "I/O करने वाले processes के साथ Round robin",
+  "intro": "A (0 पर आता है): CPU 2, I/O 6, CPU 2। B (1 पर आता है): CPU 5, I/O 2, CPU 4। C (2 पर आता है): CPU 4, I/O 4, CPU 2। q = 2; हर process का अपना device है, इसलिए I/O समानांतर चलता है।",
   "captions": [
-    "A 0–2 chalta hai. A ka CPU burst 2 par khatam hota hai: woh 8 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
-    "B 2–4 chalta hai. Quantum 4 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
-    "C 4–6 chalta hai. Quantum 6 par khatam hota hai; C ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
-    "B 6–8 chalta hai. Quantum 8 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai. Isi beech A ka I/O khatam hua aur usne queue mein dobara jud gayi; A 8 par aayi, bilkul usi instant jab quantum expire hua, isliye woh B ke aage judti hai.",
-    "C 8–10 chalta hai. C ka CPU burst 10 par khatam hota hai: woh 14 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
-    "A 10–12 chalta hai. A apna aakhri burst 12 par khatam karke complete ho jata hai.",
-    "B 12–13 chalta hai. B ka CPU burst 13 par khatam hota hai: woh 15 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
-    "13 se 14: jo bache hain sab I/O kar rahe hain, isliye CPU idle rehta hai. Round robin yahan kuch nahi kar sakta; sirf zyada ready kaam madad karega.",
-    "C 14–16 chalta hai. C apna aakhri burst 16 par khatam karke complete ho jata hai. Isi beech B ka I/O khatam hua aur usne queue mein dobara jud gayi.",
-    "B 16–18 chalta hai. Quantum 18 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
-    "B 18–20 chalta hai. B apna aakhri burst 20 par khatam karke complete ho jata hai.",
-    "Completions: A 12, B 20, C 16. CPU 20 mein se 19 units busy tha (95 %). I/O se wapas aane wala process bilkul naye arrival ki tarah treat hota hai: woh tail par judta hai, aur expiring quantum ke saath tie mein woh pehle jata hai."
+    "A, 0–2 तक चलता है। A का CPU burst 2 पर समाप्त होता है: वह 8 तक I/O शुरू करता है और ready queue छोड़ देता है, इसलिए अपने quantum का शेष भाग भी छोड़ देता है।",
+    "B, 2–4 तक चलता है। 4 पर quantum समाप्त होता है; B का CPU कार्य अभी शेष है, इसलिए वह queue के पीछे चला जाता है।",
+    "C, 4–6 तक चलता है। 6 पर quantum समाप्त होता है; C का CPU कार्य अभी शेष है, इसलिए वह queue के पीछे चला जाता है।",
+    "B, 6–8 तक चलता है। 8 पर quantum समाप्त होता है; B का CPU कार्य अभी शेष है, इसलिए वह queue के पीछे चला जाता है। इसी बीच A का I/O पूरा हुआ और वह queue में फिर शामिल हो गया; A भी 8 पर लौटा, ठीक उसी क्षण जब quantum समाप्त हुआ, इसलिए वह B से पहले रखा जाता है।",
+    "C, 8–10 तक चलता है। C का CPU burst 10 पर समाप्त होता है: वह 14 तक I/O शुरू करता है और ready queue छोड़ देता है, इसलिए अपने quantum का शेष भाग भी छोड़ देता है।",
+    "A, 10–12 तक चलता है। A अपना अंतिम burst 12 पर पूरा करके समाप्त हो जाता है।",
+    "B, 12–13 तक चलता है। B का CPU burst 13 पर समाप्त होता है: वह 15 तक I/O शुरू करता है और ready queue छोड़ देता है, इसलिए अपने quantum का शेष भाग भी छोड़ देता है।",
+    "13 से 14 तक: शेष सभी processes I/O कर रहे हैं, इसलिए CPU idle रहता है। Round robin यहाँ मदद नहीं कर सकता; केवल और अधिक ready कार्य ही मदद कर सकता है।",
+    "C, 14–16 तक चलता है। C अपना अंतिम burst 16 पर पूरा करके समाप्त हो जाता है। इसी बीच B का I/O पूरा हुआ और वह queue में फिर शामिल हो गया।",
+    "B, 16–18 तक चलता है। 18 पर quantum समाप्त होता है; B का CPU कार्य अभी शेष है, इसलिए वह queue के पीछे चला जाता है।",
+    "B, 18–20 तक चलता है। B अपना अंतिम burst 20 पर पूरा करके समाप्त हो जाता है।",
+    "पूरा होने का समय: A 12, B 20, C 16। CPU, 20 में से 19 units व्यस्त रहा (95 %)। I/O से लौटा process नए arrival की तरह ही माना जाता है: वह queue के अंत में जुड़ता है, और समाप्त होते quantum के साथ tie होने पर वह पहले जाता है।"
   ]
 }
