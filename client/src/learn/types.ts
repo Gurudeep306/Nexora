@@ -1,6 +1,7 @@
 import type { Algorithm, Lang } from './engine/types'
 import type { Question } from './questions/types'
 import type { StageSpec } from '@/ai/stage/spec'
+import type { PlLang } from './content/languages/langs'
 
 export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'pitfall'
 
@@ -26,6 +27,17 @@ export type Block =
    * fail if any other example errors).
    */
   | { t: 'python'; code: string; title?: string; note?: string; stdin?: string; browser?: boolean; step?: boolean; error?: boolean }
+  /**
+   * Programming Languages course (docs/languages/README.md): a live example,
+   * one complete program per language, with its exact recorded output. The
+   * reader sees the program in the language they chose and can edit it, run
+   * it and step through it in the code visualizer.
+   */
+  | { t: 'lab'; code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string }
+  /** The same idea in every language, side by side (cells are inline Markdown). */
+  | { t: 'compare'; title?: string; rows: { aspect: string; cells: Partial<Record<PlLang, string>> }[] }
+  /** Blocks shown only to readers of these languages. */
+  | { t: 'only'; langs: PlLang[]; blocks: Block[] }
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 

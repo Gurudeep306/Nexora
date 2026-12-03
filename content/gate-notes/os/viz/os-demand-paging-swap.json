@@ -39,8 +39,8 @@
    "mono": false,
    "size": 11,
    "narrow": {
-    "x": 10,
-    "y": 130
+    "x": 150,
+    "y": 60
    }
   },
   {
@@ -226,7 +226,7 @@
     {
      "id": "note",
      "set": {
-      "text": "page-in happens only on fault; no swap prefetch in the basic model"
+      "text": "page-in only on fault; no prefetch in the basic model"
      }
     }
    ]
@@ -261,7 +261,7 @@
     {
      "id": "note",
      "set": {
-      "text": "total fault service 10 ms vs ~100 ns per access — RAM cuts faults",
+      "text": "total 10 ms fault vs ~100 ns access; RAM cuts faults",
       "weight": "bold",
       "tone": "success"
      }

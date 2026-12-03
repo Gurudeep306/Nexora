@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "title": "Spooling: a disk queue in front of a slow printer",
+ "width": 640,
+ "height": 434,
+ "narrow": {
+  "width": 340,
+  "height": 434,
+  "below": 560
+ },
+ "intro": "Many jobs want the one line printer. Spooling writes each job's output to a disk file first (fast), so submits return at once; a daemon prints the files one by one.",
+ "elements": [
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 56,
+   "text": "submit queue (in memory)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 20,
+   "y": 80,
+   "cell": 90,
+   "items": [
+    "job1",
+    "job2",
+    "job3"
+   ],
+   "cap": 3,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 198,
+   "text": "spool area on disk",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "spool",
+   "type": "box",
+   "x": 20,
+   "y": 220,
+   "w": 600,
+   "h": 44,
+   "label": "spool files: job1.out job2.out job3.out",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 20,
+   "y": 298,
+   "text": "line printer (slow, 1 at a time)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "prn",
+   "type": "box",
+   "x": 20,
+   "y": 320,
+   "w": 600,
+   "h": 44,
+   "label": "printing: job1 ...",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "q",
+   "to": "spool",
+   "head": "end",
+   "label": "to disk (fast)"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "spool",
+   "to": "prn",
+   "head": "end",
+   "label": "printed later"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three users finish their programs and each submits print jobs. Without spooling, each would have to WAIT while the slow line printer chews through its output — the terminal is stuck.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "job1",
+       "job2",
+       "job3"
+      ],
+      "highlight": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 jobs arrive, printer is slow"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With spooling, the kernel writes each job's output to a spool FILE on disk — a fast disk write — and returns immediately. The application is free after milliseconds, not minutes.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "spool",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "writing job1.out ..."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "output -> disk spool, submit returns fast"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Job1's file lands on disk; the queue drains as files are written. Each submit took only the disk-write time.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "job2",
+       "job3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "spool",
+     "set": {
+      "label": "job1.out job2.out ..."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "job1.out written to disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A spool daemon later feeds the files to the printer ONE at a time, in order. The printer is never idle while jobs wait, and no user ever waits on it.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "prn",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "printing: job1 ..."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "daemon prints job1, then job2, ..."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1992-a-2-xii asks which is a spooled device: a line printer used by many jobs (option C). A terminal is interactive (not spooled), and secondary memory in virtual memory is swapping, not spooling.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer C: the shared line printer",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Spool = Simultaneous Peripheral Operations On-Line: slow, shared, single-copy devices (printers, plotters) get a disk queue so many processes can 'use' them at once.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spooling: disk queue for slow shared devices",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

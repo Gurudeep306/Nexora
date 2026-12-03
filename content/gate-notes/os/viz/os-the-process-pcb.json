@@ -1,0 +1,858 @@
+{
+ "version": 1,
+ "title": "The process control block",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "The PCB is the kernel's record of one process: identification, CPU state, scheduling, memory, I/O, accounting. The table fills in field by field as the process is created.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 175,
+   "cellH": 25,
+   "rows": [
+    [
+     "PCB field",
+     "value"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 155
+   }
+  },
+  {
+   "id": "cs",
+   "type": "box",
+   "x": 420,
+   "y": 90,
+   "w": 200,
+   "h": 90,
+   "label": "context switch",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 20,
+    "y": 440,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 420,
+   "y": 210,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 550
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "process id (PID) (identification), e.g. 4021. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "parent PID (PPID) (identification), e.g. 3900. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "process state (state), e.g. running. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "program counter (state), e.g. 4198454. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU registers (state), e.g. eax=7, ebx=…. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "priority (scheduling), e.g. 120. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "queue pointer (scheduling), e.g. queue node 17. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "7 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU time used (scheduling), e.g. 3.2 s. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ],
+       [
+        "CPU time used",
+        "3.2 s"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "segment limits (memory), e.g. see image. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ],
+       [
+        "CPU time used",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "see image"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        0
+       ],
+       [
+        9,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "9 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "page-table base (memory), e.g. 23552. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ],
+       [
+        "CPU time used",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "see image"
+       ],
+       [
+        "page-table base",
+        "23552"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "open files (I/O), e.g. stdin, stdout, fd 3. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ],
+       [
+        "CPU time used",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "see image"
+       ],
+       [
+        "page-table base",
+        "23552"
+       ],
+       [
+        "open files",
+        "stdin, stdout, fd 3"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        0
+       ],
+       [
+        11,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "11 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "user, limits (accounting), e.g. owner, 1 h. The kernel records it here — everything needed to restart the process later exactly where it stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "value"
+       ],
+       [
+        "process id (PID)",
+        "4021"
+       ],
+       [
+        "parent PID (PPID)",
+        "3900"
+       ],
+       [
+        "process state",
+        "running"
+       ],
+       [
+        "program counter",
+        "4198454"
+       ],
+       [
+        "CPU registers",
+        "eax=7, ebx=…"
+       ],
+       [
+        "priority",
+        "120"
+       ],
+       [
+        "queue pointer",
+        "queue node 17"
+       ],
+       [
+        "CPU time used",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "see image"
+       ],
+       [
+        "page-table base",
+        "23552"
+       ],
+       [
+        "open files",
+        "stdin, stdout, fd 3"
+       ],
+       [
+        "user, limits",
+        "owner, 1 h"
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        0
+       ],
+       [
+        12,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a context switch away from this process: the program counter and ALL CPU registers go into the PCB — they are the process's execution state. Without them it could never resume.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "saving PC + registers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The memory fields matter just as much: segment limits and the page-table base say which address space is this process's. Switching the base register switches the whole address space.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        0
+       ],
+       [
+        9,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "memory fields switch too"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Notice what is NOT in the PCB: the TLB and the CPU caches. They hold the old process's translations and data, so on a switch they are flushed or tagged — never saved and restored (this is GATE 2000's point).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB flushed, not saved"
+     }
+    }
+   ]
+  }
+ ]
+}

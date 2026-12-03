@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": "Many-to-many model",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Many user threads are multiplexed onto a smaller or equal number of kernel threads (LWPs).",
+ "elements": [
+  {
+   "id": "ulab",
+   "type": "text",
+   "x": 320,
+   "y": 32,
+   "text": "user threads",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "U1",
+   "type": "node",
+   "cx": 90,
+   "cy": 70,
+   "r": 24,
+   "label": "U1",
+   "tone": "accent",
+   "narrow": {
+    "cx": 45,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U2",
+   "type": "node",
+   "cx": 240,
+   "cy": 70,
+   "r": 24,
+   "label": "U2",
+   "tone": "accent",
+   "narrow": {
+    "cx": 129,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U3",
+   "type": "node",
+   "cx": 390,
+   "cy": 70,
+   "r": 24,
+   "label": "U3",
+   "tone": "accent",
+   "narrow": {
+    "cx": 213,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U4",
+   "type": "node",
+   "cx": 540,
+   "cy": 70,
+   "r": 24,
+   "label": "U4",
+   "tone": "accent",
+   "narrow": {
+    "cx": 297,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "klab",
+   "type": "text",
+   "x": 320,
+   "y": 192,
+   "text": "kernel threads / LWPs",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 186,
+    "size": 11
+   }
+  },
+  {
+   "id": "LWP1",
+   "type": "node",
+   "cx": 170,
+   "cy": 230,
+   "r": 26,
+   "label": "LWP1",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 100,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "LWP2",
+   "type": "node",
+   "cx": 390,
+   "cy": 230,
+   "r": 26,
+   "label": "LWP2",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 250,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "mU1",
+   "type": "arrow",
+   "from": "U1",
+   "to": "LWP1",
+   "tone": "muted"
+  },
+  {
+   "id": "mU2",
+   "type": "arrow",
+   "from": "U2",
+   "to": "LWP1",
+   "tone": "muted"
+  },
+  {
+   "id": "mU3",
+   "type": "arrow",
+   "from": "U3",
+   "to": "LWP2",
+   "tone": "muted"
+  },
+  {
+   "id": "mU4",
+   "type": "arrow",
+   "from": "U4",
+   "to": "LWP2",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 310,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "User threads U1–U4 are managed by the library; the kernel provides a small pool of kernel threads, here LWP1 and LWP2 (light-weight processes).",
+   "patches": [
+    {
+     "id": "U1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "U2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "U3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "U4",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The library multiplexes the user threads onto the LWPs: U1, U2 on LWP1 and U3, U4 on LWP2.",
+   "patches": [
+    {
+     "id": "mU1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "LWP1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "LWP2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If U1 blocks in a system call, only LWP1 blocks. The library can re-map U2 onto the free LWP2 — other threads keep running.",
+   "patches": [
+    {
+     "id": "LWP1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "LWP2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And with two LWPs the process can use two CPUs at once — parallelism up to the number of LWPs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "many-to-many: blocks locally, parallelism up to #LWPs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The number of kernel threads can be tuned to the application (e.g. one LWP per CPU) without creating thousands.",
+   "patches": []
+  },
+  {
+   "caption": "Cost: the mapping needs coordination between library and kernel — more complex than one-to-one (scheduler activations in Solaris).",
+   "patches": []
+  },
+  {
+   "caption": "A variant, the two-level model, binds some user threads permanently to LWPs and multiplexes the rest.",
+   "patches": []
+  },
+  {
+   "caption": "GATE's many-to-many questions test: blocking affects only one LWP's group, and parallelism is bounded by the number of kernel threads.",
+   "patches": [
+    {
+     "id": "LWP1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "LWP2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "many-to-many = best of both, more complex"
+     }
+    }
+   ]
+  }
+ ]
+}

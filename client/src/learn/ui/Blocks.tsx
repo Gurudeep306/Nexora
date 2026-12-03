@@ -14,6 +14,8 @@ import type { Block, CalloutKind } from '../types'
 import { CodeTabs } from './CodeTabs'
 import { QuestionCard } from './QuestionCard'
 import { PythonBlock } from './PythonBlock'
+import { LabBlock } from './LabBlock'
+import { PL_LANGS, usePlLang, type PlLang } from '../content/languages/langs'
 import { AI_BOOKS } from '../content/ai/web.gen'
 
 // Special blocks follow the site's reading design: a label and a hairline, no
@@ -210,6 +212,12 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
           )}
         </section>
       )
+    case 'lab':
+      return <LabBlock code={b.code} out={b.out} title={b.title} note={b.note} stdin={b.stdin} />
+    case 'compare':
+      return <CompareTable title={b.title} rows={b.rows} />
+    case 'only':
+      return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
     case 'readmore':
       return (
         <section className="nr-readmore" aria-label="Read more">
@@ -252,4 +260,56 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         </ol>
       )
   }
+}
+
+/* The same idea in every language; the reader's own language comes first and is marked. */
+function CompareTable({ title, rows }: { title?: string; rows: { aspect: string; cells: Partial<Record<PlLang, string>> }[] }) {
+  const mine = usePlLang()
+  const langs = PL_LANGS.filter((l) => rows.some((r) => r.cells[l.id] !== undefined)).sort((a, b) => Number(b.id === mine) - Number(a.id === mine))
+  return (
+    <section className="nr-table pl-compare">
+      <h3 className="!mt-0">{title ?? 'In every language'}</h3>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title ?? 'In every language'}>
+        <table>
+          <thead>
+            <tr>
+              <th />
+              {langs.map((l) => (
+                <th key={l.id} className={cn(l.id === mine && 'is-mine')} scope="col">
+                  {l.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>
+                <th scope="row" className="text-text-primary">
+                  {r.aspect}
+                </th>
+                {langs.map((l) => (
+                  <td key={l.id} className={cn(l.id === mine && 'is-mine')}>
+                    {r.cells[l.id] !== undefined ? <Markdown md={r.cells[l.id]!} /> : <span className="text-text-muted">—</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+/* Blocks for some languages only (pointers for C and C++, ownership for Rust…). */
+function OnlyFor({ langs, blocks, bank }: { langs: PlLang[]; blocks: Block[]; bank: Map<string, Question> }) {
+  const mine = usePlLang()
+  if (!langs.includes(mine)) return null
+  return (
+    <>
+      {blocks.map((b, i) => (
+        <LessonBlock key={i} b={b} bank={bank} />
+      ))}
+    </>
+  )
 }

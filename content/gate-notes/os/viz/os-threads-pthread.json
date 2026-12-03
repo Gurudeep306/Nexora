@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "title": "pthread_create and pthread_join: running the program",
+ "width": 640,
+ "height": 368,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "A complete POSIX program. Follow the current line: create T1, join it, create T2, join it, and watch the shared variable and the printed output.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 32,
+   "w": 330,
+   "lineH": 22,
+   "lines": [
+    "int shared = 0;",
+    "void *worker(void *arg) {",
+    "  int id = *(int *)arg;",
+    "  shared += 100;",
+    "  printf(\"thread %d...\", id);",
+    "  return NULL;",
+    "}",
+    "int main(void) {",
+    "  pthread_create(&t1, NULL, worker, &a);",
+    "  pthread_join(t1, NULL);",
+    "  pthread_create(&t2, NULL, worker, &b);",
+    "  pthread_join(t2, NULL);",
+    "  printf(\"main: shared = %d\", shared);",
+    "}"
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 26,
+    "w": 200,
+    "lineH": 19,
+    "size": 11
+   }
+  },
+  {
+   "id": "shr",
+   "type": "box",
+   "x": 390,
+   "y": 44,
+   "w": 110,
+   "h": 44,
+   "label": "shared = 0",
+   "mono": true,
+   "tone": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 220,
+    "y": 34,
+    "h": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "outlab",
+   "type": "text",
+   "x": 390,
+   "y": 118,
+   "text": "output:",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 220,
+    "y": 100,
+    "size": 11
+   }
+  },
+  {
+   "id": "out1",
+   "type": "text",
+   "x": 390,
+   "y": 140,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 220,
+    "y": 120,
+    "size": 11
+   }
+  },
+  {
+   "id": "out2",
+   "type": "text",
+   "x": 390,
+   "y": 160,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 220,
+    "y": 138,
+    "size": 11
+   }
+  },
+  {
+   "id": "out3",
+   "type": "text",
+   "x": 390,
+   "y": 180,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 220,
+    "y": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 352,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 316,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "main() starts. shared is a global, so it lives in the data segment — one copy for the whole process.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pthread_create(&t1, NULL, worker, &a) asks the thread library to run worker(&a) on a new thread T1. It returns 0 on success. The argument is a pointer — the thread reads the int it points to.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 runs worker: it reads id = 1 from the argument (private to T1's stack), then shared += 100 makes the shared variable 100.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 prints 'thread 1: shared = 100' and returns — returning from the start routine ends the thread, exactly like pthread_exit.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meanwhile main calls pthread_join(t1, NULL): it BLOCKS main until T1 finishes. This is how a thread is 'reaped' and how we get deterministic output.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now create T2 with argument &b and join it the same way. T2 reads id = 2 and adds another 100.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2's shared += 100 takes the SAME variable from 100 to 200 — T1's and T2's updates accumulated in one cell.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 200"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 prints 'thread 2: shared = 200' and ends; join(t2) returns.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    },
+    {
+     "id": "out2",
+     "set": {
+      "text": "T2: shared=200"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "main prints 'main: shared = 200'. Final output, in this order because of the joins: 100, 200, 200. (Compiled with gcc -pthread and re-run in the lesson's check.)",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 12
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    },
+    {
+     "id": "out2",
+     "set": {
+      "text": "T2: shared=200"
+     }
+    },
+    {
+     "id": "out3",
+     "set": {
+      "text": "main: shared=200"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "create → run → join, shared = 200"
+     }
+    }
+   ]
+  }
+ ]
+}

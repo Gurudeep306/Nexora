@@ -129,7 +129,7 @@ def walk(title, intro, jobs, algo, final_cap, final_status, pre=(), extra=None):
     def build(W):
         wide = W > 400
         pad = pad_of(wide)
-        qy, gy, ty = (40, 128, 200) if wide else (140, 76, 226)
+        qy, gy, ty = (40, 128, 200) if wide else (152, 76, 226)
         ch = 24 if wide else 20
         els = [
             {"id": "status", "type": "text", "x": (W - pad) if wide else pad, "y": 16 if wide else 13,
@@ -1123,9 +1123,9 @@ def pyq_2021():
         pad = pad_of(wide)
         els = [
             {"id": "status", "type": "text", "x": (W - pad) if wide else pad, "y": 16 if wide else 13, "text": "start", "anchor": "end" if wide else "start", "size": 13 if wide else 11, "tone": "accent", "weight": "bold"},
-            {"id": "rq", "type": "queue", "x": pad, "y": 36, "cell": 56 if wide else 60, "cap": 3, "items": ["c:10", "a:16", "b:20"], "label": "ready queue, shortest first", "mono": True},
-            {"id": "g", "type": "gantt", "x": pad, "y": 110 if wide else 128, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "Gantt chart", "size": 12 if wide else 10},
-            {"id": "ch", "type": "chart", "x": pad + (90 if wide else 0), "y": 170 if wide else 196, "w": W - 2 * pad - (180 if wide else 0), "h": 130,
+            {"id": "rq", "type": "queue", "x": pad, "y": 36 if wide else 48, "cell": 56 if wide else 60, "cap": 3, "items": ["c:10", "a:16", "b:20"], "label": "ready queue, shortest first", "mono": True},
+            {"id": "g", "type": "gantt", "x": pad, "y": 110 if wide else 150, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "Gantt chart", "size": 12 if wide else 10},
+            {"id": "ch", "type": "chart", "x": pad + (90 if wide else 0), "y": 170 if wide else 212, "w": W - 2 * pad - (180 if wide else 0), "h": 130,
              "bars": [{"label": "listed a,b,c", "value": 0}, {"label": "sorted c,a,b", "value": 0}], "max": 18, "label": "average waiting"},
         ]
         return {"title": "GATE 2021: the minimum average waiting time is 12", "height": 320 if wide else 350,

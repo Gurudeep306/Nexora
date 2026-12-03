@@ -133,7 +133,7 @@
    "size": 15,
    "weight": "bold",
    "narrow": {
-    "x": 34,
+    "x": 68,
     "y": 96.67,
     "size": 12
    }
@@ -149,7 +149,7 @@
    "weight": "bold",
    "tone": "accent",
    "narrow": {
-    "x": 34,
+    "x": 68,
     "y": 141.32999999999998,
     "size": 12
    }

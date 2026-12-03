@@ -93,7 +93,7 @@
    "id": "usbfiles",
    "type": "text",
    "x": 450.0,
-   "y": 250,
+   "y": 296,
    "text": "pic.jpg  docs/",
    "size": 12,
    "anchor": "start",
@@ -101,7 +101,7 @@
    "weight": "normal",
    "narrow": {
     "x": 192,
-    "y": 240,
+    "y": 285,
     "size": 10
    }
   },

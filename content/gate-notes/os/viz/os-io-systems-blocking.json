@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "title": "Blocking vs non-blocking I/O: park the process or return EAGAIN",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A read() on an empty pipe: blocking parks the process until an interrupt wakes it; non-blocking (O_NONBLOCK) returns -1/EAGAIN immediately. Watch the state diagram.",
+ "elements": [
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 190.0,
+   "cy": 80,
+   "r": 26,
+   "label": "running",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 75.0
+   }
+  },
+  {
+   "id": "blk",
+   "type": "node",
+   "cx": 450.0,
+   "cy": 80,
+   "r": 26,
+   "label": "blocked",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 265.0
+   }
+  },
+  {
+   "id": "rdy",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 200,
+   "r": 26,
+   "label": "ready",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 190
+   }
+  },
+  {
+   "id": "eag",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 310,
+   "r": 26,
+   "label": "EAGAIN",
+   "tone": "warning",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 300
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "run",
+   "to": "blk",
+   "head": "end",
+   "label": "blocking read"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "blk",
+   "to": "rdy",
+   "head": "end",
+   "label": "data arrived"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "rdy",
+   "to": "run",
+   "head": "end",
+   "label": "dispatched",
+   "curve": -0.25
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "run",
+   "to": "eag",
+   "head": "end",
+   "label": "O_NONBLOCK",
+   "tone": "warning",
+   "curve": 0.3
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 390,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "BLOCKING read (the default): the process calls read() on an empty pipe, the kernel finds no data, and moves the process from running to the BLOCKED (waiting) state. The CPU is given to other processes.",
+   "patches": [
+    {
+     "id": "run",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "blk",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read() with no data: process blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While blocked, the process consumes no CPU. When the data arrives (the writer wrote to the pipe), the controller interrupts, the ISR wakes the process: blocked -> ready.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "rdy",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data arrives -> interrupt wakes it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The scheduler dispatches it again: ready -> running, and read() returns the data. Total wait could be long, but the CPU was never wasted on this process.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "resumes and read() returns data",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NON-BLOCKING read: the fd is opened with O_NONBLOCK. read() on the empty pipe returns IMMEDIATELY with -1 and errno = EAGAIN — no blocking, no waiting; the process polls by trying again later.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "eag",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "O_NONBLOCK: read returns -1 EAGAIN at once",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So: blocking = kernel parks the process until the data is ready (no CPU wasted); non-blocking = the call never waits, the process must retry (or use poll/select to be told when ready). Same device, two contracts.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "blocking parks the process; non-blocking returns EAGAIN"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asynchronous I/O goes one step further: the call returns immediately and the kernel notifies (signal or completion callback) when the data IS in the buffer. Blocking and non-blocking both return only when the operation is done; async returns before.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "async: returns before the I/O finishes",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "version": 1,
+ "title": "Inside one virtual machine: the layers",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "A VM stack: guest apps, a full guest OS running de-privileged, the hypervisor, and the physical hardware. Watch one privileged instruction trap down and back.",
+ "elements": [
+  {
+   "id": "gh",
+   "type": "text",
+   "x": 20,
+   "y": 56,
+   "text": "GUEST (the VM)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "app",
+   "type": "box",
+   "x": 20,
+   "y": 66,
+   "w": 200,
+   "h": 30,
+   "label": "guest applications",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "w": 165
+   }
+  },
+  {
+   "id": "gos",
+   "type": "box",
+   "x": 20,
+   "y": 108,
+   "w": 200,
+   "h": 30,
+   "label": "guest OS, ring 1",
+   "tone": "accent",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "w": 165
+   }
+  },
+  {
+   "id": "hh",
+   "type": "text",
+   "x": 340,
+   "y": 56,
+   "text": "HOST",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "info",
+   "narrow": {
+    "x": 190,
+    "size": 11
+   }
+  },
+  {
+   "id": "vmm",
+   "type": "box",
+   "x": 340,
+   "y": 66,
+   "w": 200,
+   "h": 30,
+   "label": "hypervisor / VMM",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 190,
+    "w": 165
+   }
+  },
+  {
+   "id": "hos",
+   "type": "box",
+   "x": 340,
+   "y": 108,
+   "w": 200,
+   "h": 30,
+   "label": "host OS (type 2)",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 190,
+    "w": 165
+   }
+  },
+  {
+   "id": "hw",
+   "type": "box",
+   "x": 220.0,
+   "y": 158,
+   "w": 200,
+   "h": 30,
+   "label": "physical hardware",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 87.5,
+    "w": 165
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "app",
+   "to": "gos",
+   "label": "syscall",
+   "curve": 0.25
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "gos",
+   "to": "vmm",
+   "label": "TRAP",
+   "tone": "danger",
+   "dashed": true,
+   "curve": -0.3
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "vmm",
+   "to": "hw",
+   "label": "real I/O",
+   "curve": -0.5
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "vmm",
+   "to": "gos",
+   "label": "resume",
+   "tone": "success",
+   "dashed": true,
+   "curve": 0.3
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 274,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 374,
+    "size": 11
+   }
+  },
+  {
+   "id": "lbl",
+   "type": "text",
+   "x": 320.0,
+   "y": 304,
+   "text": "the hypervisor mediates every sensitive operation",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 170.0,
+    "y": 404
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One virtual machine is a stack: guest apps on a full guest OS that believes it owns the machine. Below it sits the hypervisor on the host.",
+   "patches": [
+    {
+     "id": "app",
+     "set": {
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "gos",
+     "set": {
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Inside the VM: apps + a whole OS",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guest OS is de-privileged: it runs in ring 1, not ring 0. Ordinary instructions run at full speed; nothing changes for them.",
+   "patches": [
+    {
+     "id": "gos",
+     "set": {
+      "label": "guest OS, ring 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Guest OS is NOT in ring 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A guest system call is handled inside the guest (app -> guest OS) with no hypervisor involvement — zero overhead.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Guest syscalls stay inside",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But a privileged instruction (LGDT, HLT, I/O) at ring 1 cannot be allowed: the CPU traps to the hypervisor (red arrow).",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger",
+      "dashed": false
+     }
+    },
+    {
+     "id": "vmm",
+     "set": {
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Privileged instr -> TRAP",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The hypervisor emulates the instruction on the VIRTUAL hardware, then resumes the guest (green arrow).",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Emulate on virtual hw, resume"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is trap-and-emulate: native speed when safe, hypervisor when not. The guest OS never knows the difference.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Trap-and-emulate in one line",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU rings make it enforceable: hypervisor ring 0, guest OS ring 1, guest apps ring 3. Hardware stops the guest, not software.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Rings: VMM 0, guest OS 1, apps 3",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a trap the hypervisor saves guest registers/PC into the VMCS, works, reloads and resumes — the guest sees only a slower instruction.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VMCS holds the guest state",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So one physical machine hosts many full OSes: consolidation, isolation, snapshots, live migration, several OSes on one laptop.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Many OSes per physical machine",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

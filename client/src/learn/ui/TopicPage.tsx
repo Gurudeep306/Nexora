@@ -12,6 +12,8 @@ import { ReaderTools } from '@/components/reader/ReaderTools'
 import { Outline } from '@/components/reader/Outline'
 import { EndOfLesson } from '@/components/reader/EndOfLesson'
 import { chapterNumber, courseOfTopic, isAiTopic, topicBase } from '../content/courses'
+import { isPlTopic, plTopicLangs } from '../content/languages/registry'
+import { PlLangMenu } from './PlLangPicker'
 import { Stuck, WhatYouNeed, WhereNext } from './AiWeb'
 import type { Block } from '../types'
 import { useTopic } from './useTopic'
@@ -230,6 +232,7 @@ export default function TopicPage() {
                 </span>
               )}
               <span className="nr-meta-actions">
+                {isPlTopic(topic.id) && <PlLangMenu langs={plTopicLangs(topic.id)} />}
                 <ReaderTools />
               </span>
             </div>

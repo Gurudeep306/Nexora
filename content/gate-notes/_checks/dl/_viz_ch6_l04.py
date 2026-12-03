@@ -207,7 +207,8 @@ def mod_n_clear(L):
     for j, lab in enumerate(["Q2", "Q1"]):
         p = gpins[j]
         s.line(f"gin{j}", [[p[0] - s.v(22, 16), p[1]], list(p)])
-        s.text(f"gl{j}", p[0] - s.v(26, 20), p[1], lab, s.v(13, 12), anchor="end", mono=True, weight="bold")
+        # staggered above/below their pin so the two labels never overlap
+        s.text(f"gl{j}", p[0] - s.v(26, 20), p[1] + (-8 if j == 0 else 8), lab, s.v(13, 12), anchor="end", mono=True, weight="bold")
     s.text("gt", gx + gw + s.v(26, 16), gy + gh + 12, "", s.v(13, 12), anchor="end", mono=True)
     x0, dx = s.v(110, 52), s.v(11.5, 6.3)
     h, rgap = s.v(18, 16), s.v(38, 34)

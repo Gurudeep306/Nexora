@@ -2,7 +2,7 @@
  "version": 1,
  "title": "GATE 1996: tracing an LRU list over four hex addresses",
  "width": 640,
- "height": 300,
+ "height": 360,
  "narrow": {
   "width": 340,
   "height": 360,

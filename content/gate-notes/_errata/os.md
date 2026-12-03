@@ -102,3 +102,24 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   of the paper's construct (lock-2 flags, `oslib_c3_02.py`) confirms: ME holds in every interleaving and
   a both-spinning deadlock state is reachable. The stored key A is kept; the brace rendering is the
   discrepancy. Re-derived in `ch3_l02_peterson-and-locks.py`.
+
+- **cse-1994-b-49-a** (stored edge list, `needsReview: true`): re-derived in
+  `content/gate-notes/_checks/os/ch3_l05_precedence-graphs.py`. The stored list
+  (S1→S3, S2→S3, S3→S4, S3→S6, S2→S4, S4→S5, S4→S6, S5→S6) mixes covering edges with
+  transitive ones (S2→S4 via S2→S3→S4, S4→S6 via S4→S5→S6) and omits the loop-back
+  edge S5→S3 that the `goto` after S5 really creates. Our transitive reduction of the
+  stored set is S1→S3, S2→S3, S3→S4, S4→S5, S5→S6, which is exactly the edge set of the
+  part-(b) answer `parbegin S1; S2 parend; S3; S4; S5; S6` — so the stored answers of (a)
+  and (b) agree under the transitive-reduction reading for one pass; a faithful graph of
+  the loop also contains the cycle S3→S4→S5→S3, which parbegin/parend alone cannot
+  express. Stored key kept; covered in lesson `precedence-graphs` (scene
+  `os-precedence-graphs-pyq-1994`, example `ex-pg-1994-loop`).
+
+- **cse-1996-b-69** (stored key: S1→S3, S2→S3, S3→S5, S4→S5): re-derived by exploring all
+  32 schedules in `ch3_l05_precedence-graphs.py` (`oslib_c3_05.forkjoin_edges`) under the
+  question's literal join semantics (decrement; terminate the caller if the new value is
+  not 0; continue if it is 0 — of k joiners of a counter initialised to k only the last
+  survives). The derived happens-before edges reduce exactly to the stored key — CONFIRMED.
+  Note for readers: some books phrase join as a countdown latch ("block until 0"); under
+  that reading the same program would let every joiner continue, which does not match the
+  official key — GATE's convention is the terminate-if-nonzero reading used here.

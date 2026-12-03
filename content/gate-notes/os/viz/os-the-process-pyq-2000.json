@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "title": "GATE 2000: what need not be saved on a context switch",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "The four options of cse-2000-a-1-20: the PCB saves the CPU state, but the TLB is only a cache.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 270,
+   "cellH": 34,
+   "rows": [
+    [
+     "option — item",
+     "saved on a switch?"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 168
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 360,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 480
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2000 asks which item need NOT necessarily be saved on a context switch between processes. The PCB holds the CPU state; the TLB is a hardware cache of translations.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PCB vs hardware cache"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Anything the CPU needs to resume the process (PC, registers) must be saved. A cache can always be rebuilt or flushed — so it need not be saved.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "caches are disposable"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: general registers. Verdict: yes — into the PCB.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: the tlb. Verdict: NO — flushed, not saved.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ],
+       [
+        "B — The TLB",
+        "NO — flushed, not saved"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: program counter. Verdict: yes — into the PCB.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ],
+       [
+        "B — The TLB",
+        "NO — flushed, not saved"
+       ],
+       [
+        "C — Program counter",
+        "yes — into the PCB"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: all of the above. Verdict: no — B is not saved.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ],
+       [
+        "B — The TLB",
+        "NO — flushed, not saved"
+       ],
+       [
+        "C — Program counter",
+        "yes — into the PCB"
+       ],
+       [
+        "D — All of the above",
+        "no — B is not saved"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "option D"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the saved set is exactly the PCB contents: PC, registers, state, scheduling, memory, I/O, accounting. Option D ('all of the above') fails because B is not saved.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ],
+       [
+        "B — The TLB",
+        "NO — flushed, not saved"
+       ],
+       [
+        "C — Program counter",
+        "yes — into the PCB"
+       ],
+       [
+        "D — All of the above",
+        "no — B is not saved"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D fails via B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Registers and the program counter define the process's execution state, so they MUST be saved in the PCB. The TLB is a cache of translations — it can simply be flushed, so it need not be saved. Answer: B.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option — item",
+        "saved on a switch?"
+       ],
+       [
+        "A — General registers",
+        "yes — into the PCB"
+       ],
+       [
+        "B — The TLB",
+        "NO — flushed, not saved"
+       ],
+       [
+        "C — Program counter",
+        "yes — into the PCB"
+       ],
+       [
+        "D — All of the above",
+        "no — B is not saved"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: B"
+     }
+    }
+   ]
+  }
+ ]
+}

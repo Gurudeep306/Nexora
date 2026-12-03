@@ -719,18 +719,18 @@ def pyq2004():
     p = F.pyq2004_cs49()
     givens = [["quantity", "value"],
               ["direct pointers", "10"],
-              ["indirect", "1 single, 1 double, 1 triple"],
+              ["indirect", "single+double+triple"],
               ["block size", "1 KiB = 1024 B"],
-              ["address", "32 bits = 4 B -> 256/block"]]
+              ["address", "32-bit -> 256/block"]]
     work = [["level", "blocks", "working"],
             ["addr/block", "256", "1024/4"],
-            ["direct", "10", "10 pointers in the inode"],
-            ["single", "256", "1 indirect block"],
+            ["direct", "10", "10 in the inode"],
+            ["single", "256", "1 indirect blk"],
             ["double", "65536", "256^2"],
             ["triple", "16777216", "256^3"],
-            ["total", str(p["blocks"]), "10+256+65536+16777216"],
+            ["total", str(p["blocks"]), f"= {p['blocks']}"],
             ["bytes", F.fmt(p["bytes"]), "blocks x 1024"],
-            ["power of two", "2^34", "2^34 <= total < 2^35"]]
+            ["power of two", "2^34", "2^34 < t < 2^35"]]
     caps = [
         "GATE 2004 Q49: a Unix-style inode has 10 direct pointers, one single, one double and one triple indirect pointer. Block = 1 KiB, block address = 32 bits, 48-bit integers are used. What is the maximum possible file size?",
         "A 32-bit address is 4 bytes, so one 1 KiB block holds 1024/4 = 256 addresses. (The 48-bit integers are a distractor — the disk address is 32 bits.)",
@@ -814,11 +814,11 @@ def pyq2019():
               ["direct pointers", "12"],
               ["indirect", "1 single, 1 double"],
               ["block size", "4 kB = 4096 B"],
-              ["address", "32 bits = 4 B -> 1024/block"]]
+              ["address", "32-bit -> 1024/block"]]
     work = [["level", "blocks", "working"],
             ["addr/block", "1024", "4096/4"],
             ["direct", "12", "12 pointers"],
-            ["single", "1024", "1 indirect block"],
+            ["single", "1024", "1 indirect blk"],
             ["double", "1048576", "1024^2"],
             ["total", "1049612", "12+1024+1048576"],
             ["bytes", F.fmt(p["bytes"]), "1049612 x 4096"],

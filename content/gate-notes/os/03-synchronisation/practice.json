@@ -1596,5 +1596,517 @@
       "sem-mutex"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Consider the concurrent program `S1; parbegin begin S2; S3 end; S4 parend; S5`. Which of the following is NOT an edge of its precedence graph?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S1 → S2"
+      },
+      {
+        "l": "B",
+        "t": "S2 → S3"
+      },
+      {
+        "l": "C",
+        "t": "S3 → S5"
+      },
+      {
+        "l": "D",
+        "t": "S2 → S5"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Apply the three rules: S1 precedes the parbegin, so S1→S2 and S1→S4. Inside branch 1, S2→S3. The lasts of the branches, S3 and S4, point to S5: S3→S5 and S4→S5.",
+      "S2→S5 is not an edge: S2 is not the last statement of its branch (S3 is), so only S3 connects to S5. Edges are S1→S2, S1→S4, S2→S3, S3→S5, S4→S5."
+    ],
+    "concept": "parbegin → graph conversion rules (fork/join/sequence).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "S3→S5 IS an edge: S3 is the last statement of its branch, and the last of every branch points to the statement after parend."
+      }
+    ],
+    "blocks": [
+      "pg-parbegin-to-graph"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many edges does the precedence graph of `S1; parbegin begin S2; S3 end; S4 parend; S5` have?",
+    "answer": 5,
+    "solution": [
+      "Edges: S1→S2, S1→S4 (S1 before the parbegin), S2→S3 (inside branch 1), S3→S5, S4→S5 (lasts of branches to S5).",
+      "Total 5."
+    ],
+    "concept": "Counting edges from parbegin structure.",
+    "common_wrong": [
+      {
+        "answer": [
+          4
+        ],
+        "why": "Forgetting one of the two join edges (S3→S5 or S4→S5), or counting a nonexistent S2→S5."
+      }
+    ],
+    "blocks": [
+      "pg-parbegin-to-graph"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which parbegin/parend program has the precedence graph with edges S1→S2, S1→S3, S2→S4, S3→S4, S4→S5?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S1; parbegin S2; S3 parend; S4; S5"
+      },
+      {
+        "l": "B",
+        "t": "S1; S2; parbegin S3; S4 parend; S5"
+      },
+      {
+        "l": "C",
+        "t": "parbegin S1; S2 parend; S3; S4; S5"
+      },
+      {
+        "l": "D",
+        "t": "S1; parbegin begin S2; S4 end; S3 parend; S5"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A gives: S1→S2, S1→S3 (fork rule); S2→S4, S3→S4 (join rule); S4→S5 (sequence). Exactly the 5 given edges.",
+      "B gives S1→S2 and S2→S3 (wrong). C gives S1→S3, S2→S3 but not S1→S2. D gives S1→S2, S1→S3, S2→S4, S4→S5 but not S3→S4."
+    ],
+    "concept": "graph → parbegin conversion.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "D misses S3→S4: S3 is a whole branch, so nothing inside another branch points to S4 from it."
+      }
+    ],
+    "blocks": [
+      "pg-graph-to-parbegin"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many legal execution orders (topological orders) does the precedence graph with edges S1→S3, S2→S3, S3→S5, S4→S5 have?",
+    "answer": 8,
+    "solution": [
+      "Ready set at start: {S1, S2, S4}. Enumerate every choice: S1,S2 may swap; S3 needs both; S4 anywhere before S5; S5 last.",
+      "Counting linear extensions gives 8 (verified by enumeration in the check script)."
+    ],
+    "concept": "Counting topological orders via the ready set.",
+    "common_wrong": [
+      {
+        "answer": [
+          6
+        ],
+        "why": "Forgetting that S4 can be placed in several positions before S5 (it is independent of S1, S2, S3)."
+      }
+    ],
+    "blocks": [
+      "pg-orders",
+      "trick-orders"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A synchronisation variable (join counter) is initialised to 3, and exactly three processes execute `join` on it. Under GATE's fork/join convention, what happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "All three processes continue after the join"
+      },
+      {
+        "l": "B",
+        "t": "The first two processes to join terminate; the last one (whose decrement makes the value 0) continues"
+      },
+      {
+        "l": "C",
+        "t": "All three processes terminate"
+      },
+      {
+        "l": "D",
+        "t": "Only the first process to join continues"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "join x decrements x; if the new value is not 0 the process terminates, if it is 0 it continues.",
+      "3→2 (terminate), 2→1 (terminate), 1→0 (continue). Exactly the last joiner survives."
+    ],
+    "concept": "GATE's join semantics (terminate if the new value is not 0).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would be a barrier/latch reading; GATE's join terminates all but the last joiner."
+      }
+    ],
+    "blocks": [
+      "pg-fork-join"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider the fork/join program: `N = 2; fork L2; S1; L1: join N; S3; goto end; L2: S2; goto L1; end:`. How many edges does its precedence graph have?",
+    "answer": 2,
+    "solution": [
+      "N = 2 is joined by exactly two processes: the main process (after S1) and the forked child (after S2).",
+      "The last joiner sees 0 and survives to run S3, so S3 requires both joins: edges S1→S3 and S2→S3. Total 2 (verified by exploring all schedules)."
+    ],
+    "concept": "fork/join → precedence graph.",
+    "common_wrong": [
+      {
+        "answer": [
+          1
+        ],
+        "why": "Only one of S1/S2 is not enough: the surviving joiner may be either process, so S3 needs both S1 and S2 in every run."
+      }
+    ],
+    "blocks": [
+      "pg-fork-join-graph",
+      "ex-fj-mini"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these precedence graphs CANNOT be expressed by a parbegin/parend program alone (without semaphores)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A chain: S1→S2→S3"
+      },
+      {
+        "l": "B",
+        "t": "A tree: S1→S2, S1→S3"
+      },
+      {
+        "l": "C",
+        "t": "A diamond: S1→S2, S1→S3, S2→S4, S3→S4"
+      },
+      {
+        "l": "D",
+        "t": "The N-graph: a→b, c→b, c→d"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Series-parallel graphs reduce to one edge by series/parallel merges. The chain, tree and diamond all reduce (diamond: merge S2, merge S3, merge duplicate S1→S4 edges).",
+      "The N-graph gets stuck: b has in-degree 2, c has out-degree 2, and no series pair or duplicate exists. It is not series-parallel."
+    ],
+    "concept": "Series-parallel characterisation of parbegin-expressible graphs.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The diamond IS series-parallel: S1; parbegin S2; S3 parend; S4 expresses it exactly."
+      }
+    ],
+    "blocks": [
+      "pg-series-parallel"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum number of semaphores needed to enforce the precedence graph with edges S1→S2, S1→S3, S2→S4, S3→S4, S1→S4 (one semaphore per edge of the transitive reduction, all initialised to 0)?",
+    "answer": 4,
+    "solution": [
+      "S1→S4 is transitive (S1→S2→S4 and S1→S3→S4 already force it), so it needs no semaphore.",
+      "Transitive reduction: S1→S2, S1→S3, S2→S4, S3→S4 — 4 edges, hence 4 semaphores."
+    ],
+    "concept": "Minimum semaphores = edges of the transitive reduction.",
+    "common_wrong": [
+      {
+        "answer": [
+          5
+        ],
+        "why": "Counting the transitive edge S1→S4 too; it is implied by the two length-2 paths."
+      }
+    ],
+    "blocks": [
+      "pg-sem-min-def",
+      "trick-tr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "To enforce the precedence edge Si→Sj with a semaphore s, the correct construction is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "s = 1; Si runs P(s) after itself, Sj runs V(s) before itself"
+      },
+      {
+        "l": "B",
+        "t": "s = 1; Sj runs P(s) before itself, Si runs V(s) after itself"
+      },
+      {
+        "l": "C",
+        "t": "s = 0; Sj runs P(s) before itself, Si runs V(s) after itself"
+      },
+      {
+        "l": "D",
+        "t": "s = 0; Si runs P(s) after itself, Sj runs V(s) before itself"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "With s = 0, Sj's P(s) blocks (value goes to −1) until Si runs V(s) after finishing — exactly 'Sj starts only after Si finishes'.",
+      "s = 1 would let Sj through immediately (nothing enforced); putting P on the predecessor's side makes no sense."
+    ],
+    "concept": "One semaphore per edge: init 0, successor P's before itself, predecessor V's after itself.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Initial value 1 means the first P succeeds without waiting — the edge would not be enforced."
+      }
+    ],
+    "blocks": [
+      "pg-sem-enforce"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four statements print 'a', 'b', 'c', 'd' (A, B, C, D). The only precedence constraints are A→C and B→C. How many different output strings are possible?",
+    "answer": 8,
+    "solution": [
+      "Enumerate the topological orders of {A,B,C,D} with A<C and B<C; D is unconstrained.",
+      "There are 8 such orders, and since each statement is an atomic print, the outputs are in one-to-one correspondence: abcd, abdc, adbc, bacd, badc, bdac, dabc, dbac."
+    ],
+    "concept": "Possible outputs = number of topological orders for atomic statements.",
+    "common_wrong": [
+      {
+        "answer": [
+          6
+        ],
+        "why": "Forgetting that D can appear in any of the 4 positions, not just at the end."
+      }
+    ],
+    "blocks": [
+      "pg-outputs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "x = 0. Statement A runs `x = x + 1` and statement B runs `x = x + 2`, with no precedence edge between them (each is read-then-write). How many different final values of x are possible?",
+    "answer": 3,
+    "solution": [
+      "Serial orders: (0+1)+2 = 3 and (0+2)+1 = 3.",
+      "Overlapped (both read 0): A writes 1 last → 1, or B writes 2 last → 2. So the possible finals are {1, 2, 3}."
+    ],
+    "concept": "Possible final values from micro-step interleavings (lost updates).",
+    "common_wrong": [
+      {
+        "answer": [
+          1
+        ],
+        "why": "Only the serial value 3 misses the two lost-update interleavings."
+      }
+    ],
+    "blocks": [
+      "ex-pg-values2",
+      "pg-bernstein"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q12",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "S1 reads x and writes y; S2 reads z and writes w; S3 reads x and writes x. By Bernstein's conditions, which pairs may run concurrently in any order?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S1 and S2"
+      },
+      {
+        "l": "B",
+        "t": "S1 and S3"
+      },
+      {
+        "l": "C",
+        "t": "S2 and S3"
+      },
+      {
+        "l": "D",
+        "t": "No pair may run concurrently"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "S1 vs S2: I1∩W2={x}∩{w}=∅, W1∩I2={y}∩{z}=∅, W1∩W2={y}∩{w}=∅ — safe.",
+      "S1 vs S3: I1∩W3={x}∩{x}≠∅ — conflict. S2 vs S3: all intersections empty — safe."
+    ],
+    "concept": "Bernstein's conditions I1∩W2=∅, W1∩I2=∅, W1∩W2=∅.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "S1 and S3 conflict: S1 reads x while S3 writes x (I1∩W3 ≠ ∅)."
+      }
+    ],
+    "blocks": [
+      "pg-bernstein"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A set of processes can be implemented using ONLY parbegin/parend (no semaphores) if and only if its precedence graph is ______.",
+    "options": [
+      {
+        "l": "A",
+        "t": "a tree"
+      },
+      {
+        "l": "B",
+        "t": "any DAG"
+      },
+      {
+        "l": "C",
+        "t": "a series-parallel (properly nested) graph"
+      },
+      {
+        "l": "D",
+        "t": "a complete graph"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "parbegin/parend builds graphs by series and parallel composition only, so exactly the series-parallel graphs are expressible (GATE 1991-a-1-xii).",
+      "The N-graph is a DAG but not series-parallel and cannot be expressed."
+    ],
+    "concept": "Series-parallel iff parbegin-expressible.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Not every DAG: the N-shape (a→b, c→b, c→d) is a DAG that no nesting of parbegin can produce."
+      }
+    ],
+    "blocks": [
+      "pg-series-parallel"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The precedence graph has edges S1→S2, S1→S3, S1→S4, S1→S5, S2→S4, S4→S5, S3→S5 (7 edges drawn). What is the minimum number of semaphores (one per edge of the transitive reduction) needed to enforce it?",
+    "answer": 5,
+    "solution": [
+      "S1→S4 is implied by S1→S2→S4; S1→S5 is implied by S1→S3→S5 (and by S1→S2→S4→S5). Both are transitive.",
+      "Transitive reduction: S1→S2, S1→S3, S2→S4, S3→S5, S4→S5 — 5 edges, so 5 semaphores."
+    ],
+    "concept": "Dropping transitive edges before counting semaphores.",
+    "common_wrong": [
+      {
+        "answer": [
+          7
+        ],
+        "why": "All 7 drawn edges counted; the two direct S1→S4/S1→S5 edges are already enforced by the longer paths."
+      }
+    ],
+    "blocks": [
+      "trick-tr",
+      "pg-sem-min-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-05-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about precedence graphs and the concurrent-program notations are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every legal run of a concurrent program follows one topological order of its precedence graph"
+      },
+      {
+        "l": "B",
+        "t": "join x decrements x, and the process terminates if the new value is not 0"
+      },
+      {
+        "l": "C",
+        "t": "In a cobegin program where all semaphores start at 0, each V(x)→P(x) pair on the same semaphore creates a precedence edge"
+      },
+      {
+        "l": "D",
+        "t": "The branches of a parbegin always have precedence edges between them"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: a legal run respects every arrow, hence is a topological order. B: GATE's join convention (1996). C: P(x) can pass only after another branch's V(x).",
+      "D is false: branches of a parbegin are concurrent — no edges between them."
+    ],
+    "concept": "Core facts: topological orders, join semantics, V→P edges, parbegin branches.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false — sibling branches of a parbegin never constrain each other; only their first/last statements connect outward."
+      }
+    ],
+    "blocks": [
+      "pg-def",
+      "pg-fork-join",
+      "pg-vp-edge",
+      "pg-parbegin"
+    ],
+    "source": "nexora"
   }
 ]

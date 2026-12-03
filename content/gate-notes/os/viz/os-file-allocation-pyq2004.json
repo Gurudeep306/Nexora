@@ -43,7 +43,7 @@
     ],
     [
      "indirect",
-     "1 single, 1 double, 1 triple"
+     "single+double+triple"
     ],
     [
      "block size",
@@ -51,7 +51,7 @@
     ],
     [
      "address",
-     "32 bits = 4 B -> 256/block"
+     "32-bit -> 256/block"
     ]
    ],
    "header": true,
@@ -176,7 +176,7 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ]
       ],
       "highlight": [
@@ -223,12 +223,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ]
       ],
       "highlight": [
@@ -275,12 +275,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -332,12 +332,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -394,12 +394,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -414,7 +414,7 @@
        [
         "total",
         "16843018",
-        "10+256+65536+16777216"
+        "= 16843018"
        ]
       ],
       "highlight": [
@@ -461,12 +461,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -481,7 +481,7 @@
        [
         "total",
         "16843018",
-        "10+256+65536+16777216"
+        "= 16843018"
        ],
        [
         "bytes",
@@ -533,12 +533,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -553,7 +553,7 @@
        [
         "total",
         "16843018",
-        "10+256+65536+16777216"
+        "= 16843018"
        ],
        [
         "bytes",
@@ -563,7 +563,7 @@
        [
         "power of two",
         "2^34",
-        "2^34 <= total < 2^35"
+        "2^34 < t < 2^35"
        ]
       ],
       "highlight": [
@@ -610,12 +610,12 @@
        [
         "direct",
         "10",
-        "10 pointers in the inode"
+        "10 in the inode"
        ],
        [
         "single",
         "256",
-        "1 indirect block"
+        "1 indirect blk"
        ],
        [
         "double",
@@ -630,7 +630,7 @@
        [
         "total",
         "16843018",
-        "10+256+65536+16777216"
+        "= 16843018"
        ],
        [
         "bytes",
@@ -640,7 +640,7 @@
        [
         "power of two",
         "2^34",
-        "2^34 <= total < 2^35"
+        "2^34 < t < 2^35"
        ]
       ],
       "highlight": [

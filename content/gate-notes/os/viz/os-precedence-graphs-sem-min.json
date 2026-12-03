@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "title": "Minimum semaphores = edges of the transitive reduction",
+ "width": 640,
+ "height": 328,
+ "narrow": {
+  "width": 340,
+  "height": 328,
+  "below": 560
+ },
+ "intro": "7 drawn edges, but S1→S4 and S1→S5 are implied by longer paths. Only the 5 covering edges need a semaphore each.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 16,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 128,
+   "r": 16,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 616,
+   "cy": 128,
+   "r": 16,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 186,
+   "r": 16,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 244,
+   "r": 16,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S4",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S5",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "tS1_S4",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "tS1_S5",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "dashed": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 288,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A precedence graph may be drawn with every implied edge included. Here all 7 drawn edges are shown; watch which ones are covering edges and which are only implied.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S4 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS1_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S5 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS1_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S4 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S5 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS3_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S4→S5 drawn. Is it covering, or already implied by a longer path?",
+   "patches": [
+    {
+     "id": "eS4_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S1→S4 is transitive (a longer path already forces it), so it needs NO semaphore of its own — the successor's P can wait on the covering edge's semaphore instead.",
+   "patches": [
+    {
+     "id": "eS1_S4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "tS1_S4",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S1→S5 is transitive (a longer path already forces it), so it needs NO semaphore of its own — the successor's P can wait on the covering edge's semaphore instead.",
+   "patches": [
+    {
+     "id": "eS1_S5",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "tS1_S5",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Covering (transitive-reduction) edges: 5 — S1→S2, S1→S3, S2→S4, S3→S5, S4→S5. Minimum semaphores for the safe one-per-edge construction: 5. Same-source edges can share one counting semaphore when the source signals once per edge (IT-2005-42 style).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "min semaphores = 5 (TR edges)"
+     }
+    }
+   ]
+  }
+ ]
+}

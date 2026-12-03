@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "title": "Density: 15 VMs vs 634 containers on a 64 GB host",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "A 64 GB host fits 15 VMs (4 GB guest + 0.15 GB hypervisor overhead each, minus 0.5 GB base) but 634 containers (0.1 GB each, kernel shared).",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "One host: 64 GB RAM",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 62,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "VMs (15)",
+     "value": 15,
+     "tone": "warning"
+    },
+    {
+     "label": "containers (634)",
+     "value": 634,
+     "tone": "success"
+    }
+   ],
+   "max": 634,
+   "unit": " units",
+   "label": "units per host",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 250,
+   "cellW": 200,
+   "cellH": 22,
+   "rows": [
+    [
+     "host 64 GB",
+     "per unit",
+     "count"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 260,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 386,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 466,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Why density matters: a dedicated server is typically 5-15% busy. Packing many units per host is where virtualization and containers make money.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "One busy host beats ten idle",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count the RAM: 64 GB total. Subtract what the platform itself needs, then divide by what one unit costs. The same arithmetic decides VM counts and container counts.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "count = (RAM - base) / per-unit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The hypervisor needs ~0.5 GB, leaving 63.5 GB. Each VM costs 4 GB guest RAM + 0.15 GB hypervisor bookkeeping (VMCS, EPT, virtual devices) = 4.15 GB.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "host 64 GB",
+        "per unit",
+        "count"
+       ],
+       [
+        "hypervisor base",
+        "0.5 GB",
+        "-"
+       ],
+       [
+        "VM: guest+overhead",
+        "4.15 GB",
+        "15"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "63.5 / 4.15 = 15.3 -> 15 VMs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "floor(63.5 / 4.15) = 15 VMs. Each has its own kernel, boot and crash domain — that is what the 4 GB per VM buys.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "host 64 GB",
+        "per unit",
+        "count"
+       ],
+       [
+        "hypervisor base",
+        "0.5 GB",
+        "-"
+       ],
+       [
+        "VM: guest+overhead",
+        "4.15 GB",
+        "15"
+       ],
+       [
+        "container base",
+        "0.5 GB",
+        "-"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "VMs (15)",
+        "value": 15,
+        "tone": "warning"
+       },
+       {
+        "label": "containers (634)",
+        "value": 0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "15 VMs fit",
+      "tone": "warning",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Containers share the kernel (~0.5 GB once); each costs only its ~100 MB app: floor(63.5 / 0.1) = 634 — over 40x the VM density.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "host 64 GB",
+        "per unit",
+        "count"
+       ],
+       [
+        "hypervisor base",
+        "0.5 GB",
+        "-"
+       ],
+       [
+        "VM: guest+overhead",
+        "4.15 GB",
+        "15"
+       ],
+       [
+        "container base",
+        "0.5 GB",
+        "-"
+       ],
+       [
+        "container app",
+        "0.1 GB",
+        "634"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "63.5/0.1 = 634 containers",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In practice pids.max, net interfaces, inodes and CPU quotas bind first — RAM is one of several cgroup-capped resources.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cgroups cap CPU/pids/IO too",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU density follows the same pattern: each VM needs whole vCPUs scheduled by the hypervisor; containers timeshare all cores under cgroup quotas, so hundreds can share 16 cores.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "vCPUs per VM; cores shared by ct",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 15 VMs vs 634 containers per 64 GB host. Density is why data centres pack containers; isolation is why VMs stay at the boundary.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "VMs (15)",
+        "value": 15,
+        "tone": "warning"
+       },
+       {
+        "label": "containers (634)",
+        "value": 634,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "15 VMs vs 634 containers",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

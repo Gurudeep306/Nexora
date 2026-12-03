@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "title": "GATE 1992: parbegin/parend program → precedence graph",
+ "width": 640,
+ "height": 378,
+ "narrow": {
+  "width": 340,
+  "height": 576,
+  "below": 560
+ },
+ "intro": "The program S1; parbegin (S2;S4) / (S3; parbegin S5; (S6;S8) parend) / S7 parend; S9. Watch each structural rule add its edges to the graph.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 266,
+   "cy": 70,
+   "r": 15,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 268
+   }
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 266,
+   "cy": 126,
+   "r": 15,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 324
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 266,
+   "cy": 182,
+   "r": 15,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 380
+   }
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 448,
+   "cy": 126,
+   "r": 15,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 324
+   }
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 448,
+   "cy": 182,
+   "r": 15,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 380
+   }
+  },
+  {
+   "id": "nS6",
+   "type": "node",
+   "cx": 630,
+   "cy": 182,
+   "r": 15,
+   "label": "S6",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 380
+   }
+  },
+  {
+   "id": "nS8",
+   "type": "node",
+   "cx": 266,
+   "cy": 238,
+   "r": 15,
+   "label": "S8",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 436
+   }
+  },
+  {
+   "id": "nS7",
+   "type": "node",
+   "cx": 630,
+   "cy": 126,
+   "r": 15,
+   "label": "S7",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 324
+   }
+  },
+  {
+   "id": "nS9",
+   "type": "node",
+   "cx": 266,
+   "cy": 294,
+   "r": 15,
+   "label": "S9",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 492
+   }
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S7",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS7",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S6",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS6",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S9",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS5_S9",
+   "type": "arrow",
+   "from": "nS5",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS6_S8",
+   "type": "arrow",
+   "from": "nS6",
+   "to": "nS8",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS7_S9",
+   "type": "arrow",
+   "from": "nS7",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS8_S9",
+   "type": "arrow",
+   "from": "nS8",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 40,
+   "w": 218,
+   "lineH": 17,
+   "lines": [
+    "S1",
+    "parbegin",
+    "begin S2; S4 end;",
+    "begin",
+    "S3;",
+    "parbegin",
+    "S5;",
+    "begin S6; S8 end",
+    "parend",
+    "end;",
+    "S7",
+    "parend;",
+    "S9"
+   ],
+   "current": 0,
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 36,
+    "w": 316,
+    "lineH": 16
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 338,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 536,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the parbegin program top to bottom. S1 is a plain statement: it runs first. Then parbegin opens three branches that all become ready at once: 'S2; S4', 'S3; …', and 'S7'.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S2: S1 is the statement before parbegin, so it precedes the first statement of every branch.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3: S1 is the statement before parbegin, so it precedes the first statement of every branch.",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S7: S1 is the statement before parbegin, so it precedes the first statement of every branch.",
+   "patches": [
+    {
+     "id": "eS1_S7",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S4: inside a branch, each statement precedes the next one in that branch.",
+   "patches": [
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S5: inside a branch, each statement precedes the next one in that branch.",
+   "patches": [
+    {
+     "id": "eS3_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S6: inside a branch, each statement precedes the next one in that branch.",
+   "patches": [
+    {
+     "id": "eS3_S6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S4→S9: the last statement of every branch precedes S9, which follows parend.",
+   "patches": [
+    {
+     "id": "eS4_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S5→S9: the last statement of every branch precedes S9, which follows parend.",
+   "patches": [
+    {
+     "id": "eS5_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S6→S8: inside a branch, each statement precedes the next one in that branch.",
+   "patches": [
+    {
+     "id": "eS6_S8",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S7→S9: the last statement of every branch precedes S9, which follows parend.",
+   "patches": [
+    {
+     "id": "eS7_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S8→S9: the last statement of every branch precedes S9, which follows parend.",
+   "patches": [
+    {
+     "id": "eS8_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done: 11 edges. Rule: the statement(s) before a parbegin point into the first statement of each branch; the last statement(s) of each branch point to whatever follows the parend. Branches never point into each other — they run concurrently. (GATE 1992-b-12-a.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "11 edges, S9 last"
+     }
+    }
+   ]
+  }
+ ]
+}

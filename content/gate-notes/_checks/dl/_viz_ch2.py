@@ -377,13 +377,21 @@ def law_cards():
     els = [*heads("Proof by truth table (perfect induction)", "Proof by truth table", W),
            text("sub", W / 2, 54, "", {"x": NW / 2, "y": 52, "size": 13}, anchor="middle", size=15, tone="accent")]
     steps = []
+    # The three cards are stacked vertically, never on top of each other, so no
+    # two cards' cell labels can ever overlap (a card swap cross-fades in place).
+    ycur, nycur, ch, nch = 78, 72, 26, 24
+    wbottom, nbottom = ycur, nycur
     for k, (title, vars_, cols, target) in enumerate(cards):
         heads_ = vars_ + [c.replace("'", "′").replace(" ", "") for c in cols]
         body = [[str(r[v]) for v in vars_] + [str(bl.ev(bl.parse(c), r)) for c in cols] for r in bl.rows(vars_)]
         ncol = len(heads_)
         cw, ncw = 78, 52
         x0, nx0 = (W - ncol * cw) / 2, (NW - ncol * ncw) / 2
-        els.append(tbl(f"c{k}", x0, 80, cw, 30, [heads_] + [[" "] * ncol for _ in body], {"x": nx0, "y": 76, "cellW": ncw, "cellH": 28}, hidden=True))
+        nrow = 1 + len(body)
+        els.append(tbl(f"c{k}", x0, ycur, cw, ch, [heads_] + [[" "] * ncol for _ in body], {"x": nx0, "y": nycur, "cellW": ncw, "cellH": nch}, hidden=True))
+        ycur += nrow * ch + 14
+        nycur += nrow * nch + 14
+        wbottom, nbottom = ycur - 14, nycur - 14
         tcol = [str(v) for v in bl.tt(target, vars_)]
         eqcols = [j for j in range(ncol) if [r[j] for r in body] == tcol]
         assert len(eqcols) == [3, 2, 2][k]
@@ -394,7 +402,7 @@ def law_cards():
         same = ", ".join(heads_[j] for j in eqcols)
         steps.append(step(f"Fill each column from the definitions. The highlighted columns {same} agree on every row. With only {2 ** len(vars_)} possible rows, that is a complete proof.",
                           (f"c{k}", {"rows": [heads_] + body, "highlight": [[i + 1, j] for i in range(len(body)) for j in eqcols]})))
-    return spec("Proving Boolean laws by truth table", (W, 250), (NW, 240),
+    return spec("Proving Boolean laws by truth table", (W, wbottom + 16), (NW, nbottom + 16),
                 "Three laws, each proved by listing every case: idempotence, absorption, and the redundant-literal rule.", els, steps)
 
 
@@ -542,8 +550,8 @@ def xor_controlled_inverter():
            wire("wx", [gx - 120, p[0][1]], p[0], {"points": [[ngx - 100, q[0][1]], q[0]]}),
            wire("wc", [gx - 120, p[1][1]], p[1], {"points": [[ngx - 100, q[1][1]], q[1]]}, tone="accent"),
            wire("wo", o, [o[0] + 60, o[1]], {"points": [r, [r[0] + 50, r[1]]]}),
-           text("lx", gx - 130, p[0][1], "data x", {"x": ngx - 106, "y": q[0][1] - 12, "size": 12}, anchor="end", size=15, weight="bold"),
-           text("lc", gx - 130, p[1][1], "control c", {"x": ngx - 106, "y": q[1][1] + 14, "size": 12}, anchor="end", size=15, weight="bold", tone="accent"),
+           text("lx", gx - 130, p[0][1], "data x", {"x": ngx - 72, "y": q[0][1] - 12, "size": 12}, anchor="end", size=15, weight="bold"),
+           text("lc", gx - 130, p[1][1], "control c", {"x": ngx - 72, "y": q[1][1] + 14, "size": 12}, anchor="end", size=15, weight="bold", tone="accent"),
            text("vo", o[0] + 74, o[1], "", {"x": r[0] + 60, "y": r[1], "size": 14}, anchor="start", size=16, weight="bold", mono=True),
            text("mode", W / 2, 200, "", {"x": NW / 2, "y": 210, "size": 13}, anchor="middle", size=16, weight="bold"),
            tbl("t", 220, 230, 66, 26, [["c", "x", "x ⊕ c"]] + [[" "] * 3 for _ in range(4)], {"x": 81, "y": 236, "cellW": 66, "cellH": 24})]
@@ -583,10 +591,10 @@ def xor_parity_chain():
         els.append(gate(f"g{k}", x, y, gw, gh, "xor", {"x": nx, "y": ny, "w": 50, "h": 38}))
         if k == 0:
             els.append(wire("wA", [60, p[0][1]], p[0], {"points": [[24, q[0][1]], q[0]]}))
-            els.append(text("lA", 52, p[0][1], "A = 1", {"x": 20, "y": q[0][1] - 10, "size": 11}, anchor="end", size=14, mono=True, weight="bold"))
+            els.append(text("lA", 52, p[0][1], "A = 1", {"x": 36, "y": q[0][1] - 10, "size": 11}, anchor="end", size=14, mono=True, weight="bold"))
         src = names[k + 1]
         els.append(wire(f"w{src}", [60, p[1][1]], p[1], {"points": [[24, q[1][1]], q[1]]}))
-        els.append(text(f"l{src}", 52, p[1][1], f"{src} = {bits_in[k + 1]}", {"x": 20, "y": q[1][1] + 8, "size": 11}, anchor="end", size=14, mono=True, weight="bold"))
+        els.append(text(f"l{src}", 52, p[1][1], f"{src} = {bits_in[k + 1]}", {"x": 36, "y": q[1][1] + 8, "size": 11}, anchor="end", size=14, mono=True, weight="bold"))
         if k < 2:
             p2, _ = pins("xor", *G[k + 1], gw, gh)
             q2, _ = pins("xor", *NG[k + 1], 50, 38)
@@ -822,7 +830,7 @@ def nand_builds():
     W, NW = 660, 360
     els = [*heads("Everything from NAND: NOT, AND and OR", "Everything from NAND", W)]
     els += mini_circuit("n", [("g", "nand", (40, 70), ["x", "x"])], {"x": 88}, "x′", 0, 30, 0)
-    els += mini_circuit("a", [("g1", "nand", (40, 160), ["A", "B"]), ("g2", "nand", (120, 160), ["g1", "g1"])], {"A": 172, "B": 184}, "AB", 0, 30, 10)
+    els += mini_circuit("a", [("g1", "nand", (40, 160), ["A", "B"]), ("g2", "nand", (120, 160), ["g1", "g1"])], {"A": 166, "B": 190}, "AB", 0, 30, 10)
     els += mini_circuit("o", [("g1", "nand", (40, 60), ["A", "A"]), ("g2", "nand", (40, 130), ["B", "B"]), ("g3", "nand", (130, 95), ["g1", "g2"])],
                         {"A": 78, "B": 148}, "A + B", 330, 30, 210)
     els.append(text("cnt", W / 2, 270, "", {"x": NW / 2, "y": 470, "size": 12}, anchor="middle", size=15))
@@ -977,9 +985,10 @@ def completeness_checklist():
     W, NW = 660, 360
     blank = [[r[0]] + [" "] * 6 for r in rows_]
     els = [*heads("Post's test: a set must escape all five classes", "Post's five classes", W),
-           tbl("t", 30, 60, 85, 30, [head] + blank, {"x": 4, "y": 56, "cellW": 50, "cellH": 28}),
-           text("leg", W / 2, 320, "T0: 0-preserving · T1: 1-preserving · S: self-dual · M: monotone · A: affine. ✓ = some member is outside the class.",
+           tbl("t", 30, 60, 85, 30, [head] + blank, {"x": 10, "y": 56, "cellW": 48, "cellH": 28}),
+           text("leg", W / 2, 312, "T0: 0-preserving · T1: 1-preserving · S: self-dual · M: monotone · A: affine.",
                 "wide", anchor="middle", size=12),
+           text("leg2", W / 2, 330, "✓ = some member is outside the class", "wide", anchor="middle", size=12),
            text("legn", NW / 2, 290, "✓ = a member escapes the class", "narrow", anchor="middle", size=11)]
     st, cur = [], [r[:] for r in blank]
     why = ["NAND escapes every class: NAND(0, 0) = 1, NAND(1, 1) = 0, it is not self-dual, not monotone (0 → 1 lowers it) and not affine. Complete on its own.",

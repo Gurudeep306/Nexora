@@ -708,9 +708,9 @@ def pyq_2002():
         wide = W > 400
         pad = 20 if wide else 14
         els = [
-            {"id": "fa", "type": "text", "x": pad, "y": 36, "text": "(a) more than one program in memory", "size": 13 if wide else 12},
+            {"id": "fa", "type": "text", "x": pad, "y": 30 if wide else 32, "text": "(a) more than one program in memory", "size": 13 if wide else 12},
             {"id": "g1", "type": "gantt", "x": pad, "y": 62, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": 60, "bars": [], "cursor": 0, "label": "only (a): P waits for I/O"},
-            {"id": "fb", "type": "text", "x": pad, "y": 136 if wide else 142, "text": "(a) + (b) another program runs when one waits for I/O", "size": 13 if wide else 12},
+            {"id": "fb", "type": "text", "x": pad, "y": 130 if wide else 142, "text": "(a) + (b) another program runs when one waits for I/O", "size": 13 if wide else 12},
             {"id": "g2", "type": "gantt", "x": pad, "y": 162 if wide else 170, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": 60, "bars": [], "cursor": 0, "label": "(a)+(b): Q fills the gap"},
             {"id": "fc", "type": "text", "x": pad, "y": 236 if wide else 246, "text": "(c) a new program starts when one terminates", "size": 13 if wide else 12},
             {"id": "note", "type": "text", "x": W / 2, "y": 268 if wide else 280, "anchor": "middle", "text": "", "size": 13 if wide else 12, "weight": "bold"},

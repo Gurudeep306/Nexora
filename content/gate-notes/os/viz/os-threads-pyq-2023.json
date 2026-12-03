@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "title": "Context switch T1→T2 inside one process (GATE 2023 walkthrough)",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Switching from thread T1 to thread T2 of the SAME process: the CPU state must be saved and restored; the memory state (address space) is identical, so it is NOT saved.",
+ "elements": [
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 20,
+   "y": 36,
+   "cellW": 240,
+   "cellH": 30,
+   "rows": [
+    [
+     "register / state",
+     "saved on T1→T2 (same process)?"
+    ],
+    [
+     "program counter",
+     ""
+    ],
+    [
+     "stack pointer",
+     ""
+    ],
+    [
+     "general-purpose registers",
+     ""
+    ],
+    [
+     "page-table base register",
+     ""
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 190,
+    "cellH": 28
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 200,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 216,
+    "size": 12
+   }
+  },
+  {
+   "id": "cmp",
+   "type": "text",
+   "x": 320,
+   "y": 240,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170,
+    "y": 262,
+    "size": 11
+   }
+  },
+  {
+   "id": "ans",
+   "type": "text",
+   "x": 320,
+   "y": 285,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 315,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The question (GATE 2023): which of these must be saved when switching from thread T1 to thread T2 of the same process? Fill the table.",
+   "patches": []
+  },
+  {
+   "caption": "program counter: saved — CPU state — each thread is at its own instruction with its own registers.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "register / state",
+        "saved on T1→T2 (same process)?"
+       ],
+       [
+        "program counter",
+        "yes"
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "general-purpose registers",
+        ""
+       ],
+       [
+        "page-table base register",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "stack pointer: saved — CPU state — each thread is at its own instruction with its own registers.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "register / state",
+        "saved on T1→T2 (same process)?"
+       ],
+       [
+        "program counter",
+        "yes"
+       ],
+       [
+        "stack pointer",
+        "yes"
+       ],
+       [
+        "general-purpose registers",
+        ""
+       ],
+       [
+        "page-table base register",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "general-purpose registers: saved — CPU state — each thread is at its own instruction with its own registers.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "register / state",
+        "saved on T1→T2 (same process)?"
+       ],
+       [
+        "program counter",
+        "yes"
+       ],
+       [
+        "stack pointer",
+        "yes"
+       ],
+       [
+        "general-purpose registers",
+        "yes"
+       ],
+       [
+        "page-table base register",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "page-table base register: NOT saved — part of the ADDRESS SPACE — identical for T1 and T2, nothing to save.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "register / state",
+        "saved on T1→T2 (same process)?"
+       ],
+       [
+        "program counter",
+        "yes"
+       ],
+       [
+        "stack pointer",
+        "yes"
+       ],
+       [
+        "general-purpose registers",
+        "yes"
+       ],
+       [
+        "page-table base register",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: switching between PROCESSES must also save the page-table base register, because each process has a different address space. Same-process thread switch skips exactly that.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "process switch also saves page-table base; thread switch does not"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "text": "process switch saves 7 items, thread switch 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory hook: on a PROCESS switch the page-table base register WOULD be saved, because the next process has a different address space. The same-process thread switch is exactly a process switch minus the address-space part.",
+   "patches": [
+    {
+     "id": "cmp",
+     "set": {
+      "text": "thread switch = process switch − address-space state"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: stack pointer, program counter and general-purpose registers are saved; the page-table base register is not → options B, C, D (GATE 2023 key).",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "key: B, C, D"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -171,7 +171,7 @@ def amp_scene():
         wide = W > 400
         pad = 20 if wide else 10
         rows = [["workers m", "master busy"]] + [[str(m), ""] for m in AMP_MS]
-        els = [{"id": "note", "type": "text", "x": pad, "y": 34, "text": "each worker needs a decision every 2 ms; the master spends 0.2 ms per decision", "anchor": "start", "size": 13 if wide else 11},
+        els = [{"id": "note", "type": "text", "x": pad, "y": 34, "text": "each worker asks every 2 ms; each decision 0.2 ms", "anchor": "start", "size": 13 if wide else 11},
                {"id": "tb", "type": "table", "x": pad, "y": 56, "cellW": 130 if wide else 100, "cellH": 28, "rows": rows, "header": True, "mono": True},
                {"id": "ch", "type": "chart", "x": pad if not wide else pad + 280, "y": 56 if wide else 280, "w": W - pad - (280 if wide else 0) - pad, "h": 240, "bars": [{"label": f"m={m}", "value": 0} for m in AMP_MS], "max": 160, "unit": "%", "label": "share of the master CPU spent scheduling"}]
         return {"title": "AMP: one master schedules for all workers", "height": 330 if wide else 540,
@@ -195,7 +195,7 @@ def amp_steps(vals):
                     "patches": [{"id": "tb", "set": {"rows": [list(x) for x in rows], "highlight": [[shown + 1, 1]]}}, {"id": "ch", "set": {"bars": bars}}]})
     out.append({"caption": cap(f"At m = 7 the master is {fmt(100 * vals[7])} % busy just scheduling; at m = 15 it owes {fmt(100 * vals[15])} % of a CPU it does not have. This is why AMP does not scale and every modern system is SMP: each CPU schedules itself."),
                 "patches": [{"id": "ch", "set": {"bars": [{"label": f"m={mm}", "value": num(100 * vals[mm]), "tone": "danger" if vals[mm] > 1 else "warning" if mm == 7 else "info"} for mm in AMP_MS]}},
-                            {"id": "note", "set": {"text": "load = m × 0.2 / 2  →  70 % at 7 workers, 150 % at 15: impossible"}}]})
+                            {"id": "note", "set": {"text": "load = m × 0.2/2 → 70 % at 7, 150 % at 15 workers"}}]})
     return out
 
 
@@ -210,7 +210,7 @@ def lock_scene():
         wide = W > 400
         pad = 20 if wide else 10
         rows = [["CPUs m", "lock held"]] + [[str(m), ""] for m in LOCK_MS]
-        els = [{"id": "note", "type": "text", "x": pad, "y": 34, "text": "one shared queue needs one lock; each CPU holds it 2 µs every 100 µs", "anchor": "start", "size": 13 if wide else 11},
+        els = [{"id": "note", "type": "text", "x": pad, "y": 34, "text": "one lock guards the queue: 2 µs/100 µs per CPU", "anchor": "start", "size": 13 if wide else 11},
                {"id": "tb", "type": "table", "x": pad, "y": 56, "cellW": 110 if wide else 90, "cellH": 28, "rows": rows, "header": True, "mono": True},
                {"id": "ch", "type": "chart", "x": pad if not wide else pad + 250, "y": 56 if wide else 250, "w": W - pad - (250 if wide else 0) - pad, "h": 240, "bars": [{"label": f"m={m}", "value": 0} for m in LOCK_MS], "max": 140, "unit": "%", "label": "share of time the lock is held"}]
         return {"title": "One lock, many CPUs", "height": 330 if wide else 510,
@@ -234,7 +234,7 @@ def lock_steps(vals):
     out.append({"caption": cap("Read the chart against the 100 % mark: at 32 CPUs the lock is held 64 % of the time, so a CPU arriving at the queue often finds it taken and waits; the wait is pure overhead on top of running the process."),
                 "patches": []})
     out.append({"caption": cap(f"8 CPUs: {fmt(100 * vals[8])} %, 32: {fmt(100 * vals[32])} %, 64: {fmt(100 * vals[64])} %. Long before 100 % the lock becomes the bottleneck; per-CPU queues remove it because each CPU takes only its own lock."),
-                "patches": [{"id": "note", "set": {"text": "lock held = m × 2/100  →  64 CPUs need 128 % of one lock: impossible"}}]})
+                "patches": [{"id": "note", "set": {"text": "lock held = m × 2/100 → 128 % at 64 CPUs"}}]})
     return out
 
 
