@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "title": "Two threads, one shared variable, two separate stacks",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Thread T1 and thread T2 both run worker(). Watch the shared variable change and notice that each thread pushes frames on its OWN stack — the two stacks never mix.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 36,
+   "w": 300,
+   "lineH": 24,
+   "lines": [
+    "int shared = 0;",
+    "void *worker(void *arg) {",
+    "  int id = *(int *)arg;",
+    "  shared += 100;",
+    "  printf(...);",
+    "  return NULL;",
+    "}",
+    "main: create, join, create, join"
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 28,
+    "w": 190,
+    "lineH": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "shr",
+   "type": "box",
+   "x": 350,
+   "y": 44,
+   "w": 130,
+   "h": 48,
+   "label": "shared = 0",
+   "mono": true,
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 210,
+    "y": 36,
+    "w": 120,
+    "h": 44,
+    "size": 12
+   }
+  },
+  {
+   "id": "aw",
+   "type": "arrow",
+   "from": "code",
+   "to": "shr",
+   "tone": "muted",
+   "curve": 0.1
+  },
+  {
+   "id": "s1",
+   "type": "stack",
+   "x": 360,
+   "y": 130,
+   "w": 60,
+   "cellH": 22,
+   "items": [],
+   "cap": 3,
+   "label": "T1 stack",
+   "narrow": {
+    "x": 210,
+    "y": 120,
+    "w": 55,
+    "cellH": 20
+   }
+  },
+  {
+   "id": "s2",
+   "type": "stack",
+   "x": 450,
+   "y": 130,
+   "w": 60,
+   "cellH": 22,
+   "items": [],
+   "cap": 3,
+   "label": "T2 stack",
+   "narrow": {
+    "x": 275,
+    "y": 120,
+    "w": 55,
+    "cellH": 20
+   }
+  },
+  {
+   "id": "out1",
+   "type": "text",
+   "x": 350,
+   "y": 240,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 210,
+    "y": 232,
+    "size": 11
+   }
+  },
+  {
+   "id": "out2",
+   "type": "text",
+   "x": 350,
+   "y": 260,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 210,
+    "y": 250,
+    "size": 11
+   }
+  },
+  {
+   "id": "out3",
+   "type": "text",
+   "x": 350,
+   "y": 280,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 210,
+    "y": 268,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 322,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "main() starts. The global 'shared' sits in the data segment at 0 — one copy, shared by every thread of the process.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pthread_create makes T1 run worker(&a). T1 starts executing the function; its argument lands on T1's own stack.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "items": [
+       "arg=&a"
+      ],
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 'int id = *(int *)arg;' copies the argument into a local. The local lives in a stack frame of T1 only — T2 cannot see it.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "items": [
+       "id=1",
+       "arg=&a"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 'shared += 100;' reads the ONE shared variable (still 0) into T1's register...",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "...adds 100 and stores it back. Now shared = 100. Both threads would read the same cell here — that is what 'shared' means.",
+   "patches": [
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 100",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "aw",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 prints 'thread 1: shared = 100' and returns: its stack frames pop off T1's stack, which is now empty again.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "items": [],
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "main joins T1, then creates T2. T2 runs the same code — but pushes its frames on the OTHER stack.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "items": [
+       "arg=&b"
+      ],
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2's local id = 2 goes on T2's stack. T1's stack is untouched and empty — the stacks are completely separate.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "items": [
+       "id=2",
+       "arg=&b"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 does shared += 100: the same shared cell goes from 100 to 200. T1's update and T2's update accumulated in one variable.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 200",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 prints and returns; its stack empties. main then prints shared = 200 — the sum of both threads' work.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    },
+    {
+     "id": "out2",
+     "set": {
+      "text": "T2: shared=200"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "items": [],
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final frame: shared = 200 because main joined each thread before starting the next. Two private stacks, one shared variable — the heart of threading.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "out1",
+     "set": {
+      "text": "T1: shared=100"
+     }
+    },
+    {
+     "id": "out2",
+     "set": {
+      "text": "T2: shared=200"
+     }
+    },
+    {
+     "id": "out3",
+     "set": {
+      "text": "main: shared=200"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "separate stacks, one shared variable"
+     }
+    }
+   ]
+  }
+ ]
+}

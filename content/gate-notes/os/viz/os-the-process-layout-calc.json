@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "title": "Layout arithmetic on a 16-bit machine",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "A 16-bit machine (address space 0x0000-0xFFFF, 64 KB). Text loads at 0x0400; text 0x200, data 0x100, bss 0x80, heap 0x300, stack 0x100; the heap start is 0x10-aligned. Fill in every address.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 170,
+   "cellH": 30,
+   "rows": [
+    [
+     "segment",
+     "start",
+     "end"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Given: 16-bit addresses, so the address space is 2^16 = 65536 = 0x10000 bytes (64 KB). Text loads at 0x0400. Sizes: text 0x200, data 0x100, bss 0x80, heap 0x300, stack 0x100; heap start aligned to 0x10.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "given data"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "text starts at the load address 0x0400 and is 0x200 bytes: text = 0x0400-0x0600.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "text"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "data follows immediately: 0x0600-0x0700 (0x100 bytes).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ],
+       [
+        "data",
+        "0x0600",
+        "0x0700"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "bss follows data: 0x0700-0x0780 (0x80 bytes).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ],
+       [
+        "data",
+        "0x0600",
+        "0x0700"
+       ],
+       [
+        "bss",
+        "0x0700",
+        "0x0780"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "heap starts at the next 0x10 boundary after bss: align16(0x780) = 0x0780; with 0x300 used it ends at 0x0A80.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ],
+       [
+        "data",
+        "0x0600",
+        "0x0700"
+       ],
+       [
+        "bss",
+        "0x0700",
+        "0x0780"
+       ],
+       [
+        "heap",
+        "0x0780",
+        "0x0A80"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "heap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "the stack grows down from the top 0x10000: sp = 0x10000 - 0x100 = 0xFF00. Free gap = sp - heap end = 0xF480 bytes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ],
+       [
+        "data",
+        "0x0600",
+        "0x0700"
+       ],
+       [
+        "bss",
+        "0x0700",
+        "0x0780"
+       ],
+       [
+        "heap",
+        "0x0780",
+        "0x0A80"
+       ],
+       [
+        "sp (stack)",
+        "",
+        "0xFF00"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sp (stack)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check the gap: heap end 0x0A80 to sp 0xFF00 — free gap 0xF480 bytes. Heap grows up into it, stack grows down into it.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "free gap computed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done: the process uses 1920 bytes of the 65536 (0x10000) byte address space; the gap 0xF480 is free for the heap and stack to grow into.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "segment",
+        "start",
+        "end"
+       ],
+       [
+        "text",
+        "0x0400",
+        "0x0600"
+       ],
+       [
+        "data",
+        "0x0600",
+        "0x0700"
+       ],
+       [
+        "bss",
+        "0x0700",
+        "0x0780"
+       ],
+       [
+        "heap",
+        "0x0780",
+        "0x0A80"
+       ],
+       [
+        "sp (stack)",
+        "",
+        "0xFF00"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "layout complete"
+     }
+    }
+   ]
+  }
+ ]
+}

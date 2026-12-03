@@ -1,0 +1,445 @@
+{
+ "version": 1,
+ "title": "One process, two threads: what is shared, what is private",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A process is a container: one address space holding code, globals, heap and open files. Threads are the things that run inside it — each with its own program counter, registers and stack.",
+ "elements": [
+  {
+   "id": "proc",
+   "type": "box",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 268,
+   "label": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 28,
+    "w": 316,
+    "h": 336,
+    "size": 12
+   }
+  },
+  {
+   "id": "plabel",
+   "type": "text",
+   "x": 320,
+   "y": 56,
+   "text": "one process: one shared address space",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 46,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "box",
+   "x": 40,
+   "y": 76,
+   "w": 170,
+   "h": 44,
+   "label": "code",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 24,
+    "y": 62,
+    "w": 130,
+    "h": 36,
+    "size": 11
+   }
+  },
+  {
+   "id": "data",
+   "type": "box",
+   "x": 230,
+   "y": 76,
+   "w": 180,
+   "h": 44,
+   "label": "globals+heap",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 186,
+    "y": 62,
+    "w": 130,
+    "h": 36,
+    "size": 11
+   }
+  },
+  {
+   "id": "files",
+   "type": "box",
+   "x": 430,
+   "y": 76,
+   "w": 170,
+   "h": 44,
+   "label": "open files",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 24,
+    "y": 108,
+    "w": 292,
+    "h": 36,
+    "size": 11
+   }
+  },
+  {
+   "id": "t1",
+   "type": "node",
+   "cx": 110,
+   "cy": 200,
+   "r": 24,
+   "label": "T1",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 80,
+    "cy": 196,
+    "r": 22,
+    "size": 12
+   }
+  },
+  {
+   "id": "t2",
+   "type": "node",
+   "cx": 270,
+   "cy": 200,
+   "r": 24,
+   "label": "T2",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 210,
+    "cy": 196,
+    "r": 22,
+    "size": 12
+   }
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 40,
+   "y": 240,
+   "w": 140,
+   "h": 36,
+   "label": "T1: PC+regs",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 24,
+    "y": 228,
+    "w": 112,
+    "h": 30,
+    "size": 11
+   }
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 200,
+   "y": 240,
+   "w": 140,
+   "h": 36,
+   "label": "T2: PC+regs",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 156,
+    "y": 228,
+    "w": 112,
+    "h": 30,
+    "size": 11
+   }
+  },
+  {
+   "id": "s1",
+   "type": "stack",
+   "x": 400,
+   "y": 150,
+   "w": 80,
+   "cellH": 24,
+   "items": [],
+   "cap": 4,
+   "label": "T1 stack",
+   "narrow": {
+    "x": 24,
+    "y": 266,
+    "w": 64,
+    "cellH": 20,
+    "cap": 3
+   }
+  },
+  {
+   "id": "s2",
+   "type": "stack",
+   "x": 520,
+   "y": 150,
+   "w": 80,
+   "cellH": 24,
+   "items": [],
+   "cap": 4,
+   "label": "T2 stack",
+   "narrow": {
+    "x": 240,
+    "y": 266,
+    "w": 64,
+    "cellH": 20,
+    "cap": 3
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "t1",
+   "to": "data",
+   "tone": "muted"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "t2",
+   "to": "data",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 330,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 358,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The big box is the whole process: its address space. Everything inside it belongs to the process, and every thread of the process can reach it.",
+   "patches": [
+    {
+     "id": "proc",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The code (text) segment is shared: T1 and T2 both execute the very same instructions. There is only one copy of the program in memory.",
+   "patches": [
+    {
+     "id": "proc",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Global variables and the heap are shared too: one copy of each variable, visible to every thread. This is the threads' communication channel — no messages needed.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "data",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Open files (the file-descriptor table) are shared: if T1 opens a file, T2 can read it through the same descriptor.",
+   "patches": [
+    {
+     "id": "data",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "files",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now pthread_create makes thread T1. The kernel (or the thread library) gives T1 its own thread id and its own CPU state.",
+   "patches": [
+    {
+     "id": "files",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 gets a private program counter and private registers — the CPU state is per thread, that is what lets T1 and T2 be at different lines at the same time.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And T1 gets a private stack: every function call it makes pushes a frame here. T2 will never see these frames.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "items": [
+       "frame"
+      ],
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A second pthread_create makes T2, with its own id, its own PC and registers, and its own separate stack.",
+   "patches": [
+    {
+     "id": "t1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "items": [
+       "frame"
+      ],
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But both arrows point into the SAME data box: when T1 writes a global and T2 reads it, they are touching the same memory. That is why threads share data for free.",
+   "patches": [
+    {
+     "id": "t2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary — shared: code, globals, heap, open files, the address space itself. Private: stack, registers, program counter, thread id. GATE asks exactly this split (2017, 2024, IT 2004).",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shared: code+heap+files | private: stack+regs+PC"
+     }
+    }
+   ]
+  }
+ ]
+}

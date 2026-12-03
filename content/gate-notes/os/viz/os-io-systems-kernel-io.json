@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "title": "What the kernel's I/O subsystem does for every device",
+ "width": 640,
+ "height": 314,
+ "narrow": {
+  "width": 340,
+  "height": 512,
+  "below": 560
+ },
+ "intro": "Above the drivers, the kernel offers shared services: naming, caching, scheduling, error handling, protection and spooling. Watch each one light up.",
+ "elements": [
+  {
+   "id": "name",
+   "type": "box",
+   "x": 20.0,
+   "y": 70,
+   "w": 290.0,
+   "h": 52,
+   "label": "I/O name resolution: /dev/sda1 -> device + driver",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "cache",
+   "type": "box",
+   "x": 330.0,
+   "y": 70,
+   "w": 290.0,
+   "h": 52,
+   "label": "buffer cache: disk blocks kept in memory",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 136,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "sched",
+   "type": "box",
+   "x": 20.0,
+   "y": 136,
+   "w": 290.0,
+   "h": 52,
+   "label": "I/O scheduling: order requests (e.g. elevator)",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 202,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "err",
+   "type": "box",
+   "x": 330.0,
+   "y": 136,
+   "w": 290.0,
+   "h": 52,
+   "label": "error handling: retries, bad-sector remapping",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 268,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "prot",
+   "type": "box",
+   "x": 20.0,
+   "y": 202,
+   "w": 290.0,
+   "h": 52,
+   "label": "protection: who may open which device",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 334,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "spool",
+   "type": "box",
+   "x": 330.0,
+   "y": 202,
+   "w": 290.0,
+   "h": 52,
+   "label": "spooling: queue slow devices on disk",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 400,
+    "w": 320,
+    "size": 10
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 284,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 482,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The kernel's I/O subsystem sits between the file system and the drivers. It offers services every device benefits from.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "The kernel's I/O subsystem sits between the file system and "
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Name resolution: a path like /dev/sda1 or a file name is mapped to a device number, which selects the right driver.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Name resolution: a path like /dev/sda1 or a file name is map",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "name",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Buffer cache: recently used disk blocks stay in memory, so repeated reads hit RAM instead of the disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Buffer cache: recently used disk blocks stay in memory, so r",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cache",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "I/O scheduling: requests to the same device are reordered (elevator/SCAN) to reduce head movement; interrupts and DMA completions are synchronized here.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "I/O scheduling: requests to the same device are reordered (e",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "sched",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Error handling: a failed command is retried, then the sector is remapped; the application just sees success or EIO.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Error handling: a failed command is retried, then the sector",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "err",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Protection: device files in /dev are files with permission bits — only authorized processes may open them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Protection: device files in /dev are files with permission b",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "prot",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Spooling: output for a slow device (a line printer) is written to a disk file first, freeing the application at once; a daemon prints it later. GATE 1992-a-2-xii: a line printer is the classic spooled device.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Spooling: output for a slow device (a line printer) is writt",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "spool",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the kernel I/O subsystem = name resolution + buffer cache + scheduling + error handling + protection + spooling + the driver interface.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "6 services every device shares",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "name",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cache",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "sched",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "err",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "prot",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "spool",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

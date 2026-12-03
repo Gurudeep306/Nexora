@@ -2,7 +2,7 @@
  "version": 1,
  "title": "LRU is a stack algorithm: more frames never hurt",
  "width": 640,
- "height": 300,
+ "height": 360,
  "narrow": {
   "width": 340,
   "height": 360,
@@ -107,7 +107,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 268,
+   "y": 352,
    "text": "",
    "size": 13,
    "anchor": "middle",

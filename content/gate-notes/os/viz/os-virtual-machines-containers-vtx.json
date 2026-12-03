@@ -1,0 +1,1004 @@
+{
+ "version": 1,
+ "title": "VT-x: VM exits instead of silent failures",
+ "width": 640,
+ "height": 560,
+ "narrow": {
+  "width": 340,
+  "height": 620,
+  "below": 560
+ },
+ "intro": "The same 10-instruction guest under VT-x. In non-root every sensitive instruction causes a VM exit to the hypervisor and a VM entry back — correct, nothing silent.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "VT-x: VMX root vs non-root",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 200,
+   "lineH": 20,
+   "lines": [
+    " 1 ADD",
+    " 2 LGDT",
+    " 3 MOV",
+    " 4 POPF",
+    " 5 ADD",
+    " 6 HLT",
+    " 7 SGDT",
+    " 8 MOV",
+    " 9 PUSHF",
+    "10 ADD"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 180
+   }
+  },
+  {
+   "id": "root",
+   "type": "box",
+   "x": 250,
+   "y": 56,
+   "w": 370,
+   "h": 40,
+   "label": "VMX ROOT: hypervisor",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 200,
+    "w": 120
+   }
+  },
+  {
+   "id": "nonroot",
+   "type": "box",
+   "x": 250,
+   "y": 118,
+   "w": 370,
+   "h": 40,
+   "label": "NON-ROOT: the guest",
+   "tone": "accent",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 200,
+    "w": 120
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "nonroot",
+   "to": "root",
+   "label": "EXIT",
+   "tone": "danger",
+   "curve": 0.45
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "root",
+   "to": "nonroot",
+   "label": "ENTRY",
+   "tone": "success",
+   "curve": -0.45
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 280,
+   "cellW": 150,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "instr",
+     "event",
+     "cyc"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 320,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 546,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 606,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "VT-x (Intel) / AMD-V give the CPU two modes: VMX root (hypervisor, full privilege) and non-root (the whole guest). Guest state lives in a VMCS.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "nonroot",
+     "set": {
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root=hypervisor, non-root=guest",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 1 ADD: innocuous: runs natively in non-root, 1 cycle.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: native 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 2 LGDT: sensitive in non-root — VT-x VM-EXITS (red) to root, which emulates it, then VM-ENTRY (green) resumes: 61 cycles.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LGDT: EXIT 61",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 3 MOV: innocuous: runs natively in non-root, 1 cycle.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: native 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 4 POPF: sensitive in non-root — VT-x VM-EXITS (red) to root, which emulates it, then VM-ENTRY (green) resumes: 61 cycles.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "POPF: EXIT 61",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 5 ADD: innocuous: runs natively in non-root, 1 cycle.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: native 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 6 HLT: sensitive in non-root — VT-x VM-EXITS (red) to root, which emulates it, then VM-ENTRY (green) resumes: 61 cycles.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "EXIT",
+        "61"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HLT: EXIT 61",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 7 SGDT: sensitive in non-root — VT-x VM-EXITS (red) to root, which emulates it, then VM-ENTRY (green) resumes: 61 cycles.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "7",
+        "SGDT",
+        "EXIT",
+        "61"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SGDT: EXIT 61",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 8 MOV: innocuous: runs natively in non-root, 1 cycle.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "7",
+        "SGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "8",
+        "MOV",
+        "native",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: native 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 9 PUSHF: sensitive in non-root — VT-x VM-EXITS (red) to root, which emulates it, then VM-ENTRY (green) resumes: 61 cycles.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "7",
+        "SGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "8",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "9",
+        "PUSHF",
+        "EXIT",
+        "61"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PUSHF: EXIT 61",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 10 ADD: innocuous: runs natively in non-root, 1 cycle.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "3",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "5",
+        "ADD",
+        "native",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "7",
+        "SGDT",
+        "EXIT",
+        "61"
+       ],
+       [
+        "8",
+        "MOV",
+        "native",
+        "1"
+       ],
+       [
+        "9",
+        "PUSHF",
+        "EXIT",
+        "61"
+       ],
+       [
+        "10",
+        "ADD",
+        "native",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: native 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ALL 5 sensitive instructions exit — including POPF/SGDT/PUSHF, which failed SILENTLY on plain x86. Total 310 cycles vs 30 naive (which was also wrong).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "5 exits, 0 wrong, 310 cyc",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "title": "GATE 2005: fork() and the address of a",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "The 2005 code fragment: parent and child print a and &a after fork(). Derive u, x, v, y.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 340,
+   "lineH": 22,
+   "lines": [
+    "int a = 0;",
+    "if (fork() == 0) {",
+    "    a = a + 5;",
+    "    printf(\"%d,%p\", a, &a);",
+    "} else {",
+    "    a = a - 5;",
+    "    printf(\"%d,%p\", a, &a);",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 310
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 380,
+   "y": 240,
+   "cellW": 200,
+   "cellH": 28,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "x": 20,
+    "y": 250,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 380,
+   "y": 380,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 420
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The fragment: a global a, then fork(); the child does a+5, the parent a-5, and each prints a and &a. The question compares the printed values.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read the code"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 2 calls fork(): the child gets a copy of the address space, so a starts at 0 in both, and &a has the SAME virtual value in both.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork: copy of address space"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 1: u = parent's a = -5 (parent does a-5).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value"
+       ],
+       [
+        "u = parent's a",
+        "-5 (parent does a-5)"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "u = -5 (parent d"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 2: x = child's a = +5 (child does a+5).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value"
+       ],
+       [
+        "u = parent's a",
+        "-5 (parent does a-5)"
+       ],
+       [
+        "x = child's a",
+        "+5 (child does a+5)"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "x = +5 (child do"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 3: v = parent's &a = 0x7FFE... virtual.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value"
+       ],
+       [
+        "u = parent's a",
+        "-5 (parent does a-5)"
+       ],
+       [
+        "x = child's a",
+        "+5 (child does a+5)"
+       ],
+       [
+        "v = parent's &a",
+        "0x7FFE... virtual"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "v = 0x7FFE... vi"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 4: y = child's &a = 0x7FFE... same!.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value"
+       ],
+       [
+        "u = parent's a",
+        "-5 (parent does a-5)"
+       ],
+       [
+        "x = child's a",
+        "+5 (child does a+5)"
+       ],
+       [
+        "v = parent's &a",
+        "0x7FFE... virtual"
+       ],
+       [
+        "y = child's &a",
+        "0x7FFE... same!"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "y = 0x7FFE... sa"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check the wrong options: A/B claim v != y (addresses differ) — false, virtual addresses are identical after fork. C/D differ only in u vs x direction: u = -5, x = 5, so u + 10 = x, which is C.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "eliminate A, B, D"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "u + 10 = -5 + 10 = 5 = x, and v = y (same virtual address, different physical page). Option C: u + 10 = x and v = y.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value"
+       ],
+       [
+        "u = parent's a",
+        "-5 (parent does a-5)"
+       ],
+       [
+        "x = child's a",
+        "+5 (child does a+5)"
+       ],
+       [
+        "v = parent's &a",
+        "0x7FFE... virtual"
+       ],
+       [
+        "y = child's &a",
+        "0x7FFE... same!"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    }
+   ]
+  }
+ ]
+}

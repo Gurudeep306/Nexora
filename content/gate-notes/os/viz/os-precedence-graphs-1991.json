@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "title": "GATE 1991: which graphs can parbegin/parend alone express?",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 392,
+  "below": 560
+ },
+ "intro": "parbegin/parend alone can express exactly the series-parallel graphs. Watch the diamond reduce to one edge (yes) and the N-graph get stuck (no).",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 64,
+   "r": 15,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 120,
+   "r": 15,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 266,
+   "cy": 120,
+   "r": 15,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 292
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 176,
+   "r": 15,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S4",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "na",
+   "type": "node",
+   "cx": 350,
+   "cy": 64,
+   "r": 15,
+   "label": "a",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 236
+   }
+  },
+  {
+   "id": "nb",
+   "type": "node",
+   "cx": 350,
+   "cy": 120,
+   "r": 15,
+   "label": "b",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 24,
+    "cy": 292
+   }
+  },
+  {
+   "id": "nc",
+   "type": "node",
+   "cx": 616,
+   "cy": 64,
+   "r": 15,
+   "label": "c",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 236
+   }
+  },
+  {
+   "id": "nd",
+   "type": "node",
+   "cx": 616,
+   "cy": 120,
+   "r": 15,
+   "label": "d",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 292
+   }
+  },
+  {
+   "id": "ea_b",
+   "type": "arrow",
+   "from": "na",
+   "to": "nb",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "ec_b",
+   "type": "arrow",
+   "from": "nc",
+   "to": "nb",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "ec_d",
+   "type": "arrow",
+   "from": "nc",
+   "to": "nd",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 24,
+   "y": 40,
+   "text": "diamond: series-parallel?",
+   "size": 12,
+   "weight": "bold"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 326,
+   "y": 40,
+   "text": "N-graph: series-parallel?",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "y": 212
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 220,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 352,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A graph can be written with parbegin/parend ALONE exactly when it is series-parallel: it must reduce to a single edge by repeatedly merging series pairs (one predecessor, one successor) and parallel duplicates. Test the diamond (left) and the N-shape (right).",
+   "patches": []
+  },
+  {
+   "caption": "Diamond, step 0: check degrees. S1 has out-degree 2 (S2, S3); S4 has in-degree 2; S2 and S3 each have exactly one predecessor and one successor — series-pair candidates.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "eS1_S3",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Diamond, step 1: S2 has exactly one predecessor (S1) and one successor (S4) — a series pair. Merge it: the path S1→S2→S4 collapses to a single edge S1→S4.",
+   "patches": [
+    {
+     "id": "nS2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Diamond, step 2: S3 is also a series pair (S1 in, S4 out). Merging it produces a second, identical edge S1→S4.",
+   "patches": [
+    {
+     "id": "nS3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "eS3_S4",
+     "set": {
+      "hidden": true
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Diamond, step 3: two identical parallel edges S1→S4 merge into one. Only a single edge remains — the diamond IS series-parallel, so 'S1; parbegin S2; S3 parend; S4' expresses it with parbegin alone.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "nS4",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "N-graph, step 1: look for a series pair. a has one in (none — it is a source) and one out; c has one in and TWO outs (b and d); b has two ins. No node except a and d has in-degree 1 AND out-degree 1.",
+   "patches": [
+    {
+     "id": "ec_d",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "ec_b",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "N-graph, step 2: merge a into its successor and d into its predecessor. Still b has in-degree 2 (from the merged source and from c), c has out-degree 2 — no series pair, and no duplicate edges to merge. The reduction is stuck at 4 nodes.",
+   "patches": [
+    {
+     "id": "na",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "nd",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ea_b",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "N-graph result: NOT series-parallel. No parbegin/parend program without semaphores can express the N-shape — it is the classic non-nestable pattern. GATE 1991 answer: parbegin/parend alone works iff the graph is 'a series-parallel (properly nested) graph'.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "diamond: YES · N-graph: NO"
+     }
+    },
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "eS3_S4",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ea_b",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ec_b",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ec_d",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

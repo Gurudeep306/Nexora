@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "title": "One-to-one model",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Each user thread maps to its own kernel thread. Linux (pthreads) and Windows use this.",
+ "elements": [
+  {
+   "id": "ulab",
+   "type": "text",
+   "x": 320,
+   "y": 32,
+   "text": "user threads",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "U1",
+   "type": "node",
+   "cx": 90,
+   "cy": 70,
+   "r": 24,
+   "label": "U1",
+   "tone": "accent",
+   "narrow": {
+    "cx": 45,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U2",
+   "type": "node",
+   "cx": 240,
+   "cy": 70,
+   "r": 24,
+   "label": "U2",
+   "tone": "accent",
+   "narrow": {
+    "cx": 129,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U3",
+   "type": "node",
+   "cx": 390,
+   "cy": 70,
+   "r": 24,
+   "label": "U3",
+   "tone": "accent",
+   "narrow": {
+    "cx": 213,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "klab",
+   "type": "text",
+   "x": 320,
+   "y": 192,
+   "text": "kernel threads / LWPs",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 186,
+    "size": 11
+   }
+  },
+  {
+   "id": "K1",
+   "type": "node",
+   "cx": 170,
+   "cy": 230,
+   "r": 26,
+   "label": "K1",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 100,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "K2",
+   "type": "node",
+   "cx": 390,
+   "cy": 230,
+   "r": 26,
+   "label": "K2",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 250,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "K3",
+   "type": "node",
+   "cx": 610,
+   "cy": 230,
+   "r": 26,
+   "label": "K3",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 400,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "mU1",
+   "type": "arrow",
+   "from": "U1",
+   "to": "K1",
+   "tone": "muted"
+  },
+  {
+   "id": "mU2",
+   "type": "arrow",
+   "from": "U2",
+   "to": "K2",
+   "tone": "muted"
+  },
+  {
+   "id": "mU3",
+   "type": "arrow",
+   "from": "U3",
+   "to": "K3",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 310,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each pthread_create asks the KERNEL for a new thread: U1→K1, U2→K2, U3→K3, one kernel thread each.",
+   "patches": [
+    {
+     "id": "mU1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel schedules K1, K2, K3 independently — a blocking call blocks only its own thread (previous scene).",
+   "patches": [
+    {
+     "id": "K1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "K2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "K3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a multiprocessor, K1, K2 and K3 can genuinely run at the same time on different CPUs — true parallelism.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "one-to-one: real parallelism on many CPUs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost: every create and every switch is a kernel operation (mode switch), slower than user-space switching.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "but create/switch cost a kernel entry"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Also, creating too many kernel threads burdens the kernel — one kernel thread per user thread does not scale to thousands.",
+   "patches": []
+  },
+  {
+   "caption": "Used by: Linux (pthreads), Windows, macOS. This is the model GATE means by 'kernel-supported threads'.",
+   "patches": [
+    {
+     "id": "K1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "K2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "K3",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: one-to-one = kernel-managed, per-thread blocking, parallel, but each switch pays a trap into the kernel.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Linux/Windows model"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is the model behind pthreads on Linux and threads on Windows — when GATE says 'kernel-supported thread', this is the picture.",
+   "patches": [
+    {
+     "id": "K1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "K2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "K3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}

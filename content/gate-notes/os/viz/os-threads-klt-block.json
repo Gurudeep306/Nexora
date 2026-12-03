@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "title": "Kernel-level threads: only the calling thread blocks",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "In the one-to-one model each user thread has its own kernel thread. K1 makes a blocking read at t = 2 — watch K2 and K3 keep running on the CPU.",
+ "elements": [
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 9,
+   "bars": [],
+   "cursor": 0,
+   "label": "K1 (thread 1)",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 106,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 9,
+   "bars": [],
+   "cursor": 0,
+   "label": "K2 (thread 2)",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 110,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 176,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 9,
+   "bars": [],
+   "cursor": 0,
+   "label": "K3 (thread 3)",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 184,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 250,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 262,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "In the one-to-one model every user thread has its own kernel thread. The kernel schedules each of them by name — here K1, K2, K3, all ready at t = 0.",
+   "patches": []
+  },
+  {
+   "caption": "Three kernel threads K1, K2, K3 exist — the kernel itself created and schedules them (Linux pthreads, Windows threads). All start ready.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "K1",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "K2"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "K3"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 2, K1 calls read() and the kernel moves K1 to the blocked state. The kernel knows each thread individually, so it can block just K1.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "K1"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "blocked",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "K2 and K3 are still ready, so the CPU keeps working: K2 runs 2–8, then K3 runs 2–8 in turn. Blocking one thread does NOT block the others (GATE 2007, statement D is FALSE).",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "K2",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "K3",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At t = 8 the data arrives, K1 wakes and becomes ready again. In the one-to-one model each thread's blocking is private to it.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "K1"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "blocked",
+        "tone": "warning"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "K1",
+        "tone": "accent"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "K2 and K3 finish their work by t = 8 while K1 sits blocked — the CPU was never idle, because other threads were ready.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "K2 done",
+        "tone": "muted"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "K3 done",
+        "tone": "muted"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: every create/switch goes through the kernel (mode switch), so kernel threads are slower to create and switch than user threads — the opposite trade-off of the previous scene.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "KLT: blocking is per-thread, switches cost a kernel entry"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: one-to-one = the kernel sees each thread, blocking is private, multiprocessors give real parallelism — at the price of kernel-mode switches.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "KLT: per-thread blocking + real parallelism"
+     }
+    }
+   ]
+  }
+ ]
+}

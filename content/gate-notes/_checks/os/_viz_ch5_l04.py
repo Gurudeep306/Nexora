@@ -174,7 +174,7 @@ def tlb_hit():
             B("va", 20 if wide else 10, 50 if wide else 46, 110 if wide else 95, 44 if wide else 40, "VA: VPN 5", "accent", "accent", True, 13 if wide else 11),
             B("tlb", 170 if wide else 115, 50 if wide else 46, 120 if wide else 105, 44 if wide else 40, "TLB", "ink", "none", True, 13 if wide else 11),
             B("pt", 170 if wide else 170, 130 if wide else 116, 120 if wide else 160, 44 if wide else 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
-            B("mem", 330 if wide else 10, 50 if wide else 116, 130 if wide else 150, 44 if wide else 40, "main memory", "muted", "none", False, 11),
+            B("mem", 330 if wide else 10, 50 if wide else 132, 130 if wide else 150, 44 if wide else 40, "main memory", "muted", "none", False, 11),
             B("pa", 500 if wide else 230, 50 if wide else 46, 120 if wide else 100, 44 if wide else 40, "PA", "muted", "none", True, 13 if wide else 11),
             AR("a1", "va", "tlb", "VPN"),
             AR("a2", "tlb", "mem", "frame + offset", "success"),
@@ -235,7 +235,7 @@ def tlb_miss():
             B("va", 20 if wide else 10, 46, 110 if wide else 95, 40, "VA: VPN 7", "accent", "accent", True, 12 if wide else 11),
             B("tlb", 170 if wide else 115, 46, 120 if wide else 110, 40, "TLB: empty", "ink", "none", True, 12 if wide else 11),
             B("pt", 170 if wide else 160, 116, 120 if wide else 170, 40, "page table (memory)", "muted", "none", False, 11 if wide else 10),
-            B("mem", 330 if wide else 10, 46 if wide else 116, 130 if wide else 140, 40, "main memory", "muted", "none", False, 11),
+            B("mem", 330 if wide else 10, 46 if wide else 132, 130 if wide else 140, 40, "main memory", "muted", "none", False, 11),
             B("pa", 500 if wide else 235, 46, 120 if wide else 95, 40, "PA", "muted", "none", True, 12 if wide else 11),
             AR("a1", "va", "tlb", "VPN"),
             AR("a2", "tlb", "mem", "frame + offset", "muted"),
@@ -302,7 +302,7 @@ def tlb_structure():
                 ["128 entries 4-way", "32 sets"], ["index = log2 32", "5 b"], ["tag = 20-5", f"{tag} b"]]),
         ]
         return {"title": "Inside the TLB: tags, sets and a parallel search",
-                "height": 480 if wide else 560,
+                "height": 575 if wide else 575,
                 "intro": "A 4-way set-associative TLB with 128 entries. An incoming 20-bit VPN splits into a 5-bit set index and a 15-bit tag; all 4 ways of the set are compared in one parallel cycle.",
                 "elements": els, "steps": [
                     {"caption": "Each TLB entry holds: a valid bit, an ASID (process id), the tag, the VPN and the frame. The dirty bit (not shown) records whether the page was written through this translation. Four entries are cached here, all ASID 1.",

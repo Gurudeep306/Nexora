@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "title": "Why threads are cheap: create and switch costs",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Illustrative typical costs: fork 1000 µs vs pthread_create 50 µs; switching processes 10 µs vs threads 2 µs. Watch the ratios.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 180,
+   "bars": [
+    {
+     "label": "fork",
+     "value": 0,
+     "tone": "danger"
+    },
+    {
+     "label": "thr create",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "proc switch",
+     "value": 0,
+     "tone": "warning"
+    },
+    {
+     "label": "thr switch",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 1000,
+   "unit": " µs",
+   "label": "cost (µs)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 268,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 290,
+    "size": 12
+   }
+  },
+  {
+   "id": "mem",
+   "type": "text",
+   "x": 320,
+   "y": 300,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start with nothing. These are the four costs that decide between processes and threads on a busy server.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fork",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "thr create",
+        "value": 0,
+        "tone": "success"
+       },
+       {
+        "label": "proc switch",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "thr switch",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() costs about 1000 µs: it allocates a new process, copies the page table (1024 entries × 8 B = 8192 B here), and sets up a new address space.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fork",
+        "value": 1000,
+        "tone": "danger"
+       },
+       {
+        "label": "thr create",
+        "value": 0,
+        "tone": "success"
+       },
+       {
+        "label": "proc switch",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "thr switch",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pthread_create costs about 50 µs: just a stack and a small thread control block inside the SAME address space — no page table is copied. Creating a thread is 20× cheaper here.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fork",
+        "value": 1000,
+        "tone": "danger"
+       },
+       {
+        "label": "thr create",
+        "value": 50,
+        "tone": "success"
+       },
+       {
+        "label": "proc switch",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "thr switch",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switching between processes costs about 10 µs: the kernel saves one PCB, loads another, and the TLB/address space changes, so caches go cold.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fork",
+        "value": 1000,
+        "tone": "danger"
+       },
+       {
+        "label": "thr create",
+        "value": 50,
+        "tone": "success"
+       },
+       {
+        "label": "proc switch",
+        "value": 10,
+        "tone": "warning"
+       },
+       {
+        "label": "thr switch",
+        "value": 0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Switching between threads of one process costs about 2 µs: save PC/registers/stack pointer, load the other thread's — the address space stays, so no TLB flush. That is 5× cheaper.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "fork",
+        "value": 1000,
+        "tone": "danger"
+       },
+       {
+        "label": "thr create",
+        "value": 50,
+        "tone": "success"
+       },
+       {
+        "label": "proc switch",
+        "value": 10,
+        "tone": "warning"
+       },
+       {
+        "label": "thr switch",
+        "value": 2,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a server handling 1000 clients spends 1000 × 1000 µs = 1.000 s creating processes, but only 1000 × 50 µs = 0.050 s creating threads. This economy is why servers, browsers and databases are threaded.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "create ×20, switch ×5 cheaper"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory tells the same story: fork duplicates the page table (8192 B for a 4 MB address space per process); threads share it, so 1000 threads cost 0 extra page-table memory.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "text": "fork copies 8192 B of page table; threads copy 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: threads win on all four costs — creation is 20× cheaper, switching 5× cheaper, and no page table is duplicated. That is why 'lightweight process' is not just a nickname.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "threads are the cheap unit of execution"
+     }
+    }
+   ]
+  }
+ ]
+}

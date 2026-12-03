@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "title": "fork(): two processes, one copied address space",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 660,
+  "below": 560
+ },
+ "intro": "fork() duplicates the calling process. The child gets a COPY of the whole address space: same virtual addresses, independent values. Watch the variable a diverge.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 340,
+   "lineH": 22,
+   "lines": [
+    "int a = 0;",
+    "if (fork() == 0) {",
+    "    a = a + 5;",
+    "    printf(\"%d,%p\", a, &a);",
+    "} else {",
+    "    a = a - 5;",
+    "    printf(\"%d,%p\", a, &a);",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 310
+   }
+  },
+  {
+   "id": "par",
+   "type": "box",
+   "x": 20,
+   "y": 250,
+   "w": 280,
+   "h": 150,
+   "label": "parent",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "y": 260
+   }
+  },
+  {
+   "id": "chi",
+   "type": "box",
+   "x": 340,
+   "y": 250,
+   "w": 280,
+   "h": 150,
+   "label": "child",
+   "tone": "muted",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 440
+   }
+  },
+  {
+   "id": "va-p",
+   "type": "box",
+   "x": 45,
+   "y": 300,
+   "w": 90,
+   "h": 40,
+   "label": "a = 0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "y": 310
+   }
+  },
+  {
+   "id": "va-c",
+   "type": "box",
+   "x": 365,
+   "y": 300,
+   "w": 90,
+   "h": 40,
+   "label": "a = 0",
+   "mono": true,
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 45,
+    "y": 490
+   }
+  },
+  {
+   "id": "ad-p",
+   "type": "text",
+   "x": 150,
+   "y": 375,
+   "text": "&a = ?",
+   "mono": true,
+   "size": 12,
+   "tone": "info",
+   "narrow": {
+    "y": 385
+   }
+  },
+  {
+   "id": "ad-c",
+   "type": "text",
+   "x": 470,
+   "y": 375,
+   "text": "&a = ?",
+   "mono": true,
+   "size": 12,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 150,
+    "y": 565
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 440,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 620
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Line 1: int a = 0 — one global variable in the parent's data segment. The program is about to fork.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "a = 0 in parent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both processes start with a = 0 at the same virtual address. Line 2 runs fork(): the kernel creates a child and copies the parent's entire address space into it.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "chi",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "va-c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ad-c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fork(): child created"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The copy is complete: same code, same layout, same a = 0 — but in the child's OWN memory. From here the two processes are independent.",
+   "patches": [
+    {
+     "id": "par",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "address space copied"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() returns 0 in the child, so line 3 runs there: a = a + 5. In the child's copy, a becomes 5 — this is x in the GATE question.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "va-c",
+     "set": {
+      "label": "a = 5",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child: x = a+5 = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent gets the child's PID, so it runs the else branch: a = a - 5. In the parent's memory, a becomes -5 — this is u. The copies no longer agree.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "va-p",
+     "set": {
+      "label": "a = -5",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "parent: u = a-5 = -5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But &a is the VIRTUAL address of a — both processes copied the same layout, so &a is identical in parent and child (v = y), even though the physical pages behind it are now different.",
+   "patches": [
+    {
+     "id": "ad-p",
+     "set": {
+      "text": "&a = 0x7FFE.."
+     }
+    },
+    {
+     "id": "ad-c",
+     "set": {
+      "text": "&a = 0x7FFE.."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "v = y (same virtual address)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lines 4 and 7 print \"%d,%p\" — the value of a and its address — in each process. The parent prints u,v; the child prints x,y.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child prints x, y"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So u = -5, x = 5: u + 10 = x, and v = y. Exactly option C of GATE 2005: values differ by 10, virtual address is the same.",
+   "patches": [
+    {
+     "id": "va-p",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "va-c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: u+10 = x and v = y"
+     }
+    }
+   ]
+  }
+ ]
+}

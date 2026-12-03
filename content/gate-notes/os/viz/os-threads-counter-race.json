@@ -1,0 +1,337 @@
+{
+ "version": 1,
+ "title": "Two threads incrementing a shared counter: the lost update",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Each 'shared++' is really three steps: load, add, store. Run the unlucky interleaving and watch one increment disappear.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 36,
+   "w": 300,
+   "lineH": 24,
+   "lines": [
+    "T1: r1 = shared   (load)",
+    "T1: r1 = r1 + 1   (add)",
+    "T1: shared = r1   (store)",
+    "T2: r2 = shared   (load)",
+    "T2: r2 = r2 + 1   (add)",
+    "T2: shared = r2   (store)"
+   ],
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 30,
+    "w": 210,
+    "lineH": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "shr",
+   "type": "box",
+   "x": 380,
+   "y": 44,
+   "w": 120,
+   "h": 44,
+   "label": "shared = 0",
+   "mono": true,
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 230,
+    "y": 36,
+    "w": 100,
+    "h": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 380,
+   "y": 110,
+   "w": 120,
+   "h": 36,
+   "label": "r1 = 0",
+   "mono": true,
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 230,
+    "y": 88,
+    "w": 100,
+    "h": 32,
+    "size": 11
+   }
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 380,
+   "y": 156,
+   "w": 120,
+   "h": 36,
+   "label": "r2 = 0",
+   "mono": true,
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 230,
+    "y": 130,
+    "w": 100,
+    "h": 32,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 230,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 205,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 320,
+   "y": 268,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 235,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "T1 loads shared (= 0) into its own register r1.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 0"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 0"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Before T1 can store, T2 ALSO loads shared — still 0 — into r2. Both registers now hold 0.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 0"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 0"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 computes r2 = 0 + 1 = 1.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 0"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 0"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2 stores r2: shared becomes 1. T2's increment is safely in memory.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 1"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 0"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 computes r1 = 0 + 1 = 1 — from the STALE value it loaded before T2's store.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 1"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 1"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T1 stores r1: shared becomes 1 again. T2's update is overwritten — a lost update.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "label": "shared = 1"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "label": "r1 = 1"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "label": "r2 = 1"
+     }
+    },
+    {
+     "id": "shr",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both threads did one increment each, so the correct answer would be shared = 2 — but we got 1: 1 update lost. Without synchronization, threads sharing a variable can silently lose work. (The fix — mutexes and semaphores — is the next chapter.)",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "text": "expected 2, got 1: 1 lost update"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "races need synchronization (next chapter)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With proper joining or a lock, each increment runs load→add→store atomically, and counter_run on a good schedule gives 2 with 0 lost — the check script asserts both schedules.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "text": "with a lock: shared = 2, lost = 0",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

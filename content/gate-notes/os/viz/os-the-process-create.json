@@ -1,0 +1,499 @@
+{
+ "version": 1,
+ "title": "Creating a process: six steps",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "Process creation on a Unix-like system, from the executable file on disk to a process in the ready queue. Follow the numbered nodes.",
+ "elements": [
+  {
+   "id": "n0",
+   "type": "node",
+   "cx": 50,
+   "cy": 70,
+   "r": 30,
+   "label": "1",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 60,
+    "r": 26
+   }
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 50,
+   "y": 118,
+   "text": "program on disk",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 102
+   }
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 260,
+   "cy": 70,
+   "r": 30,
+   "label": "2",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 140,
+    "r": 26
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 260,
+   "y": 118,
+   "text": "allocate PCB",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 182
+   }
+  },
+  {
+   "id": "ar1",
+   "type": "arrow",
+   "from": "n0",
+   "to": "n1",
+   "hidden": true
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 470,
+   "cy": 70,
+   "r": 30,
+   "label": "3",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 220,
+    "r": 26
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 470,
+   "y": 118,
+   "text": "allocate address space",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 262
+   }
+  },
+  {
+   "id": "ar2",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n2",
+   "hidden": true
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 50,
+   "cy": 200,
+   "r": 30,
+   "label": "4",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 300,
+    "r": 26
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 50,
+   "y": 248,
+   "text": "load image",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 342
+   }
+  },
+  {
+   "id": "ar3",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n3",
+   "hidden": true
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "cx": 260,
+   "cy": 200,
+   "r": 30,
+   "label": "5",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 380,
+    "r": 26
+   }
+  },
+  {
+   "id": "t4",
+   "type": "text",
+   "x": 260,
+   "y": 248,
+   "text": "init stack, set PC",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 422
+   }
+  },
+  {
+   "id": "ar4",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n4",
+   "hidden": true
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "cx": 470,
+   "cy": 200,
+   "r": 30,
+   "label": "6",
+   "size": 13,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 460,
+    "r": 26
+   }
+  },
+  {
+   "id": "t5",
+   "type": "text",
+   "x": 470,
+   "y": 248,
+   "text": "ready queue",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 170,
+    "y": 502
+   }
+  },
+  {
+   "id": "ar5",
+   "type": "arrow",
+   "from": "n4",
+   "to": "n5",
+   "hidden": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 560
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The program is a passive file on disk — code and data, but nothing running. Nothing runs it by itself.",
+   "patches": [
+    {
+     "id": "n0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "program on disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A process asks the OS to run it (execve, or the shell does after fork): only the OS can create a process, in kernel mode.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "allocate PCB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 1: the kernel allocates and initialises a PCB — a fresh PID, the caller as PPID, state = created.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "allocate address space"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: it allocates an empty address space for the process: its own text/data/bss/heap/stack regions and page tables.",
+   "patches": [
+    {
+     "id": "n3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t3",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "load image"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: it loads the file — copies text and data into memory, zeroes the bss. The heap starts empty.",
+   "patches": [
+    {
+     "id": "n4",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t4",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init stack, set PC"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4: it builds the initial stack (arguments, environment) and sets the program counter to the entry point.",
+   "patches": [
+    {
+     "id": "n5",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t5",
+     "set": {
+      "hidden": false,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ar5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ready queue"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 5: state becomes ready and the PCB joins the ready queue. When the scheduler picks it, the process runs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "note"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done — the process ready queue. When the scheduler picks it, the process runs",
+   "patches": [
+    {
+     "id": "n5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "Hypervisor types 0, 1 and 2",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Three stacks: type 0 hypervisor in firmware on bare silicon, type 1 bare-metal hypervisor on bare silicon, type 2 hosted hypervisor on a host OS. Each runs several VMs.",
+ "elements": [
+  {
+   "id": "h0",
+   "type": "text",
+   "x": 20,
+   "y": 78,
+   "text": "Type 0",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "info",
+   "narrow": {
+    "x": 10,
+    "y": 74,
+    "size": 11
+   }
+  },
+  {
+   "id": "a0",
+   "type": "box",
+   "x": 20,
+   "y": 100,
+   "w": 186,
+   "h": 26,
+   "label": "VM 1  VM 2  VM 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 96,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 20,
+   "y": 134,
+   "w": 186,
+   "h": 26,
+   "label": "in the firmware",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 20,
+   "y": 168,
+   "w": 186,
+   "h": 26,
+   "label": "no host OS",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 164,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "d0",
+   "type": "box",
+   "x": 20,
+   "y": 202,
+   "w": 186,
+   "h": 26,
+   "label": "bare silicon",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 198,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "ex0",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "IBM LPARs, SPARC LDoms",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "y": 236
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 218,
+   "y": 78,
+   "text": "Type 1",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 10,
+    "y": 160,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "box",
+   "x": 218,
+   "y": 100,
+   "w": 186,
+   "h": 26,
+   "label": "VM 1  VM 2  VM 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 182,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 218,
+   "y": 134,
+   "w": 186,
+   "h": 26,
+   "label": "on bare silicon",
+   "tone": "accent",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 216,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 218,
+   "y": 168,
+   "w": 186,
+   "h": 26,
+   "label": "no host OS",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 250,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "d1",
+   "type": "box",
+   "x": 218,
+   "y": 202,
+   "w": 186,
+   "h": 26,
+   "label": "bare silicon",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 284,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "ex1",
+   "type": "text",
+   "x": 218,
+   "y": 240,
+   "text": "ESXi, Xen, Hyper-V, KVM",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "y": 322
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 416,
+   "y": 78,
+   "text": "Type 2",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "subject",
+   "narrow": {
+    "x": 10,
+    "y": 246,
+    "size": 11
+   }
+  },
+  {
+   "id": "a2",
+   "type": "box",
+   "x": 416,
+   "y": 100,
+   "w": 186,
+   "h": 26,
+   "label": "VM 1  VM 2  VM 3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 268,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 416,
+   "y": 134,
+   "w": 186,
+   "h": 26,
+   "label": "on a host OS",
+   "tone": "subject",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 302,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 416,
+   "y": 168,
+   "w": 186,
+   "h": 26,
+   "label": "host OS",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 336,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "d2",
+   "type": "box",
+   "x": 416,
+   "y": 202,
+   "w": 186,
+   "h": 26,
+   "label": "bare silicon",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "y": 370,
+    "w": 320,
+    "h": 24
+   }
+  },
+  {
+   "id": "ex2",
+   "type": "text",
+   "x": 416,
+   "y": 240,
+   "text": "VirtualBox, QEMU",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "y": 408
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 346,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 416,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A hypervisor (virtual machine monitor, VMM) creates and runs virtual machines. The three classic arrangements differ in what sits underneath.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Three placements: firmware, bare metal, hosted",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Type 0 runs in the firmware, directly on the hardware, below any OS: the silicon itself is partitioned (mainframe logical partitions).",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Type 0: firmware-level partitions",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Type 1 (bare-metal) runs directly on the silicon with no host OS: VMware ESXi, Xen, Hyper-V; KVM is the same idea inside the Linux kernel. Data centres use these.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Type 1: bare-metal (ESXi, Xen, KVM)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Type 2 (hosted) is an ordinary application on a host OS: VirtualBox, VMware Workstation, user-mode QEMU. Handy on a laptop; inherits the host OS's attack surface.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Type 2: hosted on Windows/Linux"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every type presents each VM with an interface identical to real hardware, so an unmodified guest OS runs inside. The differences are performance, isolation, convenience — not the guest's view.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "All three: same hardware interface",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One host, many VMs: server consolidation. Ten mostly-idle physical machines become ten VMs on one busy machine; the hypervisor multiplexes the real CPU, RAM and I/O.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "10 idle boxes -> 10 VMs on 1 host",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Isolation: each VM has its own kernel, so a crash or compromise stays inside it. Type 1 is strongest — no host OS to attack; type 2 inherits the host's bugs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Own kernel per VM = isolation",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "KVM blurs the line: a Linux kernel module (type-1 core) with QEMU providing user-space device models. What matters is what runs directly on the silicon.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "KVM: type-1 core + QEMU devices",
+      "tone": "subject",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

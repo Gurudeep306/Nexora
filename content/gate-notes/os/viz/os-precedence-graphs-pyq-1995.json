@@ -1,0 +1,457 @@
+{
+ "version": 1,
+ "title": "GATE 1995: cobegin with semaphores → precedence graph",
+ "width": 640,
+ "height": 366,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "Nine branches use P/V on semaphores a…k (all 0). Each V(x) by Si that gates a P(x) before Sj draws the edge Si→Sj. Watch all 11 edges appear.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 14,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 240,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 124,
+   "r": 14,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 290,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 400,
+   "cy": 124,
+   "r": 14,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 290,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 178,
+   "r": 14,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 340,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 212,
+   "cy": 178,
+   "r": 14,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 340,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS6",
+   "type": "node",
+   "cx": 400,
+   "cy": 178,
+   "r": 14,
+   "label": "S6",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 340,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS7",
+   "type": "node",
+   "cx": 24,
+   "cy": 232,
+   "r": 14,
+   "label": "S7",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 390,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS8",
+   "type": "node",
+   "cx": 400,
+   "cy": 232,
+   "r": 14,
+   "label": "S8",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316,
+    "cy": 390,
+    "r": 13
+   }
+  },
+  {
+   "id": "nS9",
+   "type": "node",
+   "cx": 24,
+   "cy": 286,
+   "r": 14,
+   "label": "S9",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cy": 440,
+    "r": 13
+   }
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S5",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S6",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS6",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S8",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS8",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S7",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS7",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS5_S7",
+   "type": "arrow",
+   "from": "nS5",
+   "to": "nS7",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS6_S8",
+   "type": "arrow",
+   "from": "nS6",
+   "to": "nS8",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS7_S9",
+   "type": "arrow",
+   "from": "nS7",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS8_S9",
+   "type": "arrow",
+   "from": "nS8",
+   "to": "nS9",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 428,
+   "y": 40,
+   "w": 200,
+   "lineH": 17,
+   "lines": [
+    "S1 V(a) V(b)",
+    "P(a) S2 V(c) V(d)",
+    "P(c) S4 V(e)",
+    "P(d) S5 V(f)",
+    "P(e) P(f) S7 V(k)",
+    "P(b) S3 V(g) V(h)",
+    "P(g) S6 V(i)",
+    "P(h) P(i) S8 V(j)",
+    "P(j) P(k) S9"
+   ],
+   "current": 0,
+   "size": 10,
+   "narrow": {
+    "x": 12,
+    "y": 36,
+    "w": 316,
+    "lineH": 16
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 326,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "y": 480,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Nine cobegin branches synchronise with semaphores a…k, all initialised to 0. A P(x) can only pass after some other branch has run V(x) — that V→P pair IS a precedence edge.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S2: S1 runs V on a semaphore that the branch containing S2 executes P on before S2. So S2 cannot start before S1 finishes.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3: S1 runs V on a semaphore that the branch containing S3 executes P on before S3. So S3 cannot start before S1 finishes.",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S4: S2 runs V on a semaphore that the branch containing S4 executes P on before S4. So S4 cannot start before S2 finishes.",
+   "patches": [
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S5: S2 runs V on a semaphore that the branch containing S5 executes P on before S5. So S5 cannot start before S2 finishes.",
+   "patches": [
+    {
+     "id": "eS2_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S6: S3 runs V on a semaphore that the branch containing S6 executes P on before S6. So S6 cannot start before S3 finishes.",
+   "patches": [
+    {
+     "id": "eS3_S6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S8: S3 runs V on a semaphore that the branch containing S8 executes P on before S8. So S8 cannot start before S3 finishes.",
+   "patches": [
+    {
+     "id": "eS3_S8",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S4→S7: S4 runs V on a semaphore that the branch containing S7 executes P on before S7. So S7 cannot start before S4 finishes.",
+   "patches": [
+    {
+     "id": "eS4_S7",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S5→S7: S5 runs V on a semaphore that the branch containing S7 executes P on before S7. So S7 cannot start before S5 finishes.",
+   "patches": [
+    {
+     "id": "eS5_S7",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S6→S8: S6 runs V on a semaphore that the branch containing S8 executes P on before S8. So S8 cannot start before S6 finishes.",
+   "patches": [
+    {
+     "id": "eS6_S8",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S7→S9: S7 runs V on a semaphore that the branch containing S9 executes P on before S9. So S9 cannot start before S7 finishes.",
+   "patches": [
+    {
+     "id": "eS7_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S8→S9: S8 runs V on a semaphore that the branch containing S9 executes P on before S9. So S9 cannot start before S8 finishes.",
+   "patches": [
+    {
+     "id": "eS8_S9",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 11 edges come from V→P pairs on the same semaphore: S1→S2, S1→S3, S2→S4, S2→S5, S4→S7, S5→S7, S3→S6, S3→S8, S6→S8, S7→S9, S8→S9. S9 needs both S7 and S8. (GATE 1995-b-67.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "11 edges from V→P pairs"
+     }
+    }
+   ]
+  }
+ ]
+}

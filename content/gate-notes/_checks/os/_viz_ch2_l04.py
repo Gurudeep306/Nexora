@@ -893,7 +893,7 @@ def pyq_2025():
             {"id": "m2", "type": "gantt", "x": x0, "y": 248, "w": w, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0},
             {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 330 if wide else 340, "cellW": 80 if wide else 70, "cellH": 26, "rows": rows, "header": True, "mono": True},
         ]
-        return {"title": "GATE 2025 walkthrough: two processors, each with its own order", "height": 420 if wide else 470,
+        return {"title": "GATE 2025 walkthrough: two processors, each with its own order", "height": 470 if wide else 470,
                 "intro": "P1 (20), P2 (16), P3 (25), P4 (10) all arrive at 0, non-preemptive. M1's order and M2's order are printed above; each free processor takes the waiting process highest in its own order.",
                 "elements": els, "steps": pyq25_steps(m, names, rows)}
 

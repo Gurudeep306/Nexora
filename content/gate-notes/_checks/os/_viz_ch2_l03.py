@@ -842,8 +842,8 @@ def pyq_2014():
             else:
                 e["tone"], e["fill"] = "info", "info"
             els.append(e)
-        els.append({"id": "rq", "type": "queue", "x": pad, "y": 252, "cell": 40, "items": [], "cap": 3, "label": "ready queue", "mono": True})
-        els.append({"id": "know", "type": "text", "x": pad, "y": 316 if wide else 320, "text": "", "size": 12, "mono": True})
+        els.append({"id": "rq", "type": "queue", "x": pad, "y": 266, "cell": 40, "items": [], "cap": 3, "label": "ready queue", "mono": True})
+        els.append({"id": "know", "type": "text", "x": pad, "y": 330 if wide else 334, "text": "", "size": 12, "mono": True})
         return {"title": "GATE 2014: when does C complete its first I/O?", "height": 350 if wide else 360,
                 "intro": f"A (t=0), B (t=5), C (t=10) each compute t_c then do 500 ms of I/O on their own device: A 100 ms, B 350 ms, C 200 ms per computation. Round robin, time slice {P14_Q} ms, negligible overhead. Only the first loop iteration is drawn; the cycle then repeats.",
                 "elements": els, "steps": p14_steps(r, segs, ends)}

@@ -1,0 +1,266 @@
+{
+ "version": 1,
+ "title": "GATE 2004 walkthrough: user vs kernel threads",
+ "width": 640,
+ "height": 322,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "GATE 2004 CSE Q11: which statements about user-level and kernel-supported threads are true? Mark each one.",
+ "elements": [
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 20,
+   "y": 32,
+   "cellW": 230,
+   "cellH": 44,
+   "rows": [
+    [
+     "statement",
+     "verdict"
+    ],
+    [
+     "stmt 1",
+     ""
+    ],
+    [
+     "stmt 2",
+     ""
+    ],
+    [
+     "stmt 3",
+     ""
+    ],
+    [
+     "stmt 4",
+     ""
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 150,
+    "cellH": 52
+   }
+  },
+  {
+   "id": "ans",
+   "type": "text",
+   "x": 320,
+   "y": 282,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 312,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read each statement and mark it TRUE or FALSE before the verdict appears — this is the PYQ walkthrough.",
+   "patches": []
+  },
+  {
+   "caption": "Statement 1 — '1. Context switch is FASTER with kernel threads' — is FALSE. The reason is worked out in the lesson text beside this question.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "stmt 1",
+        "FALSE"
+       ],
+       [
+        "stmt 2",
+        ""
+       ],
+       [
+        "stmt 3",
+        ""
+       ],
+       [
+        "stmt 4",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 2 — '2. With user threads, a system call can block the whole process' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "stmt 1",
+        "FALSE"
+       ],
+       [
+        "stmt 2",
+        "TRUE"
+       ],
+       [
+        "stmt 3",
+        ""
+       ],
+       [
+        "stmt 4",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 3 — '3. Kernel threads can be scheduled independently' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "stmt 1",
+        "FALSE"
+       ],
+       [
+        "stmt 2",
+        "TRUE"
+       ],
+       [
+        "stmt 3",
+        "TRUE"
+       ],
+       [
+        "stmt 4",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement 4 — '4. User threads are transparent to the kernel' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "stmt 1",
+        "FALSE"
+       ],
+       [
+        "stmt 2",
+        "TRUE"
+       ],
+       [
+        "stmt 3",
+        "TRUE"
+       ],
+       [
+        "stmt 4",
+        "TRUE"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now match the TRUE statements to the printed options — the exam asks for a set, not individual marks. Count carefully.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap the reason each verdict holds: user threads live in a library (no kernel support needed, invisible to the kernel), kernel threads are scheduled by the kernel (independent, per-thread blocking, real parallelism) — the verdicts follow from the model, not from memory.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statements 2, 3 and 4 are true, statement 1 is false (a kernel switch costs a mode change, so it is SLOWER). Key: option A — 2, 3 and 4 only.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "key A: statements 2, 3, 4"
+     }
+    }
+   ]
+  }
+ ]
+}

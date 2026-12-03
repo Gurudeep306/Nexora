@@ -400,7 +400,7 @@ def stack_scene():
                 "w": 90, "cellH": 26 if wide else 22, "items": [], "label": "3 frames (MRU top)", "mono": True},
                {"id": "s4", "type": "stack", "x": (m + 200) if wide else (m + 186), "y": 210 if wide else 200,
                 "w": 90, "cellH": 26 if wide else 22, "items": [], "label": "4 frames (MRU top)", "mono": True},
-               T("note", W / 2, 268 if wide else 330, "", 13 if wide else 11, anchor="middle")]
+               T("note", W / 2, 352 if wide else 330, "", 13 if wide else 11, anchor="middle")]
         steps = []
         for i in range(n):
             a = [str(x) for x in reversed(s3[i]["stack"])][:3]  # bottom-first
@@ -423,7 +423,7 @@ def stack_scene():
             {"id": "s4", "set": {"items": [str(x) for x in reversed(s4[-1]["stack"])][:4]}},
             {"id": "note", "set": {"text": f"3f {L.faults(L.lru(R,3))}F · 4f {L.faults(L.lru(R,4))}F of 12", "weight": "bold", "tone": "success"}}]})
         return {"title": "LRU is a stack algorithm: more frames never hurt",
-                "height": 300 if wide else 360,
+                "height": 360 if wide else 360,
                 "intro": "The running string under LRU with 3 and with 4 frames, both drawn as stacks (most recently used on top). Watch the smaller stack stay inside the bigger one.",
                 "elements": els, "steps": steps}
     return responsive(build)
@@ -583,7 +583,7 @@ def pyq_1996():
             {"id": "sk", "set": {"items": [str(x) for x in reversed(st[-1]["stack"])]}},
             {"id": "note", "set": {"text": "3 faults, 2 replacements", "weight": "bold", "tone": "success"}}]})
         return {"title": "GATE 1996: tracing an LRU list over four hex addresses",
-                "height": 300 if wide else 360,
+                "height": 360 if wide else 360,
                 "intro": "16-bit virtual addresses, 256-byte pages, 1 KB main memory = 4 frames. The LRU list starts [17, 1, 63] (17 is the LRU page). Each address is split, then applied to the list.",
                 "elements": els, "steps": steps}
     return responsive(build)

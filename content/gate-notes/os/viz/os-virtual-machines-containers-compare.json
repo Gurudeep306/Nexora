@@ -1,0 +1,604 @@
+{
+ "version": 1,
+ "title": "VM vs container: startup, memory, isolation, density",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "Two bar charts (startup seconds, memory MB per unit) and the full comparison table: a VM carries a whole OS, a container only its app — sharing the host kernel.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "VM or container? The trade",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 60,
+   "w": 295.0,
+   "h": 110,
+   "bars": [
+    {
+     "label": "VM boot",
+     "value": 45,
+     "tone": "warning"
+    },
+    {
+     "label": "container",
+     "value": 0.5,
+     "tone": "success"
+    }
+   ],
+   "max": 50,
+   "unit": " s",
+   "label": "startup time",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "ch2",
+   "type": "chart",
+   "x": 325.0,
+   "y": 60,
+   "w": 295.0,
+   "h": 110,
+   "bars": [
+    {
+     "label": "VM",
+     "value": 4096,
+     "tone": "warning"
+    },
+    {
+     "label": "container",
+     "value": 100,
+     "tone": "success"
+    }
+   ],
+   "max": 4096,
+   "unit": " MB",
+   "label": "memory per unit",
+   "narrow": {
+    "x": 10,
+    "y": 190,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 210,
+   "cellW": 200,
+   "cellH": 22,
+   "rows": [
+    [
+     "aspect",
+     "VM",
+     "container"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 330,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 426,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 546,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Startup: a VM boots a whole OS (tens of seconds); a container is fork+exec on the already-running host kernel (under a second).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VM ~45 s boot, container <1 s",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "isolation: VM — own kernel. Container — shared kernel.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "isolation: VM own kernel",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "startup: VM — boots an OS: ~45 s. Container — fork+exec: <1 s.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "startup: VM boots an OS: ~45 s",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "memory: VM — GBs per VM. Container — MBs per container.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "memory: VM GBs per VM",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "density: VM — tens per host. Container — hundreds per host.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "density: VM tens per host",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "overhead: VM — full OS + VMM. Container — ns bookkeeping.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "overhead: VM full OS + VMM",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "image: VM — whole OS (GBs). Container — apps + libs (MBs).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "image: VM whole OS (GBs)",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "attack surf: VM — one kernel/VM. Container — host kernel shared.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "aspect",
+        "VM",
+        "container"
+       ],
+       [
+        "isolation",
+        "own kernel",
+        "shared kernel"
+       ],
+       [
+        "startup",
+        "boots an OS: ~45 s",
+        "fork+exec: <1 s"
+       ],
+       [
+        "memory",
+        "GBs per VM",
+        "MBs per container"
+       ],
+       [
+        "density",
+        "tens per host",
+        "hundreds per host"
+       ],
+       [
+        "overhead",
+        "full OS + VMM",
+        "ns bookkeeping"
+       ],
+       [
+        "image",
+        "whole OS (GBs)",
+        "apps + libs (MBs)"
+       ],
+       [
+        "attack surf",
+        "one kernel/VM",
+        "host kernel shared"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "attack surf: VM one kernel/VM",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rule: a VM virtualises the HARDWARE (own kernel per guest — strong isolation, high cost); a container virtualises the OS's views (shared kernel — light, fast, weaker). Clouds nest containers inside VMs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VM=hw+own kernel; ct=OS views",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

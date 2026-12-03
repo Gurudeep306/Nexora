@@ -1,0 +1,1215 @@
+{
+ "version": 1,
+ "title": "What all threads of a process share (GATE 2017 walkthrough)",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "Fill the table item by item. Shared means: one copy in the process address space, reachable by every thread. Private means: one copy per thread.",
+ "elements": [
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 20,
+   "y": 36,
+   "cellW": 250,
+   "cellH": 26,
+   "rows": [
+    [
+     "item",
+     "shared?"
+    ],
+    [
+     "code (text) segment",
+     ""
+    ],
+    [
+     "data segment (global variables)",
+     ""
+    ],
+    [
+     "heap",
+     ""
+    ],
+    [
+     "open files (file-descriptor table)",
+     ""
+    ],
+    [
+     "address space / page table",
+     ""
+    ],
+    [
+     "process id and signal handlers",
+     ""
+    ],
+    [
+     "child processes",
+     ""
+    ],
+    [
+     "stack",
+     ""
+    ],
+    [
+     "registers",
+     ""
+    ],
+    [
+     "program counter",
+     ""
+    ],
+    [
+     "stack pointer",
+     ""
+    ],
+    [
+     "thread id",
+     ""
+    ],
+    [
+     "thread-local storage",
+     ""
+    ],
+    [
+     "per-thread signal mask (POSIX)",
+     ""
+    ]
+   ],
+   "header": true,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cellW": 200,
+    "cellH": 25
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 440,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 480,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start with the empty table. Rule of thumb: if it lives in the address space, it is shared; if it is CPU state or a stack, it is private.",
+   "patches": []
+  },
+  {
+   "caption": "code (text) segment: yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        ""
+       ],
+       [
+        "heap",
+        ""
+       ],
+       [
+        "open files (file-descriptor table)",
+        ""
+       ],
+       [
+        "address space / page table",
+        ""
+       ],
+       [
+        "process id and signal handlers",
+        ""
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "data segment (global variables): yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        ""
+       ],
+       [
+        "open files (file-descriptor table)",
+        ""
+       ],
+       [
+        "address space / page table",
+        ""
+       ],
+       [
+        "process id and signal handlers",
+        ""
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "heap: yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        ""
+       ],
+       [
+        "address space / page table",
+        ""
+       ],
+       [
+        "process id and signal handlers",
+        ""
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "open files (file-descriptor table): yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        ""
+       ],
+       [
+        "process id and signal handlers",
+        ""
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "address space / page table: yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        ""
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "process id and signal handlers: yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        ""
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "child processes: yes — lives in the process address space — one copy for all threads.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        ""
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "stack: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        ""
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "registers: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        ""
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "program counter: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        "no"
+       ],
+       [
+        "stack pointer",
+        ""
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "stack pointer: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        "no"
+       ],
+       [
+        "stack pointer",
+        "no"
+       ],
+       [
+        "thread id",
+        ""
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "thread id: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        "no"
+       ],
+       [
+        "stack pointer",
+        "no"
+       ],
+       [
+        "thread id",
+        "no"
+       ],
+       [
+        "thread-local storage",
+        ""
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "thread-local storage: no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        "no"
+       ],
+       [
+        "stack pointer",
+        "no"
+       ],
+       [
+        "thread id",
+        "no"
+       ],
+       [
+        "thread-local storage",
+        "no"
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        13,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "per-thread signal mask (POSIX): no — is per-thread state — one copy for each thread.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "rows": [
+       [
+        "item",
+        "shared?"
+       ],
+       [
+        "code (text) segment",
+        "yes"
+       ],
+       [
+        "data segment (global variables)",
+        "yes"
+       ],
+       [
+        "heap",
+        "yes"
+       ],
+       [
+        "open files (file-descriptor table)",
+        "yes"
+       ],
+       [
+        "address space / page table",
+        "yes"
+       ],
+       [
+        "process id and signal handlers",
+        "yes"
+       ],
+       [
+        "child processes",
+        "yes"
+       ],
+       [
+        "stack",
+        "no"
+       ],
+       [
+        "registers",
+        "no"
+       ],
+       [
+        "program counter",
+        "no"
+       ],
+       [
+        "stack pointer",
+        "no"
+       ],
+       [
+        "thread id",
+        "no"
+       ],
+       [
+        "thread-local storage",
+        "no"
+       ],
+       [
+        "per-thread signal mask (POSIX)",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        14,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All rows filled. Shared: code, globals, heap, open files, the address space itself. Private: stack, registers, program counter, thread-local storage. GATE 2017-2 asks exactly four of these — only the address space is shared, key B; IT 2004 asks the reverse — the stack is NOT shared, key A; GATE 2017-1: heap and globals both shared, key D.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "shared = address space; stack/regs/PC are private"
+     }
+    }
+   ]
+  }
+ ]
+}
