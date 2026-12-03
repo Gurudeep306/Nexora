@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "title": "AMP: one master schedules for all workers",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "In asymmetric multiprocessing only the master CPU runs the kernel. Every scheduling decision for every worker CPU costs the master 0.2 ms, and each worker asks for one every 2 ms on average.",
+ "elements": [
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "each worker needs a decision every 2 ms; the master spends 0.2 ms per decision",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 130,
+   "cellH": 28,
+   "rows": [
+    [
+     "workers m",
+     "master busy"
+    ],
+    [
+     "1",
+     ""
+    ],
+    [
+     "2",
+     ""
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "7",
+     ""
+    ],
+    [
+     "8",
+     ""
+    ],
+    [
+     "15",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 100
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 300,
+   "y": 56,
+   "w": 320,
+   "h": 240,
+   "bars": [
+    {
+     "label": "m=1",
+     "value": 0
+    },
+    {
+     "label": "m=2",
+     "value": 0
+    },
+    {
+     "label": "m=4",
+     "value": 0
+    },
+    {
+     "label": "m=7",
+     "value": 0
+    },
+    {
+     "label": "m=8",
+     "value": 0
+    },
+    {
+     "label": "m=15",
+     "value": 0
+    }
+   ],
+   "max": 160,
+   "unit": "%",
+   "label": "share of the master CPU spent scheduling",
+   "narrow": {
+    "x": 10,
+    "y": 280
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The master does ALL kernel work: scheduling decisions, I/O, system calls. Each decision costs it 0.2 ms, and each of the m workers asks for one every 2 ms. Load = m × 0.2/2.",
+   "patches": []
+  },
+  {
+   "caption": "With 1 workers the master spends 1 × 0.2 ms per 2 ms = 10 % of its time on scheduling decisions alone. That is still survivable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        ""
+       ],
+       [
+        "4",
+        ""
+       ],
+       [
+        "7",
+        ""
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "15",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 2 workers the master spends 2 × 0.2 ms per 2 ms = 20 % of its time on scheduling decisions alone. That is still survivable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        "20 %"
+       ],
+       [
+        "4",
+        ""
+       ],
+       [
+        "7",
+        ""
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "15",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 4 workers the master spends 4 × 0.2 ms per 2 ms = 40 % of its time on scheduling decisions alone. That is still survivable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        "20 %"
+       ],
+       [
+        "4",
+        "40 %"
+       ],
+       [
+        "7",
+        ""
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "15",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 7 workers the master spends 7 × 0.2 ms per 2 ms = 70 % of its time on scheduling decisions alone. That is still survivable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        "20 %"
+       ],
+       [
+        "4",
+        "40 %"
+       ],
+       [
+        "7",
+        "70 %"
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "15",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 70,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 0,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 8 workers the master spends 8 × 0.2 ms per 2 ms = 80 % of its time on scheduling decisions alone. That is still survivable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        "20 %"
+       ],
+       [
+        "4",
+        "40 %"
+       ],
+       [
+        "7",
+        "70 %"
+       ],
+       [
+        "8",
+        "80 %"
+       ],
+       [
+        "15",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 70,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 80,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 15 workers the master spends 15 × 0.2 ms per 2 ms = 150 % of its time on scheduling decisions alone. The demand exceeds one whole CPU: decisions queue up and workers wait idle.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "workers m",
+        "master busy"
+       ],
+       [
+        "1",
+        "10 %"
+       ],
+       [
+        "2",
+        "20 %"
+       ],
+       [
+        "4",
+        "40 %"
+       ],
+       [
+        "7",
+        "70 %"
+       ],
+       [
+        "8",
+        "80 %"
+       ],
+       [
+        "15",
+        "150 %"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 70,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 80,
+        "tone": "warning"
+       },
+       {
+        "label": "m=15",
+        "value": 150,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At m = 7 the master is 70 % busy just scheduling; at m = 15 it owes 150 % of a CPU it does not have. This is why AMP does not scale and every modern system is SMP: each CPU schedules itself.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "m=1",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "m=2",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "m=4",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "m=7",
+        "value": 70,
+        "tone": "warning"
+       },
+       {
+        "label": "m=8",
+        "value": 80,
+        "tone": "info"
+       },
+       {
+        "label": "m=15",
+        "value": 150,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "load = m × 0.2 / 2  →  70 % at 7 workers, 150 % at 15: impossible"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -119,6 +119,13 @@ This is why AMP does not scale and why SMP replaced it.
 :::
 ::::
 
+:::viz{#amp-viz spec="os-mp-amp" mode="animate" depth="standard"}
+:::
+
+**Why it matters in GATE and interviews:** questions that say "one CPU runs the OS" are testing AMP; the
+usual mistake is to assume more CPUs always help — here the master's load grows linearly with the workers
+and crosses 100 %, which is exactly what the animation shows.
+
 :::note{#recap-amp title="Recap" depth="quick"}
 AMP: one master CPU runs the kernel and schedules for everyone; simple, but a bottleneck. SMP: every CPU
 runs the kernel and schedules itself; this is what modern systems do. "Heterogeneous" or "big.LITTLE"
@@ -202,6 +209,16 @@ goals. We return to this with list scheduling at the end of the lesson.
 :::
 ::::
 
+:::viz{#global-sjf-viz spec="os-mp-global-sjf" mode="animate" depth="standard"}
+:::
+
+**Why it matters:** on several CPUs the *order* changes the finishing time, not just the average — the
+mistake is to carry over the single-CPU intuition that the finishing time does not depend on the order.
+
+**Why it matters in GATE and interviews:** "work-conserving" is the property examiners name for a single
+shared queue — no CPU idles while work waits. The common mistake is to call the queue "free" and forget the
+lock: every access serialises all CPUs.
+
 The shared queue has three problems, and they grow with the number of CPUs.
 
 1. **Lock contention.** Every scheduling decision on every CPU takes the same lock. With many CPUs they
@@ -230,6 +247,9 @@ scheduling slows everything down; at 64 CPUs the lock cannot keep up at all. A s
 handful of CPUs and hopeless for a large server.
 :::
 ::::
+
+:::viz{#lock-viz spec="os-mp-lock" mode="animate" depth="standard"}
+:::
 
 :::definition{#per-cpu-queues term="Per-CPU ready queues" depth="standard"}
 With **per-CPU ready queues** (OSTEP: multi-queue multiprocessor scheduling) each CPU has its own ready
@@ -310,6 +330,9 @@ schedulers cannot know either number exactly; Linux, for example, treats a task 
 "cache-hot" and is reluctant to move it.
 :::
 ::::
+
+**Why it matters in GATE and interviews:** the cost of a context switch on a multiprocessor is mostly the
+**cold cache**, not the switch itself. The common mistake is to charge a fixed switch cost, as on one CPU.
 
 :::trap{#trap-affinity-free title="Migration is not free just because switching is" depth="standard"}
 In the single-CPU lessons a context switch had a fixed cost and nothing else. On a multiprocessor the main
@@ -404,7 +427,17 @@ better than 14 without balancing.
 :::
 ::::
 
+:::viz{#pull-cold-viz spec="os-mp-pull-cold" mode="animate" depth="standard"}
+:::
+
 :::viz{#push-viz spec="os-mp-push-migration" mode="animate" depth="standard"}
+:::
+
+:::trick{#trick-migration title="When is stealing worth it?" depth="standard"}
+Compare **wait at home** with **refill cost on the new CPU**: steal only if the wait is longer than the
+refill. Worked use: in the example above, D waits 12 units at home but the refill is 1, so stealing wins
+(2 < 12); B's situation is closer and the cold run shows it staying home. The mistake students make is
+counting the refill as waiting time — it is running time, so it never enters WT.
 :::
 
 ::::example{#ex-push level="medium" title="Push migration that counts jobs" depth="standard"}
@@ -532,6 +565,10 @@ the threads that are not stalled). The two levels interact: an OS that knows the
 busy threads on **different** cores rather than on two hardware threads of the same core, because hardware
 threads share their core's pipeline and caches.
 :::
+
+**Why it matters:** interviewers love "does hyper-threading double performance?" — the answer is no, because
+the threads share the pipeline; only stalled cycles are filled. The mistake is treating logical CPUs as
+independent cores.
 
 :::trap{#trap-logical-cpu title="8 logical CPUs are not 8 cores" depth="quick"}
 Two hardware threads on one core share its execution units. If both threads compute without stalling,
@@ -688,6 +725,10 @@ program gets a set of CPUs for its whole run, one per thread, and nobody else us
 all, at the cost of CPUs idling when its threads block) and **dynamic scheduling** (the program itself
 changes how many threads it uses as CPUs come and go).
 
+**Why it matters in GATE:** the 2007 matching question pairs gang scheduling with **thread scheduling** —
+the mistake is pairing it with real-time or with guaranteed shares; a gang says nothing about deadlines
+or shares.
+
 :::trap{#trap-gang-same-cpu title="A gang is spread out, not stacked" depth="quick"}
 Gang scheduling runs a job's threads at the same time on **different** CPUs. It is not "put all the threads
 of a job on one CPU" (that would make them run one at a time, the opposite of the goal), and it is not a
@@ -752,6 +793,10 @@ X1's process 25 %. Each of X2's: $25\%/3 \approx 8.33\%$. Each of Y1's: 25 %.
 (next section) implements them by giving each group a weight.
 :::
 ::::
+
+**Why it matters in GATE:** fair share is the matching answer for **guaranteed scheduling** (2007 PYQ below).
+The mistake is to think more processes means more CPU — under per-process fairness it does; under fair share
+it only splits the same share thinner.
 
 :::note{#rms-pointer title="A note on rate-monotonic scheduling" depth="quick"}
 The 2007 GATE question below also names **rate-monotonic scheduling**. It is not a multiprocessor policy:
@@ -890,6 +935,15 @@ and fairness across CPUs comes from load balancing, which measures each CPU's lo
 weights of its tasks. Groups of tasks (control groups) are scheduled as entities with their own weights,
 which is how CFS provides fair-share scheduling between users or containers.
 
+:::viz{#cfs-nice-viz spec="os-mp-cfs-nice" mode="animate" depth="standard"}
+:::
+
+:::trick{#trick-cfs title="CFS shares without a schedule table" depth="standard"}
+Shares are just **weight ÷ sum of weights** — no simulation needed. Worked use: nice 0 against nice 5 is
+1024/(1024+335) ≈ 75.3 % against 24.7 %, and a slice is target latency × w/Σw (12 × 2048/4096 = 6 ms for
+the heavy task). The mistake is to start simulating tick by tick; equal vruntimes already imply the shares.
+:::
+
 :::trap{#trap-vruntime-zero title="A new task does not start at vruntime 0" depth="standard"}
 If a task that has just arrived started with vruntime 0 while the others had run for hours, it would be
 "behind" by hours and would keep the CPU until it caught up: a long freeze for everyone else. CFS places
@@ -906,6 +960,10 @@ too, which gives fair-share scheduling.
 :::
 
 ## Scheduling independent jobs on m identical CPUs
+
+Think of packing boxes of known sizes into m identical vans: every box goes in whole, a van leaves when
+its last box is loaded, and you want the last van to leave as early as possible. That is exactly the
+makespan problem — boxes are jobs, vans are CPUs.
 
 The last part of the lesson is a clean model that the operating-systems books mention briefly and the
 theory of scheduling studies in depth. We have $m$ identical CPUs and $n$ independent jobs, all present at
@@ -999,6 +1057,9 @@ $C \le (2 - 1/m)\,\text{OPT}$.
 
 The proof shows what goes wrong: a **long job started late**. LPT makes sure the last job to start is a
 short one, and that gives a much better guarantee.
+
+:::viz{#lpt-tight-viz spec="os-mp-lpt-tight" mode="animate" depth="standard"}
+:::
 
 :::theorem{#lpt-bound name="LPT is within 4/3 − 1/(3m) of optimal (Graham, 1969)" depth="standard"}
 LPT on $m$ identical CPUs gives a makespan $C \le \left(\frac{4}{3} - \frac{1}{3m}\right)\text{OPT}$, and
@@ -1113,6 +1174,9 @@ and finishing time did for SJF on the shared queue at the start of the lesson.
 :::
 ::::
 
+:::viz{#spt-viz spec="os-mp-spt" mode="animate" depth="standard"}
+:::
+
 :::trick{#trick-makespan title="Solving makespan questions quickly" depth="standard"}
 1. Compute $\text{LB} = \max(\sum p / m, \max p)$ first.
 2. Run LPT (sort longest first, always fill the least-loaded CPU). If LPT's makespan equals LB, it is
@@ -1153,6 +1217,13 @@ single-CPU one by $m$.
 :::
 
 ## GATE question on this lesson
+
+This PYQ (GATE CSE 2007, 1 mark) tests the **purpose** of three named policies — revise the gang-scheduling
+section, the fair-share definition and the note on rate-monotonic, and watch the walkthrough below before
+answering.
+
+:::viz{#pyq-2007-viz spec="os-mp-pyq-2007" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-2007-cs-16" tests="gang-scheduling,fair-share,rms-pointer" depth="standard"}
 :::
