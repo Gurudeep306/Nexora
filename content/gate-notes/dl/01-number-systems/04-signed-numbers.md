@@ -776,6 +776,376 @@ stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$ ([Lesson 6](l
 | Top bit | weight $2^{n-1}$ | sign flag | weight $-(2^{n-1} - 1)$ | weight $-2^{n-1}$ |
 :::
 
+## More worked examples: drills, edge cases and GATE-hard patterns
+
+The examples below are grouped by pattern: encoding, decoding, radix complements,
+shifts and traps. Every number in them is recomputed by the lesson's check script.
+::::example{#ex2-enc-1 level="easy" title="Encode +100 in 8 bits" depth="quick"}
+Write $+100$ in 8-bit 2's complement.
+
+
+
+:::step{why="Non-negative values are stored exactly as unsigned, with a 0 top bit."}
+$100 = 0110\,0100$.
+:::
+
+
+:::step{why="Check the top bit is 0."}
+It is, so the signed and unsigned readings agree: $+100$.
+:::
+
+
+:::answer
+$0110\,0100$
+:::
+
+::::
+
+::::example{#ex2-enc-2 level="medium" title="Encode −100 in 8 bits and verify two ways" depth="standard"}
+Write $-100$ in 8-bit 2's complement and verify the pattern two ways.
+
+
+
+:::step{why="Start from $+100 = 01100100$; invert every bit."}
+$1001\,1011$.
+:::
+
+
+:::step{why="Add 1."}
+$1001\,1100$.
+:::
+
+
+:::step{why="Verify: unsigned value minus 256, and copy-to-the-first-1."}
+$156 - 256 = -100$, and copy-to-first-1 of $01100100$ gives $1001\,1100$.
+:::
+
+
+:::answer
+$1001\,1100$, i.e. $(9C)_{16}$
+:::
+
+::::
+
+::::example{#ex2-enc-3 level="gate" title="Encode −1 at three widths" depth="standard"}
+Write $-1$ in 2's complement at 4, 8 and 16 bits.
+
+
+
+:::step{why="$-1 = 2^n - 1$: all ones at every width."}
+4 bits: $1111$; 8 bits: $11111111$; 16 bits: $1111111111111111$.
+:::
+
+
+:::step{why="Check by negation."}
+invert+1 of $1111$ is $0000 + 1 = 0001$ dropped to $0000$… more precisely $\bar{1111} + 1 = 0000 + 1 = 0001$ with the carry out dropped gives $0000$, i.e. $-(-1) = 1$.
+:::
+
+
+:::answer
+$1111$, $11111111$, $1111111111111111$ — all ones at any width
+:::
+
+::::
+
+::::example{#ex2-enc-4 level="gate" title="Minimum width for a range with both ends negative" depth="standard"}
+What is the minimum 2's-complement width for every integer in $[-200, -130]$, and how is $-200$ encoded there?
+
+
+
+:::step{why="Range $[-200, -130]$: need $-2^{n-1} \le -200$ and $-130 \le 2^{n-1}-1$."}
+$n = 8$ gives $-128$: $-200$ does not fit. $n = 9$ gives $-256 \le -200$ and $-130 \le 255$. So $n = 9$.
+:::
+
+
+:::step{why="Encode $-200$ in 9 bits as a check."}
+$100111000$ decodes to -200 and $-130$ is $101111110$, both inside.
+:::
+
+
+:::answer
+9 bits
+:::
+
+::::
+
+::::example{#ex2-dec-1 level="easy" title="Decode a positive 12-bit pattern" depth="quick"}
+What is the decimal value of the 12-bit pattern $0000\,1111\,1101$?
+
+
+
+:::step{why="$0000\,1111\,1101$ has top bit 0, so it is its unsigned value."}
+$= 253 = 256 + 128 + 64 + 32 + 16 + 8 + 4 + 1 = 253$.
+:::
+
+:::step{why="A leading 0 means the signed and unsigned readings agree, so no $2^{12}$ correction is needed."}
+Check: a pattern like $0111\\,1111\\,1101$ would still be positive here; only top bit 1 triggers the $-2^{12}$ correction.
+:::
+
+
+:::answer
+$+253$
+:::
+
+::::
+
+::::example{#ex2-dec-2 level="medium" title="Decode a hex word as signed" depth="standard"}
+What is $(FE37)_{16}$ read as a 16-bit 2's-complement integer?
+
+
+
+:::step{why="$(FE37)_{16}$ expands to $1111\,1110\,0011\,0111$."}
+Unsigned: 65079. Signed: $65079 - 65536 = -457$.
+:::
+
+
+:::step{why="Cross-check by negation."}
+invert $(FE37)_{16}$ $\to (01C8)_{16}$, add 1 $\to (01C9)_{16} = 457$, so the value is $-457$.
+:::
+
+
+:::answer
+$-457$
+:::
+
+::::
+
+::::example{#ex2-dec-3 level="gate" title="One pattern read three ways, 5 bits" depth="standard"}
+Read the 5-bit pattern $11010$ as sign-magnitude, 1's complement and 2's complement.
+
+
+
+:::step{why="Pattern $11010$. SM: sign 1, size $1010 = 10$ → $-10$."}
+computed: -10.
+:::
+
+
+:::step{why="1's complement: flip all bits → $00101 = 5$ → $-5$."}
+computed: -5.
+:::
+
+
+:::step{why="2's complement: $-16 + 8 + 2 = -6$."}
+computed: -6.
+:::
+
+
+:::answer
+SM -10, 1's -5, 2's -6
+:::
+
+::::
+
+::::example{#ex2-dec-4 level="gate" title="Sign extension read as unsigned grows the pattern" depth="standard"}
+The 4-bit pattern $1010$ is sign-extended to 8 bits. Give the new pattern, its unsigned value and its signed value.
+
+
+
+:::step{why="$1010$ (4-bit, $-6$) extended to 8 bits."}
+$1111\,1010$ = unsigned 250.
+:::
+
+
+:::step{why="The value is unchanged."}
+-6 = -6.
+:::
+
+
+:::answer
+$11111010$, unsigned 250, signed value $-6$
+:::
+
+::::
+
+::::example{#ex2-rc-1 level="easy" title="9's and 10's complements of a decimal number" depth="quick"}
+Find the 9's and 10's complements of the 4-digit number $2083$.
+
+
+
+:::step{why="Number $2083$, 4 digits. 9's complement: each digit $d \to 9-d$."}
+$2083 \to 7916$.
+:::
+
+
+:::step{why="10's complement = 9's + 1."}
+$7917$. Check: $2083 + 7917 = 10000$.
+:::
+
+
+:::answer
+9's: 7916; 10's: 7917
+:::
+
+::::
+
+::::example{#ex2-rc-2 level="medium" title="Decimal subtraction via the 10's complement" depth="standard"}
+Compute $8000 - 0456$ using the 4-digit 10's complement of $0456$.
+
+
+
+:::step{why="Compute $8000 - 0456$ with 4 digits. 10's complement of $0456$."}
+9's: $9543$, 10's: $9544$.
+:::
+
+
+:::step{why="Add and drop the carry out of 4 digits."}
+$8000 + 9544 = 17544 \to 7544$.
+:::
+
+
+:::answer
+7544
+:::
+
+::::
+
+::::example{#ex2-rc-3 level="medium" title="Octal subtraction via the 8's complement" depth="standard"}
+Compute $(6420)_8 - (0175)_8$ using the 8's complement.
+
+
+
+:::step{why="Compute $(6420)_8 - (0175)_8$. 8's complement of $(0175)_8$."}
+7's: $(7602)_8$; 8's: $(7603)_8$.
+:::
+
+
+:::step{why="Add, drop the carry."}
+$(6420)_8 + (7603)_8 \to (6223)_8 = 3219 decimal.
+:::
+
+
+:::answer
+$(6223)_8$
+:::
+
+::::
+
+::::example{#ex2-rc-4 level="gate" title="A negative result read in complement form" depth="standard"}
+Compute $0371 - 7520$ with 4-digit 10's complements, and say how a negative result is read.
+
+
+
+:::step{why="Compute $0371 - 7520$ with 4-digit 10's complement."}
+10's complement of $7520$ is $2480$; $0371 + 2480 = 2851$, no carry out of 4 digits.
+:::
+
+
+:::step{why="No carry means the result is negative and is itself in 10's-complement form."}
+The low 4 digits are $2851$; its 10's complement is $7149$, so the value is $-7149 = -7149$.
+:::
+
+
+:::answer
+$-7149$ (the low digits $2851$ are the 10's-complement pattern of the negative result)
+:::
+
+::::
+
+::::example{#ex2-sh-1 level="easy" title="Arithmetic right shift of a positive number" depth="quick"}
+What is $0101\,1000$ ($+88$, 8-bit 2's complement) after an arithmetic right shift by 1?
+
+
+
+:::step{why="$0101\,1000$ ($+88$) ASR 1."}
+$0010\,1100 = 44$.
+:::
+
+
+:::step{why="Check: $\lfloor 88/2 \rfloor = 44$."}
+Yes.
+:::
+
+
+:::answer
+$0010\,1100$ ($+44$)
+:::
+
+::::
+
+::::example{#ex2-sh-2 level="medium" title="Arithmetic vs logical right shift of a negative" depth="standard"}
+Shift $1100\,0000$ ($-64$) right by 2, arithmetically and logically. Compare the values.
+
+
+
+:::step{why="$-64 = 1100\,0000$. ASR 2 copies the sign: $1111\,0000$."}
+value -16 = $\lfloor -64/4 \rfloor$.
+:::
+
+
+:::step{why="LSR 2 inserts zeros: $0011\,0000$."}
+value 48 unsigned.
+:::
+
+
+:::answer
+ASR: $1111\,0000$ (-16); LSR: $0011\,0000$ (48)
+:::
+
+::::
+
+::::example{#ex2-sh-3 level="gate" title="Left shift by 3 with the exactness test" depth="standard"}
+Shift $-9$ left by 3, and $+40$ left by 3, in 8-bit 2's complement. Which is exact?
+
+
+
+:::step{why="$-9 = 1111\,0111$ in 8 bits. Top 4 bits are all 1, so a left shift by 3 is exact."}
+Shift: $10111000$, value -72 = $8 \times (-9)$.
+:::
+
+
+:::step{why="Contrast: $+40 = 0010\,1000$; top 4 bits $0010$ are not all equal, so ASL 3 overflows."}
+Shift: $01000000$, overflow flag True, value 64 instead of 320.
+:::
+
+
+:::answer
+$-72$ exactly; the $+40$ case overflows to 64
+:::
+
+::::
+
+::::example{#ex2-trap-1 level="gate" title="−128 ÷ −1 overflows" depth="standard"}
+In 8-bit 2's complement, what is $-(-128)$, and why is that an overflow?
+
+
+
+:::step{why="True quotient is $+128$, outside $-128 \dots 127$."}
+So the hardware result is the pattern of $-128$ again (or an exception).
+:::
+
+
+:::step{why="Mechanically: $-(-128)$ by invert+1 returns $1000\,0000$."}
+computed: $10000000$.
+:::
+
+
+:::answer
+Overflow: the result pattern is $1000\,0000$ ($-128$)
+:::
+
+::::
+
+::::example{#ex2-trap-2 level="gate" title="Excess-K encode and decode round trip" depth="standard"}
+Encode $-100$ in 8-bit excess-128, and decode $11001110$ in excess-128.
+
+
+
+:::step{why="Encode $-100$ in 8-bit excess-128: pattern $= -100 + 128 = 28 = 00011100$."}
+$0001\,1100$.
+:::
+
+
+:::step{why="Decode $11001110$ (excess-128): $206 - 128 = 78$."}
+computed: 78.
+:::
+
+
+:::answer
+$-100 \to 00011100$; $11001110 \to +78$
+:::
+
+::::
+
 ## GATE questions on this lesson
 
 All fifteen previous-year questions for this lesson, from the easiest to the hardest.
@@ -856,6 +1226,157 @@ All fifteen previous-year questions for this lesson, from the easiest to the har
 
 :::practice{id="nx-dl-01-04-q10" depth="standard"}
 :::
+
+:::practice{id="nx-dl-01-04-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-04-q60" depth="standard"}
+:::
+
 
 ## Summary
 

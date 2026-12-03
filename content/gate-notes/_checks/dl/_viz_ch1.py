@@ -499,7 +499,7 @@ def fixed_point_bits():
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 
-WC, WR = (250, 272), 172   # wheel centre and node radius
+WC, WR = (280, 292), 150   # wheel centre and node radius
 
 
 def polar(cx, cy, r, deg):
@@ -510,20 +510,20 @@ def polar(cx, cy, r, deg):
 
 def _wheel(values, title):
     cx, cy = WC
-    els = [text("head", 250, 22, title, anchor="middle", size=17, weight="bold"),
-           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": -11.25, "end": 168.75,
+    els = [text("head", 280, 24, title, anchor="middle", size=18, weight="bold"),
+           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": -11.25, "end": 168.75,
             "fill": "success", "tone": "success", "hidden": True},
-           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": 168.75, "end": 348.75,
+           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": 168.75, "end": 348.75,
             "fill": "danger", "tone": "danger", "hidden": True},
-           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 140, "r0": 128, "start": 0, "end": 22.5,
+           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 112, "r0": 100, "start": 0, "end": 22.5,
             "fill": "warning", "tone": "warning", "emphasis": "strong", "hidden": True}]
     for k in range(16):
         x, y = polar(cx, cy, WR, 22.5 * k)
-        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 25, "label": nl.to_base(k, 2, 4), "mono": True, "size": 14})
-        vx, vy = polar(cx, cy, 104, 22.5 * k)
+        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 24, "label": nl.to_base(k, 2, 4), "mono": True, "size": 15})
+        vx, vy = polar(cx, cy, WR + 44, 22.5 * k)
         els.append(text(f"v{k}", vx, vy, str(values[k]), anchor="middle", size=17, mono=True))
     els.append(arrow("ptr", [cx, cy], "n0", tone="accent"))
-    els.append(text("lab", cx, 506, "", anchor="middle", size=17, weight="bold"))
+    els.append(text("lab", cx, 566, "", anchor="middle", size=17, weight="bold"))
     return els
 
 
@@ -566,7 +566,7 @@ def twos_complement_wheel():
         step("Back to 2's complement: one zero, no gaps, and the wheel's clockwise steps are ordinary addition. That is why every modern machine uses it.",
              *clear, *_relabel("twos"), ("lab", {"text": "2's complement"}), ("ptr", {"to": "n0"})),
     ]
-    return spec("The 2's-complement wheel", 500, 520,
+    return spec("The 2's-complement wheel", 560, 590,
                 "Sixteen 4-bit patterns arranged clockwise in counting order, 0000 at the top. The number inside the ring next to each pattern is its unsigned value, 0 to 15.",
                 els, steps)
 
@@ -594,7 +594,7 @@ def overflow_wheel():
         step("Rule: a sum overflows exactly when it crosses the +7 / −8 seam. That can only happen when both operands have the same sign. (Chapter 5 turns this into a gate: carry into the sign bit ≠ carry out of it.)",
              ("path", {"hidden": True}), ("lab", {"text": "overflow = crossing the seam"})),
     ]
-    return spec("Overflow on the 2's-complement wheel", 500, 520,
+    return spec("Overflow on the 2's-complement wheel", 560, 590,
                 "The 4-bit wheel with 2's-complement values inside. The green band marks the non-negative patterns, the red band the negative ones; they meet at the seam between 0111 (+7) and 1000 (−8).",
                 els, steps)
 
