@@ -1,0 +1,623 @@
+{
+ "version": 1,
+ "title": "Embedded system: the same small loop, forever",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 340,
+  "height": 240,
+  "below": 560
+ },
+ "intro": "A washing machine's controller does the same thing forever: read the water-level sensor, decide, switch the valve. Each cycle must finish within its 10 ms period.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 60,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 30,
+   "bars": [],
+   "cursor": 0,
+   "ticks": [
+    10,
+    20,
+    30
+   ],
+   "label": "control loop, one cycle every 10 ms",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "leg",
+   "type": "text",
+   "x": 20,
+   "y": 140,
+   "text": "s = read sensor (2 ms)   c = compute (4 ms)   a = actuate (2 ms)",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 148,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 176,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 182,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "0–2 ms: read sensor.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2–6 ms: compute control.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "6–8 ms: actuate.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "8–10 ms: sleep until next tick. The loop then waits for the next 10 ms tick — the CPU is mostly idle, and that is fine: the deadline is the period, not the CPU time.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "10–12 ms: read sensor.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "12–16 ms: compute control.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       }
+      ],
+      "cursor": 16
+     }
+    }
+   ]
+  },
+  {
+   "caption": "16–18 ms: actuate.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       }
+      ],
+      "cursor": 18
+     }
+    }
+   ]
+  },
+  {
+   "caption": "18–20 ms: sleep until next tick. The loop then waits for the next 10 ms tick — the CPU is mostly idle, and that is fine: the deadline is the period, not the CPU time.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "wait"
+       }
+      ],
+      "cursor": 20
+     }
+    }
+   ]
+  },
+  {
+   "caption": "20–22 ms: read sensor.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "wait"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "s"
+       }
+      ],
+      "cursor": 22
+     }
+    }
+   ]
+  },
+  {
+   "caption": "22–26 ms: compute control.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "wait"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "s"
+       },
+       {
+        "from": 22,
+        "to": 26,
+        "label": "c"
+       }
+      ],
+      "cursor": 26
+     }
+    }
+   ]
+  },
+  {
+   "caption": "26–28 ms: actuate.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "wait"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "s"
+       },
+       {
+        "from": 22,
+        "to": 26,
+        "label": "c"
+       },
+       {
+        "from": 26,
+        "to": 28,
+        "label": "a"
+       }
+      ],
+      "cursor": 28
+     }
+    }
+   ]
+  },
+  {
+   "caption": "28–30 ms: sleep until next tick. The loop then waits for the next 10 ms tick — the CPU is mostly idle, and that is fine: the deadline is the period, not the CPU time.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "s"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "c"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "a"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "wait"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "s"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "c"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "a"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "wait"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "s"
+       },
+       {
+        "from": 22,
+        "to": 26,
+        "label": "c"
+       },
+       {
+        "from": 26,
+        "to": 28,
+        "label": "a"
+       },
+       {
+        "from": 28,
+        "to": 30,
+        "label": "wait"
+       }
+      ],
+      "cursor": 30
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three cycles done by t = 30. Every cycle used 8 of its 10 ms — the embedded OS guarantees the loop always finishes in time (here with 2 ms to spare) and nothing else competes for the CPU. Embedded systems are fixed-function: there is no user, no multiprogramming, just one job that must never miss its period.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "8 of every 10 ms used; period met"
+     }
+    }
+   ]
+  }
+ ]
+}

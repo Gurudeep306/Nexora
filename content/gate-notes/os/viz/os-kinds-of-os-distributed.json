@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "title": "Distributed system: three computers act as one",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A distributed OS connects whole computers over a network. They share work by sending messages — which costs time, unlike sharing memory inside one machine.",
+ "elements": [
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 170.0,
+   "cy": 90,
+   "r": 30,
+   "label": "node 1",
+   "size": 12,
+   "narrow": {
+    "cx": 60.0
+   }
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 470.0,
+   "cy": 90,
+   "r": 30,
+   "label": "node 2",
+   "size": 12,
+   "narrow": {
+    "cx": 280.0
+   }
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 190,
+   "r": 30,
+   "label": "node 3",
+   "size": 12,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "e12",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n2",
+   "label": "messages",
+   "tone": "info",
+   "curve": 0.18
+  },
+  {
+   "id": "e13",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n3"
+  },
+  {
+   "id": "e23",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n3"
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 20,
+   "y": 260,
+   "w": 240,
+   "h": 46,
+   "label": "job: 120 ms of work",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 268,
+    "w": 200,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 620,
+   "y": 283,
+   "anchor": "end",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 336,
+    "anchor": "start",
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three complete computers, each with its own CPU, memory and disk. A distributed OS makes them behave like one system.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Node 2 and node 3 join the system. Crucially there is NO shared memory between them.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Node 3 joins too. The only way these machines can cooperate is to send messages over the network — the arrows.",
+   "patches": [
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "e12",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "e13",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "e23",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A job of 120 ms of work arrives. Alone, one node would need the full 120 ms.",
+   "patches": [
+    {
+     "id": "work",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The OS splits the job into three parts of 40 ms and sends each part to a node — the arrows are the messages carrying the work.",
+   "patches": [
+    {
+     "id": "work",
+     "set": {
+      "label": "120 ms split 3 ways",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each node computes its 40 ms in parallel — all three run at the same time, which one machine cannot do.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "fill": "accent",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "fill": "accent",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "fill": "accent",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the results are gathered back: each node sends its result onward, 8 ms of communication per message, 16 ms of overhead in total.",
+   "patches": [
+    {
+     "id": "e12",
+     "set": {
+      "label": "messages, 8 ms each"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total time = 120/3 + 16 = 56 ms, against 120 ms on one node: speedup 120/56 ≈ 2.14. Faster, but the network is now part of the computation — distributed systems trade shared memory for messages.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "120 ms → 56 ms (speedup ≈ 2.14)"
+     }
+    }
+   ]
+  }
+ ]
+}

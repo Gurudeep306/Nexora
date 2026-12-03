@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "title": "What an operating system sits between",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Three layers: your programs on top, the hardware at the bottom, and the operating system in between. Programs never touch the hardware directly.",
+ "elements": [
+  {
+   "id": "apps",
+   "type": "box",
+   "x": 150.0,
+   "y": 36,
+   "w": 340,
+   "h": 52,
+   "label": "user programs (browser, compiler, games)",
+   "tone": "ink",
+   "size": 13,
+   "narrow": {
+    "x": 30.0,
+    "w": 280,
+    "size": 12
+   }
+  },
+  {
+   "id": "os",
+   "type": "box",
+   "x": 150.0,
+   "y": 150,
+   "w": 340,
+   "h": 52,
+   "label": "operating system (kernel)",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 30.0,
+    "w": 280,
+    "size": 12
+   }
+  },
+  {
+   "id": "hw",
+   "type": "box",
+   "x": 150.0,
+   "y": 264,
+   "w": 340,
+   "h": 52,
+   "label": "hardware: CPU, memory, disk, devices",
+   "size": 13,
+   "narrow": {
+    "x": 30.0,
+    "w": 280,
+    "size": 12
+   }
+  },
+  {
+   "id": "down",
+   "type": "arrow",
+   "from": "apps",
+   "to": "os",
+   "label": "system call (trap)",
+   "curve": -0.15
+  },
+  {
+   "id": "up",
+   "type": "arrow",
+   "from": "hw",
+   "to": "os",
+   "label": "interrupts",
+   "curve": 0.15,
+   "tone": "info"
+  },
+  {
+   "id": "rm",
+   "type": "text",
+   "x": 20,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "em",
+   "type": "text",
+   "x": 20,
+   "y": 366,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A computer is one CPU, one memory, a few devices — and many programs that all want them at once. Something has to stand in between.",
+   "patches": []
+  },
+  {
+   "caption": "At the top are the user programs: a browser, a compiler, a game. They only see files, windows and sockets — never the raw hardware.",
+   "patches": [
+    {
+     "id": "apps",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At the bottom is the hardware: one CPU, the memory, the disk, the keyboard, the network card. Only one program can use them safely at a time.",
+   "patches": [
+    {
+     "id": "hw",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "apps",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the middle sits the operating system, the kernel. Its first job is to be the resource manager: it divides the CPU, memory and devices among all the programs fairly and safely.",
+   "patches": [
+    {
+     "id": "os",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rm",
+     "set": {
+      "text": "role 1: resource manager"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A program asks the OS for hardware through a system call: open a file, send a packet, draw a pixel. The CPU traps into the kernel, does the work, and returns — the arrow downward.",
+   "patches": [
+    {
+     "id": "down",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The hardware talks back with interrupts: a disk finishes a read, a key is pressed, a timer fires. The arrow goes upward into the kernel.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second job of the OS is to be an extended machine: it hides the messy details (sectors, registers, interrupt vectors) behind clean abstractions like files and processes. That is why programs are portable.",
+   "patches": [
+    {
+     "id": "em",
+     "set": {
+      "text": "role 2: extended machine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the OS is both a referee (who gets which resource, when) and a magician (hardware looks nicer than it is). Every kind of operating system in this lesson is a different answer to: how do we share one machine among many users and jobs?",
+   "patches": []
+  }
+ ]
+}

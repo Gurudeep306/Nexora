@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "Boot: power button to login prompt in seven steps",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "What happens between pressing the power button and seeing the login screen? The machine builds itself up in stages, each handing control to the next.",
+ "elements": [
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 20.0,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "Power on",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 30,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 107.66666666666667,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "ROM fw",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 76,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba1",
+   "type": "arrow",
+   "from": "b0",
+   "to": "b1",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 195.33333333333334,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "POST",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 122,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba2",
+   "type": "arrow",
+   "from": "b1",
+   "to": "b2",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 283.0,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "Boot dev",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 168,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba3",
+   "type": "arrow",
+   "from": "b2",
+   "to": "b3",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 370.6666666666667,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "Loader",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 214,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba4",
+   "type": "arrow",
+   "from": "b3",
+   "to": "b4",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 458.33333333333337,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "Kernel",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 260,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba5",
+   "type": "arrow",
+   "from": "b4",
+   "to": "b5",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b6",
+   "type": "box",
+   "x": 546.0,
+   "y": 100,
+   "w": 74,
+   "h": 46,
+   "label": "Init",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 90.0,
+    "y": 306,
+    "w": 160,
+    "h": 34
+   }
+  },
+  {
+   "id": "ba6",
+   "type": "arrow",
+   "from": "b5",
+   "to": "b6",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 196,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 372,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Step 1: Power on. The CPU starts executing at a fixed address in ROM (the reset vector).",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: ROM firmware. BIOS/UEFI firmware in ROM takes over; it knows the basic hardware.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: POST. Power-on self test: memory, keyboard, devices are checked.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4: Find boot device. Firmware reads the boot order and picks a disk/USB/network.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 5: Bootloader. The first sector's bootloader is loaded into memory and run.",
+   "patches": [
+    {
+     "id": "b4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 6: Kernel. The bootloader loads the OS kernel image into memory and jumps to it.",
+   "patches": [
+    {
+     "id": "b5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 7: First process. The kernel initialises drivers and starts init (PID 1): services, then the login prompt.",
+   "patches": [
+    {
+     "id": "b6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba6",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The chain ends at init, the first user process (PID 1): it starts the services and shows the login prompt. Notice the pattern — each stage loads the next bigger one; the OS is not present at power-on, it is built by the boot process.",
+   "patches": [
+    {
+     "id": "b6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "kernel up, init (PID 1) running"
+     }
+    }
+   ]
+  }
+ ]
+}
