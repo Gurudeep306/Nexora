@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "title": "Mutex lock: block instead of spin",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "The C program (compiled and run with gcc in the check): two threads, a shared counter, 100000 increments each, protected by a pthread mutex. Follow the code lines; the last frame shows the real program output.",
+ "elements": [
+  {
+   "id": "c",
+   "type": "code",
+   "x": 16,
+   "y": 36,
+   "w": 608,
+   "lineH": 20,
+   "lines": [
+    "create t1, t2",
+    "counter++ (racy)",
+    "mutex_lock(&m)",
+    "counter++",
+    "mutex_unlock(&m)",
+    "join; print",
+    "output"
+   ],
+   "current": 0,
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "w": 324,
+    "lineH": 17,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 170,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 150,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 214,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 192,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two threads are created; each will run work() once. The shared counter starts at 0. Total increments: 2 x 100000 = 200000.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "counter = 0"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each work() loop iteration does counter++ — a read, an add, a write. On one core these three steps can interleave between threads.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "counter++ is 3 steps"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without a lock, both threads can read the same value and both write value+1: one increment is lost. The final counter then comes out below 200000 (a race condition).",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "unlocked: increments lost"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pthread_mutex_lock(&m) is the entry: if the mutex is held, the caller BLOCKS (sleeps) instead of spinning — no CPU is burned while waiting.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "lock: block, not spin"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Inside the lock, counter++ runs to completion before any other thread can touch the mutex: the critical section is protected.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "critical section"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "pthread_mutex_unlock(&m) wakes one blocked thread, which then acquires the mutex in turn.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "unlock wakes a waiter"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "counter=200000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both threads join; the program prints the counter.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "print counter"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program (gcc, re-run in ch3_l02_peterson-and-locks.py) prints counter=200000 exactly. A mutex lock = spinlock + sleeping: mutual exclusion with no busy waiting.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "counter=200000"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  }
+ ]
+}

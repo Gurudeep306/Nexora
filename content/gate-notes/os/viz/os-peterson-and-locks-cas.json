@@ -1,0 +1,594 @@
+{
+ "version": 1,
+ "title": "Compare-and-swap lock",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "CAS(lock, expected, new) swaps only if lock == expected and returns whether it swapped. The lock is: while (!CAS(&lock, 0, 1)); — exit is lock = 0.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while !CAS(lock,0,1)",
+    "  spin",
+    "  critical",
+    "lock = 0",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    2
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "while !CAS(lock,0,1)",
+    "  spin",
+    "  critical",
+    "lock = 0",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    2
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_l",
+   "type": "box",
+   "x": 16,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_l",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_r",
+   "type": "box",
+   "x": 160,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_r",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 273,
+   "text": "lock = 0",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 310,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "lock = 0. P0 calls CAS(lock, 0, 1): compare lock with 0 — equal, so store 1 and return TRUE. The lock was free: P0 acquired it in one atomic step.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS true",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 CAS(0->1): true"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 enters the CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS true",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 calls CAS(lock, 0, 1): lock is 1, not 0 — no swap, returns FALSE. P1 spins.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS false",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 CAS: false"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 retries: still 1, still FALSE — spinning.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS false",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 retries once more: the compare fails again because lock is still 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS false",
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 spins again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 exits: lock = 0 (a plain store suffices for the exit).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "-",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: lock=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's CAS now succeeds (lock was 0): swap to 1, return TRUE — P1 enters the CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "CAS true",
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 exits with lock = 0. CAS gives the same guarantee as TAS — mutual exclusion via one atomic step — and is also the building block of lock-free algorithms (it can implement wait-free updates).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_l",
+     "set": {
+      "label": "lock = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_r",
+     "set": {
+      "label": "-",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

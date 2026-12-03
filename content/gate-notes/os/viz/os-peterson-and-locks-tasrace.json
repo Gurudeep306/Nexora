@@ -1,0 +1,594 @@
+{
+ "version": 1,
+ "title": "Why TAS must be atomic",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Split TAS into A1 (read), A2 (write), A3 (return). Interleave two processes between A1 and A2 and both read 0 — both enter.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "A1: y = *x",
+    "A2: *x = 1",
+    "A3: return y",
+    "  critical",
+    "x = 0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "A1: y = *x",
+    "A2: *x = 1",
+    "A3: return y",
+    "  critical",
+    "x = 0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_x",
+   "type": "box",
+   "x": 16,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_x",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_y",
+   "type": "box",
+   "x": 160,
+   "y": 155,
+   "w": 132,
+   "h": 44,
+   "label": "b_y",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 134,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 211,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 252,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 273,
+   "text": "x = 0",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 310,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "x = 0. P0 runs A1: reads y = 0. If TAS were atomic, A1–A3 would be one indivisible step — here it is not (this is GATE 2002 b66(iii)).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 A1: y=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 also runs A1: it too reads y = 0 — before anyone has written x = 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 A1: y=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 runs A2: x = 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 A2: x=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 runs A3: return y = 0 — P0 believes the lock was free.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 A3: ret 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs A2: x = 1 again.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 A2: x=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs A3: it too returns y = 0 — P1 also believes the lock was free.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 A3: ret 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 enters the critical section.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 enters too: BOTH IN THE CS. Without atomicity, test-and-set is just a read followed by a write, and both can read 0. Atomicity is the whole point (GATE 2002 b66 iii).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_x",
+     "set": {
+      "label": "x = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b_y",
+     "set": {
+      "label": "y = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "BOTH IN CS"
+     }
+    }
+   ]
+  }
+ ]
+}

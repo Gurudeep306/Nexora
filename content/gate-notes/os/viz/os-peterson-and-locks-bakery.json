@@ -1,0 +1,679 @@
+{
+ "version": 1,
+ "title": "Lamport's bakery algorithm (n processes)",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 490,
+  "below": 560
+ },
+ "intro": "Each process takes a ticket = max of all tickets + 1; the smallest ticket goes first (ties broken by index). choosing[] hides half-written tickets.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "choosing0=1",
+    "t0=pmax+1",
+    "choosing0=0",
+    "while c1 or",
+    "  t1<=t0",
+    "  critical",
+    "t0 = 0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    5
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "choosing1=1",
+    "t1=pmax+1",
+    "choosing1=0",
+    "while c0 or",
+    "  t0<t1",
+    "  critical",
+    "t1 = 0"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    5
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_c0",
+   "type": "box",
+   "x": 16,
+   "y": 193,
+   "w": 132,
+   "h": 44,
+   "label": "b_c0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 166,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_c1",
+   "type": "box",
+   "x": 160,
+   "y": 193,
+   "w": 132,
+   "h": 44,
+   "label": "b_c1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 166,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 304,
+   "y": 193,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 220,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 249,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 284,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 249,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 284,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 311,
+   "text": "bakery, n=2",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 342,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P0 sets choosing0 = 1 — others must not read my ticket while I am picking it — then reads pmax of all tickets.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=-, t1=-",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 choosing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 writes t0 = pmax + 1 = 1 and clears choosing0.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=1, t1=0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: t0=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 chooses: t1 = pmax + 1 = 2 (it sees t0 = 1). Distinct tickets so far.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=1, t1=2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: t1=2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's guard: P1 is not choosing and t1 = 2 > t0 = 1 — nobody is ahead. P0 enters.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=1, t1=2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 enters"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's guard sees t0 = 1 <= t1 = 2, so P1 waits. Lamport's bakery gives mutual exclusion for any number of processes (verified exhaustively here for n=2).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=1, t1=2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS, P1 waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 re-checks its guard: t0 is still 1 and non-zero, so P1 keeps waiting (the tie-break (ticket, index) is what orders equal tickets).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=1, t1=2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 exits: t0 = 0 (out of the race).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=0, t1=2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: t0=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's guard clears (t0 = 0) and P1 enters. Caveat (GATE 2016-1): if two processes read pmax before either writes, they hold EQUAL tickets and can deadlock on each other — the code guarantees mutual exclusion, not deadlock-freedom.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "b_c0",
+     "set": {
+      "label": "choosing0=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_c1",
+     "set": {
+      "label": "choosing1=0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "t0=0, t1=2",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  }
+ ]
+}

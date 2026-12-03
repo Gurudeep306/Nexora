@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "title": "Bounded waiting: at most one CS of waiting",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "turn = 1 at the start. P1 wins the turn and enters; P0 spins at its guard. The moment P1 leaves, P0's guard clears and P0 enters — no process waits more than one critical section.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "code",
+   "x": 16,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag0 = true",
+    "turn = 1",
+    "while f1 & t=1",
+    "  critical",
+    "flag0 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 8,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 328.0,
+   "y": 30,
+   "w": 296.0,
+   "lineH": 19,
+   "lines": [
+    "flag1 = true",
+    "turn = 0",
+    "while f0 & t=0",
+    "  critical",
+    "flag1 = false",
+    "remainder"
+   ],
+   "current": 0,
+   "size": 12,
+   "marks": [
+    3
+   ],
+   "narrow": {
+    "x": 174.0,
+    "y": 26,
+    "w": 158.0,
+    "lineH": 16,
+    "size": 10
+   }
+  },
+  {
+   "id": "b_f0",
+   "type": "box",
+   "x": 16,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f0",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_f1",
+   "type": "box",
+   "x": 160,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_f1",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 174.0,
+    "y": 150,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "b_t",
+   "type": "box",
+   "x": 304,
+   "y": 174,
+   "w": 132,
+   "h": 44,
+   "label": "b_t",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 8.0,
+    "y": 204,
+    "w": 158.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "cs0",
+   "type": "box",
+   "x": 16,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P0: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 8.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cs1",
+   "type": "box",
+   "x": 164,
+   "y": 230,
+   "w": 132,
+   "h": 34,
+   "label": "P1: outside",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 174.0,
+    "y": 268,
+    "w": 158.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "turn = 1",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 170.0,
+    "y": 326,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "turn = 1 at the start. P1 raises flag1 and writes turn = 0.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: flag1=1, turn=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 raises flag0 and writes turn = 1 (last write: turn = 1).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0: flag0=1, turn=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's guard: flag0 true but turn == 1, not 0 — P1 passes and enters the CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 guard: pass"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 is in the CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 in CS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's guard: flag1 true AND turn == 1 — P0 spins. It waits at most one CS.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 guard: spin"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 leaves the CS and lowers flag1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1: flag1=0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0's guard clears immediately (flag1 = false) and P0 enters.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: IN CS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 guard: pass"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 leaves. Nobody ever waits longer than one critical section: bounded waiting holds, and no deadlock is possible.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "b_f0",
+     "set": {
+      "label": "flag0 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_f1",
+     "set": {
+      "label": "flag1 = 1",
+      "tone": "ink",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b_t",
+     "set": {
+      "label": "turn = 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cs0",
+     "set": {
+      "label": "P0: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cs1",
+     "set": {
+      "label": "P1: outside",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 in CS"
+     }
+    }
+   ]
+  }
+ ]
+}
