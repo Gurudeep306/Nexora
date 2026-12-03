@@ -1,0 +1,18 @@
+{
+  "title": "I/O karne wale processes ke saath round robin",
+  "intro": "A (0 par aata hai): CPU 2, I/O 6, CPU 2. B (1 par): CPU 5, I/O 2, CPU 4. C (2 par): CPU 4, I/O 4, CPU 2. q = 2; har process ka apna device hai, isliye I/O parallel chalta hai.",
+  "captions": [
+    "A 0–2 chalta hai. A ka CPU burst 2 par khatam hota hai: woh 8 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
+    "B 2–4 chalta hai. Quantum 4 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
+    "C 4–6 chalta hai. Quantum 6 par khatam hota hai; C ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
+    "B 6–8 chalta hai. Quantum 8 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai. Isi beech A ka I/O khatam hua aur usne queue mein dobara jud gayi; A 8 par aayi, bilkul usi instant jab quantum expire hua, isliye woh B ke aage judti hai.",
+    "C 8–10 chalta hai. C ka CPU burst 10 par khatam hota hai: woh 14 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
+    "A 10–12 chalta hai. A apna aakhri burst 12 par khatam karke complete ho jata hai.",
+    "B 12–13 chalta hai. B ka CPU burst 13 par khatam hota hai: woh 15 tak I/O shuru karta hai aur ready queue chhod deta hai, isliye apne quantum ka baaki hissa chhod deta hai.",
+    "13 se 14: jo bache hain sab I/O kar rahe hain, isliye CPU idle rehta hai. Round robin yahan kuch nahi kar sakta; sirf zyada ready kaam madad karega.",
+    "C 14–16 chalta hai. C apna aakhri burst 16 par khatam karke complete ho jata hai. Isi beech B ka I/O khatam hua aur usne queue mein dobara jud gayi.",
+    "B 16–18 chalta hai. Quantum 18 par khatam hota hai; B ke paas ab bhi CPU ka kaam hai aur woh peeche chala jata hai.",
+    "B 18–20 chalta hai. B apna aakhri burst 20 par khatam karke complete ho jata hai.",
+    "Completions: A 12, B 20, C 16. CPU 20 mein se 19 units busy tha (95 %). I/O se wapas aane wala process bilkul naye arrival ki tarah treat hota hai: woh tail par judta hai, aur expiring quantum ke saath tie mein woh pehle jata hai."
+  ]
+}
