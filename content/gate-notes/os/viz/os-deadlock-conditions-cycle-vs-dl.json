@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "title": "Cycle versus deadlock: the rules",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "The table collects the three rules this lesson uses. Walk it row by row; each row is a small theorem with a one-line proof.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 200,
+   "cellH": 30,
+   "rows": [
+    [
+     "case",
+     "cycle?",
+     "deadlocked?"
+    ],
+    [
+     "single instance",
+     "yes",
+     "YES"
+    ],
+    [
+     "multi, free>0",
+     "maybe",
+     "NO"
+    ],
+    [
+     "multi, free=0",
+     "yes",
+     "YES"
+    ],
+    [
+     "no cycle",
+     "no",
+     "NO"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.3333
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "When does a cycle mean deadlock?",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Row 1 — every resource has one instance. A cycle P1→R→P2→R→P1 means each waits for THE instance the other holds. Deadlock ⇔ cycle: both directions hold.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Proof idea: if a cycle exists, no process on it can ever get the instance (it is held by the next in the circle) — deadlock. If NO cycle exists, follow any request edge to a resource; its holder either has no further request (it can finish) or the chain must end somewhere — some process can always finish, so no deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 2 — multiple instances with one free: the cycle may still be drawn, but a request on the free instance can be granted, the process finishes and releases. Not deadlocked.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 3 — multiple instances, none free, everyone waiting: the reduction cannot grant anyone. Deadlocked. The cycle is necessary here but the free count is what proves it.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row 4 — no cycle: take the process at the end of any longest request chain; it waits for nothing (or its chain ends at a free resource), so it can finish; remove it and repeat. No deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE wording to remember: 'a cycle in a single-instance RAG IS deadlock'; 'a cycle in a multi-instance wait-for graph indicates deadlock' is FALSE — necessary only.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "single: cycle = deadlock; multi: cycle ≠ deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And: 'if every edge is an assignment edge, no deadlock' — TRUE, no process waits at all. 'Unsafe state ⇒ deadlock necessarily' — FALSE; unsafe only means deadlock is POSSIBLE.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "no request edges -> no deadlock; unsafe ≠ deadlocked"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: deadlock ⇔ (cycle exists) AND (the reduction cannot clear everyone). For single-instance systems the second part is automatic inside a cycle.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "deadlock = cycle AND stuck reduction",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

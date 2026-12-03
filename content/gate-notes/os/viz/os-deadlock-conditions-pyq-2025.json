@@ -1,0 +1,430 @@
+{
+ "version": 1,
+ "title": "GATE 2025: which abort makes the system deadlock-free?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "P = {P1..P4}, R = {R1..R4} single instances. Assignments R1→P1, R2→P2, R3→P3, R4→P4; claims P1→R2, P2→R3, P3→R1, P2→R4, P4→R2. Which abort(s) leave the system deadlock-free?",
+ "elements": [
+  {
+   "id": "res_R1",
+   "type": "box",
+   "x": 47,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "R1 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 16,
+    "w": 71,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R1",
+   "type": "text",
+   "x": 95,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 51.5,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_R2",
+   "type": "box",
+   "x": 197,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "R2 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 95,
+    "w": 71,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R2",
+   "type": "text",
+   "x": 245,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 130.5,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_R3",
+   "type": "box",
+   "x": 347,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "R3 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 174,
+    "w": 71,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R3",
+   "type": "text",
+   "x": 395,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 209.5,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_R4",
+   "type": "box",
+   "x": 497,
+   "y": 64,
+   "w": 96,
+   "h": 40,
+   "label": "R4 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 253,
+    "w": 71,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R4",
+   "type": "text",
+   "x": 545,
+   "y": 122,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 288.5,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 95,
+   "cy": 216,
+   "r": 20,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 51.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 245,
+   "cy": 216,
+   "r": 20,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 130.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P3",
+   "type": "node",
+   "cx": 395,
+   "cy": 216,
+   "r": 20,
+   "label": "P3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 209.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P4",
+   "type": "node",
+   "cx": 545,
+   "cy": 216,
+   "r": 20,
+   "label": "P4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 288.5,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "asg0",
+   "type": "arrow",
+   "from": "res_R1",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_R2",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg2",
+   "type": "arrow",
+   "from": "res_R3",
+   "to": "prc_P3",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg3",
+   "type": "arrow",
+   "from": "res_R4",
+   "to": "prc_P4",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "req4",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req5",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req6",
+   "type": "arrow",
+   "from": "prc_P3",
+   "to": "res_R1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req7",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R4",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "req8",
+   "type": "arrow",
+   "from": "prc_P4",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 336,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Four single-instance resources, each assigned to one process: R1→P1, R2→P2, R3→P3, R4→P4. Claims (dashed): P1→R2, P2→R3, P2→R4, P3→R1, P4→R2.",
+   "patches": []
+  },
+  {
+   "caption": "Cycles: P1→R2→P2→R3→P3→R1→P1 (P1,P2,P3) and P2→R4→P4→R2→P2 (P2,P4). All four processes sit on a cycle, and every resource has a single instance — so the system IS deadlocked.",
+   "patches": [
+    {
+     "id": "req4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req5",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req6",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req7",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req8",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "two cycles, all four on them: DEADLOCK",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: abort P1: delete the victim process(es) and all their edges, then re-run detection on what remains. The rest is still deadlocked — this option fails.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "A: abort P1: still deadlocked",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: abort P3: delete the victim process(es) and all their edges, then re-run detection on what remains. The rest is still deadlocked — this option fails.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "B: abort P3: still deadlocked",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: abort P2: delete the victim process(es) and all their edges, then re-run detection on what remains. The rest is DEADLOCK-FREE — this option works.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "C: abort P2: frees the system",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: abort P1+P4: delete the victim process(es) and all their edges, then re-run detection on what remains. The rest is DEADLOCK-FREE — this option works.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "D: abort P1+P4: frees the system",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Aborting P2 breaks BOTH cycles because P2 sits in each; aborting P1 and P4 together also leaves no cycle. Aborting P1 alone leaves the P2–P4 cycle (P2→R4→P4→R2→P2); aborting P3 alone leaves P1–P2–P4 connected through R2. Correct options: C and D.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: C and D",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recovery in one line: to clear a deadlock you must break every cycle — abort or preempt processes on the cycles (or their resources) until the reduction can run. Here the minimal single abort is P2.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "recovery = break all cycles"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "title": "Resource-allocation graph, single instances",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Boxes are resource types (×1 = a single instance); circles are processes. A solid arrow R→P assigns the instance to P; a dashed arrow P→R is a request. Build the graph edge by edge and watch a cycle close.",
+ "elements": [
+  {
+   "id": "res_R1",
+   "type": "box",
+   "x": 122,
+   "y": 70,
+   "w": 96,
+   "h": 40,
+   "label": "R1 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 53,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R1",
+   "type": "text",
+   "x": 170,
+   "y": 128,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 91,
+    "size": 10
+   }
+  },
+  {
+   "id": "res_R2",
+   "type": "box",
+   "x": 422,
+   "y": 70,
+   "w": 96,
+   "h": 40,
+   "label": "R2 ×1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 211,
+    "w": 76,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R2",
+   "type": "text",
+   "x": 470,
+   "y": 128,
+   "text": "free 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 249,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 170,
+   "cy": 230,
+   "r": 20,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 91,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 470,
+   "cy": 230,
+   "r": 20,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 249,
+    "r": 17,
+    "size": 10
+   }
+  },
+  {
+   "id": "asg0",
+   "type": "arrow",
+   "from": "res_R1",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink",
+   "opacity": 0.12
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_R2",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink",
+   "opacity": 0.12
+  },
+  {
+   "id": "req2",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "opacity": 0.12
+  },
+  {
+   "id": "req3",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "opacity": 0.12
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "R1 has exactly one instance. It is ASSIGNED to P1 (solid R1→P1): P1 holds R1. The free count under R1 drops to 0.",
+   "patches": [
+    {
+     "id": "asg0",
+     "set": {
+      "opacity": 1,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "free_R1",
+     "set": {
+      "text": "free 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R2's single instance is assigned to P2 (solid R2→P2). Now each process holds one resource and both instances are taken.",
+   "patches": [
+    {
+     "id": "asg1",
+     "set": {
+      "opacity": 1,
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "free_R2",
+     "set": {
+      "text": "free 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 requests R2: dashed arrow P1→R2. P1 now holds R1 AND waits for R2 — that is hold-and-wait. R2 has no free instance, so P1 is blocked.",
+   "patches": [
+    {
+     "id": "req2",
+     "set": {
+      "opacity": 1,
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "prc_P1",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P1 blocked (holds R1, wants R2)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 requests R1: dashed P2→R1. P2 is blocked too — it holds R2 and wants R1.",
+   "patches": [
+    {
+     "id": "req3",
+     "set": {
+      "opacity": 1,
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "prc_P2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 blocked (holds R2, wants R1)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the graph contains the cycle P1→R2→P2→R1→P1. Every edge of the cycle is 'waiting for the only instance'. With single-instance resources, a cycle IS a deadlock.",
+   "patches": [
+    {
+     "id": "asg0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "asg1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "req3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "cycle P1→R2→P2→R1→P1: DEADLOCK",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why can nothing break the cycle? To free R1, P2 must finish; to finish, P2 needs R2; R2 is held by P1; P1 needs R1. Circular wait + no preemption + hold-and-wait + mutual exclusion — all four Coffman conditions in one little graph.",
+   "patches": []
+  },
+  {
+   "caption": "Single-instance rule (theorem): if every resource type has exactly one instance, the system is deadlocked IF AND ONLY IF the RAG contains a cycle. Here: cycle present ⇒ deadlocked.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "single instance: cycle <=> deadlock",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Detection is then easy: run a cycle check on the graph. If a cycle exists, every process on it is deadlocked. (With multiple instances this stops being true — next scenes.)",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "detection = cycle check (single instance)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "title": "GATE 2017: the smallest self-deadlock",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "A non-reentrant lock cannot be re-acquired by its holder. One thread that locks L twice blocks on itself — a wait-for cycle of length one.",
+ "elements": [
+  {
+   "id": "th",
+   "type": "node",
+   "cx": 320,
+   "cy": 110,
+   "r": 26,
+   "label": "thread",
+   "tone": "ink",
+   "fill": "none",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "r": 22
+   }
+  },
+  {
+   "id": "lk",
+   "type": "box",
+   "x": 256,
+   "y": 180,
+   "w": 128,
+   "h": 40,
+   "label": "lock L (held)",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 106
+   }
+  },
+  {
+   "id": "lo",
+   "type": "loop",
+   "on": "th",
+   "angle": 0,
+   "size": 28,
+   "label": "lock(L) again",
+   "head": "end",
+   "tone": "danger"
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 270,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One thread, one lock. The thread acquires L — the lock box is filled: L is held by this thread.",
+   "patches": []
+  },
+  {
+   "caption": "The same thread now calls lock(L) again. A NON-reentrant lock refuses: the thread blocks waiting for L to be released.",
+   "patches": []
+  },
+  {
+   "caption": "But L is held by the very thread that is waiting — the wait-for edge is a SELF-LOOP: thread → thread. A cycle of length one is still a cycle, and still a deadlock: the thread waits for itself forever.",
+   "patches": [
+    {
+     "id": "lo",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "self-loop: thread waits for itself"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the minimum number of threads x and locks y for a deadlock are x = 1, y = 1 — option D. You do not need two processes to deadlock.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: D (x=1, y=1)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: with a REENTRANT lock, the second lock(L) succeeds immediately (the lock counts acquisitions) — no deadlock, still x = 1, y = 1 but safe.",
+   "patches": []
+  },
+  {
+   "caption": "With x = 1 and y = 2 the single thread can also deadlock only if it waits for a lock it holds — impossible with two different locks; one non-reentrant lock is already enough.",
+   "patches": []
+  },
+  {
+   "caption": "General lesson: a wait-for graph may contain self-loops (a process waiting for a resource it holds). Cycle detection must treat a self-loop as a cycle — our RAG cycle finder does.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "self-loops count as cycles"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2004 (lock ordering) and 2013 (semaphore order) use the two-process version of the same idea: consistent acquisition order removes all cycles, including self-loops for non-reentrant locks.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "one lock order breaks every cycle"
+     }
+    }
+   ]
+  }
+ ]
+}

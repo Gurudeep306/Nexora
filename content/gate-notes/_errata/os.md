@@ -50,3 +50,22 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   GNU coreutils `ln -s` refuses to overwrite an existing name unless `-f` is given, so a
   literal run today loses nothing; the exam's overwrite model is the intended reading.
   The stored key B is kept.
+
+## Chapter 4 (deadlock)
+
+- **cse-2015-2-cs-23** (stored key D, `needsReview: true`): with 6 identical resources and each
+  process requesting at most 2, a deadlocked allocation needs every process to hold 1 and want 1
+  more with nothing free, i.e. N·(2−1) ≥ 6, so N ≥ 6. Under that standard reading NONE of the printed
+  options (N = 1, 2, 3, 4) can deadlock; the key D (largest N) is not derivable from the formula and
+  the stored solution itself notes this. Re-derived in
+  `content/gate-notes/_checks/os/ch4_l01_deadlock-conditions.py` (asserts `deadlock_possible(6, n, 2)`
+  is false for n = 1..4 and true for n = 6); the stored key D is kept and the question is embedded in
+  lesson `deadlock` with the derivation shown. The question is defective as printed (likely intended
+  fewer resources or "at most 2 per request" rather than per process).
+
+- **cse-2006-cs-66** (stored key B, `needsReview: true`): re-derived and CONFIRMED. With all m
+  instances held and exactly two processes p, q having y = 0, the state is safe (reduction clears
+  everyone) if and only if x_p + x_q ≥ max_{k≠p,q} y_k — verified by brute force over all states with
+  m ≤ 8 in `oslib_c4_01._self_test` and asserted in
+  `content/gate-notes/_checks/os/ch4_l01_deadlock-conditions.py`. Key B is correct; only the wording
+  "necessary condition" is loose (the condition is also sufficient for safety here).

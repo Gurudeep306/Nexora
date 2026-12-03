@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "title": "GATE 2016-2 walkthrough: property checklist",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "Strict alternation with the turn variable: test mutual exclusion, progress and bounded waiting one by one.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "P0: while(turn==1); CS; turn=1.",
+   "anchor": "middle",
+   "size": 11,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 30,
+   "y": 50,
+   "cellW": 290,
+   "cellH": 30,
+   "rows": [
+    [
+     "requirement",
+     "holds?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 158
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 200,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2016-2 gives the strict-alternation solution and asks which statement is TRUE. Check each of the three requirements against this code, one by one.",
+   "patches": []
+  },
+  {
+   "caption": "The shared variable turn starts at 0. P0's entry is “while (turn == 1)” and its exit sets turn = 1; P1's entry is “while (turn == 0)” and its exit sets turn = 0.",
+   "patches": []
+  },
+  {
+   "caption": "First question for each requirement: can a small interleaving break it? Try mutual exclusion — can both be inside at once?",
+   "patches": []
+  },
+  {
+   "caption": "mutual exclusion: holds. P0 enters only when turn=0, P1 only when turn=1 — the two conditions can never hold at once, so both can never be inside.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "requirement",
+        "holds?"
+       ],
+       [
+        "mutual exclusion",
+        "YES"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "progress: VIOLATED. With turn=1 and P1 parked in its remainder, P0's while(turn==1) never ends: nobody is inside, yet P0 cannot enter. Progress is violated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "requirement",
+        "holds?"
+       ],
+       [
+        "mutual exclusion",
+        "YES"
+       ],
+       [
+        "progress",
+        "NO"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "bounded waiting: holds. With two processes, a waiter is overtaken at most once (n−1 = 1) — the turn hands over exactly. Bounded waiting holds.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "requirement",
+        "holds?"
+       ],
+       [
+        "mutual exclusion",
+        "YES"
+       ],
+       [
+        "progress",
+        "NO"
+       ],
+       [
+        "bounded waiting",
+        "YES"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mutual exclusion: yes. Progress: NO — a process that wants to enter twice in a row must wait for the other even if the other never asks. Bounded waiting: yes. The solution violates the progress requirement — GATE 2016-2's answer is option C.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "violates progress → option C",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So option A (correct solution) is false, B (violates mutual exclusion) is false, D (violates bounded waiting) is false — only C is true. This is the pattern for every 'which property is violated' question: build the small witness interleaving for each property.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "A false, B false, D false — answer C"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": "Four cars, one crossing: the deadlock picture",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Four cars reach a four-way crossing at the same moment. Each has already taken its lane (it HOLDS that piece of road) and each now needs the crossing itself to go on (it WAITS for it). Watch the circle of waiting form.",
+ "elements": [
+  {
+   "id": "centre",
+   "type": "box",
+   "x": 254,
+   "y": 102,
+   "w": 132,
+   "h": 132,
+   "label": "crossing",
+   "tone": "muted",
+   "fill": "muted",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 118,
+    "y": 106,
+    "w": 104,
+    "h": 104
+   }
+  },
+  {
+   "id": "carN",
+   "type": "box",
+   "x": 302,
+   "y": 46,
+   "w": 36,
+   "h": 24,
+   "label": "car N",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 152,
+    "y": 56
+   }
+  },
+  {
+   "id": "carE",
+   "type": "box",
+   "x": 414,
+   "y": 156,
+   "w": 36,
+   "h": 24,
+   "label": "car E",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 242,
+    "y": 146
+   }
+  },
+  {
+   "id": "carS",
+   "type": "box",
+   "x": 302,
+   "y": 268,
+   "w": 36,
+   "h": 24,
+   "label": "car S",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 152,
+    "y": 236
+   }
+  },
+  {
+   "id": "carW",
+   "type": "box",
+   "x": 190,
+   "y": 156,
+   "w": 36,
+   "h": 24,
+   "label": "car W",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 10,
+   "narrow": {
+    "x": 62,
+    "y": 146
+   }
+  },
+  {
+   "id": "wN",
+   "type": "arrow",
+   "from": "carN",
+   "to": "centre",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "wE",
+   "type": "arrow",
+   "from": "carE",
+   "to": "centre",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "wS",
+   "type": "arrow",
+   "from": "carS",
+   "to": "centre",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "wW",
+   "type": "arrow",
+   "from": "carW",
+   "to": "centre",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 32,
+   "text": "four cars arrive at one crossing",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 314,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 282,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Car N arrives from the north and enters its lane. The lane is now occupied by car N — in OS terms it HOLDS one resource.",
+   "patches": [
+    {
+     "id": "carN",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cars E, S and W do the same: each takes its own lane. Four resources, four holders — mutual exclusion, exactly like a lock held by one thread.",
+   "patches": [
+    {
+     "id": "carE",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "carS",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    },
+    {
+     "id": "carW",
+     "set": {
+      "tone": "subject",
+      "fill": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each car now asks for the crossing — the one space they all need next. These are the dashed WAIT edges.",
+   "patches": [
+    {
+     "id": "wN",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "wE",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "wS",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "wW",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Car N's path needs the crossing that car E's lane feeds into; E waits on S, S on W, W on N. The wait chain closes into a circle: N → E → S → W → N. That is CIRCULAR WAIT.",
+   "patches": [
+    {
+     "id": "carN",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "carE",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The circle is closed: every car holds one lane and waits for the piece the next car holds. Nobody can go first, so nobody ever goes — all four conditions are present and this IS a deadlock.",
+   "patches": [
+    {
+     "id": "carS",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "carW",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "hold + wait + no preemption + circular wait",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No car can be pulled out of its lane (no preemption) — roads cannot be revoked. The OS analogue: a lock cannot be taken away from its holder.",
+   "patches": []
+  },
+  {
+   "caption": "Break ANY one condition and the jam clears: let one car reverse out (preemption), make every car wait BEFORE entering until the crossing is free (no hold-and-wait), or give one car priority (break the circle).",
+   "patches": [
+    {
+     "id": "carW",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "break one condition -> no deadlock",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is the standard mental picture for deadlock: a cycle of processes, each holding a resource the next one waits for. Every deadlock in an OS looks like this picture with resources instead of road.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "deadlock = a closed circle of holders-and-waiters"
+     }
+    }
+   ]
+  }
+ ]
+}

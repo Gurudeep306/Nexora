@@ -1,0 +1,1356 @@
+{
+ "version": 1,
+ "title": "Every interleaving of two increments",
+ "width": 640,
+ "height": 612,
+ "narrow": {
+  "width": 340,
+  "height": 612,
+  "below": 560
+ },
+ "intro": "counter = 0; P and Q each run “r = counter; r = r + 1; counter = r” as three statements. All 20 interleavings of the six statements and their final values.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "All orders of the six statements.",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 44,
+   "cellW": 300,
+   "cellH": 24,
+   "rows": [
+    [
+     "interleaving",
+     "final"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 162
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 588,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two processes, each running load / add / store on counter = 0 as three separate statements. The scheduler may pick any of the C(6,3) = 20 interleavings that preserve each process's own order — and the final value depends on which one it picks.",
+   "patches": []
+  },
+  {
+   "caption": "Interleaving “P1 P2 P3 Q1 Q2 Q3” ends with counter = 2. One process finished before the other loaded, so the update survived.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 P2 Q1 P3 Q2 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 P2 Q1 Q2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 P2 Q1 Q2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 P2 P3 Q2 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 P2 Q2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 P2 Q2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 Q2 P2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 Q2 P2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “P1 Q1 Q2 Q3 P2 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 P2 P3 Q2 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 P2 Q2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 P2 Q2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        13,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 Q2 P2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        14,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 Q2 P2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        15,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 P1 Q2 Q3 P2 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 Q3 P2 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        16,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 Q2 P1 P2 P3 Q3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 P3 Q3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        17,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 Q2 P1 P2 Q3 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 Q3 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        18,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 Q2 P1 Q3 P2 P3” ends with counter = 1. The second store overwrote the first: one increment was lost.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 Q3 P2 P3",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        19,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interleaving “Q1 Q2 Q3 P1 P2 P3” ends with counter = 2. One process finished before the other loaded, so the update survived.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "final"
+       ],
+       [
+        "P1 P2 P3 Q1 Q2 Q3",
+        "2"
+       ],
+       [
+        "P1 P2 Q1 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 P2 Q1 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "P1 Q1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 P3 Q2 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 P2 Q2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 P1 Q2 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 P3 Q3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 P2 Q3 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 P1 Q3 P2 P3",
+        "1"
+       ],
+       [
+        "Q1 Q2 Q3 P1 P2 P3",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        20,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Out of the 20 interleavings, 18 end at counter = 1 and only 2 end at the correct 2. Without synchronization the outcome is a lottery decided by the scheduler — this is exactly why a shared-variable update needs a critical section.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "18 of 20 interleavings lose the update (counter = 1); only 2 give 2",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

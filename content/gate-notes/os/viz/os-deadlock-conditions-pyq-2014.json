@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "title": "GATE 2014: minimum tape units for 3 programs needing 3",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 340,
+  "height": 230,
+  "below": 560
+ },
+ "intro": "Three programs, each requires 3 tape units. Worst case: each holds 2, so 6 held and each still wants one more. The minimum that leaves one free is the answer (NAT).",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 32,
+   "text": "pool: m = 6 identical resources",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "pool",
+   "type": "grid",
+   "x": 20,
+   "y": 42,
+   "rows": 1,
+   "cols": 6,
+   "cell": 97,
+   "values": [
+    [
+     "·",
+     "·",
+     "·",
+     "·",
+     "·",
+     "·"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 49.6667
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 20,
+   "y": 100,
+   "w": 192,
+   "h": 36,
+   "label": "P1 ≤3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 12,
+    "w": 97.3333
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 220,
+   "y": 100,
+   "w": 192,
+   "h": 36,
+   "label": "P2 ≤3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 117.3333,
+    "w": 97.3333
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 420,
+   "y": 100,
+   "w": 192,
+   "h": 36,
+   "label": "P3 ≤3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 10,
+   "narrow": {
+    "x": 222.6667,
+    "w": 97.3333
+   }
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 320.0,
+   "y": 166,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 200,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Setup: a pool of 6 identical resources and processes with needs 3, 3, 3. The question is about the WORST case, so imagine every process grabs as much as it can without finishing.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "pool m = 6, needs 3, 3, 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Worst case: every process takes (need − 1) — one less than its maximum — so it still needs one more. Total held: 6. Free left: 6 − 6 = 0.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "values": [
+       [
+        "●",
+        "●",
+        "●",
+        "●",
+        "●",
+        "●"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "held 6, free 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every process still wants one more instance, and each holds some — hold and wait. Whether this is a deadlock depends ONLY on the free count: if free ≥ 1, someone gets it, finishes, releases; if free = 0, everyone waits forever.",
+   "patches": [
+    {
+     "id": "pool",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "free = 0",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Deadlock happens exactly when this worst case leaves NOTHING free and everyone still wants more: free = 0 = 0, so this allocation deadlocks — deadlock POSSIBLE with m = 6.",
+   "patches": []
+  },
+  {
+   "caption": "One pool unit less would flip the verdict: with m = 5 the same worst case leaves free = -1. That is the boundary the formula captures.",
+   "patches": []
+  },
+  {
+   "caption": "The guarantee formula: m ≥ 3·(3−1)+1 = 7",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "text": "m ≥ 3·(3−1)+1 = 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 7.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "answer: 7",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Habit: for any 'minimum resources / could deadlock' question, compute n(k−1) against m (or Σ(s_i−1) against m−1) and compare. No simulation needed.",
+   "patches": []
+  }
+ ]
+}

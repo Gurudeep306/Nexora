@@ -1,0 +1,233 @@
+{
+ "version": 1,
+ "title": "Starvation is not deadlock",
+ "width": 640,
+ "height": 272,
+ "narrow": {
+  "width": 340,
+  "height": 292,
+  "below": 560
+ },
+ "intro": "Top: P1 and P2 keep taking turns on the CPU. Bottom: P3 is always ready but never chosen. The system is very much alive — but P3 starves. Compare with a real deadlock below.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 66,
+   "y": 56,
+   "w": 554,
+   "h": 30,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU: P1 and P2 alternate",
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 66,
+   "y": 142,
+   "w": 554,
+   "h": 30,
+   "t0": 0,
+   "t1": 12,
+   "bars": [],
+   "cursor": 0,
+   "label": "P3's lane",
+   "narrow": {
+    "x": 46,
+    "w": 282
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 76,
+   "text": "P1/P2",
+   "size": 10,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 162,
+   "text": "P3",
+   "size": 10,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 320.0,
+   "y": 232,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 252,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 and P2 alternate on the CPU: P1 0–2, P2 2–4, P1 4–6, P2 6–8. The system keeps making progress — jobs run and finish.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P2"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 is ready the whole time, but the scheduler (say, strict priority for P1/P2) never picks it. P3's lane stays empty: this is STARVATION — waiting indefinitely while OTHERS proceed.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "cursor": 8
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P3 never runs, system alive: STARVATION"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Starvation is a SCHEDULING problem: the process is runnable, just never chosen. Fixes exist: aging (raise priority the longer you wait), fair queues, lottery scheduling.",
+   "patches": []
+  },
+  {
+   "caption": "Now the deadlock version: at t = 8, P1 holds R1 and wants R2, while P2 holds R2 and wants R1. Both block forever — the 'stuck' bar shows the CPU idle from 8 on, not because of a choice but because nobody CAN run.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "stuck",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "everyone blocked forever: DEADLOCK",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The difference in one line: in STARVATION the system keeps running but one process is never chosen; in DEADLOCK every process in the circle is blocked forever. Resources vs scheduling policy.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "starvation: alive, one waits; deadlock: all stuck"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2008 IT asked exactly this distinction: a policy that forces a process to release all resources before requesting another kills the hold-and-wait condition, so DEADLOCK cannot occur — but STARVATION can (a process may keep losing its turn). Answer: starvation yes, deadlock no.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "no hold-and-wait: no deadlock, starvation possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another GATE favourite: wound-wait / wait-die schemes are deadlock-free but NOT starvation-free — a young process can be restarted again and again by older ones. Deadlock-freedom and starvation-freedom are independent properties.",
+   "patches": []
+  },
+  {
+   "caption": "Summary: deadlock = circular wait + all blocked (resources); starvation = indefinite postponement while the system runs (scheduling). Both mean 'a process never finishes', but only deadlock stops the whole circle.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "deadlock blocks the circle; starvation skips one",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

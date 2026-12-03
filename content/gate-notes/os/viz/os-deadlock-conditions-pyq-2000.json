@@ -1,0 +1,451 @@
+{
+ "version": 1,
+ "title": "GATE 2000: five mutexes in a ring",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Five processes P[0..4] and five binary mutexes m[0..4]. Each P[i] locks m[i] first, then m[(i+1) mod 5]. The ring (wide screens) shows who holds what and who waits for what.",
+ "elements": [
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 420,
+   "lineH": 27,
+   "lines": [
+    "P[i]:  wait(m[i]);",
+    "        wait(m[(i+1)%5]);",
+    "        // critical section",
+    "        signal(m[(i+1)%5]);",
+    "        signal(m[i]);"
+   ],
+   "current": 0,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "m0",
+   "type": "node",
+   "cx": 490,
+   "cy": 102,
+   "r": 16,
+   "label": "m0",
+   "tone": "subject",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "P0",
+   "type": "node",
+   "cx": 490,
+   "cy": 56,
+   "r": 14,
+   "label": "P0",
+   "tone": "ink",
+   "fill": "none",
+   "size": 9,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "h0",
+   "type": "arrow",
+   "from": "P0",
+   "to": "m0",
+   "head": "end",
+   "tone": "ink",
+   "only": "wide"
+  },
+  {
+   "id": "w0",
+   "type": "arrow",
+   "from": "m0",
+   "to": "P1",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "curve": 0.18,
+   "only": "wide"
+  },
+  {
+   "id": "m1",
+   "type": "node",
+   "cx": 552.7697,
+   "cy": 147.6049,
+   "r": 16,
+   "label": "m1",
+   "tone": "subject",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "P1",
+   "type": "node",
+   "cx": 596.5183,
+   "cy": 133.3901,
+   "r": 14,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 9,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "h1",
+   "type": "arrow",
+   "from": "P1",
+   "to": "m1",
+   "head": "end",
+   "tone": "ink",
+   "only": "wide"
+  },
+  {
+   "id": "w1",
+   "type": "arrow",
+   "from": "m1",
+   "to": "P2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "curve": 0.18,
+   "only": "wide"
+  },
+  {
+   "id": "m2",
+   "type": "node",
+   "cx": 528.7938,
+   "cy": 221.3951,
+   "r": 16,
+   "label": "m2",
+   "tone": "subject",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "P2",
+   "type": "node",
+   "cx": 555.8319,
+   "cy": 258.6099,
+   "r": 14,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 9,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "h2",
+   "type": "arrow",
+   "from": "P2",
+   "to": "m2",
+   "head": "end",
+   "tone": "ink",
+   "only": "wide"
+  },
+  {
+   "id": "w2",
+   "type": "arrow",
+   "from": "m2",
+   "to": "P3",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "curve": 0.18,
+   "only": "wide"
+  },
+  {
+   "id": "m3",
+   "type": "node",
+   "cx": 451.2062,
+   "cy": 221.3951,
+   "r": 16,
+   "label": "m3",
+   "tone": "subject",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "P3",
+   "type": "node",
+   "cx": 424.1681,
+   "cy": 258.6099,
+   "r": 14,
+   "label": "P3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 9,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "h3",
+   "type": "arrow",
+   "from": "P3",
+   "to": "m3",
+   "head": "end",
+   "tone": "ink",
+   "only": "wide"
+  },
+  {
+   "id": "w3",
+   "type": "arrow",
+   "from": "m3",
+   "to": "P4",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "curve": 0.18,
+   "only": "wide"
+  },
+  {
+   "id": "m4",
+   "type": "node",
+   "cx": 427.2303,
+   "cy": 147.6049,
+   "r": 16,
+   "label": "m4",
+   "tone": "subject",
+   "fill": "none",
+   "size": 10,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "P4",
+   "type": "node",
+   "cx": 383.4817,
+   "cy": 133.3901,
+   "r": 14,
+   "label": "P4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 9,
+   "mono": true,
+   "only": "wide"
+  },
+  {
+   "id": "h4",
+   "type": "arrow",
+   "from": "P4",
+   "to": "m4",
+   "head": "end",
+   "tone": "ink",
+   "only": "wide"
+  },
+  {
+   "id": "w4",
+   "type": "arrow",
+   "from": "m4",
+   "to": "P0",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "curve": 0.18,
+   "only": "wide"
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each P[i] first takes m[i] — the solid edges P[i]→m[i] in the ring mean 'holds'. After this, all five mutexes are held, one per process.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "h0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "h3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "h4",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each P[i] then executes wait(m[(i+1)%5]) — it wants the mutex its NEIGHBOUR holds first. Those are the dashed edges m[i]→P[(i+1)%5]: m[i] is wanted by the next process.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Once all five hold their first mutex, every second wait blocks: P0 waits for m1 (held by P1), P1 for m2, …, P4 for m0 (held by P0). The wait-for chain is a closed ring P0→P1→P2→P3→P4→P0.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "circular wait on the ring",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four Coffman conditions hold: the mutexes are exclusive, each process holds one and waits for another, mutexes cannot be preempted, and the wait chain is a circle. So the answer is DEADLOCK (option B).",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "DEADLOCK (option B)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It is not thrashing (that is memory/page faults), not starvation (until all grab their first lock, processes DO run), and not 'none of the above' — the ring of hold-then-wait is a textbook cycle in the RAG.",
+   "patches": []
+  },
+  {
+   "caption": "The fix (next lessons) is lock ORDERING: if every process locks mutexes in increasing index order, no circle can form — e.g. lock the lower-numbered mutex first.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "fix: consistent lock order breaks the circle"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This exact pattern — P[i] locking m[i] and m[(i+1)%n] — is the standard way GATE draws circular wait in code. Spot the ring and answer deadlock.",
+   "patches": []
+  },
+  {
+   "caption": "Summary: five processes, five single-instance resources, each holding one and requesting the next's in a cycle ⇒ deadlock. The RAG of this code has the cycle P0→m1→P1→m2→…→P4→m0→P0.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "cycle P0→m1→P1→…→P4→m0→P0",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
