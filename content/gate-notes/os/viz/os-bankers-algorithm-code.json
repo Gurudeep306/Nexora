@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "title": "The safety algorithm as the kernel runs it",
+ "width": 640,
+ "height": 579,
+ "narrow": {
+  "width": 340,
+  "height": 579,
+  "below": 560
+ },
+ "intro": "The same algorithm as a small C program: compute Available and Need, then repeatedly pick an unfinished process whose Need fits in Work, add its Allocation back, until all finish (SAFE) or none can be picked (UNSAFE). The program is compiled and run for real; its output appears line by line.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "The kernel's safety check in C",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 600,
+   "lineH": 21,
+   "lines": [
+    "#include <stdio.h>",
+    "#include <stdbool.h>",
+    "/* Banker's safety check, small */",
+    "int main(void) {",
+    "    int alloc[3][2] = {{0,1},{2,0},{3,0}};",
+    "    int maxd[3][2] = {{7,5},{3,2},{6,4}};",
+    "    int total[2] = {7,5};",
+    "    int avail[2], need[3][2], work[2];",
+    "    bool finish[3] = {false};",
+    "    for j: avail[j] = total[j]-sum alloc;",
+    "    for i,j: need[i][j] = maxd-alloc;",
+    "    work = avail;              /* copy */",
+    "    for (k = 0; k < 3; k++) {",
+    "        pick i: !finish[i] && need[i]<=work;",
+    "        if none: print \"UNSAFE\"; return;",
+    "        work += alloc[pick]; finish[pick]=1;",
+    "    }",
+    "    printf(\"SAFE: all can finish\");",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "out0",
+   "type": "text",
+   "x": 20,
+   "y": 463,
+   "text": "available = (2, 4)",
+   "size": 12,
+   "mono": true,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "out1",
+   "type": "text",
+   "x": 20,
+   "y": 483,
+   "text": "P1 runs, releases (2, 0)",
+   "size": 12,
+   "mono": true,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "out2",
+   "type": "text",
+   "x": 20,
+   "y": 503,
+   "text": "P2 runs, releases (3, 0)",
+   "size": 12,
+   "mono": true,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "out3",
+   "type": "text",
+   "x": 20,
+   "y": 523,
+   "text": "P0 runs, releases (0, 1)",
+   "size": 12,
+   "mono": true,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "out4",
+   "type": "text",
+   "x": 20,
+   "y": 543,
+   "text": "SAFE: all 3 processes can finish",
+   "size": 12,
+   "mono": true,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The state: Allocation {{0,1},{2,0},{3,0}}, Max {{7,5},{3,2},{6,4}}, totals (7,5).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Available[j] = total[j] minus every process's allocation: (7,5) − (5,1) = (2,4).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Need[i][j] = max − alloc: P0 (7,4), P1 (1,2), P2 (3,4).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Work starts as a copy of Available — the scan works on a copy, never on the real tables.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Scan for the first unfinished process with need ≤ work: P1, whose need (1,2) fits in (2,4).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 11
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 'finishes': Work += alloc[P1] = (2,0), so Work becomes (4,4); finish[P1] = true.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 13
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Next pass: P2's need (3,4) fits in (4,4) → Work becomes (7,4).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Last pass: P0's need (7,4) fits in (7,4) → all three finished.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 16
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All processes could finish, so the state is SAFE — print it and exit.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 18
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program prints: available = (2, 4)",
+   "patches": [
+    {
+     "id": "out0",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program prints: P1 runs, releases (2, 0)",
+   "patches": [
+    {
+     "id": "out1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program prints: P2 runs, releases (3, 0)",
+   "patches": [
+    {
+     "id": "out2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program prints: P0 runs, releases (0, 1)",
+   "patches": [
+    {
+     "id": "out3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiled program prints: SAFE: all 3 processes can finish",
+   "patches": [
+    {
+     "id": "out4",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  }
+ ]
+}

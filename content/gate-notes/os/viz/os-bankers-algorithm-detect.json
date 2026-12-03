@@ -1,0 +1,425 @@
+{
+ "version": 1,
+ "title": "Deadlock detection: who can still finish?",
+ "width": 640,
+ "height": 426,
+ "narrow": {
+  "width": 340,
+  "height": 568,
+  "below": 560
+ },
+ "intro": "Detection does not know Max — it uses each process's current outstanding request. 4 processes, resources A, B, C (4, 3, 3 total); Available is (0,1,1). A process can finish if its request fits in Work; finishing releases what it holds.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "Deadlock detection: who can still finish?",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 14,
+    "y": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "avail",
+   "type": "box",
+   "x": 20,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Avail (0, 1, 1)",
+   "tone": "info",
+   "fill": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "w": 146
+   }
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "x": 190,
+   "y": 42,
+   "w": 158,
+   "h": 34,
+   "label": "Work (0, 1, 1)",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 172,
+    "w": 146
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 242,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 394,
+    "size": 12
+   }
+  },
+  {
+   "id": "lab_t_alloc",
+   "type": "text",
+   "x": 20.0,
+   "y": 90,
+   "text": "Allocation",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14
+   }
+  },
+  {
+   "id": "t_alloc",
+   "type": "table",
+   "x": 20.0,
+   "y": 96,
+   "cellW": 73.25,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "P1",
+     "2",
+     "0",
+     "1"
+    ],
+    [
+     "P2",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "P3",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "lab_t_need",
+   "type": "text",
+   "x": 327.0,
+   "y": 90,
+   "text": "Need",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 244
+   }
+  },
+  {
+   "id": "t_need",
+   "type": "table",
+   "x": 327.0,
+   "y": 96,
+   "cellW": 73.25,
+   "cellH": 26,
+   "rows": [
+    [
+     "Proc",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "P0",
+     "2",
+     "0",
+     "1"
+    ],
+    [
+     "P1",
+     "1",
+     "2",
+     "0"
+    ],
+    [
+     "P2",
+     "3",
+     "1",
+     "1"
+    ],
+    [
+     "P3",
+     "0",
+     "1",
+     "1"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 250,
+    "cellW": 78.0
+   }
+  },
+  {
+   "id": "seq",
+   "type": "queue",
+   "x": 20,
+   "y": 276,
+   "cell": 56,
+   "items": [],
+   "cap": 4,
+   "label": "safe sequence",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 428,
+    "cell": 48
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 364,
+   "text": "",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 510
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Σ Allocation = (4,2,2), so Available = (4,3,3) − (4,2,2) = (0,1,1). Work starts as Available.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "Available = (0,1,1)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Work = (0,1,1). Scan the requests: P3 asks only for (0,1,1) — it fits. P0 needs (2,0,1) (A is short), P1 needs (1,2,0) (B is short), P2 needs (3,1,1) (A is short). Only P3 can run.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "only P3's request fits Work (0,1,1)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 finishes and releases its allocation (1,0,0). Work becomes (1,1,1).",
+   "patches": [
+    {
+     "id": "work",
+     "set": {
+      "label": "Work (1, 1, 1)",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "seq",
+     "set": {
+      "items": [
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P3 finished, released (1,0,0)",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Scan again with Work = (1,1,1): does any unfinished process's request fit? Compare each Need against (1,1,1) one by one.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "re-scan with Work (1,1,1)…",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 still cannot run: it needs (2, 0, 1) but Work is only (1,1,1) — some resource it wants is exhausted.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P0 blocked: needs (2, 0, 1)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 still cannot run: it needs (1, 2, 0) but Work is only (1,1,1) — some resource it wants is exhausted.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P1 blocked: needs (1, 2, 0)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 still cannot run: it needs (3, 1, 1) but Work is only (1,1,1) — some resource it wants is exhausted.",
+   "patches": [
+    {
+     "id": "t_need",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P2 blocked: needs (3, 1, 1)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No unfinished process can proceed: P0, P1 and P2 are DEADLOCKED (P3 already finished). Detection runs whenever the system suspects deadlock — e.g. after a request has waited too long — and costs one scan of the tables. On the running example RE the same scan finds everyone can finish: no deadlock.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "DEADLOCKED: P0, P1, P2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "work",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "detection uses current requests, not Max — unlike safety"
+     }
+    }
+   ]
+  }
+ ]
+}
