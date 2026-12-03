@@ -162,11 +162,12 @@ test('more keys for one service: each from a different person, used in turn by i
   // A second key needs a name and the account owner's agreement; two keys under one name are refused.
   await assert.rejects(() => stt.adminSave({ providers: [{ id: 'deepgram', kind: 'deepgram', extraKeys: [{ owner: 'Ravi', newKey: 'k2' }] }] }, 'o'), /Confirm/);
   await assert.rejects(() => stt.adminSave({ providers: [{ id: 'deepgram', kind: 'deepgram', extraKeys: [{ owner: 'Ravi', newKey: 'k2', consent: true }, { owner: 'ravi ', newKey: 'k3', consent: true }] }] }, 'o'), /different person/);
-  const view = await stt.adminSave({ providers: [{ id: 'deepgram', kind: 'deepgram', newKey: 'main', limits: { perMinute: 100, creditSeconds: 10 }, extraKeys: [{ owner: 'Ravi', newKey: 'k2', consent: true }] }] }, 'o');
+  const view = await stt.adminSave({ providers: [{ id: 'deepgram', kind: 'deepgram', newKey: 'main-owner-test-key', limits: { perMinute: 100, creditSeconds: 10 }, extraKeys: [{ owner: 'Ravi', newKey: 'ravi-second-test-key', consent: true }] }] }, 'o');
   const dg = view.providers[0];
   assert.equal(dg.extraKeys.length, 1);
   assert.equal(dg.extraKeys[0].owner, 'Ravi');
-  assert.ok(!JSON.stringify(view).includes('k2'), 'keys never come back');
+  // Distinct key values: a short one like 'k2' can occur by chance inside a random id.
+  assert.ok(!/(main-owner|ravi-second)-test-key/.test(JSON.stringify(view)), 'keys never come back');
   // The main key's credit runs low (85% of 10 s), then Ravi's key answers.
   const used = [];
   t.mock.method(globalThis, 'fetch', async (_u, init) => {
@@ -175,7 +176,7 @@ test('more keys for one service: each from a different person, used in turn by i
   });
   const cfg = await stt.loadConfig();
   for (let i = 0; i < 6; i++) await stt.transcribe({ audio: clip(2), fetchConfig: async () => cfg });
-  assert.deepEqual(used, ['Token main', 'Token main', 'Token main', 'Token main', 'Token k2', 'Token k2']);
+  assert.deepEqual(used, ['Token main-owner-test-key', 'Token main-owner-test-key', 'Token main-owner-test-key', 'Token main-owner-test-key', 'Token ravi-second-test-key', 'Token ravi-second-test-key']);
 });
 
 test('S5: the chain returns normalised text, the raw text, and code on code pages', async (t) => {
