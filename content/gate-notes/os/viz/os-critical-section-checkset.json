@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "One flag, checked then set — both get in",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "get_exclusive_access(): if (critical_flag == FALSE) { critical_flag = TRUE; critical_region(); critical_flag = FALSE; }. The test and the set are two separate statements.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 44,
+   "cellW": 152,
+   "cellH": 24,
+   "rows": [
+    [
+     "step",
+     "P",
+     "Q",
+     "in CS"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 81
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 270,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "get_exclusive_access(): if (critical_flag == FALSE) { critical_flag = TRUE; critical_region(); critical_flag = FALSE; }. The test and the set are two separate statements.",
+   "patches": []
+  },
+  {
+   "caption": "P reads the single flag: it is FALSE, so P passes the test. The set has not happened yet.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Before P executes flag = TRUE, Q also reads the flag — still FALSE — and also passes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ],
+       [
+        "2",
+        "—",
+        "if passes",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both set the flag (the second set just rewrites TRUE) and both enter critical_region together. Statement (i) of IT 2007 is true: mutual exclusion fails.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ],
+       [
+        "2",
+        "—",
+        "if passes",
+        "none"
+       ],
+       [
+        "3",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P+Q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q's set writes TRUE over TRUE — the flag cannot record that two processes are inside, because it has only two values.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ],
+       [
+        "2",
+        "—",
+        "if passes",
+        "none"
+       ],
+       [
+        "3",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "3b",
+        "flag=1",
+        "in CS",
+        "P+Q"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P+Q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both leave and reset the flag. Nothing deadlocks — the failure is purely that the two entered together. IT 2007's answer: (i) true, (ii) false.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ],
+       [
+        "2",
+        "—",
+        "if passes",
+        "none"
+       ],
+       [
+        "3",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "3b",
+        "flag=1",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "4",
+        "flag=0",
+        "flag=0",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A binary flag cannot count entrants: after both leave, the flag is FALSE again and the next caller passes too. That is why a lock needs more than a boolean check.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "if passes",
+        "—",
+        "none"
+       ],
+       [
+        "2",
+        "—",
+        "if passes",
+        "none"
+       ],
+       [
+        "3",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "3b",
+        "flag=1",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "4",
+        "flag=0",
+        "flag=0",
+        "none"
+       ],
+       [
+        "5",
+        "—",
+        "if passes",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The if and the assignment are not atomic, so two processes can both pass the if before either sets the flag. Mutual exclusion is violated; there is no deadlock. (IT 2007, answer C.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "The if and the assignment are not atomic, so two",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

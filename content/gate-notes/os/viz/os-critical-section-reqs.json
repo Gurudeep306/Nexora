@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "title": "The three requirements of a critical-section solution",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "Mutual exclusion, progress and bounded waiting: the three promises a correct entry/exit protocol must keep.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "A correct protocol must satisfy all three.",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "prob",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 70,
+   "r": 40,
+   "label": "critical-\nsection\nproblem",
+   "size": 10,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "me",
+   "type": "node",
+   "cx": 110,
+   "cy": 190,
+   "r": 34,
+   "label": "mutual\nexclusion",
+   "size": 11,
+   "narrow": {
+    "cx": 70
+   }
+  },
+  {
+   "id": "pr",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 190,
+   "r": 30,
+   "label": "progress",
+   "size": 11,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "bw",
+   "type": "node",
+   "cx": 530,
+   "cy": 190,
+   "r": 34,
+   "label": "bounded\nwaiting",
+   "size": 11,
+   "narrow": {
+    "cx": 270
+   }
+  },
+  {
+   "id": "r1",
+   "type": "arrow",
+   "from": "prob",
+   "to": "me"
+  },
+  {
+   "id": "r2",
+   "type": "arrow",
+   "from": "prob",
+   "to": "pr"
+  },
+  {
+   "id": "r3",
+   "type": "arrow",
+   "from": "prob",
+   "to": "bw"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Several processes share data — a counter, a buffer, a file. Each has a segment of code that touches that data. If two of those segments run at the same time, the shared data can be corrupted.",
+   "patches": [
+    {
+     "id": "prob",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The critical-section problem asks for entry and exit code around each such segment, so that the segments never overlap — and so that the waiting itself is fair. A correct solution must guarantee three things.",
+   "patches": []
+  },
+  {
+   "caption": "Mutual exclusion: if one process is in its critical section, no other process may be in its own. The shared resource is used by one at a time — like one pen on a shared desk.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "requirement 1: mutual exclusion"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Progress: if no process is in its critical section and some want to enter, only the processes NOT in their remainder may decide who goes next, and that decision cannot wait forever. A process doing private work must never block the others.",
+   "patches": [
+    {
+     "id": "pr",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "requirement 2: progress"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bounded waiting: after a process has announced it wants to enter, there is a bound on how many times other processes may enter before it. No starvation: nobody queues forever behind a stream of newcomers.",
+   "patches": [
+    {
+     "id": "bw",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "requirement 3: bounded waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mutual exclusion alone still allows deadlock: two processes can each hold what the other wants and wait forever, so progress fails. Progress alone still allows starvation: one process can be overtaken again and again, so bounded waiting fails.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "ME without progress = possible deadlock; progress without BW = possible starvation"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All three are required. GATE questions ask exactly this: given a proposed entry section, which of the three properties does it violate? Check each property separately, with a small interleaving as the witness.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "pr",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "bw",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "a solution must satisfy ALL THREE — check each one separately"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Quick self-test: if a solution guarantees that at most one process is inside, does that alone rule out starvation? No — bounded waiting is a separate promise, and GATE 2016 tests exactly that distinction.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "ME does not imply progress or bounded waiting"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "title": "GATE 2019 walkthrough: min and max of D",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "D = 100 with three racing read-modify-writes: +20, -50, +10. The minimum and maximum final values over all 1680 interleavings.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "D=100; +20, -50, +10 races. Y-X=?",
+   "anchor": "middle",
+   "size": 11,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 46,
+   "cellW": 202,
+   "cellH": 22,
+   "rows": [
+    [
+     "",
+     "trace",
+     "final D"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 108
+   }
+  },
+  {
+   "id": "lo",
+   "type": "box",
+   "x": 40,
+   "y": 130,
+   "w": 240,
+   "h": 56,
+   "label": "min X = 50",
+   "tone": "success",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 16,
+    "w": 150
+   }
+  },
+  {
+   "id": "hi",
+   "type": "box",
+   "x": 330,
+   "y": 130,
+   "w": 240,
+   "h": 56,
+   "label": "max Y = 130",
+   "tone": "danger",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "w": 150
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 220,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2019: three processes each do one read-modify-write on D = 100: P1 adds 20, P2 subtracts 50, P3 adds 10. Each operation is three instructions — load D into a register, add the constant, store back.",
+   "patches": []
+  },
+  {
+   "caption": "Key observation: the final D is always (the value some process loaded) + (that process's delta), written by the LAST store. So to find the extremes we only need to know which loads can be the last one.",
+   "patches": []
+  },
+  {
+   "caption": "There are 9 instructions in total and any interleaving is possible: 9!/(3!·3!·3!) = 1680 orders. Enumerating all of them (in the check script) gives final values only in a small set.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "possible final values of D: [50, 60, 70, 80, 110, 120, 130]",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Minimum: make P2's store the last one, with P2 having loaded 100 before anyone else stored. Order “AABABCCCB” (A=P1, B=P2, C=P3) does exactly that: 100 − 50 = 50.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "trace",
+        "final D"
+       ],
+       [
+        "min",
+        "AABABCCCB",
+        "50"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "min X = 50"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Maximum: make P3's store the last one, with P3 having loaded 120 — the value after P1's store. Order “AAABBCBCC” (letters: A=P1, B=P2, C=P3): P1 completes (D=120), P3 loads 120, P2 completes (D=70), then P3 stores 130.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "trace",
+        "final D"
+       ],
+       [
+        "min",
+        "AABABCCCB",
+        "50"
+       ],
+       [
+        "max",
+        "AAABBCBCC",
+        "130"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hi",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "max Y = 130"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the minimum cannot be lower: the smallest delta is −50, and the smallest value any load can see is the initial 100, so the smallest possible final value is 100 − 50 = 50.",
+   "patches": []
+  },
+  {
+   "caption": "No interleaving can do better: a load can see at most 120 (only P1's store from the initial 100 can raise D before P3's load), and no delta is larger than +20 on a load of at most 100. So X = 50 and Y = 130 exactly.",
+   "patches": []
+  },
+  {
+   "caption": "Y − X = 130 − 50 = 80. GATE 2019's key (80) is confirmed by full enumeration of all 1680 interleavings.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Y - X = 130 - 50 = 80  (answer 80)",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

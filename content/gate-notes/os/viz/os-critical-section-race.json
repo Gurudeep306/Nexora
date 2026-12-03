@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "title": "A lost update: both load before both store",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Two processes, one shared counter. Each runs load / add / store as three separate machine instructions. Follow the interleaving P1, Q1, P2, P3, Q2, Q3.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Two processes add 1 to counter = 0.",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "cp",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 270,
+   "lineH": 20,
+   "lines": [
+    "r = counter",
+    "r = r + 1",
+    "counter = r"
+   ],
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 8,
+    "w": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "cq",
+   "type": "code",
+   "x": 350,
+   "y": 44,
+   "w": 270,
+   "lineH": 20,
+   "lines": [
+    "r = counter",
+    "r = r + 1",
+    "counter = r"
+   ],
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 176,
+    "w": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "lp",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "P",
+   "anchor": "start",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 8
+   }
+  },
+  {
+   "id": "lq",
+   "type": "text",
+   "x": 350,
+   "y": 40,
+   "text": "Q",
+   "anchor": "start",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 176
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 20,
+   "y": 150,
+   "w": 150,
+   "h": 44,
+   "label": "counter = 0",
+   "tone": "ink",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 128,
+    "w": 100
+   }
+  },
+  {
+   "id": "rp",
+   "type": "box",
+   "x": 190,
+   "y": 150,
+   "w": 130,
+   "h": 44,
+   "label": "P: r = –",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 116,
+    "y": 128,
+    "w": 100
+   }
+  },
+  {
+   "id": "rq",
+   "type": "box",
+   "x": 340,
+   "y": 150,
+   "w": 130,
+   "h": 44,
+   "label": "Q: r = –",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 224,
+    "y": 128,
+    "w": 108
+   }
+  },
+  {
+   "id": "order",
+   "type": "text",
+   "x": 320.0,
+   "y": 226,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 200
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 252,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0,
+    "y": 226
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "counter = 0 in shared memory. P and Q both want to run “counter = counter + 1”, which the machine splits into three instructions: load the counter into a register, add 1 in the register, store the register back. Each instruction is atomic; anything can happen between them.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "Lost if both load before both store."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P executes “r = counter”: its register r now holds 0 — the value it will write back is based on this read.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "cq",
+     "set": {}
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = –",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q executes “r = counter”: its register r now holds 0 — the value it will write back is based on this read.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "cq",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1  Q1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P executes “r = r + 1”: r becomes 1. So far only registers changed — memory still holds 0.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "cq",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1  Q1  P2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P executes “counter = r”: counter in memory becomes 1.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "cq",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1  Q1  P2  P3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q executes “r = r + 1”: r becomes 1. So far only registers changed — memory still holds 1.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "cq",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1  Q1  P2  P3  Q2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q executes “counter = r”: counter in memory becomes 1. Both processes had already read 0, so this store writes 1 — the other increment is lost. Final counter = 1, not 2.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "cq",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: r = 1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: r = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P1  Q1  P2  P3  Q2  Q3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Result: counter = 1 after two increments. The interleaving P1 Q1 P2 P3 Q2 Q3 read the counter twice before either store, so both computed 0 + 1 and the second store overwrote the first. This is a race condition: the result depends on the order the scheduler happened to pick.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "counter = 1  (expected 2) — one update lost",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}
