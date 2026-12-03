@@ -678,6 +678,181 @@ def absorption():
                 els, steps)
 
 
+@scene
+def fp_mul_fields():
+    A, B = 0x40400000, 0xC0E00000
+    sa, ea, fa = fp.split_fields(A)
+    sb, eb, fb = fp.split_fields(B)
+    ea, eb = int(ea, 2), int(eb, 2)
+    sa, sb = int(sa), int(sb)
+    assert (sa, ea, fa[:4]) == (0, 128, "1000") and (sb, eb, fb[:4]) == (1, 129, "1100")
+    assert fp.decode(A) == 3 and fp.decode(B) == -7
+    e_raw = ea + eb - 127
+    e_fin = e_raw + 1
+    assert (e_raw, e_fin) == (130, 131)
+    prod = fp.f32_bits(fp.mul(3.0, -7.0))
+    assert prod == 0xC1A80000 and fp.decode(prod) == -21
+
+    def word_row(id, y, b, lab, hidden=False, **kw):
+        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+                text(id + "h", 180, y + 22, f"0x{b:08X}" if isinstance(b, int) else "0x" + "".join(f"{int(c,2):X}" for c in [b[i:i+4] for i in range(0,32,4)]),
+                     {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
+                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+
+    els = [*heads("Multiplying 0x40400000 by 0xC0E00000: sign, exponent, significand", "Multiply two IEEE words", 640, NW=360),
+           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           *word_row("A", 82, fp.binstr(A), "A = 0x40400000 = 3 = 1.1 × 2¹"),
+           *word_row("B", 168, fp.binstr(B), "B = 0xC0E00000 = −7 = −1.11 × 2²"),
+           *word_row("S", 254, f"{sa ^ sb}" + "0" * 31, "sign 0 ⊕ 1 = 1", hidden=True),
+           *word_row("E", 340, f"{e_fin:08b}" + "0" * 24, "e = 128 + 129 − 127 + 1 = 131", hidden=True),
+           *word_row("R", 426, fp.binstr(prod), "result 0xC1A80000 = −21", hidden=True),
+           text("res", 320, 522, "", {"x": 180, "y": 526, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
+    steps = [
+        step("Decode the words: A = 0x40400000 is 0 | 10000000 | 1000… = 1.1 × 2¹ = 3; B = 0xC0E00000 is 1 | 10000001 | 1100… = −1.11 × 2² = −7.",
+             ("Aa", {"highlight": [1, 9]}), ("Ba", {"highlight": [0, 10]})),
+        step("Sign of the product: 0 ⊕ 1 = 1 (negative).",
+             ("Sa", {"hidden": False, "highlight": [0]}), ("Sb", {"hidden": False}), ("Sh", {"hidden": False}), ("Sl", {"hidden": False})),
+        step("Exponent field: e = e_x + e_y − bias = 128 + 129 − 127 = 130. The fields carry the bias twice, so one 127 is removed.",
+             ("Ea", {"hidden": False, "bits": f"{e_raw:08b}" + "0" * 8, "highlight": list(range(1, 9))}), ("Eb", {"hidden": False, "bits": "0" * 16}),
+             ("Eh", {"hidden": False, "text": f"0x{e_raw:02X}000000"}), ("El", {"hidden": False, "text": "e = 128 + 129 − 127 = 130"})),
+        step("Significands: 1.1 × 1.11 = 10.101 ≥ 2, so normalise with one right shift and e = 131. Fraction kept: 0101.",
+             ("Ea", {"bits": f"{e_fin:08b}" + "0" * 8}), ("Eh", {"text": f"0x{e_fin:02X}000000"}), ("El", {"text": "normalise: e = 131, fraction 0101…"})),
+        step("Assemble 1 | 10000011 | 0101 0000… = 0xC1A80000 = −1.0101 × 2⁴ = −21. Check: 3 × (−7) = −21. ✓",
+             ("Ra", {"hidden": False, "fill": "success"}), ("Rb", {"hidden": False}), ("Rh", {"hidden": False, "text": "0xC1A80000"}), ("Rl", {"hidden": False}),
+             ("res", {"text": "0xC1A80000 = −21 exactly"})),
+    ]
+    return spec("Multiplication: XOR signs, e_x + e_y − bias, one shift at most", (640, 555), (360, 555),
+                "The 32-bit words of 3.0 (0x40400000) and −7.0 (0xC0E00000), then the sign, exponent and result rows of their product.",
+                els, steps)
+
+
+@scene
+def fp_div_fields():
+    A, B = 0x42C80000, 0x41200000
+    sa, ea, fa = fp.split_fields(A)
+    sb, eb, fb = fp.split_fields(B)
+    ea, eb = int(ea, 2), int(eb, 2)
+    assert fp.decode(A) == 100 and fp.decode(B) == 10
+    e_fin = ea - eb + 127
+    assert e_fin == 130
+    q = fp.f32_bits(fp.div(100.0, 10.0))
+    assert q == 0x41200000 and fp.decode(q) == 10
+
+    def word_row(id, y, b, lab, hidden=False, **kw):
+        hx = "0x" + "".join(f"{int(b[i:i+4], 2):X}" for i in range(0, 32, 4))
+        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+                text(id + "h", 180, y + 22, hx, {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
+                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+
+    els = [*heads("Dividing 0x42C80000 by 0x41200000: the bias is added back", "Divide two IEEE words", 640, NW=360),
+           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           *word_row("A", 82, fp.binstr(A), "A = 0x42C80000 = 100 = 1.1001 × 2⁶"),
+           *word_row("B", 168, fp.binstr(B), "B = 0x41200000 = 10 = 1.01 × 2³"),
+           *word_row("E", 254, f"{e_fin:08b}" + "0" * 24, "e = 133 − 130 + 127 = 130", hidden=True),
+           *word_row("R", 340, fp.binstr(q), "result 0x41200000 = 10", hidden=True),
+           text("res", 320, 428, "", {"x": 180, "y": 432, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
+    steps = [
+        step("Decode: A = 0 10000101 1001… = 1.1001 × 2⁶ = 100; B = 0 10000010 0100… = 1.01 × 2³ = 10.",
+             ("Aa", {"highlight": [1, 10]}), ("Ba", {"highlight": [1, 10]})),
+        step("Exponent field of the quotient: e = e_x − e_y + bias = 133 − 130 + 127 = 130. The two fields' biases cancel in the subtraction, so one bias is added back.",
+             ("Ea", {"hidden": False, "highlight": list(range(1, 9))}), ("Eb", {"hidden": False}), ("Eh", {"hidden": False}), ("El", {"hidden": False})),
+        step("Significands: 1.1001 ÷ 1.01 = 1.01, already in [1, 2), so no shift is needed. Fraction 0100…, sign 0.",
+             ("res", {"text": "1.01 × 2³ = 10"})),
+        step("Assemble 0 | 10000010 | 0100 0… = 0x41200000. Check: 100 ÷ 10 = 10. ✓",
+             ("Ra", {"hidden": False, "fill": "success"}), ("Rb", {"hidden": False}), ("Rh", {"hidden": False}), ("Rl", {"hidden": False}),
+             ("res", {"text": "0x41200000 = 10 exactly"})),
+    ]
+    return spec("Division: e_x − e_y + bias, at most one left shift", (640, 470), (360, 470),
+                "The words of 100.0 (0x42C80000) and 10.0 (0x41200000), the exponent row and the result of their quotient.",
+                els, steps)
+
+
+@scene
+def overflow_threshold():
+    xmax = fp.largest()
+    mid = (2 - F(1, 2 ** 24)) * 2 ** 127
+    sm_den = fp.smallest_denormal()
+    assert xmax == (2 - F(1, 2 ** 23)) * 2 ** 127 and sm_den == F(1, 2 ** 149)
+    assert fp.round_to(2.0 ** 128) == "inf" and fp.round_to(F(1, 2 ** 150)) == 0
+    assert fp.round_to(F(3, 2 ** 150)) == 2 * sm_den and fp.round_to(F(5, 2 ** 151)) == sm_den
+    # Zoomed axis: the three interesting values all sit within 2⁻²³ of 2¹²⁸, so a
+    # linear 0…2¹²⁸ axis would put their ticks on top of each other. Draw a broken
+    # axis that jumps straight to just below 2¹²⁸ and spread the ticks evenly.
+    X0, X1, Y = 60, 600, 120
+    NX0, NX1 = 24, 336
+    Y = 120
+    # wide tick x positions: x_max, midpoint, 2¹²⁸; narrow likewise
+    tx = {"txm": 330, "tmid": 455, "t128": 575}
+    ntx = {"txm": 165, "tmid": 250, "t128": 322}
+    els = [*heads("Single precision: what overflows to +∞, what underflows to 0", "Overflow and underflow edges", 640, NW=360),
+           line("axis", [[X0 - 8, Y], [X1, Y]], {"points": [[NX0 - 6, Y], [NX1, Y]]}, tone="muted"),
+           line("brk1", [[X0 + 6, Y - 7], [X0 + 16, Y + 7]], {"points": [[NX0 + 4, Y - 6], [NX0 + 13, Y + 6]]}, tone="muted"),
+           line("brk2", [[X0 + 14, Y - 7], [X0 + 24, Y + 7]], {"points": [[NX0 + 11, Y - 6], [NX0 + 20, Y + 6]]}, tone="muted"),
+           text("brklab", 120, Y + 26, "axis broken: 0 … 2¹²⁷ skipped", "wide", anchor="middle", size=16, tone="muted"),
+           text("brklabn", 110, Y + 24, "axis broken", "narrow", anchor="middle", size=13, tone="muted")]
+    for tid, lab, tone in (("txm", "x_max", "info"), ("tmid", "(2−2⁻²⁴)·2¹²⁷", "warning"), ("t128", "2¹²⁸ → +∞", "danger")):
+        els.append(line(tid, [[tx[tid], Y - 14], [tx[tid], Y + 14]], {"points": [[ntx[tid], Y - 12], [ntx[tid], Y + 12]]}, tone=tone))
+        els.append(text("l" + tid, tx[tid], Y + 36, lab, {"x": ntx[tid], "y": Y + 34, "size": 13}, anchor="middle", size=16, tone=tone))
+    els += [box("ovf", tx["tmid"], Y - 52, X1 - tx["tmid"], 40,
+                None,
+                {"x": ntx["tmid"], "w": NX1 - ntx["tmid"], "y": Y - 48, "h": 36},
+                fill="danger", tone="danger", dashed=True, hidden=True),
+            text("unf", 320, 210, "", {"x": 180, "y": 214, "size": 13}, anchor="middle", size=16, tone="warning"),
+            text("res", 320, 248, "", {"x": 180, "y": 252, "size": 14}, anchor="middle", size=16, tone="success", weight="bold")]
+    steps = [
+        step("The largest finite single-precision value is x_max = (2 − 2⁻²³)·2¹²⁷ ≈ 3.4028235 × 10³⁸, stored with exponent field 254. The next representable step would be 2¹²⁸.",
+             ("ltxm", {"tone": "subject"})),
+        step("An exact result at or above the midpoint (2 − 2⁻²⁴)·2¹²⁷ rounds past x_max. The midpoint is a tie and x_max has an odd last bit, so the tie rounds up: the result is +∞ (0x7F800000), not x_max.",
+             ("ovf", {"hidden": False}), ("ltmid", {"tone": "danger"})),
+        step("So 2¹²⁷ × 2 overflows to +∞ even though 2¹²⁷ itself is fine. In round-toward-zero mode the same result would saturate to x_max instead.",
+             ("res", {"text": "2¹²⁸ → +∞   (round to nearest)"})),
+        step("At the bottom: the smallest denormal is 2⁻¹⁴⁹. An exact result of 2⁻¹⁵⁰ is a tie between 0 and 2⁻¹⁴⁹ and rounds to the even 0; 3·2⁻¹⁵⁰ is a tie between 2⁻¹⁴⁹ and 2⁻¹⁴⁸ and rounds to the even 2⁻¹⁴⁸ (0x00000002); 5·2⁻¹⁵¹ is below that half and rounds to 2⁻¹⁴⁹ (0x00000001).",
+             ("unf", {"text": "underflow: 2⁻¹⁵⁰ → 0;  5·2⁻¹⁵¹ → 2⁻¹⁴⁹;  3·2⁻¹⁵⁰ → 2⁻¹⁴⁸"})),
+    ]
+    return spec("Overflow to infinity, underflow to zero", (640, 285), (360, 285),
+                "A number line at the top of the single-precision range: x_max, the rounding threshold that overflows to +∞, and a note on the underflow edge at 2⁻¹⁵⁰.",
+                els, steps)
+
+
+@scene
+def pow2_hex_add():
+    w = 0x3F800000
+    assert fp.decode(w) == 1.0
+    w16 = w + 4 * 0x00800000
+    assert w16 == 0x41800000 and fp.decode(w16) == 16.0
+
+    def word_row(id, y, b, lab, hidden=False, **kw):
+        hx = "0x" + "".join(f"{int(b[i:i+4], 2):X}" for i in range(0, 32, 4))
+        return [bits(id + "a", 44, y, b[:16], 36, only="wide", hidden=hidden, **kw),
+                bits(id + "b", 44, y + 40, b[16:], 36, only="wide", hidden=hidden),
+                text(id + "h", 180, y + 22, hx, {"x": 180, "y": y + 22, "size": 15}, only="narrow", anchor="middle", size=17, mono=True, hidden=hidden, tone="subject"),
+                text(id + "l", 44, y - 10, lab, {"x": 20, "y": y - 10, "size": 14}, size=16, mono=True, hidden=hidden, tone="info" if hidden else "muted")]
+
+    els = [*heads("Multiplying a float by 2ᵏ: add k to the exponent field", "×2ᵏ on the hex word", 640, NW=360),
+           text("fields", 44, 54, "s | exponent (8 bits) | fraction (23 bits)", {"x": 20, "y": 54, "size": 14}, size=16, mono=True, tone="muted"),
+           *word_row("w", 82, fp.binstr(w), "1.0  (e = 127)"),
+           *word_row("k", 168, fp.binstr(4 * 0x00800000), "+ 4 × 0x00800000", hidden=True),
+           *word_row("r", 254, fp.binstr(w16), "16.0  (e = 131)", hidden=True),
+           text("res", 320, 342, "", {"x": 180, "y": 346, "size": 14}, anchor="middle", size=16, tone="success", weight="bold"),
+           text("lim", 320, 376, "", {"x": 180, "y": 380, "size": 13}, anchor="middle", size=15, tone="warning")]
+    steps = [
+        step("1.0 is 0x3F800000: sign 0, exponent field 127, fraction all zeros. The significand of 2ᵏ is 1.0, so multiplying by 2ᵏ changes only the exponent.",
+             ("wa", {"highlight": list(range(1, 9))})),
+        step("Multiply by 2⁴ = 16: add k = 4 to the exponent field, i.e. add 4 × 0x00800000 = 0x02000000 to the word.",
+             ("ka", {"hidden": False}), ("kb", {"hidden": False}), ("kh", {"hidden": False}), ("kl", {"hidden": False})),
+        step("0x3F800000 + 0x02000000 = 0x41800000: exponent field 131 = 127 + 4, so the value is 1.0 × 2⁴ = 16. ✓",
+             ("ra", {"hidden": False, "fill": "success", "highlight": list(range(1, 9))}), ("rb", {"hidden": False}), ("rh", {"hidden": False}),
+             ("rl", {"hidden": False}), ("res", {"text": "0x41800000 = 16.0"})),
+        step("The trick works only while the exponent field stays in 1…254. ∞ stays ∞; a denormal × 2 shifts the fraction left instead, because there is no hidden 1.",
+             ("lim", {"text": "only while 1 ≤ e ≤ 254; denormals shift the fraction instead"})),
+    ]
+    return spec("Multiplying by a power of two on the hex word", (640, 410), (360, 410),
+                "The 32-bit word of 1.0, the constant 4 × 0x00800000, and their sum 0x41800000 = 16.0.",
+                els, steps)
+
+
 def build_all():
     return {name: fn() for name, fn in SPECS.items()}
 

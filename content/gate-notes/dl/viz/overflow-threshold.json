@@ -1,0 +1,365 @@
+{
+ "version": 1,
+ "title": "Overflow to infinity, underflow to zero",
+ "width": 640,
+ "height": 285,
+ "narrow": {
+  "width": 360,
+  "height": 285
+ },
+ "intro": "A number line at the top of the single-precision range: x_max, the rounding threshold that overflows to +∞, and a note on the underflow edge at 2⁻¹⁵⁰.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Single precision: what overflows to +∞, what underflows to 0",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Overflow and underflow edges",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     52,
+     120
+    ],
+    [
+     600,
+     120
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      18,
+      120
+     ],
+     [
+      336,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "brk1",
+   "type": "line",
+   "points": [
+    [
+     66,
+     113
+    ],
+    [
+     76,
+     127
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      28,
+      114
+     ],
+     [
+      37,
+      126
+     ]
+    ]
+   }
+  },
+  {
+   "id": "brk2",
+   "type": "line",
+   "points": [
+    [
+     74,
+     113
+    ],
+    [
+     84,
+     127
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      35,
+      114
+     ],
+     [
+      44,
+      126
+     ]
+    ]
+   }
+  },
+  {
+   "id": "brklab",
+   "type": "text",
+   "x": 120,
+   "y": 146,
+   "text": "axis broken: 0 … 2¹²⁷ skipped",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "brklabn",
+   "type": "text",
+   "x": 110,
+   "y": 144,
+   "text": "axis broken",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "txm",
+   "type": "line",
+   "points": [
+    [
+     330,
+     106
+    ],
+    [
+     330,
+     134
+    ]
+   ],
+   "tone": "info",
+   "narrow": {
+    "points": [
+     [
+      165,
+      108
+     ],
+     [
+      165,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ltxm",
+   "type": "text",
+   "x": 330,
+   "y": 156,
+   "text": "x_max",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "info",
+   "narrow": {
+    "x": 165,
+    "y": 154,
+    "size": 13
+   }
+  },
+  {
+   "id": "tmid",
+   "type": "line",
+   "points": [
+    [
+     455,
+     106
+    ],
+    [
+     455,
+     134
+    ]
+   ],
+   "tone": "warning",
+   "narrow": {
+    "points": [
+     [
+      250,
+      108
+     ],
+     [
+      250,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ltmid",
+   "type": "text",
+   "x": 455,
+   "y": 156,
+   "text": "(2−2⁻²⁴)·2¹²⁷",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "warning",
+   "narrow": {
+    "x": 250,
+    "y": 154,
+    "size": 13
+   }
+  },
+  {
+   "id": "t128",
+   "type": "line",
+   "points": [
+    [
+     575,
+     106
+    ],
+    [
+     575,
+     134
+    ]
+   ],
+   "tone": "danger",
+   "narrow": {
+    "points": [
+     [
+      322,
+      108
+     ],
+     [
+      322,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lt128",
+   "type": "text",
+   "x": 575,
+   "y": 156,
+   "text": "2¹²⁸ → +∞",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "danger",
+   "narrow": {
+    "x": 322,
+    "y": 154,
+    "size": 13
+   }
+  },
+  {
+   "id": "ovf",
+   "type": "box",
+   "x": 455,
+   "y": 68,
+   "w": 145,
+   "h": 40,
+   "fill": "danger",
+   "tone": "danger",
+   "dashed": true,
+   "hidden": true,
+   "narrow": {
+    "x": 250,
+    "w": 86,
+    "y": 72,
+    "h": 36
+   }
+  },
+  {
+   "id": "unf",
+   "type": "text",
+   "x": 320,
+   "y": 210,
+   "text": "",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "warning",
+   "narrow": {
+    "x": 180,
+    "y": 214,
+    "size": 13
+   }
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 320,
+   "y": 248,
+   "text": "",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "success",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 252,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The largest finite single-precision value is x_max = (2 − 2⁻²³)·2¹²⁷ ≈ 3.4028235 × 10³⁸, stored with exponent field 254. The next representable step would be 2¹²⁸.",
+   "patches": [
+    {
+     "id": "ltxm",
+     "set": {
+      "tone": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An exact result at or above the midpoint (2 − 2⁻²⁴)·2¹²⁷ rounds past x_max. The midpoint is a tie and x_max has an odd last bit, so the tie rounds up: the result is +∞ (0x7F800000), not x_max.",
+   "patches": [
+    {
+     "id": "ovf",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ltmid",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So 2¹²⁷ × 2 overflows to +∞ even though 2¹²⁷ itself is fine. In round-toward-zero mode the same result would saturate to x_max instead.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "text": "2¹²⁸ → +∞   (round to nearest)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At the bottom: the smallest denormal is 2⁻¹⁴⁹. An exact result of 2⁻¹⁵⁰ is a tie between 0 and 2⁻¹⁴⁹ and rounds to the even 0; 3·2⁻¹⁵⁰ is a tie between 2⁻¹⁴⁹ and 2⁻¹⁴⁸ and rounds to the even 2⁻¹⁴⁸ (0x00000002); 5·2⁻¹⁵¹ is below that half and rounds to 2⁻¹⁴⁹ (0x00000001).",
+   "patches": [
+    {
+     "id": "unf",
+     "set": {
+      "text": "underflow: 2⁻¹⁵⁰ → 0;  5·2⁻¹⁵¹ → 2⁻¹⁴⁹;  3·2⁻¹⁵⁰ → 2⁻¹⁴⁸"
+     }
+    }
+   ]
+  }
+ ]
+}
