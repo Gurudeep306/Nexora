@@ -1,0 +1,476 @@
+{
+ "version": 1,
+ "title": "Running SRTF by hand: the five-line method",
+ "width": 640,
+ "height": 210,
+ "narrow": {
+  "width": 340,
+  "height": 240,
+  "below": 560
+ },
+ "intro": "List the event times, write every remaining time at each event, let the least remaining run, preempt only when strictly less, and only at the end compute WT = CT − AT − BT. The highlighted code line is the step being used.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 20,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 14,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 300,
+   "lineH": 30,
+   "lines": [
+    "events = arrivals + completions",
+    "write each remaining time",
+    "least remaining runs next",
+    "preempt only if strictly less",
+    "WT = CT - AT - BT"
+   ],
+   "current": 0,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 26,
+    "w": 316,
+    "lineH": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 340,
+   "y": 60,
+   "w": 280,
+   "h": 38,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 180,
+    "w": 316,
+    "h": 30,
+    "size": 10
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The five-line hand method for SRTF. Watch the highlighted line while the running example executes beside it.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 1: events"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0–1: P1 runs. pick least remaining.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 3: P1 0–1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1–2: P1 runs. keeps CPU: not strictly less.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 2: P1 1–2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2–4: P3 runs. preempt: strictly less.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P3"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 4: P3 2–4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4–5: P3 runs. keeps CPU: not strictly less.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 2: P3 4–5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5–6: P4 runs. pick least remaining.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P4"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 3: P4 5–6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6–7: P4 runs. keeps CPU: not strictly less.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 2: P4 6–7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7–11: P1 runs. pick least remaining.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "P1"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 3: P1 7–11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11–16: P5 runs. pick least remaining.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "P1"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 3: P5 11–16"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16–24: P2 runs. pick least remaining.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "P3"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "P1"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P2"
+       }
+      ],
+      "cursor": 24
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "line 3: P2 16–24"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All done at 24. Line 5: waiting = CT − AT − BT gives P1 5, P2 15, P3 0, P4 1, P5 5, average 5.2.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 4,
+      "marks": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "avg WT 5.2",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

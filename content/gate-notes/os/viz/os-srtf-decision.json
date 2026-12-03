@@ -1,0 +1,787 @@
+{
+ "version": 1,
+ "title": "The SRTF decision rule, event by event",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 210,
+  "below": 560
+ },
+ "intro": "At every arrival or completion, compare the newcomer's burst b with the running process's remaining time r. Only b < r preempts; on a tie the running process keeps the CPU. We walk the running example through this chart.",
+ "elements": [
+  {
+   "id": "ev",
+   "type": "node",
+   "cx": 90,
+   "cy": 70,
+   "r": 30,
+   "label": "event",
+   "tone": "muted",
+   "narrow": {
+    "cx": 60,
+    "cy": 50,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "cmp",
+   "type": "box",
+   "x": 280,
+   "y": 45,
+   "w": 130,
+   "h": 50,
+   "label": "b < r ?",
+   "tone": "muted",
+   "size": 15,
+   "narrow": {
+    "x": 180,
+    "y": 30,
+    "w": 110,
+    "h": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "yes",
+   "type": "box",
+   "x": 280,
+   "y": 160,
+   "w": 170,
+   "h": 44,
+   "label": "preempt: N runs",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 180,
+    "y": 120,
+    "w": 140,
+    "h": 38,
+    "size": 11
+   }
+  },
+  {
+   "id": "no",
+   "type": "box",
+   "x": 60,
+   "y": 160,
+   "w": 170,
+   "h": 44,
+   "label": "R keeps the CPU",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 20,
+    "y": 120,
+    "w": 140,
+    "h": 38,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "ev",
+   "to": "cmp",
+   "tone": "muted"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "cmp",
+   "to": "yes",
+   "curve": 0.25,
+   "label": "yes",
+   "tone": "muted"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "cmp",
+   "to": "no",
+   "curve": -0.25,
+   "label": "no",
+   "tone": "muted"
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 30,
+   "text": "start",
+   "anchor": "end",
+   "size": 14,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 16,
+    "anchor": "start",
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "tone": "info",
+   "narrow": {
+    "x": 12,
+    "y": 190,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: only P1 present. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=0: start P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "only P1 present"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: P2 8 ≥ 5: no preempt. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=1: keep P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 8 ≥ 5: no preempt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: PREEMPT — P3 3 < P1 4. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=2: PREEMPT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P3 3 < P1 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: P4 2 ≥ 1: no preempt. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=4: keep P3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P4 2 ≥ 1: no preempt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P3 done; least of {P1 4, P2 8}. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=5: pick P4",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P3 done; least of {P1 4, P2 8}"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P5 5 ≥ 1: no preempt. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=6: keep P4",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P5 5 ≥ 1: no preempt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: P4 done; least of {P2 8, P5 5}. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=7: pick P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P4 done; least of {P2 8, P5 5}"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: P1 done; least of {P2 8}. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=11: pick P5",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 done; least of {P2 8}"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: P5 done; P2 last standing. The path through the chart is highlighted.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=16: pick P2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P5 done; P2 last standing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every decision in the example followed this one rule: preempt only when the newcomer is strictly shorter than the remaining time. Ties and longer arrivals never preempt.",
+   "patches": [
+    {
+     "id": "ev",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cmp",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "yes",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "rule learned",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,13 +2,13 @@
  "version": 1,
  "title": "Predicting the next burst: exponential averaging",
  "width": 640,
- "height": 330,
+ "height": 334,
  "narrow": {
   "width": 340,
-  "height": 330,
+  "height": 347,
   "below": 560
  },
- "intro": "A burst's length is unknown until it has run, so the scheduler predicts it: τ(n+1) = α·t(n) + (1 − α)·τ(n), here with α = 0.5 and a first guess τ(0) = 8. Blue rings are the bursts that really happened; the orange line is the prediction.",
+ "intro": "A burst's length is unknown until it has run, so the scheduler predicts it: τ(n+1) = α·t(n) + (1 − α)·τ(n), here with α = 0.5 and a first guess τ(0) = 8. Info rings are the bursts that really happened; the accent line is the prediction.",
  "elements": [
   {
    "id": "ax",
@@ -16,15 +16,15 @@
    "points": [
     [
      46,
-     30
+     70
     ],
     [
      46,
-     200
+     220
     ],
     [
      620,
-     200
+     220
     ]
    ],
    "tone": "muted",
@@ -32,15 +32,15 @@
     "points": [
      [
       38,
-      30
+      40
      ],
      [
       38,
-      200
+      168
      ],
      [
       328,
-      200
+      168
      ]
     ]
    }
@@ -49,136 +49,147 @@
    "id": "y0",
    "type": "text",
    "x": 40,
-   "y": 204.0,
+   "y": 224.0,
    "text": "0",
    "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 32
+    "x": 32,
+    "y": 172.0
    }
   },
   {
    "id": "y4",
    "type": "text",
    "x": 40,
-   "y": 150.7,
+   "y": 177.3,
    "text": "4",
    "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 32
+    "x": 32,
+    "y": 132.7
    }
   },
   {
    "id": "y8",
    "type": "text",
    "x": 40,
-   "y": 97.3,
+   "y": 130.7,
    "text": "8",
    "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 32
+    "x": 32,
+    "y": 93.3
    }
   },
   {
    "id": "y12",
    "type": "text",
    "x": 40,
-   "y": 44.0,
+   "y": 84.0,
    "text": "12",
    "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 32
+    "x": 32,
+    "y": 54.0
    }
   },
   {
    "id": "x0",
    "type": "text",
    "x": 64.0,
-   "y": 216,
+   "y": 236,
    "text": "0",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 56.0
+    "x": 56.0,
+    "y": 184
    }
   },
   {
    "id": "x1",
    "type": "text",
    "x": 153.7,
-   "y": 216,
+   "y": 236,
    "text": "1",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 98.3
+    "x": 98.3,
+    "y": 184
    }
   },
   {
    "id": "x2",
    "type": "text",
    "x": 243.3,
-   "y": 216,
+   "y": 236,
    "text": "2",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 140.7
+    "x": 140.7,
+    "y": 184
    }
   },
   {
    "id": "x3",
    "type": "text",
    "x": 333.0,
-   "y": 216,
+   "y": 236,
    "text": "3",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 183.0
+    "x": 183.0,
+    "y": 184
    }
   },
   {
    "id": "x4",
    "type": "text",
    "x": 422.7,
-   "y": 216,
+   "y": 236,
    "text": "4",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 225.3
+    "x": 225.3,
+    "y": 184
    }
   },
   {
    "id": "x5",
    "type": "text",
    "x": 512.3,
-   "y": 216,
+   "y": 236,
    "text": "5",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 267.7
+    "x": 267.7,
+    "y": 184
    }
   },
   {
    "id": "x6",
    "type": "text",
    "x": 602.0,
-   "y": 216,
+   "y": 236,
    "text": "6",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 310.0
+    "x": 310.0,
+    "y": 184
    }
   },
   {
@@ -187,11 +198,11 @@
    "points": [
     [
      64.0,
-     93.3
+     126.7
     ],
     [
      153.7,
-     120.0
+     150.0
     ]
    ],
    "tone": "accent",
@@ -200,11 +211,11 @@
     "points": [
      [
       56.0,
-      93.3
+      89.3
      ],
      [
       98.3,
-      120.0
+      109.0
      ]
     ]
    }
@@ -215,11 +226,11 @@
    "points": [
     [
      153.7,
-     120.0
+     150.0
     ],
     [
      243.3,
-     120.0
+     150.0
     ]
    ],
    "tone": "accent",
@@ -228,11 +239,11 @@
     "points": [
      [
       98.3,
-      120.0
+      109.0
      ],
      [
       140.7,
-      120.0
+      109.0
      ]
     ]
    }
@@ -243,11 +254,11 @@
    "points": [
     [
      243.3,
-     120.0
+     150.0
     ],
     [
      333.0,
-     93.3
+     126.7
     ]
    ],
    "tone": "accent",
@@ -256,11 +267,11 @@
     "points": [
      [
       140.7,
-      120.0
+      109.0
      ],
      [
       183.0,
-      93.3
+      89.3
      ]
     ]
    }
@@ -271,11 +282,11 @@
    "points": [
     [
      333.0,
-     93.3
+     126.7
     ],
     [
      422.7,
-     80.0
+     115.0
     ]
    ],
    "tone": "accent",
@@ -284,11 +295,11 @@
     "points": [
      [
       183.0,
-      93.3
+      89.3
      ],
      [
       225.3,
-      80.0
+      79.5
      ]
     ]
    }
@@ -299,11 +310,11 @@
    "points": [
     [
      422.7,
-     80.0
+     115.0
     ],
     [
      512.3,
-     120.0
+     150.0
     ]
    ],
    "tone": "accent",
@@ -312,11 +323,11 @@
     "points": [
      [
       225.3,
-      80.0
+      79.5
      ],
      [
       267.7,
-      120.0
+      109.0
      ]
     ]
    }
@@ -327,11 +338,11 @@
    "points": [
     [
      512.3,
-     120.0
+     150.0
     ],
     [
      602.0,
-     126.7
+     155.8
     ]
    ],
    "tone": "accent",
@@ -340,11 +351,11 @@
     "points": [
      [
       267.7,
-      120.0
+      109.0
      ],
      [
       310.0,
-      126.7
+      113.9
      ]
     ]
    }
@@ -353,169 +364,182 @@
    "id": "p0",
    "type": "circle",
    "cx": 64.0,
-   "cy": 93.3,
+   "cy": 126.7,
    "r": 5,
    "tone": "accent",
    "fill": "accent",
    "hidden": false,
    "narrow": {
-    "cx": 56.0
+    "cx": 56.0,
+    "cy": 89.3
    }
   },
   {
    "id": "p1",
    "type": "circle",
    "cx": 153.7,
-   "cy": 120.0,
+   "cy": 150.0,
    "r": 5,
    "tone": "accent",
    "fill": "accent",
    "hidden": true,
    "narrow": {
-    "cx": 98.3
+    "cx": 98.3,
+    "cy": 109.0
    }
   },
   {
    "id": "p2",
    "type": "circle",
    "cx": 243.3,
-   "cy": 120.0,
+   "cy": 150.0,
    "r": 5,
    "tone": "accent",
    "fill": "accent",
    "hidden": true,
    "narrow": {
-    "cx": 140.7
+    "cx": 140.7,
+    "cy": 109.0
    }
   },
   {
    "id": "p3",
    "type": "circle",
    "cx": 333.0,
-   "cy": 93.3,
-   "r": 5,
-   "tone": "accent",
-   "fill": "accent",
-   "hidden": true,
-   "narrow": {
-    "cx": 183.0
-   }
-  },
-  {
-   "id": "p4",
-   "type": "circle",
-   "cx": 422.7,
-   "cy": 80.0,
-   "r": 5,
-   "tone": "accent",
-   "fill": "accent",
-   "hidden": true,
-   "narrow": {
-    "cx": 225.3
-   }
-  },
-  {
-   "id": "p5",
-   "type": "circle",
-   "cx": 512.3,
-   "cy": 120.0,
-   "r": 5,
-   "tone": "accent",
-   "fill": "accent",
-   "hidden": true,
-   "narrow": {
-    "cx": 267.7
-   }
-  },
-  {
-   "id": "p6",
-   "type": "circle",
-   "cx": 602.0,
    "cy": 126.7,
    "r": 5,
    "tone": "accent",
    "fill": "accent",
    "hidden": true,
    "narrow": {
-    "cx": 310.0
+    "cx": 183.0,
+    "cy": 89.3
+   }
+  },
+  {
+   "id": "p4",
+   "type": "circle",
+   "cx": 422.7,
+   "cy": 115.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 225.3,
+    "cy": 79.5
+   }
+  },
+  {
+   "id": "p5",
+   "type": "circle",
+   "cx": 512.3,
+   "cy": 150.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 267.7,
+    "cy": 109.0
+   }
+  },
+  {
+   "id": "p6",
+   "type": "circle",
+   "cx": 602.0,
+   "cy": 155.8,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 310.0,
+    "cy": 113.9
    }
   },
   {
    "id": "a0",
    "type": "circle",
    "cx": 64.0,
-   "cy": 146.7,
+   "cy": 173.3,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 56.0
+    "cx": 56.0,
+    "cy": 128.7
    }
   },
   {
    "id": "a1",
    "type": "circle",
    "cx": 153.7,
-   "cy": 120.0,
+   "cy": 150.0,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 98.3
+    "cx": 98.3,
+    "cy": 109.0
    }
   },
   {
    "id": "a2",
    "type": "circle",
    "cx": 243.3,
-   "cy": 66.7,
+   "cy": 103.3,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 140.7
+    "cx": 140.7,
+    "cy": 69.7
    }
   },
   {
    "id": "a3",
    "type": "circle",
    "cx": 333.0,
-   "cy": 66.7,
+   "cy": 103.3,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 183.0
+    "cx": 183.0,
+    "cy": 69.7
    }
   },
   {
    "id": "a4",
    "type": "circle",
    "cx": 422.7,
-   "cy": 160.0,
+   "cy": 185.0,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 225.3
+    "cx": 225.3,
+    "cy": 138.5
    }
   },
   {
    "id": "a5",
    "type": "circle",
    "cx": 512.3,
-   "cy": 133.3,
+   "cy": 161.7,
    "r": 5,
    "tone": "info",
    "fill": "none",
    "hidden": true,
    "narrow": {
-    "cx": 267.7
+    "cx": 267.7,
+    "cy": 118.8
    }
   },
   {
@@ -523,21 +547,43 @@
    "type": "text",
    "x": 620,
    "y": 18,
-   "text": "orange: predicted τ · blue rings: actual t",
+   "text": "accent: predicted τ · info rings: actual t",
    "anchor": "end",
    "size": 11,
    "tone": "muted",
    "narrow": {
-    "x": 328
+    "x": 328,
+    "y": 14
+   }
+  },
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 444,
+   "y": 20,
+   "w": 176,
+   "lineH": 22,
+   "lines": [
+    "τ(n+1) = α·t(n)",
+    "  + (1−α)·τ(n)",
+    "α = 0.5, τ(0) = 8"
+   ],
+   "current": 0,
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 198,
+    "w": 316,
+    "lineH": 20
    }
   },
   {
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 236,
+   "y": 254,
    "cellW": 70,
-   "cellH": 26,
+   "cellH": 22,
    "rows": [
     [
      "n",
@@ -573,12 +619,31 @@
    "header": true,
    "mono": true,
    "narrow": {
-    "x": 6,
-    "cellW": 40
+    "x": 12,
+    "y": 276,
+    "cellW": 40,
+    "cellH": 19
    }
   }
  ],
  "steps": [
+  {
+   "caption": "Start: the first guess is τ(0) = 8, before any burst has run. The formula (code block) is all the scheduler ever uses.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "cd",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
   {
    "caption": "Burst 0 really takes t = 4 (the prediction was 8). New prediction τ(1) = 0.5 × 4 + 0.5 × 8 = 6. The prediction moves halfway towards what just happened.",
    "patches": [
@@ -1006,6 +1071,16 @@
      "id": "tb",
      "set": {
       "highlight": []
+     }
+    },
+    {
+     "id": "cd",
+     "set": {
+      "current": 1,
+      "marks": [
+       0,
+       1
+      ]
      }
     }
    ]

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Same five jobs, four policies",
  "width": 640,
- "height": 490,
+ "height": 436,
  "narrow": {
   "width": 340,
-  "height": 490,
+  "height": 436,
   "below": 560
  },
  "intro": "The running example under FCFS, SJF, SRTF and HRRN. Every chart ends at the same time (the work is the same); only the order changes, and with it the waiting.",
@@ -14,7 +14,7 @@
    "id": "lfcfs",
    "type": "text",
    "x": 20,
-   "y": 46,
+   "y": 50,
    "text": "FCFS",
    "anchor": "start",
    "weight": "bold",
@@ -28,16 +28,16 @@
    "id": "gfcfs",
    "type": "gantt",
    "x": 74,
-   "y": 30,
+   "y": 34,
    "w": 546,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 24,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 56,
-    "w": 272,
+    "x": 58,
+    "w": 270,
     "size": 10
    }
   },
@@ -45,7 +45,7 @@
    "id": "lsjf",
    "type": "text",
    "x": 20,
-   "y": 108,
+   "y": 106,
    "text": "SJF",
    "anchor": "start",
    "weight": "bold",
@@ -59,16 +59,16 @@
    "id": "gsjf",
    "type": "gantt",
    "x": 74,
-   "y": 92,
+   "y": 90,
    "w": 546,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 24,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 56,
-    "w": 272,
+    "x": 58,
+    "w": 270,
     "size": 10
    }
   },
@@ -76,7 +76,7 @@
    "id": "lsrtf",
    "type": "text",
    "x": 20,
-   "y": 170,
+   "y": 162,
    "text": "SRTF",
    "anchor": "start",
    "weight": "bold",
@@ -90,16 +90,16 @@
    "id": "gsrtf",
    "type": "gantt",
    "x": 74,
-   "y": 154,
+   "y": 146,
    "w": 546,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 24,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 56,
-    "w": 272,
+    "x": 58,
+    "w": 270,
     "size": 10
    }
   },
@@ -107,7 +107,7 @@
    "id": "lhrrn",
    "type": "text",
    "x": 20,
-   "y": 232,
+   "y": 218,
    "text": "HRRN",
    "anchor": "start",
    "weight": "bold",
@@ -121,16 +121,16 @@
    "id": "ghrrn",
    "type": "gantt",
    "x": 74,
-   "y": 216,
+   "y": 202,
    "w": 546,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 24,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 56,
-    "w": 272,
+    "x": 58,
+    "w": 270,
     "size": 10
    }
   },
@@ -138,9 +138,9 @@
    "id": "ch",
    "type": "chart",
    "x": 80,
-   "y": 290,
+   "y": 266,
    "w": 480,
-   "h": 180,
+   "h": 150,
    "bars": [
     {
      "label": "FCFS",
@@ -169,7 +169,7 @@
  ],
  "steps": [
   {
-   "caption": "FCFS: average waiting 8.6. FCFS serves in arrival order, so long P2 (8) runs early and everyone behind it waits.",
+   "caption": "FCFS on the same jobs: FCFS serves in arrival order, so long P2 (8) runs early and everyone behind it waits.",
    "patches": [
     {
      "id": "gfcfs",
@@ -208,7 +208,12 @@
      "set": {
       "tone": "accent"
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "FCFS: average waiting time 8.6 — the bar on the chart.",
+   "patches": [
     {
      "id": "ch",
      "set": {
@@ -236,7 +241,7 @@
    ]
   },
   {
-   "caption": "SJF: average waiting 5.6. SJF cannot stop P1, but from then on it always picks the shortest waiting burst.",
+   "caption": "SJF on the same jobs: SJF cannot stop P1, but from then on it always picks the shortest waiting burst.",
    "patches": [
     {
      "id": "gsjf",
@@ -277,6 +282,17 @@
      }
     },
     {
+     "id": "lfcfs",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF: average waiting time 5.6 — the bar on the chart.",
+   "patches": [
+    {
      "id": "ch",
      "set": {
       "bars": [
@@ -300,17 +316,11 @@
        }
       ]
      }
-    },
-    {
-     "id": "lfcfs",
-     "set": {
-      "tone": "ink"
-     }
     }
    ]
   },
   {
-   "caption": "SRTF: average waiting 5.2. SRTF also stops P1 at t = 2 for the shorter P3, so short jobs barely wait.",
+   "caption": "SRTF on the same jobs: SRTF also stops P1 at t = 2 for the shorter P3, so short jobs barely wait.",
    "patches": [
     {
      "id": "gsrtf",
@@ -356,6 +366,17 @@
      }
     },
     {
+     "id": "lsjf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: average waiting time 5.2 — the bar on the chart.",
+   "patches": [
+    {
      "id": "ch",
      "set": {
       "bars": [
@@ -380,17 +401,11 @@
        }
       ]
      }
-    },
-    {
-     "id": "lsjf",
-     "set": {
-      "tone": "ink"
-     }
     }
    ]
   },
   {
-   "caption": "HRRN: average waiting 6.4. HRRN lets long P2 go before P5 because P2 has waited longer: a little worse on average, but fairer.",
+   "caption": "HRRN on the same jobs: HRRN lets long P2 go before P5 because P2 has waited longer: a little worse on average, but fairer.",
    "patches": [
     {
      "id": "ghrrn",
@@ -431,6 +446,17 @@
      }
     },
     {
+     "id": "lsrtf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "HRRN: average waiting time 6.4 — the bar on the chart.",
+   "patches": [
+    {
      "id": "ch",
      "set": {
       "bars": [
@@ -455,12 +481,6 @@
         "tone": "warning"
        }
       ]
-     }
-    },
-    {
-     "id": "lsrtf",
-     "set": {
-      "tone": "ink"
      }
     }
    ]

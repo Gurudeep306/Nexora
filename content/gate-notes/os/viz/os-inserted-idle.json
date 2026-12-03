@@ -2,78 +2,117 @@
  "version": 1,
  "title": "Sometimes the best non-preemptive schedule waits on purpose",
  "width": 640,
- "height": 470,
+ "height": 414,
  "narrow": {
   "width": 340,
-  "height": 470,
+  "height": 414,
   "below": 560
  },
  "intro": "J1 (6 units) arrives at 0, J2 (4) at 0.5 and J3 (1) at 1. No preemption is allowed. Is it right to start J1 at once?",
  "elements": [
   {
-   "id": "ga",
-   "type": "gantt",
+   "id": "l0",
+   "type": "text",
    "x": 20,
+   "y": 60,
+   "text": "SJF at once",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 170,
    "y": 40,
-   "w": 600,
-   "h": 34,
+   "w": 450,
+   "h": 30,
    "t0": 0,
    "t1": 12,
    "bars": [],
-   "label": "start at once (SJF)",
+   "size": 11,
+   "narrow": {
+    "x": 108,
+    "w": 220,
+    "size": 9
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 126,
+   "text": "idle first",
+   "anchor": "start",
+   "weight": "bold",
    "size": 12,
    "narrow": {
     "x": 12,
-    "w": 316,
     "size": 10
    }
   },
   {
-   "id": "gb",
+   "id": "g1",
    "type": "gantt",
-   "x": 20,
-   "y": 124,
-   "w": 600,
-   "h": 34,
+   "x": 170,
+   "y": 106,
+   "w": 450,
+   "h": 30,
    "t0": 0,
    "t1": 12,
    "bars": [],
-   "label": "idle 1 unit, then shortest first",
+   "size": 11,
+   "narrow": {
+    "x": 108,
+    "w": 220,
+    "size": 9
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 192,
+   "text": "SRTF",
+   "anchor": "start",
+   "weight": "bold",
    "size": 12,
    "narrow": {
     "x": 12,
-    "w": 316,
     "size": 10
    }
   },
   {
-   "id": "gc",
+   "id": "g2",
    "type": "gantt",
-   "x": 20,
-   "y": 208,
-   "w": 600,
-   "h": 34,
+   "x": 170,
+   "y": 172,
+   "w": 450,
+   "h": 30,
    "t0": 0,
    "t1": 12,
    "bars": [],
-   "label": "SRTF (if preemption were allowed)",
-   "size": 12,
+   "size": 11,
    "narrow": {
-    "x": 12,
-    "w": 316,
-    "size": 10
+    "x": 108,
+    "w": 220,
+    "size": 9
    }
   },
   {
    "id": "ch",
    "type": "chart",
    "x": 100,
-   "y": 280,
+   "y": 244,
    "w": 440,
-   "h": 170,
+   "h": 150,
    "bars": [
     {
-     "label": "at once",
+     "label": "SJF at once",
      "value": 0
     },
     {
@@ -95,18 +134,59 @@
  ],
  "steps": [
   {
-   "caption": "Start J1 at 0: it holds the CPU until 6. J3 then runs 6–7 and J2 7–11. Turnarounds 6, 10.5, 6: average 7.5.",
+   "caption": "Compare the schedules bar by bar; the chart collects the average turnaround of each.",
+   "patches": []
+  },
+  {
+   "caption": "SJF at once: J1 runs 0–6.",
    "patches": [
     {
-     "id": "ga",
+     "id": "g0",
      "set": {
       "bars": [
        {
         "from": 0,
         "to": 6,
-        "label": "J1",
-        "tone": "danger",
-        "fill": "danger"
+        "label": "J1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: J3 runs 6–7.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "J3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: J2 runs 7–11.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
        },
        {
         "from": 6,
@@ -120,23 +200,30 @@
        }
       ]
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: average turnaround 7.5.",
+   "patches": [
     {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "at once",
+        "label": "SJF at once",
         "value": 7.5,
         "tone": "danger"
        },
        {
         "label": "idle first",
-        "value": 0
+        "value": 0,
+        "tone": "success"
        },
        {
         "label": "SRTF",
-        "value": 0
+        "value": 0,
+        "tone": "info"
        }
       ]
      }
@@ -144,10 +231,76 @@
    ]
   },
   {
-   "caption": "Idle: keep the CPU free until J3 arrives at 1, then run J3, J2, J1. Waiting 1 unit on purpose saves J3 and J2 from sitting behind J1. Average turnaround 37/6, about 6.17.",
+   "caption": "idle first: idle runs 0–1 (inserted idle: waiting on purpose).",
    "patches": [
     {
-     "id": "gb",
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: J3 runs 1–2.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: J2 runs 2–6.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "J2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: J1 runs 6–12.",
+   "patches": [
+    {
+     "id": "g1",
      "set": {
       "bars": [
        {
@@ -168,30 +321,7 @@
        {
         "from": 6,
         "to": 12,
-        "label": "J1",
-        "tone": "danger",
-        "fill": "danger"
-       }
-      ]
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "at once",
-        "value": 7.5,
-        "tone": "danger"
-       },
-       {
-        "label": "idle first",
-        "value": 6.17,
-        "tone": "success"
-       },
-       {
-        "label": "SRTF",
-        "value": 0
+        "label": "J1"
        }
       ]
      }
@@ -199,18 +329,141 @@
    ]
   },
   {
-   "caption": "With preemption the CPU need not idle: SRTF starts J1, switches to the shorter jobs as they arrive, and gets about 5.67. Inserted idle time is the non-preemptive way to wait for a short job that is about to arrive.",
+   "caption": "idle first: average turnaround 6.16667.",
    "patches": [
     {
-     "id": "gc",
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SJF at once",
+        "value": 7.5,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 6.1667,
+        "tone": "success"
+       },
+       {
+        "label": "SRTF",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: J1 runs 0–0.5.",
+   "patches": [
+    {
+     "id": "g2",
      "set": {
       "bars": [
        {
         "from": 0,
         "to": 0.5,
-        "label": "J1",
-        "tone": "danger",
-        "fill": "danger"
+        "label": "J1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: J2 runs 0.5–1.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "label": "J1"
+       },
+       {
+        "from": 0.5,
+        "to": 1,
+        "label": "J2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: J3 runs 1–2.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "label": "J1"
+       },
+       {
+        "from": 0.5,
+        "to": 1,
+        "label": "J2"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: J2 runs 2–5.5.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "label": "J1"
+       },
+       {
+        "from": 0.5,
+        "to": 1,
+        "label": "J2"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J3"
+       },
+       {
+        "from": 2,
+        "to": 5.5,
+        "label": "J2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: J1 runs 5.5–11.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "label": "J1"
        },
        {
         "from": 0.5,
@@ -230,36 +483,43 @@
        {
         "from": 5.5,
         "to": 11,
-        "label": "J1",
-        "tone": "danger",
-        "fill": "danger"
+        "label": "J1"
        }
       ]
      }
-    },
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: average turnaround 5.66667.",
+   "patches": [
     {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "at once",
+        "label": "SJF at once",
         "value": 7.5,
         "tone": "danger"
        },
        {
         "label": "idle first",
-        "value": 6.17,
+        "value": 6.1667,
         "tone": "success"
        },
        {
         "label": "SRTF",
-        "value": 5.67,
+        "value": 5.6667,
         "tone": "info"
        }
       ]
      }
     }
    ]
+  },
+  {
+   "caption": "Starting at once gives average turnaround 7.5; waiting 1 unit on purpose gives 6.16667 (about 6.17); SRTF needs no idle time at all and reaches 5.66667.",
+   "patches": []
   }
  ]
 }

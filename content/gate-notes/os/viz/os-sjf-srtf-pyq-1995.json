@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "title": "GATE 1995: the optimal non-preemptive schedule idles on purpose",
+ "width": 640,
+ "height": 348,
+ "narrow": {
+  "width": 340,
+  "height": 348,
+  "below": 560
+ },
+ "intro": "Job 1 arrives at 0 with burst 9, job 2 at 0.6 with 5, job 3 at 1 with 1. No preemption. The optimal schedule waits 1 unit before starting.",
+ "elements": [
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 60,
+   "text": "SJF at once",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 170,
+   "y": 40,
+   "w": 450,
+   "h": 30,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 108,
+    "w": 220,
+    "size": 9
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 126,
+   "text": "idle first",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "size": 10
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 170,
+   "y": 106,
+   "w": 450,
+   "h": 30,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 108,
+    "w": 220,
+    "size": 9
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 100,
+   "y": 178,
+   "w": 440,
+   "h": 150,
+   "bars": [
+    {
+     "label": "SJF at once",
+     "value": 0
+    },
+    {
+     "label": "idle first",
+     "value": 0
+    }
+   ],
+   "max": 12,
+   "label": "average turnaround",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Compare the schedules bar by bar; the chart collects the average turnaround of each.",
+   "patches": []
+  },
+  {
+   "caption": "SJF at once: 1 runs 0–9.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: 3 runs 9–10.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "1"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: 2 runs 10–15.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "1"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "3"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF at once: average turnaround 10.8.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SJF at once",
+        "value": 10.8,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 0,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: idle runs 0–1 (inserted idle: waiting on purpose).",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: 3 runs 1–2.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: 2 runs 2–7.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "3"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: 1 runs 7–16.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "idle"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "3"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "2"
+       },
+       {
+        "from": 7,
+        "to": 16,
+        "label": "1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "idle first: average turnaround 7.8.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SJF at once",
+        "value": 10.8,
+        "tone": "danger"
+       },
+       {
+        "label": "idle first",
+        "value": 7.8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1995: the best non-preemptive schedule idles 1 unit and runs 3, 2, 1, with total turnaround 23.4 (average 7.8), beating SJF's 10.8. Answer: order 3, 2, 1 with 1 unit of idle (option A).",
+   "patches": []
+  }
+ ]
+}

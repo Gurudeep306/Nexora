@@ -230,6 +230,12 @@ body = lesson.split("---", 2)[2]
 assert len(body.split()) >= 6000 and body.count("::::example{") >= 15
 specs = {line.split('spec="')[1].split('"')[0] for line in body.splitlines() if line.startswith(":::viz{")}
 assert specs == set(viz.SCENES), specs ^ set(viz.SCENES)
+assert len(specs) >= 12  # the upgrade bar: at least 12 distinct scenes
 for name, fn in viz.SCENES.items():
-    viz.save_viz(name, fn())
+    spec = fn()
+    assert 8 <= len(spec["steps"]) <= 25, (name, len(spec["steps"]))
+    assert spec.get("intro"), name
+    for st in spec["steps"]:
+        assert len(st["caption"]) <= 400, (name, len(st["caption"]))
+    viz.save_viz(name, spec)
 print("ch2_l02_sjf_srtf: ok")
