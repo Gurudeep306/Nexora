@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "title": "Page-table size shrinks as pages grow (32-bit VA, 4-byte entries)",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "One entry per virtual page. With a 32-bit virtual address space and 4-byte entries, the table size is 2^(32 - log2(page size)) x 4 bytes, per process.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 30,
+   "y": 60,
+   "w": 580,
+   "h": 240,
+   "bars": [
+    {
+     "label": "512",
+     "value": 0
+    },
+    {
+     "label": "1K",
+     "value": 0
+    },
+    {
+     "label": "2K",
+     "value": 0
+    },
+    {
+     "label": "4K",
+     "value": 0
+    },
+    {
+     "label": "8K",
+     "value": 0
+    },
+    {
+     "label": "16K",
+     "value": 0
+    },
+    {
+     "label": "32K",
+     "value": 0
+    },
+    {
+     "label": "64K",
+     "value": 0
+    }
+   ],
+   "max": 32,
+   "unit": " MB",
+   "label": "page-table size per process",
+   "narrow": {
+    "x": 16,
+    "w": 280
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "With 4 KB pages there are 2^(32-12) = 2^20 = 1,048,576 virtual pages, so the table is 2^20 x 4 B = 4 MB per process — for every process, even one that uses a few KB.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512",
+        "value": 0
+       },
+       {
+        "label": "1K",
+        "value": 0
+       },
+       {
+        "label": "2K",
+        "value": 0
+       },
+       {
+        "label": "4K",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "8K",
+        "value": 0
+       },
+       {
+        "label": "16K",
+        "value": 0
+       },
+       {
+        "label": "32K",
+        "value": 0
+       },
+       {
+        "label": "64K",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 KB pages: 4 MB per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Halving the page size doubles the number of pages: 1 KB pages give 2^22 entries = 16 MB, 512 B pages give 32 MB. This memory overhead of the page tables is why a single-level table is impractical for small pages (GATE 2003).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512",
+        "value": 32,
+        "tone": "danger"
+       },
+       {
+        "label": "1K",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "2K",
+        "value": 8,
+        "tone": "danger"
+       },
+       {
+        "label": "4K",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "8K",
+        "value": 2
+       },
+       {
+        "label": "16K",
+        "value": 1
+       },
+       {
+        "label": "32K",
+        "value": 0.5
+       },
+       {
+        "label": "64K",
+        "value": 0.25
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "smaller pages -> more entries -> bigger table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Doubling the page size halves the entries: 8 KB pages give 2 MB, 64 KB pages only 512 KB. Bigger pages save page-table memory but waste more inside the last page (internal fragmentation, later in this lesson). The next lessons' multi-level tables attack this overhead differently.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bigger pages -> smaller table, more internal waste"
+     }
+    }
+   ]
+  }
+ ]
+}

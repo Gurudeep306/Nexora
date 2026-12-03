@@ -1,0 +1,274 @@
+[
+ {
+  "id": "nx-os-05-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A page table is indexed by the virtual page number. Which field must every valid page-table entry store for address translation to work?",
+  "options": [
+   { "l": "A", "t": "The virtual page number" },
+   { "l": "B", "t": "The physical frame number" },
+   { "l": "C", "t": "The size of the page" },
+   { "l": "D", "t": "The PID of the owning process" }
+  ],
+  "answer": "B",
+  "solution": [
+   "The page number is the index into the table, so it does not need to be stored in the entry.",
+   "Translation computes physical address = frame number x page size + offset, so the entry must carry the frame number.",
+   "Valid, protection, dirty and reference bits are control bits stored alongside, but the frame number is the essential content."
+  ],
+  "concept": "PTE essential content: the frame number; the page number is the index.",
+  "common_wrong": [
+   { "answer": "A", "why": "The virtual page number is the index used to find the entry, not a field stored in it." }
+  ],
+  "blocks": ["page-table", "pte-contents"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A system uses 16-bit virtual addresses and a page size of 256 bytes, with one page-table entry per virtual page. The number of entries in one process's page table is ________.",
+  "answer": 256,
+  "solution": [
+   "Page size 256 = 2^8, so the offset is 8 bits and the page number is 16 - 8 = 8 bits.",
+   "Number of entries = 2^8 = 256."
+  ],
+  "concept": "Entries in a page table = 2^(VA bits - log2(page size)).",
+  "common_wrong": [
+   { "answer": 65536, "why": "That is 2^16, the number of bytes, not the number of pages; the offset bits do not index the table." }
+  ],
+  "blocks": ["split-address", "pt-size"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A system has 24-bit virtual addresses, 4 KB pages and 2-byte page-table entries, one entry per virtual page. The size of one process's page table in bytes is ________.",
+  "answer": 8192,
+  "solution": [
+   "Page size 4 KB = 2^12, so entries = 2^(24-12) = 2^12 = 4096.",
+   "Table size = 4096 x 2 B = 8192 B = 8 KB."
+  ],
+  "concept": "Page-table size = number of pages x PTE size.",
+  "common_wrong": [
+   { "answer": 4096, "why": "4096 is the number of entries; each entry is 2 bytes, so the table is 8192 bytes." },
+   { "answer": 32768, "why": "That multiplies by 8 (bytes in a 64-bit word) instead of the given 2-byte entries." }
+  ],
+  "blocks": ["pt-size"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A paging system uses a page size of 1 KB. Pages 0, 1, 2 and 3 are stored in frames 2, 0, 3 and 1 respectively. The physical address corresponding to virtual address 3200 (decimal) is ________.",
+  "answer": 1152,
+  "solution": [
+   "Page size 1 KB = 1024. Virtual address 3200: page = floor(3200/1024) = 3, offset = 3200 - 3072 = 128.",
+   "Page 3 is in frame 1, so physical address = 1 x 1024 + 128 = 1152."
+  ],
+  "concept": "Translation: split the VA, look up the frame, keep the offset.",
+  "common_wrong": [
+   { "answer": 3200, "why": "The offset is copied unchanged but the page number must be replaced by the frame number." },
+   { "answer": 2176, "why": "2176 = 2 x 1024 + 128 uses frame 2, which holds page 0, not page 3." }
+  ],
+  "blocks": ["translate-walk", "split-address"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The hardware sets the dirty bit of a page-table entry when the page is written. What is the bit used for?",
+  "options": [
+   { "l": "A", "t": "To decide whether the page must be written back to disk when its frame is reused" },
+   { "l": "B", "t": "To record the least-recently-used page for LRU replacement" },
+   { "l": "C", "t": "To forbid all reads of the page" },
+   { "l": "D", "t": "To mark the page as the first page of the process" }
+  ],
+  "answer": "A",
+  "solution": [
+   "A clean page (dirty = 0) is identical to its copy on disk, so on eviction it can be discarded without a write.",
+   "A dirty page (dirty = 1) must be written back before its frame is reused, which is why the bit avoids unnecessary disk writes.",
+   "LRU uses the reference bit or counters, not the dirty bit."
+  ],
+  "concept": "Dirty bit: skip write-back of unmodified pages.",
+  "common_wrong": [
+   { "answer": "B", "why": "LRU information comes from the reference (use) bit or age counters; the dirty bit tracks writes only." }
+  ],
+  "blocks": ["pte-contents"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about paging are correct?",
+  "options": [
+   { "l": "A", "t": "Paging eliminates external fragmentation" },
+   { "l": "B", "t": "On average a process wastes half a page of memory due to internal fragmentation" },
+   { "l": "C", "t": "Each process has its own page table" },
+   { "l": "D", "t": "The frames holding a process's pages must be contiguous in physical memory" }
+  ],
+  "answer": ["A", "B", "C"],
+  "solution": [
+   "Any free frame can hold any page, so free memory never breaks into unusable slivers: no external fragmentation (A true).",
+   "Only the last page of a process can be partly empty; over uniformly random process sizes the expected waste is page_size/2 (B true).",
+   "Virtual addresses are per-process, so each process needs its own page table, located via its own PTBR value (C true).",
+   "Frames may be scattered anywhere in physical memory; the page table is exactly what makes that work (D false)."
+  ],
+  "concept": "Paging facts: no external fragmentation, ~half-page internal waste, per-process page tables, non-contiguous frames.",
+  "common_wrong": [
+   { "answer": ["A", "B", "C", "D"], "why": "D is false: contiguity is precisely what paging removes." }
+  ],
+  "blocks": ["internal-frag", "pages-frames", "ptbr"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A system has 32-bit physical addresses, 32-bit page-table entries and 8 KB pages, memory byte addressable. The number of bits in one page-table entry available for protection and other information (i.e. not used by the frame number) is ________.",
+  "answer": 13,
+  "solution": [
+   "Page size 8 KB = 2^13, so the offset is 13 bits and the frame number needs 32 - 13 = 19 bits.",
+   "Spare bits = 32 - 19 = 13."
+  ],
+  "concept": "PTE spare bits = PTE size - frame-number bits.",
+  "common_wrong": [
+   { "answer": 19, "why": "19 is the frame-number width, not the spare bits." },
+   { "answer": 32, "why": "The whole entry is 32 bits; 19 of them carry the frame number." }
+  ],
+  "blocks": ["pte-contents"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process occupies 5000 bytes of memory in a paging system with a page size of 1 KB. The number of bytes wasted by internal fragmentation inside its allocated frames is ________.",
+  "answer": 120,
+  "solution": [
+   "Pages needed = ceil(5000 / 1024) = 5 pages = 5120 bytes of frames.",
+   "Waste = 5120 - 5000 = 120 bytes (the unused tail of the last page)."
+  ],
+  "concept": "Internal fragmentation = allocated frames - process size.",
+  "common_wrong": [
+   { "answer": 512, "why": "512 is the average waste over random sizes (half a page); this process wastes 5120 - 5000 = 120." },
+   { "answer": 24, "why": "24 = 1024 - 1000 confuses 5000 bytes with 5 x 1000." }
+  ],
+  "blocks": ["internal-frag"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A system uses 32-bit virtual addresses, 2 KB pages and one-level page tables with 4-byte entries. What is the main problem with this design?",
+  "options": [
+   { "l": "A", "t": "Too much internal fragmentation per process" },
+   { "l": "B", "t": "Too much external fragmentation" },
+   { "l": "C", "t": "The page table itself takes 8 MB of memory per process" },
+   { "l": "D", "t": "Translation needs too many arithmetic operations" }
+  ],
+  "answer": "C",
+  "solution": [
+   "Entries = 2^(32-11) = 2^21; table size = 2^21 x 4 B = 8 MB per process, mostly for pages the process never uses — a memory overhead, not fragmentation.",
+   "Internal fragmentation depends on the process size, not on the table depth (A false); paging has no external fragmentation (B false); translation is one table lookup plus an add (D false)."
+  ],
+  "concept": "One-level tables cost one entry per virtual page: memory overhead, the reason for multi-level tables.",
+  "common_wrong": [
+   { "answer": "A", "why": "Internal fragmentation is at most one page per process and averages half a page; the table overhead is 8 MB." }
+  ],
+  "blocks": ["pt-size", "internal-frag"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a system with paging, which of the following are done by the MMU hardware on each memory access?",
+  "options": [
+   { "l": "A", "t": "Translating the virtual address to a physical address using the page table" },
+   { "l": "B", "t": "Creating and filling the page table of a newly created process" },
+   { "l": "C", "t": "Raising a trap when the page-table entry is invalid" },
+   { "l": "D", "t": "Raising a trap when the access violates the entry's permission bits" }
+  ],
+  "answer": ["A", "C", "D"],
+  "solution": [
+   "The MMU walks the page table (PTBR + page number x entry size), checks the valid bit and the permission bits, and forms the physical address (A).",
+   "An invalid entry or a forbidden access raises a trap to the OS (C and D).",
+   "Allocating and filling page tables is operating-system software work, done at process creation and on faults, not per-access hardware work (B false)."
+  ],
+  "concept": "MMU = translate + trap on invalid/protection; the OS owns the tables.",
+  "common_wrong": [
+   { "answer": ["A", "B", "C", "D"], "why": "B is OS work: the kernel builds the page table at exec/fork time and on page faults." }
+  ],
+  "blocks": ["mmu", "page-fault-trap", "protection-trap"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a paging system the page table is kept in main memory and there is no TLB. Each main-memory access takes 100 ns. The effective time for one memory access by a process (in ns) is ________.",
+  "answer": 200,
+  "solution": [
+   "Every access first reads the PTE from the page table in memory (100 ns), then reads or writes the data (100 ns).",
+   "Effective access time = 2 x 100 = 200 ns."
+  ],
+  "concept": "EMAT with the page table in memory = 2 memory accesses (the TLB removes one).",
+  "common_wrong": [
+   { "answer": 100, "why": "100 ns is one access; the page-table read is an extra access unless a TLB hit avoids it." }
+  ],
+  "blocks": ["emat", "page-table"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two processes run the same editor program and share its code pages in physical memory. For this sharing to be safe, the shared pages must be marked in both page tables as",
+  "options": [
+   { "l": "A", "t": "read-only (or execute-only)" },
+   { "l": "B", "t": "read-write, so both can patch the code" },
+   { "l": "C", "t": "invalid, so neither can run it" },
+   { "l": "D", "t": "dirty, so they are written back on every exit" }
+  ],
+  "answer": "A",
+  "solution": [
+   "One physical copy is mapped into both address spaces; if either process could write it, the other would see the modification.",
+   "Marking the shared code read-only/execute-only keeps the single copy consistent; writable pages are shared via copy-on-write instead."
+  ],
+  "concept": "Shared (reentrant) code: one frame, many page tables, read-only protection.",
+  "common_wrong": [
+   { "answer": "B", "why": "Read-write sharing of one frame would let one process corrupt the code the other is running." }
+  ],
+  "blocks": ["shared-pages"],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-05-03-q13",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "During a context switch from process P1 to process P2, which register must the kernel update so that the MMU translates addresses with P2's page table?",
+  "options": [
+   { "l": "A", "t": "The program counter" },
+   { "l": "B", "t": "The page-table base register (PTBR)" },
+   { "l": "C", "t": "The stack pointer" },
+   { "l": "D", "t": "The condition-code register" }
+  ],
+  "answer": "B",
+  "solution": [
+   "The MMU forms the PTE address as PTBR + page number x entry size, so the PTBR must hold the base of the running process's page table.",
+   "The context switch loads P2's saved PTBR (with P2's PC and SP), so from then on the same virtual addresses resolve through P2's table."
+  ],
+  "concept": "PTBR selects the current page table; a context switch reloads it.",
+  "common_wrong": [
+   { "answer": "A", "why": "The PC says where P2 executes, but address translation reads the PTBR." }
+  ],
+  "blocks": ["ptbr", "mmu"],
+  "source": "nexora"
+ }
+]

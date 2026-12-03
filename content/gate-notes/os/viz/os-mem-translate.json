@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "title": "Address translation: page table walk",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "Virtual address 5900 arrives at the MMU. The page table (base in PTBR = 16384) maps page 5 to frame 1; the offset 780 is copied unchanged, giving physical address 1804.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 48.0,
+   "y": 56,
+   "bits": "0001011100001100",
+   "cell": 34,
+   "below": [
+    "page",
+    "page",
+    "page",
+    "page",
+    "page",
+    "page",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off"
+   ],
+   "narrow": {
+    "x": 34.0,
+    "cell": 17
+   }
+  },
+  {
+   "id": "vaL",
+   "type": "text",
+   "x": 48.0,
+   "y": 40,
+   "text": "VA 5900",
+   "size": 13,
+   "narrow": {
+    "x": 34.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "ptbr",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 150,
+   "h": 44,
+   "label": "PTBR = 16384",
+   "mono": true,
+   "tone": "info",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 120,
+    "w": 120,
+    "size": 11
+   }
+  },
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 170.0,
+   "y": 120,
+   "cellW": 75,
+   "cellH": 24,
+   "rows": [
+    [
+     "page",
+     "frame",
+     "V",
+     "perm"
+    ],
+    [
+     "0",
+     "5",
+     "1",
+     "r-x"
+    ],
+    [
+     "1",
+     "2",
+     "1",
+     "rw-"
+    ],
+    [
+     "2",
+     "7",
+     "1",
+     "r-x"
+    ],
+    [
+     "3",
+     "0",
+     "1",
+     "rw-"
+    ],
+    [
+     "4",
+     "3",
+     "1",
+     "rw-"
+    ],
+    [
+     "5",
+     "1",
+     "1",
+     "rw-"
+    ],
+    [
+     "6",
+     "6",
+     "1",
+     "rw-"
+    ],
+    [
+     "7",
+     "4",
+     "1",
+     "rw-"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 46.0,
+    "y": 180,
+    "cellW": 62,
+    "cellH": 21
+   }
+  },
+  {
+   "id": "ar1",
+   "type": "arrow",
+   "from": "va",
+   "to": "tbl",
+   "label": "page no",
+   "tone": "accent"
+  },
+  {
+   "id": "pa",
+   "type": "bits",
+   "x": 48.0,
+   "y": 330,
+   "bits": "0000011100001100",
+   "cell": 34,
+   "below": [
+    "frame",
+    "frame",
+    "frame",
+    "frame",
+    "frame",
+    "frame",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off",
+    "off"
+   ],
+   "narrow": {
+    "x": 34.0,
+    "y": 430,
+    "cell": 17
+   }
+  },
+  {
+   "id": "paL",
+   "type": "text",
+   "x": 48.0,
+   "y": 314,
+   "text": "PA 1804",
+   "size": 13,
+   "narrow": {
+    "x": 34.0,
+    "y": 414,
+    "size": 11
+   }
+  },
+  {
+   "id": "ar2",
+   "type": "arrow",
+   "from": "tbl",
+   "to": "pa",
+   "label": "frame no",
+   "tone": "success"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 500,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The MMU receives virtual address 5900 (0001011100001100). Page size 2^10: the low 10 bits are the offset, the high 6 bits are the page number 5.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "PTE address = PTBR + page x entry size = 16384 + 5 x 8 = 16424. The MMU reads that entry from memory: one extra memory access per translation.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PTE at 16384 + 5*8 = 16424"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entry 5 is valid and says: page 5 lives in frame 1.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Physical address = frame x page size + offset = 1 x 1024 + 780 = 1804. The offset bits are copied unchanged; the page bits are replaced by the frame bits.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PA = 1*1024 + 780 = 1804  (binary 0000011100001100)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done in hardware: VA 5900 -> PA 1804, using one memory read for the PTE plus one for the data. The TLB (next lesson) caches these translations to skip the extra read.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

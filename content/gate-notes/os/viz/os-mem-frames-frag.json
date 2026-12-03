@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "title": "Paging: frames scattered, internal fragmentation in the last page",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "Physical memory as 8 frames of 4 KB. A 10240 byte process needs 3 pages; the allocator hands out frames 2, 5, 7 — they need not be adjacent.",
+ "elements": [
+  {
+   "id": "mem",
+   "type": "grid",
+   "x": 192.0,
+   "y": 90,
+   "rows": 2,
+   "cols": 4,
+   "cell": 64,
+   "values": [
+    [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6",
+     "7"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 38.0,
+    "cell": 66
+   }
+  },
+  {
+   "id": "memL",
+   "type": "text",
+   "x": 192.0,
+   "y": 66,
+   "text": "physical memory (frames)",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "x": 38.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 40,
+   "y": 280,
+   "w": 149.33333333333334,
+   "h": 40,
+   "label": "page 0",
+   "tone": "subject",
+   "fill": "subject",
+   "size": 12,
+   "narrow": {
+    "y": 330,
+    "w": 69.33333333333333
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 195.33333333333334,
+   "y": 280,
+   "w": 149.33333333333334,
+   "h": 40,
+   "label": "page 1",
+   "tone": "subject",
+   "fill": "subject",
+   "size": 12,
+   "narrow": {
+    "x": 115.33333333333333,
+    "y": 330,
+    "w": 69.33333333333333
+   }
+  },
+  {
+   "id": "p2u",
+   "type": "box",
+   "x": 350.6666666666667,
+   "y": 280,
+   "w": 74.66666666666667,
+   "h": 40,
+   "label": "page 2",
+   "tone": "subject",
+   "fill": "subject",
+   "size": 12,
+   "narrow": {
+    "x": 190.66666666666666,
+    "y": 330,
+    "w": 34.666666666666664
+   }
+  },
+  {
+   "id": "p2w",
+   "type": "box",
+   "x": 425.33333333333337,
+   "y": 280,
+   "w": 74.66666666666667,
+   "h": 40,
+   "label": "waste",
+   "tone": "warning",
+   "fill": "warning",
+   "dashed": true,
+   "size": 11,
+   "narrow": {
+    "x": 225.33333333333331,
+    "y": 330,
+    "w": 34.666666666666664
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 380,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 440,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The process needs ceil(10240 / 4096) = 3 pages. The allocator gives the first free frames: 2, 5, 7. Paging needs no contiguous block — that is why it has no external fragmentation.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pages 0 and 1 are full 4 KB pages. Page 2 holds the last 2048 bytes of the process; the remaining 2048 bytes of the frame stay unused.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "last page: 2048 B used, 2048 B wasted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That unused space is internal fragmentation: it is inside an allocated frame, so no other process can use it. On average a process wastes half a page (here 2.0 KB). Free frames stay whole — there is no external fragmentation in paging.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "internal waste = 2048 B; average over random sizes = page/2 = 2 KB"
+     }
+    }
+   ]
+  }
+ ]
+}
