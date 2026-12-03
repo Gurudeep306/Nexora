@@ -1,0 +1,1674 @@
+{
+ "version": 1,
+ "title": "Readers-writers, first solution (reader priority)",
+ "width": 640,
+ "height": 558,
+ "narrow": {
+  "width": 340,
+  "height": 256,
+  "below": 560
+ },
+ "intro": "mutex = 1 guards readcount rc; wrt = 1 is the writers' lock. A reader: P(mutex); rc++; if rc == 1 then P(wrt); V(mutex); read; P(mutex); rc--; if rc == 0 then V(wrt); V(mutex). A writer: P(wrt); write; V(wrt).",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 36,
+   "w": 140,
+   "h": 38,
+   "label": "mutex = 1",
+   "tone": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 96,
+   "cell": 35,
+   "cap": 4,
+   "items": [],
+   "label": "mutex queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 168,
+   "y": 36,
+   "w": 140,
+   "h": 38,
+   "label": "wrt = 1",
+   "tone": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 168,
+   "y": 96,
+   "cell": 35,
+   "cap": 4,
+   "items": [],
+   "label": "wrt queue",
+   "mono": true,
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "P(mutex)",
+    "rc++",
+    "if rc==1: P(wrt)",
+    "V(mutex)",
+    "READ",
+    "P(mutex)",
+    "rc--",
+    "if rc==0: V(wrt)",
+    "V(mutex)",
+    "P(mutex)",
+    "rc++",
+    "if rc==1: P(wrt)",
+    "V(mutex)",
+    "READ",
+    "P(mutex)",
+    "rc--",
+    "if rc==0: V(wrt)",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 324.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "P(wrt)",
+    "WRITE",
+    "V(wrt)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 458,
+   "text": "",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 480,
+   "text": "",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 178,
+    "size": 12
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 502,
+   "w": 112,
+   "h": 32,
+   "label": "rc = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 200
+   }
+  },
+  {
+   "id": "var1",
+   "type": "box",
+   "x": 142,
+   "y": 502,
+   "w": 112,
+   "h": 32,
+   "label": "W = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 134,
+    "y": 200
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes: P(mutex) ok. Now mutex=0, wrt=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 1",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(mutex) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: rc = 1. Now mutex=0, wrt=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: rc = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: if rc==1 -> jump. Now mutex=0, wrt=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: if rc==1 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(wrt) ok. Now mutex=0, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(wrt) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(mutex). Now mutex=1, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(mutex)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(mutex) ok. Now mutex=0, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(mutex) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: rc = 2. Now mutex=0, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: rc = 2"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: if rc==1 -> no jump. Now mutex=0, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: if rc==1 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: jump 5. Now mutex=0, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: jump 5"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: V(mutex). Now mutex=1, wrt=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: V(mutex)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes: P(wrt) -> blocks. Now mutex=1, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3: P(wrt) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: enter CS. Now mutex=1, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: enter CS"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: leave CS. Now mutex=1, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: leave CS"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(mutex) ok. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(mutex) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: rc = 1. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: rc = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 10
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: if rc==0 -> no jump. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: if rc==0 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 11
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: jump 13. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: jump 13"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 13
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(mutex). Now mutex=1, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(mutex)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 14
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(mutex) ok. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(mutex) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 15
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: enter CS. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: enter CS"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 15
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: leave CS. Now mutex=0, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: leave CS"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 15
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(mutex) -> blocks. Now mutex=-1, wrt=-1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "wrt = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "rc = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "W = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(mutex) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 15
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verified over all interleavings: a writer never overlaps a reader (wrt is held by the first reader until the last one leaves). But nothing stops a new reader arriving while others read — so a writer can wait forever: reader priority starves writers.",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

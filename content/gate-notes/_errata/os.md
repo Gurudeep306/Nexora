@@ -123,3 +123,15 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   Note for readers: some books phrase join as a countdown latch ("block until 0"); under
   that reading the same program would let every joiner continue, which does not match the
   official key — GATE's convention is the terminate-if-nonzero reading used here.
+
+## Chapter 3 (synchronisation)
+
+- **cse-2018-cs-40** (stored key C, kept): the question prints "empty, full and
+  mutex … respective initial values of 0, N and 1" while its descriptions of
+  empty/full are swapped ("empty denotes the number of available slots … for the
+  consumer to read from"). Read literally, the names+values (empty = 0, full = N)
+  are consistent and only option C (P: full, Q: empty, R: empty, S: full) works;
+  re-derived by exhaustive interleaving in
+  `content/gate-notes/_checks/os/ch3_l04_classic-problems-and-monitors.py`.
+  Covered in lesson `classic-problems-and-monitors` (scene
+  `os-classic-problems-and-monitors-pyq18`).

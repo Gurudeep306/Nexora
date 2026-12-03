@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "title": "Dining philosophers: the deadlock",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Five philosophers sit in a ring; fork f_i is between P_i and P_{i+1}. Each needs two forks to eat. Naive rule: everyone picks the LEFT fork first.",
+ "elements": [
+  {
+   "id": "p0",
+   "type": "node",
+   "cx": 320,
+   "cy": 30,
+   "r": 22,
+   "label": "P0",
+   "tone": "subject",
+   "size": 13,
+   "narrow": {
+    "cx": 170,
+    "cy": 50
+   }
+  },
+  {
+   "id": "p1",
+   "type": "node",
+   "cx": 434.1268,
+   "cy": 112.918,
+   "r": 22,
+   "label": "P1",
+   "tone": "subject",
+   "size": 13,
+   "narrow": {
+    "cx": 274.6162,
+    "cy": 126.0081
+   }
+  },
+  {
+   "id": "p2",
+   "type": "node",
+   "cx": 390.5342,
+   "cy": 247.082,
+   "r": 22,
+   "label": "P2",
+   "tone": "subject",
+   "size": 13,
+   "narrow": {
+    "cx": 234.6564,
+    "cy": 248.9919
+   }
+  },
+  {
+   "id": "p3",
+   "type": "node",
+   "cx": 249.4658,
+   "cy": 247.082,
+   "r": 22,
+   "label": "P3",
+   "tone": "subject",
+   "size": 13,
+   "narrow": {
+    "cx": 105.3436,
+    "cy": 248.9919
+   }
+  },
+  {
+   "id": "p4",
+   "type": "node",
+   "cx": 205.8732,
+   "cy": 112.918,
+   "r": 22,
+   "label": "P4",
+   "tone": "subject",
+   "size": 13,
+   "narrow": {
+    "cx": 65.3838,
+    "cy": 126.0081
+   }
+  },
+  {
+   "id": "f0",
+   "type": "box",
+   "x": 351.8472,
+   "y": 74.8967,
+   "w": 28,
+   "h": 24,
+   "label": "f0",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 195.9694,
+    "y": 92.9868
+   }
+  },
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 380.1824,
+   "y": 162.1033,
+   "w": 28,
+   "h": 24,
+   "label": "f1",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 220.6718,
+    "y": 169.0132
+   }
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 306,
+   "y": 216,
+   "w": 28,
+   "h": 24,
+   "label": "f2",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 156
+   }
+  },
+  {
+   "id": "f3",
+   "type": "box",
+   "x": 231.8176,
+   "y": 162.1033,
+   "w": 28,
+   "h": 24,
+   "label": "f3",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 91.3282,
+    "y": 169.0132
+   }
+  },
+  {
+   "id": "f4",
+   "type": "box",
+   "x": 260.1528,
+   "y": 74.8967,
+   "w": 28,
+   "h": 24,
+   "label": "f4",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 116.0306,
+    "y": 92.9868
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 320,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P0 picks up f0 (its first fork).",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 picks up f1 (its first fork).",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 picks up f2 (its first fork).",
+   "patches": [
+    {
+     "id": "f2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 picks up f3 (its first fork).",
+   "patches": [
+    {
+     "id": "f3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 picks up f4 (its first fork).",
+   "patches": [
+    {
+     "id": "f4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P0 now tries to pick up f1 — but it is held by P1. P0 blocks.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 now tries to pick up f2 — but it is held by P2. P1 blocks.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 now tries to pick up f3 — but it is held by P3. P2 blocks.",
+   "patches": [
+    {
+     "id": "p2",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 now tries to pick up f4 — but it is held by P4. P3 blocks.",
+   "patches": [
+    {
+     "id": "p3",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 now tries to pick up f0 — but it is held by P0. P4 blocks.",
+   "patches": [
+    {
+     "id": "p4",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All five forks are held and every philosopher waits for a fork held by its neighbour: a circular wait. No one can ever eat — deadlock. (Verified by exhaustive exploration: options A and B both reach this state.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "DEADLOCK: circular wait on the fork ring"
+     }
+    }
+   ]
+  }
+ ]
+}

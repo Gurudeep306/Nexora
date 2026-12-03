@@ -1,0 +1,253 @@
+{
+ "version": 1,
+ "title": "IT 2004: K, L, M, N in the producer-consumer code",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 290,
+  "below": 560
+ },
+ "intro": "full = 0, empty = n, mutex = 1. Fill in K, L (producer) and M, N (consumer). Simulated per option with n = 2.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 120,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "K",
+     "L",
+     "M",
+     "N"
+    ],
+    [
+     "A",
+     "P(full)",
+     "V(empty)",
+     "P(full)",
+     "V(empty)"
+    ],
+    [
+     "B",
+     "P(full)",
+     "V(empty)",
+     "P(empty)",
+     "V(full)"
+    ],
+    [
+     "C",
+     "P(empty)",
+     "V(full)",
+     "P(empty)",
+     "V(full)"
+    ],
+    [
+     "D",
+     "P(empty)",
+     "V(full)",
+     "P(full)",
+     "V(empty)"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 63
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "full = 0, empty = n, mutex = 1. P1 (producer) runs K, then P(mutex), adds, V(mutex), then L. P2 (consumer) runs M, P(mutex), removes, V(mutex), N.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "K and L wrap the producer's buffer access; M and N wrap the consumer's. The mutex in the middle only protects the buffer itself, not the slot counts.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "roles of K..N"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The producer must wait for a FREE slot before adding: K = P(empty). Options A and B have K = P(full) with full = 0, so the producer deadlocks immediately.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A, B deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After adding, the producer must signal that a slot is FILLED: L = V(full). The consumer mirrors: M = P(full), N = V(empty).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C breaks consumer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only option D has K = P(empty), L = V(full), M = P(full), N = V(empty). Simulated with n = 2 over all interleavings: every run completes with the buffer invariant 0 ≤ items ≤ 2.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D works"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trick: the producer P's the semaphore that starts at n and V's the one that starts at 0; the consumer mirrors it. K and M are always P's, L and N always V's — only the pairing differs between options.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P-pairing trick"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity check on D with n = 2: producer passes P(empty) twice (empty 2→0), the third P would block; consumer's P(full) passes only after a V(full). The counts can never go negative — verified in the simulation.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sanity check"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer D. Memory hook: the producer consumes 'empty' and produces 'full' — P(empty)/V(full) for the producer, P(full)/V(empty) for the consumer, with mutex around the buffer access itself.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D"
+     }
+    }
+   ]
+  }
+ ]
+}
