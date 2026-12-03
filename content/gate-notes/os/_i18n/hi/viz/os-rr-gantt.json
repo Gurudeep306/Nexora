@@ -1,0 +1,27 @@
+{
+  "title": "Round robin: queue हर quantum में एक बार घूमती है",
+  "intro": "Lesson 1 के वही चार processes: P1, 0 पर (burst 5), P2, 1 पर (3), P3, 2 पर (8), P4, 4 पर (2)। Quantum q = 2 वाला Round robin: queue के front से process लें, उसे अधिकतम 2 तक चलाएँ, और यदि वह पूरा न हो तो उसे queue के पीछे भेज दें।",
+  "captions": [
+    "t = 0: dispatcher, queue के front से P1 लेता है और timer को 2 पर set करता है। P1 के 5 units शेष हैं। प्रतीक्षा में: कोई नहीं।",
+    "2 पर timer 0 पर पहुँचता है: P1 के 3 units शेष हैं, उसे preempt करके queue के पीछे भेजा जाता है। P3 भी इसी क्षण आता है और पहले queue में जुड़ता है, इसलिए P1 उसके पीछे लगता है। इस slice में P2 पहले आ चुका था। अब queue: P2, P3, P1।",
+    "t = 2: dispatcher, queue के front से P2 लेता है और timer को 2 पर set करता है। P2 के 3 units शेष हैं। प्रतीक्षा में: P3, P1।",
+    "4 पर timer 0 पर पहुँचता है: P2 का 1 unit शेष है, उसे preempt करके queue के पीछे भेजा जाता है। P4 भी इसी क्षण आता है और पहले queue में जुड़ता है, इसलिए P2 उसके पीछे लगता है। अब queue: P3, P1, P4, P2।",
+    "t = 4: dispatcher, queue के front से P3 लेता है और timer को 2 पर set करता है। P3 के 8 units शेष हैं। प्रतीक्षा में: P1, P4, P2।",
+    "6 पर timer 0 पर पहुँचता है: P3 के 6 units शेष हैं, उसे preempt करके queue के पीछे भेजा जाता है। अब queue: P1, P4, P2, P3।",
+    "t = 6: dispatcher, queue के front से P1 लेता है और timer को 2 पर set करता है। P1 के 3 units शेष हैं। प्रतीक्षा में: P4, P2, P3।",
+    "8 पर timer 0 पर पहुँचता है: P1 का 1 unit शेष है, उसे preempt करके queue के पीछे भेजा जाता है। अब queue: P4, P2, P3, P1।",
+    "t = 8: dispatcher, queue के front से P4 लेता है और timer को 2 पर set करता है। P4 के 2 units शेष हैं। प्रतीक्षा में: P2, P3, P1।",
+    "P4, 10 पर quantum समाप्त होते ही पूरा होता है: वह system छोड़ देता है और बचा समय आगे नहीं ले जाया जाता। अब queue: P2, P3, P1।",
+    "t = 10: dispatcher, queue के front से P2 लेता है और timer को 2 पर set करता है। P2 का 1 unit शेष है। प्रतीक्षा में: P3, P1।",
+    "P2 अपने quantum का केवल 1 unit उपयोग करके 11 पर अपना burst पूरा करता है: वह system छोड़ देता है और बचा समय आगे नहीं ले जाया जाता। अब queue: P3, P1।",
+    "t = 11: dispatcher, queue के front से P3 लेता है और timer को 2 पर set करता है। P3 के 6 units शेष हैं। प्रतीक्षा में: P1।",
+    "13 पर timer 0 पर पहुँचता है: P3 के 4 units शेष हैं, उसे preempt करके queue के पीछे भेजा जाता है। अब queue: P1, P3।",
+    "t = 13: dispatcher, queue के front से P1 लेता है और timer को 2 पर set करता है। P1 का 1 unit शेष है। प्रतीक्षा में: P3।",
+    "P1 अपने quantum का केवल 1 unit उपयोग करके 14 पर अपना burst पूरा करता है: वह system छोड़ देता है और बचा समय आगे नहीं ले जाया जाता। अब queue: P3।",
+    "t = 14: dispatcher, queue के front से P3 लेता है और timer को 2 पर set करता है। P3 के 4 units शेष हैं। प्रतीक्षा में: कोई नहीं।",
+    "16 पर timer 0 पर पहुँचता है: P3 के 2 units शेष हैं, उसे preempt करके queue के पीछे भेजा जाता है। अब queue: P3।",
+    "t = 16: dispatcher, queue के front से P3 लेता है और timer को 2 पर set करता है। P3 के 2 units शेष हैं। प्रतीक्षा में: कोई नहीं।",
+    "P3, 18 पर quantum समाप्त होते ही पूरा होता है: वह system छोड़ देता है और बचा समय आगे नहीं ले जाया जाता। अब queue: कोई नहीं।",
+    "सब कुछ 18 पर समाप्त। Turnaround times 14, 10, 16, 6: औसत 11.5। औसत waiting time 7, औसत response time 1.75। इन्हीं jobs पर FCFS ने turnaround time 10 और response time 5.5 दिया था: Round robin बहुत जल्दी उत्तर देता है, लेकिन औसतन processes देर से पूरे होते हैं।"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Quantum बढ़ाने पर औसत turnaround time लगातार नहीं घटता",
+  "intro": "वही उदाहरण (P1 0/5, P2 1/3, P3 2/8, P4 4/2), Round robin में 1 से 8 तक हर quantum के लिए। Chart और तालिका एक-एक quantum करके भराए जाते हैं।",
+  "captions": [
+    "q = 1: पूरा होने का क्रम P2, P4, P1, P3; औसत turnaround time 11, 13 switches।",
+    "q = 2: पूरा होने का क्रम P4, P2, P1, P3; औसत turnaround time 11.5, 8 switches—q = 1 से खराब!",
+    "q = 3: पूरा होने का क्रम P2, P1, P4, P3; औसत turnaround time 10.25, 5 switches—q = 2 से बेहतर।",
+    "q = 4: पूरा होने का क्रम P2, P4, P1, P3; औसत turnaround time 11.25, 5 switches—q = 3 से खराब!",
+    "q = 5: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 9.75, 4 switches—q = 4 से बेहतर।",
+    "q = 6: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 10, 4 switches—q = 5 से खराब!",
+    "q = 7: पूरा होने का क्रम P1, P2, P4, P3; औसत turnaround time 10.25, 4 switches—q = 6 से खराब!",
+    "q = 8: पूरा होने का क्रम P1, P2, P3, P4; औसत turnaround time 10, 3 switches—q = 7 से बेहतर। अब हर burst एक quantum में समा जाता है, इसलिए यह पूरी तरह FCFS chart है।",
+    "Curve ऊपर-नीचे जाता है: q = 2, q = 1 से खराब; q = 4, q = 3 से खराब; q = 6 और q = 7, q = 5 से खराब हैं। यहाँ सबसे अच्छा q = 5 (9.75) है, जिसमें P1 और P2 अपनी पहली slice में ही पूरे हो जाते हैं। इसके विपरीत, switches q बढ़ने पर केवल घटते हैं।"
+  ]
+}

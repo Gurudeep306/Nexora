@@ -1,0 +1,19 @@
+{
+  "title": "किसी process के फिर चलने में कितना समय लगता है?",
+  "intro": "चार CPU-bound processes, हर एक को 6 units चाहिए, सभी 0 पर ready। Quantum q = 3, और processes के बीच हर switch की लागत s = 1 है (नारंगी)। P1 पर नज़र रखें: वह CPU से कितनी देर दूर रहता है?",
+  "captions": [
+    "चारों processes t = 0 पर ready हैं। Dispatcher, queue के front से P1 को लेता है और timer को q = 3 पर set करता है।",
+    "P1, 0–3 तक चलता है (एक quantum) और queue के पीछे चला जाता है।",
+    "Context switch 3–4: CPU process बदलता है, जिसमें s = 1 का शुद्ध overhead लगता है।",
+    "P2, 4–7 तक चलता है (एक quantum) और queue के पीछे चला जाता है।",
+    "Context switch 7–8: CPU process बदलता है, जिसमें s = 1 का शुद्ध overhead लगता है।",
+    "P3, 8–11 तक चलता है (एक quantum) और queue के पीछे चला जाता है।",
+    "Context switch 11–12: CPU process बदलता है, जिसमें s = 1 का शुद्ध overhead लगता है।",
+    "P4, 12–15 तक चलता है (एक quantum) और queue के पीछे चला जाता है।",
+    "Context switch 15–16: CPU process बदलता है, जिसमें s = 1 का शुद्ध overhead लगता है।",
+    "P1 को 16 पर फिर dispatch किया जाता है: उसका turn 3 पर समाप्त हुआ था, उसके बाद उसने ठीक 13 की प्रतीक्षा की—अब पूरा अंतराल दिखाई दे रहा है।",
+    "P1 के अंतराल में क्या-क्या आता है, गिनें: अन्य 3 processes में से हर एक अधिकतम एक quantum चलता है (3·3 = 9), साथ में उनमें से प्रत्येक में जाने और P1 में वापस आने के switches (n·s = 4)। कुल: (n − 1)q + ns = 13। s = 0 होने पर यह textbook bound (n − 1)q बन जाता है।",
+    "P1 के एक turn की शुरुआत से अगले turn की शुरुआत तक cycle n(q + s) = 4·(3 + 1) = 16 है। GATE 1998 turn समाप्त होने के बाद का अंतराल गिनता है, जिससे (n − 1)q + ns ≤ t मिलता है।",
+    "बाकी schedule वही pattern दोहराता है। सब कुछ 31 पर समाप्त होता है: 24 units उपयोगी कार्य और 7 switching, इसलिए उपयोगी utilisation 77.4 % है।"
+  ]
+}
