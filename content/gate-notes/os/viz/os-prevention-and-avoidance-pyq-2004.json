@@ -1,0 +1,260 @@
+{
+ "version": 1,
+ "title": "GATE 2004 Q48 walkthrough",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "The P1/P2 semaphore code with options A-D below; the lock order at L1-L4 decides whether circular wait can form.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "GATE 2004 Q48: correct operators at L1..L4",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 52,
+   "w": 600,
+   "lineH": 22,
+   "lines": [
+    "P1: while true {          P2: while true {",
+    "  L1: ......               L3: ......",
+    "  L2: ......               L4: ......",
+    "  X = X+1;  Y = Y-1;       Y = Y+1;  X = X-1;",
+    "  V(Sx); V(Sy); }          V(Sy); V(Sx); }"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 20,
+   "y": 190,
+   "cellW": 150.0,
+   "cellH": 30,
+   "rows": [
+    [
+     "opt",
+     "L1,L2 (P1)",
+     "L3,L4 (P2)",
+     "deadlock-free?"
+    ],
+    [
+     "A",
+     "P(Sy),P(Sx)",
+     "P(Sx),P(Sy)",
+     "NO (opposite)"
+    ],
+    [
+     "B",
+     "P(Sx),P(Sy)",
+     "P(Sy),P(Sx)",
+     "NO (opposite)"
+    ],
+    [
+     "C",
+     "P(Sx),P(Sx)",
+     "P(Sy),P(Sy)",
+     "NO (self-lock)"
+    ],
+    [
+     "D",
+     "P(Sx),P(Sy)",
+     "P(Sx),P(Sy)",
+     "YES (same)"
+    ]
+   ],
+   "header": true,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "cellW": 79.0,
+    "cellH": 34
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 350,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 390,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two processes update shared X and Y under binary semaphores Sx, Sy (both 1). P1 must protect X with Sx and Y with Sy; P2 likewise. The operators at L1-L4 decide the lock order.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line by line: L1 and L2 are P1's two P operations, L3 and L4 are P2's. Deadlock needs opposite orders: P1 takes Sx then Sy while P2 takes Sy then Sx.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "L1,L2 = P1's locks; L3,L4 = P2's"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Options A and B are exactly opposite orders: if both processes grab their first semaphore, each waits for the other's — circular wait, deadlock.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "A and B: opposite orders -> deadlock",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C locks the same semaphore twice (P(Sx), P(Sx)): a binary semaphore self-deadlocks the process.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "C: P(Sx) twice self-deadlocks",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: both processes take Sx before Sy. Whoever holds Sx can get Sy; the other waits holding nothing the first needs — no cycle. Deadlock-free.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "D: same order Sx<Sy -> no cycle",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is resource ordering in code: a global order on the semaphores (Sx before Sy) respected by every process breaks circular wait.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "ordering rule in code",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verified by exhaustive interleaving search in the lesson's check: only option D has no reachable deadlock state. Answer: D.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "brute force agrees: only D",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final: one global lock order for all processes. Key D.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "answer: D",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

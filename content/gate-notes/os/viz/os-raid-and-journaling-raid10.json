@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "title": "RAID 10: mirrored pairs, striped across pairs",
+ "width": 640,
+ "height": 328,
+ "narrow": {
+  "width": 340,
+  "height": 328,
+  "below": 560
+ },
+ "intro": "Four disks in two mirror pairs. Watch chunks stripe across the pairs and survive one dead disk per pair.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "RAID 10: pairs (D0,D1) and (D2,D3) are mirrors; stripes go across pairs",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "dl0",
+   "type": "text",
+   "x": 57.0,
+   "y": 96,
+   "text": "D0",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 47.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "dl1",
+   "type": "text",
+   "x": 131.0,
+   "y": 96,
+   "text": "D1 = mirror",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 121.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "dl2",
+   "type": "text",
+   "x": 205.0,
+   "y": 96,
+   "text": "D2",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 195.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "dl3",
+   "type": "text",
+   "x": 279.0,
+   "y": 96,
+   "text": "D3 = mirror",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 269.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 110,
+   "rows": 2,
+   "cols": 4,
+   "cell": 74,
+   "values": [
+    [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "2",
+     "3",
+     "3"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 302,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "RAID 10 combines levels: D0 and D1 are a mirror pair, D2 and D3 are another. Chunks are striped across the PAIRS.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "pairs (D0,D1) and (D2,D3) mirror each other"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chunk 0 goes to pair A — written to BOTH D0 and D1. Chunk 1 goes to pair B — written to both D2 and D3.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "chunk 0 -> pair A (D0+D1), chunk 1 -> pair B"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chunk 2 goes back to pair A, chunk 3 to pair B: stripes alternate between the pairs, so every pair holds a copy of its chunks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "chunks 2,3 alternate pairs"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A write of chunk 0 costs 2 writes (D0 and D1) — mirroring's price — but reads of different chunks use different pairs in parallel.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "write chunk 0: 2 writes; reads parallel across pairs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Kill D1: pair A still serves chunk 0 and 2 from D0. Kill D3 as well: pair B still serves 1 and 3 from D2 — one failure per pair is survived.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "D1 dead: pair A serves from D0"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ]
+      ],
+      "values": [
+       [
+        "0",
+        "X",
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "X",
+        "3",
+        "3"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Kill D0 AND D1 (both of pair A): chunks 0 and 2 are gone — the array fails. So RAID 10 tolerates one failure per pair, not any two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "both of pair A dead -> array lost"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "values": [
+       [
+        "X",
+        "X",
+        "1",
+        "1"
+       ],
+       [
+        "X",
+        "X",
+        "3",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Capacity: half the disks are copies, so with 4 disks usable = (n/2)×d.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "usable = (n/2)×d"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: RAID 10 = stripe of mirrors. Fast like RAID 0 (parallel pairs), safe like RAID 1 (one failure per pair), at half capacity.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R10: fast + safe, half capacity",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

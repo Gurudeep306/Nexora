@@ -1,0 +1,834 @@
+{
+ "version": 1,
+ "title": "PYQ 2020: which SSTF statement is FALSE?",
+ "width": 640,
+ "height": 392,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Head at 100, requests P 155, Q 85, R 110, S 30, T 115, SSTF. Evaluate each statement about the service order.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "PYQ 2020: which SSTF statement is FALSE?",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 100",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total head movement = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "cursor": 100,
+   "ticks": [
+    30,
+    85,
+    110,
+    115,
+    155
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n100",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n110",
+   "type": "node",
+   "cx": 349.40000000000003,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 185.60000000000002,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n115",
+   "type": "node",
+   "cx": 364.09999999999997,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 193.39999999999998,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n85",
+   "type": "node",
+   "cx": 275.9,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 146.6,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n30",
+   "type": "node",
+   "cx": 114.2,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 60.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n155",
+   "type": "node",
+   "cx": 481.7,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 255.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "155",
+    "85",
+    "110",
+    "30",
+    "115"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 368,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 356,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Move 1: the arm swings from 100 to 110 — |110 − 100| = 10 cylinders — and services the request at 110 (green). Running total: 10.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 110
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 110"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 10"
+     }
+    },
+    {
+     "id": "n110",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n110",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "155",
+       "85",
+       "30",
+       "115"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "110",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 2: the arm swings from 110 to 115 — |115 − 110| = 5 cylinders — and services the request at 115 (green). Running total: 15.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 115
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 115"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 15"
+     }
+    },
+    {
+     "id": "n115",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n115",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "155",
+       "85",
+       "30"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "110",
+        "10"
+       ],
+       [
+        "2",
+        "110",
+        "115",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 3: the arm swings from 115 to 85 — |85 − 115| = 30 cylinders — and services the request at 85 (green). Running total: 45.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 85
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 85"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 45"
+     }
+    },
+    {
+     "id": "n85",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n85",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "155",
+       "30"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "110",
+        "10"
+       ],
+       [
+        "2",
+        "110",
+        "115",
+        "5"
+       ],
+       [
+        "3",
+        "115",
+        "85",
+        "30"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 4: the arm swings from 85 to 30 — |30 − 85| = 55 cylinders — and services the request at 30 (green). Running total: 100.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 30
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 30"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 100"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "155"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "110",
+        "10"
+       ],
+       [
+        "2",
+        "110",
+        "115",
+        "5"
+       ],
+       [
+        "3",
+        "115",
+        "85",
+        "30"
+       ],
+       [
+        "4",
+        "85",
+        "30",
+        "55"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 5: the arm swings from 30 to 155 — |155 − 30| = 125 cylinders — and services the request at 155 (green). Running total: 225.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 155
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 155"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 225"
+     }
+    },
+    {
+     "id": "n155",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n155",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "110",
+        "10"
+       ],
+       [
+        "2",
+        "110",
+        "115",
+        "5"
+       ],
+       [
+        "3",
+        "115",
+        "85",
+        "30"
+       ],
+       [
+        "4",
+        "85",
+        "30",
+        "55"
+       ],
+       [
+        "5",
+        "30",
+        "155",
+        "125"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement A: T (115) is serviced before P (155)? Order is 110, 115, 85, 30, 155 → TRUE.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "A: T before P — TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement B: Q (85) is serviced after S (30) but before T? Actually 85 is serviced BEFORE 30 → FALSE.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "B: Q after S but before T — FALSE",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement C: between Q (85) and P (155) the head reverses — 85 → 30 → 155, yes, one reversal in between → TRUE.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "C: reversal between Q and P — TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement D: R (110) is serviced before P (155)? 110 first → TRUE. So B is the only FALSE statement — option B.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "D: R before P — TRUE; answer: B",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF order 110 → 115 → 85 → 30 → 155: A, C, D true; B false — Q (85) is serviced BEFORE S (30). Answer: B.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 225 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

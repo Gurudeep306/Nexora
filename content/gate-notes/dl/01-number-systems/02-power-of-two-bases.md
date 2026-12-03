@@ -345,6 +345,49 @@ Fraction groups are padded on the right: $(0.11)_2 = (0.6)_8$. Left-padding halv
 :::
 ::::
 
+::::example{#ex-oct-frac-hex level="medium" title="An octal fraction to hex" depth="standard"}
+Write $(0.74)_8$ in hexadecimal.
+
+:::step{why="Each octal digit becomes exactly three bits."}
+$7 \to 111$, $4 \to 100$: the bits are $.111100$.
+:::
+
+:::step{why="Fraction groups run right from the point in fours; the last group is short, so pad on the right."}
+$.1111\;00 \to .1111\;0000$.
+:::
+
+:::step{why="Read the groups: $1111 = F$, $0000 = 0$."}
+$(0.F0)_{16} = (0.F)_{16}$. Check: $(0.74)_8 = \tfrac78 + \tfrac4{64} = \tfrac{60}{64} = 0.9375$ and $(0.F)_{16} = \tfrac{15}{16} = 0.9375$.
+:::
+
+:::answer
+$(0.74)_8 = (0.F)_{16} = 0.9375$
+:::
+::::
+
+::::example{#ex-oct-frac-hex2 level="gate" title="Octal fraction 0.5 to hex" depth="standard"}
+Write $(0.5)_8$ in hexadecimal.
+
+:::step{why="$5 \to 101$, so the bits are $.101$."}
+Fraction groups are fours from the point; this has three bits.
+:::
+
+:::step{why="Pad on the right to $.1010$."}
+$.1010$.
+:::
+
+:::step{why="$1010 = A$. Check: $(0.5)_8 = 5/8 = 10/16$ and $(0.A)_{16} = 10/16$."}
+$(0.A)_{16} = 0.625$.
+:::
+
+:::answer
+$(0.5)_8 = (0.A)_{16}$
+:::
+::::
+
+:::viz{#frac-pad spec="fraction-group-pad" mode="animate" depth="standard"}
+:::
+
 :::trap{#trap-frac-pad title="Padding a fraction on the left" depth="quick"}
 Integer parts are padded on the **left**, fraction parts on the **right**: always at the end
 *away* from the point. Padding a fraction on the left changes its value.
@@ -459,6 +502,46 @@ $(20F)_{16}$. Inner digits always expand to full groups; only leading zeros at t
 :::
 ::::
 
+::::example{#ex-b4-bits level="easy" title="Binary to base 4" depth="quick"}
+Write $(10110)_2$ in base 4.
+
+:::step{why="Base 4 is grouping with $k = 2$: cut the bits in twos from the right end."}
+$10\;11\;0$.
+:::
+
+:::step{why="The leftover single bit is padded on the left to a full pair."}
+$01\;11\;10$.
+:::
+
+:::step{why="Read each pair: $01 = 1$, $11 = 3$, $10 = 2$."}
+$(112)_4$. Check: $(10110)_2 = 22$ and $(112)_4 = 16 + 4 + 2 = 22$.
+:::
+
+:::answer
+$(10110)_2 = (112)_4$
+:::
+::::
+
+::::example{#ex-a5f3-oct level="gate" title="Sixteen hex bits to octal" depth="standard"}
+Write $(A5F3)_{16}$ in octal.
+
+:::step{why="Expand every hex digit to its full four bits."}
+$A\;5\;F\;3 \to 1010\;0101\;1111\;0011$.
+:::
+
+:::step{why="Regroup the sixteen bits in threes from the right; the leftover bit pads on the left."}
+$1\;010\;010\;111\;110\;011$, padded to $001\;010\;010\;111\;110\;011$.
+:::
+
+:::step{why="Read the groups: 1, 2, 2, 7, 6, 3."}
+$(122763)_8$. Check: $(A5F3)_{16} = 42483$ and $(122763)_8 = 32768 + 8192 + 1024 + 448 + 48 + 3 = 42483$.
+:::
+
+:::answer
+$(A5F3)_{16} = (122763)_8$
+:::
+::::
+
 :::trap{#trap-via-decimal title="Going octal → decimal → hex" depth="standard"}
 It gives the right answer, but it costs two long conversions and invites slips in the
 divisions. Through binary, the same conversion is pure table look-up.
@@ -568,6 +651,41 @@ $4 \to 1$, $4 \to 1$, $5 \to 2$: total $4$. Check: $768 + 320 + 5 = 1093 = 1024 
 4 ones. Reading "3, 20, 5" as digits would give nonsense.
 :::
 ::::
+
+::::example{#ex-hex-sum level="easy" title="A powers-of-16 sum read as hex" depth="quick"}
+What is $2 \cdot 16^2 + 10 \cdot 16 + 3$ as a hex numeral, and in decimal?
+
+:::step{why="$16^2 = 256$ and every coefficient is between 0 and 15, so the coefficients are the hex digits."}
+$(2A3)_{16}$.
+:::
+
+:::step{why="Expand to check."}
+$2 \cdot 256 + 10 \cdot 16 + 3 = 512 + 160 + 3 = 675$.
+:::
+
+:::answer
+$(2A3)_{16} = 675$
+:::
+::::
+
+::::example{#ex-pop-9s level="medium" title="Popcount of (999)₁₆" depth="standard"}
+How many 1s are in the binary form of $9 \cdot 16^3 + 9 \cdot 16^2 + 9 \cdot 16 + 9$?
+
+:::step{why="Every coefficient 9 is a hex digit, so the number is $(9999)_{16}$."}
+$9 = 1001_2$, which has two 1s.
+:::
+
+:::step{why="Each of the four digits contributes two 1s."}
+$2 + 2 + 2 + 2 = 8$.
+:::
+
+:::answer
+8 ones.
+:::
+::::
+
+:::viz{#popcount-viz spec="popcount-hex" mode="animate" depth="standard"}
+:::
 
 :::trap{#trap-printed title="Evaluate exactly what is printed" depth="quick"}
 A "count the 1s" question may look like a hex sum but be written with + where you expect ×.
@@ -695,6 +813,89 @@ $(2015)_8$. Each zero in a borrow chain becomes $b - 1$ (here 7), not 9.
 :::
 ::::
 
+::::example{#ex-hex-add level="medium" title="Hex addition with a carry" depth="standard"}
+Find $(3A)_{16} + (5F)_{16}$.
+
+:::step{why="Units: $A + F = 10 + 15 = 25 = 1 \cdot 16 + 9$. Write 9, carry 1."}
+Units digit 9, carry 1.
+:::
+
+:::step{why="Sixteens: $3 + 5 + 1 = 9$."}
+No further carry.
+:::
+
+:::step{why="Check in decimal."}
+$(3A)_{16} + (5F)_{16} = 58 + 95 = 153 = 9 \cdot 16 + 9 = (99)_{16}$.
+:::
+
+:::answer
+$(99)_{16}$
+:::
+::::
+
+::::example{#ex-hex-dec-oct level="medium" title="A mixed hex number to decimal and octal" depth="standard"}
+Write $(2C.8)_{16}$ in decimal and in octal.
+
+:::step{why="Decimal: expand directly."}
+$2 \cdot 16 + 12 + \tfrac{8}{16} = 44.5$.
+:::
+
+:::step{why="Octal through binary: $2C \to 0010\;1100$, $.8 \to .1000$."}
+Regroup from the point: integer $101\;100 \to (54)_8$; fraction $.100 \to (0.4)_8$.
+:::
+
+:::step{why="Check."}
+$(54.4)_8 = 5 \cdot 8 + 4 + \tfrac48 = 44.5$.
+:::
+
+:::answer
+$(2C.8)_{16} = 44.5 = (54.4)_8$
+:::
+::::
+
+::::example{#ex-borrow-hex level="gate" title="Edge case: borrow across a zero in hex" depth="standard"}
+Find $(100)_{16} - (1)_{16}$.
+
+:::step{why="Units: $0 < 1$, so borrow 1 from the next column — but that column is also 0."}
+The borrow travels left to the 1 in the 256s place: that 1 becomes 0, and the sixteens 0 becomes 16.
+:::
+
+:::step{why="The sixteens column lends 1 to the units, so it keeps $16 - 1 = 15 = F$; the units get $0 + 16 - 1 = 15 = F$."}
+Result $(FF)_{16}$.
+:::
+
+:::step{why="Check in decimal."}
+$(100)_{16} - 1 = 256 - 1 = 255 = 15 \cdot 16 + 15 = (FF)_{16}$.
+:::
+
+:::answer
+$(FF)_{16}$. Zeros in a borrow chain become $b - 1$ (here F, not 9).
+:::
+::::
+
+::::example{#ex-oct-mul2 level="gate" title="Octal multiplication, carry into the last digit" depth="standard"}
+Find $(14)_8 \times (5)_8$.
+
+:::step{why="Units: $4 \times 5 = 20 = 2 \cdot 8 + 4$. Write 4, carry 2."}
+Write 4, carry 2.
+:::
+
+:::step{why="Eights: $1 \times 5 + 2 = 7$, which is less than 8, so no new carry."}
+Result $(74)_8$.
+:::
+
+:::step{why="Check in decimal."}
+$(14)_8 = 12$, $12 \times 5 = 60 = 7 \cdot 8 + 4 = (74)_8$.
+:::
+
+:::answer
+$(74)_8$
+:::
+::::
+
+:::viz{#octal-mul spec="octal-multiply" mode="animate" depth="standard"}
+:::
+
 :::trick{#trick-nibbles title="Learn the nibble table, then most questions take 30 seconds" depth="standard"}
 With the 16-row hex table memorised (bits and 1-count), every conversion among bases 2, 4, 8
 and 16 and every "count the 1s" question is look-up and regrouping. **Why it works:** the
@@ -766,6 +967,159 @@ The IT 2005 question on multiplying octal numbers, $(33.4)_8 \times (23.4)_8$, i
 :::
 
 :::practice{id="nx-dl-01-02-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-02-q60" depth="standard"}
 :::
 
 ## Summary

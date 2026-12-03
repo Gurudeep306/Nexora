@@ -1578,6 +1578,1070 @@
     "source": "nexora"
   },
   {
+    "id": "nx-os-01-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the five-state process model, which transition is caused by a timer interrupt?",
+    "answer": "C",
+    "solution": [
+      "The timer interrupt fires when the quantum ends; the kernel takes the CPU away from the running process, so running -> ready.",
+      "new -> ready is admit, ready -> running is dispatch, waiting -> ready is event done — none is caused by the timer."
+    ],
+    "concept": "The running -> ready edge is the preempt transition; its presence means preemptive scheduling.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Admit is done by the long-term scheduler, not the timer."
+      },
+      {
+        "answer": "B",
+        "why": "Dispatch is the ready -> running move."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "preempt-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "new → ready"
+      },
+      {
+        "l": "B",
+        "t": "ready → running"
+      },
+      {
+        "l": "C",
+        "t": "running → ready"
+      },
+      {
+        "l": "D",
+        "t": "waiting → ready"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are valid transitions in the five-state model?",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "running -> waiting happens when the process requests I/O (valid).",
+      "waiting -> ready happens when the event completes (valid).",
+      "waiting -> running and ready -> waiting are impossible: only the running process acts."
+    ],
+    "concept": "Only six transitions exist; waiting->running and ready->waiting are the classic impossible pair.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A blocked process must wake to ready first, never straight to running."
+      },
+      {
+        "answer": "D",
+        "why": "Only a running process can issue an I/O request or wait."
+      }
+    ],
+    "blocks": [
+      "trick-valid",
+      "trans5-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "running → waiting"
+      },
+      {
+        "l": "B",
+        "t": "waiting → running"
+      },
+      {
+        "l": "C",
+        "t": "waiting → ready"
+      },
+      {
+        "l": "D",
+        "t": "ready → waiting"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process in the waiting (blocked) state can move directly to which state?",
+    "answer": "B",
+    "solution": [
+      "When its event completes, the interrupt handler moves it to ready.",
+      "It cannot go to running directly — the scheduler must dispatch it from ready; it cannot be terminated or re-created while waiting."
+    ],
+    "concept": "waiting -> ready is the only outgoing transition of the waiting state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would skip the ready queue and the scheduler — GATE 2020's statement III, false."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "ex-valid-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "running"
+      },
+      {
+        "l": "B",
+        "t": "ready"
+      },
+      {
+        "l": "C",
+        "t": "terminated"
+      },
+      {
+        "l": "D",
+        "t": "new"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process is admitted at t=0, dispatched at t=0, preempted by the timer at t=4, dispatched again at t=6, blocks on a read at t=8, is woken by the disk interrupt at t=13, dispatched at t=15 and exits at t=19. How many state transitions does it make in total? (Answer in integer)",
+    "answer": 8,
+    "solution": [
+      "List the transitions: new->ready (0), ready->running (0), running->ready (4), ready->running (6), running->waiting (8), waiting->ready (13), ready->running (15), running->terminated (19).",
+      "That is 8 transitions."
+    ],
+    "concept": "Each event in a process's life is exactly one state transition; count the events.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "One event (often the double event at t=0, admit+dispatch) was missed."
+      },
+      {
+        "answer": 6,
+        "why": "Only the six transition *types* were counted, not this process's actual transitions."
+      }
+    ],
+    "blocks": [
+      "life-viz",
+      "ex-life-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process is swapped out (suspended) while it is waiting for its disk I/O. The disk interrupt then fires. To which state does the process move?",
+    "answer": "C",
+    "solution": [
+      "The event completed while the process was on disk, so it moves to the suspended twin of ready: ready suspend.",
+      "It cannot go to ready, because ready means in memory; only after swap-in (activate) can it reach ready, and only the scheduler can then run it."
+    ],
+    "concept": "An event completing while suspended moves the process to the corresponding SUSPENDED state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Ready requires being in memory; the process is still swapped out."
+      },
+      {
+        "answer": "D",
+        "why": "It stays in the waiting family until it is activated — the I/O did complete, so waiting is wrong."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "ex-suspend-1",
+      "suspend-io-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "ready"
+      },
+      {
+        "l": "B",
+        "t": "running"
+      },
+      {
+        "l": "C",
+        "t": "ready suspend"
+      },
+      {
+        "l": "D",
+        "t": "waiting suspend"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which scheduler controls the degree of multiprogramming (the number of processes in memory)?",
+    "answer": "A",
+    "solution": [
+      "The long-term (job) scheduler decides how many jobs from the job queue are admitted into memory.",
+      "The short-term scheduler only picks among those already ready; the medium-term swaps processes out under pressure; the dispatcher just performs the hand-over."
+    ],
+    "concept": "Degree of multiprogramming = number of processes in memory, set by the long-term scheduler.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The short-term scheduler runs every few ms but never admits new jobs."
+      },
+      {
+        "answer": "C",
+        "why": "The medium-term scheduler can lower it by swapping out, but does not set the target."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ex-degree-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "long-term scheduler"
+      },
+      {
+        "l": "B",
+        "t": "short-term scheduler"
+      },
+      {
+        "l": "C",
+        "t": "medium-term scheduler"
+      },
+      {
+        "l": "D",
+        "t": "dispatcher"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During the dispatcher's runtime (dispatch latency), the CPU:",
+    "answer": "B",
+    "solution": [
+      "The dispatcher saves the old state, switches the address space and loads the new PCB — kernel work, no user process runs.",
+      "So dispatch latency is pure overhead; that is why context switches must not happen too often."
+    ],
+    "concept": "Dispatch latency is the overhead of the context switch itself.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The running process is stopped for the whole hand-over."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ex-dispatch-1",
+      "ctx-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "executes the old process's instructions"
+      },
+      {
+        "l": "B",
+        "t": "performs no useful work for any process"
+      },
+      {
+        "l": "C",
+        "t": "runs the new process at full speed"
+      },
+      {
+        "l": "D",
+        "t": "services device interrupts only"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Each context switch costs s = 0.5 ms and the time quantum is q = 20 ms. What percentage of CPU time is spent on context switching, when every quantum is used fully? (Answer to 2 decimal places)",
+    "answer": 2.44,
+    "solution": [
+      "Overhead = s/(q+s) = 0.5/(20+0.5) = 0.5/20.5 = 0.02439... = 2.44%."
+    ],
+    "concept": "Switching overhead fraction is s/(q+s); it shrinks as q grows.",
+    "common_wrong": [
+      {
+        "answer": 2.5,
+        "why": "Used s/q instead of s/(q+s)."
+      },
+      {
+        "answer": 0.5,
+        "why": "Forgot to add s to the denominator."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation",
+      "ex-cost-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q09",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A process P is running on a CPU. Which events ALWAYS trigger a context switch that moves P to a non-running state?",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A blocking read() from disk moves P to waiting — always.",
+      "A page fault on a page that is in swap space is a blocking page fault — P waits for the disk, always.",
+      "A disk interrupt delivering another process's data does not touch P. A timer interrupt may or may not preempt P — the scheduler decides, so it is not 'always'."
+    ],
+    "concept": "Only events that block P itself always move it out of running; interrupts alone do not force it.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "An interrupt invokes the kernel but does not by itself move P out of running."
+      },
+      {
+        "answer": "D",
+        "why": "Preemption on a timer is a scheduler decision, not guaranteed."
+      }
+    ],
+    "blocks": [
+      "ctx-def",
+      "ctx-gate"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "P makes a blocking system call to read a block from disk"
+      },
+      {
+        "l": "B",
+        "t": "P accesses a page that is in swap space, triggering a page fault"
+      },
+      {
+        "l": "C",
+        "t": "the disk raises an interrupt to deliver data requested by another process"
+      },
+      {
+        "l": "D",
+        "t": "the hardware raises a timer interrupt"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a computer system with n CPUs, the maximum number of processes that can be in the Ready state is:",
+    "answer": "D",
+    "solution": [
+      "The ready queue holds every admitted process that is not running — bounded by memory and the process table.",
+      "n bounds how many are RUNNING at once, never how many are READY."
+    ],
+    "concept": "Ready-state count is independent of the number of CPUs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "n is the number running, not the number ready."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "ex-ncpu-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "n"
+      },
+      {
+        "l": "B",
+        "t": "n²"
+      },
+      {
+        "l": "C",
+        "t": "2ⁿ"
+      },
+      {
+        "l": "D",
+        "t": "independent of n"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process performs 3 scanf calls and 5 printf calls, then exits. Every I/O request and every return from I/O causes a context switch. How many times does the process enter the ready queue during its lifetime, not counting the initial entry when it is first run? (Answer in integer)",
+    "answer": 8,
+    "solution": [
+      "I/O operations = 3 + 5 = 8.",
+      "Each return from I/O is one entry into the ready queue; the initial entry is excluded. Answer: 8."
+    ],
+    "concept": "Ready-queue entries (excluding the initial one) = number of I/O operations.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "Counted both the request and the return as ready-queue entries; only the return enters the ready queue."
+      },
+      {
+        "answer": 9,
+        "why": "Included the initial entry, which the question excludes."
+      }
+    ],
+    "blocks": [
+      "ex-readycount-1",
+      "queues-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process state transition diagram has the states new, ready, running, waiting, terminated and NO running → ready arrow. The operating system is:",
+    "answer": "B",
+    "solution": [
+      "Without running -> ready, the scheduler can never take the CPU away from a running process: the OS is non-preemptive.",
+      "It can still be multiprogrammed and multi-user — those need ready and waiting states, not preemption."
+    ],
+    "concept": "Preemptive ⇔ the diagram has the running → ready edge.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Preemptive requires the running→ready edge; here it is absent (IT 2006's point)."
+      }
+    ],
+    "blocks": [
+      "preempt-def",
+      "ex-preempt-1",
+      "preempt-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "preemptive"
+      },
+      {
+        "l": "B",
+        "t": "non-preemptive"
+      },
+      {
+        "l": "C",
+        "t": "uniprogrammed only"
+      },
+      {
+        "l": "D",
+        "t": "batch only"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q13",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "On a context switch from process A to process B, which of the following must be saved into A's PCB?",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The program counter (which instruction is next), all CPU registers, and the process state — the processor-state part of the PCB.",
+      "The TLB is a hardware cache: it is flushed or tagged, never saved and restored."
+    ],
+    "concept": "A context switch saves the processor state (PC, registers, state); caches are invalidated, not saved.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The TLB is a cache — its contents can be discarded and rebuilt (GATE 2000's point)."
+      }
+    ],
+    "blocks": [
+      "pcb-def",
+      "ctx-def",
+      "ex-pcb-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "program counter"
+      },
+      {
+        "l": "B",
+        "t": "CPU registers"
+      },
+      {
+        "l": "C",
+        "t": "process state"
+      },
+      {
+        "l": "D",
+        "t": "TLB entries"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On a single CPU the timeline is: P1 runs 0–3, P2 runs 3–6, P1 runs 6–9, P3 runs 9–12. How many context switches occur, not counting the very first dispatch? (Answer in integer)",
+    "answer": 3,
+    "solution": [
+      "A context switch happens at every boundary where the running process changes: at t=3 (P1→P2), t=6 (P2→P1), t=9 (P1→P3).",
+      "Total: 3."
+    ],
+    "concept": "Context switches = the number of CPU changes in the timeline.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Counted the initial dispatch, which the question excludes."
+      },
+      {
+        "answer": 2,
+        "why": "Missed the P2→P1 switch at t=6."
+      }
+    ],
+    "blocks": [
+      "ex-cscount-1",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process executes `for (i = 0; i < 3; i++) fork();`. The total number of child processes created is",
+    "options": [
+      {
+        "l": "A",
+        "t": "3"
+      },
+      {
+        "l": "B",
+        "t": "7"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "6"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each iteration doubles the number of processes: 1 → 2 → 4 → 8, because children also run the remaining iterations.",
+      "Children = 2^3 − 1 = 7 (the original process is not a child)."
+    ],
+    "concept": "fork in a loop: 2^n processes, 2^n − 1 children.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "8 counts the original process too; the question asks for children."
+      },
+      {
+        "answer": "A",
+        "why": "3 would be right only if the original process alone ran the loop."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "ex-loop-n"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the return value of a successful fork() call are TRUE? (One or more options may be correct.)\n\n(A) The parent receives the child's pid, a positive integer.\n(B) The child receives the parent's pid.\n(C) The child receives 0.\n(D) On failure fork() returns −1 and no child is created.",
+    "options": [
+      {
+        "l": "A",
+        "t": "The parent receives the child's pid, a positive integer"
+      },
+      {
+        "l": "B",
+        "t": "The child receives the parent's pid"
+      },
+      {
+        "l": "C",
+        "t": "The child receives 0"
+      },
+      {
+        "l": "D",
+        "t": "On failure fork() returns −1 and no child is created"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The parent gets the child's pid (so it can wait for or signal the child); the child gets 0 — that is what `if (fork() == 0)` tests.",
+      "On failure (e.g. process table full, EAGAIN) fork() returns −1 and creates nothing."
+    ],
+    "concept": "fork returns pid to parent, 0 to child, −1 on failure.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The child never receives the parent's pid; it receives 0."
+      }
+    ],
+    "blocks": [
+      "fork-returns",
+      "trap-fork-return"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `for (i = 0; i < 10; i++) if (i % 2 == 0) fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      31,
+      31
+    ],
+    "solution": [
+      "fork runs only for even i: i = 0, 2, 4, 6, 8 — five iterations.",
+      "Each such iteration doubles the population (children run the loop too): 2^5 = 32 processes → 2^5 − 1 = 31 children."
+    ],
+    "concept": "Conditional fork in a loop: 2^ceil(n/k) − 1.",
+    "common_wrong": [
+      {
+        "answer": [
+          1023,
+          1023
+        ],
+        "why": "1023 = 2^10 − 1 counts all ten iterations forking; only the five even ones do."
+      }
+    ],
+    "blocks": [
+      "cond-count-def",
+      "ex-cond-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process executes `for (i = 0; i < 4; i++) fork();` and then every process prints one line. How many child processes are created in total? (Answer in integer)",
+    "answer": [
+      15,
+      15
+    ],
+    "solution": [
+      "Four iterations, each doubling: 2^4 = 16 processes.",
+      "Children = 16 − 1 = 15; the printf afterwards runs 16 times."
+    ],
+    "concept": "2^n − 1 children; a statement after the loop runs 2^n times.",
+    "common_wrong": [
+      {
+        "answer": [
+          16,
+          16
+        ],
+        "why": "16 is the total process count including the original; children are 15."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "trick-loop-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Consider: `int a = 0; if (fork() == 0) { a = a + 7; printf(\"%d %p\", a, &a); } else { a = a - 3; printf(\"%d %p\", a, &a); }`. Let u, v be the parent's printed value and address, x, y the child's. Which is TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "u = x + 10 and v = y"
+      },
+      {
+        "l": "B",
+        "t": "u + 10 = x and v ≠ y"
+      },
+      {
+        "l": "C",
+        "t": "u + 10 = x and v = y"
+      },
+      {
+        "l": "D",
+        "t": "u = x + 10 and v ≠ y"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Child: x = 0 + 7 = 7. Parent: u = 0 − 3 = −3. So u + 10 = 7 = x (the difference is 7 − (−3) = 10).",
+      "fork copied the address space layout, so &a has the same VIRTUAL address in both: v = y."
+    ],
+    "concept": "Values diverge by the branch difference; virtual addresses stay equal after fork.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "u = x + 10 would need u = 17; actually u = −3 = x − 10, so u + 10 = x."
+      },
+      {
+        "answer": "B",
+        "why": "v = y: the copied address space keeps virtual addresses identical."
+      }
+    ],
+    "blocks": [
+      "fork-def",
+      "ex-fork-values"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Consider: `int x = 2; while (x > 0) { fork(); printf(\"hello\"); wait(NULL); x--; }`. The total number of times the printf statement is executed is ________. (Answer in integer)",
+    "answer": [
+      6,
+      6
+    ],
+    "solution": [
+      "Iteration 1: 1 process forks → 2 processes, both print: 2. Iteration 2: both (x = 1) fork → 4 processes, all print: 4.",
+      "Total = 2 + 4 = 6. (wait reaps one child per process and does not change the count.)"
+    ],
+    "concept": "Prints per while-iteration double: 2 + 4 + … = 2^(x0+1) − 2 for x0 iterations.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 would count one print per iteration by the original process only; children print too."
+      },
+      {
+        "answer": [
+          4,
+          4
+        ],
+        "why": "4 = 2^2 counts processes at the end, not printed lines."
+      }
+    ],
+    "blocks": [
+      "print-count-def",
+      "ex-while-print"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Consider: `for (i = 0; i < 3; i++) { if (fork() == 0) continue; break; } printf(\"Hello!\");`. The total number of times printf is executed is ________. (Answer in integer)",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Each iteration the surviving process forks; the child (0) continues, the parent (pid) breaks and prints.",
+      "After 3 iterations: 3 parents printed, plus the final child (i = 3, loop ends) prints → 4."
+    ],
+    "concept": "fork==0 continue / break: n iterations → n + 1 printers.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 counts only the parents that broke out; the last child also reaches the printf."
+      }
+    ],
+    "blocks": [
+      "cond-count-def",
+      "ex-cond-2026"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `fork(); fork(); fork(); printf(\"x\\n\");`. How many lines does the program print in total? (Answer in integer)",
+    "answer": [
+      8,
+      8
+    ],
+    "solution": [
+      "Three doublings: 2^3 = 8 processes all reach the printf.",
+      "8 lines."
+    ],
+    "concept": "A statement after k consecutive fork() calls executes 2^k times.",
+    "common_wrong": [
+      {
+        "answer": [
+          3,
+          3
+        ],
+        "why": "3 would be right if only the original process printed."
+      }
+    ],
+    "blocks": [
+      "print-count-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the child after fork(), `execl(\"/bin/ls\", \"ls\", NULL);` is called and the file exists. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "execl never returns; the child's image is replaced by /bin/ls"
+      },
+      {
+        "l": "B",
+        "t": "execl returns 0 and the child continues with the old program"
+      },
+      {
+        "l": "C",
+        "t": "execl returns the new program's pid"
+      },
+      {
+        "l": "D",
+        "t": "execl returns −1 because exec cannot run in a child"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "On success exec replaces the whole image and never returns — execution continues in /bin/ls.",
+      "It returns −1 only on failure (file missing, no permission)."
+    ],
+    "concept": "exec returns only on failure.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "exec does not return 0 on success; it does not return at all."
+      }
+    ],
+    "blocks": [
+      "exec-def",
+      "trap-exec-return"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A process with pid 500 and an open file descriptor calls a successful exec. Which of the following survive the exec? (One or more options may be correct.)\n\n(A) The contents of its address space (variables, heap).\n(B) Its process id.\n(C) Its open file descriptors.\n(D) Its parent process id.",
+    "options": [
+      {
+        "l": "A",
+        "t": "The contents of its address space (variables, heap)"
+      },
+      {
+        "l": "B",
+        "t": "Its process id"
+      },
+      {
+        "l": "C",
+        "t": "Its open file descriptors"
+      },
+      {
+        "l": "D",
+        "t": "Its parent process id"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "exec rebuilds the address space from the new file — old variables and heap are gone (A false).",
+      "The process itself is not replaced: pid (500) and parent pid stay, and open file descriptors survive, so the new program inherits stdin/stdout."
+    ],
+    "concept": "exec keeps pid, ppid and open fds; it discards the memory image.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "Open file descriptors DO survive exec — forgetting them misses option C."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The address space contents do NOT survive; exec rebuilds the image from the new file."
+      }
+    ],
+    "blocks": [
+      "exec-preserves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process with 16 data pages calls fork() with copy-on-write enabled. The child then writes exactly 5 of the pages and nothing else. How many data pages were physically copied because of the fork? (Answer in integer)",
+    "answer": [
+      5,
+      5
+    ],
+    "solution": [
+      "With COW, fork copies only the page table; each data page is copied on the first write to it.",
+      "The child wrote 5 pages → 5 pages copied; the other 11 stay shared."
+    ],
+    "concept": "COW: pages copied = pages written; unwritten pages stay shared.",
+    "common_wrong": [
+      {
+        "answer": [
+          16,
+          16
+        ],
+        "why": "16 is the no-COW cost; with COW only written pages are copied."
+      }
+    ],
+    "blocks": [
+      "cow-def",
+      "ex-cow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process executes `fork(); fork(); fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "2^3 = 8 processes in total; children = 8 − 1 = 7."
+    ],
+    "concept": "n straight fork() calls → 2^n − 1 children.",
+    "common_wrong": [
+      {
+        "answer": [
+          8,
+          8
+        ],
+        "why": "8 includes the original process."
+      }
+    ],
+    "blocks": [
+      "tree-def",
+      "ex-tree-3"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process with no children calls `wait(NULL)`. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It blocks forever"
+      },
+      {
+        "l": "B",
+        "t": "It returns 0 immediately"
+      },
+      {
+        "l": "C",
+        "t": "It returns the pid of a child"
+      },
+      {
+        "l": "D",
+        "t": "It returns −1 immediately and sets errno to ECHILD"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "With no children there is nothing to wait for: wait returns −1 at once with errno = ECHILD (it does not block).",
+      "With children it blocks until one exits and returns that child's pid."
+    ],
+    "concept": "wait with no children → −1 / ECHILD, non-blocking.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "wait only blocks when children exist; with none it fails immediately."
+      }
+    ],
+    "blocks": [
+      "wait-rules"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-05-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process executes `for (i = 0; i < 6; i++) fork();`. The total number of child processes created is ________. (Answer in integer)",
+    "answer": [
+      63,
+      63
+    ],
+    "solution": [
+      "Six doublings: 2^6 = 64 processes; children = 64 − 1 = 63."
+    ],
+    "concept": "2^n − 1 for a loop of n forks.",
+    "common_wrong": [
+      {
+        "answer": [
+          64,
+          64
+        ],
+        "why": "64 is the total process count including the original."
+      }
+    ],
+    "blocks": [
+      "loop-count-def",
+      "ex-loop-big"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-os-01-06-q01",
     "type": "MCQ",
     "marks": 1,
@@ -2182,5 +3246,555 @@
         "t": "Nothing changes, because LWPs never block"
       }
     ]
+  },
+  {
+    "id": "nx-os-01-07-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In which IPC model does the kernel copy every message from the sender's buffer into the channel and then into the receiver's buffer?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Shared memory"
+      },
+      {
+        "l": "B",
+        "t": "Message passing"
+      },
+      {
+        "l": "C",
+        "t": "Signals"
+      },
+      {
+        "l": "D",
+        "t": "Sockets only, never message passing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Shared memory uses plain loads/stores on shared pages — no copy per message.",
+      "Message passing works through send/receive primitives: the kernel copies the message in on send and out on receive, which is also what makes it race-free.",
+      "Signals carry no data at all, and sockets are one concrete message-passing mechanism, not the model itself."
+    ],
+    "concept": "Message passing copies data through the kernel; shared memory does not.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Shared memory is exactly the model with no per-message copy — the processes address the same pages."
+      },
+      {
+        "answer": "C",
+        "why": "Signals are notifications (a number), not a data-copying channel."
+      }
+    ],
+    "blocks": [
+      "models-def",
+      "message-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "After fork(), the child writes 42 into an ordinary global variable. What does the parent read from that variable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "42, because fork shares memory"
+      },
+      {
+        "l": "B",
+        "t": "The parent's original value, because fork copies the address space"
+      },
+      {
+        "l": "C",
+        "t": "0 always"
+      },
+      {
+        "l": "D",
+        "t": "Undefined behaviour"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "fork() gives the child copy-on-write copies of the parent's pages; a write in one process is not visible in the other.",
+      "Only regions explicitly mapped with mmap(MAP_SHARED) are truly shared between processes."
+    ],
+    "concept": "fork copies; MAP_SHARED shares.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "fork() never shares ordinary variables — the child gets copies (copy-on-write)."
+      }
+    ],
+    "blocks": [
+      "shared-def",
+      "trap-fork-share"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A message transfer costs 8 units (kernel copies plus overhead). Shared memory costs 40 units of one-time setup plus 1 unit per access. The smallest number of transfers n for which shared memory becomes cheaper than message passing is ______ (integer).",
+    "answer": [
+      6,
+      6
+    ],
+    "solution": [
+      "Shared is cheaper when 40 + n < 8n, i.e. 40 < 7n, i.e. n > 40/7 ≈ 5.71.",
+      "Check: n = 5 gives 45 vs 40 (message passing cheaper); n = 6 gives 46 vs 48 (shared cheaper).",
+      "So the first integer where shared wins is 6."
+    ],
+    "concept": "Crossover: setup + per-access·n vs per-message·n.",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "At n = 5 shared costs 45 and message passing 40 — message passing is still cheaper; the inequality needs n > 5.71."
+      },
+      {
+        "answer": "8",
+        "why": "That solves 40 = 8n − n incorrectly; the correct comparison is 40 + n < 8n."
+      }
+    ],
+    "blocks": [
+      "models-def",
+      "ex-cost-1",
+      "trick-model"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process installs a handler for SIGTERM with sigaction(). When the signal is delivered, the handler routine executes in which mode?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Kernel mode"
+      },
+      {
+        "l": "B",
+        "t": "User mode"
+      },
+      {
+        "l": "C",
+        "t": "A special signal mode"
+      },
+      {
+        "l": "D",
+        "t": "Supervisor mode"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The kernel delivers the signal and builds a frame on the user stack, but the handler itself is ordinary user code.",
+      "Only two modes exist — user and kernel; 'signal mode' and 'supervisor mode' are not real CPU modes."
+    ],
+    "concept": "Signal handlers run in user mode.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The kernel only delivers the signal; it never runs the handler itself — the handler is user code (GATE IT 2005)."
+      }
+    ],
+    "blocks": [
+      "signal-def",
+      "ex-signal-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which statement best describes a signal in an operating system?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A block of shared memory used for data exchange"
+      },
+      {
+        "l": "B",
+        "t": "A software interrupt — an asynchronous notification carrying a number"
+      },
+      {
+        "l": "C",
+        "t": "A synchronous message queue entry"
+      },
+      {
+        "l": "D",
+        "t": "A hardware timer tick"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A signal is the software counterpart of a hardware interrupt: the kernel delivers a small number to a process asynchronously.",
+      "It carries no data payload, so it is not a message or a memory block; a hardware timer tick is an interrupt source, not a signal."
+    ],
+    "concept": "Signal = software interrupt (GATE 1999 abstraction match).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "A message queue entry carries data and is synchronous by default; a signal carries only its number."
+      }
+    ],
+    "blocks": [
+      "signal-def",
+      "ipc-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following are properties that every communication link in message passing fixes?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Naming: direct (process names) or indirect (mailbox)"
+      },
+      {
+        "l": "B",
+        "t": "Direction: simplex, half-duplex or full-duplex"
+      },
+      {
+        "l": "C",
+        "t": "Synchronisation: blocking or non-blocking operations"
+      },
+      {
+        "l": "D",
+        "t": "Buffer capacity: zero, bounded or unbounded"
+      },
+      {
+        "l": "E",
+        "t": "The page size of the virtual memory system"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The four link properties are naming, direction, synchronisation (blocking) and capacity — every mechanism (pipe, queue, socket) is one combination.",
+      "Page size belongs to virtual memory, not to the link."
+    ],
+    "concept": "Link properties: naming, direction, sync, capacity.",
+    "common_wrong": [
+      {
+        "answer": "E",
+        "why": "Page size is a virtual-memory parameter; it has nothing to do with the communication link."
+      }
+    ],
+    "blocks": [
+      "message-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process writes the 2 bytes \"ab\" with one write() to a pipe, then the 3 bytes \"cde\" with another write(). The reader then calls read(fd, buf, 4) twice. The number of bytes returned by the SECOND read is ______ (integer).",
+    "answer": [
+      1,
+      1
+    ],
+    "solution": [
+      "The pipe stores the byte stream 'abcde' and forgets the write boundaries.",
+      "First read(4) returns 'abcd' (4 bytes), spanning both writes.",
+      "Second read(4) returns min(4, 1) = 1 byte: 'e'."
+    ],
+    "concept": "Pipes are byte streams: reads can span writes and may be short.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "A stream read returns min(requested, available); only 1 byte remained, so the read is short — streams have no message boundaries."
+      },
+      {
+        "answer": "3",
+        "why": "That assumes the second read resumes the second write as a unit; the pipe does not remember write boundaries."
+      }
+    ],
+    "blocks": [
+      "pipe-stream",
+      "ex-stream-1",
+      "pipe-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three processes share one pipe, each writing a single 400-byte record with one write(). PIPE_BUF is 512 bytes. How many distinct byte orders of the three records can appear in the pipe? ______ (integer).",
+    "answer": [
+      6,
+      6
+    ],
+    "solution": [
+      "A write of at most PIPE_BUF bytes is atomic: each 400-byte record stays contiguous and is never interleaved.",
+      "Only the order of the three whole records can vary: 3! = 6."
+    ],
+    "concept": "Writes ≤ PIPE_BUF are atomic; only whole-record order varies.",
+    "common_wrong": [
+      {
+        "answer": "3",
+        "why": "3 is the number of records, not the orders; the records can be permuted 3! = 6 ways."
+      },
+      {
+        "answer": "1",
+        "why": "That would hold only if the pipe were single-writer; with three writers any permutation of the atomic records is possible."
+      }
+    ],
+    "blocks": [
+      "pipe-def",
+      "ex-atomic-1",
+      "trap-pipebuf"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process calls read() on a pipe and gets 0 (EOF). This means:",
+    "options": [
+      {
+        "l": "A",
+        "t": "The pipe buffer was momentarily empty"
+      },
+      {
+        "l": "B",
+        "t": "The write end was closed in the reading process only"
+      },
+      {
+        "l": "C",
+        "t": "Every write end of the pipe is closed and the buffer is empty"
+      },
+      {
+        "l": "D",
+        "t": "The read was non-blocking"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "read returns 0 only when the buffer is empty AND the reference count of the write end is zero in all processes.",
+      "An empty buffer with any open write end makes a blocking read wait, not return 0."
+    ],
+    "concept": "EOF ⇔ all write ends closed and buffer empty.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Closing only your own write end is necessary but not sufficient — the child's copy also keeps the pipe open."
+      }
+    ],
+    "blocks": [
+      "eof-def",
+      "trap-eof"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A POSIX message queue holds two messages: \"x\" posted with priority 3 and \"y\" posted with priority 7 (x posted first). The next mq_receive() returns:",
+    "options": [
+      {
+        "l": "A",
+        "t": "\"x\", because it arrived first"
+      },
+      {
+        "l": "B",
+        "t": "\"y\", because 7 > 3"
+      },
+      {
+        "l": "C",
+        "t": "Whichever the scheduler picks"
+      },
+      {
+        "l": "D",
+        "t": "Both messages concatenated"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "mq_receive removes the oldest message among those with the numerically highest priority — priority beats arrival order.",
+      "Each receive returns exactly one whole message."
+    ],
+    "concept": "mq_receive: highest priority first, FIFO within a priority.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Arrival order only breaks ties within the same priority; here 7 > 3 so \"y\" goes first."
+      }
+    ],
+    "blocks": [
+      "mq-def",
+      "ex-mq-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A bounded mailbox has capacity 2. Operations in order: send A (blocking), send B (blocking), send C (blocking), receive (blocking). How many of these four operations block at the moment they are issued? ______ (integer).",
+    "answer": [
+      1,
+      1
+    ],
+    "solution": [
+      "send A: buffer [A] — ok. send B: [A, B] full — ok. send C: buffer full, so the blocking send sleeps — 1 blocked operation.",
+      "The receive takes A and the kernel moves the pending C into the freed slot; the receive itself does not block (buffer non-empty)."
+    ],
+    "concept": "Blocking send blocks only when the bounded buffer is full.",
+    "common_wrong": [
+      {
+        "answer": "0",
+        "why": "The third send finds the buffer full (2 of 2) and blocks until the receive frees a slot."
+      },
+      {
+        "answer": "2",
+        "why": "The receive does not block: the buffer holds A and B when it is issued."
+      }
+    ],
+    "blocks": [
+      "buffering-def",
+      "ex-buffer-1",
+      "trick-blocking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q12",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about named pipes (FIFOs) are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "mkfifo() creates an entry visible in the file system, so unrelated processes can open it"
+      },
+      {
+        "l": "B",
+        "t": "Opening a FIFO for writing blocks until a reader opens it"
+      },
+      {
+        "l": "C",
+        "t": "Data in a FIFO keeps message boundaries from the writers' write() calls"
+      },
+      {
+        "l": "D",
+        "t": "A FIFO disappears automatically when the last process using it exits"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A FIFO is a file-system entry with a path — no common ancestor (fork) needed, so unrelated processes can use it.",
+      "The open-for-write blocks until a reader opens — the kernel rendezvous.",
+      "A FIFO is a byte stream like an anonymous pipe: write boundaries are NOT preserved.",
+      "A FIFO persists until unlink(), regardless of which processes are running."
+    ],
+    "concept": "FIFO: named, rendezvous on open, byte stream, persists until unlink.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "FIFOs are byte streams — a read can span two writes, exactly like an anonymous pipe."
+      },
+      {
+        "answer": "D",
+        "why": "The file-system entry survives the processes; only unlink() removes it."
+      }
+    ],
+    "blocks": [
+      "fifo-def",
+      "ex-fifo-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a shell pipeline child, dup2(fd[1], STDOUT_FILENO) is called before exec. Its effect is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "fd[1] now refers to the same open pipe write end as stdout (fd 1)"
+      },
+      {
+        "l": "B",
+        "t": "It closes fd[1]"
+      },
+      {
+        "l": "C",
+        "t": "It duplicates the pipe into kernel memory twice"
+      },
+      {
+        "l": "D",
+        "t": "It makes fd 1 read-only"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "dup2(oldfd, newfd) makes newfd a copy of the old descriptor — both numbers refer to the same open file description.",
+      "So writes to stdout (fd 1) go into the pipe; this is how 'cmd1 | cmd2' connects the commands."
+    ],
+    "concept": "dup2 wires a descriptor (stdout) into the pipe.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "dup2 does not close anything by itself; the program closes the original fd[1] separately afterwards."
+      }
+    ],
+    "blocks": [
+      "dup2-analogy",
+      "ex-dup2-1",
+      "pipe-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-07-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Message passing costs 10 units per message. Shared memory costs 50 units of setup plus 2 units per shared access. The smallest number of transfers n for which shared memory is cheaper is ______ (integer).",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "Shared is cheaper when 50 + 2n < 10n, i.e. 50 < 8n, i.e. n > 6.25.",
+      "Check: n = 6 gives 62 vs 60 (message passing cheaper); n = 7 gives 64 vs 70 (shared cheaper).",
+      "First integer: 7."
+    ],
+    "concept": "Crossover with different constants: 50 + 2n < 10n.",
+    "common_wrong": [
+      {
+        "answer": "6",
+        "why": "At n = 6 shared costs 62 and message passing 60 — still more expensive; the inequality needs n > 6.25."
+      },
+      {
+        "answer": "5",
+        "why": "That solves 50 = 10n wrongly; compare 50 + 2n with 10n, not 50 with 10n."
+      }
+    ],
+    "blocks": [
+      "models-def",
+      "ex-cost-2",
+      "trick-model"
+    ],
+    "source": "nexora"
   }
 ]

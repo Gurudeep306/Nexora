@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "title": "Excess-3 9's complement by bit inversion",
+ "width": 560,
+ "height": 315,
+ "intro": "The number 27 in excess-3, 0101 1010. Inverting the bits will be shown to give the excess-3 code of 72, the 9's complement of 27.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 24,
+   "text": "Excess-3: inverting the bits gives the 9's complement",
+   "anchor": "middle",
+   "size": 18,
+   "weight": "bold"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 280,
+   "y": 62,
+   "text": "decimal 27, digit by digit in excess-3",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "muted"
+  },
+  {
+   "id": "a",
+   "type": "bits",
+   "x": 140,
+   "y": 76,
+   "bits": "01011010",
+   "cell": 44,
+   "below": [
+    "8",
+    "4",
+    "2",
+    "1",
+    "8",
+    "4",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 280,
+   "y": 160,
+   "text": "invert every bit",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "b",
+   "type": "bits",
+   "x": 140,
+   "y": 192,
+   "bits": "????????",
+   "cell": 44,
+   "below": [
+    "8",
+    "4",
+    "2",
+    "1",
+    "8",
+    "4",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 280,
+   "y": 282,
+   "text": "",
+   "anchor": "middle",
+   "size": 16,
+   "mono": true
+  },
+  {
+   "id": "mid",
+   "type": "arrow",
+   "from": [
+    110,
+    128
+   ],
+   "to": [
+    110,
+    184
+   ],
+   "tone": "subject",
+   "hidden": true
+  }
+ ],
+ "steps": [
+  {
+   "caption": "27: digit 2 → 2 + 3 = 5 → 0101, digit 7 → 7 + 3 = 10 → 1010. The excess-3 word is 0101 1010.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Invert every bit: 0101 1010 becomes 1010 0101. Because each digit d was stored as d + 3, its complement stores 15 − (d + 3) = 9 − d + 3: exactly the code of 9 − d.",
+   "patches": [
+    {
+     "id": "mid",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "bits": "10100101",
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "tone": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read the inverted word as excess-3: 1010 = 7, 0101 = 2, so the number is 72 — exactly 99 − 27, the 9's complement. Bit inversion alone did decimal subtraction.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "highlight": [],
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "highlight": [],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0101 1010 → invert → 1010 0101 = XS-3 of 72"
+     }
+    }
+   ]
+  }
+ ]
+}

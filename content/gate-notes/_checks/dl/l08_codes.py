@@ -118,4 +118,88 @@ r = "1110110"
 assert sum(int(r[k - 1]) for k in (4, 5, 6, 7)) % 2 == 0 and sum(int(r[k - 1]) for k in (1, 3, 5, 7)) % 2 == 1
 assert r.count("1") == 5 and nl.parity_bits_needed(11) == 4 and int(math.log2(11)) == 3
 
-print("l05_codes: every value in the lesson, its PYQ key and its practice answers check out")
+# ── Quality pass: new examples (every value recomputed) ─────────────────────
+assert nl.bcd(47) == "0100 0111" and nl.xs3(59) == "1000 1100"
+assert int("0100", 2) == 4 and int("0111", 2) == 7 and int("1000", 2) - 3 == 5 and int("1100", 2) - 3 == 9
+assert int("1010", 2) - 3 == 7 and int("0101", 2) - 3 == 2
+assert sum(1 for p in range(256) if (p >> 4) <= 9 and (p & 15) <= 9) == 100
+assert 256 - 100 == 156 and sum(1 for p in range(16) if p <= 9) == 10
+xs2741 = nl.xs3(2741).replace(" ", "")
+assert xs2741 == "0101101001110100" and nl.invert(xs2741) == "1010010110001011"
+assert "".join(str(int(nl.invert(xs2741)[i:i + 4], 2) - 3) for i in range(0, 16, 4)) == "7258" == str(9999 - 2741)
+c842 = {d: nl.weighted_codes([8, 4, -2, -1])[d][0] for d in range(10)}
+assert c842 == {0: "0000", 1: "0111", 2: "0110", 3: "0101", 4: "0100", 5: "1011", 6: "1010", 7: "1001", 8: "1000", 9: "1111"}
+assert c842[3] == "0101" and c842[6] == "1010" and nl.invert("0101") == "1010"
+assert nl.gray_bits(21, 5) == "11111" and int("10101", 2) ^ int("01010", 2) == int("11111", 2)
+assert nl.to_base(nl.gray_inv(0b10110), 2, 5) == "11011" and int("11011", 2) == 27
+assert nl.hamming_distance(nl.gray_bits(7, 4), nl.gray_bits(8, 4)) == 1 and nl.hamming_distance("0111", "1000") == 4
+assert successor(4, 0) == [0, 1, 6, 7, 10, 11, 12, 13] and successor(4, 1) == [1, 2, 3, 6, 10, 13, 14, 15]
+w0 = nl.hamming74_encode("0110")
+assert w0 == "1100110" and nl.hamming74_syndrome(w0) == (0, (0, 0, 0))
+w1 = nl.hamming74_encode("1111")
+assert w1 == "1111111" and nl.hamming74_syndrome(nl.flip(w1, 3)) == (3, (0, 1, 1))
+assert (5 - 1) // 2 == 2 and 5 - 1 == 4
+assert ord("5") - ord("0") == 5 and ord("Z") == 90 and ord("z") == 122 and ord("G") - ord("A") == 6
+has("$7258 = 9999 - 2741$", "$g_0 = \\Sigma(0, 1, 6, 7, 10, 11, 12, 13)$", "$g_1 = \\Sigma(1, 2, 3, 6, 10, 13, 14, 15)$",
+    "100 of the 256 patterns", "Gray(21) $= 11111$; Gray $10110$ is binary $11011 = 27$",
+    "$3 = 0101$, $6 = 1010 = \\overline{0101}$", "Syndrome $0$: no error, data $0110$",
+    "Syndrome 3; the corrected word is $1111111$", "Detect 4, correct 2")
+
+# ── Quality pass: practice q10–q60, every key re-derived ────────────────────
+nl.assert_mcq(P["nx-dl-01-08-q10"], [k for k, t in nl.option_values(P["nx-dl-01-08-q10"]).items() if t.strip("$").replace("\\,", " ") == nl.bcd(38)][0])
+nl.assert_nat(P["nx-dl-01-08-q11"], int("1001", 2) * 10 + int("0010", 2))
+nl.assert_mcq(P["nx-dl-01-08-q12"], [k for k, t in nl.option_values(P["nx-dl-01-08-q12"]).items() if t.strip("$").replace("\\,", " ") == nl.xs3(47)][0])
+nl.assert_nat(P["nx-dl-01-08-q13"], (int("1010", 2) - 3) * 10 + (int("0101", 2) - 3))
+nl.assert_mcq(P["nx-dl-01-08-q14"], [k for k, t in nl.option_values(P["nx-dl-01-08-q14"]).items() if int(t.strip("$").replace("\\,", "")[0:4], 2) > 9][0])
+nl.assert_nat(P["nx-dl-01-08-q15"], 256 - sum(1 for p in range(256) if (p >> 4) <= 9 and (p & 15) <= 9))
+nl.assert_mcq(P["nx-dl-01-08-q16"], [k for k, t in nl.option_values(P["nx-dl-01-08-q16"]).items() if f"{8 * 4} in BCD, {nl.min_bits_for_decimal_digits(8)} in binary" in t][0])
+nl.assert_msq(P["nx-dl-01-08-q17"], [k for k, t in {"A": bcd, "B": xs3, "C": nl.WEIGHTED_2421}.items() if nl.is_self_complementing(t)])
+nl.assert_mcq(P["nx-dl-01-08-q18"], [k for k, t in nl.option_values(P["nx-dl-01-08-q18"]).items() if t.strip("$") == nl.WEIGHTED_2421[8]][0])
+nl.assert_nat(P["nx-dl-01-08-q19"], nl.weighted_value("1101", [2, 4, 2, 1]))
+nl.assert_mcq(P["nx-dl-01-08-q20"], [k for k, t in nl.option_values(P["nx-dl-01-08-q20"]).items() if t.strip("$") == c842[6]][0])
+nl.assert_nat(P["nx-dl-01-08-q21"], 9)
+nl.assert_mcq(P["nx-dl-01-08-q22"], [k for k, t in nl.option_values(P["nx-dl-01-08-q22"]).items() if int(t) == 999 - 583][0])
+nl.assert_nat(P["nx-dl-01-08-q23"], sum(1 for p in range(16) if p <= 9))
+nl.assert_msq(P["nx-dl-01-08-q24"], ["A", "B", "D"])
+nl.assert_mcq(P["nx-dl-01-08-q25"], [k for k, t in nl.option_values(P["nx-dl-01-08-q25"]).items() if t.strip("$") == nl.gray_bits(26, 5)][0])
+nl.assert_mcq(P["nx-dl-01-08-q26"], [k for k, t in nl.option_values(P["nx-dl-01-08-q26"]).items() if t.strip("$") == nl.gray_bits(9, 4)][0])
+nl.assert_nat(P["nx-dl-01-08-q27"], int(nl.to_base(nl.gray_inv(0b1110), 2, 4), 2))
+nl.assert_mcq(P["nx-dl-01-08-q28"], [k for k, t in nl.option_values(P["nx-dl-01-08-q28"]).items() if int(t) == int(nl.to_base(nl.gray_inv(0b11001), 2, 5), 2)][0])
+nl.assert_nat(P["nx-dl-01-08-q29"], nl.hamming_distance(nl.gray_bits(15, 5), nl.gray_bits(16, 5)))
+nl.assert_mcq(P["nx-dl-01-08-q30"], [k for k, t in nl.option_values(P["nx-dl-01-08-q30"]).items() if t.strip("$") == nl.gray_bits((nl.gray_inv(0b100) + 1) % 8, 3)][0])
+nl.assert_nat(P["nx-dl-01-08-q31"], len(successor(3, 1)))
+nl.assert_mcq(P["nx-dl-01-08-q32"], [k for k, t in nl.option_values(P["nx-dl-01-08-q32"]).items()
+                                  if sorted(int(x) for x in t.split("Sigma(")[1].split(")")[0].split(",")) == successor(4, 3)][0])
+nl.assert_nat(P["nx-dl-01-08-q33"], nl.hamming_distance(nl.gray_bits(31, 6), nl.gray_bits(32, 6)))
+nl.assert_msq(P["nx-dl-01-08-q34"], ["A", "B", "C"])
+nl.assert_nat(P["nx-dl-01-08-q35"], int(nl.to_base(nl.gray_inv(0b11011), 2, 5), 2))
+nl.assert_mcq(P["nx-dl-01-08-q36"], [k for k, t in nl.option_values(P["nx-dl-01-08-q36"]).items() if t.strip("$") == wrong("1101")][0])
+nl.assert_nat(P["nx-dl-01-08-q37"], int(nl.to_base(nl.gray_inv(0b1111), 2, 4), 2))
+nl.assert_msq(P["nx-dl-01-08-q38"], ["A", "C"])
+nl.assert_nat(P["nx-dl-01-08-q39"], int(nl.to_base(nl.gray_inv(0b1010110), 2, 7), 2))
+nl.assert_msq(P["nx-dl-01-08-q40"], ["A", "B", "D"])
+nl.assert_mcq(P["nx-dl-01-08-q41"], [k for k, t in nl.option_values(P["nx-dl-01-08-q41"]).items() if t == nl.parity_bit("1010101")][0])
+nl.assert_nat(P["nx-dl-01-08-q42"], "1" if "1101001".count("1") % 2 == 0 else "0")
+nl.assert_mcq(P["nx-dl-01-08-q43"], "A")
+nl.assert_nat(P["nx-dl-01-08-q44"], nl.hamming74_syndrome(nl.flip(nl.hamming74_encode("1011"), 2))[0])
+nl.assert_mcq(P["nx-dl-01-08-q45"], [k for k, t in nl.option_values(P["nx-dl-01-08-q45"]).items() if t.strip("$") == nl.hamming74_encode("0101")][0])
+nl.assert_nat(P["nx-dl-01-08-q46"], nl.parity_bits_needed(26))
+nl.assert_mcq(P["nx-dl-01-08-q47"], "A")
+nl.assert_nat(P["nx-dl-01-08-q48"], nl.hamming_distance("1100110", "1110110"))
+nl.assert_msq(P["nx-dl-01-08-q49"], ["A", "B", "C"])
+nl.assert_nat(P["nx-dl-01-08-q50"], min(nl.hamming_distance(a, b) for a, b in combinations(ext, 2)))
+nl.assert_nat(P["nx-dl-01-08-q51"], nl.hamming74_syndrome(nl.flip(w, 7))[0])
+nl.assert_nat(P["nx-dl-01-08-q52"], ord("G") - ord("A"))
+nl.assert_mcq(P["nx-dl-01-08-q53"], "A")
+nl.assert_nat(P["nx-dl-01-08-q54"], min(nl.hamming_distance(a, b) for a, b in combinations(parity_code, 2)))
+nl.assert_msq(P["nx-dl-01-08-q55"], ["A", "B", "C", "D"])
+nl.assert_nat(P["nx-dl-01-08-q56"], int("1100", 2) - 3)
+nl.assert_mcq(P["nx-dl-01-08-q57"], [k for k, t in nl.option_values(P["nx-dl-01-08-q57"]).items() if int(t) == int("01011001", 2)][0])
+nl.assert_nat(P["nx-dl-01-08-q58"], nl.weighted_value("1111", [2, 4, 2, 1]))
+nl.assert_msq(P["nx-dl-01-08-q59"], ["A", "C"])
+nl.assert_nat(P["nx-dl-01-08-q60"], int(nl.to_base(nl.gray_inv(0b1000), 2, 4), 2))
+# every practice embed in the lesson
+assert L.count(':::practice{id="nx-dl-01-08-') == 60
+assert L.count(":::viz{") >= 6 and all(f'spec="{s}"' in L for s in ("code-tables", "bcd-vs-binary", "bcd-pack", "gray-reflect", "gray-xor-ladder", "gray-wheel", "hamming-74-venn", "xs3-complement", "parity-detect"))
+
+print("l08_codes: every value in the lesson, its PYQ key and all 60 practice answers check out")

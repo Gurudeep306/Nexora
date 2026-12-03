@@ -1,0 +1,399 @@
+{
+ "version": 1,
+ "title": "Wait-die: acyclic wait-for graph",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Processes P2, P5, P9 on a timestamp axis with R1 held by P2 and R2 by P5. Wait-die lets only older requesters wait, so wait edges always climb the axis.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Wait-die: timestamps make the wait-for graph acyclic",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "nP2",
+   "type": "node",
+   "cx": 107.2,
+   "cy": 120,
+   "r": 20,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 56.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP2",
+   "type": "text",
+   "x": 107.2,
+   "y": 92,
+   "text": "TS=2",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 56.0
+   }
+  },
+  {
+   "id": "nP5",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 120,
+   "r": 20,
+   "label": "P5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP5",
+   "type": "text",
+   "x": 320.0,
+   "y": 92,
+   "text": "TS=5",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "nP9",
+   "type": "node",
+   "cx": 532.8,
+   "cy": 120,
+   "r": 20,
+   "label": "P9",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 284.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "tsP9",
+   "type": "text",
+   "x": 532.8,
+   "y": 92,
+   "text": "TS=9",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 284.0
+   }
+  },
+  {
+   "id": "axis",
+   "type": "text",
+   "x": 40,
+   "y": 176,
+   "text": "older (smaller TS)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 20
+   }
+  },
+  {
+   "id": "axis2",
+   "type": "text",
+   "x": 590,
+   "y": 176,
+   "text": "younger",
+   "size": 11,
+   "anchor": "end",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 310
+   }
+  },
+  {
+   "id": "R1",
+   "type": "box",
+   "x": 77.2,
+   "y": 200,
+   "w": 60,
+   "h": 34,
+   "label": "R1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 26.0
+   }
+  },
+  {
+   "id": "R2",
+   "type": "box",
+   "x": 290.0,
+   "y": 200,
+   "w": 60,
+   "h": 34,
+   "label": "R2",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 140.0
+   }
+  },
+  {
+   "id": "h1",
+   "type": "arrow",
+   "from": "R1",
+   "to": "nP2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "h2",
+   "type": "arrow",
+   "from": "R2",
+   "to": "nP5",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "e1",
+   "type": "arrow",
+   "from": "nP9",
+   "to": "nP2",
+   "head": "end",
+   "tone": "danger",
+   "curve": -0.22,
+   "hidden": true
+  },
+  {
+   "id": "e2",
+   "type": "arrow",
+   "from": "nP5",
+   "to": "nP2",
+   "head": "end",
+   "tone": "danger",
+   "curve": 0.2,
+   "hidden": true
+  },
+  {
+   "id": "e3",
+   "type": "arrow",
+   "from": "nP2",
+   "to": "nP5",
+   "head": "end",
+   "tone": "warning",
+   "curve": -0.2,
+   "hidden": true
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 290,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each process gets a unique, increasing timestamp at creation: P2 has TS=2, P5 TS=5, P9 TS=9. R1 is held by P2, R2 by P5.",
+   "patches": []
+  },
+  {
+   "caption": "WAIT-DIE rule: an OLDER requester (smaller TS) WAITS; a YOUNGER requester DIES (is restarted with the same TS).",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "older waits, younger dies"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P9 (TS=9) requests R1 held by P2 (TS=2): P9 is younger, so P9 DIES and restarts — no waiting edge is created (danger mark).",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P9 dies (younger)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P5 (TS=5) requests R1 held by P2 (TS=2): P5 is younger, so P5 dies too. Young processes never wait for old holders.",
+   "patches": [
+    {
+     "id": "e2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P5 dies too (younger)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 (TS=2) requests R2 held by P5 (TS=5): P2 is OLDER, so P2 waits — the only wait edge, P2 to P5, points from smaller to larger TS.",
+   "patches": [
+    {
+     "id": "e3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "only edge: P2 to P5 (older waits)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every wait-for edge under wait-die goes from an older to a younger process. Timestamps are totally ordered, so following edges always moves to a larger TS: the graph is ACYCLIC, so no circular wait, so NO DEADLOCK.",
+   "patches": [
+    {
+     "id": "e3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "edges climb TS: acyclic => NO DEADLOCK",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: young processes can be killed again and again whenever they ask for something an older process holds — STARVATION is possible.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "young processes can die repeatedly: starvation possible",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE IT-2004 Q63 uses the mirror rule (kill the OLDER requester instead): then wait edges point from younger to older — still acyclic, still deadlock-free, but the same older requester can be killed forever: deadlock-free, NOT starvation-free (option A).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "IT-2004 kill-older variant also acyclic, but older can starve => option A",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Wound-wait (next scene) is the other timestamp scheme: the older requester wounds the younger holder instead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "wound-wait: older wounds younger holder (next scene)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both schemes break the no-preemption condition by allowing preemption — they only work for resources whose state can be saved and restored.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "preemption-based: state must be restorable",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

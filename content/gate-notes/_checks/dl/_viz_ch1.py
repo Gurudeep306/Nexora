@@ -157,7 +157,7 @@ def repeated_division_ladder():
         els.append(text(f"r{i}", 30, y + 54 * i, f"{dvd} = {b} × {q} + {r}", size=18, mono=True, hidden=True))
         els.append(box(f"d{i}", 300, y + 54 * i - 21, 56, 42, nl.DIGITS[r], mono=True, size=22, hidden=True, tone="subject"))
         els.append(text(f"n{i}", 372, y + 54 * i, f"{r} is the hex digit {nl.DIGITS[r]}", size=15, tone="muted", hidden=True))
-    els.append(arrow("up", [328, y + 54 * 2 + 32], [328, y - 32], tone="success", hidden=True))
+    els.append(arrow("up", [272, y + 54 * 2 + 32], [272, y - 32], tone="success", hidden=True, label="read up"))
     els.append(box("ans", 150, 250, 260, 44, f"{n} = (ABC)₁₆", mono=True, size=19, hidden=True, tone="success", fill="success"))
     steps = []
     for i, (dvd, q, r) in enumerate(rows):
@@ -240,6 +240,39 @@ def radix_solutions_grid():
     return spec("Counting radix solutions: every candidate pair, with the invalid ones explained", 560, 344,
                 "Two tables of candidate pairs. A tick marks a pair that satisfies the equation and every digit limit. A cross names the rule the pair breaks: y = 1 is not a base, the digit 8 needs y ≥ 9, and the digit 4 needs x ≥ 5.",
                 els, [])
+
+
+@scene
+def power_brackets():
+    # How many bits does N = 1000 need? Bracket it: 2^9 = 512 <= 1000 < 1024 = 2^10, so 10 bits.
+    n = 1000
+    lo = 9  # floor(log2 n)
+    assert 2 ** lo <= n < 2 ** (lo + 1) and nl.digit_count(n, 2) == lo + 1 == 10
+    bars = 11  # powers 2^0 .. 2^10
+    x0, y0, cw, ch = 60, 300, 44, 14
+    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold")]
+    for k in range(bars):
+        v = 2 ** k
+        w = 26 + 9 * k
+        els.append(box(f"p{k}", x0, y0 - k * (ch + 8), w, ch, f"2{sup(k)} = {v}", mono=True, size=15, tone="muted"))
+    els.append(box("mark", x0, y0 - lo * (ch + 8) - 8, 26 + 9 * lo + 60, ch + 16, "", tone="accent", fill="none", hidden=True))
+    els.append(text("verdict", 300, 70, "", anchor="middle", size=18, weight="bold"))
+    steps = [
+        step(f"Write down the powers of two: each bar is twice the one below it. The values are 1, 2, 4, … up to 2{sup(10)} = {2**10}.",
+             *[ (f"p{k}", {"tone": "ink"}) for k in range(bars) ]),
+        step(f"Find the largest power of two that fits in {n}: 2{sup(lo)} = {2**lo} fits, because {2**lo} ≤ {n}. The next power, 2{sup(lo+1)} = {2**(lo+1)}, is already bigger than {n}.",
+             (f"p{lo}", {"tone": "accent", "fill": "accent"}), (f"p{lo+1}", {"tone": "warning"}),
+             ("mark", {"hidden": False})),
+        step(f"So 2{sup(lo)} ≤ {n} < 2{sup(lo+1)}, which is exactly the bracket for having {lo+1} digits: a k-digit binary number runs from 2^(k−1) up to 2^k − 1. Here k = {lo+1}.",
+             ("verdict", {"text": f"2^{lo} ≤ {n} < 2^{lo+1}   →   {lo+1} bits"}),
+        ),
+        step(f"Check by writing it out: {n} = ({nl.to_base(n, 2)})₂, which has {nl.digit_count(n, 2)} bits — 1 followed by {lo} zeros would be only {lo} bits if the leading 1 were dropped. Use ⌊log₂ N⌋ + 1, never ⌈log₂ N⌉ (that gives {lo} here, one short at exact powers).",
+             ("verdict", {"text": f"{n} = ({nl.to_base(n, 2)})₂  →  {nl.digit_count(n, 2)} bits ✓", "tone": "success"})),
+    ]
+    assert nl.to_base(n, 2) == "1111101000"
+    return spec("Bracketing a number between powers of two: the digit count", 600, 340,
+                "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
+                els, steps)
 
 
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
@@ -377,6 +410,119 @@ def base_carry_column():
                 "Two octal numbers lined up by place: 37 above 45. Carries will appear above the columns.", els, steps)
 
 
+@scene
+def fraction_group_pad():
+    b = "11"
+    hx = "1011"
+    v1 = nl.value("0." + b, 2)
+    v2 = nl.value("0." + hx, 2)
+    assert v1 == F(3, 4) and v2 == F(11, 16)
+    assert nl.value("0.110", 2) == v1 and nl.value("0.011", 2) == F(3, 8) and nl.value("0.B", 16) == v2
+    cw, ch = 48, 48
+    x0, y1, y2 = 200, 80, 230
+    els = [text("head", 280, 26, "Grouping fractions: pad on the right", anchor="middle", size=24, weight="bold")]
+    els.append(text("l1", 16, y1 + 32, "(0.11)₂", size=24, mono=True))
+    els.append(text("d1", 152, y1 + 34, "0.", size=26, mono=True, weight="bold"))
+    for i, c in enumerate(b):
+        els.append(box(f"c{i}", x0 + i * cw, y1, cw - 4, ch, c, mono=True, size=26, hidden=True))
+    els.append(box("p2", x0 + 2 * cw, y1, cw - 4, ch, "0", mono=True, size=26, hidden=True, dashed=True, tone="muted"))
+    els.append({"id": "g1", "type": "line", "points": [[x0 + 4, y1 + ch + 10], [x0 + 4, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 20], [x0 + 3 * cw - 8, y1 + ch + 10]], "tone": "subject", "hidden": True})
+    els.append(text("g1t", x0 + 1.5 * cw - 2, y1 + ch + 50, "110 → 6", anchor="middle", size=22, mono=True, weight="bold", tone="subject", hidden=True))
+    els.append(text("a1", 552, y1 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
+    els.append(text("l2", 16, y2 + 32, "(0.1011)₂", size=24, mono=True))
+    els.append(text("d2", 152, y2 + 34, "0.", size=26, mono=True, weight="bold"))
+    for i, c in enumerate(hx):
+        els.append(box(f"h{i}", x0 + i * cw, y2, cw - 4, ch, c, mono=True, size=26, hidden=True))
+    els.append({"id": "g2", "type": "line", "points": [[x0 + 4, y2 + ch + 10], [x0 + 4, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 20], [x0 + 4 * cw - 8, y2 + ch + 10]], "tone": "info", "hidden": True})
+    els.append(text("g2t", x0 + 2 * cw, y2 + ch + 50, "1011 → B", anchor="middle", size=22, mono=True, weight="bold", tone="info", hidden=True))
+    els.append(text("a2", 552, y2 + 34, "", anchor="end", size=22, mono=True, tone="success", weight="bold"))
+    els.append(text("trap", 280, 356, "", anchor="middle", size=20, tone="danger"))
+    steps = [
+        step("Fraction groups start at the radix point and run right. (0.11)₂ has two fraction bits — one short of an octal group of three.",
+             ("c0", {"hidden": False}), ("c1", {"hidden": False})),
+        step("Pad on the RIGHT, away from the point: .110. The added 0·2⁻³ term changes nothing, so the value stays 3/4.",
+             ("p2", {"hidden": False}), ("g1", {"hidden": False}), ("g1t", {"hidden": False})),
+        step("The full group 110 reads as the octal digit 6: (0.11)₂ = (0.6)₈ = 6/8 = 0.75.",
+             ("a1", {"text": "= (0.6)₈ = 0.75"})),
+        step("Hex groups are fours from the point: (0.1011)₂ already has one full group, 1011.",
+             *[(f"h{i}", {"hidden": False}) for i in range(4)]),
+        step("1011 = B, so (0.1011)₂ = (0.B)₁₆ = 11/16 = 0.6875.",
+             ("g2", {"hidden": False}), ("g2t", {"hidden": False}), ("a2", {"text": "= (0.B)₁₆"})),
+        step("Never pad toward the point: (0.011)₂ = 0.375 = (0.3)₈, not 0.75. Left-padding a fraction moves every bit one place right and shrinks the value.",
+             ("trap", {"text": "Left-padding .11 → .011 gives (0.3)₈ = 0.375, half the value. Pad away from the point."})),
+    ]
+    return spec("Grouping binary fractions: pad on the right", 560, 380,
+                "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.", els, steps)
+
+
+@scene
+def octal_multiply():
+    a, m = "26", "7"
+    n = nl.value(a, 8) * int(m, 8)
+    prod = nl.to_base(n, 8)
+    assert prod == "232" and n == 154 and 6 * 7 == 5 * 8 + 2 and 2 * 7 + 5 == 2 * 8 + 3
+    xs = [270, 340]   # columns: 8s, 1s
+    y = 90
+    els = [text("head", 280, 22, "Multiplying (26)₈ × (7)₈: carries can be bigger than 1", anchor="middle", size=17, weight="bold")]
+    els.append(text("a0", xs[0], y, a[0], anchor="middle", size=28, mono=True))
+    els.append(text("a1", xs[1], y, a[1], anchor="middle", size=28, mono=True))
+    els.append(text("b1", xs[1], y + 44, m, anchor="middle", size=28, mono=True))
+    els.append(text("plus", xs[0] - 44, y + 44, "×", anchor="middle", size=28, mono=True))
+    els.append({"id": "bar", "type": "line", "points": [[220, y + 68], [390, y + 68]]})
+    for k in range(2):
+        els.append(text(f"s{k}", xs[k], y + 102, "", anchor="middle", size=28, mono=True, tone="success", weight="bold"))
+        els.append(text(f"cy{k}", xs[k] - 20, y - 26, "", anchor="middle", size=18, mono=True, tone="warning"))
+    els.append(text("s2", xs[0] - 56, y + 102, "", anchor="middle", size=28, mono=True, tone="success", weight="bold"))
+    els.append(text("cy2", xs[0] - 56, y - 26, "", anchor="middle", size=18, mono=True, tone="warning"))
+    els.append(text("work", 280, y + 152, "", anchor="middle", size=16))
+    els.append(text("chk", 280, y + 184, "", anchor="middle", size=15, tone="muted"))
+    steps = [
+        step("Units: 6 × 7 = 42. In base 8, 42 = 5·8 + 2, so write 2 and carry 5 — the carry is bigger than 1.",
+             ("s1", {"text": "2"}), ("cy0", {"text": "5"}), ("work", {"text": "6 × 7 = 42 = 5·8 + 2"})),
+        step("Eights: 2 × 7 + the carry 5 = 19 = 2·8 + 3, so write 3 and carry 2.",
+             ("s0", {"text": "3"}), ("cy2", {"text": "2"}), ("work", {"text": "2 × 7 + 5 = 19 = 2·8 + 3"})),
+        step("The last carry becomes the leading digit: (26)₈ × (7)₈ = (232)₈.",
+             ("s2", {"text": "2"}), ("work", {"text": "(26)₈ × (7)₈ = (232)₈"})),
+        step("Check in decimal: 22 × 7 = 154, and (232)₈ = 2·64 + 3·8 + 2 = 154.", ("chk", {"text": "22 × 7 = 154 = 2·64 + 3·8 + 2 ✓"})),
+    ]
+    assert nl.value(a, 8) == 22
+    return spec("Column multiplication in base 8", 560, 320,
+                "The octal numbers 26 and 7 lined up for multiplication, with carries above the columns and the product below the bar.", els, steps)
+
+
+@scene
+def popcount_hex():
+    hx = "50C7"
+    bits = "".join(nl.to_base(nl.digit(c), 2, 4) for c in hx)
+    counts = [bin(int(c, 2)).count("1") for c in [bits[i:i + 4] for i in range(0, 16, 4)]]
+    total = bin(int(hx, 16)).count("1")
+    assert bits == "0101000011000111" and counts == [2, 0, 2, 3] and total == 7 and sum(counts) == total
+    cw, gap = 30, 16
+    x0, y0 = 56, 90
+    els = [text("head", 280, 22, "Counting the 1s of (50C7)₁₆ one hex digit at a time", anchor="middle", size=17, weight="bold")]
+    for gi, c in enumerate(hx):
+        gx = x0 + gi * (4 * cw + gap)
+        els.append(text(f"d{gi}", gx + 2 * cw, y0 - 28, c, anchor="middle", size=20, mono=True, weight="bold", tone="info", hidden=True))
+        for i in range(4):
+            els.append(box(f"b{gi}_{i}", gx + i * cw, y0, cw - 4, 44, bits[gi * 4 + i], mono=True, size=20, hidden=True))
+        els.append(text(f"n{gi}", gx + 2 * cw, y0 + 76, "", anchor="middle", size=17, mono=True, tone="subject", weight="bold"))
+    els.append(text("tot", 280, y0 + 118, "", anchor="middle", size=18, weight="bold", tone="success"))
+    steps = [
+        step("Each hex digit is its own 4-bit group. First digit 5 = 0101, which has two 1s.",
+             *[(f"b0_{i}", {"hidden": False}) for i in range(4)], ("d0", {"hidden": False}), ("n0", {"text": "5 → 2 ones"})),
+        step("Second digit 0 = 0000: zero 1s.",
+             *[(f"b1_{i}", {"hidden": False}) for i in range(4)], ("d1", {"hidden": False}), ("n1", {"text": "0 → 0 ones"})),
+        step("Third digit C = 1100: two 1s.",
+             *[(f"b2_{i}", {"hidden": False}) for i in range(4)], ("d2", {"hidden": False}), ("n2", {"text": "C → 2 ones"})),
+        step("Fourth digit 7 = 0111: three 1s.",
+             *[(f"b3_{i}", {"hidden": False}) for i in range(4)], ("d3", {"hidden": False}), ("n3", {"text": "7 → 3 ones"})),
+        step(f"Add the per-digit counts: 2 + 0 + 2 + 3 = {total}. So (50C7)₁₆ = {bits} in binary has {total} ones.",
+             ("tot", {"text": f"2 + 0 + 2 + 3 = {total} ones  ({bits})"})),
+    ]
+    return spec("Popcount: counting 1s hex digit by hex digit", 560, 250,
+                "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.", els, steps)
+
+
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 
 def _peel_rows(x, base, n):
@@ -402,7 +548,8 @@ def doubling_peel():
         els.append(text(f"r{i}", 40, y, f"{fmt_dec(xb)} × 2 = {fmt_dec(p)}", size=19, mono=True, hidden=True))
         els.append(box(f"d{i}", 300, y - 19, 44, 38, str(d), mono=True, size=20, tone="subject", hidden=True))
         els.append(text(f"k{i}", 356, y, f"keep {fmt_dec(xa)}", size=15, tone="muted", hidden=True))
-    els.append(arrow("down", [322, 40], [322, 70 + 48 * 2 + 30], tone="success", hidden=True))
+    els.append(arrow("down", [272, 40], [272, 70 + 48 * 2 + 30], tone="success", hidden=True))
+    els.append(text("downlab", 272, 52, "read top to bottom", size=14, tone="success", anchor="end", hidden=True))
     els.append(text("bits", 28, 238, "0.", size=24, mono=True, weight="bold"))
     for i in range(3):
         els.append(box(f"b{i}", 62 + 40 * i, 218, 38, 40, "", mono=True, size=22, tone="success"))
@@ -414,7 +561,7 @@ def doubling_peel():
             f"{fmt_dec(xb)} × 2 = {fmt_dec(p)}. The integer part {d} is the next bit after the point; keep the fraction {fmt_dec(xa)} for the next round.{tail}",
             (f"r{i}", {"hidden": False}), (f"d{i}", {"hidden": False}), (f"k{i}", {"hidden": False}), (f"b{i}", {"label": str(d)})))
     steps.append(step("The bits come out first-to-last from the top, so read the column downward: 0.625 = (0.101)₂ = 1/2 + 1/8.",
-                      ("down", {"hidden": False}), ("ans", {"text": "= 1/2 + 1/8 = 0.625"})))
+                      ("down", {"hidden": False}), ("downlab", {"hidden": False}), ("ans", {"text": "= 1/2 + 1/8 = 0.625"})))
     assert nl.value("0.101", 2) == x
     return spec("Repeated doubling: 0.625 to binary", 560, 270,
                 "We will double the fraction again and again. Each integer part that pops out is one bit after the point.", els, steps)
@@ -497,9 +644,81 @@ def fixed_point_bits():
                 els, [])
 
 
+@scene
+def truncation_error():
+    x = F(3, 10)
+    k = 6
+    digits = nl.frac_digits(x, 2, k)
+    assert digits == "010011"
+    trunc = nl.value("0." + digits, 2)
+    err = x - trunc
+    assert trunc == F(19, 64) and err == F(1, 320)
+    x0, x1, y = 60, 500, 150
+    scale = (x1 - x0)  # maps 0…1 to the axis
+    px = lambda val: x0 + float(val) * scale
+    els = [text("head", 280, 22, "Truncating 0.3 to six binary digits: how big is the error?", anchor="middle", size=17, weight="bold"),
+           {"id": "axis", "type": "line", "points": [[x0, y], [x1, y]]},
+           text("z", x0, y + 32, "0", anchor="middle", size=15, tone="muted"),
+           text("o", x1, y + 32, "1", anchor="middle", size=15, tone="muted"),
+           {"id": "tickT", "type": "line", "points": [[px(trunc), y - 14], [px(trunc), y + 14]], "tone": "subject"},
+           text("labT", px(trunc), y + 32, f"(0.{digits})₂ = 0.296875", anchor="middle", size=15, tone="subject"),
+           {"id": "tickX", "type": "line", "points": [[px(x), y - 14], [px(x), y + 14]], "tone": "danger", "hidden": True},
+           text("labX", px(x), y - 26, "0.3", size=15, tone="danger", anchor="middle", hidden=True),
+           {"id": "errbar", "type": "line", "points": [[px(trunc), y - 60], [px(x), y - 60]], "tone": "warning", "hidden": True},
+           text("errlab", (px(trunc) + px(x)) / 2, y - 72, "", size=15, tone="warning", anchor="middle", hidden=True),
+           text("bound", 280, 236, "", size=16, mono=True, anchor="middle", hidden=True)]
+    steps = [
+        step("Double and peel six times: the digits of 0.3 in binary begin 010011, so the 6-bit truncation is (0.010011)₂ = 19/64 = 0.296875.",
+             ("tickT", {}), ("labT", {}), ("tickX", {"hidden": False}), ("labX", {"hidden": False})),
+        step(f"The dropped tail is worth less than the last kept place: error = 0.3 − 0.296875 = 0.003125 < 2⁻⁶ = 0.015625. Drawn as the gap between the two marks.",
+             ("errbar", {"hidden": False}), ("errlab", {"text": "error 0.003125 < 2⁻⁶"}),
+             ("bound", {"hidden": False, "text": "0 ≤ 0.3 − (0.010011)₂ < 2⁻⁶"})),
+        step("General rule: truncating to k digits after the point in base b leaves an error in [0, b⁻ᵏ). Rounding to nearest halves it: at most ½·b⁻ᵏ.",
+             ("bound", {"text": "truncate: < b⁻ᵏ      round: ≤ ½·b⁻ᵏ"})),
+    ]
+    assert err < F(1, 64) and err >= 0
+    return spec("Truncation error of 0.3 in six bits", 560, 260,
+                "A number line from 0 to 1. The 6-bit truncation of 0.3 is the mark at 0.296875; the true value 0.3 is slightly right of it; the gap between them is the truncation error, always smaller than 2⁻⁶.",
+                els, steps)
+
+
+@scene
+def format_design():
+    M, r = F(100), F(1, 100)
+    f = 0
+    while F(1, 2 ** f) > r:
+        f += 1
+    i = 0
+    while 2 ** i - F(1, 2 ** f) < M:
+        i += 1
+    assert (i, f) == (7, 7)
+    mn, mx, res, cnt = nl.fixed_range(i, f)
+    assert mx == F(16383, 128) and res == F(1, 128)
+    els = [text("head", 280, 22, "Design: store 0…100 with steps of at most 0.01", anchor="middle", size=17, weight="bold"),
+           text("req1", 40, 70, "", size=17, mono=True),
+           text("req2", 40, 104, "", size=17, mono=True),
+           text("res1", 40, 150, "", size=16),
+           text("res2", 40, 182, "", size=16),
+           text("ans", 280, 232, "", anchor="middle", size=18, mono=True, weight="bold", tone="success")]
+    steps = [
+        step(f"Resolution first: the step is 2⁻ᶠ, so we need 2⁻ᶠ ≤ 0.01. 2⁻⁶ = 0.015625 is too coarse; 2⁻⁷ = 0.0078125 works. So f = 7 fraction bits.",
+             ("req1", {"text": "need 2⁻ᶠ ≤ 0.01:  2⁻⁶ = 0.015625 ✗"}),
+             ("res1", {"text": "→ f = 7, step 2⁻⁷ = 0.0078125", "tone": "subject"})),
+        step(f"Range next: the largest value is 2ⁱ − 2⁻⁷ and must reach 100. 2⁶ − 2⁻⁷ = 63.9921875 is too small; 2⁷ − 2⁻⁷ = 127.9921875 works. So i = 7 integer bits.",
+             ("req2", {"text": "need 2ⁱ − 2⁻⁷ ≥ 100:  2⁶ − 2⁻⁷ ✗"}),
+             ("res2", {"text": "→ i = 7, max 2⁷ − 2⁻⁷ = 127.9921875", "tone": "subject"})),
+        step("The word is i + f = 14 bits, format 7.7: it holds 0 to 127.9921875 in steps of 0.0078125, with 2¹⁴ = 16384 values. Nothing smaller meets both requirements.",
+             ("ans", {"text": "14-bit unsigned 7.7 fixed point  (2¹⁴ = 16384 values)"})),
+    ]
+    assert i + f == 14 and cnt == 16384
+    return spec("Choosing i and f for a sensor spec", 560, 260,
+                "A design worksheet: given a required maximum of 100 and a required resolution of 0.01, pick the fraction bits first, then the integer bits, then the word length.",
+                els, steps)
+
+
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 
-WC, WR = (250, 272), 172   # wheel centre and node radius
+WC, WR = (280, 292), 150   # wheel centre and node radius
 
 
 def polar(cx, cy, r, deg):
@@ -510,20 +729,20 @@ def polar(cx, cy, r, deg):
 
 def _wheel(values, title):
     cx, cy = WC
-    els = [text("head", 250, 22, title, anchor="middle", size=17, weight="bold"),
-           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": -11.25, "end": 168.75,
+    els = [text("head", 280, 24, title, anchor="middle", size=18, weight="bold"),
+           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": -11.25, "end": 168.75,
             "fill": "success", "tone": "success", "hidden": True},
-           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": 168.75, "end": 348.75,
+           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": 168.75, "end": 348.75,
             "fill": "danger", "tone": "danger", "hidden": True},
-           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 140, "r0": 128, "start": 0, "end": 22.5,
+           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 112, "r0": 100, "start": 0, "end": 22.5,
             "fill": "warning", "tone": "warning", "emphasis": "strong", "hidden": True}]
     for k in range(16):
         x, y = polar(cx, cy, WR, 22.5 * k)
-        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 25, "label": nl.to_base(k, 2, 4), "mono": True, "size": 14})
-        vx, vy = polar(cx, cy, 104, 22.5 * k)
+        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 24, "label": nl.to_base(k, 2, 4), "mono": True, "size": 15})
+        vx, vy = polar(cx, cy, WR + 44, 22.5 * k)
         els.append(text(f"v{k}", vx, vy, str(values[k]), anchor="middle", size=17, mono=True))
     els.append(arrow("ptr", [cx, cy], "n0", tone="accent"))
-    els.append(text("lab", cx, 506, "", anchor="middle", size=17, weight="bold"))
+    els.append(text("lab", cx, 566, "", anchor="middle", size=17, weight="bold"))
     return els
 
 
@@ -566,7 +785,7 @@ def twos_complement_wheel():
         step("Back to 2's complement: one zero, no gaps, and the wheel's clockwise steps are ordinary addition. That is why every modern machine uses it.",
              *clear, *_relabel("twos"), ("lab", {"text": "2's complement"}), ("ptr", {"to": "n0"})),
     ]
-    return spec("The 2's-complement wheel", 500, 520,
+    return spec("The 2's-complement wheel", 560, 590,
                 "Sixteen 4-bit patterns arranged clockwise in counting order, 0000 at the top. The number inside the ring next to each pattern is its unsigned value, 0 to 15.",
                 els, steps)
 
@@ -594,7 +813,7 @@ def overflow_wheel():
         step("Rule: a sum overflows exactly when it crosses the +7 / −8 seam. That can only happen when both operands have the same sign. (Chapter 5 turns this into a gate: carry into the sign bit ≠ carry out of it.)",
              ("path", {"hidden": True}), ("lab", {"text": "overflow = crossing the seam"})),
     ]
-    return spec("Overflow on the 2's-complement wheel", 500, 520,
+    return spec("Overflow on the 2's-complement wheel", 560, 590,
                 "The 4-bit wheel with 2's-complement values inside. The green band marks the non-negative patterns, the red band the negative ones; they meet at the seam between 0111 (+7) and 1000 (−8).",
                 els, steps)
 
@@ -865,6 +1084,109 @@ def code_tables():
     return spec("Decimal digits in four codes", 560, 350,
                 "A table of the digits 0 to 9 in 8421 BCD, excess-3, 2421 and 4-bit Gray code. For example 5 is 0101 in BCD, 1000 in excess-3, 1011 in 2421 and 0111 in Gray; 9 is 1001, 1100, 1111 and 1101.",
                 els, [])
+
+
+@scene
+def bcd_pack():
+    n = 59
+    digits = [int(c) for c in str(n)]
+    nibbles = [nl.to_base(d, 2, 4) for d in digits]
+    packed = "".join(nibbles)
+    assert packed == "01011001" and nl.bcd(n).replace(" ", "") == packed
+    cell, x0 = 44, 150
+    els = [text("head", 280, 22, "Packing 59 into BCD, one digit per 4-bit box", anchor="middle", size=17, weight="bold")]
+    for i, d in enumerate(digits):
+        els.append(box(f"d{i}", x0 + i * 4 * cell + 30, 52, 60, 40, str(d), size=24, hidden=True))
+        els.append(arrow(f"da{i}", f"d{i}", f"n{i}", tone="subject", hidden=True))
+    for i in range(2):
+        els.append({"id": f"n{i}", "type": "bits", "x": x0 + i * 4 * cell, "y": 140, "bits": "????", "cell": cell, "below": ["8", "4", "2", "1"]})
+    els.append(text("dec", x0 - 12, 78, "decimal", anchor="end", size=15, tone="muted", hidden=True))
+    els.append(text("bcdl", x0 - 12, 168, "BCD", anchor="end", size=15, tone="muted", hidden=True))
+    els.append(text("note", 280, 226, "", anchor="middle", size=16, mono=True))
+    # validity strip: all 16 nibbles in two rows of 8, 0-9 valid, 10-15 invalid
+    vx, vw, vgap = 14, 52, 8
+    els.append(text("vt", 255, 244, "All 16 four-bit patterns: which are valid BCD digits?", anchor="middle", size=16, tone="muted"))
+    for p in range(16):
+        valid = p <= 9
+        row, col = divmod(p, 8)
+        els.append(box(f"v{p}", vx + col * (vw + vgap), 258 + row * 40, vw, 32, nl.to_base(p, 2, 4), mono=True, size=22,
+                       tone="ink" if valid else "muted", fill="none" if valid else "danger", hidden=True))
+    steps = [
+        step("The decimal number 59 has two digits: 5 and 9.", ("d0", {"hidden": False}), ("d1", {"hidden": False}), ("dec", {"hidden": False})),
+        step("Digit 5 goes into its own 4-bit box as 0101 (5 = 4 + 1), with weights 8 4 2 1 shown above each bit.",
+             ("da0", {"hidden": False}), ("n0", {"bits": nibbles[0], "highlight": [0, 1, 2, 3]}), ("bcdl", {"hidden": False})),
+        step("Digit 9 goes into the next box as 1001 (9 = 8 + 1). The packed BCD word is 0101 1001 — read as binary it would be 89, not 59.",
+             ("da1", {"hidden": False}), ("n1", {"bits": nibbles[1], "highlight": [0, 1, 2, 3]}),
+             ("note", {"text": "BCD 0101 1001 ≠ binary 59 = 111011"})),
+        step("Only the patterns 0000 to 1001 (values 0 to 9) are valid BCD digits. The six patterns 1010 to 1111 (10 to 15) are invalid: a real BCD number never contains them.",
+             *[(f"v{p}", {"hidden": False, "fill": "none" if p <= 9 else "danger", "tone": "ink" if p <= 9 else "danger"}) for p in range(16)],
+             ("note", {"text": "1010 … 1111 (10–15): invalid in BCD"})),
+    ]
+    return spec("Packing a decimal number into BCD nibbles", 560, 360,
+                "The decimal number 59 will be packed into two 4-bit BCD boxes, one per digit. Below, all sixteen 4-bit patterns will be revealed and marked valid or invalid.",
+                els, steps)
+
+
+@scene
+def xs3_complement():
+    n = 27
+    comp = 99 - n
+    xs = nl.xs3(n).replace(" ", "")
+    inv = nl.invert(xs)
+    assert xs == "01011010" and inv == nl.xs3(comp).replace(" ", "") == "10100101" and comp == 72
+    cell, x0 = 44, 140
+    els = [text("head", 280, 24, "Excess-3: inverting the bits gives the 9's complement", anchor="middle", size=18, weight="bold")]
+    els += [text("t1", 280, 62, f"decimal {n}, digit by digit in excess-3", anchor="middle", size=16, tone="muted"),
+            {"id": "a", "type": "bits", "x": x0, "y": 76, "bits": xs, "cell": cell, "below": ["8", "4", "2", "1"] * 2},
+            text("t2", 280, 160, "invert every bit", anchor="middle", size=16, tone="muted", hidden=True),
+            {"id": "b", "type": "bits", "x": x0, "y": 192, "bits": "????????", "cell": cell, "below": ["8", "4", "2", "1"] * 2},
+            text("note", 280, 282, "", anchor="middle", size=16, mono=True)]
+    els.append(arrow("mid", [x0 - 30, 128], [x0 - 30, 184], tone="subject", hidden=True))
+    steps = [
+        step(f"{n}: digit 2 → 2 + 3 = 5 → 0101, digit 7 → 7 + 3 = 10 → 1010. The excess-3 word is 0101 1010.",
+             ("a", {"highlight": [0, 1, 2, 3, 4, 5, 6, 7]}),),
+        step("Invert every bit: 0101 1010 becomes 1010 0101. Because each digit d was stored as d + 3, its complement stores 15 − (d + 3) = 9 − d + 3: exactly the code of 9 − d.",
+             ("mid", {"hidden": False}), ("t2", {"hidden": False}), ("b", {"bits": inv, "highlight": [0, 1, 2, 3, 4, 5, 6, 7], "tone": "subject"})),
+        step(f"Read the inverted word as excess-3: 1010 = 7, 0101 = 2, so the number is 72 — exactly 99 − 27, the 9's complement. Bit inversion alone did decimal subtraction.",
+             ("a", {"highlight": [], "tone": "muted"}), ("b", {"highlight": [], "tone": "success"}),
+             ("note", {"text": "0101 1010 → invert → 1010 0101 = XS-3 of 72"})),
+    ]
+    return spec("Excess-3 9's complement by bit inversion", 560, 315,
+                "The number 27 in excess-3, 0101 1010. Inverting the bits will be shown to give the excess-3 code of 72, the 9's complement of 27.",
+                els, steps)
+
+
+@scene
+def parity_detect():
+    data = "1101001"
+    p = nl.parity_bit(data)
+    w = data + p
+    one = nl.flip(w, 2)
+    two = nl.flip(nl.flip(w, 2), 5)
+    assert w == "11010010" and w.count("1") % 2 == 0
+    assert one.count("1") % 2 == 1 and two.count("1") % 2 == 0
+    cell, x0 = 46, 120
+    els = [text("head", 280, 22, "One parity bit: odd errors caught, even errors missed", anchor="middle", size=16, weight="bold"),
+           {"id": "w", "type": "bits", "x": x0, "y": 60, "bits": w, "cell": cell},
+           text("wl", x0 - 12, 88, "sent", anchor="end", size=15, tone="muted"),
+           {"id": "r", "type": "bits", "x": x0, "y": 150, "bits": "????????", "cell": cell},
+           text("rl", x0 - 12, 178, "received", anchor="end", size=15, tone="muted"),
+           text("verdict", 280, 232, "", anchor="middle", size=17, weight="bold")]
+    steps = [
+        step(f"Data {data} has four 1s — already even — so the even-parity bit is {p}. The sent word is {w}: an even number of 1s overall.",
+             ("w", {"highlight": [0, 1, 2, 3, 4, 5, 6, 7]}),),
+        step(f"Noise flips one bit (position 2, the 1 that became 0). The received word {one} has three 1s — odd. The recount fails: an odd number of errors is DETECTED.",
+             ("r", {"bits": one, "highlight": [1], "tone": "danger"}), ("w", {"tone": "muted"}),
+             ("verdict", {"text": "1 error → odd count → DETECTED", "tone": "danger"})),
+        step(f"Now two bits flip (positions 2 and 5). The received word {two} has four 1s again — even. The recount passes: an even number of errors is MISSED, and parity cannot say which bits moved.",
+             ("r", {"bits": two, "highlight": [1, 4], "tone": "warning"}),
+             ("verdict", {"text": "2 errors → even count → MISSED", "tone": "warning"})),
+        step("So a single parity bit detects any odd number of flipped bits and no even number, and it can never correct: it does not know where the error is. Correction needs Hamming's extra parity bits.",
+             ("r", {"highlight": [], "tone": "muted"}), ("verdict", {"text": "detect odd only — correct nothing", "tone": "info"})),
+    ]
+    return spec("Parity detects odd errors, misses even ones", 560, 270,
+                "A sent 8-bit word with even parity, 11010010. One flipped bit will be shown to be caught, then two flipped bits to be missed.",
+                els, steps)
 
 
 # ── Writer ──────────────────────────────────────────────────────────────────

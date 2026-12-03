@@ -1,0 +1,207 @@
+{
+ "version": 1,
+ "title": "Monitor signal semantics: signal-and-wait vs signal-and-continue",
+ "width": 640,
+ "height": 210,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "After x.signal(), who runs next? Left: Hoare's signal-and-wait. Right: Mesa's signal-and-continue (Java, pthreads).",
+ "elements": [
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "signal-and-WAIT (Hoare)",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 326.0,
+   "y": 36,
+   "text": "signal-and-CONTINUE (Mesa)",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "c1",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 294.0,
+   "lineH": 18,
+   "size": 11,
+   "lines": [
+    "P2 in monitor:",
+    "  x.signal()",
+    "  ... runs on ...",
+    "P1 (woken) runs NEXT",
+    "  then P2 resumes"
+   ],
+   "current": 0,
+   "narrow": {
+    "x": 12,
+    "y": 80,
+    "w": 152.0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "code",
+   "x": 326.0,
+   "y": 56,
+   "w": 294.0,
+   "lineH": 18,
+   "size": 11,
+   "lines": [
+    "P2 in monitor:",
+    "  x.signal()",
+    "P2 CONTINUES",
+    "P1 wakes, waits for",
+    "  the lock, runs later"
+   ],
+   "current": 0,
+   "narrow": {
+    "x": 12,
+    "y": 160,
+    "w": 152.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 170,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 250,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Setup: P1 is inside the monitor and calls x.wait, parking in x's queue; P2 later enters and calls x.signal. The queue behaviour is identical in both semantics — only the scheduling differs.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both semantics agree on the queue: x.signal wakes one waiter of x. They differ in WHO RUNS NEXT. Hoare's signal-and-wait: the signaler is suspended and the woken process runs immediately — the condition is still true when it resumes, so an if suffices.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mesa's signal-and-continue (used by Java, POSIX pthreads, xv6): the signaler simply continues; the woken process becomes runnable but must re-acquire the monitor lock — by then the condition may have changed.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because of that, Mesa code must re-test the condition in a WHILE loop: while (buffer full) not_full.wait(); — a woken process cannot assume the condition still holds.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hoare lets the woken process rely on the condition (if is enough); Mesa requires while. GATE convention: both are 'monitor signal'; questions that ask who runs next expect: Hoare = woken runs, Mesa = signaler continues.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Hoare: woken runs · Mesa: signaler"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A signal with an empty queue is a no-op in both semantics — this is why Mesa programs must re-check the condition after waking: a signal that arrived 'too early' (before the wait) is simply lost.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Practical note: POSIX pthread_cond_signal and Java's notify use Mesa semantics (signal-and-continue); the pthreads producer-consumer program later in this lesson therefore waits in a while loop inside the mutex.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule of thumb for exams: Hoare (signal-and-wait) — the woken process runs immediately and the signaler waits for the monitor; Mesa (signal-and-continue) — the signaler finishes, the woken process competes for the lock. GATE IT-2006 tests the semaphore implementation of this hand-over via the 'next' semaphore.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Hoare: woken · Mesa: signaler"
+     }
+    }
+   ]
+  }
+ ]
+}

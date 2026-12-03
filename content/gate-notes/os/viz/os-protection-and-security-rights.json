@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "title": "Copy (*), owner (o) and control rights",
+  "width": 640,
+  "height": 424,
+  "narrow": {
+    "width": 340,
+    "height": 424,
+    "below": 560
+  },
+  "intro": "Three special rights make the access matrix usable: a star marks a right as copyable, 'o' marks the owner who may grant rights, 'control' lets one domain edit another domain's row.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "extended rights: * (copy), o (owner), control",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "mx",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 186.6667,
+      "cellH": 28,
+      "rows": [
+        [
+          "domain",
+          "report",
+          "guest-domain"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 106.6667
+      }
+    },
+    {
+      "id": "rl",
+      "type": "text",
+      "x": 40,
+      "y": 212,
+      "text": "right operations, one by one",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "size": 11
+      }
+    },
+    {
+      "id": "ev",
+      "type": "table",
+      "x": 40,
+      "y": 232,
+      "cellW": 280,
+      "cellH": 26,
+      "rows": [
+        [
+          "event",
+          "allowed?"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 160
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 398,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Row admin: report='rwo', guest-domain='control'.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "guest-domain"
+              ],
+              [
+                "admin",
+                "rwo",
+                "control"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "admin: report rwo"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Row editor: report='r*w*', guest-domain='\u2014'.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "guest-domain"
+              ],
+              [
+                "admin",
+                "rwo",
+                "control"
+              ],
+              [
+                "editor",
+                "r*w*",
+                "\u2014"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "editor: report r*w*"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Row guest: report='r', guest-domain='\u2014'.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "guest-domain"
+              ],
+              [
+                "admin",
+                "rwo",
+                "control"
+              ],
+              [
+                "editor",
+                "r*w*",
+                "\u2014"
+              ],
+              [
+                "guest",
+                "r",
+                "\u2014"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "guest: report r"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "editor copies r to guest: because r* is copyable, guest's cell becomes 'r'. Without the star the copy would be denied.",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "copy r: editor\u2192guest -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "guest tries to copy r to admin: guest's cell is plain 'r', no star, so the copy is DENIED (red). A copied right cannot be re-copied unless it was starred.",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ],
+              [
+                "copy r: guest->adm",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "copy r: guest\u2192admin -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "admin, as owner (o), grants w to guest directly: owner can add rights to anyone's cell \u2014 guest's cell becomes 'rw'.",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ],
+              [
+                "copy r: guest->adm",
+                "no"
+              ],
+              [
+                "owner grants w",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "owner grants w to guest -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "admin holds 'control' on guest-domain: control lets a domain MODIFY another domain's row of the matrix \u2014 admin removes guest's w (cell back to 'r').",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ],
+              [
+                "copy r: guest->adm",
+                "no"
+              ],
+              [
+                "owner grants w",
+                "yes"
+              ],
+              [
+                "control deletes w",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "control deletes guest w -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "guest cannot grant w to editor: guest has neither 'o' on report nor 'control' on any domain \u2014 denied (red).",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ],
+              [
+                "copy r: guest->adm",
+                "no"
+              ],
+              [
+                "owner grants w",
+                "yes"
+              ],
+              [
+                "control deletes w",
+                "yes"
+              ],
+              [
+                "guest grants w",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "guest grants w to editor -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: '*' = may copy the right; 'o' = owner, may grant/withdraw rights on the object; 'control' = may edit another domain's row. These three make the matrix manageable.",
+      "patches": [
+        {
+          "id": "ev",
+          "set": {
+            "rows": [
+              [
+                "event",
+                "allowed?"
+              ],
+              [
+                "copy r: ed->guest",
+                "yes"
+              ],
+              [
+                "copy r: guest->adm",
+                "no"
+              ],
+              [
+                "owner grants w",
+                "yes"
+              ],
+              [
+                "control deletes w",
+                "yes"
+              ],
+              [
+                "guest grants w",
+                "no"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "* = copyable | o = owner | control = edit domain row",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "title": "Protection domains: who may touch what",
+  "width": 640,
+  "height": 430,
+  "narrow": {
+    "width": 340,
+    "height": 410,
+    "below": 560
+  },
+  "intro": "A protection domain is the set of (object, rights) pairs one process may use. Three domains D1, D2, D3 and four objects; each arrow is a right the domain holds on the object.",
+  "elements": [
+    {
+      "id": "d1",
+      "type": "node",
+      "cx": 90,
+      "cy": 90,
+      "r": 30,
+      "label": "D1",
+      "tone": "accent",
+      "fill": "none",
+      "mono": false,
+      "size": 13,
+      "narrow": {
+        "cx": 66
+      }
+    },
+    {
+      "id": "d2",
+      "type": "node",
+      "cx": 320.0,
+      "cy": 90,
+      "r": 30,
+      "label": "D2",
+      "tone": "ink",
+      "fill": "none",
+      "mono": false,
+      "size": 13,
+      "narrow": {
+        "cx": 170.0
+      }
+    },
+    {
+      "id": "d3",
+      "type": "node",
+      "cx": 550,
+      "cy": 90,
+      "r": 30,
+      "label": "D3",
+      "tone": "ink",
+      "fill": "none",
+      "mono": false,
+      "size": 13,
+      "narrow": {
+        "cx": 274
+      }
+    },
+    {
+      "id": "report",
+      "type": "node",
+      "cx": 128.0,
+      "cy": 300,
+      "r": 26,
+      "label": "report",
+      "tone": "ink",
+      "fill": "none",
+      "mono": true,
+      "size": 13,
+      "narrow": {
+        "cx": 60,
+        "cy": 290
+      }
+    },
+    {
+      "id": "code",
+      "type": "node",
+      "cx": 288.0,
+      "cy": 300,
+      "r": 26,
+      "label": "code",
+      "tone": "ink",
+      "fill": "none",
+      "mono": true,
+      "size": 13,
+      "narrow": {
+        "cx": 140,
+        "cy": 290
+      }
+    },
+    {
+      "id": "printer",
+      "type": "node",
+      "cx": 448.0,
+      "cy": 300,
+      "r": 26,
+      "label": "printer",
+      "tone": "ink",
+      "fill": "none",
+      "mono": true,
+      "size": 13,
+      "narrow": {
+        "cx": 220,
+        "cy": 290
+      }
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "from": "d1",
+      "to": "report",
+      "head": "end",
+      "label": "rw"
+    },
+    {
+      "id": "a2",
+      "type": "arrow",
+      "from": "d1",
+      "to": "code",
+      "head": "end",
+      "label": "rw"
+    },
+    {
+      "id": "a3",
+      "type": "arrow",
+      "from": "d1",
+      "to": "printer",
+      "head": "end"
+    },
+    {
+      "id": "a4",
+      "type": "arrow",
+      "from": "d2",
+      "to": "report",
+      "head": "end",
+      "label": "r"
+    },
+    {
+      "id": "a5",
+      "type": "arrow",
+      "from": "d2",
+      "to": "code",
+      "head": "end",
+      "label": "r"
+    },
+    {
+      "id": "a6",
+      "type": "arrow",
+      "from": "d2",
+      "to": "printer",
+      "head": "end",
+      "label": "p"
+    },
+    {
+      "id": "a7",
+      "type": "arrow",
+      "from": "d3",
+      "to": "report",
+      "head": "end",
+      "label": "r"
+    },
+    {
+      "id": "a8",
+      "type": "arrow",
+      "from": "d3",
+      "to": "printer",
+      "head": "end",
+      "label": "p"
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 400,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 380,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Domain D1 holds rights rw on report and code, and the special right 'switch' on domain D2 \u2014 it may run AS D2. D1 has no right on printer.",
+      "patches": [
+        {
+          "id": "a1",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "a2",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "a3",
+          "set": {
+            "tone": "muted",
+            "dashed": true
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D1: report rw, code rw, printer \u2014, D2 switch"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Domain D2: read on report and code, print on printer. No switch right \u2014 D2 cannot become D1.",
+      "patches": [
+        {
+          "id": "a4",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "a5",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "a6",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2: report r, code r, printer p"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Domain D3: read on report, print on printer, nothing on code \u2014 D3 may not even read the code.",
+      "patches": [
+        {
+          "id": "a7",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "a8",
+          "set": {
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3: report r, printer p, code \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "A process in D1 executes 'switch to D2'. The kernel checks the matrix: D1 holds 'switch' on D2, so the process's domain changes to D2 (green).",
+      "patches": [
+        {
+          "id": "d2",
+          "set": {
+            "tone": "success",
+            "fill": "success"
+          }
+        },
+        {
+          "id": "d1",
+          "set": {
+            "tone": "muted"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "switch D1->D2 allowed: D1 has switch on D2",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "From D2 the same call fails: D2 has NO switch right on D1, so the kernel denies it (red). Switching is itself a protected operation \u2014 a domain can only enter domains it holds 'switch' on.",
+      "patches": [
+        {
+          "id": "d1",
+          "set": {
+            "tone": "danger",
+            "fill": "danger"
+          }
+        },
+        {
+          "id": "d2",
+          "set": {
+            "tone": "accent",
+            "fill": "accent"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "switch D2->D1 DENIED: no switch right",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "A process in D3 asks to WRITE report. M[D3, report] = 'r' \u2014 write is not in the cell, so the kernel denies it even though D3 can read the same file.",
+      "patches": [
+        {
+          "id": "d3",
+          "set": {
+            "tone": "accent",
+            "fill": "accent"
+          }
+        },
+        {
+          "id": "a7",
+          "set": {
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3 write report DENIED (cell has only r)",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "But the same process may PRINT: M[D3, printer] = 'p' contains the right, so the operation runs. One domain, two verdicts on two objects \u2014 that is the granularity of the matrix.",
+      "patches": [
+        {
+          "id": "a8",
+          "set": {
+            "tone": "success"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3 print ALLOWED (cell has p)",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: a domain is a set of (object, right) pairs; every operation checks the current domain against the matrix; 'switch' is a right on another domain and controls migration. The matrix is the whole policy.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "every op = lookup(current domain, object) in the matrix",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

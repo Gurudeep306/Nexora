@@ -1,0 +1,1195 @@
+{
+ "version": 1,
+ "title": "PYQ 2014: when is cylinder 90 serviced?",
+ "width": 640,
+ "height": 458,
+ "narrow": {
+  "width": 340,
+  "height": 446,
+  "below": 560
+ },
+ "intro": "Head at 100, queue 30, 85, 90, 100, 105, 110, 135, 145 on 0–200, SSTF. How many requests are serviced before 90?",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "PYQ 2014: when is cylinder 90 serviced?",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 100",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total head movement = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "cursor": 100,
+   "ticks": [
+    30,
+    85,
+    90,
+    100,
+    105,
+    110,
+    135,
+    145
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n100",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n105",
+   "type": "node",
+   "cx": 334.7,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 177.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n110",
+   "type": "node",
+   "cx": 349.40000000000003,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 185.60000000000002,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n90",
+   "type": "node",
+   "cx": 290.6,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 154.4,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n85",
+   "type": "node",
+   "cx": 275.9,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 146.6,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n135",
+   "type": "node",
+   "cx": 422.90000000000003,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 224.60000000000002,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n145",
+   "type": "node",
+   "cx": 452.3,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 240.2,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n30",
+   "type": "node",
+   "cx": 114.2,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 60.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "30",
+    "85",
+    "90",
+    "100",
+    "105",
+    "110",
+    "135",
+    "145"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 434,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 422,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "100 → 100 (0 cyl), service 100.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 100
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 100"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 0"
+     }
+    },
+    {
+     "id": "n100",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n100",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "85",
+       "90",
+       "105",
+       "110",
+       "135",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "100 → 105 (5 cyl), service 105.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 105
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 105"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 5"
+     }
+    },
+    {
+     "id": "n105",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n105",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "85",
+       "90",
+       "110",
+       "135",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "105 → 110 (5 cyl), service 110.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 110
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 110"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 10"
+     }
+    },
+    {
+     "id": "n110",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n110",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "85",
+       "90",
+       "135",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "110 → 90 (20 cyl), service 90. — this is the 4th service, so 90 is serviced after 3 requests",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 90
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 90"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 30"
+     }
+    },
+    {
+     "id": "n90",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n90",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "85",
+       "135",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ],
+       [
+        "4",
+        "110",
+        "90",
+        "20"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "90 → 85 (5 cyl), service 85.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 85
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 85"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 35"
+     }
+    },
+    {
+     "id": "n85",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n85",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "135",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ],
+       [
+        "4",
+        "110",
+        "90",
+        "20"
+       ],
+       [
+        "5",
+        "90",
+        "85",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "85 → 135 (50 cyl), service 135.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 135
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 135"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 85"
+     }
+    },
+    {
+     "id": "n135",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n135",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30",
+       "145"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ],
+       [
+        "4",
+        "110",
+        "90",
+        "20"
+       ],
+       [
+        "5",
+        "90",
+        "85",
+        "5"
+       ],
+       [
+        "6",
+        "85",
+        "135",
+        "50"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "135 → 145 (10 cyl), service 145.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 145
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 145"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 95"
+     }
+    },
+    {
+     "id": "n145",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n145",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "30"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ],
+       [
+        "4",
+        "110",
+        "90",
+        "20"
+       ],
+       [
+        "5",
+        "90",
+        "85",
+        "5"
+       ],
+       [
+        "6",
+        "85",
+        "135",
+        "50"
+       ],
+       [
+        "7",
+        "135",
+        "145",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order 100 → 105 → 110 → 90 → 85 → 135 → 145 → 30: cylinder 90 is serviced 4th, i.e. after 3 requests — the answer is 3.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 30
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 30"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 210"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n30",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "100",
+        "100",
+        "0"
+       ],
+       [
+        "2",
+        "100",
+        "105",
+        "5"
+       ],
+       [
+        "3",
+        "105",
+        "110",
+        "5"
+       ],
+       [
+        "4",
+        "110",
+        "90",
+        "20"
+       ],
+       [
+        "5",
+        "90",
+        "85",
+        "5"
+       ],
+       [
+        "6",
+        "85",
+        "135",
+        "50"
+       ],
+       [
+        "7",
+        "135",
+        "145",
+        "10"
+       ],
+       [
+        "8",
+        "145",
+        "30",
+        "115"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF order: 100, 105, 110, 90, 85, 135, 145, 30 — 90 is serviced after 3 requests. Answer: 3.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 210 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

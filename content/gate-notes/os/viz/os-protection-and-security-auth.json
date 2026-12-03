@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "title": "Authentication: knowledge, possession, inherence",
+  "width": 640,
+  "height": 386,
+  "narrow": {
+    "width": 340,
+    "height": 386,
+    "below": 560
+  },
+  "intro": "Proving identity uses factors you know, have or are. A 6-digit OTP has a million possibilities; five online tries give a 0.0005% chance; a 4-word passphrase carries 44 bits of entropy.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "authenticating a user: three factor kinds",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "tb",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 186.6667,
+      "cellH": 28,
+      "rows": [
+        [
+          "factor",
+          "example",
+          "guess chance"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 106.6667
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 360,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Authentication proves WHO you are, using factors: something you KNOW (password, PIN), something you HAVE (phone, smart card), something you ARE (fingerprint, face).",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "factor",
+                "example",
+                "guess chance"
+              ],
+              [
+                "knowledge",
+                "password",
+                "1 in N"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "knowledge: 1 in N"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "A 6-digit one-time password has 1,000,000 possibilities (10^6). One guess succeeds with probability 1/1,000,000.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "factor",
+                "example",
+                "guess chance"
+              ],
+              [
+                "knowledge",
+                "password",
+                "1 in N"
+              ],
+              [
+                "possession",
+                "phone OTP",
+                "1 in 10^6"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "possession: 1 in 10^6"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "An online attacker gets 5 tries before the account locks: success probability 5/1,000,000 = 0.0005% \u2014 small but not zero, which is why OTPs expire and accounts lock.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "factor",
+                "example",
+                "guess chance"
+              ],
+              [
+                "knowledge",
+                "password",
+                "1 in N"
+              ],
+              [
+                "possession",
+                "phone OTP",
+                "1 in 10^6"
+              ],
+              [
+                "inherence",
+                "fingerprint",
+                "sensor err"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "inherence: sensor err"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Offline, a stolen password file is different: the attacker tries unlimited guesses. A 4-word passphrase from a 2048-word dictionary has 44 bits of entropy (4 x log2(2048) = 44) \u2014 far stronger than an 8-character password.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "factor",
+                "example",
+                "guess chance"
+              ],
+              [
+                "knowledge",
+                "password",
+                "1 in N"
+              ],
+              [
+                "possession",
+                "phone OTP",
+                "1 in 10^6"
+              ],
+              [
+                "inherence",
+                "fingerprint",
+                "sensor err"
+              ],
+              [
+                "5 tries",
+                "lockout",
+                "0.0005%"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "5 tries: 0.0005%"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Multi-factor authentication (MFA) combines kinds: password + OTP. The attacker must beat BOTH, so the weaker factor no longer decides the security.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "MFA: beat both factors"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Authentication is not authorisation: once the system KNOWS who you are, the protection mechanisms of the earlier sections decide what you may DO.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "auth != authorisation"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Passwords specifically are weakest against OFFLINE guessing of a stolen file and against phishing; tokens and biometrics raise the cost. That is why banks moved to OTP + device binding.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "sessions expire, HTTPS only"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: OTP space 1,000,000, 5 online tries = 0.0005%, passphrase entropy 44 bits. Use long passphrases and a second factor.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "10^6 OTP, 5 tries = 0.0005%, 44-bit passphrase",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

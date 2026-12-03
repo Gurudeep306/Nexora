@@ -117,15 +117,16 @@
    "id": "up",
    "type": "arrow",
    "from": [
-    328,
+    272,
     216
    ],
    "to": [
-    328,
+    272,
     44
    ],
    "tone": "success",
-   "hidden": true
+   "hidden": true,
+   "label": "read up"
   },
   {
    "id": "ans",

@@ -1101,6 +1101,472 @@
     "source": "nexora"
   },
   {
+    "id": "nx-os-07-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A disk spins at 7200 rpm. What is its average rotational latency in milliseconds?",
+    "options": [
+      {
+        "l": "A",
+        "t": "8.33 ms"
+      },
+      {
+        "l": "B",
+        "t": "4.17 ms"
+      },
+      {
+        "l": "C",
+        "t": "2.08 ms"
+      },
+      {
+        "l": "D",
+        "t": "16.67 ms"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Revolution time = 60,000/7200 = 8.33 ms.",
+      "Average rotational latency is half a revolution: 8.33/2 = 4.17 ms."
+    ],
+    "concept": "Average latency = ½ × 60,000/rpm ms.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the full revolution time, not half of it."
+      }
+    ],
+    "blocks": [
+      "access-def",
+      "trick-timing",
+      "ex-lat-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A disk spins at 10,000 rpm and each track holds 500 sectors of 512 bytes. What is the data transfer rate in bytes per second (round to the nearest integer)?",
+    "answer": [
+      42666667,
+      42666667
+    ],
+    "solution": [
+      "Bytes per track = 500 × 512 = 256,000.",
+      "Revolutions per second = 10,000/60, so rate = 256,000 × 10,000/60 = 42,666,666.67 ≈ 42,666,667 B/s."
+    ],
+    "concept": "Transfer rate = track bytes × rpm/60.",
+    "common_wrong": [
+      {
+        "answer": "256000",
+        "why": "That is the bytes per track, not per second — forgot to multiply by revolutions per second."
+      }
+    ],
+    "blocks": [
+      "access-def",
+      "trick-timing",
+      "ex-cap-2"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A disk has seek time 5 ms, spins at 6000 rpm, and has 400 sectors of 512 bytes per track. What is the total access time in ms to read 2 sectors (average rotational latency is half a revolution)?",
+    "answer": [
+      10.05,
+      10.05
+    ],
+    "solution": [
+      "Revolution = 60,000/6000 = 10 ms; average latency = 5 ms.",
+      "Transfer rate = 400 × 512 × 100 = 20,480,000 B/s; 2 sectors = 1024 B take 1024/20,480,000 s = 0.05 ms.",
+      "Total = 5 + 5 + 0.05 = 10.05 ms."
+    ],
+    "concept": "Access time = seek + ½ revolution + bytes/rate.",
+    "common_wrong": [
+      {
+        "answer": "10",
+        "why": "Forgot the transfer time (small but non-zero)."
+      },
+      {
+        "answer": "15",
+        "why": "Used a full revolution (10 ms) instead of half for the average latency."
+      }
+    ],
+    "blocks": [
+      "access-def",
+      "trick-timing",
+      "ex-access-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which disk scheduling algorithm can let a far-away request wait without bound if new requests keep arriving near the current head position?",
+    "options": [
+      {
+        "l": "A",
+        "t": "FCFS"
+      },
+      {
+        "l": "B",
+        "t": "SSTF"
+      },
+      {
+        "l": "C",
+        "t": "SCAN"
+      },
+      {
+        "l": "D",
+        "t": "LOOK"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "SSTF always picks the nearest pending request, so a steady stream of close requests starves the far one.",
+      "FCFS serves in arrival order; SCAN and LOOK sweep the whole disk, bounding every wait to about one sweep."
+    ],
+    "concept": "SSTF starvation; SCAN/LOOK bound the wait.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "SCAN bounds the wait — every request is served within one full sweep."
+      }
+    ],
+    "blocks": [
+      "sstf-def",
+      "trap-sstf-starve",
+      "scan-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The head is at track 20 and the FIFO queue is 60, 10, 45, 5 on a 100-track disk. Total head movement under FCFS?",
+    "answer": [
+      165,
+      165
+    ],
+    "solution": [
+      "Path 20→60→10→45→5: |20−60| + |60−10| + |10−45| + |45−5| = 40 + 50 + 35 + 40 = 165."
+    ],
+    "concept": "FCFS total = Σ|Δ| along queue order from the head.",
+    "common_wrong": [
+      {
+        "answer": "125",
+        "why": "Forgot the first move from the head position (20→60 = 40)."
+      }
+    ],
+    "blocks": [
+      "fcfs-def",
+      "trick-path-sum",
+      "ex-fcfs-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same head (20) and queue (60, 10, 45, 5): total head movement under SSTF?",
+    "answer": [
+      70,
+      70
+    ],
+    "solution": [
+      "SSTF path 20→10→5→45→60: 10 + 5 + 40 + 15 = 70."
+    ],
+    "concept": "SSTF always takes the nearest pending cylinder.",
+    "common_wrong": [
+      {
+        "answer": "165",
+        "why": "That is the FCFS answer — SSTF reorders to 10, 5, 45, 60."
+      }
+    ],
+    "blocks": [
+      "sstf-def",
+      "trick-path-sum",
+      "ex-sstf-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same head (20) and queue (60, 10, 45, 5), 100 tracks (0–99), arm moving up: total head movement under SCAN (sweep to track 99 and back)?",
+    "answer": [
+      173,
+      173
+    ],
+    "solution": [
+      "Sweep up: 99 − 20 = 79. Sweep back down to the lowest request 5: 99 − 5 = 94. Total = 79 + 94 = 173."
+    ],
+    "concept": "SCAN total = (last cylinder − head) + (last cylinder − lowest request).",
+    "common_wrong": [
+      {
+        "answer": "94",
+        "why": "Counted only the way back; the sweep up to 99 counts too."
+      }
+    ],
+    "blocks": [
+      "scan-def",
+      "trick-scan-total",
+      "ex-scan-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same data, arm moving up: total head movement under C-SCAN (jump to cylinder 0 counts)?",
+    "answer": [
+      188,
+      188
+    ],
+    "solution": [
+      "Requests below the head (20) are 10 and 5; above are 45 and 60.",
+      "Sweep 20→45→60→99: 79. Jump 99→0: 99. Sweep 0→5→10: 10. Total = 79 + 99 + 10 = 188."
+    ],
+    "concept": "C-SCAN total = (n−1−h) + (n−1) + max(low requests).",
+    "common_wrong": [
+      {
+        "answer": "173",
+        "why": "That is SCAN; C-SCAN adds the counted jump 99→0 plus the sweep up to the highest low request (10)."
+      },
+      {
+        "answer": "223",
+        "why": "Used 45 as the highest low request, but 45 is above the head 20, so it is served on the way up."
+      }
+    ],
+    "blocks": [
+      "cscan-def",
+      "trick-scan-total",
+      "ex-cscan-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same data, arm moving up: total head movement under LOOK (reverse at the last request)?",
+    "answer": [
+      95,
+      95
+    ],
+    "solution": [
+      "Up to the highest request 60: 60 − 20 = 40. Down to the lowest 5: 60 − 5 = 55. Total = 95."
+    ],
+    "concept": "LOOK total = (H − h) + (H − L).",
+    "common_wrong": [
+      {
+        "answer": "173",
+        "why": "That is SCAN — LOOK turns at 60, not at 99."
+      }
+    ],
+    "blocks": [
+      "look-def",
+      "trick-scan-total",
+      "ex-look-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same data, arm moving up: total head movement under C-LOOK (jump to the lowest request)?",
+    "answer": [
+      100,
+      100
+    ],
+    "solution": [
+      "Up to the highest request 60: 60 − 20 = 40. Jump 60→lowest request 5: 55. Sweep 5→10: 5. Total = 40 + 55 + 5 = 100."
+    ],
+    "concept": "C-LOOK total = (H−h) + (H−L) + (max L − L).",
+    "common_wrong": [
+      {
+        "answer": "95",
+        "why": "That is LOOK; C-LOOK's jump goes to the lowest request 5 and then sweeps up to the highest low request 10."
+      },
+      {
+        "answer": "135",
+        "why": "Used 45 as a low request, but 45 > head 20, so it is served on the upward sweep."
+      }
+    ],
+    "blocks": [
+      "look-def",
+      "trick-path-sum",
+      "ex-clook-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A disk has 8 tracks per cylinder and 16 sectors per track. The CHS address of linear block 1000 is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "cylinder 7, track 6, sector 8"
+      },
+      {
+        "l": "B",
+        "t": "cylinder 7, track 8, sector 6"
+      },
+      {
+        "l": "C",
+        "t": "cylinder 6, track 7, sector 8"
+      },
+      {
+        "l": "D",
+        "t": "cylinder 8, track 6, sector 7"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Sectors per cylinder = 8 × 16 = 128. Cylinder = ⌊1000/128⌋ = 7, remainder 104.",
+      "Track = ⌊104/16⌋ = 6, sector = 104 mod 16 = 8."
+    ],
+    "concept": "CHS from linear block: divide by t·s, then by s.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Swapped the track and sector divisions."
+      }
+    ],
+    "blocks": [
+      "chs-def",
+      "ex-chs-1",
+      "ex-chs-2"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q12",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about disk scheduling are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "SSTF always gives the minimum possible total head movement"
+      },
+      {
+        "l": "B",
+        "t": "Under SCAN, every request waits at most about one full sweep of the arm"
+      },
+      {
+        "l": "C",
+        "t": "Seek time is proportional to the number of tracks crossed"
+      },
+      {
+        "l": "D",
+        "t": "LOOK never moves past the last request in the current direction"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "SSTF is greedy: a different order can beat it (e.g. head 50, requests 40, 60, 10, 80: SSTF 120, best 100).",
+      "SCAN sweeps the whole disk in each direction, so no request waits longer than one sweep — true.",
+      "Seek time is not linear: the arm's inertia makes short hops cheaper per track — false.",
+      "LOOK reverses at the last request, so it never travels the empty end — true."
+    ],
+    "concept": "SSTF greedy not optimal; SCAN bounds wait; seek non-linear; LOOK turns at last request.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "SSTF is greedy — a non-greedy order can have smaller total movement."
+      }
+    ],
+    "blocks": [
+      "sstf-def",
+      "scan-def",
+      "look-def",
+      "seek-shape",
+      "ex-sstf-opt"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An arm moves a total of 150 cylinders and reverses direction twice while servicing requests. If moving costs 20 mW per 100 cylinders and each reversal costs 15 mW, what is the total power in mW?",
+    "answer": [
+      60,
+      60
+    ],
+    "solution": [
+      "Movement: 150/100 × 20 = 30 mW. Reversals: 2 × 15 = 30 mW. Total = 60 mW."
+    ],
+    "concept": "Power = movement/100 × 20 mW + reversals × 15 mW (GATE 2018 pattern).",
+    "common_wrong": [
+      {
+        "answer": "45",
+        "why": "Counted only one reversal, or forgot the movement term."
+      }
+    ],
+    "blocks": [
+      "sstf-def",
+      "trick-path-sum",
+      "ex-power-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-03-q14",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A disk has 4 surfaces, 250 tracks per surface, 32 sectors per track of 512 bytes, and 8 bytes of formatting overhead per sector. The formatted capacity is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "16,384,000 bytes"
+      },
+      {
+        "l": "B",
+        "t": "16,128,000 bytes"
+      },
+      {
+        "l": "C",
+        "t": "16,000,000 bytes"
+      },
+      {
+        "l": "D",
+        "t": "15,872,000 bytes"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Usable bytes per sector = 512 − 8 = 504.",
+      "Capacity = 4 × 250 × 32 × 504 = 16,128,000 bytes (option A forgets the overhead)."
+    ],
+    "concept": "Formatted capacity subtracts per-sector overhead.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "4 × 250 × 32 × 512 ignores the 8-byte-per-sector formatting overhead."
+      }
+    ],
+    "blocks": [
+      "geometry-def",
+      "ex-cap-1"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-os-07-04-q01",
     "type": "MCQ",
     "marks": 1,
@@ -1574,6 +2040,1034 @@
       "polling-def",
       "interrupt-def",
       "dma-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A RAID 0 array uses four disks of 1 TB each. What is the usable capacity of the array, and how many simultaneous disk failures can it survive?",
+    "answer": "A",
+    "solution": [
+      "RAID 0 stripes data over all n disks with no redundancy: usable = n x d = 4 x 1 TB = 4 TB.",
+      "Fault tolerance of RAID 0 is 0: any one dead disk breaks every stripe."
+    ],
+    "concept": "RAID 0 capacity = n*d, fault tolerance 0.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is RAID 5's rule (n-1)*d — RAID 0 has no parity disk."
+      },
+      {
+        "answer": "D",
+        "why": "RAID 0 has no redundancy at all; one failure loses the array."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "trick-capacity"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "4 TB, 0 failures"
+      },
+      {
+        "l": "B",
+        "t": "3 TB, 1 failure"
+      },
+      {
+        "l": "C",
+        "t": "1 TB, 1 failure"
+      },
+      {
+        "l": "D",
+        "t": "4 TB, 1 failure"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A RAID 5 array uses six disks of 2 TB each. The usable capacity, in TB (integer), is ______",
+    "answer": [
+      10,
+      10
+    ],
+    "solution": [
+      "RAID 5 spends one disk's worth of the array on parity: usable = (n-1) x d = 5 x 2 = 10 TB.",
+      "All disks are equal, so the smallest-disk rule changes nothing here."
+    ],
+    "concept": "RAID 5 usable capacity = (n-1) x smallest disk.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "Using n*d: forgetting the parity disk."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "ex-raid5-cap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A RAID 10 array uses four disks of 4 TB each. The usable capacity, in TB (integer), is ______",
+    "answer": [
+      8,
+      8
+    ],
+    "solution": [
+      "RAID 10 stripes mirror pairs: half the disks are copies, so usable = (n/2) x d = 2 x 4 = 8 TB.",
+      "Each pair survives losing one of its two disks."
+    ],
+    "concept": "RAID 10 usable capacity = (n/2) x smallest disk.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "That is RAID 5's (n-1)*d — RAID 10 mirrors, so half the disks are copies."
+      },
+      {
+        "answer": 16,
+        "why": "Using n*d: forgetting the mirroring cost."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "ex-raid10-cap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which RAID configuration can survive any two simultaneous disk failures and still serve all data?",
+    "answer": "C",
+    "solution": [
+      "RAID 6 stores two parity blocks (P and Q) per stripe, so any two lost disks can be reconstructed.",
+      "RAID 5 survives only one; RAID 10 survives one per mirror pair (two in the same pair kill it); RAID 1 one per pair."
+    ],
+    "concept": "Only RAID 6 has two-parity protection.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "RAID 5's single parity recovers only one lost disk."
+      },
+      {
+        "answer": "B",
+        "why": "RAID 10 fails if both disks of one mirror pair die."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "choose-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "RAID 5"
+      },
+      {
+        "l": "B",
+        "t": "RAID 10"
+      },
+      {
+        "l": "C",
+        "t": "RAID 6"
+      },
+      {
+        "l": "D",
+        "t": "RAID 1"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The parity bit (XOR of all bits) of the 8-bit string 11010110 is ______",
+    "answer": [
+      1,
+      1
+    ],
+    "solution": [
+      "Count the 1s: 1,1,0,1,0,1,1,0 has five 1s — odd.",
+      "XOR of all bits = 1 when the number of 1s is odd (odd parity bit)."
+    ],
+    "concept": "Parity bit = XOR of the string; odd number of 1s gives 1.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Counting four 1s (missing one) or using even-parity convention; XOR of the bits is 1^1^0^1^0^1^1^0 = 1."
+      }
+    ],
+    "blocks": [
+      "parity-def",
+      "ex-parity-compute"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "RAID configurations of disks are used to provide (one or more may be correct):",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Mirroring and parity let the array survive disk failures (fault tolerance).",
+      "Striping reads and writes several disks in parallel (high speed).",
+      "Data density is a property of each disk's platters; redundancy actually lowers usable capacity.",
+      "RAID is not a backup: mirrored copies faithfully copy deletions and corruption too."
+    ],
+    "concept": "RAID provides fault tolerance and speed, never density or backup (GATE 1999 pattern).",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Density per disk is hardware, not a RAID feature."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "RAID does not protect against deletion or corruption — that is what backups are for."
+      }
+    ],
+    "blocks": [
+      "raid-def",
+      "raid-gate"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Fault tolerance against disk failure"
+      },
+      {
+        "l": "B",
+        "t": "Higher speed via parallel I/O"
+      },
+      {
+        "l": "C",
+        "t": "Higher data density per disk"
+      },
+      {
+        "l": "D",
+        "t": "Automatic backup of deleted files"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Four disks are striped round-robin. Reading one chunk from one disk takes 8 ms. Reading 6 chunks (chunks 0-5) from the array takes ______ ms (disks work in parallel).",
+    "answer": [
+      16,
+      16
+    ],
+    "solution": [
+      "ceil(6/4) = 2 rounds of parallel reads: chunks 0-3 in round 1, chunks 4-5 in round 2.",
+      "Time = 2 x 8 = 16 ms (one disk would need 6 x 8 = 48 ms)."
+    ],
+    "concept": "Striped read time = ceil(chunks/n) x per-chunk time.",
+    "common_wrong": [
+      {
+        "answer": 48,
+        "why": "Reading sequentially on one disk instead of using the 4-way parallelism."
+      },
+      {
+        "answer": 8,
+        "why": "Assuming all 6 chunks fit in one round; only 4 disks exist."
+      }
+    ],
+    "blocks": [
+      "stripe-def",
+      "ex-stripe-time"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The main disadvantage of RAID 4 compared with RAID 5 (same number of disks, same capacity) is:",
+    "answer": "B",
+    "solution": [
+      "Both RAID 4 and RAID 5 use (n-1)*d and survive one failure; the difference is parity placement.",
+      "In RAID 4 all parity blocks sit on one disk, so every small write's parity update hits that disk; in RAID 5 the parity rotates."
+    ],
+    "concept": "RAID 4's fixed parity disk is the write bottleneck; RAID 5 rotates parity.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Capacity is identical: (n-1)*d in both."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "small-write"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Lower usable capacity"
+      },
+      {
+        "l": "B",
+        "t": "The single dedicated parity disk is updated on every write and becomes the bottleneck"
+      },
+      {
+        "l": "C",
+        "t": "It cannot survive any disk failure"
+      },
+      {
+        "l": "D",
+        "t": "It does not stripe the data"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A failed 2 TB disk in a RAID 5 array is replaced; the controller rebuilds at a sustained 100 MB/s (10^8 bytes/s). The array stays degraded for ______ seconds (integer).",
+    "answer": [
+      20000,
+      20000
+    ],
+    "solution": [
+      "Rebuild time = capacity / rate = 2 x 10^12 B / 10^8 B/s = 20,000 s.",
+      "That is about 5.6 hours, during which a second failure would lose the array."
+    ],
+    "concept": "Rebuild time = disk size / rebuild rate.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "Dividing TB by MB/s without converting units (10^12 vs 10^6)."
+      }
+    ],
+    "blocks": [
+      "rebuild-def",
+      "ex-rebuild-time"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q10",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A crash hits after the data-bitmap write but before the inode write of an append. Afterwards the bitmap marks block 9 used, but no inode references block 9. At the next boot fsck will:",
+    "answer": "A",
+    "solution": [
+      "The block is marked used but referenced by no inode — an orphan.",
+      "fsck's rule trusts the inode table: a block no inode references is free, so the bitmap bit is cleared."
+    ],
+    "concept": "fsck frees orphan blocks (bitmap says used, no inode claims it).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "fsck never invents file ownership; it trusts inodes, and no inode claims block 9."
+      },
+      {
+        "answer": "C",
+        "why": "The directory entry is not the inconsistent structure here."
+      }
+    ],
+    "blocks": [
+      "fsck-def",
+      "crash-def",
+      "ex-fsck-repair"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Clear the bitmap bit, freeing block 9"
+      },
+      {
+        "l": "B",
+        "t": "Allocate an inode that claims block 9"
+      },
+      {
+        "l": "C",
+        "t": "Remove the directory entry of the file"
+      },
+      {
+        "l": "D",
+        "t": "Leave the disk unchanged"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "With ordered (metadata) journaling, appending one data block to a file requires a total of ______ disk writes (data block direct + journal writes + checkpoint writes).",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "Ordered mode: 1 direct data write, then 4 journal writes (TxB, inode, bitmap, TxE), then 2 checkpoint writes (inode, bitmap).",
+      "Total = 1 + 4 + 2 = 7 (without journaling it would be 3; data journaling would be 8)."
+    ],
+    "concept": "Ordered journaling append cost = 1 + 4 + 2 = 7 writes.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "That is the no-journaling cost."
+      },
+      {
+        "answer": 8,
+        "why": "That is full data journaling, which also journals the data block."
+      }
+    ],
+    "blocks": [
+      "journal-def",
+      "journal-modes",
+      "ex-journal-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-05-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A journaling file system crashes after TxB and the metadata blocks were written to the journal, but BEFORE the commit record TxE. On recovery the file system will:",
+    "answer": "B",
+    "solution": [
+      "The commit record is the atomicity point: without TxE the transaction never happened.",
+      "Recovery discards the journal entries and leaves the final structures as they were — consistent."
+    ],
+    "concept": "Crash before commit -> transaction ignored; after commit -> replayed.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Only COMMITTED transactions (with TxE) are replayed."
+      }
+    ],
+    "blocks": [
+      "journal-def",
+      "ex-journal-crash",
+      "trick-journal"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Replay the journal entries anyway"
+      },
+      {
+        "l": "B",
+        "t": "Ignore the uncommitted transaction"
+      },
+      {
+        "l": "C",
+        "t": "Run fsck on the whole disk"
+      },
+      {
+        "l": "D",
+        "t": "Treat the journal as corrupt and erase it"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q13",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about a RAID 5 array of n equal disks are TRUE? (one or more may be correct)",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "One parity block per stripe recovers any single lost disk: exactly one failure survived.",
+      "Usable = (n-1) x smallest disk (parity costs one disk).",
+      "A second simultaneous failure is fatal (no redundancy left during degraded mode).",
+      "Small write: read old data + old parity, write new data + new parity = 2R + 2W."
+    ],
+    "concept": "RAID 5: (n-1)*d, one failure, small-write penalty 2R+2W.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "RAID 5 has only one parity block — two failures cannot both be recovered (that is RAID 6)."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "small-write",
+      "trap-rebuild-risk"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "It survives exactly one disk failure"
+      },
+      {
+        "l": "B",
+        "t": "Its usable capacity is (n-1) times the smallest disk"
+      },
+      {
+        "l": "C",
+        "t": "It survives any two simultaneous disk failures"
+      },
+      {
+        "l": "D",
+        "t": "A small write costs 2 reads + 2 writes"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-07-05-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server has six disks of 1 TB each and the data must survive two simultaneous disk failures. Using RAID 6, the usable capacity in TB (integer) is ______",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Only RAID 6 survives two failures: usable = (n-2) x d = 4 x 1 = 4 TB.",
+      "(RAID 5 would give 5 TB but survives only one failure.)"
+    ],
+    "concept": "RAID 6 capacity = (n-2) x smallest disk; it is the two-failure level.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That is RAID 5's (n-1)*d, which survives only one failure."
+      }
+    ],
+    "blocks": [
+      "levels-def",
+      "ex-choose-level"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following best defines a protection domain in an operating system?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The set of hardware devices a process may use"
+      },
+      {
+        "l": "B",
+        "t": "The set of (object, access-right) pairs the process is currently allowed to use"
+      },
+      {
+        "l": "C",
+        "t": "The memory address range reserved for one process"
+      },
+      {
+        "l": "D",
+        "t": "The list of system calls the kernel provides"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A domain is exactly the set of (object, right) pairs checked at every access; devices, address ranges and the syscall table are not domains."
+    ],
+    "concept": "A protection domain is the current set of (object, right) pairs.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "An address range is part of memory protection, not the definition of a domain."
+      }
+    ],
+    "blocks": [
+      "domain-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An access matrix has rows D1 = {report: rw, code: rw, printer: -, D2: switch}, D2 = {report: r, code: r, printer: p, D2: -}, D3 = {report: r, code: -, printer: p, D2: -}. Consider the five requests: D1 write report; D3 read code; D2 print printer; D3 write report; D2 read report. How many of the five are allowed?",
+    "answer": 3,
+    "solution": [
+      "D1 w report: cell rw contains w -> allowed. D3 r code: cell empty -> denied. D2 p printer: cell p -> allowed. D3 w report: cell r lacks w -> denied. D2 r report: cell r -> allowed.",
+      "3 of 5 requests are allowed."
+    ],
+    "concept": "An operation is allowed iff the right is in the current domain's cell of the access matrix.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Counting D3 write report as allowed forgets the cell holds only r."
+      },
+      {
+        "answer": 2,
+        "why": "Counting D3 read code as allowed confuses an empty cell with a granted right."
+      }
+    ],
+    "blocks": [
+      "matrix-def",
+      "matrix-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In an access-control list (ACL) stored with an object, a domain that has NO entry in the list is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Allowed read but denied write"
+      },
+      {
+        "l": "B",
+        "t": "Denied everything (default deny)"
+      },
+      {
+        "l": "C",
+        "t": "Treated as the owner"
+      },
+      {
+        "l": "D",
+        "t": "Allowed everything until an entry is added"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ACLs are whitelists: no entry means no rights. The kernel scans the object's list for the caller's entry and denies if none exists or the right is missing."
+    ],
+    "concept": "ACL default is deny: no entry = no access.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "There is no implicit read right in an ACL."
+      }
+    ],
+    "blocks": [
+      "acl-def",
+      "acl-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 120 domains and 800 objects. Storing the access matrix densely costs 2 bytes per cell; storing it sparsely costs 12 bytes per non-empty (domain, object, rights) entry. At how many non-empty entries does the sparse list become exactly as large as the dense matrix (the break-even count)?",
+    "answer": 16000,
+    "solution": [
+      "Dense bytes = 120 x 800 x 2 = 192000. Break-even entries = 192000 / 12 = 16000.",
+      "Below 16000 non-empty entries the sparse list is smaller; above it the dense matrix wins."
+    ],
+    "concept": "Break-even = dense bytes / bytes per sparse entry.",
+    "common_wrong": [
+      {
+        "answer": 96000,
+        "why": "That is the cell count, not the break-even; divide the dense byte cost by the entry size."
+      }
+    ],
+    "blocks": [
+      "storage-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the extended access-matrix rights are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A right marked with * (e.g. r*) may be copied to another domain's cell"
+      },
+      {
+        "l": "B",
+        "t": "A copied right can always be copied again by its new holder"
+      },
+      {
+        "l": "C",
+        "t": "The owner right (o) on an object lets the holder grant or withdraw rights on that object"
+      },
+      {
+        "l": "D",
+        "t": "The control right on a domain lets the holder edit that domain's row of the matrix"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: true, the star marks the right copyable. B: false — the copy lands as a plain (unstarred) right. C: true, owner acts on the object. D: true, control acts on the domain's row."
+    ],
+    "concept": "* = copyable, o = owner of the object, control = editor of a domain's row; copied rights are not re-copyable unless starred.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is false: only starred rights propagate, and the star itself is not copied."
+      }
+    ],
+    "blocks": [
+      "rights-ext",
+      "rights-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Capability lists: D1 holds tickets {#7 report:rw, #9 printer:p}, D2 holds {#8 report:r}, D3 holds {}. Four requests are made: D1 presents #7 for write on report; D2 presents #8 for read on report; D2 presents #7 for write on report; D3 presents #9 for print on printer. How many requests are allowed?",
+    "answer": 2,
+    "solution": [
+      "A request is allowed iff the ticket id is in the presenter's own list AND the object and right match: #7 in D1 with rw -> allowed; #8 in D2 with r -> allowed; #7 is not in D2's list -> denied; D3's list is empty -> denied.",
+      "2 of 4 allowed."
+    ],
+    "concept": "A capability is valid only in the domain it was issued to; possession of the ticket is the right.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Accepting D2's presentation of #7 forgets the ticket is only valid in D1's list."
+      }
+    ],
+    "blocks": [
+      "caps-def",
+      "caps-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the lock-key mechanism, object 'report' has lock 1011 and a capability C2 carries key 0011 for report with right r. The access check:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Succeeds, because 0011 is a bitwise subset of 1011"
+      },
+      {
+        "l": "B",
+        "t": "Fails, because the key must EQUAL the lock (0011 != 1011)"
+      },
+      {
+        "l": "C",
+        "t": "Succeeds, because the capability holds the right r"
+      },
+      {
+        "l": "D",
+        "t": "Fails, because locks apply only to printers"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The lock-key check is key == lock plus the right present. 0011 != 1011, so the lock does not open even though the right r is present."
+    ],
+    "concept": "Lock-key access requires exact key-lock equality, not a subset match.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Subset is not enough; the comparison is equality of the bit patterns."
+      }
+    ],
+    "blocks": [
+      "lockkey-def",
+      "lock-key-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A full application could be granted 9 rights (read/write mail, read/write contacts, read/write files, network send, install, administer). Its mail-reader component needs only 2 of them (read mail, network send). What percentage of the full set is avoided by least privilege? (Answer to the nearest integer percent, or give a range if not exact.)",
+    "answer": [
+      77,
+      78
+    ],
+    "solution": [
+      "Avoided = 9 - 2 = 7 rights. Percentage avoided = 7/9 x 100 = 77.78%, i.e. about 78%."
+    ],
+    "concept": "Least privilege: give only the rights needed; avoided fraction = (full - needed)/full.",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "22% is the fraction KEPT (2/9), not the fraction avoided."
+      }
+    ],
+    "blocks": [
+      "least-def",
+      "least-viz",
+      "ex-least-math"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process with real uid 1000 execs a binary with the setuid bit owned by root. Immediately after the exec, which uid equals 0?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The real uid"
+      },
+      {
+        "l": "B",
+        "t": "The effective uid"
+      },
+      {
+        "l": "C",
+        "t": "The saved uid"
+      },
+      {
+        "l": "D",
+        "t": "The real and saved uid"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "exec of a setuid-root binary sets the EFFECTIVE uid to the file's owner (0). Real stays 1000; in the standard model the saved id is also set from the previous effective id. Every permission check uses the effective uid."
+    ],
+    "concept": "The kernel authorises with the effective uid; setuid binaries change only that at exec.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The real uid identifies who started the process; it is not what the kernel checks."
+      }
+    ],
+    "blocks": [
+      "unix-ids-def",
+      "unix-ids-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A setuid-root process has (real, effective, saved) = (1000, 0, 0). It calls seteuid(1000), then seteuid(0). Why is the second call allowed?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Because the real uid is 1000"
+      },
+      {
+        "l": "B",
+        "t": "Because the saved uid is still 0, and seteuid may set the effective id to the real OR the saved id"
+      },
+      {
+        "l": "C",
+        "t": "Because any process may raise its effective id to 0"
+      },
+      {
+        "l": "D",
+        "t": "Because seteuid is not checked at all"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "seteuid(x) is permitted when x equals the real or the saved id. Here saved = 0, so toggling back to 0 is allowed. setuid(1000) instead would set all three ids and drop root permanently."
+    ],
+    "concept": "The saved id lets a setuid process toggle its effective id between real and saved.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "A non-privileged process may only set euid to its own real/effective/saved ids, never to 0 freely."
+      }
+    ],
+    "blocks": [
+      "unix-ids-def",
+      "ex-setuid-seq"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A one-time password is a 6-digit code, checked online with lockout after 5 failed attempts. What is the probability (in percent) that an attacker guesses the correct code within the 5 allowed tries?",
+    "answer": 0.0005,
+    "solution": [
+      "Total codes = 10^6. Five tries give probability 5/10^6 = 5e-6 = 0.0005%."
+    ],
+    "concept": "Online guessing probability = allowed tries / size of the code space.",
+    "common_wrong": [
+      {
+        "answer": 0.5,
+        "why": "0.5% would be 5 tries out of 1000 codes; the space here is 10^6."
+      }
+    ],
+    "blocks": [
+      "auth-def",
+      "auth-viz",
+      "ex-otp"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A passphrase is 4 words chosen independently from a dictionary of 2048 words. What is its entropy in bits?",
+    "answer": 44,
+    "solution": [
+      "Entropy = 4 x log2(2048) = 4 x 11 = 44 bits."
+    ],
+    "concept": "Passphrase entropy = words x log2(dictionary size).",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "11 bits is the entropy of ONE word; four words give 44."
+      }
+    ],
+    "blocks": [
+      "auth-def",
+      "passwords-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A stolen password file has 100 users. Each password is stored as a salted slow hash, and an attacker tries a dictionary of 1000 guesses per user. How many hash computations does the attacker need in total against the salted file, versus a single unsalted hash table? Give the salted total.",
+    "answer": 100000,
+    "solution": [
+      "Unsalted: one precomputed table of 1000 hashes covers all users. Salted: each user's salt makes the digest unique, so the attacker needs 100 users x 1000 guesses = 100000 hash computations — a 100x penalty."
+    ],
+    "concept": "Salting removes the one-table-fits-all amortisation: work multiplies by the number of users.",
+    "common_wrong": [
+      {
+        "answer": 1000,
+        "why": "1000 is the unsalted cost; with per-user salts every guess must be re-hashed per user."
+      }
+    ],
+    "blocks": [
+      "passwords-def",
+      "passwords-viz",
+      "ex-salt"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "char buf[8]; strcpy(buf, \"security\"); How many bytes are written past the end of buf, and which call is the safe replacement?",
+    "options": [
+      {
+        "l": "A",
+        "t": "0 bytes overflow; strcpy is safe because the string fits"
+      },
+      {
+        "l": "B",
+        "t": "1 byte (the terminating NUL) overflows; use snprintf(buf, 8, \"%s\", s) and check its return value"
+      },
+      {
+        "l": "C",
+        "t": "8 bytes overflow; use strncpy(buf, s, 8)"
+      },
+      {
+        "l": "D",
+        "t": "9 bytes overflow; there is no safe alternative"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "\"security\" is 8 characters; strcpy also writes the NUL, so 9 bytes go into an 8-byte buffer: exactly 1 byte past the end. snprintf(buf, 8, ...) writes at most 7 chars + NUL and returns 8 (the length it would have needed), which the program can check."
+    ],
+    "concept": "Buffer overflow = writing past the buffer; bounded copies + return-value checks are the fix.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "strncpy(buf, s, 8) copies 8 bytes without a NUL, leaving the buffer unterminated — not the safe fix."
+      }
+    ],
+    "blocks": [
+      "buffer-def",
+      "buffer-viz",
+      "ex-overflow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-06-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about malware classes are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A trojan horse does not copy itself; the user is tricked into installing it"
+      },
+      {
+        "l": "B",
+        "t": "A worm copies itself across the network to vulnerable hosts without needing a user"
+      },
+      {
+        "l": "C",
+        "t": "A logic bomb fires when a trigger condition occurs (e.g. a date)"
+      },
+      {
+        "l": "D",
+        "t": "A rootkit makes its processes and files visible to standard tools like ps"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A, B, C are true. D is false: a rootkit HIDES itself from the OS's own tools."
+    ],
+    "concept": "Malware is classified by how it spreads and what triggers it: trojan, virus, worm, logic bomb, backdoor, rootkit.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D reverses the definition: a rootkit conceals its presence."
+      }
+    ],
+    "blocks": [
+      "malware-classes",
+      "malware-viz"
     ],
     "source": "nexora"
   }

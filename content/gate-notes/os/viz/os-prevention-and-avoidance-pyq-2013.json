@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "title": "GATE 2013 Q16 walkthrough",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "Four candidate P-operation orders for X, Y, Z over semaphores a-d; the last column shows whether the implied precedence graph has a cycle.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "GATE 2013 Q16: a deadlock-free P order",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 120.0,
+   "cellH": 36,
+   "rows": [
+    [
+     "opt",
+     "X",
+     "Y",
+     "Z",
+     "order?"
+    ],
+    [
+     "A",
+     "a b c",
+     "b c d",
+     "c d a",
+     "cycle"
+    ],
+    [
+     "B",
+     "b a c",
+     "b c d",
+     "a c d",
+     "b<a<c<d"
+    ],
+    [
+     "C",
+     "b a c",
+     "c b d",
+     "a c d",
+     "cycle"
+    ],
+    [
+     "D",
+     "a b c",
+     "c b d",
+     "c d a",
+     "cycle"
+    ]
+   ],
+   "header": true,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "cellW": 63.2,
+    "cellH": 42
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 330,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 302,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 352
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Option A: X takes a,b,c; Y takes b,c,d; Z takes c,d,a. 'Takes u before v' means u must be globally lower than v: a<b<c, b<c<d, c<d<a — together a<b<c<d<a, a CYCLE: deadlock possible.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "A: cycle a<b<c<d<a",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: X b,a,c; Y b,c,d; Z a,c,d gives constraints b<a, a<c, b<c, c<d — a consistent total order b<a<c<d. Every process requests in increasing global order, so circular wait is impossible.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "B: total order b<a<c<d",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: X b,a,c; Y c,b,d gives b<a<c and c<b — cycle b<a<c<b. Deadlock possible.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "C: cycle b<a<c<b",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: X a,b,c; Y c,b,d gives a<b<c and c<b — cycle b<c<b. Deadlock possible.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "D: cycle b<c<b",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The test: collect every 'u before v' pair from all processes' P orders; if they admit one total order (acyclic), the scheme is deadlock-free; a cycle means two processes can deadlock.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "collect u<v pairs; acyclic => deadlock-free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only option B is acyclic. Answer: B.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "answer: B",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verified by exhaustive interleaving search in the check: with option B no reachable state has every unfinished process blocked; with A, C and D a deadlock state is reachable.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "brute force agrees: only B",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final: the P operations must follow one global semaphore order. Key B.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "key: B",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "title": "dup2 and the shell pipeline",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 352,
+  "below": 560
+ },
+ "intro": "dup2 makes the child's stdout point at the pipe; echo's output flows to the parent's read.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "dup2(fd[1], 1): the child's stdout becomes the pipe",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "chi",
+   "type": "box",
+   "x": 30,
+   "y": 60,
+   "w": 120,
+   "h": 44,
+   "label": "child",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "pp",
+   "type": "box",
+   "x": 210,
+   "y": 60,
+   "w": 120,
+   "h": 44,
+   "label": "pipe write end",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 130
+   }
+  },
+  {
+   "id": "par",
+   "type": "box",
+   "x": 30,
+   "y": 160,
+   "w": 120,
+   "h": 44,
+   "label": "parent",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "rd",
+   "type": "box",
+   "x": 210,
+   "y": 160,
+   "w": 120,
+   "h": 44,
+   "label": "pipe read end",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 130
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "chi",
+   "to": "pp",
+   "label": "dup2",
+   "tone": "accent",
+   "curve": 0.3
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "pp",
+   "to": "rd",
+   "label": "echo writes → pipe",
+   "tone": "muted",
+   "curve": -0.3
+  },
+  {
+   "id": "bytes",
+   "type": "queue",
+   "x": 30,
+   "y": 250,
+   "cell": 44,
+   "items": [],
+   "mono": true,
+   "cap": 6,
+   "label": "bytes",
+   "narrow": {
+    "x": 10,
+    "y": 240
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 332
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The child inherits fd[1] (the pipe's write end) from before fork.",
+   "patches": [
+    {
+     "id": "chi",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "dup2(fd[1], STDOUT_FILENO) makes file descriptor 1 — stdout — refer to the same pipe end.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "pp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child can now close the original fd[1]; stdout keeps the pipe open.",
+   "patches": [
+    {
+     "id": "pp",
+     "set": {
+      "label": "pipe via fd 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "execl(\"/bin/echo\", ...) replaces the child with echo; echo writes 'through-pipe' to stdout.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bytes",
+     "set": {
+      "items": [
+       "thr",
+       "oug",
+       "h-p",
+       "ipe"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…the bytes travel through the kernel pipe buffer to the read end.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent reads until EOF (all write ends closed when echo exits) and prints what arrived.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "parent: through-pipe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is exactly how the shell builds 'cmd1 | cmd2': dup2 wires each command's stdout/stdin to a pipe.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "parent: through-pipe  (| in shell)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The lesson's C program prints 'parent: through-pipe' when compiled and run — asserted in the check.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "parent: through-pipe  [gcc verified]"
+     }
+    }
+   ]
+  }
+ ]
+}

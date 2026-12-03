@@ -1,0 +1,889 @@
+{
+ "version": 1,
+ "title": "PYQ 2019 walkthrough: 10 iterations, forks on even i → 31 children",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "GATE 2019 (NAT): the chart tracks live processes after each of the 10 loop iterations. Only even i fork, so the count doubles five times: 1 → 32 processes.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "int i;",
+    "for (i = 0; i < 10; i++)",
+    "    if (i % 2 == 0)",
+    "        fork();"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 210,
+   "w": 600,
+   "h": 120,
+   "max": 32,
+   "unit": "",
+   "bars": [
+    {
+     "label": "i=0",
+     "value": 2,
+     "tone": "accent"
+    },
+    {
+     "label": "i=1",
+     "value": 2,
+     "tone": "muted"
+    },
+    {
+     "label": "i=2",
+     "value": 4,
+     "tone": "accent"
+    },
+    {
+     "label": "i=3",
+     "value": 4,
+     "tone": "muted"
+    },
+    {
+     "label": "i=4",
+     "value": 8,
+     "tone": "accent"
+    },
+    {
+     "label": "i=5",
+     "value": 8,
+     "tone": "muted"
+    },
+    {
+     "label": "i=6",
+     "value": 16,
+     "tone": "accent"
+    },
+    {
+     "label": "i=7",
+     "value": 16,
+     "tone": "muted"
+    },
+    {
+     "label": "i=8",
+     "value": 32,
+     "tone": "accent"
+    },
+    {
+     "label": "i=9",
+     "value": 32,
+     "tone": "muted"
+    }
+   ],
+   "label": "processes alive after iteration i",
+   "narrow": {
+    "y": 200,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 370,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 350
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2019: for (i = 0; i < 10; i++) if (i % 2 == 0) fork(); — how many children? Each process runs the loop with its own i, so fork happens on the even iterations only: i = 0, 2, 4, 6, 8.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "forks at i = 0,2,4,6,8 (5 times)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0 (even): all 1 processes fork → count doubles to 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=0: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1 (odd): condition false everywhere → count stays 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=1: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2 (even): all 2 processes fork → count doubles to 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=2: 4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 3 (odd): condition false everywhere → count stays 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=3: 4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 4 (even): all 4 processes fork → count doubles to 8.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "accent"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "muted"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=4: 8 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 5 (odd): condition false everywhere → count stays 8.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "accent"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=5: 8 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 6 (even): all 8 processes fork → count doubles to 16.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "accent"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "muted"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=6: 16 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 7 (odd): condition false everywhere → count stays 16.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "success"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "accent"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "muted"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=7: 16 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 8 (even): all 16 processes fork → count doubles to 32.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "success"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "success"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "accent"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=8: 32 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 9 (odd): condition false everywhere → count stays 32.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=4",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=5",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "i=6",
+        "value": 16,
+        "tone": "success"
+       },
+       {
+        "label": "i=7",
+        "value": 16,
+        "tone": "success"
+       },
+       {
+        "label": "i=8",
+        "value": 32,
+        "tone": "success"
+       },
+       {
+        "label": "i=9",
+        "value": 32,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=9: 32 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Five doublings: 2^5 = 32 processes, so children = 2^5 − 1 = 31 = 31. Answer: 31 (NAT).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "31 children = 2^5 − 1"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "title": "The range of single precision on a log scale",
+ "width": 560,
+ "height": 260,
+ "narrow": {
+  "width": 360,
+  "height": 260
+ },
+ "intro": "A logarithmic number line for single precision, from the smallest denormal 2⁻¹⁴⁹ to the largest normal ≈ 3.4 × 10³⁸.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280.0,
+   "y": 24,
+   "text": "The range of IEEE-754 single precision (log scale)",
+   "anchor": "middle",
+   "size": 24,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Single range (log scale)",
+   "anchor": "middle",
+   "size": 16,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     24,
+     120
+    ],
+    [
+     536,
+     120
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      20,
+      120
+     ],
+     [
+      340,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t0",
+   "type": "line",
+   "points": [
+    [
+     30.0,
+     106
+    ],
+    [
+     30.0,
+     134
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      20.0,
+      108
+     ],
+     [
+      20.0,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 30.0,
+   "y": 156,
+   "text": "2⁻¹⁴⁹ smallest denormal",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 20.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t1",
+   "type": "line",
+   "points": [
+    [
+     71.51624548736461,
+     106
+    ],
+    [
+     71.51624548736461,
+     134
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      46.57039711191335,
+      108
+     ],
+     [
+      46.57039711191335,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 71.51624548736461,
+   "y": 186,
+   "text": "2⁻¹²⁶ smallest normal",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 46.57039711191335,
+    "size": 13
+   }
+  },
+  {
+   "id": "t2",
+   "type": "line",
+   "points": [
+    [
+     298.9530685920578,
+     106
+    ],
+    [
+     298.9530685920578,
+     134
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      192.12996389891697,
+      108
+     ],
+     [
+      192.12996389891697,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 298.9530685920578,
+   "y": 156,
+   "text": "1",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 192.12996389891697,
+    "size": 13
+   }
+  },
+  {
+   "id": "t3",
+   "type": "line",
+   "points": [
+    [
+     528.1949458483755,
+     106
+    ],
+    [
+     528.1949458483755,
+     134
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      338.84476534296033,
+      108
+     ],
+     [
+      338.84476534296033,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 528.1949458483755,
+   "y": 186,
+   "text": "max ≈ 3.4 × 10³⁸",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "x": 338.84476534296033,
+    "size": 13
+   }
+  },
+  {
+   "id": "den",
+   "type": "box",
+   "x": 34.0,
+   "y": 86,
+   "w": 33.516245487364614,
+   "h": 68,
+   "fill": "warning",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true,
+   "narrow": {
+    "x": 22,
+    "y": 90,
+    "w": 24,
+    "h": 60
+   }
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 280,
+   "y": 230,
+   "text": "",
+   "anchor": "middle",
+   "size": 20,
+   "weight": "bold",
+   "tone": "success"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Smallest positive denormal: e = 0, f = 00…01, value 2⁻¹⁴⁹ ≈ 1.4 × 10⁻⁴⁵.",
+   "patches": [
+    {
+     "id": "t0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "den",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Smallest normal: e = 1, f = 0, value 2⁻¹²⁶ ≈ 1.2 × 10⁻³⁸. Denormals fill the band between 0 and here.",
+   "patches": [
+    {
+     "id": "t1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The middle of the range is 1: exponent field 127 means true exponent 0.",
+   "patches": [
+    {
+     "id": "t2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Largest normal: e = 254, f = all 1s, value (2 − 2⁻²³) × 2¹²⁷ ≈ 3.4 × 10³⁸. One step past it overflows to infinity.",
+   "patches": [
+    {
+     "id": "t3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So single precision spans 2⁻¹⁴⁹ to about 3.4 × 10³⁸ — 87 orders of magnitude on each side of 1.",
+   "patches": [
+    {
+     "id": "cap",
+     "set": {
+      "text": "2⁻¹⁴⁹ … 3.4 × 10³⁸, and ±∞ beyond"
+     }
+    }
+   ]
+  }
+ ]
+}

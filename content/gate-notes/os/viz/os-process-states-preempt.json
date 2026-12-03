@@ -1,0 +1,690 @@
+{
+ "version": 1,
+ "title": "Preemptive vs non-preemptive: one arrow",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "Both diagrams have the same five states. The only difference is the single running -> ready arrow: with it the OS is preemptive, without it non-preemptive.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 40,
+   "cy": 80,
+   "r": 22,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 55,
+    "cy": 60
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 125,
+   "cy": 70,
+   "r": 22,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 55
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 220,
+   "cy": 80,
+   "r": 22,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 285,
+    "cy": 60
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 125,
+   "cy": 200,
+   "r": 22,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 155
+   }
+  },
+  {
+   "id": "term",
+   "type": "node",
+   "cx": 225,
+   "cy": 200,
+   "r": 22,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 285,
+    "cy": 155
+   }
+  },
+  {
+   "id": "r-new",
+   "type": "node",
+   "cx": 370,
+   "cy": 80,
+   "r": 22,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 55,
+    "cy": 270
+   }
+  },
+  {
+   "id": "r-ready",
+   "type": "node",
+   "cx": 455,
+   "cy": 70,
+   "r": 22,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 265
+   }
+  },
+  {
+   "id": "r-run",
+   "type": "node",
+   "cx": 550,
+   "cy": 80,
+   "r": 22,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 285,
+    "cy": 270
+   }
+  },
+  {
+   "id": "r-wait",
+   "type": "node",
+   "cx": 455,
+   "cy": 200,
+   "r": 22,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 365
+   }
+  },
+  {
+   "id": "r-term",
+   "type": "node",
+   "cx": 555,
+   "cy": 200,
+   "r": 22,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 285,
+    "cy": 365
+   }
+  },
+  {
+   "id": "l-new-ready",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "l-new-ready-l",
+   "type": "text",
+   "x": 84.48630120864576,
+   "y": 95.8835602734889,
+   "text": "admit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "l-ready-run",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "l-ready-run-l",
+   "type": "text",
+   "x": 170.72035866319328,
+   "y": 95.9065926996639,
+   "text": "dispatch",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "l-run-wait",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15
+  },
+  {
+   "id": "l-run-wait-l",
+   "type": "text",
+   "x": 185.82877901584993,
+   "y": 154.55195005421453,
+   "text": "I/O wait",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "l-wait-ready",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2
+  },
+  {
+   "id": "l-wait-ready-l",
+   "type": "text",
+   "x": 142.0,
+   "y": 139.0,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "l-run-term",
+   "type": "arrow",
+   "from": "run",
+   "to": "term",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "l-run-term-l",
+   "type": "text",
+   "x": 205.51473775743003,
+   "y": 144.70771926010707,
+   "text": "exit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-new-ready",
+   "type": "arrow",
+   "from": "r-new",
+   "to": "r-ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "r-new-ready-l",
+   "type": "text",
+   "x": 414.4863012086457,
+   "y": 95.8835602734889,
+   "text": "admit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-ready-run",
+   "type": "arrow",
+   "from": "r-ready",
+   "to": "r-run",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.25,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "r-ready-run-l",
+   "type": "text",
+   "x": 500.7203586631933,
+   "y": 95.9065926996639,
+   "text": "dispatch",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-run-wait",
+   "type": "arrow",
+   "from": "r-run",
+   "to": "r-wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15
+  },
+  {
+   "id": "r-run-wait-l",
+   "type": "text",
+   "x": 515.8287790158499,
+   "y": 154.55195005421453,
+   "text": "I/O wait",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-wait-ready",
+   "type": "arrow",
+   "from": "r-wait",
+   "to": "r-ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2
+  },
+  {
+   "id": "r-wait-ready-l",
+   "type": "text",
+   "x": 472.0,
+   "y": 139.0,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-run-term",
+   "type": "arrow",
+   "from": "r-run",
+   "to": "r-term",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "r-run-term-l",
+   "type": "text",
+   "x": 535.51473775743,
+   "y": 144.70771926010707,
+   "text": "exit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "r-pre",
+   "type": "arrow",
+   "from": "r-run",
+   "to": "r-ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.35,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "r-pre-l",
+   "type": "text",
+   "x": 504.2796413368067,
+   "y": 62.0934073003361,
+   "text": "preempt",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 130,
+   "y": 34,
+   "text": "non-preemptive",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": 24
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 460,
+   "y": 34,
+   "text": "preemptive",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": 234
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 478
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Left: a non-preemptive OS. Once a process is dispatched it runs until it blocks or exits — the scheduler never takes the CPU away.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "non-preemptive"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its five transitions: admit, dispatch, I/O wait, event done, exit. There is no running -> ready edge.",
+   "patches": [
+    {
+     "id": "l-new-ready",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l-ready-run",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l-run-wait",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l-wait-ready",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l-run-term",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no preempt edge"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Right: the same OS with preemption. All the same states and transitions...",
+   "patches": [
+    {
+     "id": "r-new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r-ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r-run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r-wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "r-term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "preemptive"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "...plus ONE extra arrow: running -> ready, caused by the timer interrupt. That single edge is the whole difference between preemptive and non-preemptive scheduling.",
+   "patches": [
+    {
+     "id": "r-new-ready",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-ready-run",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-run-wait",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-wait-ready",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-run-term",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-pre",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "run -> ready added"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1996's diagram has the running -> ready arrow, so it is a PREEMPTIVE scheduler (option B). IT 2006's diagram lacks it, so 'uses preemptive scheduling' must be FALSE (option B). One arrow decides both.",
+   "patches": [
+    {
+     "id": "r-new-ready",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-ready-run",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-run-wait",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-wait-ready",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-run-term",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "r-pre",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one arrow decides"
+     }
+    }
+   ]
+  }
+ ]
+}

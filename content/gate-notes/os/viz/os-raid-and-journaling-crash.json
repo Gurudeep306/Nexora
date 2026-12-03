@@ -1,0 +1,418 @@
+{
+ "version": 1,
+ "title": "A crash mid-update tears the file system",
+ "width": 640,
+ "height": 384,
+ "narrow": {
+  "width": 340,
+  "height": 384,
+  "below": 560
+ },
+ "intro": "Appending one block needs three disk writes. A crash after two leaves the inode and the bitmap contradicting each other.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "append a block to a file: 3 writes, and a crash mid-way",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 92,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 3,
+   "bars": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "inode"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "label": "bitmap"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "label": "data"
+    }
+   ],
+   "cursor": 0,
+   "label": "disk writes in order",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "cl",
+   "type": "text",
+   "x": 420.0,
+   "y": 166,
+   "text": "",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "tone": "danger",
+   "narrow": {
+    "x": 223.33333333333334,
+    "size": 11
+   }
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 20,
+   "y": 188,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "structure",
+     "after crash",
+     "ok?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 358,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Appending one block to a file touches three on-disk structures: the inode (size, block list), the data bitmap (block 5 now used) and the data block itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3 writes: inode, bitmap, data block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 1 lands: the inode is updated to 'size 1, block 5'. The disk now claims block 5 belongs to the file.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inode updated: size 1, block 5"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 1
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "after crash",
+        "ok?"
+       ],
+       [
+        "inode",
+        "size 1, blk 5",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write 2 lands: the bitmap marks block 5 used. So far so good.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bitmap updated: block 5 used"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 2
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "after crash",
+        "ok?"
+       ],
+       [
+        "inode",
+        "size 1, blk 5",
+        "yes"
+       ],
+       [
+        "bitmap",
+        "blk 5 FREE",
+        "NO"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CRASH at t=2, before write 3: the data block was never written. Worse, in other orderings the bitmap could be updated while the inode is not — every partial order leaves SOME inconsistency.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "CRASH before write 3!"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 2,
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "inode"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "bitmap"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "data",
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cl",
+     "set": {
+      "text": "crash!"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "after crash",
+        "ok?"
+       ],
+       [
+        "inode",
+        "size 1, blk 5",
+        "yes"
+       ],
+       [
+        "bitmap",
+        "blk 5 FREE",
+        "NO"
+       ],
+       [
+        "data blk",
+        "not written",
+        "NO"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A crash after only write 1 leaves a different clash: the inode claims block 5, but the bitmap still says free AND the data was never written. A crash after write 2 leaves block 5 marked used but holding garbage.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "other crash points leave other clashes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "State after this crash: the inode says block 5 is used, but the data bitmap says block 5 is FREE. Two structures disagree — the file system is inconsistent.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inode says used, bitmap says FREE"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "after crash",
+        "ok?"
+       ],
+       [
+        "inode",
+        "size 1, blk 5",
+        "yes"
+       ],
+       [
+        "bitmap",
+        "blk 5 FREE",
+        "NO"
+       ],
+       [
+        "data blk",
+        "not written",
+        "NO"
+       ],
+       [
+        "dir",
+        "hello->ino0",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reads of the file return garbage for block 5 (the old contents of a free block); worse, the allocator may hand block 5 to another file — two files share one block.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "block 5 garbage; may be double-allocated"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: without crash protection, a multi-write update can be torn by a power cut, leaving metadata that contradicts itself. The next sections build the fixes: fsck (detect and repair) and journaling (never tear).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "crash tears multi-write updates",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "after crash",
+        "ok?"
+       ],
+       [
+        "inode",
+        "size 1, blk 5",
+        "yes"
+       ],
+       [
+        "bitmap",
+        "blk 5 FREE",
+        "NO"
+       ],
+       [
+        "data blk",
+        "not written",
+        "NO"
+       ],
+       [
+        "dir",
+        "hello->ino0",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

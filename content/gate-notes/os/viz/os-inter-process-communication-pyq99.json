@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "title": "PYQ 1999 walkthrough: signal ↔ interrupt",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Four abstractions fill in their hardware; the signal row is the one this lesson owns.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "GATE 1999: abstraction ↔ hardware",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 40,
+   "y": 60,
+   "cellW": 210,
+   "cellH": 28,
+   "rows": [
+    [
+     "abstraction",
+     "hardware"
+    ],
+    [
+     "A. Thread",
+     "?"
+    ],
+    [
+     "B. Address space",
+     "?"
+    ],
+    [
+     "C. File system",
+     "?"
+    ],
+    [
+     "D. Signal",
+     "?"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 240
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the table: each left-column abstraction must be matched to the hardware or mechanism it is built over. Start with what a thread is.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "match abstraction → hardware"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A thread is the OS's abstraction of a CPU that executes instructions — A → 3.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "abstraction",
+        "hardware"
+       ],
+       [
+        "A. Thread",
+        "3. CPU"
+       ],
+       [
+        "B. Address space",
+        "?"
+       ],
+       [
+        "C. File system",
+        "?"
+       ],
+       [
+        "D. Signal",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A. Thread → 3. CPU"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A virtual address space is built over the physical memory — B → 2.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "abstraction",
+        "hardware"
+       ],
+       [
+        "A. Thread",
+        "3. CPU"
+       ],
+       [
+        "B. Address space",
+        "2. Memory"
+       ],
+       [
+        "C. File system",
+        "?"
+       ],
+       [
+        "D. Signal",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B. Address space → 2. Memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The file system organises blocks on the disk — C → 4.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "abstraction",
+        "hardware"
+       ],
+       [
+        "A. Thread",
+        "3. CPU"
+       ],
+       [
+        "B. Address space",
+        "2. Memory"
+       ],
+       [
+        "C. File system",
+        "4. Disk"
+       ],
+       [
+        "D. Signal",
+        "?"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C. File system → 4. Disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A signal is the software counterpart of a hardware interrupt — D → 1 (a software interrupt).",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "rows": [
+       [
+        "abstraction",
+        "hardware"
+       ],
+       [
+        "A. Thread",
+        "3. CPU"
+       ],
+       [
+        "B. Address space",
+        "2. Memory"
+       ],
+       [
+        "C. File system",
+        "4. Disk"
+       ],
+       [
+        "D. Signal",
+        "1. Interrupt"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D. Signal → 1. Interrupt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mapping A-3, B-2, C-4, D-1 is option C. The IPC link in this question: a signal is the OS's abstraction of an interrupt — the notification channel this lesson covers.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "A-3, B-2, C-4, D-1 = option C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the others fail: A-2 would make a thread an abstraction of memory; B-4 would build an address space over disk; C-3 over the CPU — none of those is what the OS does.",
+   "patches": []
+  },
+  {
+   "caption": "Key fact for this lesson: a signal is a SOFTWARE interrupt. Hardware interrupts come from devices; signals come from the kernel or other processes — that is IPC by notification.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "signal = software interrupt"
+     }
+    }
+   ]
+  }
+ ]
+}

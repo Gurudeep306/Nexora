@@ -1,0 +1,562 @@
+{
+ "version": 1,
+ "title": "PYQ 1999: what RAID provides — A and B",
+ "width": 640,
+ "height": 422,
+ "narrow": {
+  "width": 340,
+  "height": 422,
+  "below": 560
+ },
+ "intro": "GATE 1999 Q43: RAID configurations of disks are used to provide — fault-tolerance? high speed? high data density? none?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "question",
+     "value"
+    ],
+    [
+     "GATE 1999 Q43",
+     "RAID provides?"
+    ],
+    [
+     "A, B",
+     "fault-tol, speed"
+    ],
+    [
+     "C, D",
+     "density, none"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 188,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 208,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "opt",
+     "verdict",
+     "why"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 398,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1999 Q43 (MSQ): 'RAID configurations of disks are used to provide …' — A fault-tolerance, B high speed, C high data density, D none of the above.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "options A-D listed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: RAID 1 mirrors every block and RAID 4/5/6 keep parity, so the array keeps serving data after disk failures — fault tolerance is the primary purpose. CORRECT.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: redundancy survives failures ✓"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: RAID 0/5/10 stripe data across disks and the disks work in parallel, so large transfers are up to n× faster — high speed is the other purpose. CORRECT.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: striping = parallel speed ✓"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: data density is a property of each disk's platters — RAID does not change it, and redundancy actually REDUCES usable capacity. WRONG.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ],
+       [
+        "D",
+        "WRONG",
+        "A,B both true"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: density is hardware, not RAID ✗"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: since A and B are both provided, 'none of the above' is WRONG.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ],
+       [
+        "D",
+        "WRONG",
+        "A,B both true"
+       ],
+       [
+        "key",
+        "A, B",
+        "MSQ"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: A and B both true ✗"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Map the two purposes to the levels: mirroring and parity (RAID 1, 4, 5, 6, 10) provide fault tolerance; striping across disks (RAID 0, 5, 10) provides the speed.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ],
+       [
+        "D",
+        "WRONG",
+        "A,B both true"
+       ],
+       [
+        "key",
+        "A, B",
+        "MSQ"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "levels: parity/mirror = safe, stripes = fast"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note what RAID is NOT: a backup. It survives a dead disk, not a deleted or corrupted file — the copies hold the same bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ],
+       [
+        "D",
+        "WRONG",
+        "A,B both true"
+       ],
+       [
+        "key",
+        "A, B",
+        "MSQ"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "RAID is not a backup"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: A and B — RAID provides fault tolerance and high speed (via redundancy and parallelism), never higher per-disk density.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "verdict",
+        "why"
+       ],
+       [
+        "A",
+        "CORRECT",
+        "parity saves"
+       ],
+       [
+        "B",
+        "CORRECT",
+        "stripe speed"
+       ],
+       [
+        "C",
+        "WRONG",
+        "disk hardware"
+       ],
+       [
+        "D",
+        "WRONG",
+        "A,B both true"
+       ],
+       [
+        "key",
+        "A, B",
+        "MSQ"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "key: A, B",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

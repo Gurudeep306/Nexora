@@ -1,0 +1,522 @@
+{
+ "version": 1,
+ "title": "GATE 2002: the non-preemptive five-state diagram",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "Draw the five states of a NON-preemptive OS: created, ready, running, blocked, terminated — with no running -> ready transition.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 70,
+   "cy": 90,
+   "r": 32,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 50,
+    "r": 27
+   }
+  },
+  {
+   "id": "new-t",
+   "type": "text",
+   "x": 70,
+   "y": 135,
+   "text": "new",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 245,
+   "cy": 80,
+   "r": 32,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 145,
+    "r": 27
+   }
+  },
+  {
+   "id": "ready-t",
+   "type": "text",
+   "x": 245,
+   "y": 125,
+   "text": "ready",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 425,
+   "cy": 90,
+   "r": 32,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 240,
+    "r": 27
+   }
+  },
+  {
+   "id": "run-t",
+   "type": "text",
+   "x": 425,
+   "y": 135,
+   "text": "running",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 245,
+   "cy": 245,
+   "r": 32,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 335,
+    "r": 27
+   }
+  },
+  {
+   "id": "wait-t",
+   "type": "text",
+   "x": 245,
+   "y": 290,
+   "text": "waiting",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "term",
+   "type": "node",
+   "cx": 430,
+   "cy": 245,
+   "r": 32,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 430,
+    "r": 27
+   }
+  },
+  {
+   "id": "term-t",
+   "type": "text",
+   "x": 430,
+   "y": 290,
+   "text": "terminated",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-admit",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "e-admit-l",
+   "type": "text",
+   "x": 158.4698464391547,
+   "y": 105.9723126852076,
+   "text": "admit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-disp",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.22,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-disp-l",
+   "type": "text",
+   "x": 334.0570096664171,
+   "y": 105.97382600449201,
+   "text": "dispatch",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-io",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-io-l",
+   "type": "text",
+   "x": 346.0928933011179,
+   "y": 184.3820696400079,
+   "text": "I/O wait",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-ev",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-ev-l",
+   "type": "text",
+   "x": 262.0,
+   "y": 166.5,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-exit",
+   "type": "arrow",
+   "from": "run",
+   "to": "term",
+   "head": "end",
+   "hidden": true,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-exit-l",
+   "type": "text",
+   "x": 410.5088380562251,
+   "y": 172.0481019981863,
+   "text": "exit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "ghost",
+   "type": "arrow",
+   "from": "run",
+   "to": "ready",
+   "label": "no such edge",
+   "head": "end",
+   "hidden": true,
+   "dashed": true,
+   "tone": "danger",
+   "curve": -0.3,
+   "narrow": {
+    "curve": 0.3
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 328,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 488
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Five states for a non-preemptive OS, exactly as GATE 2002 Q66(a) asks.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "new-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 states, non-preemptive"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "created -> ready (admit): the OS loads a new process into memory.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "created -> ready (admit)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ready -> running (dispatch): the scheduler gives it the CPU.",
+   "patches": [
+    {
+     "id": "e-disp",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ready -> running (dispatch)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "running -> blocked (I/O or event wait): it asks for I/O or waits.",
+   "patches": [
+    {
+     "id": "e-io",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "running -> blocked (I/O or event wait)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "blocked -> ready (event done): the I/O completes.",
+   "patches": [
+    {
+     "id": "e-ev",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "blocked -> ready (event done)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "running -> terminated (exit): it finishes.",
+   "patches": [
+    {
+     "id": "e-exit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "running -> terminated (exit)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a non-preemptive OS a running process is NEVER sent back to ready — there is no running -> ready arrow (the dashed ghost). The five transitions are the complete answer.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-disp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-io",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-ev",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-exit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ghost",
+     "set": {
+      "hidden": true,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no running->ready"
+     }
+    }
+   ]
+  }
+ ]
+}

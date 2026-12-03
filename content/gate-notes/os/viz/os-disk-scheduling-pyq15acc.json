@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "title": "PYQ 2015-1-cs-48: total time to read a 2000-sector file",
+ "width": 640,
+ "height": 542,
+ "narrow": {
+  "width": 340,
+  "height": 542,
+  "below": 560
+ },
+ "intro": "Disk pack: 4 ms seek, 10,000 rpm, 600 sectors of 512 B per track; a 2000-sector file where every sector access necessitates a seek.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 44,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "given",
+     "value"
+    ],
+    [
+     "seek time",
+     "4 ms per access"
+    ],
+    [
+     "rotation",
+     "10,000 rpm"
+    ],
+    [
+     "sectors per track",
+     "600"
+    ],
+    [
+     "sector size",
+     "512 B"
+    ],
+    [
+     "file",
+     "2000 sectors"
+    ],
+    [
+     "every access needs a seek",
+     "yes"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 262,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 280,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 520,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2015-1-cs-48: seek 4 ms, 10,000 rpm, 600 sectors of 512 B per track, a 2000-sector file, every sector access needs a seek, average latency is half a revolution.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One revolution takes 60,000 ÷ 10,000 = 6 ms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average rotational latency per access is half of that: 3 ms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8000 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every one of the 2000 sector reads pays the 4 ms seek: 8000 ms in total.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ],
+       [
+        "2000 × 3 ms",
+        "6000 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6000 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And every read also waits an average 3 ms for its sector: 6000 ms in total.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ],
+       [
+        "2000 × 3 ms",
+        "6000 ms"
+       ],
+       [
+        "600·512/6",
+        "51,200 B/ms"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "51,200 B/ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While the head is on a track the disk streams 600 × 512 = 307,200 bytes per 6 ms, i.e. 51,200 bytes per ms.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ],
+       [
+        "2000 × 3 ms",
+        "6000 ms"
+       ],
+       [
+        "600·512/6",
+        "51,200 B/ms"
+       ],
+       [
+        "1,024,000 ÷ 51,200",
+        "20 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "20 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reading all 2000 sectors (1,024,000 bytes) takes 1,024,000 ÷ 51,200 = 20 ms of pure transfer.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ],
+       [
+        "2000 × 3 ms",
+        "6000 ms"
+       ],
+       [
+        "600·512/6",
+        "51,200 B/ms"
+       ],
+       [
+        "1,024,000 ÷ 51,200",
+        "20 ms"
+       ],
+       [
+        "8000+6000+20",
+        "14,020 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "14,020 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total = 8000 + 6000 + 20 = 14,020 ms — the answer. Seek and rotation dominate; transfer is negligible.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "result"
+       ],
+       [
+        "60,000 ÷ 10,000",
+        "6 ms"
+       ],
+       [
+        "6 ÷ 2",
+        "3 ms"
+       ],
+       [
+        "2000 × 4 ms",
+        "8000 ms"
+       ],
+       [
+        "2000 × 3 ms",
+        "6000 ms"
+       ],
+       [
+        "600·512/6",
+        "51,200 B/ms"
+       ],
+       [
+        "1,024,000 ÷ 51,200",
+        "20 ms"
+       ],
+       [
+        "8000+6000+20",
+        "14,020 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 14020"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 14020",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

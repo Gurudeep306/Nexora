@@ -1,0 +1,468 @@
+{
+ "version": 1,
+ "title": "Opposite lock orders deadlock; one order cannot",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "P1 and P2 each grab one of two single-instance resources and ask for the other: a deadlock cycle. With a fixed request order the same code is safe.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Two processes, two resources: order decides",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "res_Ra",
+   "type": "box",
+   "x": 120.0,
+   "y": 70,
+   "w": 100,
+   "h": 38,
+   "label": "Ra",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 49.0,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_Ra",
+   "type": "text",
+   "x": 170.0,
+   "y": 124,
+   "text": "free 1",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 91.0
+   }
+  },
+  {
+   "id": "res_Rb",
+   "type": "box",
+   "x": 420.0,
+   "y": 70,
+   "w": 100,
+   "h": 38,
+   "label": "Rb",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 207.0,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_Rb",
+   "type": "text",
+   "x": 470.0,
+   "y": 124,
+   "text": "free 1",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 249.0
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 170.0,
+   "cy": 210,
+   "r": 19,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 91.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 470.0,
+   "cy": 210,
+   "r": 19,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 249.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "res_Ra",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink",
+   "hidden": true
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "res_Rb",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink",
+   "hidden": true
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_Rb",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_Ra",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "b1",
+   "type": "arrow",
+   "from": "res_Ra",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "b2",
+   "type": "arrow",
+   "from": "res_Rb",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "b3",
+   "type": "arrow",
+   "from": "res_Ra",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "b4",
+   "type": "arrow",
+   "from": "res_Rb",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 290,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Phase 1 — no ordering rule. Ra is #1, Rb is #2, but nobody is forced to follow it.",
+   "patches": []
+  },
+  {
+   "caption": "P1 grabs Ra (assignment Ra to P1). P2 grabs Rb (assignment Rb to P2).",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "free_Ra",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "free_Rb",
+     "set": {
+      "text": "free 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 now wants Rb (dashed P1 to Rb) and P2 wants Ra (dashed P2 to Ra). Both hold one and wait for the other.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "both hold one, want the other"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The wait-for cycle P1 to P2 to P1 is closed and both resources are single-instance: DEADLOCK. The four edges form the cycle, shown in danger.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "cycle closed: DEADLOCK",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Phase 2 — the ordering rule: everybody requests #1 before #2. Reset: the phase-1 arrows fade.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "reset: rule = request #1 before #2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 takes Ra first (success arrow). P2 tries Ra, finds it held, waits — without holding anything yet.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P2 waits for Ra holding nothing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 then takes Rb (Ra and Rb both assigned to P1) and finishes, releasing both.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P1 holds Ra+Rb, finishes, releases",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only now P2 gets Ra, then Rb, and finishes. No process ever held a resource while waiting for another: circular wait was impossible.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "free_Ra",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "free_Rb",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P2 then takes Ra, Rb and finishes",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same code with the lock order swapped in one process is the classic deadlock; with a consistent order it cannot happen (GATE 2004 Q48 option D, 2013 Q16 option B).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "consistent order => no hold-and-wait cycle possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Real kernels use lock order classes for exactly this reason: acquire locks in a global order, always.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "real kernels: lock order classes",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

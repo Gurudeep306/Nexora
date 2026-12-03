@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "title": "Bracketing a number between powers of two: the digit count",
+ "width": 600,
+ "height": 340,
+ "intro": "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 300,
+   "y": 24,
+   "text": "How many bits does 1000 need? Bracket it between two powers of 2.",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 60,
+   "y": 300,
+   "w": 26,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁰ = 1"
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 60,
+   "y": 278,
+   "w": 35,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2¹ = 2"
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 60,
+   "y": 256,
+   "w": 44,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2² = 4"
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 60,
+   "y": 234,
+   "w": 53,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2³ = 8"
+  },
+  {
+   "id": "p4",
+   "type": "box",
+   "x": 60,
+   "y": 212,
+   "w": 62,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁴ = 16"
+  },
+  {
+   "id": "p5",
+   "type": "box",
+   "x": 60,
+   "y": 190,
+   "w": 71,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁵ = 32"
+  },
+  {
+   "id": "p6",
+   "type": "box",
+   "x": 60,
+   "y": 168,
+   "w": 80,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁶ = 64"
+  },
+  {
+   "id": "p7",
+   "type": "box",
+   "x": 60,
+   "y": 146,
+   "w": 89,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁷ = 128"
+  },
+  {
+   "id": "p8",
+   "type": "box",
+   "x": 60,
+   "y": 124,
+   "w": 98,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁸ = 256"
+  },
+  {
+   "id": "p9",
+   "type": "box",
+   "x": 60,
+   "y": 102,
+   "w": 107,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2⁹ = 512"
+  },
+  {
+   "id": "p10",
+   "type": "box",
+   "x": 60,
+   "y": 80,
+   "w": 116,
+   "h": 14,
+   "mono": true,
+   "size": 15,
+   "tone": "muted",
+   "label": "2¹⁰ = 1024"
+  },
+  {
+   "id": "mark",
+   "type": "box",
+   "x": 60,
+   "y": 94,
+   "w": 167,
+   "h": 30,
+   "tone": "accent",
+   "fill": "none",
+   "hidden": true,
+   "label": ""
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 300,
+   "y": 70,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "weight": "bold"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Write down the powers of two: each bar is twice the one below it. The values are 1, 2, 4, … up to 2¹⁰ = 1024.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p9",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Find the largest power of two that fits in 1000: 2⁹ = 512 fits, because 512 ≤ 1000. The next power, 2¹⁰ = 1024, is already bigger than 1000.",
+   "patches": [
+    {
+     "id": "p9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "mark",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So 2⁹ ≤ 1000 < 2¹⁰, which is exactly the bracket for having 10 digits: a k-digit binary number runs from 2^(k−1) up to 2^k − 1. Here k = 10.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "2^9 ≤ 1000 < 2^10   →   10 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check by writing it out: 1000 = (1111101000)₂, which has 10 bits — 1 followed by 9 zeros would be only 9 bits if the leading 1 were dropped. Use ⌊log₂ N⌋ + 1, never ⌈log₂ N⌉ (that gives 9 here, one short at exact powers).",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "1000 = (1111101000)₂  →  10 bits ✓",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "title": "Encoding a value field by field: −0.375 → 0x98",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 360,
+  "height": 400
+ },
+ "intro": "The value −0.375 is converted to binary, normalised, and packed into the 8-bit toy format: 1 sign bit, 3 exponent bits (bias 3), 4 fraction bits with a hidden leading 1.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Encoding −0.375 in an 8-bit toy format (1+3+4, hidden bit)",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Encoding −0.375, toy 8-bit format",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 60,
+   "y": 66,
+   "text": "value: −0.375 = −3/8",
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 30,
+    "y": 64,
+    "size": 16
+   }
+  },
+  {
+   "id": "bin",
+   "type": "bits",
+   "x": 60,
+   "y": 104,
+   "bits": "0.011",
+   "cell": 44,
+   "labels": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "narrow": {
+    "x": 30,
+    "y": 108,
+    "cell": 40
+   }
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 60,
+   "y": 146,
+   "text": "binary: 0.011 × 2⁰",
+   "size": 18,
+   "mono": true,
+   "narrow": {
+    "x": 30,
+    "y": 152,
+    "size": 16
+   }
+  },
+  {
+   "id": "norm",
+   "type": "bits",
+   "x": 60,
+   "y": 184,
+   "bits": "1.100",
+   "cell": 44,
+   "labels": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "y": 196,
+    "cell": 40
+   }
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 60,
+   "y": 226,
+   "text": "normalised: 1.100 × 2⁻²",
+   "size": 18,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "y": 240,
+    "size": 16
+   }
+  },
+  {
+   "id": "word",
+   "type": "bits",
+   "x": 60,
+   "y": 280,
+   "bits": "10011000",
+   "cell": 40,
+   "labels": [
+    "31",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "0"
+   ],
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "y": 300,
+    "cell": 34
+   }
+  },
+  {
+   "id": "fields",
+   "type": "text",
+   "x": 60,
+   "y": 330,
+   "text": "s=1   e=001 (E=−2, bias 3)   f=1000",
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "y": 344,
+    "size": 14
+   }
+  },
+  {
+   "id": "hex",
+   "type": "box",
+   "x": 470,
+   "y": 268,
+   "w": 130,
+   "h": 52,
+   "mono": true,
+   "size": 22,
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 220,
+    "y": 300,
+    "w": 110,
+    "h": 52,
+    "size": 20
+   },
+   "label": "0x98"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Write the value in binary: −3/8 = −0.011₂. The sign bit is 1 because the value is negative.",
+   "patches": [
+    {
+     "id": "v0",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Normalise to the hidden-bit form 1.f: 0.011 = 1.100 × 2⁻². The significand is 1.5 and the true exponent is −2.",
+   "patches": [
+    {
+     "id": "bin",
+     "set": {
+      "highlight": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "norm",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Encode the exponent with the bias: stored e = E + bias = −2 + 3 = 1 = 001₂. The fraction field keeps the bits after the point: 1000.",
+   "patches": [
+    {
+     "id": "fields",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pack the fields in order — sign, exponent, fraction: 1 001 1000. As a byte that is 10011000₂ = 0x98.",
+   "patches": [
+    {
+     "id": "word",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "hex",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Decode to check: 0x98 → s=1, e=001 → E=1−3=−2, f=1000 → 1.100₂ × 2⁻² = 1.5/4 = 3/8, with the sign: −3/8 = −0.375 ✓.",
+   "patches": [
+    {
+     "id": "word",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "hex",
+     "set": {
+      "fill": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "title": "None vs ordered vs data journaling",
+ "width": 640,
+ "height": 364,
+ "narrow": {
+  "width": 340,
+  "height": 364,
+  "below": 560
+ },
+ "intro": "Writes needed to append one block under each mode: no journal (3), ordered (7), full data journaling (8).",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "writes per appended block, by journaling mode",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "c",
+   "type": "chart",
+   "x": 20,
+   "y": 92,
+   "w": 600,
+   "h": 200,
+   "bars": [
+    {
+     "label": "none",
+     "value": 3,
+     "tone": "danger"
+    }
+   ],
+   "max": 8,
+   "unit": " writes",
+   "label": "append one block to a file",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 338,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Appending one block touches the inode, the data bitmap and the data block. Without journaling that is 3 direct writes — a crash between them tears the disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "none: 3 writes, tearable"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ordered (metadata) journaling: write the data first, log the metadata (TxB, I, B, TxE = 4), then checkpoint I and B (2) — 7 writes. On crash, metadata is replayed from the log; the data block may be stale but nothing contradicts.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "ordered: 7 writes, metadata safe"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Data journaling (full): log EVERYTHING including the data (TxB, I, B, D, TxE = 5), then checkpoint I, B, D (3) — 8 writes. After recovery even the data block is exactly as intended.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "data: 8 writes, all safe"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recovery rule: a crash BEFORE the commit record TxE lands → the whole transaction is ignored; a crash AFTER → the log is replayed. Either way the disk is consistent.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "before TxE: ignore; after TxE: replay"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trade-off in one line: none = 3 writes but tearable; ordered = 7 writes, metadata always consistent; data = 8 writes, everything consistent.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3 vs 7 vs 8 — safety costs writes"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Real systems also batch: one commit record can cover many updates (group commit), so the per-write overhead shrinks as the transaction grows.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "batching amortises the commit record"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Performance note: the journal is a small sequential region, so logging is one fast append — much cheaper than the random seeks a torn multi-write update would need to repair.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "log appends are sequential: cheap"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: journaling turns 'hope the crash misses' into 'replay what was committed'. The cost is extra writes; the gain is a file system that is always consistent after a crash.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "replay committed log: always consistent",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "none",
+        "value": 3,
+        "tone": "danger"
+       },
+       {
+        "label": "ordered",
+        "value": 7,
+        "tone": "warning"
+       },
+       {
+        "label": "data",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

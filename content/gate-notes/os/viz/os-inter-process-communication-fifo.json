@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "title": "Named pipes (FIFOs)",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 312,
+  "below": 560
+ },
+ "intro": "mkfifo creates a path; any two processes can open it — writer blocks until a reader arrives.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "A named pipe (FIFO) has a path in the file system",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "fs",
+   "type": "box",
+   "x": 30,
+   "y": 60,
+   "w": 150,
+   "h": 44,
+   "label": "/tmp/nx.fifo",
+   "tone": "info",
+   "size": 12,
+   "mono": true,
+   "fill": "info",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "w",
+   "type": "box",
+   "x": 240,
+   "y": 60,
+   "w": 120,
+   "h": 40,
+   "label": "writer proc",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 180
+   }
+  },
+  {
+   "id": "rd",
+   "type": "box",
+   "x": 240,
+   "y": 150,
+   "w": 120,
+   "h": 40,
+   "label": "reader proc",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 180
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "w",
+   "to": "fs",
+   "label": "open O_WRONLY",
+   "tone": "accent",
+   "curve": -0.3
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "fs",
+   "to": "rd",
+   "label": "open O_RDONLY",
+   "tone": "accent",
+   "curve": 0.3
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 30,
+   "y": 250,
+   "cell": 56,
+   "items": [],
+   "mono": true,
+   "cap": 4,
+   "label": "fifo bytes",
+   "narrow": {
+    "x": 10,
+    "y": 240
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 300
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "mkfifo(path, 0600) creates a named pipe — a special file-system entry, visible to every process, unlike pipe() which needs a shared ancestor.",
+   "patches": [
+    {
+     "id": "fs",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The writer opens the path with O_WRONLY; opening for write BLOCKS until a reader opens it — the kernel synchronises the two.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The reader opens O_RDONLY; both opens now complete. Two UNRELATED processes can talk — no fork needed.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The writer writes \"named pipe\" (10 bytes) into the FIFO buffer and closes.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "name",
+       "d",
+       "pip",
+       "e"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The reader reads the bytes — same byte-stream rules as an anonymous pipe.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the writer's end closes, the reader sees EOF; the reader then unlink()s the path.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "fifo: named pipe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Persistence: the FIFO exists in the file system until unlink — it survives the processes that used it.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "fifo: named pipe  (unlink after)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The lesson's C program (mkfifo + fork + open/write/read) prints 'fifo: named pipe' — re-run with gcc in the check.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "fifo: named pipe  [gcc verified]"
+     }
+    }
+   ]
+  }
+ ]
+}

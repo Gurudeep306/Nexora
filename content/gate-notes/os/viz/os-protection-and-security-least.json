@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "title": "The principle of least privilege",
+  "width": 640,
+  "height": 402,
+  "narrow": {
+    "width": 340,
+    "height": 372,
+    "below": 560
+  },
+  "intro": "A full app might want 9 rights (mail, contacts, files, network, install, admin). Its mail-reader component needs only 2 of them. Watch the difference.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "one app, two components",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "g",
+      "type": "grid",
+      "x": 40,
+      "y": 90,
+      "rows": 3,
+      "cols": 3,
+      "cell": 44,
+      "values": [
+        [
+          "rMl",
+          "wMl",
+          "rCt"
+        ],
+        [
+          "wCt",
+          "rFl",
+          "wFl"
+        ],
+        [
+          "net",
+          "ins",
+          "adm"
+        ]
+      ],
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cell": 34
+      }
+    },
+    {
+      "id": "ch",
+      "type": "chart",
+      "x": 40,
+      "y": 262,
+      "w": 560,
+      "h": 100,
+      "bars": [
+        {
+          "label": "full app",
+          "value": 9,
+          "tone": "warning"
+        },
+        {
+          "label": "component",
+          "value": 2,
+          "tone": "success"
+        }
+      ],
+      "max": 9,
+      "narrow": {
+        "x": 10,
+        "y": 232,
+        "w": 320
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 372,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 342,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A full application would like all 9 rights: read/write mail, contacts and files, network send, install, administer. Handing ALL of them to one program is dangerous.",
+      "patches": [
+        {
+          "id": "g",
+          "set": {
+            "highlight": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "full app wants 9 rights"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Split the app into components. The mail-reader component needs only 'read mail' and 'network send' \u2014 2 rights, not 9.",
+      "patches": [
+        {
+          "id": "g",
+          "set": {
+            "highlight": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "mail component needs only 2 rights"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Least privilege: every component gets only the rights it NEEDS. The mail reader gets 2 of 9 \u2014 a 78% reduction in what a bug in that component can touch.",
+      "patches": [
+        {
+          "id": "ch",
+          "set": {
+            "bars": [
+              {
+                "label": "full app",
+                "value": 9,
+                "tone": "warning"
+              },
+              {
+                "label": "component",
+                "value": 2,
+                "tone": "success"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "9 -> 2 rights (78% less)"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The same idea per PROCESS at run time: a process that does not need root should drop root while it works (the setuid mechanism of the previous section). A browser tab rendering a web page needs no file-system write outside its sandbox.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "per-process too: drop rights you don't need now"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Concretely in Unix: a mail reader runs with the user's own rights only; the privileged helper that touches the mail spool runs setuid-root but drops to the user the moment it has opened the spool \u2014 the window of root exposure is milliseconds, not the whole run.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "setuid helper: root only for the open, then drop"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "If the mail reader is compromised, the attacker gets only its component's rights \u2014 no files, no install, no admin. Damage is contained by construction, not by luck.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "a bug can only touch what the component may touch",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Cost of the principle: a component must ask for a right when it needs it (dynamic elevation), which costs a little speed. That friction is the price of containment \u2014 and it is worth paying.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "trade-off: dynamic elevation costs a little speed"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: give each process the smallest set of rights that lets it work \u2014 here 7 fewer rights (78% reduction). Least privilege is the single most effective protection principle.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "least privilege: minimal rights per component",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1845 @@
+{
+ "version": 1,
+ "title": "GATE 2002: completing the producer-consumer code",
+ "width": 640,
+ "height": 504,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Buffer of 100, b_full = 0, b_empty = 100. (a) The four dotted lines: p1 must wait for a free slot, p2 must announce a filled slot, c1 waits for a filled slot, c2 announces a free slot: p1 = P(b_empty), p2 = V(b_full), c1 = P(b_full), c2 = V(b_empty). (b) For multiple producers/consumers, wrap the buffer access itself in mutex = 1.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 36,
+   "w": 140,
+   "h": 38,
+   "label": "b_empty = 100",
+   "tone": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "w": 100
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 96,
+   "cell": 35,
+   "cap": 4,
+   "items": [],
+   "label": "b_empty queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 25
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 168,
+   "y": 36,
+   "w": 140,
+   "h": 38,
+   "label": "b_full = 0",
+   "tone": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 120,
+    "w": 100
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 168,
+   "y": 96,
+   "cell": 35,
+   "cap": 4,
+   "items": [],
+   "label": "b_full queue",
+   "mono": true,
+   "narrow": {
+    "x": 120,
+    "cell": 25
+   }
+  },
+  {
+   "id": "sem2",
+   "type": "box",
+   "x": 316,
+   "y": 36,
+   "w": 140,
+   "h": 38,
+   "label": "mutex = 1",
+   "tone": "info",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 228,
+    "w": 100
+   }
+  },
+  {
+   "id": "q2",
+   "type": "queue",
+   "x": 316,
+   "y": 96,
+   "cell": 35,
+   "cap": 4,
+   "items": [],
+   "label": "mutex queue",
+   "mono": true,
+   "narrow": {
+    "x": 228,
+    "cell": 25
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "p1: P(b_empty)",
+    "P(mutex)",
+    "put into buf[first]",
+    "V(mutex)",
+    "p2: V(b_full)",
+    "p1: P(b_empty)",
+    "P(mutex)",
+    "put into buf[first]",
+    "V(mutex)",
+    "p2: V(b_full)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 324.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "c1: P(b_full)",
+    "P(mutex)",
+    "take from buf[last]",
+    "V(mutex)",
+    "c2: V(b_empty)",
+    "c1: P(b_full)",
+    "P(mutex)",
+    "take from buf[last]",
+    "V(mutex)",
+    "c2: V(b_empty)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 330,
+   "text": "",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 352,
+   "text": "",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 178,
+    "size": 12
+   }
+  },
+  {
+   "id": "buf",
+   "type": "queue",
+   "x": 20,
+   "y": 374,
+   "cell": 46,
+   "cap": 4,
+   "items": [],
+   "label": "buffer (cap 4)",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 200
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 448,
+   "w": 112,
+   "h": 32,
+   "label": "x = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 274
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes: P(b_empty) ok. Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(b_empty) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(mutex) ok. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(mutex) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: put 0 (buffer size 1). Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: put 0 (buffer size 1)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(mutex). Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(mutex)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(b_full). Now b_empty=99, b_full=1, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(b_full)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(b_full) ok. Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(b_full) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(mutex) ok. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(mutex) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: get 0. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: get 0"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: V(mutex). Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: V(mutex)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: V(b_empty). Now b_empty=100, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 100",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: V(b_empty)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(b_empty) ok. Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(b_empty) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: P(mutex) ok. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: P(mutex) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: put 0 (buffer size 1). Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: put 0 (buffer size 1)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(mutex). Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(mutex)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: V(b_full). Now b_empty=99, b_full=1, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: V(b_full)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(b_full) ok. Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(b_full) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: P(mutex) ok. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: P(mutex) ok"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "0"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: get 0. Now b_empty=99, b_full=0, mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: get 0"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: V(mutex). Now b_empty=99, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 99",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: V(mutex)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: V(b_empty). Now b_empty=100, b_full=0, mutex=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "b_empty = 100",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b_full = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem2",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: V(b_empty)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With the semaphores in place the counts never go wrong; adding mutex around the buffer access (shown) means two producers can no longer overwrite the same slot — the lost update disappears (verified by interleaving exploration: without mutex some run ends with first < 4 after 4 puts; with mutex always 4).",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

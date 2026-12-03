@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "title": "Shared memory crossing a fork",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Parent and child map the same physical page; the child's store is immediately visible to the parent.",
+ "elements": [
+  {
+   "id": "par",
+   "type": "box",
+   "x": 30,
+   "y": 50,
+   "w": 130,
+   "h": 46,
+   "label": "parent",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "chi",
+   "type": "box",
+   "x": 30,
+   "y": 120,
+   "w": 130,
+   "h": 46,
+   "label": "child (fork)",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 220,
+   "y": 85,
+   "w": 180,
+   "h": 50,
+   "label": "shared: value = 10",
+   "tone": "accent",
+   "size": 12,
+   "mono": true,
+   "fill": "accent",
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "w",
+   "type": "arrow",
+   "from": "chi",
+   "to": "mem",
+   "label": "store 42",
+   "tone": "accent"
+  },
+  {
+   "id": "r",
+   "type": "arrow",
+   "from": "mem",
+   "to": "par",
+   "label": "load",
+   "tone": "info"
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 220,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 210
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 248,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 238
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "shm_open() creates a shared memory object and ftruncate() sizes it; mmap(MAP_SHARED) maps it into the parent's address space.",
+   "patches": []
+  },
+  {
+   "caption": "The parent initialises value = 10 in the shared page.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "label": "shared: value = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() duplicates the address space — both processes now map the SAME physical page, not a copy.",
+   "patches": [
+    {
+     "id": "chi",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child stores 42 into the shared page. This is a plain user-mode store.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "label": "shared: value = 42"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "waitpid() makes the parent wait for the child to finish.",
+   "patches": [
+    {
+     "id": "par",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent loads value: it reads 42 — the child's write is visible because the page is shared.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "shared value: 42"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast with a pipe: here no data was copied through the kernel — the cost is that access must be synchronised.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "no kernel copy; needs sync"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "shm_unlink() removes the name; munmap() drops the mapping. The lesson's C program prints exactly this output.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "shared value: 42"
+     }
+    }
+   ]
+  }
+ ]
+}

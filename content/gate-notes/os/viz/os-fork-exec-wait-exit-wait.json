@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "title": "exit() and wait(): the zombie handshake on a timeline",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "Parent forks, child works and calls exit(42), parent is blocked in wait(). The Gantt strip shows who holds the CPU and when the child is a zombie (Z).",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "pid_t p = fork();",
+    "if (p == 0) {",
+    "    work();",
+    "    exit(42);",
+    "}",
+    "int st; wait(&st);",
+    "printf(\"%d\\n\", WEXITSTATUS(st));"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 250,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 9,
+   "cursor": 0,
+   "bars": [
+    {
+     "from": 0,
+     "to": 2,
+     "label": "P",
+     "tone": "accent",
+     "fill": "accent"
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "label": "C",
+     "tone": "muted"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "label": "Z",
+     "tone": "muted"
+    },
+    {
+     "from": 6,
+     "to": 8,
+     "label": "P",
+     "tone": "muted"
+    }
+   ],
+   "label": "CPU / process state",
+   "narrow": {
+    "y": 268,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 330,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 348
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The parent (P) runs lines 1–2, then forks at t = 2. The child (C) starts at t = 2 with a copy of everything.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 2,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=2: fork() → P and C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent runs wait(&st) at t = 2 and BLOCKS (the child has not exited yet). While blocked it holds no CPU — the child runs 2–5.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 2,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=2..6: parent blocked in wait()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child runs its own code: work(), then exit(42) at t = 5. exit() is a system call — the kernel frees the child's address space and files.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 5,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=5: child exit(42)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But the child cannot vanish completely: its exit status (42) must be delivered to the parent. So between t = 5 and 6 the child is a ZOMBIE — dead, but its PCB still holds the status. It holds a pid and a PCB slot.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 5.5,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=5–6: child is a ZOMBIE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meanwhile the parent called wait(&st) at t = 2 and has been blocked. At t = 6 the child's exit wakes it: wait returns the child's pid and writes 42 into st.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 6,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=6: wait() returns child pid, st = 42"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reaping: the kernel now frees the zombie's PCB and the pid becomes reusable. The child is gone for good — memory freed at exit, PCB freed at wait.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "cursor": 6.5,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "muted",
+        "fill": "muted"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "zombie reaped, PCB freed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent prints WEXITSTATUS(st) = 42 (line 7) and continues 6–8. wait rules: wait(&st) blocks until ANY child exits and returns its pid; with no children it returns −1 (ECHILD); waitpid(pid, …, WNOHANG) polls without blocking.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 8,
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "C",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "Z",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "parent prints 42"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: exit(42) → zombie (status kept in PCB) → parent's wait() collects 42 and reaps the PCB. If the parent never waits, the zombie lingers until the parent exits.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "exit → zombie → wait → reaped"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "title": "GATE 2015: how many processes can be Ready with n CPUs?",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "GATE 2015 Set 3 Q1: the maximum number of processes in the Ready state on a system with n CPUs. Watch the ready queue stay full whatever n is.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 70,
+   "cellW": 200,
+   "cellH": 30,
+   "rows": [
+    [
+     "CPUs (n)",
+     "ready max"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 150
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 250,
+   "cell": 40,
+   "cap": 10,
+   "items": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "label": "ready queue",
+   "narrow": {
+    "y": 270,
+    "cell": 30
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 320,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "With 1 CPU, only one process runs, but ALL the others that are loaded sit in the ready queue: 10 ready.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs (n)",
+        "ready max"
+       ],
+       [
+        "1",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "n=1: ready = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 2 CPUs, two run — still 10 ready. The ready queue does not shrink when CPUs are added; it holds everyone admitted but not running.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs (n)",
+        "ready max"
+       ],
+       [
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "n=2: ready = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 4 CPUs, same: 10 ready. More CPUs run more processes at once, but the ready count is set by how many processes are in memory, not by n.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs (n)",
+        "ready max"
+       ],
+       [
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "10"
+       ],
+       [
+        "4",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "n=4: ready = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Even with 100 CPUs, 10 processes are ready (if only 10 exist). The number of CPUs never bounds the ready queue.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "CPUs (n)",
+        "ready max"
+       ],
+       [
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "10"
+       ],
+       [
+        "4",
+        "10"
+       ],
+       [
+        "100",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "n=100: ready = 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The Ready-state count is limited only by memory and the process table — INDEPENDENT of n: option D. (n bounds how many are RUNNING, never how many are READY.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D"
+     }
+    }
+   ]
+  }
+ ]
+}

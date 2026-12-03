@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "title": "Sockets: streams between processes",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "A socketpair behaves like a pipe: writes of 2 and 3 bytes, reads of 4 and 4.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 28,
+   "text": "socketpair: a pipe-like channel",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "c",
+   "type": "box",
+   "x": 30,
+   "y": 60,
+   "w": 120,
+   "h": 40,
+   "label": "child",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "p",
+   "type": "box",
+   "x": 30,
+   "y": 150,
+   "w": 120,
+   "h": 40,
+   "label": "parent",
+   "tone": "ink",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "sk",
+   "type": "box",
+   "x": 210,
+   "y": 105,
+   "w": 130,
+   "h": 44,
+   "label": "socket buffer",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 150
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "c",
+   "to": "sk",
+   "label": "write \"ab\",\"cde\"",
+   "tone": "muted",
+   "curve": 0.35
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "sk",
+   "to": "p",
+   "label": "read(4) twice",
+   "tone": "muted",
+   "curve": 0.35
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 30,
+   "y": 230,
+   "cell": 36,
+   "items": [],
+   "mono": true,
+   "cap": 6,
+   "label": "stream bytes",
+   "narrow": {
+    "x": 10,
+    "y": 220
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 280
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "socketpair() creates two connected sockets; after fork each process keeps one end — like a full-duplex pipe.",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child writes \"ab\" (2 bytes) then \"cde\" (3 bytes). SOCK_STREAM keeps byte order only.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent's first read(4) returns 4 bytes: 'abcd' — crossing the write boundary, exactly like a pipe.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "e"
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "read 1 → \"abcd\" (4 bytes)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second read(4) returns just 1 byte: 'e'. SOCK_STREAM = byte stream, no message boundaries.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "read 2 → \"e\" (1 byte)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For whole messages over sockets use SOCK_DGRAM (datagrams keep boundaries) or send length-prefixed records.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "use SOCK_DGRAM for messages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Real network IPC replaces socketpair with socket()/connect() over TCP (stream) or UDP (datagram) — the CN course builds on this.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "TCP=socket stream, UDP=datagram"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The lesson's C program prints 'socket reads: abcd | e' — asserted with gcc in the check.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "socket reads: abcd | e  [gcc ok]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sockets are the only mechanism here that crosses machine boundaries — pipes, FIFOs, queues and shared memory are local.",
+   "patches": [
+    {
+     "id": "out",
+     "set": {
+      "text": "only sockets cross hosts"
+     }
+    }
+   ]
+  }
+ ]
+}

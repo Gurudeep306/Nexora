@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "title": "IT 2007: S1, S2, S3, S4 in the readers-writers code",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 290,
+  "below": 560
+ },
+ "intro": "Fill S1..S4 in the reader protocol (mutex + wrt binary semaphores). Each option is simulated with 2 readers and 1 writer.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 120,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    [
+     "A",
+     "V(mutex)",
+     "P(wrt)",
+     "V(wrt)",
+     "P(mutex)"
+    ],
+    [
+     "B",
+     "V(wrt)",
+     "V(mutex)",
+     "P(mutex)",
+     "P(wrt)"
+    ],
+    [
+     "C",
+     "P(wrt)",
+     "V(mutex)",
+     "P(mutex)",
+     "V(wrt)"
+    ],
+    [
+     "D",
+     "V(mutex)",
+     "P(mutex)",
+     "V(mutex)",
+     "P(mutex)"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 63
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Reader protocol: wait(mutex); readcount++; if readcount == 1 then S1; S2; reading; S3; readcount--; if readcount == 0 then S4; signal(mutex). Writer: wait(wrt); write; signal(wrt).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "mutex protects readcount only; wrt is the readers-vs-writer lock. The first reader in must take wrt, the last one out must release it.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "mutex vs wrt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S1 must BLOCK the writer when the first reader arrives: S1 = wait(wrt). S2 must let other readers in without the writer: S2 = signal(mutex).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A breaks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S3 must re-take mutex before touching readcount: S3 = wait(mutex). S4 must release the writer when the last reader leaves: S4 = signal(wrt).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B breaks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only option C has all four right. Simulated with 2 readers + 1 writer over all interleavings: no reader ever overlaps the writer and no deadlock; A, B and D each violate mutual exclusion or deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C works"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Common wrong answer: A, because people think S1 should release mutex early — but S1 must take wrt, otherwise the writer is never blocked. And S4 must be signal(wrt), not wait(mutex), or the last reader deadlocks.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "why not A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trace of the correct option: reader1: P(mutex), rc=1, P(wrt), V(mutex) — reads. reader2: P(mutex), rc=2, skips P(wrt), V(mutex) — reads too. The writer's P(wrt) blocks until the LAST reader does V(wrt) at rc==0.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "trace of C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer C: wait(wrt), signal(mutex), wait(mutex), signal(wrt). Memory hook: S1/S4 guard the writer's lock at the boundaries of the read group; S2/S3 guard readcount with mutex.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "version": 1,
+ "title": "PYQ 2005 walkthrough: u + 10 = x and v = y",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "GATE 2005: after fork, the child does a+5 and the parent a−5, both print the value and the address of a. The table fills in u, v, x, y.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 140,
+   "cellH": 26,
+   "rows": [
+    [
+     "who",
+     "prints",
+     "value u/x",
+     "address v/y"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 78
+   }
+  },
+  {
+   "id": "par",
+   "type": "box",
+   "x": 20,
+   "y": 220,
+   "w": 280,
+   "h": 90,
+   "label": "parent: a = -5",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "y": 260
+   }
+  },
+  {
+   "id": "chi",
+   "type": "box",
+   "x": 330,
+   "y": 220,
+   "w": 280,
+   "h": 90,
+   "label": "child: a = +5",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "hidden": true,
+   "narrow": {
+    "x": 20,
+    "y": 370
+   }
+  },
+  {
+   "id": "va",
+   "type": "text",
+   "x": 20,
+   "y": 200,
+   "text": "&a is the SAME virtual address in both processes",
+   "size": 12,
+   "tone": "info",
+   "narrow": {
+    "y": 240
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 350,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 500
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2005's fragment: if (fork() == 0) { a = a+5; print a, &a; } else { a = a-5; print a, &a; }. Let u,v be the parent's printed pair and x,y the child's. What are the four values?",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "who",
+        "prints",
+        "value u/x",
+        "address v/y"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "what are u, v, x, y?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork() copies the whole address space: the child starts with a = 0 at the SAME virtual address as the parent. Both processes now run the if on their own copy of the return value.",
+   "patches": [
+    {
+     "id": "chi",
+     "set": {
+      "hidden": false,
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child = copy: a = 0, same &a"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The child takes the then-branch (fork returned 0): a = 0 + 5 = 5 in the CHILD's memory → x = 5.",
+   "patches": [
+    {
+     "id": "chi",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "who",
+        "prints",
+        "value u/x",
+        "address v/y"
+       ],
+       [
+        "parent",
+        "u, v",
+        "-5",
+        "VA of a"
+       ],
+       [
+        "child",
+        "x, y",
+        "5",
+        "same VA"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "child: x = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parent takes the else-branch (fork returned the pid): a = 0 − 5 = −5 in the PARENT's memory → u = −5. The child's a is unaffected — the copies are independent.",
+   "patches": [
+    {
+     "id": "par",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "who",
+        "prints",
+        "value u/x",
+        "address v/y"
+       ],
+       [
+        "parent",
+        "u, v",
+        "-5",
+        "VA of a"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "parent: u = -5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare the values: u + 10 = −5 + 10 = 5 = x. So u + 10 = x — NOT u = x + 10 (that would need u = 15).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "u+10 = x, not u = x+10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the addresses: &a is the VIRTUAL address, and the copied layout puts a at the same virtual address in both processes → v = y (the physical pages behind them differ, but %p prints the virtual one).",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "who",
+        "prints",
+        "value u/x",
+        "address v/y"
+       ],
+       [
+        "parent",
+        "u, v",
+        "-5",
+        "VA of a"
+       ],
+       [
+        "child",
+        "x, y",
+        "5",
+        "same VA"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "v = y (same virtual address)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Therefore u + 10 = x AND v = y — option C of GATE 2005. Options A/B (u = x + 10) get the direction of the difference wrong; D (v ≠ y) forgets that fork preserves virtual addresses.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "key: C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: after fork, values diverge (child +5, parent −5) but virtual addresses stay identical. The difference here is exactly 10 because 5 − (−5) = 10.",
+   "patches": [
+    {
+     "id": "par",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "chi",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C (u+10 = x, v = y)"
+     }
+    }
+   ]
+  }
+ ]
+}

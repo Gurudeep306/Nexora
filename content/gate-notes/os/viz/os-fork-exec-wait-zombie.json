@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "title": "Zombie vs orphan: which one exits first decides",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 620,
+  "below": 560
+ },
+ "intro": "Left: the child exits while the parent lives but never waits — the child becomes a zombie. Right: the parent exits first — the child becomes an orphan and is adopted by init.",
+ "elements": [
+  {
+   "id": "lp",
+   "type": "node",
+   "cx": 80,
+   "cy": 80,
+   "r": 24,
+   "label": "P",
+   "size": 12,
+   "tone": "accent",
+   "fill": "accent"
+  },
+  {
+   "id": "lc",
+   "type": "node",
+   "cx": 80,
+   "cy": 190,
+   "r": 24,
+   "label": "C",
+   "size": 12,
+   "tone": "muted"
+  },
+  {
+   "id": "la",
+   "type": "arrow",
+   "from": "lp",
+   "to": "lc"
+  },
+  {
+   "id": "lz",
+   "type": "box",
+   "x": 130,
+   "y": 170,
+   "w": 130,
+   "h": 44,
+   "label": "zombie PCB",
+   "tone": "warning",
+   "fill": "warning",
+   "size": 11,
+   "hidden": true,
+   "dashed": true
+  },
+  {
+   "id": "lt",
+   "type": "text",
+   "x": 30,
+   "y": 40,
+   "text": "parent never waits",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold"
+  },
+  {
+   "id": "rp",
+   "type": "node",
+   "cx": 400,
+   "cy": 80,
+   "r": 24,
+   "label": "P",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "cx": 80,
+    "cy": 300
+   }
+  },
+  {
+   "id": "rc",
+   "type": "node",
+   "cx": 400,
+   "cy": 190,
+   "r": 24,
+   "label": "C",
+   "size": 12,
+   "tone": "accent",
+   "fill": "accent",
+   "narrow": {
+    "cx": 80,
+    "cy": 410
+   }
+  },
+  {
+   "id": "ra",
+   "type": "arrow",
+   "from": "rp",
+   "to": "rc"
+  },
+  {
+   "id": "ro",
+   "type": "box",
+   "x": 450,
+   "y": 170,
+   "w": 130,
+   "h": 44,
+   "label": "orphan → init",
+   "tone": "info",
+   "fill": "info",
+   "size": 11,
+   "hidden": true,
+   "narrow": {
+    "x": 130,
+    "y": 390
+   }
+  },
+  {
+   "id": "ri",
+   "type": "node",
+   "cx": 400,
+   "cy": 280,
+   "r": 22,
+   "label": "init",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 80,
+    "cy": 500
+   }
+  },
+  {
+   "id": "ria",
+   "type": "arrow",
+   "from": "rc",
+   "to": "ri",
+   "hidden": true
+  },
+  {
+   "id": "rt",
+   "type": "text",
+   "x": 350,
+   "y": 40,
+   "text": "parent exits first",
+   "size": 12,
+   "tone": "ink",
+   "weight": "bold",
+   "narrow": {
+    "x": 30,
+    "y": 260
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 320,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 560
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both panels start the same way: a parent P forks a child C. What happens NEXT depends on who exits first.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P forks C in both cases"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Left case: child C finishes and calls exit(). The kernel frees C's memory and files — but must keep its PCB, because the exit status has to be delivered to the parent.",
+   "patches": [
+    {
+     "id": "lc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "left: C calls exit()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the parent P is still alive and never calls wait(), C becomes a ZOMBIE (dashed box): not running, not gone — it still occupies a pid and a PCB slot.",
+   "patches": [
+    {
+     "id": "lz",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "lc",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "la",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C = zombie: PCB kept, status waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A zombie cannot be killed or scheduled; only reaping (the parent's wait, or init's after reparenting) frees the PCB. Many zombies = leaked pids and PCB slots.",
+   "patches": [
+    {
+     "id": "lz",
+     "set": {
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "zombies wait for reap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Right case: the PARENT P exits first (exit() or killed). The child C is now an ORPHAN — its parent pid no longer exists, so it cannot ever be waited for by P.",
+   "patches": [
+    {
+     "id": "rp",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "ra",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "right: P gone, C orphaned"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel reparents the orphan to init (pid 1) — the arrow to the init node. C keeps running normally under its new parent.",
+   "patches": [
+    {
+     "id": "ro",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ri",
+     "set": {
+      "hidden": false,
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "ria",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "orphan adopted by init"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "init calls wait() in a loop, so when the orphan eventually exits it is reaped immediately — an orphan never stays a zombie.",
+   "patches": [
+    {
+     "id": "rc",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "init reaps the orphan"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So: child exits first + parent never waits → ZOMBIE (until the parent exits; then init reaps it). Parent exits first → ORPHAN, adopted by init. A process is a zombie only between its own exit and someone's wait().",
+   "patches": [
+    {
+     "id": "lz",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ro",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "zombie vs orphan — who exits first"
+     }
+    }
+   ]
+  }
+ ]
+}

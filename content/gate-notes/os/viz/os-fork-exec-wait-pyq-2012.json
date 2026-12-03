@@ -1,0 +1,589 @@
+{
+ "version": 1,
+ "title": "PYQ 2012 walkthrough: children of 3 fork() calls",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 650,
+  "below": 560
+ },
+ "intro": "GATE 2012: a process runs fork() 3 times in a loop. Watch the tree double each call, then match the count to the options.",
+ "elements": [
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 320,
+   "cy": 66,
+   "r": 21,
+   "label": "1",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 56,
+    "r": 15
+   }
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 170,
+   "cy": 162,
+   "r": 21,
+   "label": "2",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 93,
+    "cy": 144,
+    "r": 15
+   }
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 470,
+   "cy": 162,
+   "r": 21,
+   "label": "3",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 247,
+    "cy": 144,
+    "r": 15
+   }
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "cx": 95,
+   "cy": 258,
+   "r": 21,
+   "label": "4",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 54,
+    "cy": 232,
+    "r": 15
+   }
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "cx": 245,
+   "cy": 258,
+   "r": 21,
+   "label": "5",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 132,
+    "cy": 232,
+    "r": 15
+   }
+  },
+  {
+   "id": "n6",
+   "type": "node",
+   "cx": 395,
+   "cy": 258,
+   "r": 21,
+   "label": "6",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 208,
+    "cy": 232,
+    "r": 15
+   }
+  },
+  {
+   "id": "n7",
+   "type": "node",
+   "cx": 545,
+   "cy": 258,
+   "r": 21,
+   "label": "7",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 286,
+    "cy": 232,
+    "r": 15
+   }
+  },
+  {
+   "id": "n8",
+   "type": "node",
+   "cx": 58,
+   "cy": 354,
+   "r": 21,
+   "label": "8",
+   "size": 11,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 35,
+    "cy": 320,
+    "r": 15
+   }
+  },
+  {
+   "id": "e1-2",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n2",
+   "hidden": true
+  },
+  {
+   "id": "e1-3",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n3",
+   "hidden": true
+  },
+  {
+   "id": "e2-4",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n4",
+   "hidden": true
+  },
+  {
+   "id": "e2-5",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n5",
+   "hidden": true
+  },
+  {
+   "id": "e3-6",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n6",
+   "hidden": true
+  },
+  {
+   "id": "e3-7",
+   "type": "arrow",
+   "from": "n3",
+   "to": "n7",
+   "hidden": true
+  },
+  {
+   "id": "e4-8",
+   "type": "arrow",
+   "from": "n4",
+   "to": "n8",
+   "hidden": true
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 380,
+   "y": 60,
+   "cellW": 120,
+   "cellH": 24,
+   "rows": [
+    [
+     "option",
+     "claims"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "x": 20,
+    "y": 430,
+    "cellW": 150
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 460,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 600
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start: one process, the root (node 1), about to run its first fork().",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 1 creates child 2. Now 2 processes exist.",
+   "patches": [
+    {
+     "id": "e1-2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 1 creates child 3. Now 3 processes exist.",
+   "patches": [
+    {
+     "id": "e1-3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 2 creates child 4. Now 4 processes exist.",
+   "patches": [
+    {
+     "id": "e2-4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 2 creates child 5. Now 5 processes exist.",
+   "patches": [
+    {
+     "id": "e2-5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n5",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 3 creates child 6. Now 6 processes exist.",
+   "patches": [
+    {
+     "id": "e3-6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 3 creates child 7. Now 7 processes exist.",
+   "patches": [
+    {
+     "id": "e3-7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every existing process runs the next fork(): node 4 creates child 8. Now 8 processes exist.",
+   "patches": [
+    {
+     "id": "e4-8",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 3 fork() calls are done: 8 processes in total, so 7 children were created = 2^3 − 1. Each process is an independent copy with its own memory.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^3 − 1 = 7 children"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count: 8 processes exist, so the number of CHILD processes is 8 − 1 = 7 = 2^3 − 1. For general n the answer is 2^n − 1 — option C. (GATE 2012 key C)",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "claims"
+       ],
+       [
+        "A",
+        "3"
+       ],
+       [
+        "B",
+        "4"
+       ],
+       [
+        "C",
+        "7"
+       ],
+       [
+        "D",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "key: C — 2^3 − 1 = 7"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "title": "Which state transitions are valid?",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 290,
+  "below": 560
+ },
+ "intro": "Every ordered pair of the five states, tested against the model: green path = a real transition, no = impossible. Rows light up one at a time.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 100,
+   "cellH": 30,
+   "rows": [
+    [
+     "from",
+     "new",
+     "ready",
+     "running",
+     "waiting",
+     "term"
+    ],
+    [
+     "new",
+     "-",
+     "yes",
+     "no",
+     "no",
+     "no"
+    ],
+    [
+     "ready",
+     "no",
+     "-",
+     "yes",
+     "no",
+     "no"
+    ],
+    [
+     "running",
+     "no",
+     "yes",
+     "-",
+     "yes",
+     "yes"
+    ],
+    [
+     "waiting",
+     "no",
+     "yes",
+     "no",
+     "-",
+     "no"
+    ],
+    [
+     "term",
+     "no",
+     "no",
+     "no",
+     "no",
+     "-"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 52
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 280,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 262
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "From new: to ready (admit) only.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "from new"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From ready: to running (dispatch) only.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "from ready"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From running: to ready (preempt), waiting (I/O) or terminated (exit).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "from running"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From waiting: only to ready (event done) — waiting -> running is impossible, a blocked process must wake to ready first.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "from waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From terminated: nowhere — a terminated process is gone.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "from terminated"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The complete rule: 6 valid transitions, 14 impossible pairs. The two GATE favourites: waiting -> running is NO, and ready -> waiting is NO (only a running process can request I/O).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "waiting->running? NO"
+     }
+    }
+   ]
+  }
+ ]
+}

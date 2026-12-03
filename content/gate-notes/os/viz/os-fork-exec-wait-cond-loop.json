@@ -1,0 +1,517 @@
+{
+ "version": 1,
+ "title": "fork() behind a condition: only some iterations double the count",
+ "width": 640,
+ "height": 450,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "for (i = 0; i < 4; i++) if (i % 2 == 0) fork(); — the chart shows live processes after each iteration. Only the even iterations fork.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "int i;",
+    "for (i = 0; i < 4; i++)",
+    "    if (i % 2 == 0)",
+    "        fork();"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 380,
+   "y": 280,
+   "w": 240,
+   "h": 110,
+   "max": 4,
+   "unit": "",
+   "bars": [
+    {
+     "label": "start",
+     "value": 1,
+     "tone": "muted"
+    },
+    {
+     "label": "i=0",
+     "value": 2,
+     "tone": "accent"
+    },
+    {
+     "label": "i=1",
+     "value": 2,
+     "tone": "muted"
+    },
+    {
+     "label": "i=2",
+     "value": 4,
+     "tone": "accent"
+    },
+    {
+     "label": "i=3",
+     "value": 4,
+     "tone": "muted"
+    }
+   ],
+   "label": "processes after i",
+   "narrow": {
+    "x": 20,
+    "y": 240,
+    "w": 300
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 420,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A fork() hidden behind a condition: for i = 0..3, fork only when i is even. The condition is evaluated by every process with its own i — the count only doubles on even iterations.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "forks only at i = 0 and i = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0: all 2 processes evaluate the condition i % 2 == 0 — TRUE for every one of them.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=0: condition true"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 0: even, so fork() RUNS. Every one of the 1 processes forks: count doubles to 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "muted"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=0: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1: all 2 processes evaluate the condition i % 2 == 0 — FALSE for every one of them.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=1: condition false"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 1: odd, nobody forks — the count stays 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "muted"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=1: 2 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2: all 4 processes evaluate the condition i % 2 == 0 — TRUE for every one of them.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=2: condition true"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 2: even, so fork() RUNS. Every one of the 2 processes forks: count doubles to 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=2: 4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 3: all 4 processes evaluate the condition i % 2 == 0 — FALSE for every one of them.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "i=3: condition false"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "i = 3: odd, nobody forks — the count stays 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "start",
+        "value": 1,
+        "tone": "muted"
+       },
+       {
+        "label": "i=0",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "i=2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "i=3",
+        "value": 4,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "after i=3: 4 processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only 2 of the 4 iterations fork (i = 0 and 2), each doubling the count: 2^2 = 4 processes, so 3 children = 2^ceil(n/2) − 1. GATE 2019 uses n = 10: five even iterations → 2^5 − 1 = 31 children.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "children = 2^2 − 1 = 3"
+     }
+    }
+   ]
+  }
+ ]
+}

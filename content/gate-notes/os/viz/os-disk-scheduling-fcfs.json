@@ -1,0 +1,1212 @@
+{
+ "version": 1,
+ "title": "FCFS: serve the queue in arrival order",
+ "width": 640,
+ "height": 458,
+ "narrow": {
+  "width": 340,
+  "height": 446,
+  "below": 560
+ },
+ "intro": "Head at 65, pending queue 98, 12, 41, 130, 76, 22, 165, 53 on cylinders 0–199. FCFS serves them exactly in queue order — watch the arm zigzag.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "FCFS: serve the queue in arrival order",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 65",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total head movement = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "cursor": 65,
+   "ticks": [
+    12,
+    22,
+    41,
+    53,
+    76,
+    98,
+    130,
+    165
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n65",
+   "type": "node",
+   "cx": 217.1,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 115.4,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n98",
+   "type": "node",
+   "cx": 314.12,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 166.88,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n12",
+   "type": "node",
+   "cx": 61.28,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 32.72,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n41",
+   "type": "node",
+   "cx": 146.54,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 77.96,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n130",
+   "type": "node",
+   "cx": 408.2,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 216.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n76",
+   "type": "node",
+   "cx": 249.44,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 132.56,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n22",
+   "type": "node",
+   "cx": 90.68,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 48.32,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n165",
+   "type": "node",
+   "cx": 511.09999999999997,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 271.4,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n53",
+   "type": "node",
+   "cx": 181.82000000000002,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 96.68,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "98",
+    "12",
+    "41",
+    "130",
+    "76",
+    "22",
+    "165",
+    "53"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 434,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 422,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Move 1: the arm swings from 65 to 98 — |98 − 65| = 33 cylinders — and services the request at 98 (green). Running total: 33.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 98
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 98"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 33"
+     }
+    },
+    {
+     "id": "n98",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n98",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "12",
+       "41",
+       "130",
+       "76",
+       "22",
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 2: the arm swings from 98 to 12 — |12 − 98| = 86 cylinders — and services the request at 12 (green). Running total: 119.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 12
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 12"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 119"
+     }
+    },
+    {
+     "id": "n12",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n12",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "41",
+       "130",
+       "76",
+       "22",
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 3: the arm swings from 12 to 41 — |41 − 12| = 29 cylinders — and services the request at 41 (green). Running total: 148.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 41
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 41"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 148"
+     }
+    },
+    {
+     "id": "n41",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n41",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "130",
+       "76",
+       "22",
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 4: the arm swings from 41 to 130 — |130 − 41| = 89 cylinders — and services the request at 130 (green). Running total: 237.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 130
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 130"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 237"
+     }
+    },
+    {
+     "id": "n130",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n130",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "76",
+       "22",
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ],
+       [
+        "4",
+        "41",
+        "130",
+        "89"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 5: the arm swings from 130 to 76 — |76 − 130| = 54 cylinders — and services the request at 76 (green). Running total: 291.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 76
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 76"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 291"
+     }
+    },
+    {
+     "id": "n76",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n76",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "22",
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ],
+       [
+        "4",
+        "41",
+        "130",
+        "89"
+       ],
+       [
+        "5",
+        "130",
+        "76",
+        "54"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 6: the arm swings from 76 to 22 — |22 − 76| = 54 cylinders — and services the request at 22 (green). Running total: 345.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 22
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 22"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 345"
+     }
+    },
+    {
+     "id": "n22",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n22",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "165",
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ],
+       [
+        "4",
+        "41",
+        "130",
+        "89"
+       ],
+       [
+        "5",
+        "130",
+        "76",
+        "54"
+       ],
+       [
+        "6",
+        "76",
+        "22",
+        "54"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 7: the arm swings from 22 to 165 — |165 − 22| = 143 cylinders — and services the request at 165 (green). Running total: 488.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 165
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 165"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 488"
+     }
+    },
+    {
+     "id": "n165",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n165",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "53"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ],
+       [
+        "4",
+        "41",
+        "130",
+        "89"
+       ],
+       [
+        "5",
+        "130",
+        "76",
+        "54"
+       ],
+       [
+        "6",
+        "76",
+        "22",
+        "54"
+       ],
+       [
+        "7",
+        "22",
+        "165",
+        "143"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 8: the arm swings from 165 to 53 — |53 − 165| = 112 cylinders — and services the request at 53 (green). Running total: 600.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 53
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 53"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 600"
+     }
+    },
+    {
+     "id": "n53",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n53",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "65",
+        "98",
+        "33"
+       ],
+       [
+        "2",
+        "98",
+        "12",
+        "86"
+       ],
+       [
+        "3",
+        "12",
+        "41",
+        "29"
+       ],
+       [
+        "4",
+        "41",
+        "130",
+        "89"
+       ],
+       [
+        "5",
+        "130",
+        "76",
+        "54"
+       ],
+       [
+        "6",
+        "76",
+        "22",
+        "54"
+       ],
+       [
+        "7",
+        "22",
+        "165",
+        "143"
+       ],
+       [
+        "8",
+        "165",
+        "53",
+        "112"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS services [98, 12, 41, 130, 76, 22, 165, 53] in queue order; total head movement = 600 cylinders. No lookahead — hence the zigzag.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 600 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

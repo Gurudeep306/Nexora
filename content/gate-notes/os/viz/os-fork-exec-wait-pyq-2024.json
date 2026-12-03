@@ -1,0 +1,617 @@
+{
+ "version": 1,
+ "title": "PYQ 2024-1 walkthrough: while + fork + printf + wait → 14 hellos",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "GATE 2024-1 (NAT): while (x > 0) { fork(); printf; wait; x--; }. The chart counts printf executions per iteration: 2, then 4, then 8.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 330,
+   "lineH": 23,
+   "lines": [
+    "int x = 3;",
+    "while (x > 0) {",
+    "    fork();",
+    "    printf(\"hello\");",
+    "    wait(NULL);",
+    "    x--;",
+    "}"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11,
+   "narrow": {
+    "w": 316
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 240,
+   "w": 300,
+   "h": 110,
+   "max": 8,
+   "unit": "",
+   "bars": [
+    {
+     "label": "it1",
+     "value": 0,
+     "tone": "muted"
+    },
+    {
+     "label": "it2",
+     "value": 0,
+     "tone": "muted"
+    },
+    {
+     "label": "it3",
+     "value": 0,
+     "tone": "muted"
+    }
+   ],
+   "label": "printfs per while-iteration",
+   "narrow": {
+    "y": 250
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2024-1 (NAT): int x = 3; while (x > 0) { fork(); printf(\"hello\"); wait(NULL); x--; }. EVERY process that exists runs the loop body with its own copy of x — so the print count doubles each iteration.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "x = 3: three iterations"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 1, fork(): the 1 process(es) with x = 3 each fork → 2 processes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "it2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 1: 2 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 1, printf: ALL 2 processes execute it → 2 hellos this round (total so far 2).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "it2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 1: 2 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 1, wait(NULL): each process reaps one child (or gets −1 if it has none). No effect on the count.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "it2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 1: 2 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 1, x--: every process's own copy of x drops to 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "accent"
+       },
+       {
+        "label": "it2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 1: 2 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 2, fork(): the 2 process(es) with x = 2 each fork → 4 processes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 2: 4 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 2, printf: ALL 4 processes execute it → 4 hellos this round (total so far 6).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 2: 4 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 2, wait(NULL): each process reaps one child (or gets −1 if it has none). No effect on the count.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 2: 4 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 2, x--: every process's own copy of x drops to 1.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "it3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 2: 4 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 3, fork(): the 4 process(es) with x = 1 each fork → 8 processes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "it3",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 3: 8 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 3, printf: ALL 8 processes execute it → 8 hellos this round (total so far 14).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "it3",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 3: 8 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 3, wait(NULL): each process reaps one child (or gets −1 if it has none). No effect on the count.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "it3",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 3: 8 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Iteration 3, x--: every process's own copy of x drops to 0. Loop ends for all.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "it3",
+        "value": 8,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "iter 3: 8 processes print"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Totals: iteration 1 prints 2, iteration 2 prints 4, iteration 3 prints 8 → 2 + 4 + 8 = 14 = 14 printf executions. Children created: 1 + 2 + 4 = 7. Answer: 14 (NAT).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "it1",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "it2",
+        "value": 4,
+        "tone": "success"
+       },
+       {
+        "label": "it3",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "14 hellos total"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: printf buffers its output, and fork() copies the buffer — to a pipe you may see extra duplicated lines (24 instead of 14). GATE counts executions of the printf statement: 14. fflush(stdout) after printf keeps the output honest.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "count executions, not flushed bytes: 14"
+     }
+    }
+   ]
+  }
+ ]
+}

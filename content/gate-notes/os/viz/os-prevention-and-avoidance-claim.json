@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "title": "Claim edges make unsafe states visible",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "P1 holds R1 and claims R2; P2 holds R2 and claims R1: the dashed claim edges close a cycle, so the state is unsafe for single-instance resources.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Avoidance with claim edges (single instance)",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "res_R1",
+   "type": "box",
+   "x": 70.0,
+   "y": 70,
+   "w": 100,
+   "h": 38,
+   "label": "R1",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 22.666666666666657,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R1",
+   "type": "text",
+   "x": 120.0,
+   "y": 124,
+   "text": "free 0",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 64.66666666666666
+   }
+  },
+  {
+   "id": "res_R2",
+   "type": "box",
+   "x": 270.0,
+   "y": 70,
+   "w": 100,
+   "h": 38,
+   "label": "R2",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 128.0,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R2",
+   "type": "text",
+   "x": 320.0,
+   "y": 124,
+   "text": "free 0",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "res_R3",
+   "type": "box",
+   "x": 470.0,
+   "y": 70,
+   "w": 100,
+   "h": 38,
+   "label": "R3",
+   "tone": "subject",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 233.33333333333331,
+    "w": 84,
+    "size": 11
+   }
+  },
+  {
+   "id": "free_R3",
+   "type": "text",
+   "x": 520.0,
+   "y": 124,
+   "text": "free 1",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 275.3333333333333
+   }
+  },
+  {
+   "id": "prc_P1",
+   "type": "node",
+   "cx": 170.0,
+   "cy": 214,
+   "r": 19,
+   "label": "P1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 91.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "prc_P2",
+   "type": "node",
+   "cx": 470.0,
+   "cy": 214,
+   "r": 19,
+   "label": "P2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 249.0,
+    "r": 16,
+    "size": 11
+   }
+  },
+  {
+   "id": "asg1",
+   "type": "arrow",
+   "from": "res_R1",
+   "to": "prc_P1",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "asg2",
+   "type": "arrow",
+   "from": "res_R2",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "ink"
+  },
+  {
+   "id": "cl1",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "info",
+   "dashed": true
+  },
+  {
+   "id": "cl2",
+   "type": "arrow",
+   "from": "prc_P2",
+   "to": "res_R1",
+   "head": "end",
+   "tone": "info",
+   "dashed": true
+  },
+  {
+   "id": "rq",
+   "type": "arrow",
+   "from": "prc_P1",
+   "to": "res_R2",
+   "head": "end",
+   "tone": "warning",
+   "dashed": true,
+   "hidden": true
+  },
+  {
+   "id": "gr",
+   "type": "arrow",
+   "from": "res_R3",
+   "to": "prc_P2",
+   "head": "end",
+   "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 272,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 294,
+   "text": "",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each process DECLARES its maximum claim up front: P1 may ever need R1,R2; P2 may ever need R2,R1. Today P1 holds R1, P2 holds R2, R3 is free.",
+   "patches": []
+  },
+  {
+   "caption": "Claim edges (dashed, info) are drawn for claimed resources not yet held or requested: P1 to R2 and P2 to R1.",
+   "patches": []
+  },
+  {
+   "caption": "Follow the edges: P1 to R2 to P2 to R1 to P1 — a cycle. With single-instance resources a cycle in the claim graph means the state is UNSAFE.",
+   "patches": [
+    {
+     "id": "cl1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "asg1",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "asg2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "cycle P1-R2-P2-R1-P1: UNSAFE",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why: if both processes request their remaining claim, each waits for the resource the other holds — a deadlock is reachable, so no safe sequence exists.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "both may request their claim -> reachable deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Make it safe: P2 claims only R2 (its claim edge to R1 disappears). No cycle remains: the state is SAFE.",
+   "patches": [
+    {
+     "id": "cl2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "asg1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "asg2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "no cycle: SAFE",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Grant test: P1 requests R2 now. The request edge would still leave the cycle, so the request is DENIED (danger).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P1 wants R2: cycle would remain -> DENIED",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Instead P2 requests R3, which is free: granting creates no cycle, so the request is GRANTED (success arrow R3 to P2).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "gr",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "free_R3",
+     "set": {
+      "text": "free 0"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "P2 gets R3: no cycle -> GRANTED",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rule (single instance): grant a request iff turning its request edge into an assignment edge creates no cycle. Claim edges are how the OS looks one step ahead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "grant iff request->assignment creates no cycle"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For multiple instances per type the cycle test is not enough — that is the Banker's algorithm of the previous lesson.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "multi-instance: Banker's algorithm (previous lesson)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cost of avoidance: every process must declare its maximum claim before running, and requests that would create a cycle wait even if the resource is free.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "cost: a-priori max claims; some free resources stay idle",
+      "tone": "warning"
+     }
+    }
+   ]
+  }
+ ]
+}

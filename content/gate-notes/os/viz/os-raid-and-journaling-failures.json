@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "title": "Fault tolerance and write cost by level",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Four disks, six levels: watch the guarantee table fill in — capacity, failures survived, small-write cost.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "what each level survives (n = 4 disks)",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 20,
+   "y": 92,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "level",
+     "usable",
+     "survives",
+     "write"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 81
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 314,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The same 4 disks, six levels: the table fills in what each level guarantees — usable capacity, how many dead disks it survives, and what a small write costs.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "level: usable / failures / write cost"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 0 survives ZERO failures: one dead disk and every stripe is broken.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R0: 0 failures — any disk kills it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 1 survives one failure per mirror pair; a small write costs 2 writes (one per disk).",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R1: 1 per pair, writes ×2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 4 survives one failure but its dedicated parity disk takes every write: 2 reads + 2 writes, all hitting that one disk.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ],
+       [
+        "4",
+        "(n−1)×d",
+        "1",
+        "2R+2W fix"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R4: 1 failure, parity-disk bottleneck"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 5 also survives one failure, with the same 2R+2W small-write cost — but the parity work is spread over all disks.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ],
+       [
+        "4",
+        "(n−1)×d",
+        "1",
+        "2R+2W fix"
+       ],
+       [
+        "5",
+        "(n−1)×d",
+        "1",
+        "2R+2W rot"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R5: 1 failure, parity spread out"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 6 survives TWO failures (P and Q); a small write is 2 reads + 3 writes.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ],
+       [
+        "4",
+        "(n−1)×d",
+        "1",
+        "2R+2W fix"
+       ],
+       [
+        "5",
+        "(n−1)×d",
+        "1",
+        "2R+2W rot"
+       ],
+       [
+        "6",
+        "(n−2)×d",
+        "2",
+        "2R+3W"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R6: 2 failures (P and Q)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 10 survives one failure per pair; writes cost 2 (both disks of the pair), reads can use either copy.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ],
+       [
+        "4",
+        "(n−1)×d",
+        "1",
+        "2R+2W fix"
+       ],
+       [
+        "5",
+        "(n−1)×d",
+        "1",
+        "2R+2W rot"
+       ],
+       [
+        "6",
+        "(n−2)×d",
+        "2",
+        "2R+3W"
+       ],
+       [
+        "10",
+        "(n/2)×d",
+        "1 per pair",
+        "2 writes"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R10: 1 per pair, writes ×2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 0→0 failures, 1/4/5→1, 6→2, 10→1 per pair. The more redundancy, the more failures you survive and the more capacity you give up.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "usable",
+        "survives",
+        "write"
+       ],
+       [
+        "0",
+        "n×d",
+        "0 any",
+        "1 write"
+       ],
+       [
+        "1",
+        "d/pair",
+        "1 per pair",
+        "2 writes"
+       ],
+       [
+        "4",
+        "(n−1)×d",
+        "1",
+        "2R+2W fix"
+       ],
+       [
+        "5",
+        "(n−1)×d",
+        "1",
+        "2R+2W rot"
+       ],
+       [
+        "6",
+        "(n−2)×d",
+        "2",
+        "2R+3W"
+       ],
+       [
+        "10",
+        "(n/2)×d",
+        "1 per pair",
+        "2 writes"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "redundancy buys survivability, costs capacity",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

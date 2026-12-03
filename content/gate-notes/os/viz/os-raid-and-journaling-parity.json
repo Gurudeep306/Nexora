@@ -1,0 +1,544 @@
+{
+ "version": 1,
+ "title": "XOR parity, bit by bit",
+ "width": 640,
+ "height": 508,
+ "narrow": {
+  "width": 340,
+  "height": 508,
+  "below": 560
+ },
+ "intro": "Three 8-bit data blocks. Watch each bit column XOR down to one parity bit, giving P.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "parity = XOR of all data blocks, column by column",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "lb0",
+   "type": "text",
+   "x": 54,
+   "y": 112,
+   "text": "D0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "b0",
+   "type": "bits",
+   "x": 64,
+   "y": 96,
+   "bits": "11010011",
+   "cell": 64,
+   "narrow": {
+    "x": 34,
+    "cell": 34
+   }
+  },
+  {
+   "id": "lb1",
+   "type": "text",
+   "x": 54,
+   "y": 156,
+   "text": "D1",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "x": 64,
+   "y": 140,
+   "bits": "10110101",
+   "cell": 64,
+   "narrow": {
+    "x": 34,
+    "cell": 34
+   }
+  },
+  {
+   "id": "lb2",
+   "type": "text",
+   "x": 54,
+   "y": 200,
+   "text": "D2",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "x": 64,
+   "y": 184,
+   "bits": "01101100",
+   "cell": 64,
+   "narrow": {
+    "x": 34,
+    "cell": 34
+   }
+  },
+  {
+   "id": "lb3",
+   "type": "text",
+   "x": 54,
+   "y": 244,
+   "text": "P",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "x": 64,
+   "y": 228,
+   "bits": "00000000",
+   "cell": 64,
+   "narrow": {
+    "x": 34,
+    "cell": 34
+   }
+  },
+  {
+   "id": "xt",
+   "type": "table",
+   "x": 64,
+   "y": 318,
+   "cellW": 128,
+   "cellH": 26,
+   "rows": [
+    [
+     "a",
+     "b",
+     "a⊕b"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 34,
+    "cellW": 68
+   }
+  },
+  {
+   "id": "xtl",
+   "type": "text",
+   "x": 64,
+   "y": 302,
+   "text": "XOR truth table",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 482,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three data blocks D0, D1, D2 of 8 bits each. The parity block P is computed so that the XOR of ALL FOUR blocks is zero — that is what makes one lost block recoverable.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P makes XOR of all blocks = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "XOR (⊕) is addition without carry: 0⊕0=0, 0⊕1=1, 1⊕0=1, 1⊕1=0, as the truth table shows. It is its own inverse: a⊕b⊕b = a.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "XOR truth table; a⊕b⊕b = a"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit column 0: 1 ⊕ 1 ⊕ 0 = 0. P[0] = 0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "col 0: 1⊕1⊕0 = 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit column 1: 1 ⊕ 0 ⊕ 1 = 0. P[1] = 0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "col 1: 1⊕0⊕1 = 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit column 2: 0 ⊕ 1 ⊕ 1 = 0. P[2] = 0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "col 2: 0⊕1⊕1 = 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit column 3: 1 ⊕ 1 ⊕ 0 = 0. P[3] = 0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "col 3: 1⊕1⊕0 = 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit column 4: 0 ⊕ 0 ⊕ 1 = 1. P[4] = 1.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "col 4: 0⊕0⊕1 = 1"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       4
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit columns 5, 6, 7: 0⊕1⊕1=0, 1⊕0⊕0=1, 1⊕1⊕0=0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cols 5-7: 0, 1, 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The full parity block is P = 00001010. Check: XOR of D0, D1, D2 and P is 00000000 — every column XORs to 0, so any ONE missing block equals the XOR of the other three.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P = 00001010; all columns XOR to 0"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "bits": "00001010",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: P[j] = D0[j] ⊕ D1[j] ⊕ … ⊕ Dk[j], computed independently per bit column; that single block lets the array rebuild any one failed disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "any ONE lost block = XOR of the rest",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

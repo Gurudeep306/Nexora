@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "title": "When shared memory pays off",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 326,
+  "below": 560
+ },
+ "intro": "Bars show message-passing cost 8n for n = 1..10 transfers; the accent line compares with shared memory's 40 + n.",
+ "elements": [
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 40,
+   "y": 50,
+   "w": 560,
+   "h": 170,
+   "bars": [
+    {
+     "label": "1",
+     "value": 8,
+     "tone": "info"
+    },
+    {
+     "label": "2",
+     "value": 16,
+     "tone": "info"
+    },
+    {
+     "label": "3",
+     "value": 24,
+     "tone": "info"
+    },
+    {
+     "label": "4",
+     "value": 32,
+     "tone": "info"
+    },
+    {
+     "label": "5",
+     "value": 40,
+     "tone": "info"
+    },
+    {
+     "label": "6",
+     "value": 48,
+     "tone": "accent"
+    },
+    {
+     "label": "7",
+     "value": 56,
+     "tone": "info"
+    },
+    {
+     "label": "8",
+     "value": 64,
+     "tone": "info"
+    },
+    {
+     "label": "9",
+     "value": 72,
+     "tone": "info"
+    },
+    {
+     "label": "10",
+     "value": 80,
+     "tone": "info"
+    }
+   ],
+   "max": 80,
+   "unit": " units",
+   "label": "cost vs transfers n (bars: message passing 8n)",
+   "narrow": {
+    "x": 16,
+    "w": 308
+   }
+  },
+  {
+   "id": "sh",
+   "type": "text",
+   "x": 40,
+   "y": 250,
+   "text": "shared memory: 40 + n",
+   "anchor": "start",
+   "size": 12,
+   "tone": "accent",
+   "mono": true,
+   "narrow": {
+    "x": 16,
+    "y": 246
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 320.0,
+   "y": 286,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "info",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 282
+   }
+  },
+  {
+   "id": "win",
+   "type": "text",
+   "x": 320.0,
+   "y": 312,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "tone": "success",
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 306
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "n = 1: message passing costs 8 (8 per message); shared memory costs 41 (40 setup + 1 per access). Message passing is cheaper so far.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "accent"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=1: msg 8 vs shared 41"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 2: message passing costs 16 (8 per message); shared memory costs 42 (40 setup + 1 per access). Message passing is cheaper so far.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "accent"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=2: msg 16 vs shared 42"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 3: message passing costs 24 (8 per message); shared memory costs 43 (40 setup + 1 per access). Message passing is cheaper so far.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "accent"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=3: msg 24 vs shared 43"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 4: message passing costs 32 (8 per message); shared memory costs 44 (40 setup + 1 per access). Message passing is cheaper so far.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "accent"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=4: msg 32 vs shared 44"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 5: message passing costs 40 (8 per message); shared memory costs 45 (40 setup + 1 per access). Message passing is cheaper so far.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "accent"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=5: msg 40 vs shared 45"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 6: message passing costs 48 (8 per message); shared memory costs 46 (40 setup + 1 per access). Shared memory is now cheaper.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "accent"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=6: msg 48 vs shared 46"
+     }
+    },
+    {
+     "id": "win",
+     "set": {
+      "text": "crossover at n = 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 7: message passing costs 56 (8 per message); shared memory costs 47 (40 setup + 1 per access). Shared memory is now cheaper.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "accent"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=7: msg 56 vs shared 47"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 8: message passing costs 64 (8 per message); shared memory costs 48 (40 setup + 1 per access). Shared memory is now cheaper.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "accent"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=8: msg 64 vs shared 48"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 9: message passing costs 72 (8 per message); shared memory costs 49 (40 setup + 1 per access). Shared memory is now cheaper.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "accent"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=9: msg 72 vs shared 49"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 10: message passing costs 80 (8 per message); shared memory costs 50 (40 setup + 1 per access). Shared memory is now cheaper.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "n=10: msg 80 vs shared 50"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For fewer than 6 transfers message passing wins; from 6 transfers on, the 40-unit setup of shared memory has paid for itself and each access costs 1 instead of 8.",
+   "patches": [
+    {
+     "id": "win",
+     "set": {
+      "text": "crossover at n = 6"
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 16,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 24,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 40,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 48,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 56,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 64,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 72,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 80,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

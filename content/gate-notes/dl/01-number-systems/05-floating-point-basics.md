@@ -208,6 +208,24 @@ means a stored **exponent** that moves the point. A value such as 14.135 can be 
 just as well; 1.4135 × 10¹ is its floating-point *form*.
 :::
 
+::::example{#ex-why-wobble level="medium" title="The same relative gap at every size" depth="standard"}
+In a hidden-bit format with 4 fraction bits, what is the gap between neighbours at 1, at 8 and at
+64, and what is the gap divided by the value in each case?
+
+:::step{why="In one binade [2^E, 2^(E+1)) the exponent is fixed, so the gap is 2^(E−f): the fraction bits divide the binade into 2^f equal steps."}
+At 1 (E = 0): gap = 2⁻⁴ = 1/16. At 8 (E = 3): gap = 2⁻¹ = 1/2. At 64 (E = 6): gap = 2² = 4.
+:::
+
+:::step{why="Divide each gap by the start of its binade: the relative gap is what a format promises to keep constant."}
+(1/16)/1 = 1/16, (1/2)/8 = 1/16, 4/64 = 1/16. All equal 2⁻⁴.
+:::
+
+:::answer
+The absolute gap doubles every binade (1/16, 1/2, 4) but the relative gap is 1/16 everywhere —
+that is the "wobble" a floating-point format bounds.
+:::
+::::
+
 :::note{#recap-why title="Recap" depth="quick"}
 Floating point = sign, significand, exponent: $(-1)^s M \beta^E$. Significand bits buy precision,
 exponent bits buy range. Fixed point has equal gaps; floating point has equal *relative* gaps,
@@ -376,12 +394,49 @@ non-zero", never "first bit 1".
 :::
 ::::
 
+:::viz{#base16-viz spec="base16-normalise" mode="animate" depth="standard"}
+:::
+
 :::trap{#trap-convention title="Using the wrong normalisation convention" depth="quick"}
 If the question says "the mantissa is a fraction" (with no hidden bit), the first stored bit is the
 leading 1 and the exponent is one more than in the hidden-bit form. Writing $1.1101 \times 2^{3}$
 when the format wants $0.11101 \times 2^{4}$ gives an exponent that is off by one, and examiners put
 exactly that pattern among the options.
 :::
+
+::::example{#ex-norm-frac level="medium" title="Fraction form of 6.5" depth="standard"}
+Write $6.5$ in the fraction convention $0.1\ldots$ (base 2).
+
+:::step{why="6.5 = 110₂.₁ = 110.1₂."}
+$6.5 = 110.1_2$.
+:::
+
+:::step{why="The point must sit just before the first 1: shift the point one place left, which is a left shift of the significand by 1, so the exponent rises by 1."}
+$110.1_2 = 0.1101_2 \times 2^{3}$.
+:::
+
+:::answer
+$6.5 = 0.1101_2 \times 2^3$. Check: $0.8125 \times 8 = 6.5$. (Hidden-bit form would be
+$1.101_2 \times 2^2$ — the exponent is one less.)
+:::
+::::
+
+::::example{#ex-norm-trunc level="gate" title="Normalise, then truncate to the field width" depth="standard"}
+A format stores 3 fraction bits (hidden bit). Normalise $13/1024 = 0.0001101_2$ and give the
+stored fraction field, cut by truncation.
+
+:::step{why="The first 1 is in the 7th place after the point, so shift left 6 places and lower the exponent by 6."}
+$0.0001101_2 = 1.101_2 \times 2^{-7}$.
+:::
+
+:::step{why="The hidden bit is not stored; the field keeps the 3 bits after the point."}
+Fraction field: $101$. (A 4th bit exists only if the value had one; here the value terminates.)
+:::
+
+:::answer
+$1.101_2 \times 2^{-7}$, stored fraction $101$. Check: $1.625 / 128 = 13/1024$.
+:::
+::::
 
 :::note{#recap-norm title="Recap" depth="quick"}
 Normalised = first significant digit non-zero. Fraction form $0.1\ldots$ has $\tfrac12 \le M < 1$;
@@ -554,6 +609,40 @@ zero exponent field for the tiniest values, is why IEEE biases its exponent.
 :::
 ::::
 
+::::example{#ex-bias-neg level="medium" title="A negative exponent from a biased field" depth="standard"}
+A 4-bit exponent field uses excess-8 (bias $2^{4-1}$). What true exponent does the field
+$0011_2$ hold?
+
+:::step{why="Excess-8 stores E + 8, so E = e − 8."}
+$e = 3$, so $E = 3 - 8 = -5$.
+:::
+
+:::step{why="Sanity: the smallest field 0000 holds E = −8 and the largest 1111 holds +7."}
+Check the ends: $0 - 8 = -8$, $15 - 8 = 7$.
+:::
+
+:::answer
+$E = -5$.
+:::
+::::
+
+::::example{#ex-bias-127 level="gate" title="Reading an IEEE-style field" depth="standard"}
+In an 8-bit exponent field with bias 127, the field is $1000\,0001_2$. What is the true exponent,
+and what is the significand range of the format if it has a hidden bit?
+
+:::step{why="E = e − 127 with e = 129."}
+$1000\,0001_2 = 129$, so $E = 129 - 127 = 2$.
+:::
+
+:::step{why="Hidden bit: the significand is 1.f, so 1 ≤ M < 2."}
+The value is $1.f \times 2^2$, between 4 and just under 8.
+:::
+
+:::answer
+$E = 2$; the value lies in $[4, 8)$.
+:::
+::::
+
 :::note{#recap-bias title="Recap" depth="quick"}
 Stored field $e = E + B$. Excess-$2^{k-1}$ gives $-2^{k-1} \dots 2^{k-1} - 1$; IEEE's $2^{k-1} - 1$
 (127, 1023) gives $-126 \dots 127$ after reserving both ends. A bias keeps the unsigned order of the
@@ -584,6 +673,9 @@ Run the encoding backwards: write the word in binary, cut it into fields **in th
 read the sign, read the exponent in its code, rebuild the significand ($1.f$ or $0.f$, or hex digits),
 and compute $(-1)^s \times M \times \beta^{E}$. Check that the pattern is not one the format reserves
 (zero, infinity) before decoding it as an ordinary number.
+:::
+
+:::viz{#encode-viz spec="encode-walk" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: custom formats
@@ -700,6 +792,49 @@ but $0.10100 \times 2^4 = 10$ by rounding. Use what the question says; if it say
 custom format, truncation is the usual assumption and you should state it.
 :::
 
+::::example{#ex-fmt-neg level="medium" title="Encode −2.5 in the 8-bit toy format" depth="standard"}
+Encode $-2.5$ in a format with 1 sign bit, 3 exponent bits (bias 3) and 4 fraction bits (hidden
+bit). Give the byte and its hex.
+
+:::step{why="Sign bit 1. |x| = 2.5 = 10.1₂ = 1.01₂ × 2²."}
+$M = 1.01_2$, $E = 2$, fraction field $0100$.
+:::
+
+:::step{why="Exponent field: E + bias = 2 + 3 = 5 = 100₂."}
+$e = 100$.
+:::
+
+:::step{why="Pack s | e | f."}
+$1\ 100\ 0100 = 1100\,0100_2 = 0xC4$.
+:::
+
+:::answer
+$0xC4$ (byte $11000100$). Decode check: $E = 5-3 = 2$, $1.01_2 \times 4 = 2.5$, sign negative.
+:::
+::::
+
+::::example{#ex-fmt-trunc level="gate" title="A repeating value: truncate vs round" depth="standard"}
+Encode $0.3$ in the same 8-bit toy format (1+3+4, bias 3, hidden bit), first by truncation, then
+rounded to nearest. What is stored in each case?
+
+:::step{why="0.3 = 0.01001100…₂ (repeating) = 1.0011001100…₂ × 2⁻²."}
+$E = -2$, so $e = -2 + 3 = 1 = 001$.
+:::
+
+:::step{why="Truncation keeps the first 4 fraction bits: 0011."}
+Truncated word: $0\ 001\ 0011 = 0001\,0011_2 = 0x13$, value $1.0011_2 \times 2^{-2} = 0.296875$.
+:::
+
+:::step{why="Rounding looks at the 5th bit (0 here… the bits are 00110…, so the guard bit is 0): less than half an ulp, so round down — same field 0011. (If the 5th bit were 1, we would add 1 to the field.)"}
+Rounded word: also $0x13$ here.
+:::
+
+:::answer
+Both give $0x13$ (field $0011$) for 0.3 in this format, because the 5th fraction bit is 0. The
+stored value 0.296875 differs from 0.3 by less than half an ulp ($2^{-6}$).
+:::
+::::
+
 :::note{#recap-encode title="Recap" depth="quick"}
 Sign → binary (or hex) → normalise in the format's convention → exponent in its code → mantissa
 cut to width → assemble in the stated order → regroup into hex. Decode by running it backwards.
@@ -716,6 +851,9 @@ whole format sits at the top exponent, the smallest at the bottom.
 :::
 
 :::viz{#ulp-viz spec="ulp-precision" mode="animate" depth="standard"}
+:::
+
+:::viz{#range-viz spec="range-ladder" mode="animate" depth="standard"}
 :::
 
 :::derivation{#range-formulas of="the largest and smallest values of a format" depth="quick"}
@@ -878,6 +1016,60 @@ mantissa step by the power of the base: $2^{-f} \times 2^{E}$. The largest gap i
 ordinary exponent (skip any reserved field), the smallest at the smallest.
 :::
 
+::::example{#ex-range-ulp2 level="medium" title="The gap at 8 in the toy format" depth="standard"}
+For the toy format (3 exponent bits, bias 3, 4 fraction bits, hidden bit), what is the gap between
+neighbours at 8, and what are the two neighbours of 8?
+
+:::step{why="8 is in the binade [8, 16), so E = 3 and the gap is 2^(3−4) = 1/2."}
+Gap = 0.5.
+:::
+
+:::step{why="The fraction field runs 0000 … 1111, so the values in [8,16) are 8, 8.5, 9, …, 15.5. Just below 8 the gap is only 1/4 (binade [4,8)), so the lower neighbour is 7.75."}
+The neighbours of 8 are 7.75 (below) and 8.5 (above).
+:::
+
+:::answer
+Gap 1/2 at 8; neighbours 7.75 and 8.5 — the gap is not symmetric across a binade boundary.
+:::
+::::
+
+::::example{#ex-range-max level="gate" title="Largest and smallest normal of a 1+4+3 format" depth="standard"}
+A format has 1 sign bit, 4 exponent bits with bias 7 (IEEE-style $2^{k-1}-1$), and 3 fraction bits
+with a hidden bit, no reserved fields. Find the largest and smallest positive normal values.
+
+:::step{why="The exponent field runs 0…15, so E runs −7…+8."}
+$E_{\max} = 8$, $E_{\min} = -7$.
+:::
+
+:::step{why="Largest: all-ones fraction, 1.111₂ = 2 − 2⁻³ = 15/8, times 2⁸."}
+Largest $= \tfrac{15}{8} \times 256 = 480$.
+:::
+
+:::step{why="Smallest normal: 1.000₂ × 2⁻⁷."}
+Smallest $= 2^{-7} = 1/128$.
+:::
+
+:::answer
+Largest 480, smallest normal 1/128.
+:::
+::::
+
+::::example{#ex-range-count level="gate" title="How many values in [1, 2)?" depth="standard"}
+How many distinct positive values of the toy 8-bit format (1+3+4, hidden bit) lie in $[1, 2)$?
+
+:::step{why="In [1,2) the exponent field is fixed at E = 0 (e = 3 = 011), and only the 4 fraction bits vary."}
+The fraction field has $2^4 = 16$ patterns: $1.0000_2$ through $1.1111_2$.
+:::
+
+:::step{why="List the ends to be sure: 1.0000₂ = 1 and 1.1111₂ = 1 + 15/16 = 1.9375, and the step between neighbours is 2⁻⁴ = 1/16."}
+So the 16 values are $1, 1.0625, 1.125, \dots, 1.9375$.
+:::
+
+:::answer
+16 values, from 1 to 1.9375, spaced 1/16 apart.
+:::
+::::
+
 :::note{#recap-range title="Recap" depth="quick"}
 Hidden bit: $x_{\max} = (2 - 2^{-f})2^{E_{\max}}$, $x_{\min} = 2^{E_{\min}}$. Fraction form:
 $(1 - 2^{-f})2^{E_{\max}}$ and $\tfrac12 2^{E_{\min}}$. Gap at exponent $E$ is one ulp $= 2^{E-f}$,
@@ -912,7 +1104,9 @@ defines its own format, so read the field order and codes before you start.
 
 ## Practice
 
-Our own questions in GATE formats: warm-ups first, then exam level, then two that need care.
+Our own questions in GATE formats: normalisation in both conventions and base 16, biased
+exponents, encoding and decoding custom toy formats byte by byte, range and ulp — warm-ups
+first, then exam-level questions, then the traps.
 
 :::practice{id="nx-dl-01-05-q01" depth="standard"}
 :::
@@ -939,6 +1133,159 @@ Our own questions in GATE formats: warm-ups first, then exam level, then two tha
 :::
 
 :::practice{id="nx-dl-01-05-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-05-q60" depth="standard"}
 :::
 
 ## Summary

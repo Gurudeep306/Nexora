@@ -1,0 +1,227 @@
+{
+ "version": 1,
+ "title": "Anatomy of a monitor: one lock, condition variables with queues",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "A monitor bundles shared data, procedures and an implicit lock. Condition variables (not_full, not_empty) each carry their own wait queue. Watch what wait and signal do to the lock.",
+ "elements": [
+  {
+   "id": "mon",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 150,
+   "label": "",
+   "tone": "subject",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "mont",
+   "type": "text",
+   "x": 36,
+   "y": 66,
+   "text": "monitor BoundedBuffer",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "x": 28
+   }
+  },
+  {
+   "id": "mx",
+   "type": "box",
+   "x": 36,
+   "y": 100,
+   "w": 130,
+   "h": 34,
+   "label": "mutex = 1",
+   "tone": "info",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 28
+   }
+  },
+  {
+   "id": "cv",
+   "type": "queue",
+   "x": 190,
+   "y": 100,
+   "cell": 40,
+   "cap": 3,
+   "items": [],
+   "label": "not_full wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 28,
+    "y": 160
+   }
+  },
+  {
+   "id": "cv2",
+   "type": "queue",
+   "x": 350,
+   "y": 100,
+   "cell": 40,
+   "cap": 3,
+   "items": [],
+   "label": "not_empty wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 28,
+    "y": 240
+   }
+  },
+  {
+   "id": "body",
+   "type": "text",
+   "x": 36,
+   "y": 240,
+   "text": "condition variables: not_full, not_empty",
+   "size": 12,
+   "narrow": {
+    "x": 28,
+    "y": 330,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 272,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 364,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the picture top down: the big box is the monitor module; its private data (the buffer) is reachable only through its procedures. mutex is the implicit lock, not written by the programmer.",
+   "patches": [
+    {
+     "id": "mon",
+     "set": {
+      "tone": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A monitor is a language construct: a module whose procedures are the ONLY way to touch its private data, with mutual exclusion built in — at most one process is inside the monitor at any time. Here the monitor owns the buffer; 'mutex' is its internal lock.",
+   "patches": [
+    {
+     "id": "mon",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Inside a procedure, shared state is tested with plain ifs — no explicit P(mutex) needed, because the monitor guarantees exclusion. When a condition does not hold (buffer full), the process calls not_full.wait.",
+   "patches": [
+    {
+     "id": "cv",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "condition.wait ATOMICALLY releases the monitor lock and parks the caller in that condition's queue (here P1 joins not_full). This atomicity is exactly what the 1999 lost-wakeup code lacked.",
+   "patches": [
+    {
+     "id": "mx",
+     "set": {
+      "label": "mutex = 0 (released)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another process (P2) can now enter the monitor, remove an item, and call not_empty.signal — P2 stays inside; the signalled process wakes but must re-acquire the lock (Mesa semantics).",
+   "patches": [
+    {
+     "id": "cv2",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cv",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When P2 leaves the monitor, the lock is handed to a woken waiter (P1), which re-checks its condition in a while loop (spurious wakeups are allowed) before proceeding. That is the whole monitor discipline: wait in a while loop, signal when you change the state.",
+   "patches": [
+    {
+     "id": "mx",
+     "set": {
+      "label": "mutex = 1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wait frees the lock atomically"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why this matters in GATE: the 1999 lost-wakeup question is exactly the bug monitors fix — condition.wait releases the lock and sleeps ATOMICALLY, so a signal can never be lost between the test and the sleep.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "monitors fix the lost wakeup"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: exclusion is automatic (one process inside), conditions are waited on via condition variables whose wait atomically releases the lock, and signal merely marks a waiter runnable. Monitors remove the whole class of P/V ordering bugs — at the cost of a language construct.",
+   "patches": [
+    {
+     "id": "mon",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

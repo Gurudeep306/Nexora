@@ -1,0 +1,1531 @@
+{
+ "version": 1,
+ "title": "PYQ 2009: SSTF time in ms",
+ "width": 640,
+ "height": 502,
+ "narrow": {
+  "width": 340,
+  "height": 490,
+  "below": 560
+ },
+ "intro": "Head at cylinder 50, queue 4, 34, 10, 7, 19, 73, 2, 15, 6, 20 on 100 cylinders, 1 ms per cylinder. SSTF total × 1 ms = the answer.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "PYQ 2009: SSTF time in ms",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 50",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total (ms at 1 ms/cyl) = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "cursor": 50,
+   "ticks": [
+    2,
+    4,
+    6,
+    7,
+    10,
+    15,
+    19,
+    20,
+    34,
+    73
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n50",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n34",
+   "type": "node",
+   "cx": 225.92000000000002,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 120.08000000000001,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n20",
+   "type": "node",
+   "cx": 143.60000000000002,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 76.4,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n19",
+   "type": "node",
+   "cx": 137.72,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 73.28,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n15",
+   "type": "node",
+   "cx": 114.2,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 60.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n10",
+   "type": "node",
+   "cx": 84.80000000000001,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 45.2,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n7",
+   "type": "node",
+   "cx": 67.16,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 35.84,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n6",
+   "type": "node",
+   "cx": 61.28,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 32.72,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "cx": 49.519999999999996,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 26.48,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 37.76,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 20.240000000000002,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n73",
+   "type": "node",
+   "cx": 455.24,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 241.76,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "4",
+    "34",
+    "10",
+    "7",
+    "19",
+    "73",
+    "2",
+    "15",
+    "6",
+    "20"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 478,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 466,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Move 1: 50 → 34 (16 cyl) — service 34.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 34
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 34"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 16"
+     }
+    },
+    {
+     "id": "n34",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n34",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "10",
+       "7",
+       "19",
+       "73",
+       "2",
+       "15",
+       "6",
+       "20"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 2: 34 → 20 (14 cyl) — service 20.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 20
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 20"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 30"
+     }
+    },
+    {
+     "id": "n20",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n20",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "10",
+       "7",
+       "19",
+       "73",
+       "2",
+       "15",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 3: 20 → 19 (1 cyl) — service 19.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 19
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 19"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 31"
+     }
+    },
+    {
+     "id": "n19",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n19",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "10",
+       "7",
+       "73",
+       "2",
+       "15",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 4: 19 → 15 (4 cyl) — service 15.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 15
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 15"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 35"
+     }
+    },
+    {
+     "id": "n15",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n15",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "10",
+       "7",
+       "73",
+       "2",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 5: 15 → 10 (5 cyl) — service 10.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 10
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 10"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 40"
+     }
+    },
+    {
+     "id": "n10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "7",
+       "73",
+       "2",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 6: 10 → 7 (3 cyl) — service 7.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 7
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 7"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 43"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "73",
+       "2",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ],
+       [
+        "6",
+        "10",
+        "7",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 7: 7 → 6 (1 cyl) — service 6.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 6
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 6"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 44"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "4",
+       "73",
+       "2"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ],
+       [
+        "6",
+        "10",
+        "7",
+        "3"
+       ],
+       [
+        "7",
+        "7",
+        "6",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 8: 6 → 4 (2 cyl) — service 4.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 4
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 4"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 46"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "73",
+       "2"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ],
+       [
+        "6",
+        "10",
+        "7",
+        "3"
+       ],
+       [
+        "7",
+        "7",
+        "6",
+        "1"
+       ],
+       [
+        "8",
+        "6",
+        "4",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 9: 4 → 2 (2 cyl) — service 2.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 2
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 2"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 48"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "73"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ],
+       [
+        "6",
+        "10",
+        "7",
+        "3"
+       ],
+       [
+        "7",
+        "7",
+        "6",
+        "1"
+       ],
+       [
+        "8",
+        "6",
+        "4",
+        "2"
+       ],
+       [
+        "9",
+        "4",
+        "2",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        0
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        9,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Last move: 2 → 73. SSTF total = 119 cylinders at 1 ms per cylinder = 119 ms — option B (119 ms).",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 73
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 73"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 119"
+     }
+    },
+    {
+     "id": "n73",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n73",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "34",
+        "16"
+       ],
+       [
+        "2",
+        "34",
+        "20",
+        "14"
+       ],
+       [
+        "3",
+        "20",
+        "19",
+        "1"
+       ],
+       [
+        "4",
+        "19",
+        "15",
+        "4"
+       ],
+       [
+        "5",
+        "15",
+        "10",
+        "5"
+       ],
+       [
+        "6",
+        "10",
+        "7",
+        "3"
+       ],
+       [
+        "7",
+        "7",
+        "6",
+        "1"
+       ],
+       [
+        "8",
+        "6",
+        "4",
+        "2"
+       ],
+       [
+        "9",
+        "4",
+        "2",
+        "2"
+       ],
+       [
+        "10",
+        "2",
+        "73",
+        "71"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        10,
+        2
+       ],
+       [
+        10,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF order 34 → 20 → 19 → 15 → 10 → 7 → 6 → 4 → 2 → 73; total 119 cylinders = 119 ms at 1 ms per cylinder → 119 ms (option B).",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total (ms at 1 ms/cyl) = 119 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

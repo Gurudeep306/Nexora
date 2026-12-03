@@ -1,0 +1,535 @@
+{
+ "version": 1,
+ "title": "Job, ready and device queues",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Every queue holds PCBs, not processes themselves. Jobs wait on disk, ready processes wait in memory for the CPU, blocked processes wait in a device queue. Watch J1 flow through the system.",
+ "elements": [
+  {
+   "id": "jq",
+   "type": "queue",
+   "x": 20,
+   "y": 66,
+   "cell": 42,
+   "cap": 5,
+   "items": [
+    "J1",
+    "J2",
+    "J3"
+   ],
+   "label": "job queue (disk)",
+   "narrow": {
+    "y": 50,
+    "cell": 34
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 170,
+   "cell": 42,
+   "cap": 5,
+   "items": [],
+   "label": "ready queue",
+   "narrow": {
+    "y": 150,
+    "cell": 34
+   }
+  },
+  {
+   "id": "dq",
+   "type": "queue",
+   "x": 20,
+   "y": 262,
+   "cell": 42,
+   "cap": 4,
+   "items": [],
+   "label": "disk queue",
+   "narrow": {
+    "cell": 34
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 420,
+   "y": 140,
+   "w": 190,
+   "h": 64,
+   "label": "CPU: idle",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 225,
+    "y": 145,
+    "w": 100
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "jq",
+   "to": "rq",
+   "label": "admit",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "rq",
+   "to": "cpu",
+   "label": "dispatch",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "dq",
+   "label": "I/O req",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "dq",
+   "to": "rq",
+   "label": "I/O done",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 310,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 412
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "three jobs wait on disk in the job queue. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J1",
+       "J2",
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: idle",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "three jobs wait on disk in the job queue"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "long-term scheduler admits J1: new -> ready. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J2",
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J1"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "long-term scheduler admits J1: new -> ready"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "admits J2; degree of multiprogramming is now 2. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J1",
+       "J2"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "admits J2; degree of multiprogramming is now 2"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "short-term scheduler dispatches J1: ready -> running. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J2"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "short-term scheduler dispatches J1: ready -> running"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J1 requests disk I/O: running -> waiting, joins the disk queue. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J2"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": [
+       "J1"
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "J1 requests disk I/O: running -> waiting, joins the "
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J2 is dispatched and runs. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J2"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": [
+       "J1"
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "J2 is dispatched and runs"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "disk interrupt: J1's I/O is done, waiting -> ready. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": [
+       "J3"
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J2",
+       "J1"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "disk interrupt: J1's I/O is done, waiting -> ready"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "medium-term scheduler swaps J3 in: job queue empties into ready. Queues hold PCBs: the job queue on disk, the ready queue in memory, one queue per device.",
+   "patches": [
+    {
+     "id": "jq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "J1",
+       "J2"
+      ]
+     }
+    },
+    {
+     "id": "dq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: J2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "medium-term scheduler swaps J3 in: job queue empties"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The ready queue is the one the CPU scheduler looks at; the job queue is what the long-term scheduler controls to set the degree of multiprogramming; each device has its own queue of waiting processes.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PCBs in every queue"
+     }
+    }
+   ]
+  }
+ ]
+}

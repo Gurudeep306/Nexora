@@ -1,18 +1,18 @@
 {
  "version": 1,
  "title": "IEEE-754 single and double layouts",
- "width": 760,
- "height": 344,
+ "width": 560,
+ "height": 600,
  "narrow": {
   "width": 360,
-  "height": 460
+  "height": 610
  },
- "intro": "The 32 bits of −6.75 in single precision, split into a 1-bit sign (red), an 8-bit exponent (blue) and a 23-bit fraction (green).",
+ "intro": "The 32 bits of −6.75 in single precision in four rows of eight cells, coloured by field.",
  "elements": [
   {
    "id": "head",
    "type": "text",
-   "x": 380.0,
+   "x": 280.0,
    "y": 24,
    "text": "IEEE-754 layouts: −6.75 in single, then in double",
    "anchor": "middle",
@@ -34,352 +34,607 @@
   {
    "id": "sgl",
    "type": "text",
-   "x": 28,
-   "y": 52,
+   "x": 20,
+   "y": 48,
    "text": "single precision: 32 bits",
-   "size": 15,
+   "size": 20,
    "tone": "muted",
    "narrow": {
-    "x": 24,
-    "y": 50
+    "x": 12,
+    "y": 44,
+    "size": 15
    }
   },
   {
-   "id": "sgn",
-   "type": "bits",
-   "x": 28,
-   "y": 96,
-   "bits": "1",
-   "cell": 22,
-   "fill": "danger",
-   "labels": [
-    "31"
-   ],
-   "only": "wide"
+   "id": "c0_0",
+   "type": "box",
+   "x": 20,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "danger",
+   "label": "1"
   },
   {
-   "id": "exp",
-   "type": "bits",
-   "x": 50,
-   "y": 96,
-   "bits": "10000001",
-   "cell": 22,
-   "fill": "info",
-   "labels": [
-    "30",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "23"
-   ],
-   "only": "wide"
+   "id": "c0_1",
+   "type": "box",
+   "x": 70,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "1"
   },
   {
-   "id": "frc",
-   "type": "bits",
-   "x": 226,
-   "y": 96,
-   "bits": "10110000000000000000000",
-   "cell": 22,
-   "fill": "success",
-   "labels": [
-    "22",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "0"
-   ],
-   "only": "wide"
+   "id": "c0_2",
+   "type": "box",
+   "x": 120,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c0_3",
+   "type": "box",
+   "x": 170,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c0_4",
+   "type": "box",
+   "x": 220,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c0_5",
+   "type": "box",
+   "x": 270,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c0_6",
+   "type": "box",
+   "x": 320,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c0_7",
+   "type": "box",
+   "x": 370,
+   "y": 84,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "info",
+   "label": "0"
+  },
+  {
+   "id": "c1_0",
+   "type": "box",
+   "x": 20,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "1"
+  },
+  {
+   "id": "c1_1",
+   "type": "box",
+   "x": 70,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "1"
+  },
+  {
+   "id": "c1_2",
+   "type": "box",
+   "x": 120,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c1_3",
+   "type": "box",
+   "x": 170,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "1"
+  },
+  {
+   "id": "c1_4",
+   "type": "box",
+   "x": 220,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "1"
+  },
+  {
+   "id": "c1_5",
+   "type": "box",
+   "x": 270,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c1_6",
+   "type": "box",
+   "x": 320,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c1_7",
+   "type": "box",
+   "x": 370,
+   "y": 146,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_0",
+   "type": "box",
+   "x": 20,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_1",
+   "type": "box",
+   "x": 70,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_2",
+   "type": "box",
+   "x": 120,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_3",
+   "type": "box",
+   "x": 170,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_4",
+   "type": "box",
+   "x": 220,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_5",
+   "type": "box",
+   "x": 270,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_6",
+   "type": "box",
+   "x": 320,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c2_7",
+   "type": "box",
+   "x": 370,
+   "y": 208,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_0",
+   "type": "box",
+   "x": 20,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_1",
+   "type": "box",
+   "x": 70,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_2",
+   "type": "box",
+   "x": 120,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_3",
+   "type": "box",
+   "x": 170,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_4",
+   "type": "box",
+   "x": 220,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_5",
+   "type": "box",
+   "x": 270,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_6",
+   "type": "box",
+   "x": 320,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "c3_7",
+   "type": "box",
+   "x": 370,
+   "y": 270,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "tone": "success",
+   "label": "0"
+  },
+  {
+   "id": "i31",
+   "type": "text",
+   "x": 45.0,
+   "y": 74,
+   "text": "31",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "tone": "muted"
+  },
+  {
+   "id": "i30",
+   "type": "text",
+   "x": 95.0,
+   "y": 74,
+   "text": "30",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "tone": "muted"
+  },
+  {
+   "id": "i23",
+   "type": "text",
+   "x": 420.0,
+   "y": 74,
+   "text": "23",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "tone": "muted"
+  },
+  {
+   "id": "i22",
+   "type": "text",
+   "x": 445,
+   "y": 136,
+   "text": "22",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "tone": "muted"
+  },
+  {
+   "id": "i0",
+   "type": "text",
+   "x": 395,
+   "y": 260,
+   "text": "0",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "tone": "muted"
   },
   {
    "id": "tsg",
    "type": "text",
-   "x": 39.0,
-   "y": 138,
+   "x": 45.0,
+   "y": 352,
    "text": "s",
    "anchor": "middle",
-   "size": 14,
-   "tone": "danger",
-   "only": "wide"
+   "size": 20,
+   "tone": "danger"
   },
   {
    "id": "tex",
    "type": "text",
-   "x": 171.0,
-   "y": 138,
-   "text": "exponent e: 8 bits, bias 127",
+   "x": 320,
+   "y": 352,
+   "text": "e: 8 bits, bias 127",
    "anchor": "middle",
-   "size": 14,
-   "tone": "info",
-   "only": "wide"
+   "size": 20,
+   "tone": "info"
   },
   {
    "id": "tfr",
    "type": "text",
-   "x": 479.0,
-   "y": 138,
+   "x": 280,
+   "y": 384,
    "text": "fraction f: 23 bits (hidden 1 not stored)",
    "anchor": "middle",
-   "size": 14,
+   "size": 20,
    "tone": "success",
-   "only": "wide"
-  },
-  {
-   "id": "nsgn",
-   "type": "bits",
-   "x": 30,
-   "y": 84,
-   "bits": "1",
-   "cell": 30,
-   "fill": "danger",
-   "labels": [
-    "31"
-   ],
-   "only": "narrow"
-  },
-  {
-   "id": "nexp",
-   "type": "bits",
-   "x": 60,
-   "y": 84,
-   "bits": "10000001",
-   "cell": 30,
-   "fill": "info",
-   "labels": [
-    "30",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "23"
-   ],
-   "only": "narrow"
-  },
-  {
-   "id": "ntex",
-   "type": "text",
-   "x": 24,
-   "y": 134,
-   "text": "s | exponent e (8 bits, bias 127)",
-   "size": 13,
-   "tone": "info",
-   "only": "narrow"
-  },
-  {
-   "id": "nfr1",
-   "type": "bits",
-   "x": 24,
-   "y": 172,
-   "bits": "101100000000",
-   "cell": 26,
-   "fill": "success",
-   "labels": [
-    "22",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "11"
-   ],
-   "only": "narrow"
-  },
-  {
-   "id": "nfr2",
-   "type": "bits",
-   "x": 24,
-   "y": 214,
-   "bits": "00000000000",
-   "cell": 26,
-   "fill": "success",
-   "labels": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
-   "only": "narrow"
-  },
-  {
-   "id": "ntfr",
-   "type": "text",
-   "x": 24,
-   "y": 258,
-   "text": "fraction f (23 bits)",
-   "size": 13,
-   "tone": "success",
-   "only": "narrow"
+   "narrow": {
+    "x": 180,
+    "y": 380,
+    "size": 14
+   }
   },
   {
    "id": "val",
    "type": "text",
-   "x": 380,
-   "y": 174,
-   "text": "value = −1.1011₂ × 2^(129 − 127) = −1.6875 × 4 = −6.75",
+   "x": 280,
+   "y": 420,
+   "text": "value = −1.1011₂ × 2^(129 − 127) = −6.75",
    "anchor": "middle",
-   "size": 16,
+   "size": 21,
    "mono": true,
    "hidden": true,
-   "only": "wide"
-  },
-  {
-   "id": "va1",
-   "type": "text",
-   "x": 180,
-   "y": 284,
-   "text": "value = −1.1011₂ × 2^(129 − 127)",
-   "anchor": "middle",
-   "size": 13,
-   "mono": true,
-   "hidden": true,
-   "only": "narrow"
-  },
-  {
-   "id": "va2",
-   "type": "text",
-   "x": 180,
-   "y": 304,
-   "text": "= −1.6875 × 4 = −6.75",
-   "anchor": "middle",
-   "size": 13,
-   "mono": true,
-   "hidden": true,
-   "only": "narrow"
+   "narrow": {
+    "x": 180,
+    "y": 416,
+    "size": 14
+   }
   },
   {
    "id": "dbl",
    "type": "text",
-   "x": 28,
-   "y": 218,
+   "x": 20,
+   "y": 456,
    "text": "double precision: 64 bits",
-   "size": 15,
+   "size": 20,
    "tone": "muted",
    "hidden": true,
    "narrow": {
-    "x": 24,
-    "y": 330
+    "x": 12,
+    "y": 452,
+    "size": 15
    }
   },
   {
    "id": "dsg",
    "type": "box",
-   "x": 28,
-   "y": 234,
-   "w": 11,
-   "h": 36,
+   "x": 20,
+   "y": 474,
+   "w": 26,
+   "h": 44,
    "fill": "danger",
    "hidden": true,
    "narrow": {
-    "x": 24,
-    "y": 346,
-    "w": 24,
-    "h": 36
+    "x": 12,
+    "y": 470,
+    "w": 20,
+    "h": 40
    }
   },
   {
    "id": "dex",
    "type": "box",
-   "x": 39,
-   "y": 234,
-   "w": 121,
-   "h": 36,
+   "x": 50,
+   "y": 474,
+   "w": 190,
+   "h": 44,
    "fill": "info",
-   "size": 14,
+   "size": 20,
    "hidden": true,
    "narrow": {
-    "x": 48,
-    "y": 346,
-    "w": 80,
-    "h": 36,
-    "size": 13
+    "x": 36,
+    "y": 470,
+    "w": 150,
+    "h": 40,
+    "size": 15
    },
    "label": "e: 11 bits"
   },
   {
    "id": "dfr",
    "type": "box",
-   "x": 160,
-   "y": 234,
-   "w": 572,
-   "h": 36,
+   "x": 244,
+   "y": 474,
+   "w": 316,
+   "h": 44,
    "fill": "success",
-   "size": 14,
+   "size": 20,
    "hidden": true,
    "narrow": {
-    "x": 128,
-    "y": 346,
-    "w": 208,
-    "h": 36,
-    "size": 13
+    "x": 190,
+    "y": 470,
+    "w": 158,
+    "h": 40,
+    "size": 15
    },
    "label": "f: 52 bits"
   },
   {
    "id": "dv1",
    "type": "text",
-   "x": 380,
-   "y": 298,
-   "text": "bias 1023: e = 2 + 1023 = 1025 = 100 0000 0001",
+   "x": 280,
+   "y": 542,
+   "text": "bias 1023: e = 2 + 1023 = 1025",
    "anchor": "middle",
-   "size": 15,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
     "x": 180,
-    "y": 410,
-    "size": 13
+    "y": 538,
+    "size": 14
    }
   },
   {
    "id": "dv2",
    "type": "text",
-   "x": 380,
-   "y": 324,
+   "x": 280,
+   "y": 574,
    "text": "−6.75 = 0xC01B000000000000",
    "anchor": "middle",
-   "size": 16,
+   "size": 22,
    "mono": true,
    "hidden": true,
    "tone": "success",
    "narrow": {
     "x": 180,
-    "y": 436,
-    "size": 14
+    "y": 568,
+    "size": 15
    }
   }
  ],
@@ -388,19 +643,9 @@
    "caption": "The sign bit (bit 31) comes first. It is 1, so the number is negative. The significand is stored as a magnitude: sign-magnitude, not 2's complement.",
    "patches": [
     {
-     "id": "sgn",
+     "id": "c0_0",
      "set": {
-      "highlight": [
-       0
-      ]
-     }
-    },
-    {
-     "id": "nsgn",
-     "set": {
-      "highlight": [
-       0
-      ]
+      "fill": "danger"
      }
     }
    ]
@@ -409,45 +654,51 @@
    "caption": "Bits 30–23 hold the biased exponent e = 10000001 = 129. Subtracting the bias 127 gives the true exponent E = 2.",
    "patches": [
     {
-     "id": "sgn",
+     "id": "c0_0",
      "set": {
-      "highlight": []
+      "fill": "none"
      }
     },
     {
-     "id": "nsgn",
+     "id": "c0_1",
      "set": {
-      "highlight": []
+      "fill": "info"
      }
     },
     {
-     "id": "exp",
+     "id": "c0_2",
      "set": {
-      "highlight": [
-       0,
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7
-      ]
+      "fill": "info"
      }
     },
     {
-     "id": "nexp",
+     "id": "c0_3",
      "set": {
-      "highlight": [
-       0,
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7
-      ]
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c0_4",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c0_5",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c0_6",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c0_7",
+     "set": {
+      "fill": "info"
      }
     }
    ]
@@ -456,37 +707,69 @@
    "caption": "Bits 22–0 hold the fraction f = 1011 followed by zeros. The leading 1 of the significand is hidden, so the significand is 1.1011₂ = 1.6875.",
    "patches": [
     {
-     "id": "exp",
+     "id": "c0_1",
      "set": {
-      "highlight": []
+      "fill": "none"
      }
     },
     {
-     "id": "nexp",
+     "id": "c0_2",
      "set": {
-      "highlight": []
+      "fill": "none"
      }
     },
     {
-     "id": "frc",
+     "id": "c0_3",
      "set": {
-      "highlight": [
-       0,
-       1,
-       2,
-       3
-      ]
+      "fill": "none"
      }
     },
     {
-     "id": "nfr1",
+     "id": "c0_4",
      "set": {
-      "highlight": [
-       0,
-       1,
-       2,
-       3
-      ]
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0_5",
+     "set": {
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0_6",
+     "set": {
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0_7",
+     "set": {
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1_0",
+     "set": {
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1_1",
+     "set": {
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1_2",
+     "set": {
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1_3",
+     "set": {
+      "fill": "success"
      }
     }
    ]
@@ -496,18 +779,6 @@
    "patches": [
     {
      "id": "val",
-     "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "va1",
-     "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "va2",
      "set": {
       "hidden": false
      }

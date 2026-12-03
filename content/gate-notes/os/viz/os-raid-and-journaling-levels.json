@@ -1,0 +1,520 @@
+{
+ "version": 1,
+ "title": "The RAID level map",
+ "width": 640,
+ "height": 426,
+ "narrow": {
+  "width": 340,
+  "height": 474,
+  "below": 560
+ },
+ "intro": "Six standard RAID levels. Watch each one light up with its capacity rule and its fault tolerance.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "the six standard RAID levels",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "raid",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 78,
+   "r": 30,
+   "label": "RAID",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 66,
+    "r": 26
+   }
+  },
+  {
+   "id": "l0",
+   "type": "node",
+   "cx": 90,
+   "cy": 200,
+   "r": 24,
+   "label": "R0",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 85,
+    "cy": 160,
+    "r": 21
+   }
+  },
+  {
+   "id": "a0",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l0",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c0",
+   "type": "text",
+   "x": 90,
+   "y": 238,
+   "text": "n×d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 85,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "l1",
+   "type": "node",
+   "cx": 320,
+   "cy": 200,
+   "r": 24,
+   "label": "R1",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 255,
+    "cy": 160,
+    "r": 21
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l1",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 320,
+   "y": 238,
+   "text": "d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 255,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "l4",
+   "type": "node",
+   "cx": 550,
+   "cy": 200,
+   "r": 24,
+   "label": "R4",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 85,
+    "cy": 268,
+    "r": 21
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l4",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c4",
+   "type": "text",
+   "x": 550,
+   "y": 238,
+   "text": "(n−1)×d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 85,
+    "y": 302,
+    "size": 11
+   }
+  },
+  {
+   "id": "l5",
+   "type": "node",
+   "cx": 90,
+   "cy": 330,
+   "r": 24,
+   "label": "R5",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 255,
+    "cy": 268,
+    "r": 21
+   }
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l5",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c5",
+   "type": "text",
+   "x": 90,
+   "y": 368,
+   "text": "(n−1)×d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 255,
+    "y": 302,
+    "size": 11
+   }
+  },
+  {
+   "id": "l6",
+   "type": "node",
+   "cx": 320,
+   "cy": 330,
+   "r": 24,
+   "label": "R6",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 85,
+    "cy": 376,
+    "r": 21
+   }
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l6",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c6",
+   "type": "text",
+   "x": 320,
+   "y": 368,
+   "text": "(n−2)×d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 85,
+    "y": 410,
+    "size": 11
+   }
+  },
+  {
+   "id": "l10",
+   "type": "node",
+   "cx": 550,
+   "cy": 330,
+   "r": 24,
+   "label": "R10",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "cx": 255,
+    "cy": 376,
+    "r": 21
+   }
+  },
+  {
+   "id": "a10",
+   "type": "arrow",
+   "from": "raid",
+   "to": "l10",
+   "head": "end",
+   "tone": "muted"
+  },
+  {
+   "id": "c10",
+   "type": "text",
+   "x": 550,
+   "y": 368,
+   "text": "(n/2)×d",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 255,
+    "y": 410,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 448,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "RAID = Redundant Array of Independent (Inexpensive) Disks: many disks act as one. The LEVEL decides how data and redundancy are laid out across them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "six levels, one idea: stripe, mirror, or add parity"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 0 STRIPES the data: chunk i goes to disk i mod n. Capacity is n×d (all disks), speed is n× — but zero redundancy: one dead disk loses everything.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R0: n×d capacity, speed n×, 0 failures tolerated"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 1 MIRRORS: every block is written to two disks. Capacity is just one disk's worth, every write costs 2 — but one failure per mirror pair is survived.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R1: capacity d, every write ×2, 1 failure per pair"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 4 stripes like RAID 0 but keeps all parity on ONE dedicated parity disk. Capacity (n−1)×d, survives one failure — but every write also writes that parity disk: a bottleneck.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R4: (n−1)×d, 1 failure, parity disk bottleneck"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 5 rotates the parity block across all disks, one per stripe. Same capacity (n−1)×d and one-failure tolerance as RAID 4, but no single parity disk to bottleneck writes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R5: (n−1)×d, 1 failure, parity spread over all disks"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 6 adds a second parity block (Q, Reed-Solomon over GF(2^8)) next to P. Capacity (n−2)×d, and it survives TWO simultaneous disk failures.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R6: (n−2)×d, TWO failures survived (P and Q)"
+     }
+    },
+    {
+     "id": "l6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RAID 10 = stripe OF mirror pairs: chunk i goes to pair i mod (n/2), written to both disks of the pair. Capacity (n/2)×d, fast, survives one failure per pair.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "R10: (n/2)×d, fast, one failure per mirror pair"
+     }
+    },
+    {
+     "id": "l10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a10",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c10",
+     "set": {
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: RAID 0 for speed only, 1 for safety of small data, 5 for the best capacity/safety balance, 6 when rebuild-window risk matters, 10 for speed + safety.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "choose by capacity vs fault tolerance vs speed",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
