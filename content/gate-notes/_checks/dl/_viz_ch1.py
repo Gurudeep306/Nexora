@@ -718,7 +718,7 @@ def format_design():
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 
-WC, WR = (250, 272), 172   # wheel centre and node radius
+WC, WR = (280, 292), 150   # wheel centre and node radius
 
 
 def polar(cx, cy, r, deg):
@@ -729,20 +729,20 @@ def polar(cx, cy, r, deg):
 
 def _wheel(values, title):
     cx, cy = WC
-    els = [text("head", 250, 22, title, anchor="middle", size=17, weight="bold"),
-           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": -11.25, "end": 168.75,
+    els = [text("head", 280, 24, title, anchor="middle", size=18, weight="bold"),
+           {"id": "pos", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": -11.25, "end": 168.75,
             "fill": "success", "tone": "success", "hidden": True},
-           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 44, "r0": WR + 32, "start": 168.75, "end": 348.75,
+           {"id": "neg", "type": "arc", "cx": cx, "cy": cy, "r": WR + 78, "r0": WR + 64, "start": 168.75, "end": 348.75,
             "fill": "danger", "tone": "danger", "hidden": True},
-           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 140, "r0": 128, "start": 0, "end": 22.5,
+           {"id": "path", "type": "arc", "cx": cx, "cy": cy, "r": 112, "r0": 100, "start": 0, "end": 22.5,
             "fill": "warning", "tone": "warning", "emphasis": "strong", "hidden": True}]
     for k in range(16):
         x, y = polar(cx, cy, WR, 22.5 * k)
-        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 25, "label": nl.to_base(k, 2, 4), "mono": True, "size": 14})
-        vx, vy = polar(cx, cy, 104, 22.5 * k)
+        els.append({"id": f"n{k}", "type": "node", "cx": x, "cy": y, "r": 24, "label": nl.to_base(k, 2, 4), "mono": True, "size": 15})
+        vx, vy = polar(cx, cy, WR + 44, 22.5 * k)
         els.append(text(f"v{k}", vx, vy, str(values[k]), anchor="middle", size=17, mono=True))
     els.append(arrow("ptr", [cx, cy], "n0", tone="accent"))
-    els.append(text("lab", cx, 506, "", anchor="middle", size=17, weight="bold"))
+    els.append(text("lab", cx, 566, "", anchor="middle", size=17, weight="bold"))
     return els
 
 
@@ -785,7 +785,7 @@ def twos_complement_wheel():
         step("Back to 2's complement: one zero, no gaps, and the wheel's clockwise steps are ordinary addition. That is why every modern machine uses it.",
              *clear, *_relabel("twos"), ("lab", {"text": "2's complement"}), ("ptr", {"to": "n0"})),
     ]
-    return spec("The 2's-complement wheel", 500, 520,
+    return spec("The 2's-complement wheel", 560, 590,
                 "Sixteen 4-bit patterns arranged clockwise in counting order, 0000 at the top. The number inside the ring next to each pattern is its unsigned value, 0 to 15.",
                 els, steps)
 
@@ -813,7 +813,7 @@ def overflow_wheel():
         step("Rule: a sum overflows exactly when it crosses the +7 / −8 seam. That can only happen when both operands have the same sign. (Chapter 5 turns this into a gate: carry into the sign bit ≠ carry out of it.)",
              ("path", {"hidden": True}), ("lab", {"text": "overflow = crossing the seam"})),
     ]
-    return spec("Overflow on the 2's-complement wheel", 500, 520,
+    return spec("Overflow on the 2's-complement wheel", 560, 590,
                 "The 4-bit wheel with 2's-complement values inside. The green band marks the non-negative patterns, the red band the negative ones; they meet at the seam between 0111 (+7) and 1000 (−8).",
                 els, steps)
 
@@ -1084,6 +1084,109 @@ def code_tables():
     return spec("Decimal digits in four codes", 560, 350,
                 "A table of the digits 0 to 9 in 8421 BCD, excess-3, 2421 and 4-bit Gray code. For example 5 is 0101 in BCD, 1000 in excess-3, 1011 in 2421 and 0111 in Gray; 9 is 1001, 1100, 1111 and 1101.",
                 els, [])
+
+
+@scene
+def bcd_pack():
+    n = 59
+    digits = [int(c) for c in str(n)]
+    nibbles = [nl.to_base(d, 2, 4) for d in digits]
+    packed = "".join(nibbles)
+    assert packed == "01011001" and nl.bcd(n).replace(" ", "") == packed
+    cell, x0 = 44, 150
+    els = [text("head", 280, 22, "Packing 59 into BCD, one digit per 4-bit box", anchor="middle", size=17, weight="bold")]
+    for i, d in enumerate(digits):
+        els.append(box(f"d{i}", x0 + i * 4 * cell + 30, 52, 60, 40, str(d), size=24, hidden=True))
+        els.append(arrow(f"da{i}", f"d{i}", f"n{i}", tone="subject", hidden=True))
+    for i in range(2):
+        els.append({"id": f"n{i}", "type": "bits", "x": x0 + i * 4 * cell, "y": 140, "bits": "????", "cell": cell, "below": ["8", "4", "2", "1"]})
+    els.append(text("dec", x0 - 12, 78, "decimal", anchor="end", size=15, tone="muted", hidden=True))
+    els.append(text("bcdl", x0 - 12, 168, "BCD", anchor="end", size=15, tone="muted", hidden=True))
+    els.append(text("note", 280, 226, "", anchor="middle", size=16, mono=True))
+    # validity strip: all 16 nibbles in two rows of 8, 0-9 valid, 10-15 invalid
+    vx, vw, vgap = 14, 52, 8
+    els.append(text("vt", 255, 244, "All 16 four-bit patterns: which are valid BCD digits?", anchor="middle", size=16, tone="muted"))
+    for p in range(16):
+        valid = p <= 9
+        row, col = divmod(p, 8)
+        els.append(box(f"v{p}", vx + col * (vw + vgap), 258 + row * 40, vw, 32, nl.to_base(p, 2, 4), mono=True, size=22,
+                       tone="ink" if valid else "muted", fill="none" if valid else "danger", hidden=True))
+    steps = [
+        step("The decimal number 59 has two digits: 5 and 9.", ("d0", {"hidden": False}), ("d1", {"hidden": False}), ("dec", {"hidden": False})),
+        step("Digit 5 goes into its own 4-bit box as 0101 (5 = 4 + 1), with weights 8 4 2 1 shown above each bit.",
+             ("da0", {"hidden": False}), ("n0", {"bits": nibbles[0], "highlight": [0, 1, 2, 3]}), ("bcdl", {"hidden": False})),
+        step("Digit 9 goes into the next box as 1001 (9 = 8 + 1). The packed BCD word is 0101 1001 — read as binary it would be 89, not 59.",
+             ("da1", {"hidden": False}), ("n1", {"bits": nibbles[1], "highlight": [0, 1, 2, 3]}),
+             ("note", {"text": "BCD 0101 1001 ≠ binary 59 = 111011"})),
+        step("Only the patterns 0000 to 1001 (values 0 to 9) are valid BCD digits. The six patterns 1010 to 1111 (10 to 15) are invalid: a real BCD number never contains them.",
+             *[(f"v{p}", {"hidden": False, "fill": "none" if p <= 9 else "danger", "tone": "ink" if p <= 9 else "danger"}) for p in range(16)],
+             ("note", {"text": "1010 … 1111 (10–15): invalid in BCD"})),
+    ]
+    return spec("Packing a decimal number into BCD nibbles", 560, 360,
+                "The decimal number 59 will be packed into two 4-bit BCD boxes, one per digit. Below, all sixteen 4-bit patterns will be revealed and marked valid or invalid.",
+                els, steps)
+
+
+@scene
+def xs3_complement():
+    n = 27
+    comp = 99 - n
+    xs = nl.xs3(n).replace(" ", "")
+    inv = nl.invert(xs)
+    assert xs == "01011010" and inv == nl.xs3(comp).replace(" ", "") == "10100101" and comp == 72
+    cell, x0 = 44, 140
+    els = [text("head", 280, 24, "Excess-3: inverting the bits gives the 9's complement", anchor="middle", size=18, weight="bold")]
+    els += [text("t1", 280, 62, f"decimal {n}, digit by digit in excess-3", anchor="middle", size=16, tone="muted"),
+            {"id": "a", "type": "bits", "x": x0, "y": 76, "bits": xs, "cell": cell, "below": ["8", "4", "2", "1"] * 2},
+            text("t2", 280, 160, "invert every bit", anchor="middle", size=16, tone="muted", hidden=True),
+            {"id": "b", "type": "bits", "x": x0, "y": 192, "bits": "????????", "cell": cell, "below": ["8", "4", "2", "1"] * 2},
+            text("note", 280, 282, "", anchor="middle", size=16, mono=True)]
+    els.append(arrow("mid", [x0 - 30, 128], [x0 - 30, 184], tone="subject", hidden=True))
+    steps = [
+        step(f"{n}: digit 2 → 2 + 3 = 5 → 0101, digit 7 → 7 + 3 = 10 → 1010. The excess-3 word is 0101 1010.",
+             ("a", {"highlight": [0, 1, 2, 3, 4, 5, 6, 7]}),),
+        step("Invert every bit: 0101 1010 becomes 1010 0101. Because each digit d was stored as d + 3, its complement stores 15 − (d + 3) = 9 − d + 3: exactly the code of 9 − d.",
+             ("mid", {"hidden": False}), ("t2", {"hidden": False}), ("b", {"bits": inv, "highlight": [0, 1, 2, 3, 4, 5, 6, 7], "tone": "subject"})),
+        step(f"Read the inverted word as excess-3: 1010 = 7, 0101 = 2, so the number is 72 — exactly 99 − 27, the 9's complement. Bit inversion alone did decimal subtraction.",
+             ("a", {"highlight": [], "tone": "muted"}), ("b", {"highlight": [], "tone": "success"}),
+             ("note", {"text": "0101 1010 → invert → 1010 0101 = XS-3 of 72"})),
+    ]
+    return spec("Excess-3 9's complement by bit inversion", 560, 315,
+                "The number 27 in excess-3, 0101 1010. Inverting the bits will be shown to give the excess-3 code of 72, the 9's complement of 27.",
+                els, steps)
+
+
+@scene
+def parity_detect():
+    data = "1101001"
+    p = nl.parity_bit(data)
+    w = data + p
+    one = nl.flip(w, 2)
+    two = nl.flip(nl.flip(w, 2), 5)
+    assert w == "11010010" and w.count("1") % 2 == 0
+    assert one.count("1") % 2 == 1 and two.count("1") % 2 == 0
+    cell, x0 = 46, 120
+    els = [text("head", 280, 22, "One parity bit: odd errors caught, even errors missed", anchor="middle", size=16, weight="bold"),
+           {"id": "w", "type": "bits", "x": x0, "y": 60, "bits": w, "cell": cell},
+           text("wl", x0 - 12, 88, "sent", anchor="end", size=15, tone="muted"),
+           {"id": "r", "type": "bits", "x": x0, "y": 150, "bits": "????????", "cell": cell},
+           text("rl", x0 - 12, 178, "received", anchor="end", size=15, tone="muted"),
+           text("verdict", 280, 232, "", anchor="middle", size=17, weight="bold")]
+    steps = [
+        step(f"Data {data} has four 1s — already even — so the even-parity bit is {p}. The sent word is {w}: an even number of 1s overall.",
+             ("w", {"highlight": [0, 1, 2, 3, 4, 5, 6, 7]}),),
+        step(f"Noise flips one bit (position 2, the 1 that became 0). The received word {one} has three 1s — odd. The recount fails: an odd number of errors is DETECTED.",
+             ("r", {"bits": one, "highlight": [1], "tone": "danger"}), ("w", {"tone": "muted"}),
+             ("verdict", {"text": "1 error → odd count → DETECTED", "tone": "danger"})),
+        step(f"Now two bits flip (positions 2 and 5). The received word {two} has four 1s again — even. The recount passes: an even number of errors is MISSED, and parity cannot say which bits moved.",
+             ("r", {"bits": two, "highlight": [1, 4], "tone": "warning"}),
+             ("verdict", {"text": "2 errors → even count → MISSED", "tone": "warning"})),
+        step("So a single parity bit detects any odd number of flipped bits and no even number, and it can never correct: it does not know where the error is. Correction needs Hamming's extra parity bits.",
+             ("r", {"highlight": [], "tone": "muted"}), ("verdict", {"text": "detect odd only — correct nothing", "tone": "info"})),
+    ]
+    return spec("Parity detects odd errors, misses even ones", 560, 270,
+                "A sent 8-bit word with even parity, 11010010. One flipped bit will be shown to be caught, then two flipped bits to be missed.",
+                els, steps)
 
 
 # ── Writer ──────────────────────────────────────────────────────────────────

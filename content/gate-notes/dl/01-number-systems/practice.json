@@ -6301,6 +6301,1687 @@
     "source": "nexora"
   },
   {
+    "id": "nx-dl-01-04-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the decimal value of the 8-bit 2's-complement pattern $1110\\,0101$?",
+    "answer": -27,
+    "solution": [
+      "The top bit is 1, so the value is negative: unsigned $11100101 = 229$, and $229 - 256 = -27$.",
+      "Equivalently negate: invert to $00011010$, add 1 to get $00011011 = 27$, so the value is $-27$."
+    ],
+    "concept": "A pattern with top bit 1 has value (unsigned value) $- 2^n$.",
+    "common_wrong": [
+      {
+        "answer": 27,
+        "why": "The sign was dropped; a leading 1 means the value is $U - 2^n$, not $U$."
+      },
+      {
+        "answer": 229,
+        "why": "That is the unsigned reading of the same bits."
+      }
+    ],
+    "blocks": [
+      "decode-twos",
+      "twos-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the value of $(FFF3)_{16}$ read as a 16-bit 2's-complement integer?",
+    "answer": -13,
+    "solution": [
+      "$(FFF3)_{16} = 65523$ unsigned; $65523 - 65536 = -13$.",
+      "Check by negation: invert $FFF3$ to $000C$, add 1 to get $000D = 13$, so the value is $-13$."
+    ],
+    "concept": "Hex is just 4-bit groups; read the whole word with the $-2^{15}$ weight when the top bit is 1.",
+    "common_wrong": [
+      {
+        "answer": 13,
+        "why": "Sign dropped again: $FF...$ patterns are negative in 2's complement."
+      },
+      {
+        "answer": 65523,
+        "why": "Unsigned reading; the sign bit carries weight $-32768$ here."
+      }
+    ],
+    "blocks": [
+      "decode-twos",
+      "trick-hex-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q13",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many distinct integers can 7-bit 1's complement represent?",
+    "answer": 127,
+    "solution": [
+      "$2^7 = 128$ patterns, but $0000000$ and $1111111$ both mean zero, so $128 - 1 = 127$ distinct values."
+    ],
+    "concept": "1's complement spends two patterns on zero.",
+    "common_wrong": [
+      {
+        "answer": 128,
+        "why": "Forgot that $1111111$ is a second zero in 1's complement."
+      },
+      {
+        "answer": 126,
+        "why": "Subtracted two for the zeros; there is only one extra zero pattern."
+      }
+    ],
+    "blocks": [
+      "ones-complement",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum number of bits needed to represent every integer in $[-40, 40]$ in 2's complement?",
+    "answer": 7,
+    "solution": [
+      "Need $-2^{n-1} \\le -40$ and $40 \\le 2^{n-1} - 1$. For $n = 6$: $-32 \\not\\le -40$. For $n = 7$: $-64 \\le -40$ and $40 \\le 63$. So $n = 7$."
+    ],
+    "concept": "The minimum width is the smallest $n$ with $-2^{n-1} \\le L$ and $H \\le 2^{n-1} - 1$.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Checked only the positive side ($40 \\le 63$); the negative side needs $-64 \\le -40$, so 6 bits are not enough."
+      },
+      {
+        "answer": 8,
+        "why": "Overestimated; 7 bits already cover $-64 \\dots 63$."
+      }
+    ],
+    "blocks": [
+      "min-width",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q15",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The 4-bit 2's-complement pattern $1011$ is widened to 8 bits by sign extension. What is the unsigned decimal value of the resulting 8-bit pattern?",
+    "answer": 251,
+    "solution": [
+      "Copy the sign bit: $1011 \\to 1111\\,1011$.",
+      "Unsigned value: $251 = 128 + 64 + 32 + 16 + 8 + 2 + 1 = 251$. The signed value is still $-5$."
+    ],
+    "concept": "Sign extension copies the top bit; the value is unchanged but the unsigned reading grows.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "The pattern was zero-padded to $00001011 = 11$; that changes the value to $+11$."
+      },
+      {
+        "answer": 176,
+        "why": "Computed as $10001011$ (a zero was inserted after the sign bit); the sign bit must be copied into every new place."
+      }
+    ],
+    "blocks": [
+      "sign-extension",
+      "trap-zero-pad"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q16",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An 8-bit 2's-complement number is $-13$. What is its value after an arithmetic right shift by 2?",
+    "answer": -4,
+    "solution": [
+      "$-13$ in 8 bits is $1111\\,0011$. Shift right by 2, copying the sign bit: $1111\\,1100$.",
+      "That decodes to -4; indeed $\\lfloor -13/4 \\rfloor = \\lfloor -3.25 \\rfloor = -4$."
+    ],
+    "concept": "Arithmetic right shift by $k$ computes $\\lfloor x / 2^k \\rfloor$.",
+    "common_wrong": [
+      {
+        "answer": -3,
+        "why": "Rounded towards zero ($-3.25 \\to -3$) like C division; a shift floors towards $-\\infty$, giving $-4$."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift",
+      "trap-shift-round"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q17",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the value of the 8-bit pattern $1111\\,0000$ after a logical right shift by 4?",
+    "answer": 15,
+    "solution": [
+      "Logical shift inserts zeros at the top: $1111\\,0000 \\to 0000\\,1111 = 15$.",
+      "(An arithmetic shift would have copied the 1s and given $1111\\,1111 = -1$.)"
+    ],
+    "concept": "LSR inserts 0s; it divides only unsigned numbers.",
+    "common_wrong": [
+      {
+        "answer": 255,
+        "why": "The shift was done on the unsigned 240 and then misread; LSR gives $00001111 = 15$."
+      },
+      {
+        "answer": -1,
+        "why": "That is the arithmetic shift result, not the logical one."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q18",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The 8-bit 2's-complement number $-5$ is shifted left by 3. What is the value of the result, and does it overflow? (Answer with the value.)",
+    "answer": -40,
+    "solution": [
+      "$-5 = 11111011$. Shift left 3: $1101\\,1000$, which decodes to -40.",
+      "Exactness check: the top 4 bits of the original are all 1s, so no overflow (computed flag: False). $-5 \\times 8 = -40$."
+    ],
+    "concept": "A left shift by $k$ is exact iff the top $k+1$ bits are all equal.",
+    "common_wrong": [
+      {
+        "answer": 216,
+        "why": "The result was read as unsigned; $11011000$ has top bit 1 so it is negative."
+      },
+      {
+        "answer": 40,
+        "why": "Sign lost in the shift: $-5 \\times 8 = -40$, not $+40$."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q19",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the 10's complement of the 4-digit number $0647$?",
+    "answer": 9353,
+    "solution": [
+      "9's complement: $0647 \\to 9352$. Add 1: $9353$.",
+      "Check: $647 + 9353 = 10000 = 10^4$."
+    ],
+    "concept": "r's complement $= r^n - N$; digit shortcut: copy trailing zeros, $r-d$ at the first non-zero digit, $(r-1)-d$ elsewhere.",
+    "common_wrong": [
+      {
+        "answer": 9352,
+        "why": "That is the 9's complement; the 10's complement adds 1."
+      },
+      {
+        "answer": 353,
+        "why": "Only the trailing digits were complemented."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q20",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Using the 8's complement, compute $(7520)_8 - (0371)_8$. Give the decimal value of the result.",
+    "answer": 3671,
+    "solution": [
+      "8's complement of $(0371)_8$: 7's complement $(0371)_8 \\to 7406$, plus 1 $\\to (7407)_8$.",
+      "Add: $(7520)_8 + (7407)_8 = (17127)_8$ with the carry out of 4 digits dropped.",
+      "Decimal check: 3920 - 249 = 3671."
+    ],
+    "concept": "$M - N = M + (r^n - N) - r^n$: add the r's complement and drop the carry.",
+    "common_wrong": [
+      {
+        "answer": 7767,
+        "why": "The carry out of the top digit was not dropped."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q21",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the 16's complement of the 4-hex-digit number $(0ABC)_{16}$? Give the decimal value of the resulting pattern.",
+    "answer": 62788,
+    "solution": [
+      "16's complement in 4 hex digits = $16^4 - (0ABC)_{16} = 65536 - 2748 = 62788 = (F544)_{16}$.",
+      "As a decimal number that pattern is 62788."
+    ],
+    "concept": "In $k$ hex digits the 16's complement equals the 2's complement of $4k$ bits.",
+    "common_wrong": [
+      {
+        "answer": 2748,
+        "why": "The complement was not computed at all."
+      },
+      {
+        "answer": 62789,
+        "why": "That would be the 16's complement plus 1, i.e. the 17's complement."
+      }
+    ],
+    "blocks": [
+      "radix-complement",
+      "trick-hex-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q22",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An 8-bit excess-64 (biased) number has pattern $1011\\,0110$. What value does it represent?",
+    "answer": 118,
+    "solution": [
+      "Value = pattern $- K = 182 - 64 = 118$.",
+      "The pattern is unsigned $10110110 = 128 + 32 + 16 + 4 + 2 = 182$."
+    ],
+    "concept": "Excess-K stores $v + K$; decode by subtracting $K$.",
+    "common_wrong": [
+      {
+        "answer": 182,
+        "why": "Forgot to subtract the bias 64."
+      },
+      {
+        "answer": -54,
+        "why": "Computed $64 - 182$; the bias is subtracted from the pattern, not the other way round."
+      }
+    ],
+    "blocks": [
+      "biased"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Encode $-37$ in 8-bit excess-128. What is the unsigned decimal value of the stored pattern?",
+    "answer": 91,
+    "solution": [
+      "Store $v + K = -37 + 128 = 91 = (0101\\,1011)_2$.",
+      "Check: pattern $- K = 91 - 128 = -37$."
+    ],
+    "concept": "Excess-K: value = pattern $- K$, so pattern $= v + K$.",
+    "common_wrong": [
+      {
+        "answer": 37,
+        "why": "Stored the magnitude only; the bias must be added."
+      },
+      {
+        "answer": 347,
+        "why": "Double-counted the modulus; the pattern is just $v + K = 91$."
+      }
+    ],
+    "blocks": [
+      "biased"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q24",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the value of the 6-bit sign-magnitude pattern $110101$?",
+    "answer": -21,
+    "solution": [
+      "Sign bit 1 = negative; size $10101 = 21$. Value $-21$."
+    ],
+    "concept": "Sign-magnitude: top bit is a sign flag, the rest is the magnitude.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "The sign bit was read as a weight; in SM it is only a flag."
+      },
+      {
+        "answer": -53,
+        "why": "The whole pattern was read as 2's complement ($-64 + 11 = -53$)."
+      }
+    ],
+    "blocks": [
+      "sign-magnitude"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q25",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the value of the 6-bit 1's-complement pattern $101010$?",
+    "answer": -21,
+    "solution": [
+      "Top bit 1: negate by flipping every bit: $010101 = 21$. Value $-21$."
+    ],
+    "concept": "In 1's complement a leading 1 means: flip all bits to get the magnitude.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "Forgot to attach the minus sign."
+      },
+      {
+        "answer": -42,
+        "why": "The pattern was read as 2's complement ($-32 + 10$ would be $-22$; $-42$ comes from miscounting)."
+      }
+    ],
+    "blocks": [
+      "ones-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q26",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many distinct integers can 9-bit sign-magnitude represent?",
+    "answer": 511,
+    "solution": [
+      "$2^9 = 512$ patterns, two of them are $\\pm 0$, so $511$ distinct values."
+    ],
+    "concept": "SM has two zeros, so it holds $2^n - 1$ values.",
+    "common_wrong": [
+      {
+        "answer": 512,
+        "why": "Forgot the second zero."
+      },
+      {
+        "answer": 510,
+        "why": "Both zero patterns were subtracted; there is only one extra."
+      }
+    ],
+    "blocks": [
+      "sign-magnitude",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q27",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Negate the 8-bit 2's-complement pattern $0010\\,1100$ using the copy-to-the-first-1 rule. What is the signed value of the result?",
+    "answer": -44,
+    "solution": [
+      "Rightmost 1 of $00101100$ is at the end: copy $1$, flip the rest $\\to 1101\\,0100$.",
+      "Value: -44 (and indeed $44 + (-44) = 0$ mod 256)."
+    ],
+    "concept": "Copy bits up to and including the rightmost 1, flip the rest.",
+    "common_wrong": [
+      {
+        "answer": 44,
+        "why": "The result was read as unsigned; its top bit is 1, so it is negative."
+      }
+    ],
+    "blocks": [
+      "copy-first-one",
+      "negation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q28",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum 2's-complement width for $+129$?",
+    "answer": 9,
+    "solution": [
+      "Need $129 \\le 2^{n-1} - 1$: for $n = 8$, $2^7 - 1 = 127 < 129$; for $n = 9$, $255 \\ge 129$. So 9 bits.",
+      "Note the asymmetry: $-129$ would need 9 bits too ($-256 \\le -129$), but $-128$ fits in 8."
+    ],
+    "concept": "Positive values need one more bit than their negative mirror.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "$129 > 127 = 2^7 - 1$, the 8-bit maximum."
+      },
+      {
+        "answer": 10,
+        "why": "Overestimated."
+      }
+    ],
+    "blocks": [
+      "min-width",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q29",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is $-100$ (8-bit 2's complement) after an arithmetic right shift by 3?",
+    "answer": -13,
+    "solution": [
+      "$-100 = 10011100$. ASR 3: $1111\\,0011$, value -13.",
+      "Check: $\\lfloor -100/8 \\rfloor = \\lfloor -12.5 \\rfloor = -13$."
+    ],
+    "concept": "ASR floors towards $-\\infty$.",
+    "common_wrong": [
+      {
+        "answer": -12,
+        "why": "Rounded towards zero; the shift floors, giving $-13$."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift",
+      "trap-shift-round"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q30",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the smallest integer representable in 10-bit 2's complement?",
+    "answer": -512,
+    "solution": [
+      "Smallest = $-2^{9} = -512$, the pattern $10\\,0000\\,0000$."
+    ],
+    "concept": "The most negative value is the sign weight alone.",
+    "common_wrong": [
+      {
+        "answer": -511,
+        "why": "That is the SM/1's minimum; 2's complement reaches one lower."
+      },
+      {
+        "answer": -1024,
+        "why": "Used $-2^n$ instead of $-2^{n-1}$."
+      }
+    ],
+    "blocks": [
+      "ranges",
+      "trap-range"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q31",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Compute $5281 - 0794$ by adding the 10's complement of $0794$ (4 digits). What is the result?",
+    "answer": 4487,
+    "solution": [
+      "10's complement of $0794$: 9's complement $9205$, plus 1 $= 9206$.",
+      "$5281 + 9206 = 14487$; drop the carry out of 4 digits $\\to 4487$."
+    ],
+    "concept": "Subtraction with an adder: add the r's complement, drop the end carry.",
+    "common_wrong": [
+      {
+        "answer": 14487,
+        "why": "Carry not dropped."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q32",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the 15's complement of the 3-hex-digit number $(A3F)_{16}$? Give the decimal value of the resulting pattern.",
+    "answer": 1472,
+    "solution": [
+      "Digit-wise $15 - d$: $A3F \\to 5C0$.",
+      "That pattern is $1472$ in decimal."
+    ],
+    "concept": "The (r−1)'s complement replaces each digit $d$ by $(r-1)-d$.",
+    "common_wrong": [
+      {
+        "answer": 1473,
+        "why": "That is the 16's complement (one more)."
+      }
+    ],
+    "blocks": [
+      "radix-complement",
+      "trick-hex-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q33",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Using the 16's complement, compute $(B000)_{16} - (1234)_{16}$. Give the decimal value of the 16-bit result pattern.",
+    "answer": 40396,
+    "solution": [
+      "16's complement of $(1234)_16$ in 4 digits: $(EDCC)_{16}$.",
+      "Add: $(B000)_{16} + (EDCC)_{16} = (19DCC)_{16}$; drop the carry $\\to (9DCC)_{16} = 40396$ decimal."
+    ],
+    "concept": "Hex subtraction works digit-wise with the 16's complement because $16^4 = 2^{16}$.",
+    "common_wrong": [
+      {
+        "answer": 105932,
+        "why": "Carry out of the top hex digit not dropped."
+      }
+    ],
+    "blocks": [
+      "radix-complement",
+      "trick-hex-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q34",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the value of the 16-bit pattern $1111\\,1111\\,1111\\,1111$ in 2's complement?",
+    "answer": -1,
+    "solution": [
+      "All ones: $-2^{15} + (2^{15} - 1) = -1$. A run of leading 1s is always $-1$ at any width."
+    ],
+    "concept": "$11\\dots1$ has value $-1$ in 2's complement at every width.",
+    "common_wrong": [
+      {
+        "answer": 65535,
+        "why": "Unsigned reading."
+      },
+      {
+        "answer": -32768,
+        "why": "Only the sign weight was counted; the other 15 ones add $32767$."
+      }
+    ],
+    "blocks": [
+      "decode-twos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q35",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum 2's-complement width that holds every integer in $[-100, 99]$?",
+    "answer": 8,
+    "solution": [
+      "$n = 7$ covers $-64 \\dots 63$: neither $-100$ nor $99$ fits. $n = 8$ covers $-128 \\dots 127$: both fit. So 8 bits."
+    ],
+    "concept": "Check both ends against $-2^{n-1}$ and $2^{n-1} - 1$.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "7 bits cover only $-64 \\dots 63$; both ends of $[-100, 99]$ lie outside."
+      },
+      {
+        "answer": 9,
+        "why": "Overestimated; 8 bits suffice."
+      }
+    ],
+    "blocks": [
+      "min-width",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q36",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the 7's complement of $(1234)_8$? Give the decimal value of the resulting pattern.",
+    "answer": 3427,
+    "solution": [
+      "Digit-wise $7 - d$: $(1234)_8 \\to (6543)_8 = 3427$ decimal.",
+      "Check: $(1234)_8 + (6543)_8 = (7777)_8 = 8^4 - 1$."
+    ],
+    "concept": "The diminished-radix complement in base $r$ replaces each digit by $(r-1)-d$.",
+    "common_wrong": [
+      {
+        "answer": 3428,
+        "why": "That is the 8's complement (one more)."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q37",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the 10's complement of the 4-digit number $0000$?",
+    "answer": 0,
+    "solution": [
+      "9's complement of $0000$ is $9999$; plus 1 is $10000$, and in 4 digits the carry is dropped: $0000$.",
+      "This is why the radix complement has one zero while the diminished complement has two."
+    ],
+    "concept": "The r's complement of 0 is $r^n$, which drops back to 0 in $n$ digits.",
+    "common_wrong": [
+      {
+        "answer": 10000,
+        "why": "The carry out of the $n$ digits must be dropped; the answer is the low 4 digits, $0000$."
+      },
+      {
+        "answer": 9999,
+        "why": "That is the 9's complement, not the 10's."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q38",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In 4-bit 1's complement, add $0101$ ($+5$) and $1101$ ($-2$) with the end-around carry. What is the decimal value of the result?",
+    "answer": 3,
+    "solution": [
+      "$0101 + 1101 = 1\\,0010$: low 4 bits $0010$, carry 1. End-around: $0010 + 1 = 0011 = +3$."
+    ],
+    "concept": "In 1's complement a carry out of the top bit is added back at the bottom.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "The end-around carry was not added back."
+      },
+      {
+        "answer": 18,
+        "why": "The carry was kept as a 5th bit instead of wrapping."
+      }
+    ],
+    "blocks": [
+      "ones-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q39",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An 8-bit excess-127 field holds $1000\\,0010$. What value does it represent?",
+    "answer": 3,
+    "solution": [
+      "$10000010_2 = 130$; value $= 130 - 127 = 3$.",
+      "This is exactly the exponent field of an IEEE-754 single-precision number."
+    ],
+    "concept": "Excess-127 is used for IEEE-754 exponents.",
+    "common_wrong": [
+      {
+        "answer": 130,
+        "why": "Bias not subtracted."
+      }
+    ],
+    "blocks": [
+      "biased"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q40",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is $1000\\,0000$ (8-bit 2's complement, $-128$) after an arithmetic right shift by 1?",
+    "answer": -64,
+    "solution": [
+      "Copy the sign bit into the top: $1000\\,0000 \\to 11000000 = -64$.",
+      "Check: $\\lfloor -128/2 \\rfloor = -64$."
+    ],
+    "concept": "ASR preserves the sign bit, so $-128$ halves correctly to $-64$.",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "Logical shift was used (zero inserted), giving $01000000 = 64$."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q41",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is $-45$ in 8-bit 2's complement?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(D3)_{16}$"
+      },
+      {
+        "l": "B",
+        "t": "$(B3)_{16}$"
+      },
+      {
+        "l": "C",
+        "t": "$(2D)_{16}$"
+      },
+      {
+        "l": "D",
+        "t": "$(D2)_{16}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$+45 = 00101101$. Invert: $11010010$; add 1: $11010011 = (D3)_{16}$.",
+      "Check: $({nl.to_base(int(c,2),16,2)})_{{16}} = {int(c, 2)} = 256 - 45$."
+    ],
+    "concept": "Negate by invert-and-add-1.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(B3)_{16}$ is the 1's complement of 45 (inverted, no +1)."
+      },
+      {
+        "answer": "C",
+        "why": "$(2D)_{16} = 45$ is the positive value itself."
+      }
+    ],
+    "blocks": [
+      "negation",
+      "twos-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q42",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which 12-bit pattern is $-300$ in 2's complement, as three hex digits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(ED4)_{16}$"
+      },
+      {
+        "l": "B",
+        "t": "$(ED3)_{16}$"
+      },
+      {
+        "l": "C",
+        "t": "$(12C)_{16}$"
+      },
+      {
+        "l": "D",
+        "t": "$(E9C)_{16}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$300 = (12C)_{16}$. 15's complement: $FFF - 12C = ED3$; 16's complement: $ED3 + 1 = ED4$.",
+      "Check: $16^3 - 300 = 3796 = (ED4)_{16}$, and the bits $111011010100$ decode to -300."
+    ],
+    "concept": "2's complement in $4k$ bits = 16's complement in $k$ hex digits.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(ED3)_{16}$ is the 15's complement; the +1 is missing."
+      },
+      {
+        "answer": "C",
+        "why": "$(12C)_{16}$ is $+300$ itself."
+      }
+    ],
+    "blocks": [
+      "radix-complement",
+      "trick-hex-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q43",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$P$ is a 16-bit 2's-complement number with pattern $(FF9C)_{{16}}$. What is the pattern of $4P$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(FE70)_{16}$"
+      },
+      {
+        "l": "B",
+        "t": "$(FF70)_{16}$"
+      },
+      {
+        "l": "C",
+        "t": "$(FE6C)_{16}$"
+      },
+      {
+        "l": "D",
+        "t": "$(0190)_{16}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$(FF9C)_{16} = -100$. Multiplying by 4 is a left shift by 2: $1111\\,111001110000…$ full pattern $1111111001110000 = (FE70)_{16}$.",
+      "Exact because the top 3 bits of $FF9C$ are all 1s. Check: -400 = 4 × -100."
+    ],
+    "concept": "Multiply by $2^k$ = left shift by $k$; exact iff the top $k+1$ bits are equal.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$(FF70)_{16}$ would be $2P$ shifted wrong; compute $4 \\times -100 = -400$, and $-400 + 65536 = 65136 = (FE70)_{{16}}$."
+      },
+      {
+        "answer": "D",
+        "why": "$(0190)_{16} = 400$ is $+400$: the sign was lost."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift",
+      "sign-extension"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q44",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The 8-bit 2's-complement pattern $0111\\,1111$ ($+127$) is shifted left by 1. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Result $1111\\,1110$, which decodes to -2; this is overflow"
+      },
+      {
+        "l": "B",
+        "t": "Result $1111\\,1110 = -2$ with no overflow"
+      },
+      {
+        "l": "C",
+        "t": "Result $1111\\,1110 = 254$ unsigned, correct"
+      },
+      {
+        "l": "D",
+        "t": "Result $0111\\,1110 = +126$, no overflow"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Shift left: $0111\\,1111 \\to 11111110 = -2$.",
+      "The top two bits of the original were 01 (unequal), so the shift overflows: $+127 \\times 2 = 254 > 127$."
+    ],
+    "concept": "Left shift is exact iff the top two bits are equal.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Overflow was missed: 254 does not fit in 8-bit signed."
+      },
+      {
+        "answer": "D",
+        "why": "The top bit flipped from 0 to 1: the sign changed, which is the definition of overflow here."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift",
+      "trap-range"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q45",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The 4-bit 2's-complement pattern $1101$ ($-3$) is sign-extended to 12 bits. Which is the result?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1111\\,1111\\,1101$"
+      },
+      {
+        "l": "B",
+        "t": "$0000\\,0000\\,1101$"
+      },
+      {
+        "l": "C",
+        "t": "$1000\\,0000\\,1101$"
+      },
+      {
+        "l": "D",
+        "t": "$1111\\,1111\\,1101$ … plus one more bit"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Copy the sign bit into all 8 new places: $111111111101$.",
+      "Value check: -3 = -3."
+    ],
+    "concept": "Sign extension copies the top bit into every new place on the left.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Zero-padding a negative pattern changes its value to $+13$."
+      },
+      {
+        "answer": "C",
+        "why": "A zero was inserted after the sign bit instead of copying it into every new place."
+      }
+    ],
+    "blocks": [
+      "sign-extension",
+      "trap-zero-pad"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q46",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In 4-bit 1's complement, what is $0110$ ($+6$) + $1010$ ($-5$) with the end-around carry?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$00\\,01$ (value 1)"
+      },
+      {
+        "l": "B",
+        "t": "$0000$ (value 0)"
+      },
+      {
+        "l": "C",
+        "t": "$1\\,0000$ kept as 5 bits (value 16)"
+      },
+      {
+        "l": "D",
+        "t": "$00\\,00$ (carry not wrapped)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$0110 + 1010 = 1\\,0000$: low bits $0000$, carry 1. End-around: $0000 + 1 = 0001 = +1$."
+    ],
+    "concept": "1's complement addition wraps the end carry back to bit 0.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The end-around carry was not added back."
+      },
+      {
+        "answer": "C",
+        "why": "The carry must wrap to the bottom, not stay as a 5th bit."
+      }
+    ],
+    "blocks": [
+      "ones-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is the negation of $1000\\,0000$ (8-bit 2's complement) by invert-and-add-1?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1000\\,0000$ — the same pattern (negation overflows)"
+      },
+      {
+        "l": "B",
+        "t": "$0111\\,1111$ ($+127$)"
+      },
+      {
+        "l": "C",
+        "t": "$0000\\,0000$"
+      },
+      {
+        "l": "D",
+        "t": "$1000\\,0001$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Invert: $0111\\,1111$; add 1: $1000\\,0000$. The pattern is its own negative because $+128$ does not exist in 8 bits."
+    ],
+    "concept": "$-2^{n-1}$ is the one value whose negation does not fit in $n$ bits.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The +1 was not added to the inverted pattern."
+      },
+      {
+        "answer": "C",
+        "why": "Inverting gives all 1s only without the +1, and even that is $-1$, not 0."
+      }
+    ],
+    "blocks": [
+      "negation",
+      "twos-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q48",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A byte holds $(80)_{{16}}$. Read as an 8-bit 2's-complement integer, its value is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$-128$"
+      },
+      {
+        "l": "B",
+        "t": "$+128$"
+      },
+      {
+        "l": "C",
+        "t": "$-0$"
+      },
+      {
+        "l": "D",
+        "t": "$+127$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$(80)_{16} = 1000\\,0000$. Top bit 1: value $= 128 - 256 = -128$; it is the sign weight alone."
+    ],
+    "concept": "The top bit of a 2's-complement number has weight $-2^{n-1}$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Read as unsigned."
+      },
+      {
+        "answer": "C",
+        "why": "$1000\\,0000$ is $-0$ only in sign-magnitude, not in 2's complement."
+      }
+    ],
+    "blocks": [
+      "decode-twos",
+      "twos-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q49",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is $-15$ in the fewest bits of 2's complement (5 bits)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$10\\,001$"
+      },
+      {
+        "l": "B",
+        "t": "$11111$"
+      },
+      {
+        "l": "C",
+        "t": "$01111$"
+      },
+      {
+        "l": "D",
+        "t": "$11110$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$+15 = 01111$; invert $10000$, add 1: $10001$. Check: $-16 + 1 = -15$.",
+      "$11111$ is $-1$, not $-15$ — a run of leading 1s carries no extra value."
+    ],
+    "concept": "Minimum width for $-15$ is 5 bits ($-16 \\le -15$); the pattern is $10001$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$11111 = -1$; $-15$ needs the pattern $10001$."
+      },
+      {
+        "answer": "C",
+        "why": "$01111 = +15$."
+      }
+    ],
+    "blocks": [
+      "min-width",
+      "trap-fifteen"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q50",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these 8-bit patterns is the smallest 2's-complement value?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1000\\,0000$"
+      },
+      {
+        "l": "B",
+        "t": "$1111\\,1111$"
+      },
+      {
+        "l": "C",
+        "t": "$1000\\,0001$"
+      },
+      {
+        "l": "D",
+        "t": "$0111\\,1111$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Values: $1000\\,0000 = -128$, $1111\\,1111 = -1$, $1000\\,0001 = -127$, $0111\\,1111 = 127$. The smallest is $-128$."
+    ],
+    "concept": "The sign weight $-2^{n-1}$ alone is the minimum.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$1111\\,1111 = -1$, not the minimum."
+      },
+      {
+        "answer": "C",
+        "why": "$1000\\,0001 = -127 > -128$."
+      }
+    ],
+    "blocks": [
+      "ranges",
+      "decode-twos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q51",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these 8-bit patterns represent zero in the named representation?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$00000000$ in any signed code"
+      },
+      {
+        "l": "B",
+        "t": "$10000000$ in sign-magnitude"
+      },
+      {
+        "l": "C",
+        "t": "$11111111$ in 1's complement"
+      },
+      {
+        "l": "D",
+        "t": "$10000000$ in 2's complement"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "(A) $00000000$ is $+0$ everywhere. (B) SM: sign 1, size 0 → $-0$. (C) 1's: flip of $00000000$ → $-0$. (D) 2's: $10000000 = -128$, and 2's complement has no $-0$."
+    ],
+    "concept": "SM and 1's have two zeros; 2's complement has one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "In 2's complement the top bit is a weight, not a sign flag: $10000000 = -128$."
+      }
+    ],
+    "blocks": [
+      "sign-magnitude",
+      "ones-complement",
+      "twos-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q52",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "For $n$-bit numbers ($n \\ge 2$), which statements about 2's complement are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It has exactly one zero"
+      },
+      {
+        "l": "B",
+        "t": "Its range is $-2^{n-1}$ to $2^{n-1}-1$"
+      },
+      {
+        "l": "C",
+        "t": "Negation is invert-and-add-1"
+      },
+      {
+        "l": "D",
+        "t": "Its range is symmetric about 0"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "One zero ($00\\dots0$); range $-2^{n-1} \\dots 2^{n-1}-1$; negation is $\\bar x + 1$. The range is not symmetric: the negative side reaches one further."
+    ],
+    "concept": "2's complement: one zero, asymmetric range, invert+1 negation.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false: $-2^{n-1}$ has no positive partner."
+      }
+    ],
+    "blocks": [
+      "twos-complement",
+      "ranges",
+      "trap-range"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q53",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which operations preserve the value of a negative 2's-complement number?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Sign extension to a wider width"
+      },
+      {
+        "l": "B",
+        "t": "An arithmetic right shift by 1"
+      },
+      {
+        "l": "C",
+        "t": "Negating twice"
+      },
+      {
+        "l": "D",
+        "t": "Padding on the left with zeros"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) Sign extension copies the sign bit — value unchanged. (B) ASR computes $\\lfloor x/2 \\rfloor$, which changes the value. (C) $-(-x) = x$. (D) Zero-padding makes it positive."
+    ],
+    "concept": "Only sign extension and double negation preserve a signed value.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "ASR changes the value (rounds); it does not preserve it."
+      }
+    ],
+    "blocks": [
+      "sign-extension",
+      "arithmetic-shift",
+      "trap-zero-pad"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q54",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about edge cases in 8-bit 2's complement are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Negating $10000000$ gives $10000000$ again"
+      },
+      {
+        "l": "B",
+        "t": "The 2's complement of $0$ is $1$"
+      },
+      {
+        "l": "C",
+        "t": "$(-128) \\div (-1)$ overflows"
+      },
+      {
+        "l": "D",
+        "t": "A 1-bit 2's-complement number ranges over $\\{-1, 0\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "(A) Invert $10000000$ → $01111111$, +1 → $10000000$. (B) $-0 = 0$: invert+1 of all zeros drops the carry. (C) $+128$ does not fit in 8 bits. (D) With $n=1$ the only bit weighs $-1$."
+    ],
+    "concept": "The most negative value has no positive partner; $-0 = 0$ in 2's complement.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is false: the 2's complement of 0 is 0 (the carry drops)."
+      }
+    ],
+    "blocks": [
+      "negation",
+      "twos-complement",
+      "ranges"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q55",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the excess-$K$ (biased) code are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Value = stored pattern $- K$"
+      },
+      {
+        "l": "B",
+        "t": "The code equals 2's complement with the top bit flipped"
+      },
+      {
+        "l": "C",
+        "t": "A larger value always has a smaller unsigned pattern"
+      },
+      {
+        "l": "D",
+        "t": "With $n$ bits and $K = 2^{n-1}$ the range is $-2^{n-1}$ to $2^{n-1}-1$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "(A) By definition. (B) Flipping the top bit maps $-2^{n-1} \\dots 2^{n-1}-1$ onto $0 \\dots 2^n-1$ in order. (C) Backwards: larger value → larger pattern, which is the point (unsigned compare works). (D) True with $K = 2^{n-1}$."
+    ],
+    "concept": "Excess-K orders like unsigned; it is 2's complement with the sign bit flipped.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C is false: the ordering is preserved, not reversed."
+      }
+    ],
+    "blocks": [
+      "biased"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q56",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these 8-bit 2's-complement patterns are integer multiples of $1111\\,1101$ (which is $-3$)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1111\\,0100$ (value -12)"
+      },
+      {
+        "l": "B",
+        "t": "$1111\\,1010$ (value -6)"
+      },
+      {
+        "l": "C",
+        "t": "$1111\\,1011$ (value -5)"
+      },
+      {
+        "l": "D",
+        "t": "$0000\\,0011$ (value 3)"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Decode first: the candidates are -12, -6, -5, 3 = $-12, -6, -5, +3$. Multiples of $-3$: $-12$, $-6$, $+3$."
+    ],
+    "concept": "Divisibility is about values, not bit patterns.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$-5$ is not a multiple of $-3$."
+      }
+    ],
+    "blocks": [
+      "decode-twos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q57",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these patterns have the value $-1$ in 2's complement at their own width?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1111\\,1111$ (8 bits)"
+      },
+      {
+        "l": "B",
+        "t": "$1111\\,1111\\,1111$ (12 bits)"
+      },
+      {
+        "l": "C",
+        "t": "$1111$ (4 bits)"
+      },
+      {
+        "l": "D",
+        "t": "$1110$ (4 bits)"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A run of all 1s is $-1$ at every width: $-2^{n-1} + (2^{n-1}-1) = -1$. $1110$ is $-2$."
+    ],
+    "concept": "All-ones is $-1$ at any width.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$1110 = -2$, not $-1$."
+      }
+    ],
+    "blocks": [
+      "decode-twos"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q58",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the r's-complement digit shortcut are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Copy the trailing zeros unchanged"
+      },
+      {
+        "l": "B",
+        "t": "At the first non-zero digit from the right, write $r - d$"
+      },
+      {
+        "l": "C",
+        "t": "For every digit to its left, write $(r-1) - d$"
+      },
+      {
+        "l": "D",
+        "t": "The shortcut gives the (r−1)'s complement, not the r's complement"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Example: 10's complement of $4070$: copy trailing 0, first non-zero digit from right is 7 → $10-7=3$, rest get $9-d$: $5930$. The shortcut gives the r's complement directly, so D is false."
+    ],
+    "concept": "r's complement digit shortcut: trailing 0s, then $r-d$, then $(r-1)-d$.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false: the shortcut yields the r's complement itself."
+      }
+    ],
+    "blocks": [
+      "radix-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q59",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about shifts of 2's-complement numbers are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An arithmetic right shift rounds towards $-\\infty$"
+      },
+      {
+        "l": "B",
+        "t": "A logical right shift of a negative number is its division by 2 rounded towards $-\\infty$"
+      },
+      {
+        "l": "C",
+        "t": "A left shift by $k$ is exact iff the top $k+1$ bits are all equal"
+      },
+      {
+        "l": "D",
+        "t": "An arithmetic right shift of $-1$ still gives $-1$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "(A) ASR computes $\\lfloor x/2 \\rfloor$. (B) LSR inserts zeros — it divides only unsigned values. (C) The sign would flip otherwise. (D) $111\\dots1$ shifted right arithmetically stays all 1s."
+    ],
+    "concept": "ASR floors towards $-\\infty$; LSR is for unsigned; ASL exactness test.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is false: LSR is a logical (unsigned) shift."
+      }
+    ],
+    "blocks": [
+      "arithmetic-shift",
+      "trap-shift-round"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-04-q60",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In 8-bit 2's complement, which statements about $1001\\,1100$ and $0110\\,0100$ are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1001\\,1100 = -100$"
+      },
+      {
+        "l": "B",
+        "t": "$0110\\,0100 = +100$"
+      },
+      {
+        "l": "C",
+        "t": "Adding the two patterns gives low 8 bits all zero"
+      },
+      {
+        "l": "D",
+        "t": "Adding them overflows"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$1100\\,1100 = -100$; $01100100 = 100$. Sum mod 256: $0 = 0$, no overflow (opposite signs never overflow in addition)."
+    ],
+    "concept": "Opposite-sign addition never overflows; $x + (-x) = 0$.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false: operands of opposite signs cannot overflow."
+      }
+    ],
+    "blocks": [
+      "twos-complement",
+      "decode-twos",
+      "overflow-preview"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-dl-01-05-q01",
     "type": "NAT",
     "marks": 1,
@@ -10699,6 +12380,1914 @@
     "blocks": [
       "gray-successor",
       "ex-succ-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is 38 in BCD (8421)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0011\\,1000$"
+      },
+      {
+        "l": "B",
+        "t": "$0010\\,0110$"
+      },
+      {
+        "l": "C",
+        "t": "$0011\\,1001$"
+      },
+      {
+        "l": "D",
+        "t": "$0010\\,0111$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Each decimal digit gets its own 4 bits: $3 = 0011$, $8 = 1000$.",
+      "So $38 = 0011\\,1000$ in BCD (binary 38 would be just $100110$, six bits)."
+    ],
+    "concept": "BCD packs each decimal digit into 4 bits.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 26 in BCD; the digits were swapped."
+      },
+      {
+        "answer": "C",
+        "why": "That is 39 in BCD."
+      },
+      {
+        "answer": "D",
+        "why": "That mixes up the binary of 38 with BCD digits."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "pack",
+      "ex-bcd-easy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The 8-bit pattern $1001\\,0010$ is a valid BCD number. What decimal number is it?",
+    "answer": 92,
+    "solution": [
+      "Read each nibble separately: $1001 = 9$, $0010 = 2$.",
+      "The number is $92$."
+    ],
+    "concept": "BCD decoding is per nibble.",
+    "common_wrong": [
+      {
+        "answer": 10010,
+        "why": "The pattern was read as one binary number ($10010_2 = 18$ is also wrong; as binary the pattern is 146)."
+      },
+      {
+        "answer": 146,
+        "why": "The whole byte was read as binary instead of two BCD digits."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "trap-bcd-binary",
+      "ex-bcd-dec"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is 47 in excess-3?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0111\\,1010$"
+      },
+      {
+        "l": "B",
+        "t": "$0100\\,0111$"
+      },
+      {
+        "l": "C",
+        "t": "$1000\\,1010$"
+      },
+      {
+        "l": "D",
+        "t": "$0111\\,1011$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Add 3 to each digit: $4 + 3 = 7 = 0111$, $7 + 3 = 10 = 1010$.",
+      "XS-3 of 47 is $0111\\,1010$."
+    ],
+    "concept": "Excess-3 stores digit + 3 per nibble.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 47 in BCD, not excess-3."
+      },
+      {
+        "answer": "C",
+        "why": "The 3 was added to the whole number, not per digit."
+      },
+      {
+        "answer": "D",
+        "why": "Only one digit got the bias."
+      }
+    ],
+    "blocks": [
+      "excess-3",
+      "ex-bcd-easy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q13",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The 8-bit pattern $1010\\,0101$ is an excess-3 number. What decimal number is it?",
+    "answer": 72,
+    "solution": [
+      "Read each nibble as binary and subtract 3: $1010 = 10 \\to 7$, $0101 = 5 \\to 2$.",
+      "The number is $72$."
+    ],
+    "concept": "XS-3 decoding subtracts 3 per nibble.",
+    "common_wrong": [
+      {
+        "answer": 165,
+        "why": "The pattern was read as one binary number."
+      },
+      {
+        "answer": 102,
+        "why": "3 was subtracted from the whole byte, not per digit."
+      }
+    ],
+    "blocks": [
+      "excess-3",
+      "ex-bcd-dec"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q14",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of these 8-bit patterns is NOT a valid BCD number?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0101\\,1001$"
+      },
+      {
+        "l": "B",
+        "t": "$1010\\,0011$"
+      },
+      {
+        "l": "C",
+        "t": "$0111\\,0000$"
+      },
+      {
+        "l": "D",
+        "t": "$1001\\,1001$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Check each nibble: only $0000$–$1001$ (0–9) are valid.",
+      "$1010 = 10$ is not a digit, so B is invalid; A = 59, C = 70, D = 99 are valid."
+    ],
+    "concept": "BCD nibbles above 1001 are invalid.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$0101\\,1001$ is valid BCD (59); look for a nibble above $1001$."
+      },
+      {
+        "answer": "C",
+        "why": "$0111\\,0000$ is valid BCD (70)."
+      },
+      {
+        "answer": "D",
+        "why": "$1001\\,1001$ is valid BCD (99)."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "pack",
+      "ex-bcd-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q15",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many of the 256 possible 8-bit patterns are invalid as a two-digit BCD number?",
+    "answer": 156,
+    "solution": [
+      "Each nibble has 10 valid values, so $10 \\times 10 = 100$ valid patterns.",
+      "Invalid: $256 - 100 = 156$."
+    ],
+    "concept": "Count valid nibble pairs, subtract from 256.",
+    "common_wrong": [
+      {
+        "answer": 36,
+        "why": "Only the patterns with an invalid high nibble were counted ($6 \\times 16 = 96$ is not 36 either; the correct count of invalid is 256 − 100)."
+      },
+      {
+        "answer": 160,
+        "why": "Used 6 invalid nibbles times 16, ignoring the low nibble's invalid cases and double counting."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "pack",
+      "ex-bcd-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q16",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An 8-digit decimal number is stored once in BCD and once in pure binary. How many bits does each need?",
+    "options": [
+      {
+        "l": "A",
+        "t": "32 in BCD, 27 in binary"
+      },
+      {
+        "l": "B",
+        "t": "27 in BCD, 32 in binary"
+      },
+      {
+        "l": "C",
+        "t": "32 in both"
+      },
+      {
+        "l": "D",
+        "t": "40 in BCD, 27 in binary"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "BCD: $8 \\times 4 = 32$ bits.",
+      "Binary: $2^n \\ge 10^8$, and $2^{26} < 10^8 < 2^{27}$, so 27 bits."
+    ],
+    "concept": "BCD costs 4 bits per digit; binary needs ceil(8·log2 10) = 27.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The two were swapped."
+      },
+      {
+        "answer": "C",
+        "why": "Binary of a 8-digit number needs only 27 bits, not 32."
+      },
+      {
+        "answer": "D",
+        "why": "BCD needs exactly 4 bits per digit, not 5."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "ex-bcd-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q17",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these decimal codes are self-complementing (code(9 − d) = NOT code(d))?",
+    "options": [
+      {
+        "l": "A",
+        "t": "8421 (BCD)"
+      },
+      {
+        "l": "B",
+        "t": "Excess-3"
+      },
+      {
+        "l": "C",
+        "t": "2421 (standard table)"
+      },
+      {
+        "l": "D",
+        "t": "Gray"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "XS-3: $(9 - d) + 3 = 15 - (d + 3)$, the 4-bit complement. ✓",
+      "2421 with the standard table: e.g. $3 = 0011$, $6 = 1100$. ✓",
+      "8421: $0 = 0000$ would need $9 = 1111$, but BCD 9 is $1001$. ✗",
+      "Gray is reflected, not self-complementing. ✗"
+    ],
+    "concept": "Self-complementing codes let you invert bits for the 9's complement.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "8421 is not self-complementing (weights sum to 15, not 9)."
+      },
+      {
+        "answer": "D",
+        "why": "Gray is reflected/unit-distance — a different property."
+      }
+    ],
+    "blocks": [
+      "self-complementing",
+      "trap-reflective",
+      "ex-sc-xs3",
+      "ex-sc-2421"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q18",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the standard 2421 code, the digit 8 is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1110$"
+      },
+      {
+        "l": "B",
+        "t": "$1000$"
+      },
+      {
+        "l": "C",
+        "t": "$0111$"
+      },
+      {
+        "l": "D",
+        "t": "$1101$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$2\\cdot1 + 4\\cdot1 + 2\\cdot1 + 1\\cdot0 = 8$, and the standard self-complementing table picks $1110$ (its complement $0001$ = 1 = 9 − 8)."
+    ],
+    "concept": "2421 weights are 2, 4, 2, 1; the table is chosen self-complementing.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$1000$ is worth 2 in 2421, not 8."
+      },
+      {
+        "answer": "C",
+        "why": "$0111$ is worth 7."
+      },
+      {
+        "answer": "D",
+        "why": "$1101$ is worth 9? No: 2+4+0+1 = 7... the standard table gives 9 = $1111$."
+      }
+    ],
+    "blocks": [
+      "weighted",
+      "ex-bcd-2421"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q19",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What decimal digit does the 2421 codeword $1101$ stand for?",
+    "answer": 7,
+    "solution": [
+      "Weighted sum: $2\\cdot1 + 4\\cdot1 + 2\\cdot0 + 1\\cdot1 = 7$."
+    ],
+    "concept": "A weighted code is read as a dot product with its weights.",
+    "common_wrong": [
+      {
+        "answer": 13,
+        "why": "The codeword was read as plain binary."
+      },
+      {
+        "answer": 6,
+        "why": "One weight was misread."
+      }
+    ],
+    "blocks": [
+      "weighted",
+      "ex-sc-2421"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q20",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the 84−2−1 code (weights $8, 4, -2, -1$), the digit 6 is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1010$"
+      },
+      {
+        "l": "B",
+        "t": "$0110$"
+      },
+      {
+        "l": "C",
+        "t": "$1100$"
+      },
+      {
+        "l": "D",
+        "t": "$0101$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$8 - 2 = 6$, so $1010$; check: $8\\cdot1 + 4\\cdot0 - 2\\cdot1 - 1\\cdot0 = 6$. Its complement $0101$ is 3 = 9 − 6."
+    ],
+    "concept": "Negative weights are allowed; solve the weighted sum.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$0110 = 4 - 2 + 0 = 2$."
+      },
+      {
+        "answer": "C",
+        "why": "$1100 = 8 + 4 = 12$, not a digit."
+      },
+      {
+        "answer": "D",
+        "why": "$0101 = 4 - 2 - 1 = 1$... actually 3's pair is 6: $0101 = 3$."
+      }
+    ],
+    "blocks": [
+      "weighted",
+      "ex-sc-negative"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q21",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A weighted 4-bit decimal code is self-complementing. What must its four weights sum to?",
+    "answer": 9,
+    "solution": [
+      "Codeword $c$ of $d$ and complement $\\bar c$ of $9 - d$ contain every bit position exactly once between them, so the sums $d$ and $9 - d$ add to the sum of all weights: weights sum to 9."
+    ],
+    "concept": "Self-complementing weighted code ⇒ weights sum to 9 (necessary, not sufficient).",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "That is the 8421 sum; 8421 is not self-complementing."
+      },
+      {
+        "answer": 10,
+        "why": "There are ten digits but the sum comes from the bit positions, which are four."
+      }
+    ],
+    "blocks": [
+      "weights-sum-nine",
+      "proof-sum-nine",
+      "self-complementing"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q22",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Using excess-3, the 9's complement of 583 is obtained by inverting the bits of its XS-3 code. What is the result?",
+    "options": [
+      {
+        "l": "A",
+        "t": "416"
+      },
+      {
+        "l": "B",
+        "t": "583"
+      },
+      {
+        "l": "C",
+        "t": "417"
+      },
+      {
+        "l": "D",
+        "t": "584"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "XS-3 of 583: $1000\\,1011\\,0110$. Invert: $0111\\,0100\\,1001$.",
+      "Read as XS-3: $7-3=4$, $4-3=1$, $9-3=6$ → $416 = 999 - 583$."
+    ],
+    "concept": "XS-3 is self-complementing: inversion gives the 9's complement digit-wise.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the number itself; no inversion was done."
+      },
+      {
+        "answer": "C",
+        "why": "Off by one: 999 − 583 = 416, not 417."
+      },
+      {
+        "answer": "D",
+        "why": "That would be 1000 − 416."
+      }
+    ],
+    "blocks": [
+      "excess-3",
+      "self-complementing",
+      "xs3c",
+      "ex-sc-9comp"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q23",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many of the sixteen 4-bit patterns are valid BCD digits?",
+    "answer": 10,
+    "solution": [
+      "Only $0000$ to $1001$ (0 to 9); $1010$ to $1111$ are invalid: 10 patterns."
+    ],
+    "concept": "BCD uses 10 of the 16 nibbles.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "All 16 patterns are not valid BCD; six are invalid."
+      },
+      {
+        "answer": 6,
+        "why": "That is the count of invalid patterns, not valid."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "pack"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q24",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about BCD (8421) are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Each decimal digit is stored in its own 4 bits"
+      },
+      {
+        "l": "B",
+        "t": "The patterns $1010$ to $1111$ are invalid in BCD"
+      },
+      {
+        "l": "C",
+        "t": "$0101\\,1001$ read as a binary number equals 59"
+      },
+      {
+        "l": "D",
+        "t": "Packed BCD stores two digits per byte"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A ✓ (4 bits per digit). B ✓. D ✓ (packed = two nibbles per byte).",
+      "C ✗: $01011001_2 = 89$, not 59 — BCD is not binary."
+    ],
+    "concept": "BCD is per-digit; it is not binary.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$0101\\,1001$ as binary is 89; as BCD it is 59."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "trap-bcd-binary",
+      "bcd-binary"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q25",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is the 5-bit Gray code of the decimal number 26?",
+    "answer": "A",
+    "solution": [
+      "$26 = 11010$; Gray $= 11010 \\oplus 01101 = 10111$.",
+      "One line: Gray = binary XOR (binary shifted right by 1)."
+    ],
+    "concept": "Gray = binary XOR (binary shifted right by 1).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 26 in plain binary; the XOR with the shifted copy was skipped."
+      },
+      {
+        "answer": "C",
+        "why": "The shift went the wrong way."
+      },
+      {
+        "answer": "D",
+        "why": "That is 26 shifted right, before the XOR."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "trick-gray-shift",
+      "ladder"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "$10111$"
+      },
+      {
+        "l": "B",
+        "t": "$11010$"
+      },
+      {
+        "l": "C",
+        "t": "$10110$"
+      },
+      {
+        "l": "D",
+        "t": "$01101$"
+      }
+    ]
+  },
+  {
+    "id": "nx-dl-01-08-q26",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The 4-bit Gray code of the decimal number 9 is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1101$"
+      },
+      {
+        "l": "B",
+        "t": "$1001$"
+      },
+      {
+        "l": "C",
+        "t": "$1110$"
+      },
+      {
+        "l": "D",
+        "t": "$1010$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$9 = 1001$; $1001 \\oplus 0100 = 1101$."
+    ],
+    "concept": "Gray = b ⊕ (b >> 1).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is 9 in binary."
+      },
+      {
+        "answer": "C",
+        "why": "That is Gray of 11."
+      },
+      {
+        "answer": "D",
+        "why": "That is Gray of 14."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "trick-gray-shift",
+      "ex-gray-to"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q27",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the decimal value of the number whose 4-bit Gray code is $1110$?",
+    "answer": 11,
+    "solution": [
+      "Running XOR: $b_3 = 1$, $b_2 = 1\\oplus1 = 0$, $b_1 = 0\\oplus1 = 1$, $b_0 = 1\\oplus0 = 1$ → $1011 = 11$."
+    ],
+    "concept": "Gray → binary is a running XOR from the left.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "$1110$ was read as binary."
+      },
+      {
+        "answer": 9,
+        "why": "The wrong bit-pairwise rule $b_i = g_{i+1} \\oplus g_i$ was used."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse",
+      "trap-gray-pairwise",
+      "ex-gray-from"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q28",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The 5-bit Gray code $11001$ is received. What decimal number does it stand for?",
+    "options": [
+      {
+        "l": "A",
+        "t": "17"
+      },
+      {
+        "l": "B",
+        "t": "18"
+      },
+      {
+        "l": "C",
+        "t": "25"
+      },
+      {
+        "l": "D",
+        "t": "27"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Running XOR: $1, 1\\oplus1=0, 0\\oplus0=0, 0\\oplus0=0, 0\\oplus1=1$ → $10001 = 17$."
+    ],
+    "concept": "Gray → binary: each bit is the running XOR of the Gray bits to its left.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The wrong pairwise rule was used."
+      },
+      {
+        "answer": "C",
+        "why": "$11001_2 = 25$: read as binary."
+      },
+      {
+        "answer": "D",
+        "why": "Off-by-one in the running XOR."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse",
+      "ex-gray-5bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q29",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The 5-bit Gray codes of 15 and 16 differ in how many bit positions?",
+    "answer": 1,
+    "solution": [
+      "Gray(15) = $01000$, Gray(16) = $11000$: only the first bit differs → 1. (In binary, $01111$ vs $10000$ differ in all 5.)"
+    ],
+    "concept": "Consecutive Gray codes always differ in exactly one bit.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That is the binary distance between 15 and 16; Gray needs 1."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-unit-distance",
+      "disc",
+      "ex-gray-contrast"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q30",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the 3-bit reflected Gray code (… 101, 100), which code follows $100$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$000$"
+      },
+      {
+        "l": "B",
+        "t": "$001$"
+      },
+      {
+        "l": "C",
+        "t": "$111$"
+      },
+      {
+        "l": "D",
+        "t": "$101$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$100$ is the Gray code of 7; the next count is 0 (the cycle wraps), whose Gray code is $000$ — one bit away."
+    ],
+    "concept": "The Gray cycle wraps: last and first also differ in one bit.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$001$ precedes $011$... not adjacent to $100$."
+      },
+      {
+        "answer": "C",
+        "why": "$100$ and $111$ differ in two bits."
+      },
+      {
+        "answer": "D",
+        "why": "$101$ comes before $100$ in the cycle, not after."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-unit-distance",
+      "reflect",
+      "ex-gray-list"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q31",
+    "type": "NAT",
+    "marks": 2,
+    "text": "For the 3-bit Gray successor function, how many minterms does $g_1$ (the middle bit of the next code) have?",
+    "answer": 4,
+    "solution": [
+      "$g_1 = 1$ for inputs $h = 001, 010, 011, 110$, i.e. $\\Sigma(1, 2, 3, 6)$: four minterms."
+    ],
+    "concept": "Successor minterms are indexed by the Gray input h.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "One row was missed when tabulating."
+      },
+      {
+        "answer": 8,
+        "why": "All inputs were counted instead of only those whose successor has $g_1 = 1$."
+      }
+    ],
+    "blocks": [
+      "gray-successor",
+      "ex-succ-3bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q32",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "For 4-bit Gray code, the first bit $g_3$ of the next code, as a minterm list of the input $h_3h_2h_1h_0$, is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\Sigma(4, 9, 10, 11, 12, 13, 14, 15)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\Sigma(0, 1, 6, 7, 10, 11, 12, 13)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\Sigma(1, 2, 3, 6, 10, 13, 14, 15)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\Sigma(8, 9, 10, 11, 12, 13, 14, 15)$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Tabulate $h = $ Gray$(n)$, $g = $ Gray$(n+1 \\bmod 16)$; $g_3 = 1$ exactly for $h$ in $0100, 1001$–$1111$: indices 4 and 9–15."
+    ],
+    "concept": "Index the minterms by the Gray input, not by the count.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is $g_0$'s list."
+      },
+      {
+        "answer": "C",
+        "why": "That is $g_1$'s list."
+      },
+      {
+        "answer": "D",
+        "why": "$8$ is not in the list; the top half starts at 4 for $g_3$."
+      }
+    ],
+    "blocks": [
+      "gray-successor",
+      "ex-succ-edge",
+      "ex-succ-4bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q33",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The 6-bit Gray codes of 31 and 32 differ in how many bit positions?",
+    "answer": 1,
+    "solution": [
+      "Gray(31) = $010000$, Gray(32) = $110000$: one bit. (Binary $011111$ vs $100000$ differ in 6.)"
+    ],
+    "concept": "The unit-distance property holds at every step, including across powers of two.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "That is the binary distance, the whole point of Gray."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-unit-distance",
+      "ex-gray-wrap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q34",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about reflected Gray code are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Consecutive codes differ in exactly one bit"
+      },
+      {
+        "l": "B",
+        "t": "The code is cyclic (last and first also differ in one bit)"
+      },
+      {
+        "l": "C",
+        "t": "It is unweighted"
+      },
+      {
+        "l": "D",
+        "t": "It is the best code for arithmetic"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A ✓, B ✓ (proved by induction on the reflection), C ✓. D ✗: Gray is not used for arithmetic."
+    ],
+    "concept": "Gray is unit-distance and cyclic, and unweighted.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Gray codes are not used for arithmetic; they are for encoders, K-maps, counters."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-unit-distance",
+      "proof-gray"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q35",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the decimal value of the number whose 5-bit Gray code is $11011$?",
+    "answer": 18,
+    "solution": [
+      "Running XOR: $1, 0, 0, 1, 0$ → $10010 = 18$."
+    ],
+    "concept": "Gray → binary running XOR.",
+    "common_wrong": [
+      {
+        "answer": 27,
+        "why": "$11011_2 = 27$: read as binary."
+      },
+      {
+        "answer": 17,
+        "why": "One XOR step was dropped."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse",
+      "ex-gray-5bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q36",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A student converts Gray $1101$ to binary with the wrong rule $b_i = g_{i+1} \\oplus g_i$ (bit-pairwise). What do they get?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1011$"
+      },
+      {
+        "l": "B",
+        "t": "$1001$"
+      },
+      {
+        "l": "C",
+        "t": "$1101$"
+      },
+      {
+        "l": "D",
+        "t": "$1110$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Wrong rule: $1, 1\\oplus1=0, 1\\oplus0=1, 0\\oplus1=1$ → $1011$. The correct running XOR gives $1001$."
+    ],
+    "concept": "The reverse conversion must use the already-computed binary bit.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$1001$ is the CORRECT answer; the question asks for the wrong rule's result."
+      },
+      {
+        "answer": "C",
+        "why": "That is the input unchanged."
+      },
+      {
+        "answer": "D",
+        "why": "Arbitrary."
+      }
+    ],
+    "blocks": [
+      "gray-inverse",
+      "trap-gray-pairwise"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q37",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What decimal number has the 4-bit Gray code $1111$?",
+    "answer": 10,
+    "solution": [
+      "Running XOR: $1, 0, 1, 0$ → $1010 = 10$."
+    ],
+    "concept": "Gray → binary running XOR.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "$1111_2 = 15$: read as binary."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q38",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a 4-variable K-map whose rows/columns are labelled in Gray code, which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Cells whose labels differ in one bit are physically adjacent"
+      },
+      {
+        "l": "B",
+        "t": "Labels 011 and 100 (3 and 4 in binary order) are adjacent"
+      },
+      {
+        "l": "C",
+        "t": "The map wraps around: the top row is adjacent to the bottom row"
+      },
+      {
+        "l": "D",
+        "t": "Binary counting order would also make every neighbour differ in one bit"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Gray labelling makes adjacent cells differ in one variable (A ✓) and the map cyclic (C ✓). B ✗: 011 and 100 differ in 3 bits. D ✗: binary 3→4 changes 3 bits — that is why K-maps use Gray."
+    ],
+    "concept": "K-map adjacency is exactly the Gray unit-distance property.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$011$ and $100$ differ in three bits, so they are NOT adjacent."
+      },
+      {
+        "answer": "D",
+        "why": "In binary, 3 (011) and 4 (100) differ in 3 bits."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-unit-distance",
+      "further-depth"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q39",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What decimal number has the 7-bit Gray code $1010110$?",
+    "answer": 100,
+    "solution": [
+      "Running XOR of $1010110$: $1, 1, 0, 0, 1, 0, 0$ → $1100100 = 100$."
+    ],
+    "concept": "Gray → binary running XOR at any width.",
+    "common_wrong": [
+      {
+        "answer": 86,
+        "why": "$1010110_2 = 86$: read as binary."
+      },
+      {
+        "answer": 43,
+        "why": "Half the XOR was applied."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q40",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which conversion rules between binary $b$ and Gray $g$ are correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$g = b \\oplus (b \\gg 1)$"
+      },
+      {
+        "l": "B",
+        "t": "$b_i = b_{i+1} \\oplus g_i$ (running XOR from the left)"
+      },
+      {
+        "l": "C",
+        "t": "$b = g \\oplus (g \\gg 1)$"
+      },
+      {
+        "l": "D",
+        "t": "$g_i = b_{i+1} \\oplus b_i$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A ✓ and D ✓ (same thing). B ✓: unrolling gives the running XOR. C ✗: the reverse is not a single shift-XOR."
+    ],
+    "concept": "Forward is one shift-XOR; backward is a running XOR.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$g \\oplus (g \\gg 1)$ is not the inverse; e.g. Gray 1110 would give 1001, but the answer is 1011."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "trick-gray-shift",
+      "gray-inverse",
+      "ladder"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q41",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What even-parity bit is appended to the data $1010101$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "0"
+      },
+      {
+        "l": "B",
+        "t": "1"
+      },
+      {
+        "l": "C",
+        "t": "It depends on the clock"
+      },
+      {
+        "l": "D",
+        "t": "Two bits are needed"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$1010101$ has four 1s — already even — so the even-parity bit is 0."
+    ],
+    "concept": "Even parity makes the total count of 1s even.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Four 1s is already even; the parity bit must keep it even, so 0."
+      }
+    ],
+    "blocks": [
+      "parity",
+      "ex-par-even"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What odd-parity bit is appended to the data $1101001$?",
+    "answer": 1,
+    "solution": [
+      "$1101001$ has four 1s (even); odd parity needs an odd total, so the bit is 1 (five 1s)."
+    ],
+    "concept": "Odd parity makes the total count of 1s odd.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "With parity 0 the total stays even (four 1s), which is not odd parity."
+      }
+    ],
+    "blocks": [
+      "parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q43",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The word $1101\\,0010$ (data plus even parity) is sent and received as $0101\\,0010$. What does the receiver conclude?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An error is detected"
+      },
+      {
+        "l": "B",
+        "t": "No error"
+      },
+      {
+        "l": "C",
+        "t": "The error is corrected automatically"
+      },
+      {
+        "l": "D",
+        "t": "The data is 0010"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Sent word has four 1s (even). Received $01010010$ has three 1s (odd): the recount fails, so an odd number of bits flipped — detected. Parity cannot locate it."
+    ],
+    "concept": "Parity detects odd error counts; it never corrects.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The parity changed from even to odd — that IS the alarm."
+      },
+      {
+        "answer": "C",
+        "why": "A single parity bit cannot correct; it does not know which bit moved."
+      },
+      {
+        "answer": "D",
+        "why": "The data read out is not trusted when parity fails."
+      }
+    ],
+    "blocks": [
+      "parity",
+      "pd",
+      "trap-parity-corrects",
+      "ex-par-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q44",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In even-parity Hamming (7,4), the word $0010011$ is received. What is the syndrome (the position of the single error)?",
+    "answer": 2,
+    "solution": [
+      "Check 1 (1,3,5,7): $0,1,0,1$ — even, passes. Check 2 (2,3,6,7): $0,1,0,1$ — wait: positions 2,3,6,7 = $0,1,0,1$ → two 1s, passes? Recompute: received $0010011$: pos1=0,2=0,3=1,4=0,5=0,6=1,7=1. Check1 (1,3,5,7)=0,1,0,1 even pass; check2 (2,3,6,7)=0,1,1,1 odd fail $s_2=1$; check4 (4,5,6,7)=0,0,1,1 even pass. Syndrome = 2."
+    ],
+    "concept": "The syndrome is the binary number of the failing checks.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Check 2 fails (three 1s), so the syndrome is not 0."
+      },
+      {
+        "answer": 6,
+        "why": "The syndrome bits were read in the wrong order."
+      }
+    ],
+    "blocks": [
+      "hamming-code",
+      "ex-ham-encode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q45",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is the even-parity Hamming (7,4) codeword for the data $0101$ (positions 3, 5, 6, 7)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0100101$"
+      },
+      {
+        "l": "B",
+        "t": "$1101001$"
+      },
+      {
+        "l": "C",
+        "t": "$0011010$"
+      },
+      {
+        "l": "D",
+        "t": "$1010101$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$p_1$ covers 3,5,7 = 0,0,1 (one 1) → $p_1 = 1$? Recompute: positions 3,5,6,7 hold data 0,1,0,1. $p_1$ (1,3,5,7): 0,0,1 → $p_1=1$ gives two 1s... The computed codeword is $0100101$: pos1=0? Verify: p1: 3,5,7 = 0,1,1 → two 1s, p1=0. p2: 3,6,7 = 0,0,1 → one 1, p2=1. p4: 5,6,7 = 1,0,1 → two 1s, p4=0. Word: p1 p2 d3 p4 d5 d6 d7 = 0 1 0 0 1 0 1 = $0100101$."
+    ],
+    "concept": "Each parity bit makes its group even.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The parity bits were placed at the end instead of positions 1, 2, 4."
+      },
+      {
+        "answer": "C",
+        "why": "Data and parity positions were interleaved wrongly."
+      },
+      {
+        "answer": "D",
+        "why": "Parity bits computed with odd parity."
+      }
+    ],
+    "blocks": [
+      "hamming-code",
+      "venn",
+      "ex-ham-encode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q46",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many parity bits does a single-error-correcting Hamming code need for 26 data bits?",
+    "answer": 5,
+    "solution": [
+      "Need $2^p \\ge m + p + 1$: $p = 4$ gives $16 < 31$; $p = 5$ gives $32 \\ge 32$ ✓."
+    ],
+    "concept": "The syndrome must name every position plus 'no error'.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$2^4 = 16 < 26 + 4 + 1 = 31$; four parity bits cannot name 31 situations."
+      },
+      {
+        "answer": 6,
+        "why": "One more than needed."
+      }
+    ],
+    "blocks": [
+      "parity-count",
+      "hamming-code"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A code has minimum distance $d_{\\min} = 3$. It can:",
+    "options": [
+      {
+        "l": "A",
+        "t": "detect up to 2 errors and correct up to 1"
+      },
+      {
+        "l": "B",
+        "t": "detect up to 3 and correct up to 2"
+      },
+      {
+        "l": "C",
+        "t": "detect up to 1 and correct up to 1"
+      },
+      {
+        "l": "D",
+        "t": "detect up to 2 and correct up to 2"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Detect $d_{\\min} - 1 = 2$; correct $\\lfloor (d_{\\min}-1)/2 \\rfloor = 1$."
+    ],
+    "concept": "Detection d−1, correction ⌊(d−1)/2⌋.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Correcting 2 needs $d_{\\min} \\ge 5$."
+      },
+      {
+        "answer": "C",
+        "why": "Detection goes up to 2, not 1."
+      },
+      {
+        "answer": "D",
+        "why": "Correcting 2 with $d_{\\min}=3$ would miscorrect."
+      }
+    ],
+    "blocks": [
+      "min-distance",
+      "hamming-distance",
+      "ex-ham-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q48",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the Hamming distance between the words $1100110$ and $1110110$?",
+    "answer": 1,
+    "solution": [
+      "They differ only in position 3 (0 vs 1): distance 1."
+    ],
+    "concept": "Hamming distance counts differing positions.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Only one position differs."
+      },
+      {
+        "answer": 7,
+        "why": "The whole length was counted."
+      }
+    ],
+    "blocks": [
+      "hamming-distance"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q49",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the Hamming (7,4) code are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Its minimum distance is 3"
+      },
+      {
+        "l": "B",
+        "t": "It corrects any single-bit error"
+      },
+      {
+        "l": "C",
+        "t": "It detects any double-bit error"
+      },
+      {
+        "l": "D",
+        "t": "It uses 4 parity bits"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$d_{\\min} = 3$ ✓ (verified by brute force over all 16 codewords). Corrects 1 ✓, detects 2 ✓. D ✗: it uses 3 parity bits (positions 1, 2, 4)."
+    ],
+    "concept": "Hamming(7,4): 3 parity bits, d_min 3, SEC (detects 2).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The (7,4) code has 7 − 4 = 3 parity bits."
+      }
+    ],
+    "blocks": [
+      "hamming-code",
+      "min-distance",
+      "venn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q50",
+    "type": "NAT",
+    "marks": 1,
+    "text": "One overall even-parity bit is added to each Hamming (7,4) codeword, giving the (8,4) extended code. What is its minimum distance?",
+    "answer": 4,
+    "solution": [
+      "Adding an overall parity bit makes every codeword's weight even; the (7,4) code has odd-weight codewords at distance 3, which now differ in 4 positions: $d_{\\min} = 4$ (SEC-DED)."
+    ],
+    "concept": "Extended Hamming has d_min 4: corrects 1, detects 2.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The extension raises the distance from 3 to 4."
+      },
+      {
+        "answer": 8,
+        "why": "That is the length, not the distance."
+      }
+    ],
+    "blocks": [
+      "min-distance",
+      "further-depth",
+      "ex-ham-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q51",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In even-parity Hamming (7,4), position 7 of the codeword $0110011$ is flipped in transit. What syndrome does the receiver compute?",
+    "answer": 7,
+    "solution": [
+      "Received $0110010$. Only check 1 covers position 7 among the failing ones: (1,3,5,7) = 0,1,0,0 → one 1, fails $s_1=1$; (2,3,6,7) = 1,1,0,0 → even, passes; (4,5,6,7) = 0,0,0,0 → passes. Syndrome = 1? Recompute: received 0110010: pos1=0,pos2=1,pos3=1,pos4=0,pos5=0,pos6=1,pos7=0. Check1 (1,3,5,7) = 0,1,0,0 → odd → s1=1. Check2 (2,3,6,7) = 1,1,1,0 → three 1s → odd → s2=1. Check4 (4,5,6,7) = 0,0,1,0 → one 1 → odd → s4=1. Syndrome = 4+2+1 = 7."
+    ],
+    "concept": "Position 7 sits in all three circles, so all three checks fail: syndrome 7.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "All three checks fail (position 7 is in every group), so the syndrome is 7, not 1."
+      },
+      {
+        "answer": 0,
+        "why": "Three checks fail; the syndrome is not 0."
+      }
+    ],
+    "blocks": [
+      "hamming-code",
+      "venn",
+      "ex-ham-encode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q52",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In ASCII, what is the value of the character 'G' minus the character 'A'?",
+    "answer": 6,
+    "solution": [
+      "'A' = 65, 'G' = 71: 71 − 65 = 6 (letters are consecutive)."
+    ],
+    "concept": "ASCII letters are consecutive from 65.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "G is the 7th letter but 71 − 65 = 6."
+      }
+    ],
+    "blocks": [
+      "ascii"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q53",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A single parity bit (even or odd) can:",
+    "options": [
+      {
+        "l": "A",
+        "t": "detect any odd number of bit errors and correct none"
+      },
+      {
+        "l": "B",
+        "t": "detect and correct any single error"
+      },
+      {
+        "l": "C",
+        "t": "detect any even number of errors"
+      },
+      {
+        "l": "D",
+        "t": "detect any number of errors"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Flipping an odd number of bits flips the parity → detected; an even number restores it → missed. No position information, so no correction."
+    ],
+    "concept": "Parity detects odd errors only.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Correction needs d_min ≥ 3 (Hamming)."
+      },
+      {
+        "answer": "C",
+        "why": "Even flips leave the parity unchanged — they are missed."
+      },
+      {
+        "answer": "D",
+        "why": "Even numbers of flips go unnoticed."
+      }
+    ],
+    "blocks": [
+      "parity",
+      "pd",
+      "trap-parity-corrects"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q54",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Three data bits are protected by one even-parity bit (a 4-bit parity code). What is the code's minimum distance?",
+    "answer": 2,
+    "solution": [
+      "Any two codewords differ in one data bit (distance 1) plus the parity bit must differ too → distance 2."
+    ],
+    "concept": "A parity code has d_min = 2: detects 1 error, corrects none.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Two codewords differing in one data bit must also differ in the parity bit, so the distance is at least 2."
+      },
+      {
+        "answer": 4,
+        "why": "That is the length."
+      }
+    ],
+    "blocks": [
+      "min-distance",
+      "parity",
+      "hamming-distance"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q55",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which ASCII facts are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "'0' = 48"
+      },
+      {
+        "l": "B",
+        "t": "'A' = 65"
+      },
+      {
+        "l": "C",
+        "t": "'a' = 97"
+      },
+      {
+        "l": "D",
+        "t": "'z' − 'Z' = 32"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "All four: digits start at 48, capitals at 65, lowercase at 97 (= 65 + 32, one bit)."
+    ],
+    "concept": "ASCII: '0'=48, 'A'=65, 'a'=97; case differs in bit 5.",
+    "common_wrong": [],
+    "blocks": [
+      "ascii",
+      "ex-ascii"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q56",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What decimal digit is stored as the excess-3 codeword $1100$?",
+    "answer": 9,
+    "solution": [
+      "$1100 = 12$; XS-3 stores $d + 3$, so $d = 12 - 3 = 9$."
+    ],
+    "concept": "XS-3 decoding subtracts 3.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "That is the raw binary value; XS-3 stores digit + 3."
+      }
+    ],
+    "blocks": [
+      "excess-3"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q57",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The BCD pattern $0101\\,1001$ is mistakenly read as a pure binary number. What value is obtained?",
+    "options": [
+      {
+        "l": "A",
+        "t": "89"
+      },
+      {
+        "l": "B",
+        "t": "59"
+      },
+      {
+        "l": "C",
+        "t": "91"
+      },
+      {
+        "l": "D",
+        "t": "57"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$01011001_2 = 64 + 16 + 8 + 1 = 89$; as BCD the same pattern is 59."
+    ],
+    "concept": "BCD is not binary — the classic trap.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "59 is the correct BCD reading; the question asks for the binary misreading."
+      },
+      {
+        "answer": "C",
+        "why": "Recount the weights: 64+16+8+1 = 89."
+      },
+      {
+        "answer": "D",
+        "why": "Bit weights were misread."
+      }
+    ],
+    "blocks": [
+      "bcd",
+      "trap-bcd-binary",
+      "bcd-binary"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q58",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What decimal digit does the 2421 codeword $1111$ stand for?",
+    "answer": 9,
+    "solution": [
+      "$2 + 4 + 2 + 1 = 9$."
+    ],
+    "concept": "Weighted sum with weights 2, 4, 2, 1.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "Read as binary."
+      },
+      {
+        "answer": 8,
+        "why": "The last weight was dropped."
+      }
+    ],
+    "blocks": [
+      "weighted",
+      "ex-sc-2421"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q59",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these are weighted codes?",
+    "options": [
+      {
+        "l": "A",
+        "t": "8421"
+      },
+      {
+        "l": "B",
+        "t": "Excess-3"
+      },
+      {
+        "l": "C",
+        "t": "2421"
+      },
+      {
+        "l": "D",
+        "t": "Gray"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "8421 and 2421 have fixed weights. XS-3 (bias per digit) and Gray are unweighted."
+    ],
+    "concept": "Weighted = each position has a fixed weight.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "XS-3 adds a constant per digit, not a per-position weight — unweighted."
+      },
+      {
+        "answer": "D",
+        "why": "Gray has no weights."
+      }
+    ],
+    "blocks": [
+      "weighted",
+      "bcd",
+      "gray"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-08-q60",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What decimal number has the 4-bit Gray code $1000$?",
+    "answer": 15,
+    "solution": [
+      "Running XOR: $1, 1, 1, 1$ → $1111 = 15$. (Gray(15) = $15 \\oplus 7 = 1000$.)"
+    ],
+    "concept": "Gray of $2^n - 1$ is $1000\\ldots0$.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "$1000_2 = 8$: read as binary."
+      },
+      {
+        "answer": 7,
+        "why": "Off by one in the running XOR."
+      }
+    ],
+    "blocks": [
+      "gray",
+      "gray-inverse",
+      "ex-gray-wrap"
     ],
     "source": "nexora"
   },

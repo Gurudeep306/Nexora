@@ -1,0 +1,573 @@
+{
+ "version": 1,
+ "title": "Packing a decimal number into BCD nibbles",
+ "width": 560,
+ "height": 360,
+ "intro": "The decimal number 59 will be packed into two 4-bit BCD boxes, one per digit. Below, all sixteen 4-bit patterns will be revealed and marked valid or invalid.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "Packing 59 into BCD, one digit per 4-bit box",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "d0",
+   "type": "box",
+   "x": 180,
+   "y": 52,
+   "w": 60,
+   "h": 40,
+   "size": 24,
+   "hidden": true,
+   "label": "5"
+  },
+  {
+   "id": "da0",
+   "type": "arrow",
+   "from": "d0",
+   "to": "n0",
+   "tone": "subject",
+   "hidden": true
+  },
+  {
+   "id": "d1",
+   "type": "box",
+   "x": 356,
+   "y": 52,
+   "w": 60,
+   "h": 40,
+   "size": 24,
+   "hidden": true,
+   "label": "9"
+  },
+  {
+   "id": "da1",
+   "type": "arrow",
+   "from": "d1",
+   "to": "n1",
+   "tone": "subject",
+   "hidden": true
+  },
+  {
+   "id": "n0",
+   "type": "bits",
+   "x": 150,
+   "y": 140,
+   "bits": "????",
+   "cell": 44,
+   "below": [
+    "8",
+    "4",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "id": "n1",
+   "type": "bits",
+   "x": 326,
+   "y": 140,
+   "bits": "????",
+   "cell": 44,
+   "below": [
+    "8",
+    "4",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "id": "dec",
+   "type": "text",
+   "x": 138,
+   "y": 78,
+   "text": "decimal",
+   "anchor": "end",
+   "size": 15,
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "bcdl",
+   "type": "text",
+   "x": 138,
+   "y": 168,
+   "text": "BCD",
+   "anchor": "end",
+   "size": 15,
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 280,
+   "y": 226,
+   "text": "",
+   "anchor": "middle",
+   "size": 16,
+   "mono": true
+  },
+  {
+   "id": "vt",
+   "type": "text",
+   "x": 255,
+   "y": 244,
+   "text": "All 16 four-bit patterns: which are valid BCD digits?",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "muted"
+  },
+  {
+   "id": "v0",
+   "type": "box",
+   "x": 14,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0000"
+  },
+  {
+   "id": "v1",
+   "type": "box",
+   "x": 74,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0001"
+  },
+  {
+   "id": "v2",
+   "type": "box",
+   "x": 134,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0010"
+  },
+  {
+   "id": "v3",
+   "type": "box",
+   "x": 194,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0011"
+  },
+  {
+   "id": "v4",
+   "type": "box",
+   "x": 254,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0100"
+  },
+  {
+   "id": "v5",
+   "type": "box",
+   "x": 314,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0101"
+  },
+  {
+   "id": "v6",
+   "type": "box",
+   "x": 374,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0110"
+  },
+  {
+   "id": "v7",
+   "type": "box",
+   "x": 434,
+   "y": 258,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "0111"
+  },
+  {
+   "id": "v8",
+   "type": "box",
+   "x": 14,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "1000"
+  },
+  {
+   "id": "v9",
+   "type": "box",
+   "x": 74,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "ink",
+   "fill": "none",
+   "hidden": true,
+   "label": "1001"
+  },
+  {
+   "id": "v10",
+   "type": "box",
+   "x": 134,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1010"
+  },
+  {
+   "id": "v11",
+   "type": "box",
+   "x": 194,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1011"
+  },
+  {
+   "id": "v12",
+   "type": "box",
+   "x": 254,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1100"
+  },
+  {
+   "id": "v13",
+   "type": "box",
+   "x": 314,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1101"
+  },
+  {
+   "id": "v14",
+   "type": "box",
+   "x": 374,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1110"
+  },
+  {
+   "id": "v15",
+   "type": "box",
+   "x": 434,
+   "y": 298,
+   "w": 52,
+   "h": 32,
+   "mono": true,
+   "size": 22,
+   "tone": "muted",
+   "fill": "danger",
+   "hidden": true,
+   "label": "1111"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The decimal number 59 has two digits: 5 and 9.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "dec",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Digit 5 goes into its own 4-bit box as 0101 (5 = 4 + 1), with weights 8 4 2 1 shown above each bit.",
+   "patches": [
+    {
+     "id": "da0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "bits": "0101",
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "bcdl",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Digit 9 goes into the next box as 1001 (9 = 8 + 1). The packed BCD word is 0101 1001 — read as binary it would be 89, not 59.",
+   "patches": [
+    {
+     "id": "da1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "bits": "1001",
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "BCD 0101 1001 ≠ binary 59 = 111011"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only the patterns 0000 to 1001 (values 0 to 9) are valid BCD digits. The six patterns 1010 to 1111 (10 to 15) are invalid: a real BCD number never contains them.",
+   "patches": [
+    {
+     "id": "v0",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v5",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v6",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v7",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v8",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v9",
+     "set": {
+      "hidden": false,
+      "fill": "none",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "v10",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v11",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v12",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v13",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v14",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v15",
+     "set": {
+      "hidden": false,
+      "fill": "danger",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1010 … 1111 (10–15): invalid in BCD"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -150,4 +150,81 @@ nl.must_contain(qt("nx-dl-01-04-q01"), "3996 - 4096 = -100", "= 99", where="q01"
 nl.must_contain(qt("nx-dl-01-04-q05"), "183 - 256 = -73", "65463 = 65536 - 73", "$-32585$", where="q05")
 nl.must_contain(qt("nx-dl-01-04-q06"), "65504 - 65536 = -32", "= 8188", where="q06")
 
+
+# Quality pass: new examples and practice q11-q60, every key re-derived.
+import re as _re
+def _tex(t):
+    m = _re.search(r"\$([^$]*)\$", t)
+    s = m.group(1) if m else t
+    return _re.sub(r"_\{[^}]*\}", "", s)
+bits_of = lambda t: _re.sub(r"[^01]", "", _tex(t))
+hex_of = lambda t: _re.sub(r"[^0-9A-Fa-f]", "", _tex(t)).upper()
+assert nl.to_twos(100, 8) == "01100100"
+assert nl.to_twos(-100, 8) == "10011100" and nl.from_twos(nl.to_twos(-100, 8)) == -100 and nl.copy_first_one(nl.to_twos(100, 8)) == nl.to_twos(-100, 8)
+assert all(nl.from_twos("1" * n) == -1 for n in (4, 8, 16))
+assert nl.min_width_twos(-200, -130) == 9 and nl.from_twos(nl.to_twos(-200, 9)) == -200
+assert nl.from_twos("000011111101") == 253
+assert nl.from_twos(nl.to_base(0xFE37, 2, 16)) == -0x1C9 == -457
+assert (nl.from_sm("11010"), nl.from_ones("11010"), nl.from_twos("11010")) == (-10, -5, -6)
+assert nl.sign_extend("1010", 8) == "11111010" and nl.from_twos(nl.sign_extend("1010", 8)) == -6
+assert nl.diminished_complement("2083", 10) == "7916" and nl.radix_complement("2083", 10) == "7917"
+assert (8000 + int(nl.radix_complement("0456", 10))) % 10 ** 4 == 7544
+assert (nl.value("6420", 8) + int(nl.radix_complement("0175", 8), 8)) % 8 ** 4 == nl.value("6420", 8) - nl.value("0175", 8)
+assert 371 - 7520 == -7149 and int(nl.radix_complement(nl.to_base(371 + int(nl.radix_complement("7520", 10)), 10, 4), 10)) == 7149
+assert nl.from_twos(nl.asr("01011000", 1)) == 44
+assert nl.from_twos(nl.asr("11000000", 2)) == -16 and int(nl.lsr("11000000", 2), 2) == 48
+_s1, _o1 = nl.asl(nl.to_twos(-9, 8), 3); assert not _o1 and nl.from_twos(_s1) == -72
+_s2, _o2 = nl.asl(nl.to_twos(40, 8), 3); assert _o2 and nl.from_twos(_s2) != 320
+assert nl.negate_twos("10000000") == "10000000"
+assert nl.from_excess(nl.to_base(-100 + 128, 2, 8), 128) == -100 and nl.from_excess("11001110", 128) == 78
+nl.assert_nat(P["nx-dl-01-04-q11"], nl.from_twos("11100101"))
+nl.assert_nat(P["nx-dl-01-04-q12"], nl.from_twos(nl.to_base(0xFFF3, 2, 16)))
+nl.assert_nat(P["nx-dl-01-04-q13"], 2 ** 7 - 1)
+nl.assert_nat(P["nx-dl-01-04-q14"], nl.min_width_twos(-40, 40))
+nl.assert_nat(P["nx-dl-01-04-q15"], int(nl.sign_extend("1011", 8), 2))
+nl.assert_nat(P["nx-dl-01-04-q16"], nl.from_twos(nl.asr(nl.to_twos(-13, 8), 2)))
+nl.assert_nat(P["nx-dl-01-04-q17"], int(nl.lsr("11110000", 4), 2))
+_s, _o = nl.asl(nl.to_twos(-5, 8), 3); assert not _o; nl.assert_nat(P["nx-dl-01-04-q18"], nl.from_twos(_s))
+nl.assert_nat(P["nx-dl-01-04-q19"], int(nl.radix_complement("0647", 10)))
+nl.assert_nat(P["nx-dl-01-04-q20"], (nl.value("7520", 8) + int(nl.radix_complement("0371", 8), 8)) % 8 ** 4)
+nl.assert_nat(P["nx-dl-01-04-q21"], int(nl.radix_complement(nl.to_base(0xABC, 16, 4), 16), 16))
+nl.assert_nat(P["nx-dl-01-04-q22"], nl.from_excess("10110110", 64))
+nl.assert_nat(P["nx-dl-01-04-q23"], (-37 + 128) % 256)
+nl.assert_nat(P["nx-dl-01-04-q24"], nl.from_sm("110101"))
+nl.assert_nat(P["nx-dl-01-04-q25"], nl.from_ones("101010"))
+nl.assert_nat(P["nx-dl-01-04-q26"], 2 ** 9 - 1)
+nl.assert_nat(P["nx-dl-01-04-q27"], nl.from_twos(nl.copy_first_one("00101100")))
+nl.assert_nat(P["nx-dl-01-04-q28"], nl.min_width_twos(129, 129))
+nl.assert_nat(P["nx-dl-01-04-q29"], nl.from_twos(nl.asr(nl.to_twos(-100, 8), 3)))
+nl.assert_nat(P["nx-dl-01-04-q30"], nl.twos_range(10)[0])
+nl.assert_nat(P["nx-dl-01-04-q31"], (5281 + int(nl.radix_complement("0794", 10))) % 10 ** 4)
+nl.assert_nat(P["nx-dl-01-04-q32"], int(nl.diminished_complement("A3F", 16), 16))
+nl.assert_nat(P["nx-dl-01-04-q33"], (0xB000 + int(nl.radix_complement(nl.to_base(0x1234, 16), 16), 16)) % 16 ** 4)
+nl.assert_nat(P["nx-dl-01-04-q34"], nl.from_twos("1111111111111111"))
+nl.assert_nat(P["nx-dl-01-04-q35"], nl.min_width_twos(-100, 99))
+nl.assert_nat(P["nx-dl-01-04-q36"], int(nl.diminished_complement("1234", 8), 8))
+nl.assert_nat(P["nx-dl-01-04-q37"], int(nl.radix_complement("0000", 10)))
+nl.assert_nat(P["nx-dl-01-04-q38"], ((int("0101", 2) + int("1101", 2)) % 16 + (int("0101", 2) + int("1101", 2)) // 16) % 16)
+nl.assert_nat(P["nx-dl-01-04-q39"], nl.from_excess("10000010", 127))
+nl.assert_nat(P["nx-dl-01-04-q40"], nl.from_twos(nl.asr("10000000", 1)))
+_q = P["nx-dl-01-04-q41"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if int(hex_of(t), 16) == int(nl.to_twos(-45, 8), 2)][0])
+_q = P["nx-dl-01-04-q42"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if int(hex_of(t), 16) == int(nl.to_twos(-300, 12), 2)][0])
+_q = P["nx-dl-01-04-q43"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if int(hex_of(t), 16) == int(nl.to_twos(-400, 16), 2)][0])
+_q = P["nx-dl-01-04-q44"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == nl.asl("01111111", 1)[0] and "overflow" in t][0])
+_q = P["nx-dl-01-04-q45"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == nl.sign_extend("1101", 12)][0])
+_q = P["nx-dl-01-04-q46"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == nl.to_base((int("0110",2)+int("1010",2))%16 + (int("0110",2)+int("1010",2))//16, 2, 4)][0])
+_q = P["nx-dl-01-04-q47"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == nl.negate_twos("10000000") and "same pattern" in t][0])
+_q = P["nx-dl-01-04-q48"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if "-128" in t][0])
+_q = P["nx-dl-01-04-q49"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == nl.to_twos(-15, 5)][0])
+_q = P["nx-dl-01-04-q50"]; nl.assert_mcq(_q, [k for k, t in nl.option_values(_q).items() if bits_of(t) == "10000000"][0])
+_q = P["nx-dl-01-04-q51"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if ("00000000" in t) or (bits_of(t) == "10000000" and "sign-magnitude" in t) or (bits_of(t) == "11111111" and "1's" in t)])
+_q = P["nx-dl-01-04-q52"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("It has", "Its range is $-2", "Negation"))])
+_q = P["nx-dl-01-04-q53"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("Sign extension", "Negating twice"))])
+_q = P["nx-dl-01-04-q54"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("Negating", "$(-128)", "A 1-bit"))])
+_q = P["nx-dl-01-04-q55"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("Value =", "The code equals", "With $n$ bits"))])
+_q = P["nx-dl-01-04-q56"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if nl.from_twos(bits_of(t)) % nl.from_twos("11111101") == 0])
+_q = P["nx-dl-01-04-q57"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if nl.from_twos(bits_of(t)) == -1])
+_q = P["nx-dl-01-04-q58"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("Copy the trailing", "At the first", "For every digit"))])
+_q = P["nx-dl-01-04-q59"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("An arithmetic right shift rounds", "A left shift", "An arithmetic right shift of $-1$"))])
+_q = P["nx-dl-01-04-q60"]; nl.assert_msq(_q, [k for k, t in nl.option_values(_q).items() if t.startswith(("$1001\\,1100 = -100$", "$0110\\,0100 = +100$", "Adding the two patterns"))])
 print("l04_signed: every value in the lesson, its PYQ keys and its practice answers check out")
