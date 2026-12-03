@@ -1,0 +1,1772 @@
+{
+ "version": 1,
+ "title": "PYQ 1994 walkthrough: first fit places all four requests, best fit fails the 50 KB one",
+ "width": 640,
+ "height": 734,
+ "narrow": {
+  "width": 340,
+  "height": 734,
+  "below": 560
+ },
+ "intro": "GATE 1994's heap: used blocks 50, 300, 600 KB and free holes of 150 and 350 KB; requests 300, 25, 125, 50 KB arrive in order. Top strip = first fit, bottom strip = best fit. Answer: first fit places all four, best fit denies the 50 KB request.",
+ "elements": [
+  {
+   "id": "row0",
+   "type": "gantt",
+   "x": 14,
+   "y": 92,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "size": 12,
+   "label": "first fit (top): first fitting hole",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row1",
+   "type": "gantt",
+   "x": 14,
+   "y": 148,
+   "w": 612,
+   "h": 30,
+   "t0": 200,
+   "t1": 500,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row2",
+   "type": "gantt",
+   "x": 14,
+   "y": 204,
+   "w": 612,
+   "h": 30,
+   "t0": 500,
+   "t1": 850,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "row3",
+   "type": "gantt",
+   "x": 14,
+   "y": 260,
+   "w": 612,
+   "h": 30,
+   "t0": 850,
+   "t1": 1450,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "brow0",
+   "type": "gantt",
+   "x": 14,
+   "y": 372,
+   "w": 612,
+   "h": 30,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "size": 12,
+   "label": "best fit (bottom): smallest fitting hole",
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "brow1",
+   "type": "gantt",
+   "x": 14,
+   "y": 428,
+   "w": 612,
+   "h": 30,
+   "t0": 200,
+   "t1": 500,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "brow2",
+   "type": "gantt",
+   "x": 14,
+   "y": 484,
+   "w": 612,
+   "h": 30,
+   "t0": 500,
+   "t1": 850,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "brow3",
+   "type": "gantt",
+   "x": 14,
+   "y": 540,
+   "w": 612,
+   "h": 30,
+   "t0": 850,
+   "t1": 1450,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "w": 312
+   }
+  },
+  {
+   "id": "req",
+   "type": "text",
+   "x": 16,
+   "y": 664,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 16,
+   "y": 692,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  },
+  {
+   "id": "note2",
+   "type": "text",
+   "x": 16,
+   "y": 718,
+   "text": "",
+   "size": 13,
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both strips start from the same heap. TOP runs first fit, BOTTOM runs best fit, request by request — watch where the two strategies start to differ.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 850,
+        "label": "350",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 850,
+        "label": "350",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "top: first fit | bottom: best fit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R1 of 300 KB. First fit (top) scans in address order and takes the first hole >= 300 KB: the 350 KB hole at 500. Best fit (bottom) takes the SMALLEST fitting hole: the 350 KB hole at 500.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 850,
+        "label": "350",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 850,
+        "label": "350",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R1: 300 KB — scanning both strategies",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "first fit places R1 at 500, leftover 50 KB. best fit places R1 at 500, leftover 50 KB.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R1: first -> at 500, best -> at 500"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R2 of 25 KB. First fit (top) scans in address order and takes the first hole >= 25 KB: the 150 KB hole at 50. Best fit (bottom) takes the SMALLEST fitting hole: the 50 KB hole at 800.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R2: 25 KB — scanning both strategies",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "first fit places R2 at 50, leftover 125 KB. best fit places R2 at 800, leftover 25 KB.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "125",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R2: first -> at 50, best -> at 800"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R3 of 125 KB. First fit (top) scans in address order and takes the first hole >= 125 KB: the 125 KB hole at 75. Best fit (bottom) takes the SMALLEST fitting hole: the 150 KB hole at 50.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "125",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 200,
+        "label": "150",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R3: 125 KB — scanning both strategies",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "first fit places R3 at 75, leftover 0 KB. best fit places R3 at 50, leftover 25 KB.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R3: first -> at 75, best -> at 50"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Request R4 of 50 KB. First fit (top) scans in address order and takes the first hole >= 50 KB: the 50 KB hole at 800. Best fit (bottom) takes the SMALLEST fitting hole: no hole fits!",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "50",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "req",
+     "set": {
+      "text": "R4: 50 KB — scanning both strategies",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "first fit places R4 at 800, leftover 0 KB. best fit CANNOT place R4 (50 KB) — only slivers remain.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "R4",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "R4: first -> at 800, best -> FAILS",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Verdict, exactly GATE 1994's answer: first fit places ALL FOUR requests (300 at 500, 25 at 50, 125 at 75, 50 at 800); best fit places three and DENIES the 50 KB request, because it shattered the holes into 25 KB slivers. First fit succeeds where best fit fails.",
+   "patches": [
+    {
+     "id": "row0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 75,
+        "to": 200,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "U1",
+        "tone": "subject",
+        "fill": "subject"
+       },
+       {
+        "from": 50,
+        "to": 175,
+        "label": "R3",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 175,
+        "to": 200,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow1",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 500,
+        "label": "U2",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 850,
+        "label": "R4",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow2",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 800,
+        "label": "R1",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 800,
+        "to": 825,
+        "label": "R2",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 825,
+        "to": 850,
+        "label": "25",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ]
+     }
+    },
+    {
+     "id": "row3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brow3",
+     "set": {
+      "bars": [
+       {
+        "from": 850,
+        "to": 1450,
+        "label": "U3",
+        "tone": "subject",
+        "fill": "subject"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Verdict, exactly GATE 1994's answer: first fit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note2",
+     "set": {
+      "text": "places ALL FOUR requests (300 at 500, 25 at 50,"
+     }
+    }
+   ]
+  }
+ ]
+}
