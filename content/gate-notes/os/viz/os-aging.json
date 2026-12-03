@@ -1,0 +1,621 @@
+{
+ "version": 1,
+ "title": "Starvation, and how aging ends it",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A low-priority job L (priority 5) arrives at 0. High-priority jobs (priority 1, 2 units each) arrive at 0, 2, 4, … so a better job is always ready. Top: plain priority. Bottom: aging, where a waiting job's priority number drops by 1 every 2 units it waits.",
+ "elements": [
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "label": "no aging",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 134,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "label": "aging: −1 per 2 units waited",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 230,
+   "cellW": 70,
+   "cellH": 28,
+   "rows": [
+    [
+     "t",
+     "0",
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    [
+     "L",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 46
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "L's priority number under aging",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: H0 (priority 1) beats L (priority 5). In both runs L waits. Under aging, L's priority number will drop by 1 for every 2 units it spends waiting.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+       ],
+       [
+        "L",
+        "5",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: a new priority-1 job takes the CPU in both runs. L has waited 2 units, so under aging its number is 5 − 2/2 = 4; without aging it is still 5.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+       ],
+       [
+        "L",
+        "5",
+        "4",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: a new priority-1 job takes the CPU in both runs. L has waited 4 units, so under aging its number is 5 − 4/2 = 3; without aging it is still 5.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+       ],
+       [
+        "L",
+        "5",
+        "4",
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: a new priority-1 job takes the CPU in both runs. L has waited 6 units, so under aging its number is 5 − 6/2 = 2; without aging it is still 5.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+       ],
+       [
+        "L",
+        "5",
+        "4",
+        "3",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: L's number has fallen to 1, as good as the newcomer's 1, and L arrived earlier, so L wins the tie and runs from 8 to 10. Without aging, L is still waiting, and as long as high-priority jobs keep coming it waits for ever: starvation.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H4"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "L",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8"
+       ],
+       [
+        "L",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "By 20, plain priority has run ten high-priority jobs and L not at all. With aging L waited only 8 units. Aging bounds the wait: a job's number reaches the best value after (5 − 1) × 2 = 8 units at most, so it cannot be passed over for ever.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "H8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "H9"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "L",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H4"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H5"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "H7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "H8"
+       }
+      ],
+      "cursor": 20
+     }
+    }
+   ]
+  }
+ ]
+}

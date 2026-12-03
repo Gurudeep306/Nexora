@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "title": "The same jobs, with and without preemption",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "The running example again. Top: non-preemptive priority (a process keeps the CPU until its burst ends). Bottom: preemptive priority (a strictly better arrival takes the CPU at once).",
+ "elements": [
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "label": "non-preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gp",
+   "type": "gantt",
+   "x": 20,
+   "y": 134,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "label": "preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 100,
+   "y": 220,
+   "w": 440,
+   "h": 190,
+   "bars": [
+    {
+     "label": "non-preemptive",
+     "value": 0
+    },
+    {
+     "label": "preemptive",
+     "value": 0
+    }
+   ],
+   "max": 6,
+   "unit": "",
+   "label": "average waiting time",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Non-preemptive: P1 starts alone at 0 and keeps the CPU to 5 although P4 (priority 1) arrives at 3. Then P4, P2, P5 and P3 run in priority order.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "P4",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "P5"
+       },
+       {
+        "from": 13,
+        "to": 17,
+        "label": "P3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average waiting time without preemption: (0 + 6 + 11 + 2 + 4) / 5 = 4.6.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "non-preemptive",
+        "value": 4.6,
+        "tone": "warning"
+       },
+       {
+        "label": "preemptive",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Preemptive: P2 (2) takes over from P1 (3) at 1, P4 (1) takes over from P2 at 3. P5 (2) arrives at 6 just as P2 ends; P1 must wait for P5 too.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "P1"
+       },
+       {
+        "from": 13,
+        "to": 17,
+        "label": "P3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average waiting time with preemption: 4.2. Preemption helped the important jobs (P4 and P5 wait 0) and hurt P1 (it waits 8 instead of 0). Which mode is better depends on the jobs; the question always says which one to use.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "non-preemptive",
+        "value": 4.6,
+        "tone": "warning"
+       },
+       {
+        "label": "preemptive",
+        "value": 4.2,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+{
+ "version": 1,
+ "title": "Multilevel feedback queue: a long job sinks",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 412,
+  "below": 560
+ },
+ "intro": "Three queues: Q0 (quantum 2), Q1 (quantum 4), Q2 (FCFS). Every new job enters Q0. A job that uses up its whole quantum moves one queue down. A (burst 9) arrives at 0, B (3) at 1, C (2) at 4, D (1) at 7.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 30,
+   "w": 104,
+   "h": 44,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "w": 96
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 170,
+   "y": 40,
+   "cell": 48,
+   "items": [],
+   "cap": 5,
+   "label": "Q0: quantum 2",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 110,
+    "cell": 44
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 170,
+   "y": 110,
+   "cell": 48,
+   "items": [],
+   "cap": 5,
+   "label": "Q1: quantum 4",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 174,
+    "cell": 44
+   }
+  },
+  {
+   "id": "q2",
+   "type": "queue",
+   "x": 170,
+   "y": 180,
+   "cell": 48,
+   "items": [],
+   "cap": 5,
+   "label": "Q2: FCFS",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 238,
+    "cell": 44
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 270,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "narrow": {
+    "x": 12,
+    "y": 322,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: A is the only job, in Q0. It gets one quantum of 2. B arrives at 1 and waits in Q0.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: A used its whole quantum, so it is demoted to Q1. Q0 is served first, so B runs.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: B",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: B also used its full quantum and sinks to Q1 (1 unit left). C has just arrived in Q0 and runs; it needs only 2, so it finishes at 6 without being demoted.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: C",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "A",
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: Q0 is empty, so Q1 is served: A, at its front, starts a quantum of 4.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "A"
+       }
+      ],
+      "cursor": 7
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: D arrives in Q0. A higher queue has work, so A (Q1) is preempted after 1 unit and waits at the front of Q1, keeping the 1 unit it has used. D runs and finishes at 8.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: D",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "A",
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "D"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: back to Q1. A uses the other 3 units of its quantum of 4 and, having used all 4, is demoted to Q2.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "D"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "A"
+       }
+      ],
+      "cursor": 11
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: B runs its last unit in Q1 and finishes at 12.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: B",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "D"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "B"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: only A is left, in Q2 (FCFS). It runs its last 3 units and finishes at 15.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: A",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "A"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "D"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "B"
+       },
+       {
+        "from": 12,
+        "to": 15,
+        "label": "A"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Short jobs finished fast (C at 6, D at 8, both with zero wait) and the long job sank to the bottom. MLFQ behaved like shortest-job-first without being told any burst length: it learnt them from how long each job ran.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  }
+ ]
+}
