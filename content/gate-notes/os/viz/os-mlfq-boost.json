@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Priority boost: no job is left at the bottom for ever",
- "width": 640,
+ "width": 500,
  "height": 320,
  "narrow": {
   "width": 340,
@@ -15,13 +15,13 @@
    "type": "gantt",
    "x": 20,
    "y": 40,
-   "w": 600,
+   "w": 460,
    "h": 36,
    "t0": 0,
    "t1": 34,
    "bars": [],
    "label": "no boost",
-   "size": 11,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316
@@ -32,7 +32,7 @@
    "type": "gantt",
    "x": 20,
    "y": 150,
-   "w": 600,
+   "w": 460,
    "h": 36,
    "t0": 0,
    "t1": 34,
@@ -44,7 +44,7 @@
     20,
     30
    ],
-   "size": 11,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316
@@ -53,14 +53,14 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 250.0,
    "y": 250,
    "anchor": "middle",
    "text": "",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 13
    }
   }
  ],

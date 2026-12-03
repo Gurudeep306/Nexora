@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Preemptive priority with I/O: a return from I/O can preempt",
- "width": 640,
+ "width": 500,
  "height": 330,
  "narrow": {
   "width": 340,
@@ -18,10 +18,10 @@
    "text": "CPU",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -29,12 +29,12 @@
    "type": "gantt",
    "x": 90,
    "y": 50,
-   "w": 530,
+   "w": 390,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "cursor": 0,
    "narrow": {
     "x": 54,
@@ -49,10 +49,10 @@
    "text": "A I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -60,12 +60,12 @@
    "type": "gantt",
    "x": 90,
    "y": 116,
-   "w": 530,
+   "w": 390,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -81,10 +81,10 @@
    "text": "B I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -92,12 +92,12 @@
    "type": "gantt",
    "x": 90,
    "y": 172,
-   "w": 530,
+   "w": 390,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -113,10 +113,10 @@
    "text": "C I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -124,12 +124,12 @@
    "type": "gantt",
    "x": 90,
    "y": 228,
-   "w": 530,
+   "w": 390,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -140,14 +140,14 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 250.0,
    "y": 300,
    "anchor": "middle",
    "text": "priorities: C = 1 (best), A = 2, B = 3",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 13
    }
   }
  ],
@@ -537,7 +537,7 @@
        {
         "from": 11,
         "to": 13,
-        "label": "idle"
+        "label": ""
        }
       ],
       "cursor": 13
@@ -621,7 +621,7 @@
        {
         "from": 11,
         "to": 13,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 13,

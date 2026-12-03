@@ -3,6 +3,7 @@ in the lesson, its practice questions and its PYQ keys, re-derived with schedlib
 mlfqlib; and the lesson's scenes must be current (_viz_ch2_l04.py)."""
 import json
 import pathlib
+import re
 import sys
 from fractions import Fraction as F
 
@@ -202,9 +203,36 @@ assert viz.INV_NO == [(0, 1, "L"), (1, 11, "M"), (11, 13, "L"), (13, 15, "H")]
 assert viz.INV_YES == [(0, 3, "L"), (3, 5, "H"), (5, 15, "M")]
 assert 13 - 1 == 12 and 3 - 1 == 2 and (13 - 1) - (3 - 1) == 10  # the gap is M's burst
 
+# ── New worked examples ──────────────────────────────────────────────────────
+r = S([("A", 0, 6, 2), ("B", 2, 3, 1)])
+assert G(r) == [(0, 6, "A"), (6, 9, "B")] and W(r) == {"A": 0, "B": 4} and r.avg_waiting == 2  # ex-np-late
+r = S([("P1", 0, 4, 2), ("P2", 1, 3, 2), ("P3", 2, 2, 2)])
+assert G(r) == [(0, 4, "P1"), (4, 7, "P2"), (7, 9, "P3")] and r.avg_waiting == F(8, 3)  # ex-np-tie
+r = S([("A", 0, 5, 3), ("B", 1, 2, 2), ("C", 2, 4, 1)], preemptive=True)
+assert G(r) == [(0, 1, "A"), (1, 2, "B"), (2, 6, "C"), (6, 7, "B"), (7, 11, "A")]
+assert W(r) == {"A": 6, "B": 4, "C": 0} and r.avg_waiting == F(10, 3)  # ex-pp-tail
+r = S([("A", 0, [3, 2, 2], 2), ("B", 1, [2, 3, 3], 1)], preemptive=True)
+assert C(r) == {"A": 11, "B": 9} and W(r) == {"A": 4, "B": 0}  # ex-prio-io2
+assert (60 - 9) * 5 == 255 and 60 * 5 == 300  # ex-aging-stream
+s = prio_rr([("A", 0, 4, 1), ("B", 0, 3, 1), ("C", 1, 3, 2)], 1)
+assert s.completion == {"A": 7, "B": 6, "C": 10} and s.avg_waiting == 4  # ex-prio-rr-q1
+s = prio_rr([("H1", 0, 2, 1), ("H2", 2, 2, 1), ("L", 1, 3, 2)], 4)
+assert s.segments == [(0, 2, "H1"), (2, 4, "H2"), (4, 7, "L")] and s.waiting["L"] == 3  # ex-rr-levels
+# ex-inversion2 arithmetic: L needs 4, has run 2 by t=2; M burst 8.
+assert 2 + 8 + 2 == 12 and 12 - 2 == 10 and 2 + 2 == 4 and 4 - 2 == 2 and 10 - 2 == 8
+s = mlq([("S", 0, 4, 0), ("B", 1, 6, 1), ("C", 2, 5, 2)], [2, 4, None])
+assert s.completion == {"S": 4, "B": 10, "C": 15} and s.avg_waiting == F(11, 3)  # ex-mlq-three
+r = S([("S0", 0, 2), ("L", 0, 8), ("S1", 1, 2), ("S2", 3, 2)], "hrrn")
+assert G(r) == [(0, 2, "S0"), (2, 4, "S1"), (4, 12, "L"), (12, 14, "S2")]
+assert W(r) == {"S0": 0, "S1": 1, "L": 4, "S2": 9} and r.avg_waiting == F(7, 2)  # ex-hrrn
+m = multi_cpu([("A", 0, 5), ("B", 1, 4), ("C", 2, 6), ("D", 4, 3), ("E", 6, 2)], {"A": 4, "B": 2, "C": 1, "D": 3, "E": 5})
+assert m["lanes"] == {"M1": [(0, 5, "A"), (5, 11, "C")], "M2": [(1, 5, "B"), (5, 8, "D"), (8, 10, "E")]}
+assert m["waiting"] == {"A": 0, "B": 0, "C": 3, "D": 1, "E": 2} and F(sum(m["waiting"].values()), 5) == F(6, 5)  # ex-two-cpu-arr
+assert levels_used(12, [4, 8, None]) == [4, 8, 0]  # ex-mlfq-edge
+
 # ── Practice answers ─────────────────────────────────────────────────────────
 P = {q["id"][-3:]: q for q in json.loads((CONTENT / "02-cpu-scheduling" / "practice.json").read_text()) if q["id"].startswith("nx-os-02-04-")}
-assert len(P) == 12
+assert len(P) == 60
 r = S([("P1", 0, 4, 1), ("P2", 1, 3, 4), ("P3", 2, 2, 2)], high_is_big=True)
 assert G(r)[1][2] == "P2" and P["q01"]["answer"] == "B"
 r = S([("P1", 0, 9, 2), ("P2", 3, 5, 0), ("P3", 4, 3, 3), ("P4", 6, 4, 1)], preemptive=True)
@@ -228,6 +256,101 @@ assert s.avg_waiting == F(11, 2) and P["q11"]["answer"] == [5.5, 5.5]
 f = mlq([("P1", 0, 4, 1), ("P2", 0, 3, 0), ("P3", 1, 5, 0), ("P4", 2, 2, 1)], [None, None])
 assert f.avg_waiting == 5  # the common wrong answer (FCFS inside each level)
 assert P["q12"]["answer"] == ["A", "B", "C"]
+# q13–q60, every key re-derived.
+r = S([("X", 0, 5, 2), ("Y", 1, 4, 5), ("Z", 3, 2, 4)], high_is_big=True)
+assert G(r) == [(0, 5, "X"), (5, 9, "Y"), (9, 11, "Z")] and P["q13"]["answer"] == "C"
+r = S([("A", 0, 7, 3), ("B", 2, 4, 1), ("C", 4, 2, 2)], preemptive=True)
+assert G(r) == [(0, 2, "A"), (2, 6, "B"), (6, 8, "C"), (8, 13, "A")] and r.avg_waiting == F(8, 3)
+assert P["q14"]["answer"] == [2.67, 2.67]
+r = S([("A", 0, 6, 2), ("B", 3, 2, 2)], preemptive=True)
+assert G(r) == [(0, 6, "A"), (6, 8, "B")] and P["q15"]["answer"] == "C"
+r = S([("A", 0, [2, 3, 2], 2), ("B", 1, [3, 2, 1], 1)], preemptive=True)
+assert C(r) == {"A": 10, "B": 7} and P["q16"]["answer"] == [10, 10]
+assert 90 * 20 == 1800 and P["q17"]["answer"] == "A"
+assert (50 - 9) * 4 == 164 and P["q18"]["answer"] == [164, 164]
+assert wait_priority([("P1", 0, 3), ("P2", 0, 5), ("P3", 0, 2)], 3) == G(S([("P1", 0, 3), ("P2", 0, 5), ("P3", 0, 2)], "rr", quantum=3))
+assert P["q19"]["answer"] == "C"
+s = prio_rr([("A", 0, 5, 1), ("B", 0, 4, 1), ("C", 2, 3, 2), ("D", 3, 2, 1)], 3)
+assert s.avg_waiting == 6 and s.completion == {"A": 10, "B": 11, "C": 14, "D": 8} and P["q20"]["answer"] == [6, 6]
+assert P["q21"]["answer"] == ["A", "C"]
+assert F(21) / F(3, 10) == 70 and P["q22"]["answer"] == [70, 70]
+s = mlq([("F", 0, 4, 0), ("G", 1, 3, 0), ("H", 0, 6, 1)], [2, None])
+assert s.completion == {"F": 6, "G": 7, "H": 13} and P["q23"]["answer"] == "C"
+s = mlq([("X", 0, 11), ("Y", 3, 3), ("Z", 6, 2)], [3, 5, None], feedback=True)
+assert s.completion == {"X": 16, "Y": 6, "Z": 8} and P["q24"]["answer"] == [16, 16]
+assert levels_used(20, [6, 12, None]) == [6, 12, 2] and P["q25"]["answer"] == "C"
+assert P["q26"]["answer"] == ["A", "B", "D"]
+assert P["q27"]["answer"] == [8, 8]
+m = multi_cpu([("A", 0, 8), ("B", 0, 5), ("C", 0, 6), ("D", 0, 3), ("E", 0, 4)],
+              [{"A": 1, "C": 2, "E": 3, "D": 4, "B": 5}, {"B": 1, "D": 2, "E": 3, "C": 4, "A": 5}])
+assert m["waiting"] == {"A": 0, "B": 0, "D": 5, "C": 8, "E": 8} and F(sum(m["waiting"].values()), 5) == F(21, 5)
+assert P["q28"]["answer"] == [4.2, 4.2]
+m = multi_cpu([("A", 0, 6), ("B", 1, 3), ("C", 2, 5), ("D", 3, 2)], {"A": 3, "B": 1, "C": 4, "D": 2})
+assert m["waiting"] == {"A": 0, "B": 0, "D": 1, "C": 4} and F(sum(m["waiting"].values()), 4) == F(5, 4)
+assert P["q29"]["answer"] == [1.25, 1.25]
+assert 2 + 8 + 2 == 12 and P["q30"]["answer"] == "C"
+assert P["q31"]["answer"] == ["A", "B", "D"]
+r = S([("P", 0, 8, 2), ("Q", 2, 5, 6), ("R", 4, 3, 4)], preemptive=True, high_is_big=True)
+assert r.avg_waiting == F(11, 3) and P["q32"]["answer"] == [3.67, 3.67]
+r = S([("A", 0, 4, 3), ("B", 5, 2, 1), ("C", 1, 3, 2)])
+assert G(r) == [(0, 4, "A"), (4, 7, "C"), (7, 9, "B")] and P["q33"]["answer"] == "B"
+j = [("A", 0, 7), ("B", 2, 4), ("C", 4, 1), ("D", 5, 4)]
+assert S(j, "srtf").avg_waiting == S(j, "sjf", preemptive=True).avg_waiting == 3 and P["q34"]["answer"] == [3, 3]
+assert P["q35"]["answer"] == "A"
+s = mlq([("I", 0, [1, 2, 1, 2, 1]), ("C", 0, 10)], [2, 4, None], feedback=True)
+assert s.completion == {"I": 9, "C": 13} and P["q36"]["answer"] == [13, 13]
+GAME2 = [("G", 0, [2, 1] * 6 + [2]), ("C", 0, 20)]
+assert share(mlq(GAME2, [3, 6, None], feedback=True, reset_on_io=True), "G") == 12
+assert share(mlq(GAME2, [3, 6, None], feedback=True), "G") == 8 and P["q37"]["answer"] == "C"
+s = prio_rr([("A", 0, 3, 1), ("B", 0, 3, 1), ("L", 0, 4, 2)], 2)
+assert s.completion["L"] == 10 and P["q38"]["answer"] == [10, 10]
+assert P["q39"]["answer"] == ["A", "B", "C", "D"]
+m = multi_cpu([("P1", 0, 11), ("P2", 0, 8), ("P3", 0, 14), ("P4", 0, 6), ("P5", 0, 7)],
+              [{"P3": 1, "P1": 2, "P5": 3, "P2": 4, "P4": 5}, {"P2": 1, "P4": 2, "P5": 3, "P1": 4, "P3": 5}])
+assert m["waiting"] == {"P3": 0, "P2": 0, "P4": 8, "P1": 14, "P5": 14} and F(sum(m["waiting"].values()), 5) == F(36, 5)
+assert P["q40"]["answer"] == [7.2, 7.2]
+r = S([("A", 0, 6, 1), ("B", 1, 4, 3), ("C", 2, 5, 2)], preemptive=True, high_is_big=True)
+assert r.avg_waiting == 4 and P["q41"]["answer"] == "B"
+r = S([("A", 0, 5, 2), ("B", 1, 3, 1), ("C", 2, 4, 3)])
+assert r.avg_turnaround == F(22, 3) and P["q42"]["answer"] == [7.33, 7.33]
+assert P["q43"]["answer"] == "B"
+r = S([("A", 0, 9, 4), ("B", 1, 5, 2), ("C", 3, 7, 1), ("D", 6, 3, 3)], preemptive=True)
+assert G(r) == [(0, 1, "A"), (1, 3, "B"), (3, 10, "C"), (10, 13, "B"), (13, 16, "D"), (16, 24, "A")]
+assert r.avg_waiting == F(29, 4) and P["q44"]["answer"] == [7.25, 7.25]
+assert P["q45"]["answer"] == ["A", "C", "D"]
+assert 64 * 8 == 512 and P["q46"]["answer"] == [512, 512]
+r = S([("A", 0, [2, 4, 2], 2), ("B", 1, [2, 2, 3], 1)], preemptive=True)
+assert C(r) == {"A": 10, "B": 8} and P["q47"]["answer"] == "B"
+s = prio_rr([("A", 0, 6, 1), ("B", 1, 4, 1), ("C", 2, 5, 2), ("D", 4, 3, 2)], 2)
+assert s.avg_waiting == 7 and P["q48"]["answer"] == [7, 7]
+assert P["q49"]["answer"] == "C"
+s = mlq([("X", 0, 10), ("Y", 2, 4), ("Z", 5, 2)], [3, 6, None], feedback=True)
+assert s.completion == {"X": 16, "Y": 15, "Z": 8} and P["q50"]["answer"] == [16, 16]
+assert P["q51"]["answer"] == ["A", "B", "C", "D"]
+r = S([("A", 0, 6, 3), ("B", 2, 3, 1), ("C", 4, 2, 2)], preemptive=True)
+assert {k: int(v) for k, v in r.response.items()} == {"A": 0, "B": 0, "C": 1} and P["q52"]["answer"] == [1, 1]
+X = [("X", 0, 7, 1), ("Y", 2, 5, 4), ("Z", 4, 4, 6)]
+assert S(X, preemptive=True, high_is_big=True).turnaround["Y"] == 9 and S(X, high_is_big=True).turnaround["Y"] == 14
+assert P["q53"]["answer"] == "A"
+assert 2 + 2 == 4 and P["q54"]["answer"] == [2, 2]
+assert levels_used(10, [3, 6, None]) == [3, 6, 1] and P["q55"]["answer"] == "C"
+s = prio_rr([("P1", 0, 5, 2), ("P2", 0, 4, 1), ("P3", 1, 6, 1), ("P4", 2, 3, 2)], 2)
+assert s.avg_waiting == F(15, 2) and P["q56"]["answer"] == [7.5, 7.5]
+assert P["q57"]["answer"] == ["A", "B", "C"]
+assert F(25) / F(1, 5) == 125 and P["q58"]["answer"] == [125, 125]
+assert P["q59"]["answer"] == "C"
+r = S([("A", 0, [2, 4, 3], 3), ("B", 1, [3, 2, 2], 1), ("C", 2, [1, 3, 2], 2)], preemptive=True)
+assert C(r) == {"A": 13, "B": 8, "C": 10} and P["q60"]["answer"] == [10, 10]
+
+# Every practice question points at blocks that exist in the lesson, and every one
+# of the lesson's practice ids is embedded in its ## Practice section.
+lesson = (CONTENT / "02-cpu-scheduling" / "04-priority-scheduling.md").read_text()
+for qid, q in P.items():
+    for blk in q["blocks"]:
+        assert f"#{blk} " in lesson or f"#{blk}}}" in lesson, (qid, blk)
+embedded = set(re.findall(r':::practice\{id="(nx-os-02-04-q\d+)"', lesson))
+assert embedded == {q["id"] for q in P.values()}, (embedded ^ {q["id"] for q in P.values()})
+assert lesson.count("::::example{") >= 30 and len(lesson.split()) >= 6000
 
 # ── Scenes are current, in the 8–25 step / ≤400 char bar ────────────────────
 for name, fn in viz.SCENES.items():

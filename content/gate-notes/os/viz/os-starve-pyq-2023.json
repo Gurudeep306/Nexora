@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "GATE 2023 walkthrough: can a process starve?",
- "width": 640,
+ "width": 500,
  "height": 330,
  "narrow": {
   "width": 340,
@@ -15,7 +15,7 @@
    "type": "chart",
    "x": 20,
    "y": 50,
-   "w": 600,
+   "w": 460,
    "h": 200,
    "bars": [
     {
@@ -50,14 +50,14 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 250.0,
    "y": 300,
    "anchor": "middle",
    "text": "",
-   "size": 14,
+   "size": 16,
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 13
    }
   }
  ],

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Multilevel queue: fixed priority or time slicing",
- "width": 640,
+ "width": 500,
  "height": 530,
  "narrow": {
   "width": 340,
@@ -15,15 +15,15 @@
    "type": "box",
    "x": 150,
    "y": 30,
-   "w": 470,
+   "w": 330,
    "h": 40,
    "label": "Q0 interactive: I1, I2 (RR, q = 2)",
    "tone": "accent",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 11
+    "size": 13
    }
   },
   {
@@ -31,15 +31,15 @@
    "type": "box",
    "x": 150,
    "y": 84,
-   "w": 470,
+   "w": 330,
    "h": 40,
    "label": "Q1 batch: B1, B2 (FCFS)",
    "tone": "muted",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 11
+    "size": 13
    }
   },
   {
@@ -47,13 +47,13 @@
    "type": "gantt",
    "x": 20,
    "y": 170,
-   "w": 600,
+   "w": 460,
    "h": 34,
    "t0": 0,
    "t1": 15,
    "bars": [],
    "label": "fixed priority: Q0 always first",
-   "size": 11,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316
@@ -64,13 +64,13 @@
    "type": "gantt",
    "x": 20,
    "y": 262,
-   "w": 600,
+   "w": 460,
    "h": 34,
    "t0": 0,
    "t1": 15,
    "bars": [],
    "label": "time slicing: every 4th unit to Q1",
-   "size": 11,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316
@@ -81,7 +81,7 @@
    "type": "chart",
    "x": 110,
    "y": 356,
-   "w": 420,
+   "w": 280,
    "h": 150,
    "bars": [
     {

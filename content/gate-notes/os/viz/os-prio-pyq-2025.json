@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "GATE 2025 walkthrough: two processors, each with its own order",
- "width": 640,
+ "width": 500,
  "height": 470,
  "narrow": {
   "width": 340,
@@ -18,10 +18,10 @@
    "text": "M1: P1 > P3 > P2 > P4",
    "anchor": "start",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 12,
-    "size": 11
+    "size": 13
    }
   },
   {
@@ -32,10 +32,10 @@
    "text": "M2: P2 > P3 > P4 > P1",
    "anchor": "start",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 12,
-    "size": 11
+    "size": 13
    }
   },
   {
@@ -66,7 +66,7 @@
    "text": "M1",
    "anchor": "start",
    "weight": "bold",
-   "size": 14,
+   "size": 16,
    "narrow": {
     "x": 12
    }
@@ -76,7 +76,7 @@
    "type": "gantt",
    "x": 64,
    "y": 168,
-   "w": 556,
+   "w": 416,
    "h": 34,
    "t0": 0,
    "t1": 41,
@@ -95,7 +95,7 @@
    "text": "M2",
    "anchor": "start",
    "weight": "bold",
-   "size": 14,
+   "size": 16,
    "narrow": {
     "x": 12
    }
@@ -105,7 +105,7 @@
    "type": "gantt",
    "x": 64,
    "y": 248,
-   "w": 556,
+   "w": 416,
    "h": 34,
    "t0": 0,
    "t1": 41,
