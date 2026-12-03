@@ -1,0 +1,494 @@
+{
+ "version": 1,
+ "title": "Four strategies against deadlock",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 340,
+  "height": 332,
+  "below": 560
+ },
+ "intro": "Four boxes: prevention, avoidance, detection and the ostrich algorithm. Each step lights one up and says what it costs.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "Four ways an OS can handle deadlock",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "bx0",
+   "type": "box",
+   "x": 20,
+   "y": 64,
+   "w": 140,
+   "h": 96,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 56,
+    "w": 152,
+    "h": 92
+   }
+  },
+  {
+   "id": "nm0",
+   "type": "text",
+   "x": 90.0,
+   "y": 56,
+   "text": "Prevention",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 88.0,
+    "y": 48,
+    "size": 12
+   }
+  },
+  {
+   "id": "bx1",
+   "type": "box",
+   "x": 172,
+   "y": 64,
+   "w": 140,
+   "h": 96,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 182,
+    "y": 56,
+    "w": 152,
+    "h": 92
+   }
+  },
+  {
+   "id": "nm1",
+   "type": "text",
+   "x": 242.0,
+   "y": 56,
+   "text": "Avoidance",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 258.0,
+    "y": 48,
+    "size": 12
+   }
+  },
+  {
+   "id": "bx2",
+   "type": "box",
+   "x": 324,
+   "y": 64,
+   "w": 140,
+   "h": 96,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 158,
+    "w": 152,
+    "h": 92
+   }
+  },
+  {
+   "id": "nm2",
+   "type": "text",
+   "x": 394.0,
+   "y": 56,
+   "text": "Detection",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 88.0,
+    "y": 150,
+    "size": 12
+   }
+  },
+  {
+   "id": "bx3",
+   "type": "box",
+   "x": 476,
+   "y": 64,
+   "w": 140,
+   "h": 96,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 182,
+    "y": 158,
+    "w": 152,
+    "h": 92
+   }
+  },
+  {
+   "id": "nm3",
+   "type": "text",
+   "x": 546.0,
+   "y": 56,
+   "text": "Ostrich",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 258.0,
+    "y": 150,
+    "size": 12
+   }
+  },
+  {
+   "id": "sub0_0",
+   "type": "text",
+   "x": 28,
+   "y": 86,
+   "text": "break one Coffman",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 78
+   }
+  },
+  {
+   "id": "sub0_1",
+   "type": "text",
+   "x": 28,
+   "y": 101,
+   "text": "condition by rule",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 93
+   }
+  },
+  {
+   "id": "sub1_0",
+   "type": "text",
+   "x": 180,
+   "y": 86,
+   "text": "grant only requests that",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 190,
+    "y": 78
+   }
+  },
+  {
+   "id": "sub1_1",
+   "type": "text",
+   "x": 180,
+   "y": 101,
+   "text": "keep the state safe",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 190,
+    "y": 93
+   }
+  },
+  {
+   "id": "sub2_0",
+   "type": "text",
+   "x": 332,
+   "y": 86,
+   "text": "let it happen; run a",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 180
+   }
+  },
+  {
+   "id": "sub2_1",
+   "type": "text",
+   "x": 332,
+   "y": 101,
+   "text": "check; recover",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 195
+   }
+  },
+  {
+   "id": "sub3_0",
+   "type": "text",
+   "x": 484,
+   "y": 86,
+   "text": "ignore it; restart if it",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 190,
+    "y": 180
+   }
+  },
+  {
+   "id": "sub3_1",
+   "type": "text",
+   "x": 484,
+   "y": 101,
+   "text": "ever happens",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 190,
+    "y": 195
+   }
+  },
+  {
+   "id": "status",
+   "type": "text",
+   "x": 20,
+   "y": 190,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 272,
+    "size": 12
+   }
+  },
+  {
+   "id": "foot",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "This lesson: the first two, in depth.",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "y": 296
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "PREVENTION designs the resource rules so that one of the four Coffman conditions can never hold — deadlock becomes impossible by construction.",
+   "patches": [
+    {
+     "id": "bx0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Prevention"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: prevention is restrictive. Processes must follow the rules (all-or-nothing requests, fixed lock orders), so utilisation drops and starvation stays possible.",
+   "patches": [
+    {
+     "id": "bx0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cost: restrictive, starvation possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "AVOIDANCE keeps the conditions possible but checks every request: the OS needs each process's maximum claim in advance and grants only requests that keep the system in a safe state.",
+   "patches": [
+    {
+     "id": "bx1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Avoidance"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: the a-priori maximum information is often unavailable, and refused requests mean waiting even when resources sit free.",
+   "patches": [
+    {
+     "id": "bx1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cost: a-priori maxima needed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DETECTION does nothing in advance. Deadlock is allowed to happen; a periodic algorithm checks the resource-allocation graph and recovery (abort, rollback, preemption) breaks it.",
+   "patches": [
+    {
+     "id": "bx2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Detection"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: every detection run costs CPU, and recovery wastes the work of the aborted processes.",
+   "patches": [
+    {
+     "id": "bx2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cost: check cost + wasted work"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The OSTRICH algorithm ignores deadlock entirely — like sticking your head in the sand. Most systems (Unix, Windows) do this: deadlocks are rare, and a reboot is cheaper than constant checking.",
+   "patches": [
+    {
+     "id": "bx3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "Ostrich"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its cost: if a deadlock ever does happen, the only recovery is a restart, losing the work in progress.",
+   "patches": [
+    {
+     "id": "bx3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "cost: restart on the rare event"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: prevention and avoidance never let the system enter a deadlock; detection lets it happen and then finds it; the ostrich pretends it cannot happen.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "never enter / allow-and-find / pretend"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tests exactly this comparison — which scheme grants based on safety (avoidance, not prevention) and what each one needs (2008, later sections).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "GATE 2008 tests this",
+      "tone": "info"
+     }
+    }
+   ]
+  }
+ ]
+}

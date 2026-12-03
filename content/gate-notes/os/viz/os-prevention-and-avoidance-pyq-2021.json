@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "title": "GATE 2021-2 Q43 walkthrough",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "The OWNRESOURCE pseudocode with the four answer choices; terminating the owner is preemption, which kills deadlock but allows live-lock and starvation.",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "GATE 2021 Set-2 Q43: the OWNRESOURCE scheme",
+   "size": 15,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 52,
+   "w": 600,
+   "lineH": 22,
+   "lines": [
+    "OWNRESOURCE(R):",
+    "  acquire lock L            // global lock",
+    "  if R available:",
+    "    acquire R; release L",
+    "  else if R owned by P:",
+    "    terminate P, release all of P's resources",
+    "    acquire R; restart P; release L"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "tab",
+   "type": "table",
+   "x": 20,
+   "y": 230,
+   "cellW": 300.0,
+   "cellH": 30,
+   "rows": [
+    [
+     "choice",
+     "correct?"
+    ],
+    [
+     "A: deadlocks will not occur",
+     "YES"
+    ],
+    [
+     "B: may lead to live-lock",
+     "YES"
+    ],
+    [
+     "C: may lead to starvation",
+     "YES"
+    ],
+    [
+     "D: violates mutual exclusion",
+     "NO"
+    ]
+   ],
+   "header": true,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "cellW": 158.0,
+    "cellH": 34
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 410,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The scheme: under a global lock, if R is busy, the requester TERMINATES the current owner, takes the released resources, acquires R, and restarts the owner.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 6 is preemption: the owner's resources are taken away, so the no-preemption condition is broken — a circular wait can never persist. Deadlock is impossible: A is correct.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "terminate owner = preemption -> no deadlock (A)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But the restarted owner will request R again and may terminate the other process in turn: the two can keep killing each other forever without either finishing — LIVE-LOCK. B is correct.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "restarted owner can kill back: live-lock (B)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A process can also be terminated again and again by whoever holds what it wants — STARVATION. C is correct.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "repeated termination: starvation (C)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mutual exclusion still holds: the global lock serialises acquisition, and R is owned by exactly one process at a time. D is false.",
+   "patches": [
+    {
+     "id": "tab",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "global lock keeps mutual exclusion (D false)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note the global lock L also serialises the kill-and-take step itself, so two requesters cannot both terminate each other in the same instant — but they can still alternate forever.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "L serialises acquisition"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trace: P1 owns R; P2 calls OWNRESOURCE(R) and terminates P1; P1 restarts and may terminate P2 — an endless kill loop (live-lock), and either process can be the permanent victim (starvation).",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "kill loop = live-lock",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: A, B and C. Key A, B, C.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "answer: A, B, C",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
