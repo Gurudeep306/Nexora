@@ -75,7 +75,7 @@ def util(algo, q=None):
 assert util("fcfs") == F(20, 100) and util("rr", 5) == F(20, 105) and util("sjf") == F(20, 100)  # cse-2003-cs-77: D
 
 # Practice answers.
-P = {q["id"][-3:]: q for q in json.loads((CONTENT / "02-cpu-scheduling" / "practice.json").read_text())}
+P = {q["id"][-3:]: q for q in json.loads((CONTENT / "02-cpu-scheduling" / "practice.json").read_text()) if q["id"].startswith("nx-os-02-01-")}
 e = S([("P1", 0, 7), ("P2", 2, 4), ("P3", 3, 1), ("P4", 9, 3)])
 assert e.avg_turnaround == F(31, 4) and P["q03"]["answer"] == [7.75, 7.75] and e.avg_waiting == 4
 e = S([("P1", 0, 2), ("P2", 6, 3), ("P3", 7, 4)])

@@ -325,5 +325,513 @@
   ],
   "common_wrong": [],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match each item in Group 1 with its description in Group 2.\n\n| Group 1 | Group 2 |\n|---|---|\n| P. Gang scheduling | 1. Tasks kept in a red-black tree ordered by virtual runtime |\n| Q. Processor affinity | 2. All threads of a parallel job run at the same time on different CPUs |\n| R. Completely Fair Scheduler | 3. An idle CPU takes a waiting process from a busy CPU's queue |\n| S. Pull migration | 4. Keep a process on the CPU whose cache holds its data |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3, Q-4, R-1, S-2"
+   },
+   {
+    "l": "B",
+    "t": "P-2, Q-3, R-1, S-4"
+   },
+   {
+    "l": "C",
+    "t": "P-2, Q-4, R-1, S-3"
+   },
+   {
+    "l": "D",
+    "t": "P-1, Q-3, R-2, S-4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Gang scheduling co-schedules the threads of one job on different CPUs: P-2.",
+   "Processor affinity is the preference for the CPU with a warm cache: Q-4.",
+   "CFS orders runnable tasks by vruntime in a red-black tree and runs the leftmost: R-1.",
+   "Pull migration (work stealing) is an idle CPU taking work: S-3. So P-2, Q-4, R-1, S-3, option C."
+  ],
+  "concept": "Know what each multiprocessor policy is for.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Swaps gang scheduling and pull migration: gang scheduling does not move work between queues."
+   },
+   {
+    "answer": "B",
+    "why": "Affinity keeps a process where it is; it is the opposite of migrating it."
+   }
+  ],
+  "blocks": [
+   "gang-scheduling",
+   "affinity",
+   "cfs-rbtree",
+   "push-pull"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about multiprocessor ready queues are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With a single shared ready queue, no CPU is idle while some process is ready."
+   },
+   {
+    "l": "B",
+    "t": "Per-CPU ready queues remove the need for every CPU to take one common lock on each scheduling decision."
+   },
+   {
+    "l": "C",
+    "t": "Per-CPU ready queues keep the load balanced without any migration."
+   },
+   {
+    "l": "D",
+    "t": "A single shared ready queue keeps each process on the same CPU, preserving cache affinity."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: with one shared queue, any free CPU takes any ready process, so no CPU idles while a process is ready: true.",
+   "B: each CPU takes only its own queue's lock in the normal case: true.",
+   "C: false; per-CPU queues can become unbalanced, which is why push and pull migration exist.",
+   "D: false; a shared queue sends a process to whichever CPU is free first, usually not the one with its warm cache."
+  ],
+  "concept": "Shared queue: work-conserving but contended and affinity-blind; per-CPU queues: scalable but need balancing.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "A shared queue does not preserve affinity; per-CPU queues do."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Per-CPU queues need explicit load balancing."
+   }
+  ],
+  "blocks": [
+   "shared-queue",
+   "per-cpu-queues",
+   "queue-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two CPUs share one FCFS ready queue; when both are free at the same moment, CPU 0 chooses first. Processes P1, P2, P3, P4, P5 arrive at 0, 0, 2, 3, 4 with bursts 5, 3, 4, 2, 3 (no preemption). The average waiting time is ______.",
+  "answer": [
+   1.2,
+   1.2
+  ],
+  "solution": [
+   "At 0: CPU 0 takes P1 (0–5), CPU 1 takes P2 (0–3).",
+   "At 3 CPU 1 is free; the queue holds P3 (arrived 2) and P4 (arrived 3): P3 runs 3–7.",
+   "At 5 CPU 0 is free; the queue holds P4 and P5: P4 runs 5–7. At 7 both are free: CPU 0 takes P5, 7–10.",
+   "Waits: P1 0, P2 0, P3 1, P4 2, P5 3. Average 6/5 = 1.2."
+  ],
+  "concept": "Multi-CPU Gantt chart: one row per CPU; the free CPU takes the head of the shared queue.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is FCFS on a single CPU (waits 0, 5, 6, 9, 10); with two CPUs P2 starts at once."
+   }
+  ],
+  "blocks": [
+   "shared-queue",
+   "ex-global-fcfs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Seven independent jobs of lengths 8, 7, 6, 5, 4, 3, 3 are scheduled on 3 identical CPUs by LPT (longest job first, each job to the CPU that becomes free first, lower-numbered CPU on ties). The makespan of the LPT schedule is ______.",
+  "answer": 14,
+  "solution": [
+   "LPT order is already 8, 7, 6, 5, 4, 3, 3. At 0: CPU 0 gets 8, CPU 1 gets 7, CPU 2 gets 6.",
+   "CPU 2 frees at 6: takes 5 (6–11). CPU 1 at 7: takes 4 (7–11). CPU 0 at 8: takes 3 (8–11).",
+   "At 11 all are free: CPU 0 takes the last 3 (11–14). Makespan 14.",
+   "For comparison, the lower bound max(36/3, 8) = 12 is achievable (8 + 4, 7 + 5, 6 + 3 + 3), so LPT is 14/12 ≈ 1.17 times optimal here, within its guarantee 4/3 − 1/9 ≈ 1.22."
+  ],
+  "concept": "LPT is fast and good, but not always optimal.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "12 is the optimum, found by a smarter assignment; LPT itself ends at 14."
+   }
+  ],
+  "blocks": [
+   "list-scheduling",
+   "lpt-bound",
+   "ex-lpt-tight"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Jobs of lengths 9, 4, 6, 3, 5, 7 are to be run on 4 identical CPUs, each job without interruption on one CPU. The lower bound on the makespan given by max(total work / number of CPUs, longest job) is ______.",
+  "answer": 9,
+  "solution": [
+   "Total work 34, so 34/4 = 8.5.",
+   "The longest job is 9.",
+   "The bound is max(8.5, 9) = 9 (and LPT achieves 9, so it is the optimum)."
+  ],
+  "concept": "Makespan ≥ max(Σp/m, max p).",
+  "common_wrong": [
+   {
+    "answer": 8.5,
+    "why": "The longest job alone needs 9 units on one CPU."
+   }
+  ],
+  "blocks": [
+   "makespan-lb",
+   "ex-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each hardware thread on a core computes for 2 cycles and then stalls for 6 cycles on a memory access, repeatedly. Switching between threads is free. With 3 hardware threads, the percentage of cycles in which the core computes is ______.",
+  "answer": 75,
+  "solution": [
+   "One thread uses 2 of every 8 cycles.",
+   "With k threads, U = min(kc/(c + s), 1) = min(3 × 2/8, 1) = 6/8.",
+   "U = 75 %."
+  ],
+  "concept": "Hardware threads fill memory stalls: U = min(kc/(c + s), 1).",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "Four threads would be needed to cover the 6-cycle stall: (2 + 6)/2 = 4."
+   }
+  ],
+  "blocks": [
+   "smt",
+   "smt-util",
+   "ex-smt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Under the Linux CFS scheduler a nice-0 task has weight 1024 and a nice-5 task has weight 335. Two CPU-bound tasks, one at nice 0 and one at nice 5, share one CPU. The percentage of CPU time the nice-0 task receives is ______ (to one decimal place).",
+  "answer": [
+   75.2,
+   75.5
+  ],
+  "solution": [
+   "CFS gives CPU time in proportion to weight.",
+   "1024/(1024 + 335) = 1024/1359 ≈ 0.7535.",
+   "About 75.3 %."
+  ],
+  "concept": "CFS share = w_i / Σw.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "CFS is fair by weight, not equal per task when weights differ."
+   }
+  ],
+  "blocks": [
+   "vruntime",
+   "cfs-proportional",
+   "ex-cfs-nice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In CFS, a task's virtual runtime grows by Δt × 1024 / w while it runs. A task of weight 2048 runs for 6 ms. Its virtual runtime increases by ______ ms.",
+  "answer": 3,
+  "solution": [
+   "Δvruntime = 6 × 1024/2048.",
+   "= 3 ms."
+  ],
+  "concept": "Heavier tasks' virtual clocks run slower.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "The ratio is 1024/w, not w/1024."
+   }
+  ],
+  "blocks": [
+   "vruntime",
+   "ex-cfs-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A system uses fair-share scheduling with equal shares for users X and Y. X runs 2 CPU-bound processes and Y runs 3. What fraction of the CPU does each of Y's processes receive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1/5"
+   },
+   {
+    "l": "B",
+    "t": "1/6"
+   },
+   {
+    "l": "C",
+    "t": "1/4"
+   },
+   {
+    "l": "D",
+    "t": "1/3"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "First the CPU is split between users: X 1/2, Y 1/2.",
+   "Y's half is split among its 3 processes: 1/6 each (about 16.7 %)."
+  ],
+  "concept": "Fair share divides among users first, then among their processes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "1/5 is per-process round robin, ignoring users."
+   },
+   {
+    "answer": "C",
+    "why": "1/4 is what each of X's processes gets."
+   }
+  ],
+  "blocks": [
+   "fair-share",
+   "ex-fair-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a NUMA machine a local memory access takes 80 ns and a remote one 200 ns. After a thread is moved to another node, 30 % of its memory accesses become remote. Its average memory access time is ______ ns.",
+  "answer": 116,
+  "solution": [
+   "Weighted average: 0.7 × 80 + 0.3 × 200.",
+   "= 56 + 60 = 116 ns."
+  ],
+  "concept": "NUMA: average access time weights local and remote latencies.",
+  "common_wrong": [
+   {
+    "answer": 140,
+    "why": "That is the plain mean of 80 and 200, not weighted by 30 %."
+   }
+  ],
+  "blocks": [
+   "numa",
+   "ex-numa"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Process A needs 8 ms of CPU and its data is in CPU 0's cache. A becomes ready at time 0, when CPU 0 has just started process B, which needs 5 ms. CPU 1 is idle, but running A there adds 3 ms to A's running time (cold cache). Which statement is correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Keeping A on CPU 0 is better: A finishes at 13 instead of 16"
+   },
+   {
+    "l": "B",
+    "t": "Moving A to CPU 1 is better: A finishes at 11 instead of 13"
+   },
+   {
+    "l": "C",
+    "t": "Moving A is better: A finishes at 8 instead of 13"
+   },
+   {
+    "l": "D",
+    "t": "Both choices finish A at 13"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Stay: A waits 5 ms for B, then runs 8 ms: finishes at 13.",
+   "Move: A starts at once on CPU 1 and runs 3 + 8 = 11 ms: finishes at 11.",
+   "Moving wins because the wait (5) exceeds the refill cost (3): option B."
+  ],
+  "concept": "Migrate only when the wait exceeds the cold-cache cost.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Affinity is a preference, not a rule: here waiting costs more than refilling."
+   },
+   {
+    "answer": "C",
+    "why": "The 3 ms refill must be added on CPU 1."
+   }
+  ],
+  "blocks": [
+   "affinity",
+   "ex-affinity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two CPUs have per-CPU FCFS queues. At time 0 CPU 0's queue holds A 6, B 4, C 2 (in that order) and CPU 1's holds D 3, E 1. A CPU whose own queue is empty pulls the job at the back of the other queue (migration is free). The time at which the last job finishes is ______.",
+  "answer": 10,
+  "solution": [
+   "CPU 0 runs A 0–6. CPU 1 runs D 0–3, then E 3–4.",
+   "At 4 CPU 1's queue is empty; CPU 0's queue holds B, C. It pulls C (the back): 4–6.",
+   "At 6 both are free: CPU 0 runs B 6–10 from its own queue. CPU 1 has nothing to pull.",
+   "The last job ends at 10 (without pulling it would be 12)."
+  ],
+  "concept": "Pull migration (work stealing) takes the back of a busy queue.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is without migration: A, B, C all on CPU 0."
+   },
+   {
+    "answer": 8,
+    "why": "B is not pulled at 4: CPU 1 pulls the back job, C."
+   }
+  ],
+  "blocks": [
+   "push-pull",
+   "ex-pull"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q13",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about gang scheduling are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It reduces time wasted by threads spinning while waiting for partner threads that are not running."
+   },
+   {
+    "l": "B",
+    "t": "Some CPUs may be idle in a time slot when the gangs in it do not need all the CPUs."
+   },
+   {
+    "l": "C",
+    "t": "It is a real-time scheduling policy that guarantees deadlines of periodic tasks."
+   },
+   {
+    "l": "D",
+    "t": "It runs all threads of a job one after another on the same CPU."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: true; partners run together, so spin-waits end quickly.",
+   "B: true; a gang occupies one time slot, and CPUs it does not need in that slot can sit idle (fragmentation).",
+   "C: false; gang scheduling is about co-scheduling threads, not deadlines (rate monotonic and EDF are real-time policies).",
+   "D: false; a gang's threads run on different CPUs at the same time."
+  ],
+  "concept": "Gang scheduling: co-schedule a job's threads on different CPUs.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Gang scheduling is a thread-scheduling policy, not a real-time one."
+   }
+  ],
+  "blocks": [
+   "gang-scheduling",
+   "trap-gang-same-cpu",
+   "ex-gang-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Graham's bound guarantees that LPT's makespan on m identical CPUs is at most (4/3 − 1/(3m)) times the optimal makespan. For m = 4 this factor is ______.",
+  "answer": [
+   1.25,
+   1.25
+  ],
+  "solution": [
+   "4/3 − 1/12 = 16/12 − 1/12 = 15/12.",
+   "= 1.25."
+  ],
+  "concept": "LPT bound 4/3 − 1/(3m).",
+  "common_wrong": [
+   {
+    "answer": 1.75,
+    "why": "That is the 2 − 1/m bound for list scheduling in any order."
+   }
+  ],
+  "blocks": [
+   "lpt-bound"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-05-q15",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Six jobs of lengths 1, 2, 3, 4, 5, 6, all present at time 0, are run on 2 identical CPUs by SPT list scheduling (shortest first, each job to the CPU that becomes free first, CPU 0 on ties). The average completion time is ______ (to two decimal places).",
+  "answer": [
+   5.66,
+   5.67
+  ],
+  "solution": [
+   "At 0: CPU 0 takes 1 (0–1), CPU 1 takes 2 (0–2).",
+   "CPU 0 at 1: 3 (1–4). CPU 1 at 2: 4 (2–6). CPU 0 at 4: 5 (4–9). CPU 1 at 6: 6 (6–12).",
+   "Completion times 1, 2, 4, 6, 9, 12: sum 34, average 34/6 ≈ 5.67."
+  ],
+  "concept": "SPT minimises average completion time on m CPUs.",
+  "common_wrong": [
+   {
+    "answer": 8.33,
+    "why": "That is LPT's average completion time; LPT targets the makespan instead."
+   }
+  ],
+  "blocks": [
+   "spt-optimal",
+   "ex-spt-mean"
+  ],
+  "source": "nexora"
  }
 ]

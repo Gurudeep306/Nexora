@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "title": "Per-CPU queues: an idle CPU pulls work",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 580,
+  "below": 560
+ },
+ "intro": "Six jobs, all at time 0. Each CPU has its own FCFS queue, but the jobs landed unevenly: CPU 0 holds A, B, C and D (14 units of work), CPU 1 holds E and CPU 2 holds F.",
+ "elements": [
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "cap": 4,
+   "label": "CPU 0 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 30,
+    "cell": 38
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 226,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "E"
+   ],
+   "cap": 4,
+   "label": "CPU 1 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 88,
+    "cell": 38
+   }
+  },
+  {
+   "id": "q2",
+   "type": "queue",
+   "x": 432,
+   "y": 44,
+   "cell": 40,
+   "items": [
+    "F"
+   ],
+   "cap": 4,
+   "label": "CPU 2 queue",
+   "mono": true,
+   "narrow": {
+    "x": 66,
+    "y": 146,
+    "cell": 38
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 160.0,
+   "text": "CPU 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 238.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 84,
+   "y": 140,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 218,
+    "w": 270
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 222.0,
+   "text": "CPU 1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 300.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 84,
+   "y": 202,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 280,
+    "w": 270
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 284.0,
+   "text": "CPU 2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 362.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 84,
+   "y": 264,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "y": 342,
+    "w": 270
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 140,
+   "y": 336,
+   "w": 360,
+   "h": 150,
+   "bars": [
+    {
+     "label": "no balancing",
+     "value": 0
+    },
+    {
+     "label": "pull",
+     "value": 0
+    }
+   ],
+   "max": 14,
+   "label": "time when the last job ends",
+   "narrow": {
+    "x": 10,
+    "y": 414,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Without balancing, each CPU only runs its own queue. CPU 2 is idle from 2 and CPU 1 from 3, while D still waits on CPU 0 until 12. The last job ends at 14.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "B"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "label": "C"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "D"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "no balancing",
+        "value": 14,
+        "tone": "danger"
+       },
+       {
+        "label": "pull",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same start, now with pull migration: a CPU whose own queue is empty looks for the queue with the most waiting work and steals the job at its back.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 0 runs A from its own queue, to 5.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F"
+      ]
+     }
+    },
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "A"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 1 runs E from its own queue, to 3.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": [
+       "F"
+      ]
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 2 runs F from its own queue, to 2.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: CPU 2's queue is empty. CPU 0 has the most waiting work, so CPU 2 pulls D from the back of CPU 0's queue and runs it to 4.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "B",
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "D",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: CPU 1's queue is empty. CPU 0 has the most waiting work, so CPU 1 pulls C from the back of CPU 0's queue and runs it to 6.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "E"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "C",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: CPU 2's queue is empty. CPU 0 has the most waiting work, so CPU 2 pulls B from the back of CPU 0's queue and runs it to 8.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "q2",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "F"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "D",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "B",
+        "tone": "info",
+        "fill": "info"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With pulling, the last job ends at 8 instead of 14. The lower bound is the total work over the CPUs, 19/3 ≈ 6.33, so pulling came close. D, C and B changed CPU: their caches there were cold, which this run ignores.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "no balancing",
+        "value": 14,
+        "tone": "danger"
+       },
+       {
+        "label": "pull",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

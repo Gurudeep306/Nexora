@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "title": "Processor affinity: wait for the warm cache or move?",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "A (10 units) last ran on CPU 0, so CPU 0's cache still holds A's data. It becomes ready at time 0, but B (3 units) is already on CPU 0. CPU 1 is idle, with nothing of A's in its cache.",
+ "elements": [
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 60,
+   "y": 34,
+   "w": 250,
+   "h": 46,
+   "label": "CPU 0 cache: A's data",
+   "tone": "success",
+   "fill": "success",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 330,
+   "y": 34,
+   "w": 250,
+   "h": 46,
+   "label": "CPU 1 cache: empty",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 180,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 140.0,
+   "text": "CPU 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 84,
+   "y": 120,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 206.0,
+   "text": "CPU 1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 84,
+   "y": 186,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 14,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 256,
+   "w": 420,
+   "h": 160,
+   "bars": [
+    {
+     "label": "stay",
+     "value": 0
+    },
+    {
+     "label": "move, refill 4",
+     "value": 0
+    },
+    {
+     "label": "move, refill 2",
+     "value": 0
+    }
+   ],
+   "max": 14,
+   "label": "when A finishes",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Stay (affinity kept): A waits for CPU 0. B runs 0–3, then A runs 3–13 with a warm cache. CPU 1 idles the whole time.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 13,
+        "label": "A",
+        "tone": "success",
+        "fill": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "stay",
+        "value": 13,
+        "tone": "success"
+       },
+       {
+        "label": "move, refill 4",
+        "value": 0
+       },
+       {
+        "label": "move, refill 2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move: CPU 1 pulls A at once. A's data must first be fetched into CPU 1's cache, which slows A by 4 units (orange). A finishes at 14: one unit LATER than waiting 3 units for the warm CPU.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "cold",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 14,
+        "label": "A",
+        "tone": "info",
+        "fill": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "CPU 1 cache: refilling",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "stay",
+        "value": 13,
+        "tone": "success"
+       },
+       {
+        "label": "move, refill 4",
+        "value": 14,
+        "tone": "danger"
+       },
+       {
+        "label": "move, refill 2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the refill cost only 2 units (a smaller working set), moving wins: A finishes at 12. Rule: move a process away from its warm CPU only when it would wait there longer than the refill costs.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "cold",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 12,
+        "label": "A",
+        "tone": "info",
+        "fill": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "stay",
+        "value": 13,
+        "tone": "success"
+       },
+       {
+        "label": "move, refill 4",
+        "value": 14,
+        "tone": "danger"
+       },
+       {
+        "label": "move, refill 2",
+        "value": 12,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
