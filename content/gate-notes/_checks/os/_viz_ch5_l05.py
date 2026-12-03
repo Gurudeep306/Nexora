@@ -1009,13 +1009,13 @@ SCENES = {
     "os-mem-3level-memory": three_level_memory,
     "os-mem-hashed-walk": hashed_walk,
     "os-mem-inverted-walk": inverted_walk,
-    "os-mem-pyq-2024": pyq_2024,
-    "os-mem-pyq-2025": pyq_2025,
+    "os-mem-ml-pyq-2024": pyq_2024,
+    "os-mem-ml-pyq-2025": pyq_2025,
     "os-mem-pyq-2008": pyq_2008,
     "os-mem-pyq-2023": pyq_2023,
-    "os-mem-pyq-2015": pyq_2015,
+    "os-mem-ml-pyq-2015": pyq_2015,
     "os-mem-pyq-2022": pyq_2022,
-    "os-mem-emat": emat_scene,
+    "os-mem-ml-emat": emat_scene,
     "os-mem-pte-layout": pte_layout,
 }
 

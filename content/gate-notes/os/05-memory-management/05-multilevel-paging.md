@@ -312,7 +312,7 @@ Consistent.
 :::
 ::::
 
-:::viz{#viz-pyq-2025 spec="os-mem-pyq-2025" mode="animate" depth="standard"}
+:::viz{#viz-pyq-2025 spec="os-mem-ml-pyq-2025" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-split-gate level="gate" title="Find the outer index width b (GATE 2025)" depth="standard"}
@@ -382,7 +382,7 @@ Memory = $2 \times 4\ \text{KB} = 8\ \text{KB}$.
 :::
 ::::
 
-:::viz{#viz-pyq-2024 spec="os-mem-pyq-2024" mode="animate" depth="standard"}
+:::viz{#viz-pyq-2024 spec="os-mem-ml-pyq-2024" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-tables-medium level="medium" title="Scattered pages, more tables (GATE 2024 style)" depth="standard"}
@@ -836,7 +836,7 @@ Entries = $24\ \text{MB} / 3\ \text{B} = 2^{23}$.
 :::
 ::::
 
-:::viz{#viz-pyq-2015 spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::viz{#viz-pyq-2015 spec="os-mem-ml-pyq-2015" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-pte-phys level="medium" title="Maximum protection bits (GATE 2004 IT)" depth="standard"}
@@ -910,7 +910,7 @@ Without the TLB (h = 0) the difference would be a full 100 ns per access.
 :::
 ::::
 
-:::viz{#viz-emat spec="os-mem-emat" mode="animate" depth="standard"}
+:::viz{#viz-emat spec="os-mem-ml-emat" mode="animate" depth="standard"}
 :::
 
 :::note{#recap-emat title="Recap" depth="quick"}
@@ -985,7 +985,7 @@ Tests the bit budget with a 30-bit physical space: 32 - 18 = 14 bits. Revise ex-
 :::pyq{id="it-2004-it-66" tests="pte-bits,ex-pte-phys,trap-pte-physical" depth="standard"}
 :::
 
-Tests the reverse budget: 24 MB cap -> 3-byte entries -> 2^23 entries -> 36-bit VA. Revise ex-pte-gate and scene os-mem-pyq-2015.
+Tests the reverse budget: 24 MB cap -> 3-byte entries -> 2^23 entries -> 36-bit VA. Revise ex-pte-gate and scene os-mem-ml-pyq-2015.
 :::pyq{id="cse-2015-2-cs-47" tests="pte-bits,ex-pte-gate,viz-pyq-2015" depth="standard"}
 :::
 
@@ -993,7 +993,7 @@ Tests counting tables actually used (1 outer + 3 inner = 16 KB). Revise tables-u
 :::pyq{id="cse-2003-cs-79" tests="tables-used-theorem,ex-tables-gate,viz-2level-tables" depth="standard"}
 :::
 
-Tests min/max inner tables for 2000 pages: X + Y = 1028. Revise ex-tables-medium and scene os-mem-pyq-2024.
+Tests min/max inner tables for 2000 pages: X + Y = 1028. Revise ex-tables-medium and scene os-mem-ml-pyq-2024.
 :::pyq{id="cse-2024-2-cs-54" tests="tables-used-theorem,ex-tables-medium,trap-all-inner-tables,viz-pyq-2024" depth="standard"}
 :::
 
@@ -1001,7 +1001,7 @@ Tests which cost a multilevel walk adds (one memory read per level). Revise the 
 :::pyq{id="cse-2009-cs-34" tests="multilevel-paging,trap-all-inner-tables" depth="standard"}
 :::
 
-Tests the outer index width with 8-byte inner entries: b = 11. Revise ex-split-gate and scene os-mem-pyq-2025.
+Tests the outer index width with 8-byte inner entries: b = 11. Revise ex-split-gate and scene os-mem-ml-pyq-2025.
 :::pyq{id="cse-2025-2-cs-48" tests="two-level-split,trick-entries-per-table,ex-split-gate,viz-pyq-2025" depth="standard"}
 :::
 
