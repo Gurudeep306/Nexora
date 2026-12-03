@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "title": "RAID 0: striping across four disks",
+ "width": 640,
+ "height": 466,
+ "narrow": {
+  "width": 340,
+  "height": 326,
+  "below": 560
+ },
+ "intro": "Eight chunks striped over four disks, round-robin. Watch a 4-chunk read happen in the time of one chunk.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "RAID 0: chunk i goes to disk i mod 4",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl0",
+   "type": "text",
+   "x": 95.0,
+   "y": 82,
+   "text": "disk 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 50.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl1",
+   "type": "text",
+   "x": 245.0,
+   "y": 82,
+   "text": "disk 1",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 130.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl2",
+   "type": "text",
+   "x": 395.0,
+   "y": 82,
+   "text": "disk 2",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 210.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl3",
+   "type": "text",
+   "x": 545.0,
+   "y": 82,
+   "text": "disk 3",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 290.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 96,
+   "rows": 2,
+   "cols": 4,
+   "cell": 150,
+   "values": [
+    [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6",
+     "7"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 440.0,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 300.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Eight chunks (0-7) are striped round-robin over 4 disks: chunk i lands on disk i mod 4. Each disk holds 2 chunks, so the array stores 8 chunks in the space of 4.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "chunks striped round-robin over 4 disks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chunk 0 -> disk 0, chunk 1 -> disk 1, chunk 2 -> disk 2, chunk 3 -> disk 3: the first stripe uses all four disks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "stripe 1: chunks 0-3, one per disk"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chunks 4-7 form the second stripe, again one chunk per disk — every disk holds exactly 2 chunks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "stripe 2: chunks 4-7, one per disk"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reading chunks 0-3: all four disks read IN PARALLEL, one chunk each, so the read takes the time of ONE chunk (10 ms), not four (40 ms). That is where RAID 0's speed comes from.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "read 0-3: parallel, 10 ms not 40 ms"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A read of 5 chunks needs ceil(5/4) = 2 rounds: chunks 0-3 in round 1, chunk 4 in round 2 — 20 ms instead of 50 ms on one disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "5 chunks: 2 rounds = 20 ms vs 50 ms"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The chunk (stripe unit) size matters: big chunks amortise seeks but a small request touches only one disk; small chunks spread every request over all disks but add per-chunk overhead.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "chunk size trades seek cost vs parallelism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: NO redundancy. If any one disk dies, every stripe loses a chunk and the whole array's data is gone (fault tolerance 0).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "no redundancy: 1 dead disk = total loss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: RAID 0 = pure striping. Capacity n×d, read/write speed up to n×, but zero fault tolerance — never for data you cannot lose.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "RAID 0: speed n×, capacity n×d, 0 failures",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

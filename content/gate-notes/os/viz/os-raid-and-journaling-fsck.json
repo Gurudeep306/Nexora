@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "title": "fsck repairs the contradiction",
+ "width": 640,
+ "height": 322,
+ "narrow": {
+  "width": 340,
+  "height": 322,
+  "below": 560
+ },
+ "intro": "The crashed state: inode 0 claims block 5, the data bitmap says it is free. Watch fsck find the clash and repair it.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "fsck after the crash: scan, find, repair",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "li",
+   "type": "text",
+   "x": 56,
+   "y": 88,
+   "text": "inode bitmap (8 inodes)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "ib",
+   "type": "bits",
+   "x": 56,
+   "y": 100,
+   "bits": "10000000",
+   "cell": 33,
+   "below": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "narrow": {
+    "x": 40,
+    "cell": 16.25
+   }
+  },
+  {
+   "id": "ld",
+   "type": "text",
+   "x": 56,
+   "y": 162,
+   "text": "data bitmap (16 blocks)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "db",
+   "type": "bits",
+   "x": 56,
+   "y": 174,
+   "bits": "0000000000000000",
+   "cell": 33,
+   "below": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "narrow": {
+    "x": 40,
+    "cell": 16.25
+   }
+  },
+  {
+   "id": "ino",
+   "type": "text",
+   "x": 56,
+   "y": 228,
+   "text": "inode 0: size 1, blocks [5]",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "dir",
+   "type": "text",
+   "x": 56,
+   "y": 252,
+   "text": "directory: hello -> inode 0",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 292,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "After the crash the structures disagree: the inode bitmap says inode 0 is allocated, the inode says it owns block 5 — but the data bitmap still says block 5 is FREE.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inode 0 owns block 5; bitmap bit 5 = 0: clash"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At boot, fsck scans EVERY structure — bitmaps, inodes, directory entries — because it cannot know which write was lost.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fsck scans every structure at boot"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check 1: every allocated inode must have its bitmap bit set. Inode 0 is allocated and its bit IS set — OK.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inode bitmap vs inodes: OK"
+     }
+    },
+    {
+     "id": "ib",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check 2: every block an inode references must be marked used in the data bitmap. Inode 0 references block 5, but the data bitmap's bit 5 is 0 — INCONSISTENT.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "inode 0 -> block 5, but bitmap[5] = 0: BAD"
+     }
+    },
+    {
+     "id": "db",
+     "set": {
+      "highlight": [
+       5
+      ],
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ino",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When two structures disagree, fsck must pick a source of truth: it trusts the inode table, because the inode is the authoritative record of which blocks a file owns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trust the inode table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Repair: set data bitmap bit 5 to 1, matching the inode. The structures now agree.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "repair: set data bitmap bit 5 = 1"
+     }
+    },
+    {
+     "id": "db",
+     "set": {
+      "bits": "0000010000000000",
+      "highlight": [
+       5
+      ],
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fsck also fixes the mirror-image cases: a block marked used but referenced by no inode gets freed; a directory entry pointing at an unallocated inode gets removed; an allocated-but-empty inode gets freed.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "also frees orphan blocks, dangling entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: fsck makes the disk consistent again by scanning everything and repairing contradictions — correct, but it reads the WHOLE disk, which is why booting after a crash is slow.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fsck repairs, but scans the whole disk",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

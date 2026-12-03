@@ -155,7 +155,7 @@
    },
    {
     "l": "B",
-    "t": "Allowed, as /u1/notes and /u2/notes — names are unique only within one user file directory"
+    "t": "Allowed, as /u1/notes and /u2/notes \u2014 names are unique only within one user file directory"
    },
    {
     "l": "C",
@@ -198,7 +198,7 @@
    3
   ],
   "solution": [
-   "Components after the root: home, u1, notes.txt — three components.",
+   "Components after the root: home, u1, notes.txt \u2014 three components.",
    "Each component is one directory search: home in /, u1 in home, notes.txt in u1. Total 3."
   ],
   "concept": "Path resolution cost = number of components on the path.",
@@ -246,8 +246,8 @@
    "C"
   ],
   "solution": [
-   "Create: the new name could duplicate any existing entry, so every node must be checked — necessarily a full scan.",
-   "Rename: the new name must be checked for uniqueness across the whole list — necessarily a full scan.",
+   "Create: the new name could duplicate any existing entry, so every node must be checked \u2014 necessarily a full scan.",
+   "Rename: the new name must be checked for uniqueness across the whole list \u2014 necessarily a full scan.",
    "Delete and open stop as soon as the target node is found, so a full scan is not necessary for them."
   ],
   "concept": "Create and rename necessarily scan a linear-list directory fully; delete and open need not.",
@@ -347,7 +347,7 @@
   "answer": "B",
   "solution": [
    "A symlink is a small file whose content is the path string 'data'; following it means looking up that name again.",
-   "After rm data the name no longer exists, so resolution fails — a dangling symlink. Hard links never dangle because they point at the inode directly."
+   "After rm data the name no longer exists, so resolution fails \u2014 a dangling symlink. Hard links never dangle because they point at the inode directly."
   ],
   "concept": "Symlinks store names and can dangle; hard links store inodes and cannot.",
   "common_wrong": [
@@ -613,7 +613,7 @@
   "id": "nx-os-07-02-q02",
   "type": "MCQ",
   "marks": 1,
-  "text": "In linked allocation, the k-th data block of a file (k = 0, 1, 2, …) can be read in how many disk accesses?",
+  "text": "In linked allocation, the k-th data block of a file (k = 0, 1, 2, \u2026) can be read in how many disk accesses?",
   "options": [
    {
     "l": "A",
@@ -661,7 +661,7 @@
    1
   ],
   "solution": [
-   "Block 500 of the file is at disk block 40 + 500 = 540 — one computed address.",
+   "Block 500 of the file is at disk block 40 + 500 = 540 \u2014 one computed address.",
    "The FCB is in memory, so reading the start block costs nothing: exactly 1 data access."
   ],
   "concept": "Contiguous allocation gives O(1) direct access: block k is at start + k, one disk access.",
@@ -732,7 +732,7 @@
   "answer": "B",
   "solution": [
    "In a FAT, EOF is a special non-zero marker (all ones); 0 is reserved to mean 'no block assigned'.",
-   "Therefore every block whose FAT entry is 0 is free — the free list is the set of zero entries."
+   "Therefore every block whose FAT entry is 0 is free \u2014 the free list is the set of zero entries."
   ],
   "concept": "FAT convention: entry 0 = free block; EOF is a separate reserved value.",
   "common_wrong": [
@@ -751,14 +751,14 @@
   "id": "nx-os-07-02-q06",
   "type": "NAT",
   "marks": 2,
-  "text": "A FAT-based file system sits on a disk of 8×10^6 bytes with data blocks of 10^3 bytes and FAT entries of 4 bytes each. The maximum file size, in units of 10^3 bytes, is ______ (integer).",
+  "text": "A FAT-based file system sits on a disk of 8\u00d710^6 bytes with data blocks of 10^3 bytes and FAT entries of 4 bytes each. The maximum file size, in units of 10^3 bytes, is ______ (integer).",
   "answer": [
    7968,
    7968
   ],
   "solution": [
-   "Blocks on disk = 8×10^6 / 10^3 = 8000; the FAT needs one entry per block = 8000 × 4 = 32000 bytes.",
-   "Max file = disk − FAT = 8,000,000 − 32,000 = 7,968,000 bytes = 7968 units of 10^3 bytes."
+   "Blocks on disk = 8\u00d710^6 / 10^3 = 8000; the FAT needs one entry per block = 8000 \u00d7 4 = 32000 bytes.",
+   "Max file = disk \u2212 FAT = 8,000,000 \u2212 32,000 = 7,968,000 bytes = 7968 units of 10^3 bytes."
   ],
   "concept": "The FAT itself lives on disk, so the largest file is disk size minus the FAT's own size (GATE 2014 pattern).",
   "common_wrong": [
@@ -798,10 +798,10 @@
   ],
   "answer": "C",
   "solution": [
-   "One index block holds B/A addresses, so n index blocks address n × (B/A) data blocks of B bytes each.",
-   "All three of B, n and A appear in the product n × (B/A) × B — the same answer as GATE 2002."
+   "One index block holds B/A addresses, so n index blocks address n \u00d7 (B/A) data blocks of B bytes each.",
+   "All three of B, n and A appear in the product n \u00d7 (B/A) \u00d7 B \u2014 the same answer as GATE 2002."
   ],
-  "concept": "Indexed max size = (#index blocks) × (B/A) × B: block size, index-block count and address size all matter.",
+  "concept": "Indexed max size = (#index blocks) \u00d7 (B/A) \u00d7 B: block size, index-block count and address size all matter.",
   "common_wrong": [
    {
     "answer": "B",
@@ -826,14 +826,14 @@
    131072
   ],
   "solution": [
-   "Each block holds 512/4 = 128 addresses; two index blocks address 2 × 128 = 256 data blocks.",
-   "Max size = 256 × 512 = 131072 bytes."
+   "Each block holds 512/4 = 128 addresses; two index blocks address 2 \u00d7 128 = 256 data blocks.",
+   "Max size = 256 \u00d7 512 = 131072 bytes."
   ],
-  "concept": "Indexed max = index blocks × addresses-per-block × block size.",
+  "concept": "Indexed max = index blocks \u00d7 addresses-per-block \u00d7 block size.",
   "common_wrong": [
    {
     "answer": 65536,
-    "why": "Using one index block's worth (128 × 512); the file gets two index blocks."
+    "why": "Using one index block's worth (128 \u00d7 512); the file gets two index blocks."
    }
   ],
   "blocks": [
@@ -870,9 +870,9 @@
   "answer": "B",
   "solution": [
    "A 1 KiB block holds 1024/4 = 256 addresses; the inode reaches 8 + 256 = 264 blocks.",
-   "Max size = 264 × 1024 = 270336 bytes = 264 KiB."
+   "Max size = 264 \u00d7 1024 = 270336 bytes = 264 KiB."
   ],
-  "concept": "Inode max = (direct + P) × B with P = B/A when only the single indirect exists.",
+  "concept": "Inode max = (direct + P) \u00d7 B with P = B/A when only the single indirect exists.",
   "common_wrong": [
    {
     "answer": "A",
@@ -898,13 +898,13 @@
   ],
   "solution": [
    "P = 1024/4 = 256; blocks = 10 + 256 + 256^2 = 10 + 256 + 65536 = 65802.",
-   "Bytes = 65802 × 1024 = 67381248."
+   "Bytes = 65802 \u00d7 1024 = 67381248."
   ],
   "concept": "Max blocks = D + P + P^2 (no triple here); multiply by block size.",
   "common_wrong": [
    {
     "answer": 67108864,
-    "why": "Computing 65536 × 1024 (the double-indirect part alone) and forgetting direct + single."
+    "why": "Computing 65536 \u00d7 1024 (the double-indirect part alone) and forgetting direct + single."
    }
   ],
   "blocks": [
@@ -1000,9 +1000,9 @@
   ],
   "solution": [
    "Blocks 20..49 shift one slot up: 30 blocks, each read then written = 60 accesses.",
-   "Then write the new block: +1. Total = 2×(50−20) + 1 = 61."
+   "Then write the new block: +1. Total = 2\u00d7(50\u221220) + 1 = 61."
   ],
-  "concept": "Contiguous insert at position p of an n-block file costs 2(n−p) + 1 accesses.",
+  "concept": "Contiguous insert at position p of an n-block file costs 2(n\u2212p) + 1 accesses.",
   "common_wrong": [
    {
     "answer": 60,
@@ -1027,14 +1027,14 @@
    1600
   ],
   "solution": [
-   "Bit vector: 2000 bits (one per block). Free list: 100 × 16 = 1600 bits.",
-   "The smaller is 1600 bits — the free list wins because F·D = 1600 < B = 2000."
+   "Bit vector: 2000 bits (one per block). Free list: 100 \u00d7 16 = 1600 bits.",
+   "The smaller is 1600 bits \u2014 the free list wins because F\u00b7D = 1600 < B = 2000."
   ],
-  "concept": "Free list beats the bit map iff F·D < B (GATE 1998 condition).",
+  "concept": "Free list beats the bit map iff F\u00b7D < B (GATE 1998 condition).",
   "common_wrong": [
    {
     "answer": 2000,
-    "why": "Always costing the bit vector; the list costs only F·D = 1600 bits here and is smaller."
+    "why": "Always costing the bit vector; the list costs only F\u00b7D = 1600 bits here and is smaller."
    }
   ],
   "blocks": [
@@ -1056,10 +1056,10 @@
    4105
   ],
   "solution": [
-   "Blocks on disk = 8×2^30 / 2^12 = 2^21 = 2097152.",
-   "Numbers per list block = (4096 − 8)/8 = 511; ceil(2097152 / 511) = 4105 (511×4104 = 2097144, leaving 8)."
+   "Blocks on disk = 8\u00d72^30 / 2^12 = 2^21 = 2097152.",
+   "Numbers per list block = (4096 \u2212 8)/8 = 511; ceil(2097152 / 511) = 4105 (511\u00d74104 = 2097144, leaving 8)."
   ],
-  "concept": "Free-list block count = ceil(total blocks / ((block_bytes − ptr)/ptr)); remember the next pointer (GATE 2026 pattern).",
+  "concept": "Free-list block count = ceil(total blocks / ((block_bytes \u2212 ptr)/ptr)); remember the next pointer (GATE 2026 pattern).",
   "common_wrong": [
    {
     "answer": 4104,
@@ -1083,20 +1083,544 @@
    16
   ],
   "solution": [
-   "Usable per block = 512 − 4 = 508; blocks needed = ceil(1000/508) = 2.",
-   "Data space = 2 × 508 = 1016; waste = 1016 − 1000 = 16 bytes."
+   "Usable per block = 512 \u2212 4 = 508; blocks needed = ceil(1000/508) = 2.",
+   "Data space = 2 \u00d7 508 = 1016; waste = 1016 \u2212 1000 = 16 bytes."
   ],
-  "concept": "Linked internal fragmentation = ceil(S/(B−p)) × (B−p) − S (GATE 2025 pattern).",
+  "concept": "Linked internal fragmentation = ceil(S/(B\u2212p)) \u00d7 (B\u2212p) \u2212 S (GATE 2025 pattern).",
   "common_wrong": [
    {
     "answer": 24,
-    "why": "Using 512-byte blocks without subtracting the pointer: ceil(1000/512)=2, 1024−1000=24; the pointer bytes are not fragmentation."
+    "why": "Using 512-byte blocks without subtracting the pointer: ceil(1000/512)=2, 1024\u22121000=24; the pointer bytes are not fragmentation."
    }
   ],
   "blocks": [
    "linked-def",
    "frag-def",
    "ex-linked-2"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A RAID 0 array uses four disks of 1 TB each. What is the usable capacity of the array, and how many simultaneous disk failures can it survive?",
+  "answer": "A",
+  "solution": [
+   "RAID 0 stripes data over all n disks with no redundancy: usable = n x d = 4 x 1 TB = 4 TB.",
+   "Fault tolerance of RAID 0 is 0: any one dead disk breaks every stripe."
+  ],
+  "concept": "RAID 0 capacity = n*d, fault tolerance 0.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is RAID 5's rule (n-1)*d \u2014 RAID 0 has no parity disk."
+   },
+   {
+    "answer": "D",
+    "why": "RAID 0 has no redundancy at all; one failure loses the array."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "trick-capacity"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "4 TB, 0 failures"
+   },
+   {
+    "l": "B",
+    "t": "3 TB, 1 failure"
+   },
+   {
+    "l": "C",
+    "t": "1 TB, 1 failure"
+   },
+   {
+    "l": "D",
+    "t": "4 TB, 1 failure"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A RAID 5 array uses six disks of 2 TB each. The usable capacity, in TB (integer), is ______",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "RAID 5 spends one disk's worth of the array on parity: usable = (n-1) x d = 5 x 2 = 10 TB.",
+   "All disks are equal, so the smallest-disk rule changes nothing here."
+  ],
+  "concept": "RAID 5 usable capacity = (n-1) x smallest disk.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "Using n*d: forgetting the parity disk."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "ex-raid5-cap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A RAID 10 array uses four disks of 4 TB each. The usable capacity, in TB (integer), is ______",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "RAID 10 stripes mirror pairs: half the disks are copies, so usable = (n/2) x d = 2 x 4 = 8 TB.",
+   "Each pair survives losing one of its two disks."
+  ],
+  "concept": "RAID 10 usable capacity = (n/2) x smallest disk.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is RAID 5's (n-1)*d \u2014 RAID 10 mirrors, so half the disks are copies."
+   },
+   {
+    "answer": 16,
+    "why": "Using n*d: forgetting the mirroring cost."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "ex-raid10-cap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which RAID configuration can survive any two simultaneous disk failures and still serve all data?",
+  "answer": "C",
+  "solution": [
+   "RAID 6 stores two parity blocks (P and Q) per stripe, so any two lost disks can be reconstructed.",
+   "RAID 5 survives only one; RAID 10 survives one per mirror pair (two in the same pair kill it); RAID 1 one per pair."
+  ],
+  "concept": "Only RAID 6 has two-parity protection.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "RAID 5's single parity recovers only one lost disk."
+   },
+   {
+    "answer": "B",
+    "why": "RAID 10 fails if both disks of one mirror pair die."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "choose-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "RAID 5"
+   },
+   {
+    "l": "B",
+    "t": "RAID 10"
+   },
+   {
+    "l": "C",
+    "t": "RAID 6"
+   },
+   {
+    "l": "D",
+    "t": "RAID 1"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The parity bit (XOR of all bits) of the 8-bit string 11010110 is ______",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "Count the 1s: 1,1,0,1,0,1,1,0 has five 1s \u2014 odd.",
+   "XOR of all bits = 1 when the number of 1s is odd (odd parity bit)."
+  ],
+  "concept": "Parity bit = XOR of the string; odd number of 1s gives 1.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "Counting four 1s (missing one) or using even-parity convention; XOR of the bits is 1^1^0^1^0^1^1^0 = 1."
+   }
+  ],
+  "blocks": [
+   "parity-def",
+   "ex-parity-compute"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "RAID configurations of disks are used to provide (one or more may be correct):",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Mirroring and parity let the array survive disk failures (fault tolerance).",
+   "Striping reads and writes several disks in parallel (high speed).",
+   "Data density is a property of each disk's platters; redundancy actually lowers usable capacity.",
+   "RAID is not a backup: mirrored copies faithfully copy deletions and corruption too."
+  ],
+  "concept": "RAID provides fault tolerance and speed, never density or backup (GATE 1999 pattern).",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Density per disk is hardware, not a RAID feature."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "RAID does not protect against deletion or corruption \u2014 that is what backups are for."
+   }
+  ],
+  "blocks": [
+   "raid-def",
+   "raid-gate"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Fault tolerance against disk failure"
+   },
+   {
+    "l": "B",
+    "t": "Higher speed via parallel I/O"
+   },
+   {
+    "l": "C",
+    "t": "Higher data density per disk"
+   },
+   {
+    "l": "D",
+    "t": "Automatic backup of deleted files"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four disks are striped round-robin. Reading one chunk from one disk takes 8 ms. Reading 6 chunks (chunks 0-5) from the array takes ______ ms (disks work in parallel).",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "ceil(6/4) = 2 rounds of parallel reads: chunks 0-3 in round 1, chunks 4-5 in round 2.",
+   "Time = 2 x 8 = 16 ms (one disk would need 6 x 8 = 48 ms)."
+  ],
+  "concept": "Striped read time = ceil(chunks/n) x per-chunk time.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "Reading sequentially on one disk instead of using the 4-way parallelism."
+   },
+   {
+    "answer": 8,
+    "why": "Assuming all 6 chunks fit in one round; only 4 disks exist."
+   }
+  ],
+  "blocks": [
+   "stripe-def",
+   "ex-stripe-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The main disadvantage of RAID 4 compared with RAID 5 (same number of disks, same capacity) is:",
+  "answer": "B",
+  "solution": [
+   "Both RAID 4 and RAID 5 use (n-1)*d and survive one failure; the difference is parity placement.",
+   "In RAID 4 all parity blocks sit on one disk, so every small write's parity update hits that disk; in RAID 5 the parity rotates."
+  ],
+  "concept": "RAID 4's fixed parity disk is the write bottleneck; RAID 5 rotates parity.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Capacity is identical: (n-1)*d in both."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "small-write"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Lower usable capacity"
+   },
+   {
+    "l": "B",
+    "t": "The single dedicated parity disk is updated on every write and becomes the bottleneck"
+   },
+   {
+    "l": "C",
+    "t": "It cannot survive any disk failure"
+   },
+   {
+    "l": "D",
+    "t": "It does not stripe the data"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A failed 2 TB disk in a RAID 5 array is replaced; the controller rebuilds at a sustained 100 MB/s (10^8 bytes/s). The array stays degraded for ______ seconds (integer).",
+  "answer": [
+   20000,
+   20000
+  ],
+  "solution": [
+   "Rebuild time = capacity / rate = 2 x 10^12 B / 10^8 B/s = 20,000 s.",
+   "That is about 5.6 hours, during which a second failure would lose the array."
+  ],
+  "concept": "Rebuild time = disk size / rebuild rate.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "Dividing TB by MB/s without converting units (10^12 vs 10^6)."
+   }
+  ],
+  "blocks": [
+   "rebuild-def",
+   "ex-rebuild-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A crash hits after the data-bitmap write but before the inode write of an append. Afterwards the bitmap marks block 9 used, but no inode references block 9. At the next boot fsck will:",
+  "answer": "A",
+  "solution": [
+   "The block is marked used but referenced by no inode \u2014 an orphan.",
+   "fsck's rule trusts the inode table: a block no inode references is free, so the bitmap bit is cleared."
+  ],
+  "concept": "fsck frees orphan blocks (bitmap says used, no inode claims it).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "fsck never invents file ownership; it trusts inodes, and no inode claims block 9."
+   },
+   {
+    "answer": "C",
+    "why": "The directory entry is not the inconsistent structure here."
+   }
+  ],
+  "blocks": [
+   "fsck-def",
+   "crash-def",
+   "ex-fsck-repair"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Clear the bitmap bit, freeing block 9"
+   },
+   {
+    "l": "B",
+    "t": "Allocate an inode that claims block 9"
+   },
+   {
+    "l": "C",
+    "t": "Remove the directory entry of the file"
+   },
+   {
+    "l": "D",
+    "t": "Leave the disk unchanged"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "With ordered (metadata) journaling, appending one data block to a file requires a total of ______ disk writes (data block direct + journal writes + checkpoint writes).",
+  "answer": [
+   7,
+   7
+  ],
+  "solution": [
+   "Ordered mode: 1 direct data write, then 4 journal writes (TxB, inode, bitmap, TxE), then 2 checkpoint writes (inode, bitmap).",
+   "Total = 1 + 4 + 2 = 7 (without journaling it would be 3; data journaling would be 8)."
+  ],
+  "concept": "Ordered journaling append cost = 1 + 4 + 2 = 7 writes.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the no-journaling cost."
+   },
+   {
+    "answer": 8,
+    "why": "That is full data journaling, which also journals the data block."
+   }
+  ],
+  "blocks": [
+   "journal-def",
+   "journal-modes",
+   "ex-journal-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-05-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A journaling file system crashes after TxB and the metadata blocks were written to the journal, but BEFORE the commit record TxE. On recovery the file system will:",
+  "answer": "B",
+  "solution": [
+   "The commit record is the atomicity point: without TxE the transaction never happened.",
+   "Recovery discards the journal entries and leaves the final structures as they were \u2014 consistent."
+  ],
+  "concept": "Crash before commit -> transaction ignored; after commit -> replayed.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only COMMITTED transactions (with TxE) are replayed."
+   }
+  ],
+  "blocks": [
+   "journal-def",
+   "ex-journal-crash",
+   "trick-journal"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Replay the journal entries anyway"
+   },
+   {
+    "l": "B",
+    "t": "Ignore the uncommitted transaction"
+   },
+   {
+    "l": "C",
+    "t": "Run fsck on the whole disk"
+   },
+   {
+    "l": "D",
+    "t": "Treat the journal as corrupt and erase it"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q13",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about a RAID 5 array of n equal disks are TRUE? (one or more may be correct)",
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "One parity block per stripe recovers any single lost disk: exactly one failure survived.",
+   "Usable = (n-1) x smallest disk (parity costs one disk).",
+   "A second simultaneous failure is fatal (no redundancy left during degraded mode).",
+   "Small write: read old data + old parity, write new data + new parity = 2R + 2W."
+  ],
+  "concept": "RAID 5: (n-1)*d, one failure, small-write penalty 2R+2W.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "RAID 5 has only one parity block \u2014 two failures cannot both be recovered (that is RAID 6)."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "small-write",
+   "trap-rebuild-risk"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "It survives exactly one disk failure"
+   },
+   {
+    "l": "B",
+    "t": "Its usable capacity is (n-1) times the smallest disk"
+   },
+   {
+    "l": "C",
+    "t": "It survives any two simultaneous disk failures"
+   },
+   {
+    "l": "D",
+    "t": "A small write costs 2 reads + 2 writes"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-07-05-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A server has six disks of 1 TB each and the data must survive two simultaneous disk failures. Using RAID 6, the usable capacity in TB (integer) is ______",
+  "answer": [
+   4,
+   4
+  ],
+  "solution": [
+   "Only RAID 6 survives two failures: usable = (n-2) x d = 4 x 1 = 4 TB.",
+   "(RAID 5 would give 5 TB but survives only one failure.)"
+  ],
+  "concept": "RAID 6 capacity = (n-2) x smallest disk; it is the two-failure level.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is RAID 5's (n-1)*d, which survives only one failure."
+   }
+  ],
+  "blocks": [
+   "levels-def",
+   "ex-choose-level"
   ],
   "source": "nexora"
  }
