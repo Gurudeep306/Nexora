@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "title": "The access matrix and five access requests",
+  "width": 640,
+  "height": 424,
+  "narrow": {
+    "width": 340,
+    "height": 424,
+    "below": 560
+  },
+  "intro": "The access matrix has one row per domain and one column per object; cell M[D, O] lists the rights D holds on O. Every operation is one cell lookup. Watch five requests get verdicts.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "access matrix M[domain, object] = rights",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "mx",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 112,
+      "cellH": 28,
+      "rows": [
+        [
+          "domain",
+          "report",
+          "code",
+          "printer",
+          "D2"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 64
+      }
+    },
+    {
+      "id": "rl",
+      "type": "text",
+      "x": 40,
+      "y": 212,
+      "text": "access requests, checked one by one",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "size": 11
+      }
+    },
+    {
+      "id": "rq",
+      "type": "table",
+      "x": 40,
+      "y": 232,
+      "cellW": 280,
+      "cellH": 26,
+      "rows": [
+        [
+          "request",
+          "verdict"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 160
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 398,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Row D1: report='rw', code='rw', printer='\u2014', D2='switch'. This row is everything a process running as D1 is allowed to do.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "code",
+                "printer",
+                "D2"
+              ],
+              [
+                "D1",
+                "rw",
+                "rw",
+                "\u2014",
+                "switch"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "row D1: rw / rw / \u2014 / switch"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Row D2: report='r', code='r', printer='p', D2='\u2014'. This row is everything a process running as D2 is allowed to do.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "code",
+                "printer",
+                "D2"
+              ],
+              [
+                "D1",
+                "rw",
+                "rw",
+                "\u2014",
+                "switch"
+              ],
+              [
+                "D2",
+                "r",
+                "r",
+                "p",
+                "\u2014"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "row D2: r / r / p / \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Row D3: report='r', code='\u2014', printer='p', D2='\u2014'. This row is everything a process running as D3 is allowed to do.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "domain",
+                "report",
+                "code",
+                "printer",
+                "D2"
+              ],
+              [
+                "D1",
+                "rw",
+                "rw",
+                "\u2014",
+                "switch"
+              ],
+              [
+                "D2",
+                "r",
+                "r",
+                "p",
+                "\u2014"
+              ],
+              [
+                "D3",
+                "r",
+                "\u2014",
+                "p",
+                "\u2014"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "row D3: r / \u2014 / p / \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request 1: domain D1 wants 'w' on report. Cell M[D1, report] = 'rw'. 'w' is in the cell, so the kernel ALLOWS it.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 w report",
+                "ALLOWED"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D1 w report -> ALLOWED",
+            "tone": "success",
+            "weight": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request 2: domain D3 wants 'r' on code. Cell M[D3, code] = '\u2014'. 'r' is NOT in the cell, so the kernel DENIES it \u2014 the operation never runs.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 w report",
+                "ALLOWED"
+              ],
+              [
+                "D3 r code",
+                "DENIED"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3 r code -> DENIED",
+            "tone": "danger",
+            "weight": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request 3: domain D2 wants 'p' on printer. Cell M[D2, printer] = 'p'. 'p' is in the cell, so the kernel ALLOWS it.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 w report",
+                "ALLOWED"
+              ],
+              [
+                "D3 r code",
+                "DENIED"
+              ],
+              [
+                "D2 p printer",
+                "ALLOWED"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2 p printer -> ALLOWED",
+            "tone": "success",
+            "weight": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request 4: domain D3 wants 'w' on report. Cell M[D3, report] = 'r'. 'w' is NOT in the cell, so the kernel DENIES it \u2014 the operation never runs.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 w report",
+                "ALLOWED"
+              ],
+              [
+                "D3 r code",
+                "DENIED"
+              ],
+              [
+                "D2 p printer",
+                "ALLOWED"
+              ],
+              [
+                "D3 w report",
+                "DENIED"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3 w report -> DENIED",
+            "tone": "danger",
+            "weight": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request 5: domain D2 wants 'r' on report. Cell M[D2, report] = 'r'. 'r' is in the cell, so the kernel ALLOWS it.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 w report",
+                "ALLOWED"
+              ],
+              [
+                "D3 r code",
+                "DENIED"
+              ],
+              [
+                "D2 p printer",
+                "ALLOWED"
+              ],
+              [
+                "D3 w report",
+                "DENIED"
+              ],
+              [
+                "D2 r report",
+                "ALLOWED"
+              ]
+            ],
+            "highlight": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2 r report -> ALLOWED",
+            "tone": "success",
+            "weight": "bold"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "All five requests checked against the matrix: 3 allowed (green), 2 denied (red). The matrix IS the policy \u2014 an operation is permitted exactly when the right is in the current domain's cell.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "3 allowed, 2 denied \u2014 the matrix decides everything",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

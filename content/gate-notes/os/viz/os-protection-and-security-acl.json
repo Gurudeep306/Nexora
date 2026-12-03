@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "title": "Access-control lists: the matrix stored by columns",
+  "width": 640,
+  "height": 370,
+  "narrow": {
+    "width": 340,
+    "height": 370,
+    "below": 560
+  },
+  "intro": "An ACL stores, with each object, the list of (domain, rights) pairs allowed on it \u2014 exactly one column of the access matrix. Checking an access means searching that one list.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "ACLs: one list per OBJECT (column of the matrix)",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "mx",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 140,
+      "cellH": 28,
+      "rows": [
+        [
+          "object",
+          "editor",
+          "guest",
+          "auditor"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 80
+      }
+    },
+    {
+      "id": "rl",
+      "type": "text",
+      "x": 40,
+      "y": 184,
+      "text": "requests, checked against the object's list",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "size": 11
+      }
+    },
+    {
+      "id": "rq",
+      "type": "table",
+      "x": 40,
+      "y": 204,
+      "cellW": 280,
+      "cellH": 26,
+      "rows": [
+        [
+          "request",
+          "verdict"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 160
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 344,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The ACL of object 'report': editor='rw', guest='r', auditor='r'. This is one COLUMN of the access matrix, stored with the object itself.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "object",
+                "editor",
+                "guest",
+                "auditor"
+              ],
+              [
+                "report",
+                "rw",
+                "r",
+                "r"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL of report: editor rw, guest r, auditor r"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The ACL of object 'code': editor='rwx', guest='', auditor='r'. This is one COLUMN of the access matrix, stored with the object itself.",
+      "patches": [
+        {
+          "id": "mx",
+          "set": {
+            "rows": [
+              [
+                "object",
+                "editor",
+                "guest",
+                "auditor"
+              ],
+              [
+                "report",
+                "rw",
+                "r",
+                "r"
+              ],
+              [
+                "code",
+                "rwx",
+                "",
+                "r"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL of code: editor rwx, guest , auditor r"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: editor wants 'w' on report. The kernel walks report's ACL for an entry naming editor \u2014 entry 'rw'. The right is present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "editor w report",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "editor w report -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: guest wants 'w' on report. The kernel walks report's ACL for an entry naming guest \u2014 entry 'r'. The entry lacks the right (or does not exist): DENIED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "editor w report",
+                "yes"
+              ],
+              [
+                "guest w report",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "guest w report -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: auditor wants 'r' on report. The kernel walks report's ACL for an entry naming auditor \u2014 entry 'r'. The right is present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "editor w report",
+                "yes"
+              ],
+              [
+                "guest w report",
+                "no"
+              ],
+              [
+                "auditor r report",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "auditor r report -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: guest wants 'x' on code. The kernel walks code's ACL for an entry naming guest \u2014 entry ''. The entry lacks the right (or does not exist): DENIED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "editor w report",
+                "yes"
+              ],
+              [
+                "guest w report",
+                "no"
+              ],
+              [
+                "auditor r report",
+                "yes"
+              ],
+              [
+                "guest x code",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "guest x code -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "A user with NO entry in an object's ACL gets nothing \u2014 not even the empty right. Default-deny: if your name is not on the list, you have no access. That is the safe default the ACL model gives for free.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "no entry in the list = no access (default deny)",
+            "tone": "warning"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "ACL check = search ONE object's list for the caller's entry. That is why ACLs are stored per object: checking 'may user u touch file f' never scans other files. The matrix is the same information, stored by columns instead of by rows.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "ACL = matrix column kept with the object",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

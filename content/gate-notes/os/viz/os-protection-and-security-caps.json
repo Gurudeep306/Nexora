@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "title": "Capability lists: rights as unforgeable tickets",
+  "width": 640,
+  "height": 406,
+  "narrow": {
+    "width": 340,
+    "height": 416,
+    "below": 560
+  },
+  "intro": "In a capability system each domain holds a list of tickets (id, object, rights). An operation is allowed exactly when the domain presents a valid ticket for it \u2014 no central matrix is consulted.",
+  "elements": [
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 380,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 390,
+        "size": 11
+      }
+    },
+    {
+      "id": "lD1",
+      "type": "text",
+      "x": 30,
+      "y": 86,
+      "text": "D1's list",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 8,
+        "size": 11
+      }
+    },
+    {
+      "id": "qD1",
+      "type": "queue",
+      "x": 30,
+      "y": 110,
+      "cell": 44,
+      "items": [
+        "#7:rw",
+        "#9:p"
+      ],
+      "cap": 3,
+      "narrow": {
+        "x": 8,
+        "cell": 34
+      }
+    },
+    {
+      "id": "lD2",
+      "type": "text",
+      "x": 254,
+      "y": 86,
+      "text": "D2's list",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 115,
+        "size": 11
+      }
+    },
+    {
+      "id": "qD2",
+      "type": "queue",
+      "x": 254,
+      "y": 110,
+      "cell": 44,
+      "items": [
+        "#8:r"
+      ],
+      "cap": 3,
+      "narrow": {
+        "x": 115,
+        "cell": 34
+      }
+    },
+    {
+      "id": "lD3",
+      "type": "text",
+      "x": 478,
+      "y": 86,
+      "text": "D3's list",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 230,
+        "size": 11
+      }
+    },
+    {
+      "id": "qD3",
+      "type": "queue",
+      "x": 478,
+      "y": 110,
+      "cell": 44,
+      "items": [],
+      "cap": 3,
+      "narrow": {
+        "x": 230,
+        "cell": 34
+      }
+    },
+    {
+      "id": "rl",
+      "type": "text",
+      "x": 40,
+      "y": 220,
+      "text": "requests: the domain must PRESENT the capability",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "y": 230,
+        "size": 11
+      }
+    },
+    {
+      "id": "rq",
+      "type": "table",
+      "x": 40,
+      "y": 240,
+      "cellW": 280,
+      "cellH": 26,
+      "rows": [
+        [
+          "request",
+          "verdict"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "y": 250,
+        "cellW": 160
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Domain D1 holds a capability LIST: #7 report:rw, #9 printer:p. A capability is a ticket: (object, rights, unforgeable id). Possessing the ticket IS the right.",
+      "patches": [
+        {
+          "id": "qD1",
+          "set": {
+            "items": [
+              "#7:rw",
+              "#9:p"
+            ],
+            "highlight": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D1: 2 ticket(s)"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Domain D2 holds a capability LIST: #8 report:r. A capability is a ticket: (object, rights, unforgeable id). Possessing the ticket IS the right.",
+      "patches": [
+        {
+          "id": "qD2",
+          "set": {
+            "items": [
+              "#8:r"
+            ],
+            "highlight": [
+              0
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2: 1 ticket(s)"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Domain D3 holds a capability LIST: none. A capability is a ticket: (object, rights, unforgeable id). Possessing the ticket IS the right.",
+      "patches": [
+        {
+          "id": "qD3",
+          "set": {
+            "items": [],
+            "highlight": []
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3: 0 ticket(s)"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: D1 presents ticket #7 for 'w' on report. The kernel checks the ticket itself: id found in the list, object matches, right present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 #7 w report",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D1 #7 w report -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: D2 presents ticket #8 for 'r' on report. The kernel checks the ticket itself: id found in the list, object matches, right present: ALLOWED.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 #7 w report",
+                "yes"
+              ],
+              [
+                "D2 #8 r report",
+                "yes"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2 #8 r report -> ALLOWED",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: D2 presents ticket #7 for 'w' on report. The kernel checks the ticket itself: no such ticket in the list (or object/right mismatch): DENIED \u2014 the request never reaches the object.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 #7 w report",
+                "yes"
+              ],
+              [
+                "D2 #8 r report",
+                "yes"
+              ],
+              [
+                "D2 #7 w report",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D2 #7 w report -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Request: D3 presents ticket #9 for 'p' on printer. The kernel checks the ticket itself: no such ticket in the list (or object/right mismatch): DENIED \u2014 the request never reaches the object.",
+      "patches": [
+        {
+          "id": "rq",
+          "set": {
+            "rows": [
+              [
+                "request",
+                "verdict"
+              ],
+              [
+                "D1 #7 w report",
+                "yes"
+              ],
+              [
+                "D2 #8 r report",
+                "yes"
+              ],
+              [
+                "D2 #7 w report",
+                "no"
+              ],
+              [
+                "D3 #9 p printer",
+                "no"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "D3 #9 p printer -> DENIED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Capabilities answer the question the other way round: instead of 'what may this domain do?' the kernel asks 'does the domain hold a valid ticket for this?'. Tickets can be passed to other domains \u2014 that is delegation, next scenes.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "capability = unforgeable ticket; possession = right",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

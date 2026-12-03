@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "title": "A buffer overflow, byte by byte",
+  "width": 640,
+  "height": 420,
+  "narrow": {
+    "width": 340,
+    "height": 400,
+    "below": 560
+  },
+  "intro": "strcpy writes \"security\" (8 chars + NUL = 9 bytes) into char buf[8]: the last byte lands past the buffer. snprintf instead truncates safely and reports the needed size.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "writing \"security\" into char buf[8]",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "gl",
+      "type": "text",
+      "x": 30,
+      "y": 74,
+      "text": "buf[8] (8 cells)",
+      "size": 12,
+      "anchor": "start",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 10,
+        "size": 11
+      }
+    },
+    {
+      "id": "g",
+      "type": "grid",
+      "x": 30,
+      "y": 96,
+      "rows": 1,
+      "cols": 8,
+      "cell": 44,
+      "values": [
+        [
+          "\u00b7",
+          "\u00b7",
+          "\u00b7",
+          "\u00b7",
+          "\u00b7",
+          "\u00b7",
+          "\u00b7",
+          "\u00b7"
+        ]
+      ],
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cell": 34
+      }
+    },
+    {
+      "id": "ovf",
+      "type": "text",
+      "x": 394,
+      "y": 123.0,
+      "text": "",
+      "size": 14,
+      "anchor": "start",
+      "mono": true,
+      "weight": "bold",
+      "tone": "danger",
+      "narrow": {
+        "x": 294,
+        "y": 118.0
+      }
+    },
+    {
+      "id": "cd",
+      "type": "code",
+      "x": 30,
+      "y": 224,
+      "w": 580,
+      "lineH": 22,
+      "lines": [
+        "char buf[8];",
+        "strcpy(buf, argv[1]);  /* unsafe */",
+        "snprintf(buf, 8, \"%s\", argv[1]);",
+        "printf(\"needed=%zu stored=%s\\n\",",
+        "       strlen(argv[1]), buf);"
+      ],
+      "numbers": true,
+      "size": 12,
+      "narrow": {
+        "x": 10,
+        "y": 204,
+        "w": 320,
+        "size": 11
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 394,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "y": 374,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "buf is 8 bytes. Writing \"security\" needs 8 chars + 1 NUL = 9 bytes \u2014 one byte too many.",
+      "patches": [
+        {
+          "id": "g",
+          "set": {
+            "values": [
+              [
+                "\u00b7",
+                "\u00b7",
+                "\u00b7",
+                "\u00b7",
+                "\u00b7",
+                "\u00b7",
+                "\u00b7",
+                "\u00b7"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "\"security\" = 8 chars + NUL = 9 B > 8 B"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "strcpy copies all 8 chars into buf[0..7] \u2014 that fits. The 9th byte, the terminating NUL, lands one byte PAST the buffer (red X to the right).",
+      "patches": [
+        {
+          "id": "g",
+          "set": {
+            "values": [
+              [
+                "s",
+                "e",
+                "c",
+                "u",
+                "r",
+                "i",
+                "t",
+                "y"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ovf",
+          "set": {
+            "text": "X"
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 1
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "NUL overflows past buf[7] \u2014 1 byte over",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "In a real program the next byte is often the saved frame pointer or a return address. Overwriting it with attacker data redirects execution \u2014 that is the stack-smashing attack.",
+      "patches": [
+        {
+          "id": "ovf",
+          "set": {
+            "text": "RIP"
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "overwritten neighbour = saved RIP/FP",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "snprintf(buf, 8, ...) writes at most 7 chars plus NUL: it stores \"securit\" (7 chars) and returns 8 \u2014 the length it WOULD have needed.",
+      "patches": [
+        {
+          "id": "g",
+          "set": {
+            "values": [
+              [
+                "s",
+                "e",
+                "c",
+                "u",
+                "r",
+                "i",
+                "t",
+                "NUL"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ovf",
+          "set": {
+            "text": "",
+            "tone": "ink"
+          }
+        },
+        {
+          "id": "cd",
+          "set": {
+            "current": 2
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "snprintf stores \"securit\" + NUL, returns 8"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The program prints: needed=8 stored=securit wrote=7 mode=600 truncated=yes. The file created with mode 600 (owner-only) shows the safe pattern: bounded copy + check the return value.",
+      "patches": [
+        {
+          "id": "cd",
+          "set": {
+            "current": 3
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "needed=8 stored=securit wrote=7 mode=600 truncated=yes"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Why does this matter to the OS? The OS can only protect memory it can name: a process that overwrites its own return address escapes its domain entirely. Hardware help: the NX bit marks the stack non-executable, so injected code cannot run.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "NX bit: stack not executable"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "ASLR randomises the addresses of code, stack and libraries per run, so the attacker cannot guess where to jump; stack canaries place a secret value before the return address and abort if it changed.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "ASLR + canary: jump target unknown, overwrite detected"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: a buffer overflow writes past the end of an array \u2014 here 9 bytes into an 8-byte buffer. Defences: bounded functions (snprintf), canaries, NX bit, ASLR \u2014 and memory-safe languages.",
+      "patches": [
+        {
+          "id": "cd",
+          "set": {
+            "current": 4
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "overflow = 1 byte past; use snprintf + check",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

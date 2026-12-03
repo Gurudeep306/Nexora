@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "title": "Storing the matrix: dense table vs sparse list",
+  "width": 640,
+  "height": 524,
+  "narrow": {
+    "width": 340,
+    "height": 524,
+    "below": 560
+  },
+  "intro": "With 120 domains and 800 objects the dense matrix needs 188 KiB, but only 2400 cells are non-empty. Watch the dense and sparse costs compared.",
+  "elements": [
+    {
+      "id": "hd",
+      "type": "text",
+      "x": 320.0,
+      "y": 40,
+      "text": "how big is the access matrix?",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "bold",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    },
+    {
+      "id": "tb",
+      "type": "table",
+      "x": 40,
+      "y": 90,
+      "cellW": 280,
+      "cellH": 28,
+      "rows": [
+        [
+          "quantity",
+          "value"
+        ]
+      ],
+      "header": true,
+      "mono": true,
+      "narrow": {
+        "x": 10,
+        "cellW": 160
+      }
+    },
+    {
+      "id": "ch",
+      "type": "chart",
+      "x": 40,
+      "y": 298,
+      "w": 560,
+      "h": 130,
+      "bars": [
+        {
+          "label": "dense",
+          "value": 187.5,
+          "tone": "warning"
+        },
+        {
+          "label": "sparse",
+          "value": 28.125,
+          "tone": "success"
+        }
+      ],
+      "max": 215.62499999999997,
+      "unit": "KiB",
+      "narrow": {
+        "x": 10,
+        "w": 320
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 320.0,
+      "y": 498,
+      "text": "",
+      "size": 13,
+      "anchor": "middle",
+      "mono": false,
+      "weight": "normal",
+      "narrow": {
+        "x": 170.0,
+        "size": 11
+      }
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A system with 120 domains and 800 objects has 96000 cells.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "quantity",
+                "value"
+              ],
+              [
+                "domains x objects",
+                "96000 cells"
+              ]
+            ],
+            "highlight": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caption": "DENSE storage keeps the whole matrix in memory: 96000 cells x 2 B = 192000 B = 188 KiB, whether or not the cells are used.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "quantity",
+                "value"
+              ],
+              [
+                "domains x objects",
+                "96000 cells"
+              ],
+              [
+                "dense matrix",
+                "188 KiB"
+              ]
+            ],
+            "highlight": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caption": "But only 2400 cells are non-empty \u2014 2.5% of the matrix. Real systems are extremely sparse: most domains touch few objects.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "quantity",
+                "value"
+              ],
+              [
+                "domains x objects",
+                "96000 cells"
+              ],
+              [
+                "dense matrix",
+                "188 KiB"
+              ],
+              [
+                "non-empty cells",
+                "2400 (2.5%)"
+              ]
+            ],
+            "highlight": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caption": "SPARSE storage keeps only the non-empty cells as (domain, object, rights) entries: 2400 x 12 B = 28800 B = 28.12 KiB \u2014 a 85.0% saving here.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "quantity",
+                "value"
+              ],
+              [
+                "domains x objects",
+                "96000 cells"
+              ],
+              [
+                "dense matrix",
+                "188 KiB"
+              ],
+              [
+                "non-empty cells",
+                "2400 (2.5%)"
+              ],
+              [
+                "sparse list",
+                "28.12 KiB"
+              ]
+            ],
+            "highlight": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The break-even point: sparse wins while non-empty entries < 16000 (dense bytes / entry bytes). Past that, the dense matrix is smaller. Hence three real implementations: one global list of triples, per-object ACLs, per-domain capability lists.",
+      "patches": [
+        {
+          "id": "tb",
+          "set": {
+            "rows": [
+              [
+                "quantity",
+                "value"
+              ],
+              [
+                "domains x objects",
+                "96000 cells"
+              ],
+              [
+                "dense matrix",
+                "188 KiB"
+              ],
+              [
+                "non-empty cells",
+                "2400 (2.5%)"
+              ],
+              [
+                "sparse list",
+                "28.12 KiB"
+              ],
+              [
+                "break-even",
+                "16000 entries"
+              ]
+            ],
+            "highlight": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Real systems pick the representation that matches how they check access: systems that ask 'what may this user do?' keep per-domain lists (capabilities); systems that ask 'who may touch this file?' keep per-object lists (ACLs).",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "per-domain list vs per-object list"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "The break-even point: sparse wins while non-empty entries < 16000 (dense bytes / entry bytes). Past that, the dense matrix is smaller. Hence three real implementations: one global list of triples, per-object ACLs, per-domain capability lists.",
+      "patches": [
+        {
+          "id": "ch",
+          "set": {
+            "bars": [
+              {
+                "label": "dense",
+                "value": 187.5,
+                "tone": "warning"
+              },
+              {
+                "label": "sparse",
+                "value": 28.125,
+                "tone": "success"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "set": {
+            "text": "dense 188 KiB vs sparse 28.12 KiB"
+          }
+        }
+      ]
+    },
+    {
+      "caption": "Summary: dense = 188 KiB for 96000 cells; sparse = 28.12 KiB for 2400 entries; break-even at 16000 entries. Sparsity is why ACLs and capability lists, not the raw matrix, are used in practice.",
+      "patches": [
+        {
+          "id": "note",
+          "set": {
+            "text": "break-even: 16000 entries",
+            "weight": "bold",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ]
+}
