@@ -145,6 +145,8 @@ export interface Lesson {
   chapter: string
   title: string
   order: number
+  /** A translation made from an older version of the English lesson. */
+  stale?: boolean
   est_minutes: number
   difficulty: Difficulty
   status: 'draft' | 'review' | 'published'
@@ -170,6 +172,31 @@ export interface LessonPayload {
   viz: Record<string, VizSpec>
   prev: { id: string; title: string; chapter: string } | null
   next: { id: string; title: string; chapter: string } | null
+  /** The language this payload is in, the languages the lesson can be read in, and those with a lecture (docs/lecture/DESIGN.md). */
+  lang?: NotesLang
+  languages?: NotesLang[]
+  lectures?: NotesLang[]
+}
+
+/** Reading languages: English, Hinglish (Hindi in Roman letters), Hindi. */
+export type NotesLang = 'en' | 'hinglish' | 'hi'
+
+/** One part of a lecture: where in the lesson, what is said, and on an animation the step and the spotlight. */
+export interface LecturePart {
+  at: string
+  say: string
+  speak?: string
+  step?: number
+  spot?: string[]
+  quote?: string
+}
+
+export interface LectureScript {
+  lesson: string
+  lang: NotesLang
+  parts: LecturePart[]
+  /** Recorded audio, when it has been made (phase 3); else the player speaks with the best voice it has. */
+  audio: { base: string; parts: { file: string; ms: number; words?: [string, number, number][] }[] } | null
 }
 
 export interface PyqLink {

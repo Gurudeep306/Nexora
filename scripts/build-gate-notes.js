@@ -224,8 +224,12 @@ function checkFences(src, file, report) {
 */
 
 class Compiler {
-  constructor({ file, src, report, katex, allowBlocks = true }) {
+  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null }) {
     this.file = file;
+    // A translation takes the English lesson's heading ids, in order, so links and progress work in every language.
+    this.headingIds = headingIds;
+    this.headingN = 0;
+    this.allHeadingIds = [];
     this.src = src;
     this.report = report;
     this.katex = katex;
@@ -299,9 +303,13 @@ class Compiler {
         if (n.depth > 4) this.err(n, "headings go down to #### at most");
         const c = this.inlineOf(n.children);
         const text = this.plain(c).trim();
-        let id = slugify(text);
-        for (let k = 2; this.ids.has(id); k++) id = `${slugify(text)}-${k}`;
+        let id = this.headingIds ? this.headingIds[this.headingN++] || "" : "";
+        if (!id) {
+          id = slugify(text);
+          for (let k = 2; this.ids.has(id); k++) id = `${slugify(text)}-${k}`;
+        }
         this.claimId(id, n);
+        this.allHeadingIds.push(id);
         if (n.depth <= 3) this.headings.push({ id, text, level: n.depth });
         this.text.push(text);
         return { t: "h", d: n.depth, id, c };
@@ -947,6 +955,8 @@ async function build(opts = {}) {
       viz,
     };
     outputs.set(`${s.id}.json`, `${JSON.stringify(doc)}\n`);
+    // Other languages and lecture scripts (docs/lecture/DESIGN.md).
+    for (const [lang, d] of buildLocales(s, { ...tools, report, Compiler, splitFrontmatter, listDir })) outputs.set(`_i18n.${s.id}.${lang}.json`, `${JSON.stringify(d)}\n`);
   }
   outputs.set("_search.json", `${JSON.stringify({ version: 1, entries: search })}\n`);
   outputs.set("_coverage.json", `${JSON.stringify({ version: 1, subjects: coverage })}\n`);
@@ -984,6 +994,8 @@ function coverageMarkdown(s, cov, bank) {
   if (!cov.lessonsWithoutPyqs.length) lines.push("_None._");
   return `${lines.join("\n")}\n`;
 }
+
+const { buildLocales } = require("./gate-notes/locales");
 
 function loadSubject(dir, id, ctx) {
   const { report } = ctx;
@@ -1048,6 +1060,7 @@ function loadSubject(dir, id, ctx) {
 
   for (const ent of listDir(dir)) {
     if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name.startsWith(".")) continue;
+    if (ent.isDirectory() && (ent.name === "_i18n" || ent.name === "_lecture")) continue; // translations and lectures: scripts/gate-notes/locales.js
     if (ent.isFile() && PLANNING_FILE_RE.test(ent.name)) continue; // internal planning notes (_outline.md …): never built
     const cm = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(ent.name);
     if (!ent.isDirectory() || !cm) {

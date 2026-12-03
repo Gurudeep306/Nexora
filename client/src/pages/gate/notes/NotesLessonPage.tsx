@@ -41,6 +41,8 @@ import { Outline } from '@/components/reader/Outline'
 import { EndOfLesson } from '@/components/reader/EndOfLesson'
 import { ReadAloud } from '@/components/reader/ReadAloud'
 import { ReaderTools } from '@/components/reader/ReaderTools'
+import { LanguageMenu } from '@/components/reader/LanguageMenu'
+import { langInfo, useNotesLang } from '@/gate/notes/lang'
 import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useAuth } from '@/context/AuthContext'
 
@@ -135,7 +137,8 @@ function LessonPyqs({ links, concepts }: { links: PyqLink[]; concepts: Record<st
 
 export default function NotesLessonPage() {
   const { subject = '', lesson = '' } = useParams()
-  const r = useLesson(subject, lesson)
+  const lang = useNotesLang()
+  const r = useLesson(subject, lesson, lang)
   const tree = useSubjectTree(subject)
   const data = r.data && r.data.lesson.id === lesson ? r.data : null
 
@@ -170,6 +173,7 @@ export default function NotesLessonPage() {
 
 function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSummary[] | null }) {
   const { lesson, subject, chapter, prev, next } = data
+  const wanted = useNotesLang()
   const progressMap = useNotesProgress(subject.id)
   const { user } = useAuth()
   const panels = useReaderPanels()
@@ -343,6 +347,7 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
                   </button>
                   <LessonHighlights target={article} subject={subject.id} lesson={lesson.id} enabled={!!user} />
                   <ReadAloud target={article} />
+                  <LanguageMenu available={data.languages ?? ['en']} />
                   <ReaderTools />
                   {completeBtn()}
                 </span>
@@ -365,7 +370,13 @@ function Reader({ data, chapters }: { data: LessonPayload; chapters: ChapterSumm
               )}
             </header>
 
-            <article ref={article} className="notes-paper" aria-label={lesson.title}>
+            {wanted !== 'en' && data.lang !== wanted && (
+              <p className="nr-lang-note" role="status">
+                This lesson isn't in {langInfo(wanted).label} yet, so it's shown in English. More lessons are being translated.
+              </p>
+            )}
+            {data.lesson.stale && <p className="nr-lang-note">The English lesson was updated after this translation; a few lines may differ until it is refreshed.</p>}
+            <article ref={article} className="notes-paper" aria-label={lesson.title} lang={langInfo(data.lang ?? 'en').htmlLang}>
               <div className="notes-prose">
                 <NotesContextProvider value={ctx}>
                   <Nodes nodes={lesson.body} />

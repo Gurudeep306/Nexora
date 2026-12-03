@@ -4,7 +4,7 @@
 */
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
-import type { LessonPayload, LessonProgress, NotesColor, NotesSubject, SearchResult, SubjectTree } from './types'
+import type { LectureScript, LessonPayload, LessonProgress, NotesColor, NotesLang, NotesSubject, SearchResult, SubjectTree } from './types'
 
 export const NOTES_ROUTES = {
   all: '/gate/notes',
@@ -18,7 +18,10 @@ const enc = encodeURIComponent
 export const notesApi = {
   subjects: () => api.get<{ ok: true; subjects: NotesSubject[] }>('/api/gate/notes').then((r) => r.subjects),
   tree: (subject: string) => api.get<{ ok: true } & SubjectTree>(`/api/gate/notes/${enc(subject)}`),
-  lesson: (subject: string, lesson: string) => api.get<{ ok: true } & LessonPayload>(`/api/gate/notes/${enc(subject)}/${enc(lesson)}`),
+  lesson: (subject: string, lesson: string, lang: NotesLang = 'en') =>
+    api.get<{ ok: true } & LessonPayload>(`/api/gate/notes/${enc(subject)}/${enc(lesson)}`, lang === 'en' ? undefined : { query: { lang } }),
+  lecture: (subject: string, lesson: string, lang: NotesLang) =>
+    api.get<{ ok: true } & LectureScript>(`/api/gate/notes/${enc(subject)}/${enc(lesson)}/lecture`, { query: { lang } }),
   search: (q: string) => api.get<{ ok: true; results: SearchResult[] }>('/api/gate/notes/search', { query: { q } }).then((r) => r.results),
   progress: (subject?: string) =>
     api.get<{ ok: true; progress: Record<string, LessonProgress> }>('/api/gate/me/notes-progress', { query: { subject } }).then((r) => r.progress),
@@ -28,8 +31,8 @@ export const notesApi = {
 
 export const useNotesSubjects = () => useApi(notesApi.subjects, [], { cacheKey: 'gate:notes:subjects' })
 export const useSubjectTree = (subject: string) => useApi(() => notesApi.tree(subject), [subject], { cacheKey: `gate:notes:tree:${subject}` })
-export const useLesson = (subject: string, lesson: string) =>
-  useApi(() => notesApi.lesson(subject, lesson), [subject, lesson], { cacheKey: `gate:notes:lesson:${subject}/${lesson}` })
+export const useLesson = (subject: string, lesson: string, lang: NotesLang = 'en') =>
+  useApi(() => notesApi.lesson(subject, lesson, lang), [subject, lesson, lang], { cacheKey: `gate:notes:lesson:${subject}/${lesson}${lang === 'en' ? '' : `:${lang}`}` })
 
 /** A subject's accent, as a theme colour role (AA on the page in every palette: see notes.css). */
 export const SUBJECT_COLOR_VAR: Record<NotesColor, string> = {
