@@ -324,21 +324,35 @@ const label = (node: DirectiveNode, attr?: string): ReactNode =>
  * (shown as that block's title, linked to it, never as the raw id) or plain
  * words ("the parity theorem").
  */
-function OfRef({ of }: { of: string }) {
+const ID_LIKE = /^[a-z0-9]+(-[a-z0-9]+)+$/
+
+/** The words for `of`: a block's title, following a derivation "of" another derivation; null for an unknown id. */
+function ofTitle(of: string, concepts: Record<string, string> | undefined): string | null {
+  let id = of
+  for (let hop = 0; hop < 4; hop++) {
+    const known = concepts?.[id]
+    if (!known) return ID_LIKE.test(id) ? null : id
+    const title = known.includes(': ') ? known.slice(known.indexOf(': ') + 2) : known
+    if (!ID_LIKE.test(title) || !concepts?.[title]) return ID_LIKE.test(title) ? null : title
+    id = title
+  }
+  return null
+}
+
+function OfRef({ of, link = true }: { of: string; link?: boolean }) {
   const ctx = useNotes()
   const did = useDomId()
-  const known = ctx?.concepts?.[of]
-  if (known) {
-    const title = known.includes(': ') ? known.slice(known.indexOf(': ') + 2) : known
+  const title = ofTitle(of, ctx?.concepts)
+  if (!title) return null
+  // In a proof's <summary> a link would be a control inside a control: words only there.
+  if (link && ctx?.concepts?.[of]) {
     return (
       <>
         of <a href={`#${did(of)}`}>{title}</a>
       </>
     )
   }
-  // An id we can't resolve (not in this lesson) is not words for a reader: show nothing.
-  if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(of)) return null
-  return <>of {of}</>
+  return <>of {title}</>
 }
 
 const LEVEL: Record<string, string> = { easy: 'Easy', medium: 'Medium', gate: 'GATE level' }
@@ -434,7 +448,7 @@ function Proof({ node, children }: BlockProps) {
         <span className="nb-kicker">Proof</span>
         {node.attrs.of && (
           <span className="nb-title">
-            <OfRef of={node.attrs.of} />
+            <OfRef of={node.attrs.of} link={false} />
           </span>
         )}
       </summary>
