@@ -1,0 +1,875 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough: GATE 1992 — working set with Δ = 4",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Reference string c c d b c e c e a d, window Δ = 4, initial working set {a, d, e}. Compute the working set at each reference: count the faults and the average number of frames.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "GATE 1992: refs c c d b c e c e a d, Δ = 4",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 120,
+   "cellH": 22,
+   "rows": [
+    [
+     "t",
+     "page",
+     "W before",
+     "result",
+     "|W|"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "fr",
+   "type": "text",
+   "x": 20,
+   "y": 330,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 350,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 370,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 400,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1992: the page reference string is c c d b c e c e a d and the working-set window is Δ = 4. The initial working set at t = 0 is {a, d, e} (a referenced at t = 0, d at t = −1, e at t = −2). A reference faults when its page is not in the working set of the previous 4 references.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "initial W(0,4) = {a, d, e}; fault iff page ∉ W(t−1, 4)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: reference c. W(t−1, 4) = {a, d, e}. c ∉ W -> PAGE FAULT (1 so far). After it, W(t,4) needs 4 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 1   Σ|W| = 4   avg frames so far 4",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=1 c: FAULT, frames 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: reference c. W(t−1, 4) = {a, c, d, e}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 1   Σ|W| = 7   avg frames so far 3.5",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=2 c: hit, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: reference d. W(t−1, 4) = {a, c, d}. d ∈ W -> hit. After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 1   Σ|W| = 10   avg frames so far 3.333",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=3 d: hit, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: reference b. W(t−1, 4) = {a, c, d}. b ∉ W -> PAGE FAULT (2 so far). After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 2   Σ|W| = 13   avg frames so far 3.25",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=4 b: FAULT, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: reference c. W(t−1, 4) = {b, c, d}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 2   Σ|W| = 16   avg frames so far 3.2",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=5 c: hit, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: reference e. W(t−1, 4) = {b, c, d}. e ∉ W -> PAGE FAULT (3 so far). After it, W(t,4) needs 4 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "6",
+        "e",
+        "b,c,d",
+        "FAULT",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 3   Σ|W| = 20   avg frames so far 3.333",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=6 e: FAULT, frames 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: reference c. W(t−1, 4) = {b, c, d, e}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "6",
+        "e",
+        "b,c,d",
+        "FAULT",
+        "4"
+       ],
+       [
+        "7",
+        "c",
+        "b,c,d,e",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 3   Σ|W| = 23   avg frames so far 3.286",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=7 c: hit, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: reference e. W(t−1, 4) = {b, c, e}. e ∈ W -> hit. After it, W(t,4) needs 2 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "6",
+        "e",
+        "b,c,d",
+        "FAULT",
+        "4"
+       ],
+       [
+        "7",
+        "c",
+        "b,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "e",
+        "b,c,e",
+        "hit",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 3   Σ|W| = 25   avg frames so far 3.125",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=8 e: hit, frames 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: reference a. W(t−1, 4) = {c, e}. a ∉ W -> PAGE FAULT (4 so far). After it, W(t,4) needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "6",
+        "e",
+        "b,c,d",
+        "FAULT",
+        "4"
+       ],
+       [
+        "7",
+        "c",
+        "b,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "e",
+        "b,c,e",
+        "hit",
+        "2"
+       ],
+       [
+        "9",
+        "a",
+        "c,e",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 4   Σ|W| = 28   avg frames so far 3.111",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=9 a: FAULT, frames 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: reference d. W(t−1, 4) = {a, c, e}. d ∉ W -> PAGE FAULT (5 so far). After it, W(t,4) needs 4 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "|W|"
+       ],
+       [
+        "1",
+        "c",
+        "a,d,e",
+        "FAULT",
+        "4"
+       ],
+       [
+        "2",
+        "c",
+        "a,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "3",
+        "d",
+        "a,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "a,c,d",
+        "FAULT",
+        "3"
+       ],
+       [
+        "5",
+        "c",
+        "b,c,d",
+        "hit",
+        "3"
+       ],
+       [
+        "6",
+        "e",
+        "b,c,d",
+        "FAULT",
+        "4"
+       ],
+       [
+        "7",
+        "c",
+        "b,c,d,e",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "e",
+        "b,c,e",
+        "hit",
+        "2"
+       ],
+       [
+        "9",
+        "a",
+        "c,e",
+        "FAULT",
+        "3"
+       ],
+       [
+        "10",
+        "d",
+        "a,c,e",
+        "FAULT",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "faults 5   Σ|W| = 32   avg frames so far 3.2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=10 d: FAULT, frames 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total: 5 page faults. Average frames = Σ|W(t,4)| / 10 = 32/10 = 3.2. Both numbers match GATE 1992's key: 5 faults, average 3.2 frames. The working-set model turns 'how many frames does this process need' into a count of distinct pages in a sliding window.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 5 faults, average 3.2 frames",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

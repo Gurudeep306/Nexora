@@ -1,0 +1,646 @@
+{
+ "version": 1,
+ "title": "The thrashing curve: CPU utilisation against degree of multiprogramming",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Model: 100 frames, each process needs 10 pages, a well-fed process uses the CPU 50% of the time, a faulting access is 1000x slower. The knee is at DMP = 10.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "CPU utilisation vs degree of multiprogramming",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "h": 200,
+   "bars": [
+    {
+     "label": "DMP",
+     "value": 0
+    }
+   ],
+   "max": 1.0,
+   "unit": "",
+   "label": "CPU utilisation",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "axis",
+   "type": "text",
+   "x": 20,
+   "y": 292,
+   "text": "DMP →",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 340,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The classic thrashing figure: x-axis = degree of multiprogramming (processes running), y-axis = CPU utilisation (fraction of time doing useful work). Model: each well-fed process keeps the CPU busy half the time (rest is I/O); a thrashing process is 1000x slower because nearly every access faults.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "watch the curve rise, peak, then collapse"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 1: frames per process = 100. ≥ 10: all 1 processes fit their working sets; utilisation rises to 50%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 1: 100 frames each, util 50%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 2: frames per process = 50. ≥ 10: all 2 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 2: 50 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 3: frames per process = 33. ≥ 10: all 3 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 3: 33 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 4: frames per process = 25. ≥ 10: all 4 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 4: 25 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 5: frames per process = 20. ≥ 10: all 5 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 5: 20 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 6: frames per process = 16. ≥ 10: all 6 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 6: 16 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 7: frames per process = 14. ≥ 10: all 7 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 7: 14 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 8: frames per process = 12. ≥ 10: all 8 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 8: 12 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 9: frames per process = 11. ≥ 10: all 9 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 1.0,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 9: 11 frames each, util 100%",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 10: frames per process = 10. ≥ 10: all 10 processes fit their working sets; utilisation rises to 100%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 1.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 10: 10 frames each, util 100%  <- knee: thrashing starts",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 11: frames per process = 9. < 10: working sets do not fit — every process faults constantly; utilisation collapses to 0.55%.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "2",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "3",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "4",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "5",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "6",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "7",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "8",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "9",
+        "value": 1.0,
+        "tone": "success"
+       },
+       {
+        "label": "10",
+        "value": 1.0,
+        "tone": "accent"
+       },
+       {
+        "label": "11",
+        "value": 0.0055,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP 11: 9 frames each, util 0.55%",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The curve peaks at DMP = 10 (utilisation 100%) and collapses for DMP > 10: adding processes past the knee makes the machine SLOWER, because the CPU spends its time servicing page faults instead of running processes. This is thrashing — and GATE 1997's key: it implies excessive page I/O.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "peak at DMP 10, then collapse — thrashing = excessive page I/O",
+      "weight": "bold",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

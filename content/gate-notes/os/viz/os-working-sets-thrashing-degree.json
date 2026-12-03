@@ -1,0 +1,613 @@
+{
+ "version": 1,
+ "title": "Degree of multiprogramming: frames per process vs the working-set need",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "100 frames, each process needs 10 pages. Add processes one by one: frames each = 100/d falls below 10 at d = 11.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "100 frames, each process needs 10 pages",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "procs",
+   "type": "queue",
+   "x": 20,
+   "y": 70,
+   "cell": 34,
+   "items": [],
+   "cap": 12,
+   "label": "processes",
+   "narrow": {
+    "x": 10,
+    "cell": 26
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 140,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "frames each",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": "",
+   "label": "frames per process",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "w": 320
+   }
+  },
+  {
+   "id": "need",
+   "type": "line",
+   "points": [
+    [
+     20,
+     275
+    ],
+    [
+     620,
+     275
+    ]
+   ],
+   "tone": "danger",
+   "dashed": true,
+   "narrow": {
+    "points": [
+     [
+      10,
+      265
+     ],
+     [
+      330,
+      265
+     ]
+    ]
+   }
+  },
+  {
+   "id": "needlab",
+   "type": "text",
+   "x": 26,
+   "y": 291.0,
+   "text": "need = 10 pages",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "danger",
+   "narrow": {
+    "x": 16,
+    "y": 281.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A machine has 100 frames. Every process needs about 10 pages in memory to run without thrashing (its working set). The degree of multiprogramming (DMP) is how many processes run at once; adding a process divides the frames.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "DMP up -> frames per process = 100/d down"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 1: 1 processes share 100 frames -> 100 frames each (plus 0 free). 100 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=1",
+        "value": 100,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=1: 100 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 2: 2 processes share 100 frames -> 50 frames each (plus 0 free). 50 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=2",
+        "value": 50,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=2: 50 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 3: 3 processes share 100 frames -> 33 frames each (plus 1 free). 33 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=3",
+        "value": 33,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=3: 33 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 4: 4 processes share 100 frames -> 25 frames each (plus 0 free). 25 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=4",
+        "value": 25,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=4: 25 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 5: 5 processes share 100 frames -> 20 frames each (plus 0 free). 20 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=5",
+        "value": 20,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=5: 20 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 6: 6 processes share 100 frames -> 16 frames each (plus 4 free). 16 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=6",
+        "value": 16,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=6: 16 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 7: 7 processes share 100 frames -> 14 frames each (plus 2 free). 14 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=7",
+        "value": 14,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=7: 14 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 8: 8 processes share 100 frames -> 12 frames each (plus 4 free). 12 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7",
+       "P8"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=8",
+        "value": 12,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=8: 12 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 9: 9 processes share 100 frames -> 11 frames each (plus 1 free). 11 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7",
+       "P8",
+       "P9"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=9",
+        "value": 11,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=9: 11 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 10: 10 processes share 100 frames -> 10 frames each (plus 0 free). 10 ≥ 10: every process fits its working set — no thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7",
+       "P8",
+       "P9",
+       "P10"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=10",
+        "value": 10,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=10: 10 frames/process >= need 10: OK",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 11: 11 processes share 100 frames -> 9 frames each (plus 1 free). 9 < 10: working sets do NOT fit — faults explode: thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7",
+       "P8",
+       "P9",
+       "P10",
+       "P11"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=11",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=11: 9 frames/process < need 10: THRASHING",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMP = 12: 12 processes share 100 frames -> 8 frames each (plus 4 free). 8 < 10: working sets do NOT fit — faults explode: thrashing.",
+   "patches": [
+    {
+     "id": "procs",
+     "set": {
+      "items": [
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "P5",
+       "P6",
+       "P7",
+       "P8",
+       "P9",
+       "P10",
+       "P11",
+       "P12"
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "d=12",
+        "value": 8,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d=12: 8 frames/process < need 10: THRASHING",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The knee is at DMP = 10: with 100 frames and 10-page working sets, up to 10 processes run cleanly; beyond that each process gets fewer frames than its working set needs, so it faults on almost every access. More processes then means LESS CPU doing useful work — the thrashing curve's collapse.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "knee at DMP=10: beyond it, thrashing",
+      "weight": "bold",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

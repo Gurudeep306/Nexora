@@ -1093,5 +1093,498 @@
       "lru-def"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Locality of reference implies that the next page reference made by a process:",
+    "options": [
+      {
+        "l": "A",
+        "t": "will always be to the page used in the previous reference"
+      },
+      {
+        "l": "B",
+        "t": "is likely to be to one of the pages used in the last few references"
+      },
+      {
+        "l": "C",
+        "t": "will always be to a page already resident in memory"
+      },
+      {
+        "l": "D",
+        "t": "will always cause a page fault"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Locality is an empirical tendency, not a guarantee: the next reference is LIKELY to be to one of the recently used pages.",
+      "'Always' statements (previous page, resident page, always faults) overstate the tendency and are false."
+    ],
+    "concept": "Locality of reference: clustering of references, likely not certain.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Locality says 'likely one of the last few', not 'always the immediately previous page'."
+      },
+      {
+        "answer": "C",
+        "why": "A resident page is not necessarily the next referenced page; locality is about recency, not residency."
+      }
+    ],
+    "blocks": [
+      "locality"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Reference string 1, 2, 3, 1 with working-set window Δ = 3, starting with an empty working set. Using the rule 'fault iff the page is not in W(t−1, Δ)', how many page faults occur?",
+    "answer": 3,
+    "solution": [
+      "t=1: page 1, W before = {} -> fault. t=2: page 2 not in {1} -> fault. t=3: page 3 not in {1,2} -> fault.",
+      "t=4: page 1 IS in {1,2,3} -> hit. Total faults = 3."
+    ],
+    "concept": "Working-set fault rule: fault iff page not among the distinct pages of the previous Δ references.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Counts the hit at t=4 as a fault; page 1 is inside the window {1,2,3}."
+      },
+      {
+        "answer": 1,
+        "why": "Counts only distinct pages (3 distinct pages -> 3 faults is right, but 1 comes from counting the final hit wrongly); the first touch of each of 1, 2, 3 faults."
+      }
+    ],
+    "blocks": [
+      "ws-model",
+      "ws-fault-rule"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Reference string a b c a b with working-set window Δ = 2, starting empty. Compute the working set at each reference and give the TOTAL number of page faults.",
+    "answer": 5,
+    "solution": [
+      "t=1 a: W before {} -> fault, W={a}. t=2 b: not in {a} -> fault, W={a,b}.",
+      "t=3 c: not in {a,b} -> fault, W={b,c}. t=4 a: not in {b,c} -> fault, W={c,a}. t=5 b: not in {c,a} -> fault, W={a,b}.",
+      "All 5 references fault: 5."
+    ],
+    "concept": "With Δ = 2 the window holds only 2 distinct pages, so cycling 3 pages faults every time.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Counts distinct pages instead of faults; with Δ=2 the window cannot hold 3 pages, so every reference to the third page faults."
+      },
+      {
+        "answer": 2,
+        "why": "Forgets the first references also fault (empty initial window)."
+      }
+    ],
+    "blocks": [
+      "ws-model",
+      "ws-fault-rule"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Thrashing in a demand-paged system:",
+    "options": [
+      {
+        "l": "A",
+        "t": "reduces page I/O"
+      },
+      {
+        "l": "B",
+        "t": "decreases the degree of multiprogramming by itself"
+      },
+      {
+        "l": "C",
+        "t": "implies excessive page I/O"
+      },
+      {
+        "l": "D",
+        "t": "improves system performance"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Thrashing means processes have too few frames for their working sets and fault on nearly every reference: the system spends its time on page I/O.",
+      "It does not reduce I/O, does not by itself change the degree of multiprogramming (the OS does that by suspending), and it hurts performance."
+    ],
+    "concept": "Thrashing = excessive page I/O; CPU spent in the fault handler, not on work.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Backwards: thrashing is excessive page I/O."
+      },
+      {
+        "answer": "B",
+        "why": "Suspending processes (an OS decision) decreases the DMP; thrashing itself only makes everything slow."
+      }
+    ],
+    "blocks": [
+      "thrashing-def",
+      "thrash-cause"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A machine has 96 frames. Every running process has a working set of 8 pages. At which degree of multiprogramming d does thrashing begin (first d with fewer than 8 frames per process)?",
+    "answer": 13,
+    "solution": [
+      "Frames per process = floor(96/d). d=12 -> 8 frames (OK). d=13 -> floor(96/13) = 7 < 8 -> thrashing.",
+      "Knee d* = floor(96/8) = 12; thrashing begins at 13."
+    ],
+    "concept": "Knee of the thrashing curve: d* = floor(F/w); thrashing from d*+1.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "12 is the knee (last safe value, exactly 8 frames each); the first bad value is 13."
+      },
+      {
+        "answer": 11,
+        "why": "floor(96/11) = 8, still enough frames; not thrashing yet."
+      }
+    ],
+    "blocks": [
+      "dmp-def",
+      "thrash-curve"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process has 5 frames and its measured page-fault frequency is 0.55, with upper bound U = 0.40 and lower bound L = 0.10. The PFF scheme will:",
+    "options": [
+      {
+        "l": "A",
+        "t": "take a frame away from the process"
+      },
+      {
+        "l": "B",
+        "t": "give the process more frames (or suspend it if none are free)"
+      },
+      {
+        "l": "C",
+        "t": "keep the allocation unchanged"
+      },
+      {
+        "l": "D",
+        "t": "reduce the working-set window Δ"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "PFF 0.55 > U = 0.40: the fault rate is too high, the process is thrashing and needs MORE frames.",
+      "If no frame is free, the working-set strategy suspends it instead."
+    ],
+    "concept": "PFF above the upper bound -> allocate more frames (or suspend); below the lower bound -> give one back.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Backwards: low PFF (below L) is when a frame is taken back; high PFF needs more frames."
+      },
+      {
+        "answer": "C",
+        "why": "0.55 is far above the band [0.10, 0.40]; keeping 5 frames leaves it thrashing."
+      }
+    ],
+    "blocks": [
+      "pff-def",
+      "pff-bounds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Over its last 10,000 memory references a process caused 300 page faults. What is its page-fault frequency (PFF)? Give the value as a decimal.",
+    "answer": 0.03,
+    "solution": [
+      "PFF = faults / references = 300 / 10000 = 0.03."
+    ],
+    "concept": "PFF = faults / references over a recent window.",
+    "common_wrong": [
+      {
+        "answer": 0.3,
+        "why": "Misplaces the decimal: 300/10000 = 0.03, not 0.3."
+      },
+      {
+        "answer": 33.33,
+        "why": "Computes references per fault (10000/300) instead of faults per reference."
+      }
+    ],
+    "blocks": [
+      "pff-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three running processes have working sets of 4, 5 and 3 pages; the machine has 10 frames. Under the working-set strategy, the OS:",
+    "options": [
+      {
+        "l": "A",
+        "t": "initiates a new process because 3 frames are spare"
+      },
+      {
+        "l": "B",
+        "t": "suspends the process with the 5-page working set, since 4+5+3 = 12 > 10"
+      },
+      {
+        "l": "C",
+        "t": "suspends the process with the 3-page working set"
+      },
+      {
+        "l": "D",
+        "t": "does nothing because 3 processes fit in 10 frames"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Sum of working sets = 12 > 10 frames: they cannot all be resident, so the OS suspends one.",
+      "It suspends the LARGEST working set (5 pages); afterwards 4+3 = 7 <= 10 with 3 frames spare."
+    ],
+    "concept": "Working-set strategy: suspend the largest WS when the sum exceeds the frames; initiate when spare frames exist.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Suspending the smallest frees the fewest frames (would leave 9 <= 10 but the rule suspends the largest to free the most)."
+      },
+      {
+        "answer": "D",
+        "why": "Counts processes (3) instead of summing working-set sizes (12 > 10)."
+      }
+    ],
+    "blocks": [
+      "ws-strategy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q09",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following can the operating system do to prevent thrashing in a demand-paged system? (One or more options may be correct.)",
+    "options": [
+      {
+        "l": "A",
+        "t": "Suspend (swap out) a process when the sum of the working-set sizes of running processes exceeds the available frames"
+      },
+      {
+        "l": "B",
+        "t": "Initiate (resume) another process when there are enough extra free frames"
+      },
+      {
+        "l": "C",
+        "t": "Shrink the working-set window Δ until the measured working sets fit in memory"
+      },
+      {
+        "l": "D",
+        "t": "Increase the page size so fewer pages are needed"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A is the working-set strategy (GATE IT 2006 statement 2): suspend when Σ WS > frames. B is statement 1: initiate when spare frames exist.",
+      "C only shrinks the MEASURED window; it does not free frames. D changes page count but not the frames the working set needs; neither is a thrashing remedy."
+    ],
+    "concept": "Load control against thrashing: suspend when Σ WS > frames, initiate when spare frames (IT 2006: both).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Δ is a measurement window; shrinking it hides the problem instead of freeing frames."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "Larger pages reduce the NUMBER of pages but not the bytes of working set; they do not prevent thrashing."
+      }
+    ],
+    "blocks": [
+      "ws-strategy",
+      "thrash-fixes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "int A[8][8] stored row-major; one row (8 elements) is one page; 6 frames; LRU replacement. The code loops column-wise: for (i=0;i<8;i++) for (j=0;j<8;j++) A[j][i] *= 10. How many page faults occur?",
+    "answer": 64,
+    "solution": [
+      "Column access A[j][i] is element j*8+i; page = (j*8+i)/8 = j. Each column touches pages 0..7 (all 8).",
+      "6 frames < 8 pages: by the time page 0 returns in the next column it was evicted -> every one of the 64 accesses faults.",
+      "64 faults (row-major would give only 8)."
+    ],
+    "concept": "Column traversal of a row-major array: stride = one page per step, so with fewer frames than pages every access faults.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "That is the ROW-major count; the column loop jumps a page per access."
+      },
+      {
+        "answer": 48,
+        "why": "Assumes the first column's 8 faults are the only ones and the rest hit; with 6 frames the pages do not survive one column."
+      }
+    ],
+    "blocks": [
+      "prog-structure",
+      "array-traversal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Same array as q10: int A[8][8] row-major, one row per page, 6 frames, LRU, but traversed row-major: for (i=0;i<8;i++) for (j=0;j<8;j++) A[i][j] *= 10. How many page faults occur?",
+    "answer": 8,
+    "solution": [
+      "Row access A[i][j] is element i*8+j; page = i. The loop touches pages 0..7 in order, 8 accesses each.",
+      "Each page faults once on first touch: 8 faults total (6 frames are enough because each page is finished before the next)."
+    ],
+    "concept": "Row-major traversal matches storage order: each page reused while resident -> one fault per page.",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "That is the COLUMN-major count; the row loop stays on one page for 8 accesses."
+      },
+      {
+        "answer": 6,
+        "why": "Counts frames, not pages; 8 distinct pages are touched so 8 faults."
+      }
+    ],
+    "blocks": [
+      "prog-structure",
+      "array-traversal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The minimum number of frames a process must be given is determined by:",
+    "options": [
+      {
+        "l": "A",
+        "t": "the instruction set architecture (how many pages one instruction can touch)"
+      },
+      {
+        "l": "B",
+        "t": "the total physical memory size"
+      },
+      {
+        "l": "C",
+        "t": "the page size"
+      },
+      {
+        "l": "D",
+        "t": "the number of processes in the system"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "An instruction whose operand can straddle a page boundary may need frames for both pages; the ISA sets how many pages one instruction can touch, hence the minimum.",
+      "Below the minimum the process faults forever and can never run."
+    ],
+    "concept": "Minimum frames per process = set by the ISA, clamped in every allocation scheme.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "RAM size limits how many processes can be given the minimum, not what the minimum is."
+      },
+      {
+        "answer": "C",
+        "why": "Page size changes how many bytes a frame holds, not how many pages an instruction spans."
+      }
+    ],
+    "blocks": [
+      "min-frames"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q13",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A TLB has 128 entries and the page size is 4 KB. What is the TLB reach in KB?",
+    "answer": 512,
+    "solution": [
+      "Reach = entries × page size = 128 × 4 KB = 512 KB."
+    ],
+    "concept": "TLB reach = entries × page size: the memory whose translations can be cached at once.",
+    "common_wrong": [
+      {
+        "answer": 128,
+        "why": "Forgets to multiply by the page size."
+      },
+      {
+        "answer": 4,
+        "why": "That is the page size in KB, not the reach."
+      }
+    ],
+    "blocks": [
+      "tlb-reach"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-06-03-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "int D[64][64] stored row-major; each frame holds 256 elements; the process has 14 frames and uses LRU. The code runs for (i=0;i<64;i++) for (j=0;j<64;j++) D[j][i] *= 10 (column traversal). How many page faults occur?",
+    "answer": 1024,
+    "solution": [
+      "Array = 64*64/256 = 16 pages. Column access D[j][i] = element j*64+i; page = (j*64+i)/256. Consecutive j jump 64 elements = 1/4 page, so 4 accesses share a page; one column touches pages 0..15 = all 16 pages.",
+      "16 pages > 14 frames: every page of each column faults -> 16 faults per column.",
+      "Total = 64 columns × 16 = 1024 faults. (Row-major traversal would give only 16.)"
+    ],
+    "concept": "GATE 2023 pattern at smaller size: each column visits all pages; with fewer frames than pages, faults = columns × pages.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "That is the ROW-major count (one fault per page); the column loop revisits evicted pages every column."
+      },
+      {
+        "answer": 64,
+        "why": "Counts one fault per column; each column faults 16 times (once per page)."
+      },
+      {
+        "answer": 4096,
+        "why": "Uses the 128×128 numbers from GATE 2023 instead of this 64×64 array."
+      }
+    ],
+    "blocks": [
+      "prog-structure",
+      "array-traversal"
+    ],
+    "source": "nexora"
   }
 ]

@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "title": "Page-fault frequency control: upper and lower bounds on the fault rate",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A process's page-fault frequency is steered into the band [0.1, 0.4] by giving it more frames above the upper bound and taking one back below the lower bound.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "page-fault frequency (PFF) control",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 90,
+   "w": 600,
+   "h": 170,
+   "bars": [
+    {
+     "label": "PFF",
+     "value": 0
+    }
+   ],
+   "max": 0.6,
+   "unit": "",
+   "label": "page-fault frequency",
+   "narrow": {
+    "x": 10,
+    "y": 100,
+    "w": 320
+   }
+  },
+  {
+   "id": "up",
+   "type": "line",
+   "points": [
+    [
+     20,
+     146.6667
+    ],
+    [
+     620,
+     146.6667
+    ]
+   ],
+   "tone": "danger",
+   "dashed": true,
+   "narrow": {
+    "points": [
+     [
+      10,
+      156.6667
+     ],
+     [
+      330,
+      156.6667
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lo",
+   "type": "line",
+   "points": [
+    [
+     20,
+     231.6667
+    ],
+    [
+     620,
+     231.6667
+    ]
+   ],
+   "tone": "success",
+   "dashed": true,
+   "narrow": {
+    "points": [
+     [
+      10,
+      241.6667
+     ],
+     [
+      330,
+      241.6667
+     ]
+    ]
+   }
+  },
+  {
+   "id": "uplab",
+   "type": "text",
+   "x": 26,
+   "y": 134.66666666666666,
+   "text": "upper 0.4",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "danger",
+   "narrow": {
+    "x": 16,
+    "y": 144.66666666666666
+   }
+  },
+  {
+   "id": "lolab",
+   "type": "text",
+   "x": 26,
+   "y": 219.66666666666666,
+   "text": "lower 0.1",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "success",
+   "narrow": {
+    "x": 16,
+    "y": 229.66666666666666
+   }
+  },
+  {
+   "id": "fr",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 310,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 360,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The page-fault frequency (PFF) of a process is the fraction of its references that fault. The OS watches it against two bounds: upper = 0.4, lower = 0.1. The process starts with 5 frames.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF bounds: lower 0.1 < PFF < upper 0.4; start with 5 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.02. Below the lower bound 0.1: it has spare frames — give one back: 5 -> 4.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.02",
+        "value": 0.02,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.02 -> frames 5 -> 4  (can give one back)",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.02: can give one back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.05. Below the lower bound 0.1: it has spare frames — give one back: 4 -> 3.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.05",
+        "value": 0.05,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.05 -> frames 4 -> 3  (can give one back)",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.05: can give one back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.12. Inside [0.1, 0.4]: keep 3 frames.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.12",
+        "value": 0.12,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.12 -> frames 3 -> 3  (keep)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.12: keep"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.30. Inside [0.1, 0.4]: keep 3 frames.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.30",
+        "value": 0.3,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.30 -> frames 3 -> 3  (keep)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.30: keep"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.55. Above the upper bound 0.4: the process is thrashing — it needs MORE frames: 3 -> 4.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.55",
+        "value": 0.55,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.55 -> frames 3 -> 4  (needs more frames)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.55: needs more frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured PFF = 0.20. Inside [0.1, 0.4]: keep 4 frames.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "PFF 0.20",
+        "value": 0.2,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "PFF 0.20 -> frames 4 -> 4  (keep)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF 0.20: keep"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The PFF scheme keeps each process's fault rate in a healthy band by moving frames between processes: allocate more when PFF > 0.4 (up to 8), take one back when PFF < 0.1 (down to 2). If no frame is free when a process thrashes, the working-set strategy suspends it instead (next scene).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "PFF in band -> stable; no free frame -> suspend (working-set strategy)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

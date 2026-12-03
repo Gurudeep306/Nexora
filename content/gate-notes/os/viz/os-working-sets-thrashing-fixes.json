@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "title": "Fixing thrashing: structure, memory, or load control",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "The GATE 2023 column loop faults 4096 times with 30 frames. Three remedies: row-major order (32), 64 frames (32), or suspending a process.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "same column loop, four situations",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "h": 200,
+   "bars": [
+    {
+     "label": "30 frames",
+     "value": 0,
+     "tone": "danger"
+    },
+    {
+     "label": "row-major",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "64 frames",
+     "value": 0,
+     "tone": "info"
+    },
+    {
+     "label": "suspend 1",
+     "value": 0,
+     "tone": "warning"
+    }
+   ],
+   "max": 4096,
+   "unit": " faults",
+   "label": "page faults of the column loop",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 310,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "When a machine thrashes, there are three legitimate fixes: change the program's structure, add memory, or control the load (suspend processes). Same GATE 2023 column loop in all four bars — only the situation changes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "four situations, one loop — compare the fault counts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Baseline: the column loop with 30 frames for one process -> 4096 faults. The process's working set (32 pages) does not fit in 30 frames: thrashing.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "30 frames",
+        "value": 4096,
+        "tone": "danger"
+       },
+       {
+        "label": "row-major",
+        "value": 0,
+        "tone": "success"
+       },
+       {
+        "label": "64 frames",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "suspend 1",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "30 frames < 32-page WS: 4096 faults — thrashing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Fix 1 — program structure: traverse row-major instead. Same data, same 30 frames: 32 faults. Locality-friendly code shrinks the working set itself, so it fits the frames it has.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "30 frames",
+        "value": 4096,
+        "tone": "danger"
+       },
+       {
+        "label": "row-major",
+        "value": 32,
+        "tone": "success"
+       },
+       {
+        "label": "64 frames",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "suspend 1",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "row-major: 32 faults — structure fix, no extra RAM"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why structure works: row-major touches pages 0…31 in order, 512 accesses per page, so each page is finished before the next — only 32 faults even with 30 frames.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "row order = each page fully used before moving on: 32 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Fix 2 — more memory: give the process 64 frames (or add RAM to the machine): the 32-page working set fits, 32 faults. More RAM cuts the fault rate, which is why adding memory speeds up a paging machine (GATE 2005).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "30 frames",
+        "value": 4096,
+        "tone": "danger"
+       },
+       {
+        "label": "row-major",
+        "value": 32,
+        "tone": "success"
+       },
+       {
+        "label": "64 frames",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "suspend 1",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "64 frames >= 32-page WS: 32 faults — RAM fix"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Fix 3 — load control (working-set strategy / PFF): suspend one of several processes so the others' working sets fit, or move free frames to the thrashing process. Fewer processes with full working sets beat many starved ones.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "30 frames",
+        "value": 4096,
+        "tone": "danger"
+       },
+       {
+        "label": "row-major",
+        "value": 32,
+        "tone": "success"
+       },
+       {
+        "label": "64 frames",
+        "value": 32,
+        "tone": "info"
+       },
+       {
+        "label": "suspend 1",
+        "value": 32,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "suspend a process -> its frames free up -> running WS fit -> faults collapse"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In this example suspending one of two processes (or PFF moving frames over) leaves 60 frames for the survivor — its 32-page working set fits, so it faults only 32 times. The OS trades degree of multiprogramming for low fault rate.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "load control: fewer processes, full working sets -> 32 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 4096 faults thrashing vs 32 faults with any one fix. Detect thrashing by watching the page-fault frequency (PFF) climb; then apply structure, memory, or load control — in that order of cheapness.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4096 -> 32 faults: fix structure first, then RAM, then suspend",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

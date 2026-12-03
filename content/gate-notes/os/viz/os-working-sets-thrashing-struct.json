@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "title": "Program structure in code: the same array, two loops, two fault counts",
+ "width": 640,
+ "height": 362,
+ "narrow": {
+  "width": 340,
+  "height": 372,
+  "below": 560
+ },
+ "intro": "A[8][8] row-major, 6 frames. Run the row-major loop (8 faults), then the column-major loop (64 faults).",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "same array, two loops — watch the fault counters",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "lineH": 24,
+   "lines": [
+    "for (i = 0; i < 8; i++)  // row",
+    "  for (j = 0; j < 8; j++)",
+    "    A[i][j] *= 10;",
+    "",
+    "for (i = 0; i < 8; i++)  // col",
+    "  for (j = 0; j < 8; j++)",
+    "    A[j][i] *= 10;"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 20,
+   "y": 252,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 262,
+    "size": 11
+   }
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 288,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 322,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 332,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both loops do exactly the same 64 multiplications on the same array A[8][8]. The only difference is the order the elements are visited — and with 6 frames that order decides everything.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "same work, different order — the order decides the faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Loop 1 starts (row-major): the outer loop fixes row i, the inner walks j. Line 1 highlighted.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "text": "row loop running..."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "loop 1: for i: for j: A[i][j]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A[i][j] with j inner walks memory in order: A[0][0..7] are all on page 0, then A[1][0..7] on page 1, etc. Each page is reused 8 times while resident — locality in the code itself.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "text": "row loop: 8 faults",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "row-major loop: 8 faults (1 per page)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Loop 1 finishes: 8 faults for 64 multiplications.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "text": "row loop done: 8 faults",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Loop 2 starts (column-major): outer fixes column i, inner walks j over A[j][i]. Line 5 highlighted.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "text": "col loop running..."
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "loop 2: for i: for j: A[j][i]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A[j][i] jumps 8 elements (= one page) per step: the page sequence is 0,1,2,…,7,0,1,… — and with 6 frames, by the time page 0 comes back it has been evicted. Every access faults.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "text": "col loop: 64 faults",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "col-major loop: 64 faults — stride = 1 page"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Loop 2 finishes: 64 faults for the SAME 64 multiplications — 8x worse.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "text": "col loop done: 64 faults",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lesson: match the traversal to the storage order. Row-major array -> rows outside. It costs nothing and divides faults by 8 here — the cheapest performance fix in the whole chapter.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "8 vs 64: traverse in storage order",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
