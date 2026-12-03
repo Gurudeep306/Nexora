@@ -1,0 +1,767 @@
+{
+ "version": 1,
+ "title": "GATE 2014: when does C complete its first I/O?",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "A (t=0), B (t=5), C (t=10) each compute t_c then do 500 ms of I/O on their own device: A 100 ms, B 350 ms, C 200 ms per computation. Round robin, time slice 50 ms, negligible overhead. Only the first loop iteration is drawn; the cycle then repeats.",
+ "elements": [
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 54,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 76,
+   "y": 40,
+   "w": 544,
+   "h": 26,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 11,
+   "cursor": 0,
+   "narrow": {
+    "x": 56,
+    "w": 272
+   }
+  },
+  {
+   "id": "lioA",
+   "type": "text",
+   "x": 20,
+   "y": 114,
+   "text": "A I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioA",
+   "type": "gantt",
+   "x": 76,
+   "y": 100,
+   "w": 544,
+   "h": 26,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 11,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 56,
+    "w": 272
+   }
+  },
+  {
+   "id": "lioB",
+   "type": "text",
+   "x": 20,
+   "y": 162,
+   "text": "B I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioB",
+   "type": "gantt",
+   "x": 76,
+   "y": 148,
+   "w": 544,
+   "h": 26,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 11,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 56,
+    "w": 272
+   }
+  },
+  {
+   "id": "lioC",
+   "type": "text",
+   "x": 20,
+   "y": 210,
+   "text": "C I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 12,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioC",
+   "type": "gantt",
+   "x": 76,
+   "y": 196,
+   "w": 544,
+   "h": 26,
+   "t0": 0,
+   "t1": 1000,
+   "bars": [],
+   "size": 11,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 56,
+    "w": 272
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 252,
+   "cell": 40,
+   "items": [],
+   "cap": 3,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 316,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A runs 0–50.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       }
+      ],
+      "cursor": 50
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "A 0–50"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 50–100.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       }
+      ],
+      "cursor": 100
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "B 50–100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 100–150.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       }
+      ],
+      "cursor": 150
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "A",
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "C 100–150"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A runs 150–200. A's first computation (100 ms) is done: it starts 500 ms of I/O and leaves the ready queue, giving up the rest of its slice.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       }
+      ],
+      "cursor": 200
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B",
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 200,
+        "to": 700,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "A 150–200"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 200–250.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       }
+      ],
+      "cursor": 250
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "B 200–250"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 250–300.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "C"
+       }
+      ],
+      "cursor": 300
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "C 250–300"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 300–350.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "C"
+       },
+       {
+        "from": 300,
+        "to": 350,
+        "label": "B"
+       }
+      ],
+      "cursor": 350
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "B 300–350"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 350–400.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "C"
+       },
+       {
+        "from": 300,
+        "to": 350,
+        "label": "B"
+       },
+       {
+        "from": 350,
+        "to": 400,
+        "label": "C"
+       }
+      ],
+      "cursor": 400
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "C 350–400"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B runs 400–450.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "C"
+       },
+       {
+        "from": 300,
+        "to": 350,
+        "label": "B"
+       },
+       {
+        "from": 350,
+        "to": 400,
+        "label": "C"
+       },
+       {
+        "from": 400,
+        "to": 450,
+        "label": "B"
+       }
+      ],
+      "cursor": 450
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "C"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "B 400–450"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C runs 450–500. C's first computation (200 ms) is done: it starts 500 ms of I/O and leaves the ready queue, giving up the rest of its slice.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 50,
+        "label": "A"
+       },
+       {
+        "from": 50,
+        "to": 100,
+        "label": "B"
+       },
+       {
+        "from": 100,
+        "to": 150,
+        "label": "C"
+       },
+       {
+        "from": 150,
+        "to": 200,
+        "label": "A"
+       },
+       {
+        "from": 200,
+        "to": 250,
+        "label": "B"
+       },
+       {
+        "from": 250,
+        "to": 300,
+        "label": "C"
+       },
+       {
+        "from": 300,
+        "to": 350,
+        "label": "B"
+       },
+       {
+        "from": 350,
+        "to": 400,
+        "label": "C"
+       },
+       {
+        "from": 400,
+        "to": 450,
+        "label": "B"
+       },
+       {
+        "from": 450,
+        "to": 500,
+        "label": "C"
+       }
+      ],
+      "cursor": 500
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 1000,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "C 450–500"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C's first computation ends at 500; its I/O runs 500–1000, so C completes its first I/O at 1000 ms — the answer (1000). A process in I/O takes no turns, which is why B and C get their slices sooner.",
+   "patches": [
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 500,
+        "to": 1000,
+        "label": "I/O",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "cursor": 1000
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "C first I/O done: 1000 ms"
+     }
+    }
+   ]
+  }
+ ]
+}

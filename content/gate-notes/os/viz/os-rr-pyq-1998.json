@@ -1,0 +1,374 @@
+{
+ "version": 1,
+ "title": "GATE 1998: the quantum that minimises switching overhead",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "n processes share the CPU round-robin, each switch costs s seconds, and every process must get its turn at least every t seconds. Overhead is minimised by the LARGEST allowed q, so we solve the guarantee for q. Here t = 100 s, s = 1 s.",
+ "elements": [
+  {
+   "id": "cd",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "lineH": 30,
+   "lines": [
+    "next turn within (n-1)q + ns",
+    "guarantee: that gap <= t",
+    "(n-1)q + ns <= t",
+    "(n-1)q <= t - ns",
+    "q <= (t - ns)/(n-1)   <- option A"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 220,
+   "cellW": 130,
+   "cellH": 26,
+   "rows": [
+    [
+     "n",
+     "max q"
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "6",
+     ""
+    ],
+    [
+     "8",
+     ""
+    ],
+    [
+     "10",
+     ""
+    ],
+    [
+     "12",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 40,
+    "cellW": 110
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 420,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "After a process's turn ends, the other n − 1 processes each run at most one quantum and there are n switches, so the gap is at most (n − 1)q + ns.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 0,
+      "marks": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The promise 'a turn at least every t seconds' means this gap must not exceed t.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 1,
+      "marks": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Setting the worst-case gap against the promise: (n − 1)q + ns ≤ t.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 2,
+      "marks": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Isolating q: (n − 1)q ≤ t − ns.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3,
+      "marks": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So q ≤ (t − ns)/(n − 1) — option A. Minimising overhead means making q as LARGE as this allows, so the inequality direction matters: q must be ≤, not ≥.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 4,
+      "marks": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With t = 100 s and s = 1 s, n = 4 processes allow at most q = (100 − 4·1)/(4 − 1) = 32 s. More processes means a smaller allowed quantum — the same t must be shared among more turns and more switches.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "max q"
+       ],
+       [
+        "4",
+        "32"
+       ],
+       [
+        "6",
+        ""
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "10",
+        ""
+       ],
+       [
+        "12",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With t = 100 s and s = 1 s, n = 6 processes allow at most q = (100 − 6·1)/(6 − 1) = 18.8 s. More processes means a smaller allowed quantum — the same t must be shared among more turns and more switches.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "max q"
+       ],
+       [
+        "4",
+        "32"
+       ],
+       [
+        "6",
+        "18.8"
+       ],
+       [
+        "8",
+        ""
+       ],
+       [
+        "10",
+        ""
+       ],
+       [
+        "12",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With t = 100 s and s = 1 s, n = 8 processes allow at most q = (100 − 8·1)/(8 − 1) = 13.1429 s. More processes means a smaller allowed quantum — the same t must be shared among more turns and more switches.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "max q"
+       ],
+       [
+        "4",
+        "32"
+       ],
+       [
+        "6",
+        "18.8"
+       ],
+       [
+        "8",
+        "13.14"
+       ],
+       [
+        "10",
+        ""
+       ],
+       [
+        "12",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With t = 100 s and s = 1 s, n = 10 processes allow at most q = (100 − 10·1)/(10 − 1) = 10 s. More processes means a smaller allowed quantum — the same t must be shared among more turns and more switches.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "max q"
+       ],
+       [
+        "4",
+        "32"
+       ],
+       [
+        "6",
+        "18.8"
+       ],
+       [
+        "8",
+        "13.14"
+       ],
+       [
+        "10",
+        "10"
+       ],
+       [
+        "12",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With t = 100 s and s = 1 s, n = 12 processes allow at most q = (100 − 12·1)/(12 − 1) = 8 s. More processes means a smaller allowed quantum — the same t must be shared among more turns and more switches.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "max q"
+       ],
+       [
+        "4",
+        "32"
+       ],
+       [
+        "6",
+        "18.8"
+       ],
+       [
+        "8",
+        "13.14"
+       ],
+       [
+        "10",
+        "10"
+       ],
+       [
+        "12",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The answer is q ≤ (t − ns)/(n − 1) (option A). Options B and D have the inequality backwards, and C divides by n + 1: none of them comes from the gap count (n − 1)q + ns.",
+   "patches": [
+    {
+     "id": "know",
+     "set": {
+      "text": "q ≤ (t − ns)/(n − 1): option A"
+     }
+    }
+   ]
+  }
+ ]
+}
