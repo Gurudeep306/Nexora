@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "Strict alternation: the turn variable",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "Process 0: while(turn==1); CS; turn=1. Process 1: while(turn==0); CS; turn=0. turn starts at 0. Watch P try to enter twice while Q stays in its remainder.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 44,
+   "cellW": 152,
+   "cellH": 24,
+   "rows": [
+    [
+     "step",
+     "P",
+     "Q",
+     "in CS"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 81
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Process 0: while(turn==1); CS; turn=1. Process 1: while(turn==0); CS; turn=0. turn starts at 0. Watch P try to enter twice while Q stays in its remainder.",
+   "patches": []
+  },
+  {
+   "caption": "P is allowed in immediately: turn = 0 means P's turn. Q stays in its remainder (private work).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P is inside the critical section alone — mutual exclusion holds so far.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ],
+       [
+        "1",
+        "in CS",
+        "idle",
+        "P"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P leaves and hands the turn to Q by setting turn = 1.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ],
+       [
+        "1",
+        "in CS",
+        "idle",
+        "P"
+       ],
+       [
+        "2",
+        "turn=1",
+        "idle",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P wants the critical section a second time, but its entry test is while(turn==1) — and turn is 1, so P blocks.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ],
+       [
+        "1",
+        "in CS",
+        "idle",
+        "P"
+       ],
+       [
+        "2",
+        "turn=1",
+        "idle",
+        "none"
+       ],
+       [
+        "3",
+        "wants in",
+        "idle",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q is not trying to enter, so it never sets turn back to 0. Nobody is in the critical section, yet P can never enter: the progress requirement is violated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ],
+       [
+        "1",
+        "in CS",
+        "idle",
+        "P"
+       ],
+       [
+        "2",
+        "turn=1",
+        "idle",
+        "none"
+       ],
+       [
+        "3",
+        "wants in",
+        "idle",
+        "none"
+       ],
+       [
+        "4",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is the flaw GATE 2016 asks about: the turn variable forces strict alternation, so a process that wants to enter twice in a row must wait for the other one, even if the other never wants in.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "0",
+        "passes",
+        "idle",
+        "none"
+       ],
+       [
+        "1",
+        "in CS",
+        "idle",
+        "P"
+       ],
+       [
+        "2",
+        "turn=1",
+        "idle",
+        "none"
+       ],
+       [
+        "3",
+        "wants in",
+        "idle",
+        "none"
+       ],
+       [
+        "4",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "5",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Strict alternation gives mutual exclusion and bounded waiting, but violates progress: P must let Q go in between two of its own entries, even when Q never asks. (GATE 2016-2, answer: progress is violated.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Strict alternation gives mutual exclusion and bo",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

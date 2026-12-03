@@ -1,0 +1,357 @@
+{
+ "version": 1,
+ "title": "The four sections of every process",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "A process loops forever through remainder, entry, critical section and exit. Only the critical section touches shared data.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four sections; only one is shared.",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "rem",
+   "type": "node",
+   "cx": 90,
+   "cy": 150,
+   "r": 30,
+   "label": "remainder",
+   "size": 11,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 80
+   }
+  },
+  {
+   "id": "ent",
+   "type": "node",
+   "cx": 240,
+   "cy": 150,
+   "r": 30,
+   "label": "entry",
+   "size": 11,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 140
+   }
+  },
+  {
+   "id": "cs",
+   "type": "node",
+   "cx": 390,
+   "cy": 150,
+   "r": 34,
+   "label": "critical\nsection",
+   "size": 11,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 200
+   }
+  },
+  {
+   "id": "exi",
+   "type": "node",
+   "cx": 540,
+   "cy": 150,
+   "r": 30,
+   "label": "exit",
+   "size": 11,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 260
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "rem",
+   "to": "ent",
+   "only": "wide"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "ent",
+   "to": "cs",
+   "only": "wide"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "cs",
+   "to": "exi",
+   "only": "wide"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "exi",
+   "to": "rem",
+   "curve": -0.35,
+   "only": "wide"
+  },
+  {
+   "id": "loop",
+   "type": "loop",
+   "on": "rem",
+   "angle": 200,
+   "size": 26,
+   "label": "repeat forever",
+   "head": "end",
+   "only": "wide"
+  },
+  {
+   "id": "l1",
+   "type": "arrow",
+   "from": [
+    354.0,
+    150
+   ],
+   "to": [
+    354.0,
+    116
+   ],
+   "only": "narrow",
+   "narrow": {
+    "from": [
+     204.0,
+     80
+    ],
+    "to": [
+     204.0,
+     106
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "type": "arrow",
+   "from": [
+    354.0,
+    150
+   ],
+   "to": [
+    354.0,
+    112
+   ],
+   "only": "narrow",
+   "narrow": {
+    "from": [
+     204.0,
+     140
+    ],
+    "to": [
+     204.0,
+     162
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "type": "arrow",
+   "from": [
+    354.0,
+    150
+   ],
+   "to": [
+    354.0,
+    116
+   ],
+   "only": "narrow",
+   "narrow": {
+    "from": [
+     204.0,
+     200
+    ],
+    "to": [
+     204.0,
+     226
+    ]
+   }
+  },
+  {
+   "id": "l4",
+   "type": "arrow",
+   "from": [
+    274.0,
+    160
+   ],
+   "to": [
+    274.0,
+    140
+   ],
+   "only": "narrow",
+   "narrow": {
+    "from": [
+     124.0,
+     270
+    ],
+    "to": [
+     124.0,
+     70
+    ]
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 230,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0,
+    "y": 330
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every process that shares data has this shape: a loop of remainder → entry → critical section → exit. The critical section is the only part that touches the shared variable; everything else is private.",
+   "patches": []
+  },
+  {
+   "caption": "Think of a shared printer: the remainder is your own document being edited, the entry is queuing for the printer, the critical section is the few seconds the printer actually prints your page, the exit is handing the printer over.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "analogy: a shared printer — queue, print, hand over"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The remainder section: the process does its own private work. It must never block the others — that is why the progress requirement talks about processes NOT in their remainder.",
+   "patches": [
+    {
+     "id": "rem",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "section 1 of 4: remainder"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The entry section: the process announces it wants the critical section and waits until it is allowed in. This is the code a solution must provide.",
+   "patches": [
+    {
+     "id": "ent",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "section 2 of 4: entry section"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The critical section: the code that accesses the shared variable or resource. At most one process may be here at a time — mutual exclusion.",
+   "patches": [
+    {
+     "id": "cs",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "section 3 of 4: critical section"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The exit section: the process releases the resource and tidies up shared flags. After this it is back in the remainder.",
+   "patches": [
+    {
+     "id": "exi",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "section 4 of 4: exit section"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The critical section is usually tiny — a few lines that update a shared counter, write a shared buffer, change a shared file. Everything else in the program can run concurrently with anything.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "only the critical section needs protection"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A critical-section solution only writes the entry and exit sections. The three requirements — mutual exclusion, progress, bounded waiting — are promises about what happens between entry and exit. The loop then repeats forever.",
+   "patches": [
+    {
+     "id": "rem",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ent",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "exi",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entry+exit sections are the solution"
+     }
+    }
+   ]
+  }
+ ]
+}

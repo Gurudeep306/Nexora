@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "title": "The same update made atomic",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "Same two processes, same counter — but now each increment is one indivisible instruction. Both possible orders end at 2.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "What if the update were atomic?",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "cp",
+   "type": "code",
+   "x": 20,
+   "y": 44,
+   "w": 270,
+   "lineH": 20,
+   "lines": [
+    "counter = counter + 1",
+    "(atomic)"
+   ],
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 8,
+    "w": 156,
+    "size": 10
+   }
+  },
+  {
+   "id": "cq",
+   "type": "code",
+   "x": 350,
+   "y": 44,
+   "w": 270,
+   "lineH": 20,
+   "lines": [
+    "counter = counter + 1",
+    "(atomic)"
+   ],
+   "numbers": true,
+   "size": 12,
+   "narrow": {
+    "x": 176,
+    "w": 156,
+    "size": 10
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 150,
+   "h": 44,
+   "label": "counter = 0",
+   "tone": "ink",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 128,
+    "w": 100
+   }
+  },
+  {
+   "id": "rp",
+   "type": "box",
+   "x": 190,
+   "y": 130,
+   "w": 130,
+   "h": 44,
+   "label": "P: waiting",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 116,
+    "y": 128,
+    "w": 100
+   }
+  },
+  {
+   "id": "rq",
+   "type": "box",
+   "x": 340,
+   "y": 130,
+   "w": 130,
+   "h": 44,
+   "label": "Q: waiting",
+   "tone": "muted",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 224,
+    "y": 128,
+    "w": 108
+   }
+  },
+  {
+   "id": "order",
+   "type": "text",
+   "x": 320.0,
+   "y": 206,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 200
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 232,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0,
+    "y": 226
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Same two processes, same counter = 0 — but now “counter = counter + 1” is a single indivisible machine instruction, like a hardware test-and-set.",
+   "patches": []
+  },
+  {
+   "caption": "An indivisible instruction cannot be interrupted: no other process can run between its read of the counter and its write back. That closed window is what a critical section tries to create in software.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "No window between read and write."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The scheduler picks P first. P's instruction starts: it will read the counter and write back counter + 1 without any interruption in between.",
+   "patches": [
+    {
+     "id": "cp",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: runs",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P's atomic instruction completes in one step: counter goes 0 → 1. There was no window for Q to read the old value, because the read and the write are one instruction.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rp",
+     "set": {
+      "label": "P: wrote 1"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the scheduler picks Q. Q's instruction reads the current value — which is now 1, because P's write already landed.",
+   "patches": [
+    {
+     "id": "cq",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: runs",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cp",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q's atomic instruction completes: counter goes 1 → 2. Both increments survived, because each read saw the other's write.",
+   "patches": [
+    {
+     "id": "mem",
+     "set": {
+      "label": "counter = 2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "label": "Q: wrote 2",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "order",
+     "set": {
+      "text": "order: P  Q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare with the previous scene: with three separate instructions, 18 of 20 interleavings ended at 1. With one atomic instruction, every interleaving ends at 2.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "atomic: always 2   |   three instructions: often 1",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only two orders exist (P first or Q first) and both end at counter = 2. Atomicity of the read-modify-write is what protects the shared variable — real machines do not give it for free, which is the whole point of the critical-section problem.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "counter = 2 — correct in every interleaving",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

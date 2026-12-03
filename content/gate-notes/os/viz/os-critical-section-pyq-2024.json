@@ -1,0 +1,344 @@
+{
+ "version": 1,
+ "title": "GATE 2024 walkthrough: possible (a, b) pairs",
+ "width": 640,
+ "height": 258,
+ "narrow": {
+  "width": 340,
+  "height": 258,
+  "below": 560
+ },
+ "intro": "All 6 interleavings of T1's and T2's statements on a = b = 1, and the resulting (a, b) pairs.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "a=b=1. T1: +1,+1. T2: *2,*2.",
+   "anchor": "middle",
+   "size": 11,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 46,
+   "cellW": 202,
+   "cellH": 22,
+   "rows": [
+    [
+     "interleaving",
+     "a",
+     "b"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 108
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 236,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2024-1: T1 runs “a = a + 1; b = b + 1” and T2 runs “b = 2*b; a = 2*a”, starting from a = b = 1. Each statement is atomic. The four statements can interleave in C(4,2) = 6 orders.",
+   "patches": []
+  },
+  {
+   "caption": "Order T11 T12 T21 T22: final (a, b) = (4, 4).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order T11 T21 T12 T22: final (a, b) = (4, 3).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ],
+       [
+        "T11 T21 T12 T22",
+        "4",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order T11 T21 T22 T12: final (a, b) = (4, 3).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ],
+       [
+        "T11 T21 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T11 T21 T22 T12",
+        "4",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order T21 T11 T12 T22: final (a, b) = (4, 3).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ],
+       [
+        "T11 T21 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T11 T21 T22 T12",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T11 T12 T22",
+        "4",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order T21 T11 T22 T12: final (a, b) = (4, 3).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ],
+       [
+        "T11 T21 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T11 T21 T22 T12",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T11 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T11 T22 T12",
+        "4",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order T21 T22 T11 T12: final (a, b) = (3, 3).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "interleaving",
+        "a",
+        "b"
+       ],
+       [
+        "T11 T12 T21 T22",
+        "4",
+        "4"
+       ],
+       [
+        "T11 T21 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T11 T21 T22 T12",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T11 T12 T22",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T11 T22 T12",
+        "4",
+        "3"
+       ],
+       [
+        "T21 T22 T11 T12",
+        "3",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 6 orders give (a, b) ∈ {(4,4), (4,3), (3,3)} — three distinct combinations, matching option A of GATE 2024-1. Note (3,4) never occurs: for a = 3, T1's a-increment must be last, and then T2's a-doubling ran before it, giving a = 4.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "possible (a,b): (4,4), (4,3), (3,3) → option A",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

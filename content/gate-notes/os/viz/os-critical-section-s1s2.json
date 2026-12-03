@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "GATE 2010's S1/S2 method: mutual exclusion yes, progress no",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "P1: while(S1==S2); CS; S1=S2.  P2: while(S1!=S2); CS; S2=not(S1).  Initial S1, S2 random. Start from S1=0, S2=0.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 44,
+   "cellW": 152,
+   "cellH": 24,
+   "rows": [
+    [
+     "step",
+     "P",
+     "Q",
+     "in CS"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 81
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 270,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1: while(S1==S2); CS; S1=S2.  P2: while(S1!=S2); CS; S2=not(S1).  Initial S1, S2 random. Start from S1=0, S2=0.",
+   "patches": []
+  },
+  {
+   "caption": "With S1 = S2 = 0, P1's entry test while(S1==S2) is true, so P1 blocks at the entry. P2 is in its remainder, doing private work.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nothing changes the variables: P2's exit (S2 = not(S1)) only runs after P2 enters the CS, and P2 is not trying. Nobody is in the CS, yet P1 can never enter — progress is violated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ],
+       [
+        "2",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mutual exclusion, on the other hand, always holds: P1 enters only when S1≠S2 and P2 enters only when S1==S2 — the two conditions are exact opposites, so both can never pass at the same time.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ],
+       [
+        "2",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The only way to unblock P1 is a change to S1 or S2, and only an exit section changes them — but P2 is in its remainder and never reaches its exit. The wait is unbounded.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ],
+       [
+        "2",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3b",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the method achieves mutual exclusion but not progress — exactly GATE 2010's answer (option A). The initial values are random, so the blocking case can really occur.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ],
+       [
+        "2",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3b",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "4",
+        "blocked",
+        "remainder",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contrast: with S1≠S2 (e.g. S1=1, S2=0), P1 passes immediately and P2 would block. Which case you land in depends on the random initial values — so progress is not guaranteed.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "1",
+        "blocked",
+        "idle",
+        "none"
+       ],
+       [
+        "2",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "3b",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "4",
+        "blocked",
+        "remainder",
+        "none"
+       ],
+       [
+        "5",
+        "passes",
+        "idle",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's and P2's entry conditions are complementary, so they can never both be inside (mutual exclusion holds) — but when S1==S2 and only P1 wants in, P1 waits forever (progress fails). GATE 2010 answer: A.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P1's and P2's entry conditions are complementary",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

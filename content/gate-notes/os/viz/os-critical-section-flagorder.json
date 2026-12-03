@@ -1,0 +1,456 @@
+{
+ "version": 1,
+ "title": "Two orders of two flag statements — opposite failures",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "wants[] flags, all false. Top: check the other's flag, THEN set your own (mutual exclusion fails). Bottom: set your own flag, THEN check the other's (deadlock).",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 16,
+   "y": 44,
+   "cellW": 152,
+   "cellH": 24,
+   "rows": [
+    [
+     "step",
+     "P",
+     "Q",
+     "in CS"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "cellW": 81
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "anchor": "middle",
+   "size": 12,
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "wants[] flags, all false. Top: check the other's flag, THEN set your own (mutual exclusion fails). Bottom: set your own flag, THEN check the other's (deadlock).",
+   "patches": []
+  },
+  {
+   "caption": "CHECK-THEN-SET order: both processes first check the other's flag (both false) and both pass their entry test before either sets its own flag.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both are now inside the critical section together — mutual exclusion is violated. The check and the set are separate statements, so the interleaving breaks them apart.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P+Q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SET-THEN-CHECK order (GATE 2007's construct): both set their flags first, then each sees the other's flag true.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "B1",
+        "w0=true",
+        "w1=true",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both spin forever: each waits for the other to leave, but neither ever entered. Nobody is in the CS and nobody can enter — progress is violated (a deadlock).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "B1",
+        "w0=true",
+        "w1=true",
+        "none"
+       ],
+       [
+        "B2",
+        "waits w1",
+        "waits w0",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Mutual exclusion still holds here (they can never both be inside), but the two processes deadlock. GATE 2007's answer: it does not prevent deadlock, but ensures mutual exclusion.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "B1",
+        "w0=true",
+        "w1=true",
+        "none"
+       ],
+       [
+        "B2",
+        "waits w1",
+        "waits w0",
+        "none"
+       ],
+       [
+        "B3",
+        "waits w1",
+        "waits w0",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If only ONE process sets its flag (the other is in its remainder), that process enters fine — so the protocol is not always stuck; the failure needs both to want in at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "B1",
+        "w0=true",
+        "w1=true",
+        "none"
+       ],
+       [
+        "B2",
+        "waits w1",
+        "waits w0",
+        "none"
+       ],
+       [
+        "B3",
+        "waits w1",
+        "waits w0",
+        "none"
+       ],
+       [
+        "C1",
+        "w0=false",
+        "w1=false",
+        "none"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With w1 false, P passes its while loop and enters alone. The deadlock above needed w0 = w1 = 1 at the same time.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "P",
+        "Q",
+        "in CS"
+       ],
+       [
+        "A1",
+        "checks w1",
+        "checks w0",
+        "none"
+       ],
+       [
+        "A2",
+        "in CS",
+        "in CS",
+        "P+Q"
+       ],
+       [
+        "B1",
+        "w0=true",
+        "w1=true",
+        "none"
+       ],
+       [
+        "B2",
+        "waits w1",
+        "waits w0",
+        "none"
+       ],
+       [
+        "B3",
+        "waits w1",
+        "waits w0",
+        "none"
+       ],
+       [
+        "C1",
+        "w0=false",
+        "w1=false",
+        "none"
+       ],
+       [
+        "C2",
+        "in CS",
+        "idle",
+        "P"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The order of two shared-memory statements decides which requirement breaks: check-then-set breaks mutual exclusion; set-then-check breaks progress (deadlock). Neither order alone solves the problem.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "The order of two shared-memory statements decide",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}
