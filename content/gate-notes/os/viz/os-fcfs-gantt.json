@@ -1,68 +1,81 @@
 {
  "version": 1,
- "title": "FCFS: the Gantt chart, one dispatch at a time",
+ "title": "FCFS: arrivals, queue and Gantt chart together",
  "width": 640,
  "height": 400,
  "narrow": {
   "width": 340,
-  "height": 450,
+  "height": 406,
   "below": 560
  },
- "intro": "Four processes arrive at times 0, 1, 2 and 4. The CPU is free and the ready queue is empty. FCFS runs them in the order they arrive, each to the end of its burst.",
+ "intro": "Four processes arrive at times 0, 1, 2 and 4 with bursts 5, 3, 8 and 2. FCFS runs them in arrival order, each to the end of its burst. Watch the ready queue, the Gantt chart and the table grow together.",
  "elements": [
   {
    "id": "cpu",
    "type": "box",
    "x": 20,
-   "y": 34,
-   "w": 96,
-   "h": 48,
+   "y": 28,
+   "w": 104,
+   "h": 42,
    "label": "CPU idle",
    "tone": "muted",
-   "size": 14,
+   "size": 13,
    "narrow": {
-    "w": 84
+    "x": 10,
+    "w": 96
    }
   },
   {
    "id": "rq",
    "type": "queue",
-   "x": 160,
-   "y": 46,
+   "x": 170,
+   "y": 36,
    "cell": 46,
    "items": [],
    "cap": 4,
-   "label": "ready queue (FCFS: join at the back)",
+   "label": "ready queue",
    "mono": true,
    "narrow": {
-    "x": 20,
-    "y": 120,
-    "cell": 44
+    "x": 150,
+    "cell": 42
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 100,
+   "text": "nothing yet",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
    }
   },
   {
    "id": "g",
    "type": "gantt",
    "x": 20,
-   "y": 150,
+   "y": 126,
    "w": 600,
-   "h": 40,
+   "h": 38,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "cursor": 0,
    "label": "Gantt chart",
    "narrow": {
-    "y": 214,
-    "w": 300
+    "x": 10,
+    "y": 138,
+    "w": 320
    }
   },
   {
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 240,
-   "cellW": 92,
+   "y": 196,
+   "cellW": 96,
    "cellH": 26,
    "rows": [
     [
@@ -110,14 +123,29 @@
    "mono": true,
    "narrow": {
     "x": 10,
-    "y": 300,
-    "cellW": 53
+    "y": 202,
+    "cellW": 53,
+    "cellH": 24
+   }
+  },
+  {
+   "id": "avg",
+   "type": "text",
+   "x": 20,
+   "y": 356,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 362,
+    "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "t = 0: the CPU is free, so the dispatcher takes the front of the queue, P1. P1 arrived at 0 and starts at once: it waits 0. It runs its whole burst and ends at 5. Waiting behind it: nobody.",
+   "caption": "t = 0: P1 arrives and the ready queue is empty, so the dispatcher gives it the CPU at once (waiting 0). It runs its whole burst of 5 and ends at 5.",
    "patches": [
     {
      "id": "cpu",
@@ -128,9 +156,9 @@
      }
     },
     {
-     "id": "rq",
+     "id": "know",
      "set": {
-      "items": []
+      "text": "P1 running 0-5; nobody waiting"
      }
     },
     {
@@ -210,7 +238,67 @@
    ]
   },
   {
-   "caption": "t = 5: the CPU is free, so the dispatcher takes the front of the queue, P2. P2 arrived at 1 and starts at 5, so it waited 5 − 1 = 4. It runs its whole burst and ends at 8. Waiting behind it: P3, P4.",
+   "caption": "t = 1: P2 arrives and joins the back of the ready queue (P2). FCFS never overtakes: it must wait behind everyone already queued.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "queue: P2 — all waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: P3 arrives and joins the back of the ready queue (P2, P3). FCFS never overtakes: it must wait behind everyone already queued.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2",
+       "P3"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "queue: P2, P3 — all waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: P4 arrives and joins the back of the ready queue (P2, P3, P4). FCFS never overtakes: it must wait behind everyone already queued.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "queue: P2, P3, P4 — all waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: the CPU is free, the dispatcher takes the front of the queue, P2. P2 arrived at 1 and starts at 5, so it waited 5 − 1 = 4. It runs to 8. Still waiting: P3, P4.",
    "patches": [
     {
      "id": "cpu",
@@ -227,6 +315,12 @@
        "P3",
        "P4"
       ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P2 running 5-8; wait 4"
      }
     },
     {
@@ -311,7 +405,7 @@
    ]
   },
   {
-   "caption": "t = 8: the CPU is free, so the dispatcher takes the front of the queue, P3. P3 arrived at 2 and starts at 8, so it waited 8 − 2 = 6. It runs its whole burst and ends at 16. Waiting behind it: P4.",
+   "caption": "t = 8: the CPU is free, the dispatcher takes the front of the queue, P3. P3 arrived at 2 and starts at 8, so it waited 8 − 2 = 6. It runs to 16. Still waiting: P4.",
    "patches": [
     {
      "id": "cpu",
@@ -327,6 +421,12 @@
       "items": [
        "P4"
       ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P3 running 8-16; wait 6"
      }
     },
     {
@@ -416,7 +516,7 @@
    ]
   },
   {
-   "caption": "t = 16: the CPU is free, so the dispatcher takes the front of the queue, P4. P4 arrived at 4 and starts at 16, so it waited 16 − 4 = 12. It runs its whole burst and ends at 18. Waiting behind it: nobody.",
+   "caption": "t = 16: the CPU is free, the dispatcher takes the front of the queue, P4. P4 arrived at 4 and starts at 16, so it waited 16 − 4 = 12. It runs to 18. Still waiting: nobody.",
    "patches": [
     {
      "id": "cpu",
@@ -430,6 +530,12 @@
      "id": "rq",
      "set": {
       "items": []
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "P4 running 16-18; wait 12"
      }
     },
     {
@@ -524,7 +630,7 @@
    ]
   },
   {
-   "caption": "All done at t = 18. Average waiting time = (0 + 4 + 6 + 12) / 4 = 5.5.",
+   "caption": "t = 18: all four are done and the CPU idles. The wait column is complete: 0, 4, 6, 12.",
    "patches": [
     {
      "id": "cpu",
@@ -532,6 +638,18 @@
       "label": "CPU idle",
       "tone": "muted",
       "fill": "none"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "all done at t = 18"
      }
     },
     {
@@ -555,6 +673,28 @@
         5
        ]
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average waiting time = (0 + 4 + 6 + 12) / 4 = 5.5. Average turnaround = 10 and average response = 5.5 (FCFS is non-preemptive, so response = waiting here).",
+   "patches": [
+    {
+     "id": "avg",
+     "set": {
+      "text": "avg WT = 5.5, avg TAT = 10, avg RT = 5.5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Throughput = 4 processes / 18 time units and the CPU never idled, so utilisation = 100 %. The numbers in the table are the answer to every FCFS question: draw the chart, fill the table.",
+   "patches": [
+    {
+     "id": "avg",
+     "set": {
+      "text": "throughput 4/18, utilisation 100%"
      }
     }
    ]

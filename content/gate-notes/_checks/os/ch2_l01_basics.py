@@ -29,6 +29,14 @@ assert c1.makespan == 22 and c1.avg_waiting == 8
 assert S(viz.CONVOY_LONG).avg_waiting == F(21, 2) and S(viz.CONVOY_SHORT).avg_waiting == 3
 # I/O overlap scene.
 assert S([viz.OVERLAP[0]]).utilisation() == F(1, 3) and S(viz.OVERLAP).utilisation() == F(16, 18)
+# Idle-gap scene (P1 0-3, idle 3-5, P2 5-9, P3 9-11).
+e = S(viz.IDLE)
+assert [(int(s), int(e2), l) for s, e2, l in e.gantt()] == [(0, 3, "P1"), (3, 5, "idle"), (5, 9, "P2"), (9, 11, "P3")]
+assert W(e) == [0, 0, 3] and e.avg_waiting == 1 and e.utilisation() == F(9, 11)
+# Periodic-jobs scene: waits 0,3,3,6,6,9 in dispatch order, average 4.5.
+e = S(viz.PERIODIC)
+assert [e.waiting[n] for n, _, _ in sorted(viz.PERIODIC, key=lambda x: x[1])] == [0, 3, 3, 6, 6, 9]
+assert e.avg_waiting == F(9, 2) and e.makespan == 27
 
 # Worked examples.
 # Preempted-process example (chart given): P1 0–2, P2 2–5, P1 5–9.
@@ -58,11 +66,28 @@ def period(algo, q=None):
 
 
 assert period("fcfs") == 100 and period("rr", 10) == 110 and period("rr", 5) == 115
+# The 2003 walkthrough scene shows one stretched period of each policy.
+gf = S([("P1", 0, viz.B2003), ("P2", 0, viz.B2003)], "fcfs").gantt()
+gr = S([("P1", 0, viz.B2003), ("P2", 0, viz.B2003)], "rr", quantum=5).gantt()
+assert [x for x in gf if x[1] <= 120] == [(0, 10, "P1"), (10, 20, "P2"), (20, 100, "idle"), (100, 110, "P1"), (110, 120, "P2")]
+assert [x for x in gr if x[1] <= 120] == [(0, 5, "P1"), (5, 10, "P2"), (10, 15, "P1"), (15, 20, "P2"), (20, 105, "idle"), (105, 110, "P1"), (110, 115, "P2"), (115, 120, "P1")]
+# New worked examples: response time of an interactive process, and the average identity.
+assert (14 - 5 - 4, 9 - 5, 14 - 5) == (5, 4, 9)  # ex-rt-interactive: WT, RT, TAT
+r = S(viz.JOBS)
+assert r.avg_turnaround - r.avg_waiting == F(18, 4)  # ex-avg-identity: avg TAT − avg WT = avg BT
 
 # PYQ keys.
 A = [(f"A{i}", 10 * i, 6) for i in range(1, 6)]
 C = [(f"C{i}", 11 * i, 8) for i in range(1, 6)]
-assert S(sorted(A + C, key=lambda x: x[1])).avg_waiting == F(19, 2)  # cse-2026-1-cs-54: 9.5
+e = S(sorted(A + C, key=lambda x: x[1]))
+assert e.avg_waiting == F(19, 2)  # cse-2026-1-cs-54: 9.5
+# ... its walkthrough scene's numbers: dispatch order, gantt, per-job waits.
+order = sorted(A + C, key=lambda x: x[1])
+assert [(int(s), int(en), l) for s, en, l in e.gantt() if l != "idle"] == [
+    (10, 16, "A1"), (16, 24, "C1"), (24, 30, "A2"), (30, 38, "C2"), (38, 44, "A3"),
+    (44, 52, "C3"), (52, 58, "A4"), (58, 66, "C4"), (66, 72, "A5"), (72, 80, "C5")]
+assert [e.waiting[n] for n, _, _ in order] == [0, 5, 4, 8, 8, 11, 12, 14, 16, 17]
+assert sum(e.waiting[n] for n, _, _ in order) == 95 and e.makespan == 80
 b = [10, 90] * 6 + [10]
 
 
@@ -94,7 +119,10 @@ assert e.avg_waiting == F(5, 2) and P["q08"]["answer"] == [2.5, 2.5]
 assert F(4, 5) * 100 == P["q10"]["answer"][0]
 assert [round(100 * q / (q + 0.5), 1) for q in (2, 10, 50)] == [80.0, 95.2, 99.0]
 
-# Scenes are current.
+# Scenes are current, and every scene has 8-25 steps (the upgrade bar).
 for name, fn in viz.SCENES.items():
-    viz.save_viz(name, fn())
+    spec = fn()
+    assert 8 <= len(spec["steps"]) <= 25, (name, len(spec["steps"]))
+    assert all(len(s["caption"]) <= 400 for s in spec["steps"]), name
+    viz.save_viz(name, spec)
 print("ch2_l01_basics: ok")

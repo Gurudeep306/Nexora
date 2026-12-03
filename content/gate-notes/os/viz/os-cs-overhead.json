@@ -2,13 +2,13 @@
  "version": 1,
  "title": "Context switches cost time",
  "width": 640,
- "height": 390,
+ "height": 400,
  "narrow": {
   "width": 340,
-  "height": 390,
+  "height": 384,
   "below": 560
  },
- "intro": "The same four processes under FCFS. Above: switching is free. Below: every switch from one process to another costs 1 ms of kernel work (orange).",
+ "intro": "The same four processes under FCFS. Top chart: switching is free. Bottom chart: every switch from one process to another costs 1 ms of kernel work (orange).",
  "elements": [
   {
    "id": "g0",
@@ -16,39 +16,41 @@
    "x": 20,
    "y": 40,
    "w": 600,
-   "h": 34,
+   "h": 32,
    "t0": 0,
    "t1": 21,
    "bars": [],
    "label": "no switching cost",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 36,
+    "w": 320
    }
   },
   {
    "id": "g1",
    "type": "gantt",
    "x": 20,
-   "y": 130,
+   "y": 108,
    "w": 600,
-   "h": 34,
+   "h": 32,
    "t0": 0,
    "t1": 21,
    "bars": [],
    "label": "1 ms per switch",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 112,
+    "w": 320
    }
   },
   {
    "id": "ch",
    "type": "chart",
-   "x": 110,
-   "y": 210,
-   "w": 420,
-   "h": 165,
+   "x": 120,
+   "y": 182,
+   "w": 480,
+   "h": 150,
    "bars": [
     {
      "label": "free switch",
@@ -63,8 +65,22 @@
    "unit": " %",
    "label": "useful CPU utilisation",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 186,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 356,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 360,
+    "size": 12
    }
   }
  ],
@@ -118,7 +134,24 @@
    ]
   },
   {
-   "caption": "With a 1 ms switch between different processes there are 3 switches (the first dispatch is not counted here). Everything finishes at 21 instead of 18.",
+   "caption": "t = 0: P1 runs 0–5 after the switch. Its waiting time includes the 1 ms switch that dispatched it.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: context switch 5–6. The kernel saves and loads state; no process runs, so this is pure overhead.",
    "patches": [
     {
      "id": "g1",
@@ -132,9 +165,56 @@
        {
         "from": 5,
         "to": 6,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P2 runs 6–9 after the switch. Its waiting time includes the 1 ms switch that dispatched it.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: context switch 9–10. The kernel saves and loads state; no process runs, so this is pure overhead.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
        },
        {
         "from": 6,
@@ -144,9 +224,76 @@
        {
         "from": 9,
         "to": 10,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: P3 runs 10–18 after the switch. Its waiting time includes the 1 ms switch that dispatched it.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "cs"
+       },
+       {
+        "from": 10,
+        "to": 18,
+        "label": "P3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 18: context switch 18–19. The kernel saves and loads state; no process runs, so this is pure overhead.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "cs"
        },
        {
         "from": 10,
@@ -156,9 +303,49 @@
        {
         "from": 18,
         "to": 19,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 19: P4 runs 19–21 after the switch. Its waiting time includes the 1 ms switch that dispatched it.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "cs"
+       },
+       {
+        "from": 10,
+        "to": 18,
+        "label": "P3"
+       },
+       {
+        "from": 18,
+        "to": 19,
+        "label": "cs"
        },
        {
         "from": 19,
@@ -171,7 +358,7 @@
    ]
   },
   {
-   "caption": "Useful utilisation = useful work / total time = 18 / 21 = 85.7 %. The more often a scheduler switches, the more this overhead matters: keep it in mind for round robin with a small quantum.",
+   "caption": "There were 3 switches (one per change of process), so everything finishes at 21 instead of 18. Useful utilisation = 18 / 21 = 85.7 %.",
    "patches": [
     {
      "id": "ch",
@@ -188,6 +375,17 @@
         "tone": "warning"
        }
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost also lands in the processes: average waiting time rises from 5.5 to 7 ms because WT = TAT − BT still holds and TAT grew. The more often a scheduler switches, the more this matters — remember it for round robin with a tiny quantum.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "avg WT 5.5 → 7 ms; U = 18/21 = 85.7 %"
      }
     }
    ]

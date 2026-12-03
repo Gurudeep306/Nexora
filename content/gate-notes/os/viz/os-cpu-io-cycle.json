@@ -2,90 +2,119 @@
  "version": 1,
  "title": "A process alternates CPU bursts and I/O bursts",
  "width": 640,
- "height": 270,
+ "height": 280,
  "narrow": {
   "width": 340,
-  "height": 270,
+  "height": 260,
   "below": 560
  },
- "intro": "Process A computes for a while (a CPU burst), then waits for a disk or the network (an I/O burst), then computes again. The top row is time on the CPU, the bottom row is time waiting for I/O.",
+ "intro": "Process A computes for a while (a CPU burst, top row), then waits for a disk or the network (an I/O burst, bottom row), then computes again. Two rows share one time axis.",
  "elements": [
   {
    "id": "lc",
    "type": "text",
    "x": 20,
-   "y": 76,
+   "y": 66,
    "text": "CPU",
    "anchor": "start",
    "weight": "bold",
-   "size": 14,
+   "size": 13,
    "narrow": {
-    "x": 14
+    "x": 10,
+    "y": 60
    }
   },
   {
    "id": "cpu",
    "type": "gantt",
-   "x": 76,
-   "y": 56,
-   "w": 544,
-   "h": 38,
+   "x": 72,
+   "y": 46,
+   "w": 548,
+   "h": 34,
    "t0": 0,
    "t1": 15,
    "bars": [],
    "cursor": 0,
    "narrow": {
-    "x": 58,
-    "w": 268
+    "x": 52,
+    "y": 42,
+    "w": 278
    }
   },
   {
    "id": "li",
    "type": "text",
    "x": 20,
-   "y": 166,
+   "y": 150,
    "text": "I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 14,
+   "size": 13,
    "narrow": {
-    "x": 14
+    "x": 10,
+    "y": 138
    }
   },
   {
    "id": "io",
    "type": "gantt",
-   "x": 76,
-   "y": 146,
-   "w": 544,
-   "h": 38,
+   "x": 72,
+   "y": 130,
+   "w": 548,
+   "h": 34,
    "t0": 0,
    "t1": 15,
    "bars": [],
    "tone": "info",
    "fill": "info",
    "narrow": {
-    "x": 58,
-    "w": 268
+    "x": 52,
+    "y": 120,
+    "w": 278
+   }
+  },
+  {
+   "id": "state",
+   "type": "text",
+   "x": 20,
+   "y": 210,
+   "text": "A arrives at t = 0",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 196,
+    "size": 12
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 240,
+   "y": 244,
    "text": "",
-   "size": 14,
+   "anchor": "middle",
+   "size": 13,
    "narrow": {
     "x": 170.0,
-    "y": 246,
+    "y": 232,
     "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "CPU burst 1: A runs from 0 to 3 ms (3 ms of computing).",
+   "caption": "A is created at t = 0 and enters the ready queue; with nobody else present it gets the CPU immediately. Watch the state line: it alternates between running and waiting for I/O.",
+   "patches": [
+    {
+     "id": "state",
+     "set": {
+      "text": "A arrives at t = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU burst 1: A runs from 0 to 3 ms — 3 ms of pure computing.",
    "patches": [
     {
      "id": "cpu",
@@ -99,11 +128,17 @@
       ],
       "cursor": 3
      }
+    },
+    {
+     "id": "state",
+     "set": {
+      "text": "A running (CPU burst 1, 0-3)"
+     }
     }
    ]
   },
   {
-   "caption": "A asks for I/O at 3 and waits 4 ms. The CPU has nothing to do for A meanwhile: these gaps are what other processes can use.",
+   "caption": "A requests I/O at 3 and waits 4 ms (bottom row). During this gap A needs no CPU — this is the time another process can use.",
    "patches": [
     {
      "id": "io",
@@ -122,11 +157,17 @@
      "set": {
       "cursor": 7
      }
+    },
+    {
+     "id": "state",
+     "set": {
+      "text": "A waiting for I/O (3-7)"
+     }
     }
    ]
   },
   {
-   "caption": "CPU burst 2: A runs from 7 to 9 ms (2 ms of computing).",
+   "caption": "CPU burst 2: A runs from 7 to 9 ms — 2 ms of pure computing.",
    "patches": [
     {
      "id": "cpu",
@@ -145,11 +186,17 @@
       ],
       "cursor": 9
      }
+    },
+    {
+     "id": "state",
+     "set": {
+      "text": "A running (CPU burst 2, 7-9)"
+     }
     }
    ]
   },
   {
-   "caption": "A asks for I/O at 9 and waits 5 ms. The CPU has nothing to do for A meanwhile: these gaps are what other processes can use.",
+   "caption": "A requests I/O at 9 and waits 5 ms (bottom row). During this gap A needs no CPU — this is the time another process can use.",
    "patches": [
     {
      "id": "io",
@@ -173,11 +220,17 @@
      "set": {
       "cursor": 14
      }
+    },
+    {
+     "id": "state",
+     "set": {
+      "text": "A waiting for I/O (9-14)"
+     }
     }
    ]
   },
   {
-   "caption": "CPU burst 3: A runs from 14 to 15 ms (1 ms of computing). This is its last burst, so A finishes.",
+   "caption": "CPU burst 3: A runs from 14 to 15 ms — 1 ms of pure computing. This is its last burst, so A terminates at 15.",
    "patches": [
     {
      "id": "cpu",
@@ -201,16 +254,33 @@
       ],
       "cursor": 15
      }
+    },
+    {
+     "id": "state",
+     "set": {
+      "text": "A running (CPU burst 3, 14-15)"
+     }
     }
    ]
   },
   {
-   "caption": "Over 15 ms, A used the CPU for 6 ms (40 %). With A alone, the CPU sits idle the rest of the time. Running other processes in those gaps is the whole point of multiprogramming, and choosing who runs next is CPU scheduling.",
+   "caption": "Over 15 ms A used the CPU for 6 ms: utilisation 40 %. With A alone the CPU idles the other 9 ms.",
    "patches": [
     {
      "id": "note",
      "set": {
       "text": "CPU busy 6 of 15 ms = 40 %"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Filling those gaps with another process's computing is multiprogramming, and choosing which process runs in each gap is exactly CPU scheduling. Most real processes have many short bursts like this one.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "the I/O gaps are what scheduling fills"
      }
     }
    ]

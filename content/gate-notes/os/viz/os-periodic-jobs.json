@@ -1,0 +1,798 @@
+{
+ "version": 1,
+ "title": "Periodic jobs under FCFS: X every 6 s, Y every 6 s + 1",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Jobs X1, X2, X3 need 4 s and arrive at t = 0, 6, 12. Jobs Y1, Y2, Y3 need 5 s and arrive at t = 1, 7, 13. FCFS serves them strictly in arrival order; there is never an idle gap.",
+ "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 24,
+   "cell": 40,
+   "items": [],
+   "cap": 3,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 36
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 80,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 27,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "narrow": {
+    "x": 10,
+    "y": 72,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 148,
+   "cellW": 76,
+   "cellH": 24,
+   "rows": [
+    [
+     "job",
+     "AT",
+     "BT",
+     "start",
+     "wait"
+    ],
+    [
+     "X1",
+     "0",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "Y1",
+     "1",
+     "5",
+     "",
+     ""
+    ],
+    [
+     "X2",
+     "6",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "Y2",
+     "7",
+     "5",
+     "",
+     ""
+    ],
+    [
+     "X3",
+     "12",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "Y3",
+     "13",
+     "5",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 136,
+    "cellW": 62,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 336,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 320,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: X1 (arrived 0, burst 4) starts and runs to 4. Waiting = 0 − 0 = 0. Arrived meanwhile and still queued: nobody.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: Y1 (arrived 1, burst 5) starts and runs to 9. Waiting = 4 − 1 = 3. Arrived meanwhile and still queued: nobody.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "Y1"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "4",
+        "3"
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: X2 (arrived 6, burst 4) starts and runs to 13. Waiting = 9 − 6 = 3. Arrived meanwhile and still queued: Y2.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Y2"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "Y1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "X2"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "4",
+        "3"
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "9",
+        "3"
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: Y2 (arrived 7, burst 5) starts and runs to 18. Waiting = 13 − 7 = 6. Arrived meanwhile and still queued: X3, Y3.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "X3",
+       "Y3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "Y1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "X2"
+       },
+       {
+        "from": 13,
+        "to": 18,
+        "label": "Y2"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "4",
+        "3"
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "9",
+        "3"
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "13",
+        "6"
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 18: X3 (arrived 12, burst 4) starts and runs to 22. Waiting = 18 − 12 = 6. Arrived meanwhile and still queued: Y3.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Y3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "Y1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "X2"
+       },
+       {
+        "from": 13,
+        "to": 18,
+        "label": "Y2"
+       },
+       {
+        "from": 18,
+        "to": 22,
+        "label": "X3"
+       }
+      ],
+      "cursor": 22
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "4",
+        "3"
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "9",
+        "3"
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "13",
+        "6"
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "18",
+        "6"
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 22: Y3 (arrived 13, burst 5) starts and runs to 27. Waiting = 22 − 13 = 9. Arrived meanwhile and still queued: nobody.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "X1"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "Y1"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "X2"
+       },
+       {
+        "from": 13,
+        "to": 18,
+        "label": "Y2"
+       },
+       {
+        "from": 18,
+        "to": 22,
+        "label": "X3"
+       },
+       {
+        "from": 22,
+        "to": 27,
+        "label": "Y3"
+       }
+      ],
+      "cursor": 27
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "job",
+        "AT",
+        "BT",
+        "start",
+        "wait"
+       ],
+       [
+        "X1",
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       [
+        "Y1",
+        "1",
+        "5",
+        "4",
+        "3"
+       ],
+       [
+        "X2",
+        "6",
+        "4",
+        "9",
+        "3"
+       ],
+       [
+        "Y2",
+        "7",
+        "5",
+        "13",
+        "6"
+       ],
+       [
+        "X3",
+        "12",
+        "4",
+        "18",
+        "6"
+       ],
+       [
+        "Y3",
+        "13",
+        "5",
+        "22",
+        "9"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All six done at t = 27. Waits in dispatch order: 0, 3, 3, 6, 6, 9. Average = 27/6 = 4.5 s.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Notice the pattern: each 6 s period brings 9 s of work (4 + 5), so the queue grows and the waits climb by 3 s every period. Average waiting = 4.5 s. The method is always the same: sort by arrival, fill the table.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "avg WT = 27/6 = 4.5 s; waits grow by 3 s per period"
+     }
+    }
+   ]
+  }
+ ]
+}

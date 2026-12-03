@@ -2,13 +2,13 @@
  "version": 1,
  "title": "The four moments a scheduling decision can happen",
  "width": 640,
- "height": 360,
+ "height": 420,
  "narrow": {
   "width": 340,
-  "height": 360,
+  "height": 420,
   "below": 560
  },
- "intro": "The life of a process as states and transitions. The scheduler can be called at four of these transitions, numbered ① to ④.",
+ "intro": "The life of a process as states and transitions. The scheduler can act at four of them, numbered ① to ④. Green means every scheduler must decide; orange means only a preemptive scheduler may.",
  "elements": [
   {
    "id": "new",
@@ -19,8 +19,8 @@
    "label": "new",
    "size": 13,
    "narrow": {
-    "cx": 44,
-    "cy": 54,
+    "cx": 40,
+    "cy": 50,
     "r": 30,
     "size": 12
    }
@@ -28,14 +28,14 @@
   {
    "id": "ready",
    "type": "node",
-   "cx": 220,
-   "cy": 160,
+   "cx": 230,
+   "cy": 170,
    "r": 34,
    "label": "ready",
    "size": 13,
    "narrow": {
-    "cx": 58,
-    "cy": 190,
+    "cx": 60,
+    "cy": 180,
     "r": 30,
     "size": 12
    }
@@ -43,14 +43,14 @@
   {
    "id": "run",
    "type": "node",
-   "cx": 440,
-   "cy": 160,
+   "cx": 450,
+   "cy": 170,
    "r": 34,
    "label": "running",
    "size": 13,
    "narrow": {
-    "cx": 282,
-    "cy": 190,
+    "cx": 270,
+    "cy": 180,
     "r": 30,
     "size": 12
    }
@@ -58,14 +58,13 @@
   {
    "id": "wait",
    "type": "node",
-   "cx": 330,
-   "cy": 300,
+   "cx": 340,
+   "cy": 310,
    "r": 34,
    "label": "waiting",
    "size": 13,
    "narrow": {
-    "cx": 170,
-    "cy": 320,
+    "cx": 165,
     "r": 30,
     "size": 12
    }
@@ -73,14 +72,14 @@
   {
    "id": "done",
    "type": "node",
-   "cx": 590,
+   "cx": 600,
    "cy": 60,
    "r": 34,
    "label": "done",
    "size": 13,
    "narrow": {
-    "cx": 296,
-    "cy": 54,
+    "cx": 290,
+    "cy": 50,
     "r": 30,
     "size": 12
    }
@@ -134,22 +133,75 @@
    "to": "done",
    "label": "④ exit",
    "tone": "muted"
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "text": "watch the numbered transitions",
+   "size": 14,
+   "weight": "bold",
+   "narrow": {
+    "y": 380,
+    "size": 13
+   }
   }
  ],
  "steps": [
   {
-   "caption": "① The running process blocks: it asks for I/O or waits for a child. The CPU is now free, so the scheduler MUST pick someone.",
+   "caption": "A created process is admitted into memory and becomes ready: new → ready. The ready queue is where every waiting PCB sits.",
+   "patches": [
+    {
+     "id": "a-admit",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "admission: no CPU decision needed yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The dispatcher moves one process from ready to running: ready → running. This happens after every scheduling decision.",
+   "patches": [
+    {
+     "id": "a-disp",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "dispatch: the result of a decision"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "① The running process blocks (it calls read(), waits on a semaphore). The CPU is left with nobody, so the scheduler MUST pick a new process.",
    "patches": [
     {
      "id": "a-io",
      "set": {
-      "tone": "accent"
+      "tone": "success"
      }
     },
     {
      "id": "run",
      "set": {
       "tone": "accent"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "① blocks: scheduler MUST run"
      }
     }
    ]
@@ -160,24 +212,36 @@
     {
      "id": "a-io",
      "set": {
-      "tone": "success"
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
      }
     },
     {
      "id": "a-exit",
      "set": {
-      "tone": "accent"
+      "tone": "success"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "④ exit: scheduler MUST run — ①④ = non-preemptive"
      }
     }
    ]
   },
   {
-   "caption": "② A timer interrupt arrives while a process runs. A preemptive scheduler may take the CPU away and put the process back in the ready queue. This needs a hardware timer: without one the kernel never regains control.",
+   "caption": "② A timer interrupt arrives while a process runs. A preemptive scheduler MAY take the CPU away and send the process back to ready. This needs a hardware timer: without one the kernel never regains control from a running program.",
    "patches": [
     {
      "id": "a-exit",
      "set": {
-      "tone": "success"
+      "tone": "muted"
      }
     },
     {
@@ -185,12 +249,24 @@
      "set": {
       "tone": "warning"
      }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "② interrupt: MAY run — needs a timer"
+     }
     }
    ]
   },
   {
-   "caption": "③ A waiting process becomes ready (its I/O finished) or a new one arrives. A preemptive scheduler may now prefer it over the running process: SRTF and preemptive priority do this.",
+   "caption": "③ A waiting process's I/O finishes (or a new process arrives): waiting → ready. A preemptive scheduler MAY now prefer it over the running process — SRTF and preemptive priority do exactly this.",
    "patches": [
+    {
+     "id": "a-int",
+     "set": {
+      "tone": "muted"
+     }
+    },
     {
      "id": "a-iodone",
      "set": {
@@ -202,16 +278,45 @@
      "set": {
       "tone": "warning"
      }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "③ becomes ready: MAY run (preemptive)"
+     }
     }
    ]
   },
   {
-   "caption": "Summary: green moments force a decision in every scheduler. Orange moments are optional, and using them is exactly what makes a scheduler preemptive.",
+   "caption": "Summary: green transitions force a decision in every scheduler; orange ones are optional and using them is exactly what makes a scheduler preemptive.",
    "patches": [
     {
-     "id": "run",
+     "id": "a-iodone",
      "set": {
-      "tone": "ink"
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "a-admit",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "forced: ①④   optional: ②③"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why it matters in GATE: the statement 'implementing preemptive scheduling needs hardware support' is TRUE — the support is the timer interrupt. Preemption also creates race conditions on shared data, which Chapter 3 handles.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "preemption = timer + race conditions"
      }
     }
    ]
