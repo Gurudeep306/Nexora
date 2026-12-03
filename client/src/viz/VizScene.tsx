@@ -413,8 +413,8 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           ))}
           {el.cursor !== undefined && el.cursor >= el.t0 && el.cursor <= el.t1 && (
             <g>
-              <line x1={X(el.cursor)} y1={el.y - 8} x2={X(el.cursor)} y2={base + 6} stroke={TONE.accent} strokeWidth={2} />
-              <polygon points={`${X(el.cursor) - 5},${el.y - 14} ${X(el.cursor) + 5},${el.y - 14} ${X(el.cursor)},${el.y - 7}`} fill={TONE.accent} />
+              <line x1={X(el.cursor)} y1={el.y - 1} x2={X(el.cursor)} y2={base + 6} stroke={TONE.accent} strokeWidth={2} />
+              <polygon points={`${X(el.cursor) - 5},${el.y - 6} ${X(el.cursor) + 5},${el.y - 6} ${X(el.cursor)},${el.y + 1}`} fill={TONE.accent} />
             </g>
           )}
         </>
