@@ -1,0 +1,430 @@
+{
+ "version": 1,
+ "title": "Rebuilding a failed disk from parity",
+ "width": 640,
+ "height": 468,
+ "narrow": {
+  "width": 340,
+  "height": 468,
+  "below": 560
+ },
+ "intro": "Disk 1 fails in a RAID 5 stripe. Watch the surviving blocks XOR back the lost D1, bit by bit.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "disk 1 fails — rebuild D1 = D0 ⊕ D2 ⊕ P",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "lb0",
+   "type": "text",
+   "x": 90.0,
+   "y": 115,
+   "text": "D0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 30.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "b0",
+   "type": "bits",
+   "x": 100.0,
+   "y": 100,
+   "bits": "1101",
+   "cell": 110,
+   "narrow": {
+    "x": 40.0,
+    "cell": 65
+   }
+  },
+  {
+   "id": "lb1",
+   "type": "text",
+   "x": 90.0,
+   "y": 161,
+   "text": "D1",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "danger",
+   "narrow": {
+    "x": 30.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "x": 100.0,
+   "y": 146,
+   "bits": "XXXX",
+   "cell": 110,
+   "highlight": [
+    1
+   ],
+   "narrow": {
+    "x": 40.0,
+    "cell": 65
+   }
+  },
+  {
+   "id": "lb2",
+   "type": "text",
+   "x": 90.0,
+   "y": 207,
+   "text": "D2",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 30.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "x": 100.0,
+   "y": 192,
+   "bits": "0110",
+   "cell": 110,
+   "narrow": {
+    "x": 40.0,
+    "cell": 65
+   }
+  },
+  {
+   "id": "lb3",
+   "type": "text",
+   "x": 90.0,
+   "y": 253,
+   "text": "P",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 30.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "x": 100.0,
+   "y": 238,
+   "bits": "0000",
+   "cell": 110,
+   "narrow": {
+    "x": 40.0,
+    "cell": 65
+   }
+  },
+  {
+   "id": "lb4",
+   "type": "text",
+   "x": 90.0,
+   "y": 299,
+   "text": "new",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 30.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "b4",
+   "type": "bits",
+   "x": 100.0,
+   "y": 284,
+   "bits": "0000",
+   "cell": 110,
+   "narrow": {
+    "x": 40.0,
+    "cell": 65
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 442,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A RAID 5 stripe holds D0, D1, D2 and parity P with D0⊕D1⊕D2⊕P = 0000. Disk 1 dies, so D1 = XXXX is unreadable.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "D1 lost; survivors D0, D2, P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because XOR is its own inverse, the lost block is just the XOR of the survivors: D1 = D0 ⊕ D2 ⊕ P.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "D1 = D0 ⊕ D2 ⊕ P (XOR self-inverse)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit 0: 1 ⊕ 0 ⊕ 0 = 1 — matches D1's lost bit 1.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bit0: 1⊕0⊕0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit 1: 1 ⊕ 1 ⊕ 0 = 0.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bit1: 1⊕1⊕0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "highlight": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit 2: 0 ⊕ 1 ⊕ 0 = 1.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bit2: 0⊕1⊕0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "highlight": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bit 3: 1 ⊕ 0 ⊕ 0 = 1.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bit3: 1⊕0⊕0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "highlight": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recovered D1 = 1011 — bit for bit the original. The replacement disk is rewritten by XORing every surviving stripe, then the array is healthy again.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "recovered D1 = 1011 ✓"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "bits": "1011",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "bits": "1011",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rebuild is not instant: rewriting a 4 TB disk at 200 MB/s takes 20000 s ≈ 5.6 hours. During that whole window the array runs degraded — a SECOND failure loses everything.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4 TB @200 MB/s = 20000 s ≈ 5.6 h degraded"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: one parity block rebuilds any single failed disk, at the price of a long degraded window (here ≈ 5.6 h) in which the array is one failure from total loss.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "rebuild works, but the degraded window is the real risk",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "version": 1,
+ "title": "Log-structured file system: append, never overwrite",
+ "width": 640,
+ "height": 422,
+ "narrow": {
+  "width": 340,
+  "height": 422,
+  "below": 560
+ },
+ "intro": "An append-only log. Watch a write append imap + inode + bitmap + data, leaving older copies stale.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "log-structured FS: every write appends to the log",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "ll",
+   "type": "text",
+   "x": 320.0,
+   "y": 104,
+   "text": "the log (append-only)",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "log",
+   "type": "box",
+   "x": 195.0,
+   "y": 116,
+   "w": 250,
+   "h": 240,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 75.0,
+    "w": 190,
+    "size": 11
+   }
+  },
+  {
+   "id": "ls",
+   "type": "stack",
+   "x": 209.0,
+   "y": 132,
+   "w": 222,
+   "cellH": 26,
+   "items": [],
+   "cap": 8,
+   "narrow": {
+    "x": 89.0,
+    "w": 162
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 396,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A log-structured file system (LFS) never overwrites in place: ALL writes — data and metadata — are appended to the end of an append-only log.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "append-only log; no in-place writes"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write block 5 of a file: append four fresh blocks to the log — the inode-map entry, the new inode, the new bitmap, and the data block itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "write block 5: append imap, inode, bitmap, data"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The old copies of the inode, bitmap and block 5 still sit earlier in the log, but they are now stale — the inode map points at the NEW versions.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "old versions stay but are stale"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1"
+      ]
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1"
+      ],
+      "highlight": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A later write to the same block appends ANOTHER fresh copy; the previous one becomes garbage. The log is a history of every version of everything.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "next write appends yet another copy"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2"
+      ]
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2"
+      ],
+      "highlight": [
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Writes are always sequential appends, so the disk head never seeks — that is why LFS gives great write performance on disks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "sequential appends: no seeks, fast writes"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crash safety comes free: whatever is in the log is consistent, because each write appended all the pieces it touched. Recovery is just 'replay the log'.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "crash-safe: log is always consistent"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The problem is garbage: old versions pile up. A cleaner periodically copies live blocks into new segments and frees the old ones (segment cleaning).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cleaner frees garbage segments"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: LFS = write everything to an append-only log, keep an inode map pointing at the newest version, clean garbage in the background. Simple, crash-safe, fast sequential writes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "LFS: append everything, map to newest",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "items": [
+       "imap#1",
+       "inode#1",
+       "bitmap#1",
+       "data5#1",
+       "imap#2",
+       "inode#2",
+       "bitmap#2",
+       "data5#2"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

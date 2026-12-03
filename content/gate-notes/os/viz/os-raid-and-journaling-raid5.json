@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "RAID 5: parity rotates across the disks",
+ "width": 640,
+ "height": 388,
+ "narrow": {
+  "width": 340,
+  "height": 388,
+  "below": 560
+ },
+ "intro": "Three stripes on four disks. Watch the parity block P0, P1, P2 move one disk left per stripe.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "RAID 5: one parity block per stripe, rotating across disks",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl0",
+   "type": "text",
+   "x": 57.0,
+   "y": 82,
+   "text": "D0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 47.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl1",
+   "type": "text",
+   "x": 131.0,
+   "y": 82,
+   "text": "D1",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 121.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl2",
+   "type": "text",
+   "x": 205.0,
+   "y": 82,
+   "text": "D2",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 195.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl3",
+   "type": "text",
+   "x": 279.0,
+   "y": 82,
+   "text": "D3",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 269.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "grid",
+   "x": 20,
+   "y": 96,
+   "rows": 3,
+   "cols": 4,
+   "cell": 74,
+   "values": [
+    [
+     "d",
+     "d",
+     "d",
+     "P0"
+    ],
+    [
+     "d",
+     "d",
+     "P1",
+     "d"
+    ],
+    [
+     "d",
+     "P2",
+     "d",
+     "d"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 362,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "RAID 5 stripes data over all disks AND stores one parity block per stripe, so every stripe can survive the loss of any one disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "one parity block per stripe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Stripe 0: three data blocks on D0-D2 and parity P0 on D3. XOR of the stripe's four blocks is zero.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "stripe 0: parity P0 on D3"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ]
+      ],
+      "values": [
+       [
+        "d",
+        "d",
+        "d",
+        "P0"
+       ],
+       [
+        "d",
+        "d",
+        "P1",
+        "d"
+       ],
+       [
+        "d",
+        "P2",
+        "d",
+        "d"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Stripe 1: parity P1 sits on D2 — the parity block ROTATES one disk to the left each stripe.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "stripe 1: parity P1 on D2 (rotates)"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ],
+      "values": [
+       [
+        "d",
+        "d",
+        "d",
+        "P0"
+       ],
+       [
+        "d",
+        "d",
+        "P1",
+        "d"
+       ],
+       [
+        "d",
+        "P2",
+        "d",
+        "d"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Stripe 2: parity P2 sits on D1. Over many stripes every disk holds a fair share of parity.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "stripe 2: parity P2 on D1"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ],
+      "values": [
+       [
+        "d",
+        "d",
+        "d",
+        "P0"
+       ],
+       [
+        "d",
+        "d",
+        "P1",
+        "d"
+       ],
+       [
+        "d",
+        "P2",
+        "d",
+        "d"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That rotation is the whole difference from RAID 4, where ALL parity sits on one disk and every write must update it — the parity disk becomes the bottleneck.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "vs RAID 4: parity never sits on one disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Capacity: one disk's worth of every n is parity, so usable = (n−1)×d. Fault tolerance: exactly 1 disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "usable (n−1)×d, survives 1 disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A small write costs 4 accesses: read old data + old parity, compute, write new data + new parity (the 'read-modify-write' penalty). Large streaming writes just write full stripes and skip the reads.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "small write: 2 reads + 2 writes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: RAID 5 = striping + rotating XOR parity. Capacity (n−1)×d, survives 1 failure, no parity bottleneck, but small writes pay 2 reads + 2 writes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "RAID 5: (n−1)×d, 1 failure, no bottleneck",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

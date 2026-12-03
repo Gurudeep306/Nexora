@@ -1,0 +1,343 @@
+{
+ "version": 1,
+ "title": "Journaling: commit to the log before applying",
+ "width": 640,
+ "height": 332,
+ "narrow": {
+  "width": 340,
+  "height": 332,
+  "below": 560
+ },
+ "intro": "Ordered journaling of one append: data block direct, metadata into the log, commit record, then checkpoint.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "ordered journaling: data first, metadata to the log, commit, checkpoint",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "jl",
+   "type": "text",
+   "x": 105.0,
+   "y": 104,
+   "text": "journal (log)",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 69.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "j",
+   "type": "box",
+   "x": 20,
+   "y": 116,
+   "w": 170,
+   "h": 150,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 118,
+    "size": 11
+   }
+  },
+  {
+   "id": "js",
+   "type": "stack",
+   "x": 32,
+   "y": 134,
+   "w": 146,
+   "cellH": 26,
+   "items": [],
+   "cap": 4,
+   "narrow": {
+    "x": 22,
+    "w": 94
+   }
+  },
+  {
+   "id": "bi",
+   "type": "box",
+   "x": 260,
+   "y": 116,
+   "w": 360,
+   "h": 44,
+   "label": "inode",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 168,
+    "w": 162,
+    "size": 11
+   }
+  },
+  {
+   "id": "bb",
+   "type": "box",
+   "x": 260,
+   "y": 172,
+   "w": 360,
+   "h": 44,
+   "label": "data bitmap",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 168,
+    "w": 162,
+    "size": 11
+   }
+  },
+  {
+   "id": "bd",
+   "type": "box",
+   "x": 260,
+   "y": 228,
+   "w": 360,
+   "h": 44,
+   "label": "data block",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 168,
+    "w": 162,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 302,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ordered (metadata) journaling protects every update with a write-ahead log. Appending a block: first write the DATA block to its final place — one direct write.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1) write data block directly"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "bd",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "data block ✓"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then write a transaction-begin marker TxB into the journal. Nothing is final until the commit record exists.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2) TxB -> journal"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write the new inode and the new bitmap INTO THE JOURNAL — not yet to their final locations.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3) inode, bitmap -> journal"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write the commit record TxE: the transaction is now committed. A crash before TxE means the whole transaction is ignored on recovery.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4) TxE commit -> journal"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I",
+       "B"
+      ]
+     }
+    },
+    {
+     "id": "j",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Checkpoint: copy the committed inode and bitmap from the journal to their real locations. After this the journal entries can be freed.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "5) checkpoint: copy to final places"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I",
+       "B",
+       "TxE"
+      ]
+     }
+    },
+    {
+     "id": "bi",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "bb",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If a crash hits anywhere in steps 1-4, recovery replays only COMMITTED transactions: the metadata is never torn. (The data block may be old, but the bitmap/inode stay consistent — that is 'ordered' mode.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "crash before TxE: transaction ignored"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I",
+       "B",
+       "TxE"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count the writes for this append: 1 data + 4 journal + 2 checkpoint = 7 total, versus 3 without journaling — crash safety costs extra writes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "total writes: 1 + 4 + 2 = 7 (vs 3)"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I",
+       "B",
+       "TxE"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: journal = write intent first, commit, then apply. A crash replays the committed log, so the on-disk structures are never left contradicting each other.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "WAL: commit first, apply after — never torn",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "js",
+     "set": {
+      "items": [
+       "TxB",
+       "I",
+       "B",
+       "TxE"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "RAID 1: mirrored writes",
+ "width": 640,
+ "height": 296,
+ "narrow": {
+  "width": 340,
+  "height": 296,
+  "below": 560
+ },
+ "intro": "Two disks, one mirrored copy of every block. Watch a write go to both, then kill one disk and see reads still work.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "RAID 1: every write lands on BOTH disks",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "d0",
+   "type": "box",
+   "x": 100.0,
+   "y": 96,
+   "w": 190,
+   "h": 130,
+   "label": "",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 13.0,
+    "w": 145
+   }
+  },
+  {
+   "id": "d1",
+   "type": "box",
+   "x": 350.0,
+   "y": 96,
+   "w": 190,
+   "h": 130,
+   "label": "",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 182.0,
+    "w": 145
+   }
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 195.0,
+   "y": 84,
+   "text": "disk 0",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 85.5,
+    "size": 11
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 445.0,
+   "y": 84,
+   "text": "disk 1",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 254.5,
+    "size": 11
+   }
+  },
+  {
+   "id": "c0a",
+   "type": "text",
+   "x": 195.0,
+   "y": 136,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 85.5,
+    "size": 12
+   }
+  },
+  {
+   "id": "c1a",
+   "type": "text",
+   "x": 445.0,
+   "y": 136,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 254.5,
+    "size": 12
+   }
+  },
+  {
+   "id": "c0b",
+   "type": "text",
+   "x": 195.0,
+   "y": 184,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 85.5,
+    "size": 12
+   }
+  },
+  {
+   "id": "c1b",
+   "type": "text",
+   "x": 445.0,
+   "y": 184,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 254.5,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 266,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "RAID 1 mirrors: the array is pairs of disks, and every block is stored twice — once on each disk of the pair.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "pairs of disks, every block stored twice"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write block A: the controller sends it to disk 0 AND disk 1. Both copies now hold A.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "write A -> disk 0 AND disk 1"
+     }
+    },
+    {
+     "id": "c0a",
+     "set": {
+      "text": "A",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1a",
+     "set": {
+      "text": "A",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write block B: again both disks get a copy — the two disks hold identical data at all times.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "write B -> both disks again"
+     }
+    },
+    {
+     "id": "c0b",
+     "set": {
+      "text": "B",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1b",
+     "set": {
+      "text": "B",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A read can be served from EITHER disk — the controller picks the one whose head is closer, so reads can be faster than one disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "read from either disk (nearest head)"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c0a",
+     "set": {
+      "text": "A",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now disk 1 dies (marked X): every block still exists on disk 0, so all reads succeed — the array survives one failure per pair.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "disk 1 dead: all data still on disk 0"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "text": "disk 1 DEAD",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "c1a",
+     "set": {
+      "text": "X",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "c1b",
+     "set": {
+      "text": "X",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost: capacity is HALF the raw space (2 disks hold 1 disk's data) and every write does 2× the work.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "capacity halved, writes cost 2×"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recovery is simple: plug in a replacement disk and the controller copies the survivor onto it, block by block — no parity maths needed.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "replace the dead disk: copy survivor onto it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: RAID 1 = mirroring. Capacity d per pair, survives 1 failure per pair, reads can be parallel — at 2× write cost and ½ capacity.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "RAID 1: safe, capacity d, 1 failure per pair",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
