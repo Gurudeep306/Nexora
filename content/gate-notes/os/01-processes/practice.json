@@ -1576,5 +1576,611 @@
       "ex-stack-heap"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is NOT shared by all threads of the same process?",
+    "answer": "C",
+    "solution": [
+      "Code, heap and the open-file table all live in the process's address space, which every thread shares.",
+      "Each thread has its OWN stack for its local variables and call frames — the stack is per-thread, not shared."
+    ],
+    "concept": "Shared = address space (code/globals/heap/files); private = stack, registers, PC.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The heap is part of the shared address space; every thread can allocate and read it."
+      },
+      {
+        "answer": "D",
+        "why": "The fd table is a per-process resource; threads share it."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "shared-table",
+      "trick-shared"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Code (text) segment"
+      },
+      {
+        "l": "B",
+        "t": "Heap"
+      },
+      {
+        "l": "C",
+        "t": "Stack"
+      },
+      {
+        "l": "D",
+        "t": "Open file descriptor table"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are private to each thread of a process (not shared)? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Stack, registers and program counter are per-thread CPU/execution state.",
+      "The heap lives in the shared address space, so it is NOT private."
+    ],
+    "concept": "Private per-thread state: stack, registers, PC, thread id, thread-local storage.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C (heap) is in the shared address space — including it is the common slip."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "Only the heap is shared among the four; the other three are private."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "trick-shared",
+      "trap-stack"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Stack"
+      },
+      {
+        "l": "B",
+        "t": "Registers"
+      },
+      {
+        "l": "C",
+        "t": "Heap"
+      },
+      {
+        "l": "D",
+        "t": "Program counter"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a process using user-level threads (many-to-one model), one user thread invokes a blocking system call such as read(). What happens?",
+    "answer": "B",
+    "solution": [
+      "User-level threads are invisible to the kernel: all of them ride on a single kernel thread.",
+      "A blocking system call blocks that one kernel thread, and with it the entire process — every user thread waits."
+    ],
+    "concept": "ULT: blocking system call blocks the whole process (kernel sees one entity).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the KERNEL-level behaviour; with user-level threads the kernel cannot schedule the others."
+      },
+      {
+        "answer": "D",
+        "why": "No library can make a blocking kernel call non-blocking without kernel support."
+      }
+    ],
+    "blocks": [
+      "ult-def",
+      "ult-klt-table",
+      "trick-ult-klt"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only that user thread blocks; the others keep running"
+      },
+      {
+        "l": "B",
+        "t": "The whole process blocks until the call completes"
+      },
+      {
+        "l": "C",
+        "t": "The kernel terminates the calling thread"
+      },
+      {
+        "l": "D",
+        "t": "The library silently converts the call to non-blocking"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A machine has 4 CPUs. A process runs 8 user-level threads in the many-to-one model. At most how many CPUs can this process use at the same instant?",
+    "answer": "A",
+    "solution": [
+      "Many-to-one maps all user threads onto ONE kernel thread.",
+      "One kernel thread can run on only one CPU at a time, so the process can never use more than 1 CPU."
+    ],
+    "concept": "Parallelism = number of kernel-level entities; many-to-one has exactly 1.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That would require 4 kernel threads (many-to-many with 4 LWPs or one-to-one)."
+      },
+      {
+        "answer": "C",
+        "why": "8 user threads still share a single kernel thread in this model."
+      }
+    ],
+    "blocks": [
+      "many-to-one",
+      "models-table",
+      "trick-models"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "0"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The CPU switches from thread T1 to thread T2 of the SAME process. Which of the following must be saved? (One or more options may be correct.)",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A same-process thread switch changes only the CPU state: PC, stack pointer, general-purpose registers, flags.",
+      "The page-table base register describes the address space, which is shared by T1 and T2 — it is NOT saved (a process switch would save it)."
+    ],
+    "concept": "Thread switch = process switch minus address-space state; save only CPU registers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The page-table base register belongs to the shared address space, not to the thread."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Saving the page-table base would be pointless (same value) and is what a PROCESS switch does."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-switch"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Page-table base register"
+      },
+      {
+        "l": "B",
+        "t": "Stack pointer"
+      },
+      {
+        "l": "C",
+        "t": "Program counter"
+      },
+      {
+        "l": "D",
+        "t": "General-purpose registers"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Typical costs on a modern system: fork() = 1000 µs, pthread_create = 50 µs. Creating 1000 workers as processes costs 1000 × 1000 µs; as threads, 1000 × 50 µs. How many times cheaper is the thread setup? (Integer answer.)",
+    "answer": 20,
+    "solution": [
+      "Ratio = (1000 × 1000) / (1000 × 50) = 1000/50 = 20.",
+      "The counts cancel; only the per-unit costs matter."
+    ],
+    "concept": "Compare costs as a ratio: 1000/50 = 20.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "That would be 1000/500 — mixing up the per-unit and total costs."
+      },
+      {
+        "answer": 50,
+        "why": "That is the per-thread cost in µs, not the ratio."
+      }
+    ],
+    "blocks": [
+      "trick-cost",
+      "benefits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "shared = 0. Two threads each perform one increment of shared, compiled as load/add/store. The interleaving is: T1 load, T2 load, T2 add, T2 store, T1 add, T1 store. What is the final value of shared?",
+    "answer": 1,
+    "solution": [
+      "T1 loads 0 into r1; T2 loads 0 into r2; T2 computes r2=1 and stores → shared=1.",
+      "T1 computes r1 = 0+1 = 1 from its stale load and stores → shared=1 again.",
+      "Two increments happened but the final value is 1 — one lost update."
+    ],
+    "concept": "Lost update: load/add/store interleaved across threads loses one increment.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 is the correct value only if the increments do not interleave (or are under a lock)."
+      },
+      {
+        "answer": 0,
+        "why": "Both stores write 1, never 0 — check the register values step by step."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "race-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q08",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are advantages of kernel-level threads over user-level threads? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The kernel schedules each kernel thread independently, so one blocking call blocks only its own thread (A).",
+      "Distinct kernel threads can be placed on distinct CPUs — real parallelism (B).",
+      "C is false: a kernel switch pays a mode change, so it is SLOWER than a user-space switch. D describes user-level threads."
+    ],
+    "concept": "KLT advantages: per-thread blocking and multiprocessor parallelism; switches are slower, not faster.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C is the trap: kernel-thread switches cost a trap into the kernel and are slower."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "D is a user-level-thread property; kernel threads require kernel involvement at creation."
+      }
+    ],
+    "blocks": [
+      "klt-def",
+      "ult-klt-table",
+      "trick-ult-klt"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "A blocking system call blocks only the calling thread"
+      },
+      {
+        "l": "B",
+        "t": "Threads can run in parallel on different CPUs of a multiprocessor"
+      },
+      {
+        "l": "C",
+        "t": "Context switching between threads is faster than between user-level threads"
+      },
+      {
+        "l": "D",
+        "t": "No kernel involvement is needed to create a thread"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process uses the many-to-many model with 6 user threads multiplexed onto 2 kernel threads (LWPs) on a 4-CPU machine. At most how many CPUs can the process use at the same instant?",
+    "answer": "B",
+    "solution": [
+      "Parallelism is bounded by the number of kernel threads (LWPs), not user threads: min(2, 4) = 2.",
+      "The 6 user threads are multiplexed onto only 2 kernel entities."
+    ],
+    "concept": "Many-to-many parallelism = number of LWPs = min(user threads, LWPs, CPUs).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "4 CPUs exist but only 2 LWPs — the process can occupy at most 2."
+      },
+      {
+        "answer": "D",
+        "why": "6 user threads cannot exceed the 2 kernel threads they are mapped onto."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "models-table",
+      "trick-models"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "4"
+      },
+      {
+        "l": "D",
+        "t": "6"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which statement about pthread_join(t, NULL) is TRUE?",
+    "answer": "B",
+    "solution": [
+      "pthread_join is the waiting call: the caller blocks until the given thread finishes (and may collect its return value via the second argument).",
+      "Creation is pthread_create; termination is pthread_exit or returning from the start routine."
+    ],
+    "concept": "pthread_join waits for a specific thread to terminate — it is what makes output deterministic.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is pthread_create's job."
+      },
+      {
+        "answer": "C",
+        "why": "There is no cancel-by-join; pthread_cancel exists separately and is not join."
+      }
+    ],
+    "blocks": [
+      "pthreads-def",
+      "trick-join-order"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "It creates a new thread t"
+      },
+      {
+        "l": "B",
+        "t": "It blocks the calling thread until thread t terminates"
+      },
+      {
+        "l": "C",
+        "t": "It terminates thread t immediately"
+      },
+      {
+        "l": "D",
+        "t": "It returns the thread id of t"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "True or false: by default, the threads of one process are protected from each other by the OS, the way separate processes are.",
+    "answer": "B",
+    "solution": [
+      "Protection between processes comes from separate address spaces. Threads share ONE address space, so any thread can write any shared variable — there is no protection."
+    ],
+    "concept": "Threads share memory and are NOT protected from each other by default.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would require per-thread address spaces, which is what processes already are."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "shared-private-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "True"
+      },
+      {
+        "l": "B",
+        "t": "False"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q12",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A context switch between two processes costs 10 µs; between two threads of the same process it costs 2 µs. A program performs 5000 thread-to-thread switches within one process. What is the total switching time in milliseconds?",
+    "answer": 10,
+    "solution": [
+      "Total = 5000 × 2 µs = 10,000 µs = 10 ms.",
+      "The process-switch cost is a distractor: the switches happen inside one process."
+    ],
+    "concept": "Total = count × per-switch cost; thread switch = 2 µs → 5000 × 2 µs = 10 ms.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "That uses the process-switch cost (5000 × 10 µs = 50 ms) — the wrong model."
+      },
+      {
+        "answer": 2,
+        "why": "That is the per-switch cost, not the total."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-cost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q13",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are benefits of using threads in a process? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "All four are the standard benefits. Note D needs kernel-level threads (or many-to-many LWPs); with many-to-one user threads there is no parallelism."
+    ],
+    "concept": "The four textbook benefits: responsiveness, resource sharing, economy, scalability.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "D is also a benefit — but only when the threads are kernel-level; the statement as given is a standard benefit of multithreading."
+      }
+    ],
+    "blocks": [
+      "benefits",
+      "ult-klt-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Responsiveness: the program can continue while part of it is blocked"
+      },
+      {
+        "l": "B",
+        "t": "Resource sharing: threads share the process memory and files by default"
+      },
+      {
+        "l": "C",
+        "t": "Economy: creating and switching threads is cheaper than processes"
+      },
+      {
+        "l": "D",
+        "t": "Scalability: threads can run in parallel on a multiprocessor"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q14",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In the many-to-many model, one LWP (kernel thread) of a process blocks in a system call while other user threads of the same process are ready. What happens?",
+    "answer": "B",
+    "solution": [
+      "The kernel blocks only that LWP. The user-space library re-maps its user threads onto the other LWPs, so ready threads continue.",
+      "This is the many-to-many advantage over many-to-one (where the single kernel thread's block stops everything)."
+    ],
+    "concept": "Many-to-many: a blocking call blocks one LWP; the library reschedules onto the remaining LWPs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the many-to-one behaviour (one kernel thread → whole process blocks)."
+      },
+      {
+        "answer": "D",
+        "why": "LWPs are kernel threads and block exactly like any kernel thread."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "models-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "The whole process blocks"
+      },
+      {
+        "l": "B",
+        "t": "The thread library can map the affected user threads onto the remaining LWPs, so the ready threads keep running"
+      },
+      {
+        "l": "C",
+        "t": "The kernel kills the blocked LWP"
+      },
+      {
+        "l": "D",
+        "t": "Nothing changes, because LWPs never block"
+      }
+    ]
   }
 ]
