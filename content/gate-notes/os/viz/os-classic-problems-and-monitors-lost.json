@@ -1,0 +1,642 @@
+{
+ "version": 1,
+ "title": "GATE 1999: the lost wakeup — both processes asleep",
+ "width": 640,
+ "height": 472,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Buffer of size 1, count = 0. The producer sleeps if count == 1, else puts the item, sets count = 1 and wakes the consumer. The consumer sleeps if count == 0. The test and the sleep are separate steps — that gap is fatal.",
+ "elements": [
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "if count==1: sleep",
+    "put item",
+    "count = 1",
+    "wakeup(consumer)",
+    "if count==1: sleep",
+    "put item",
+    "count = 1",
+    "wakeup(consumer)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 324.0,
+   "y": 152,
+   "w": 296.0,
+   "lineH": 16,
+   "lines": [
+    "if count==0: sleep",
+    "get item",
+    "count = 0",
+    "wakeup(producer)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 298,
+   "text": "",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 156,
+    "size": 11
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 178,
+    "size": 12
+   }
+  },
+  {
+   "id": "buf",
+   "type": "queue",
+   "x": 20,
+   "y": 342,
+   "cell": 46,
+   "cap": 1,
+   "items": [],
+   "label": "buffer (cap 1)",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 200
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 416,
+   "w": 112,
+   "h": 32,
+   "label": "count = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 274,
+    "w": 95
+   }
+  },
+  {
+   "id": "var1",
+   "type": "box",
+   "x": 142,
+   "y": 416,
+   "w": 112,
+   "h": 32,
+   "label": "x = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 117,
+    "y": 274,
+    "w": 95
+   }
+  },
+  {
+   "id": "var2",
+   "type": "box",
+   "x": 264,
+   "y": 416,
+   "w": 112,
+   "h": 32,
+   "label": "eaten = 0",
+   "tone": "subject",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 222,
+    "y": 274,
+    "w": 95
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P2 executes: if count==0 -> jump. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: if count==0 -> jump"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: if count==1 -> no jump. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: if count==1 -> no jump"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: jump 4. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: jump 4"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: put 1 (buffer size 1). Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: put 1 (buffer size 1)"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: count = 1. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: count = 1"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: wakeup(1) LOST. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: wakeup(1) LOST"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes: sleep. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2: sleep"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: if count==1 -> jump. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: if count==1 -> jump"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes: sleep. Now .",
+   "patches": [
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var2",
+     "set": {
+      "label": "eaten = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1: sleep"
+     }
+    },
+    {
+     "id": "buf",
+     "set": {
+      "items": [
+       "1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both processes are now asleep: the consumer slept after the producer's wakeup was lost (it arrived before the consumer actually slept), and the producer then found count == 1 and slept too. Nobody will ever wake anyone — a deadlock caused by a lost wakeup, not by a circular wait. Fix: make test-and-sleep atomic (e.g. a mutex/condition variable), as monitors do.",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

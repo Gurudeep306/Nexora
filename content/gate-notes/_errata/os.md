@@ -138,3 +138,14 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   with the sweep ending at cylinder 100 as the question words it ("moves towards 100"):
   SCAN = (100−50) + (100−10) = 140 vs SSTF 130, difference 10; a sweep stopping at the last
   track 99 would give 138 − 130 = 8, so the question's named end must be used.
+## Chapter 3 (synchronisation)
+
+- **cse-2018-cs-40** (stored key C, kept): the question prints "empty, full and
+  mutex … respective initial values of 0, N and 1" while its descriptions of
+  empty/full are swapped ("empty denotes the number of available slots … for the
+  consumer to read from"). Read literally, the names+values (empty = 0, full = N)
+  are consistent and only option C (P: full, Q: empty, R: empty, S: full) works;
+  re-derived by exhaustive interleaving in
+  `content/gate-notes/_checks/os/ch3_l04_classic-problems-and-monitors.py`.
+  Covered in lesson `classic-problems-and-monitors` (scene
+  `os-classic-problems-and-monitors-pyq18`).

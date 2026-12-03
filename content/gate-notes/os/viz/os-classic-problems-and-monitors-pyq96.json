@@ -1,0 +1,246 @@
+{
+ "version": 1,
+ "title": "GATE 1996: which dining-philosophers rule avoids deadlock",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 340,
+  "height": 270,
+  "below": 560
+ },
+ "intro": "Each of the three rules is simulated exhaustively over all interleavings of five philosophers eating once.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 300,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "deadlock?"
+    ],
+    [
+     "A: all left first",
+     "YES — circular wait"
+    ],
+    [
+     "B: all right first",
+     "YES — mirror image"
+    ],
+    [
+     "C: one reversed",
+     "NO — cycle broken"
+    ],
+    [
+     "D: none of above",
+     "—"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 158
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Five philosophers, five forks in a ring; each needs the two forks beside it. Deadlock needs a circular wait — every philosopher holding one fork and waiting for another.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "the setup"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: if all five philosophers pick up their left fork at the same time, every fork is held and each waits for the right one — circular wait, deadlock. Simulated exhaustively: reachable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B is the exact mirror (everyone picks right first): same circular wait, same deadlock. Simulated: reachable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: one particular philosopher picks right before left. The 'everyone holds one fork and waits for another' state can no longer form a full cycle — simulated over all interleavings: no deadlock is reachable.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: safe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Equivalent standard fixes: number the forks and always take the lower-numbered fork first (resource hierarchy), or let at most 4 philosophers sit at the table (a waiter). All remove the circular wait.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "other fixes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why removing circular wait is enough: deadlock needs all four conditions (mutual exclusion, hold-and-wait, no preemption, circular wait). Forks are inherently mutually exclusive and non-preemptible, so breaking the cycle is the only lever — and option C does exactly that.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 conditions"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE asks exactly this: 'a solution which avoids deadlock' — not 'a solution without starvation'. Option C can still starve a philosopher in principle, but it cannot deadlock, which is what was asked.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "what GATE asks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer C. Any single asymmetric philosopher (or equivalently: resource hierarchy — number the forks and always take the lower-numbered one first) removes the circular wait, which is the condition deadlock needs.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    }
+   ]
+  }
+ ]
+}

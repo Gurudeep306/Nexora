@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "title": "GATE 2018: valid wait/signal assignment for producer-consumer",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "Four assignments of P, Q, R, S to {empty, full} in the producer/consumer code with empty = 0, full = N, mutex = 1. Each is simulated over all interleavings; watch which deadlock.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 120,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "P",
+     "Q",
+     "R",
+     "S"
+    ],
+    [
+     "A",
+     "full",
+     "full",
+     "empty",
+     "empty"
+    ],
+    [
+     "B",
+     "empty",
+     "empty",
+     "full",
+     "full"
+    ],
+    [
+     "C",
+     "full",
+     "empty",
+     "empty",
+     "full"
+    ],
+    [
+     "D",
+     "empty",
+     "full",
+     "full",
+     "empty"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 63
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "empty = 0, full = N, mutex = 1 (as printed). The producer must wait on the semaphore that starts at N and signal the one that starts at 0; the consumer does the mirror.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Invariant to preserve: the number of items in the buffer is full − N + ... — more simply, 0 ≤ items ≤ N must hold in every interleaving; the simulation checks exactly that.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "invariant checked"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The mutex is taken INSIDE the counting semaphores (wait(P); wait(mutex); ... signal(mutex); signal(Q)) so a process never holds mutex while blocked on a counting semaphore — that ordering is what avoids deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "lock order matters"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A: producer waits on full (ok) but then signals full again — empty never grows; the consumer waits on empty = 0 forever. Deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A deadlocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B: the producer's first wait is on empty = 0 — it blocks immediately, before producing anything. Deadlock.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B deadlocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D: same as B — P = empty starts at 0, so the producer deadlocks at once.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D deadlocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C: producer waits on full (N > 0, passes), mutex, puts, signals empty; consumer waits on empty, mutex, gets, signals full. Simulated over all interleavings with N = 2: every run completes, 0 ≤ items ≤ 2 always.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C works"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only option C lets both processes make progress and keeps the buffer within [0, N] in every interleaving — the verified key is C. The trick: the producer waits on the semaphore initialised to N and signals the one initialised to 0.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "title": "IT 2006: E1 and E2 in the semaphore implementation of monitor wait/signal",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 280,
+  "below": 560
+ },
+ "intro": "x.wait and x.signal are compiled to semaphores with x_sem, x_count, next, next_count. Find E1 and E2. Each candidate is simulated as a 1-slot buffer monitor.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 150,
+   "cellH": 30,
+   "rows": [
+    [
+     "option",
+     "E1",
+     "E2",
+     "verdict"
+    ],
+    [
+     "A",
+     "P(x_sem)",
+     "V(next)",
+     "broken"
+    ],
+    [
+     "B",
+     "V(next)",
+     "P(x_sem)",
+     "broken"
+    ],
+    [
+     "C",
+     "P(next)",
+     "V(x_sem)",
+     "broken"
+    ],
+    [
+     "D",
+     "P(x_sem)",
+     "V(x_sem)",
+     "CORRECT"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 79
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 230,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 220,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The monitor is compiled to semaphores: mutex (1) guards the body; x_sem (0) is the condition variable's sleep semaphore with counter x_count; 'next' (0) with next_count hands the lock to a woken process.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every monitor procedure is wrapped: P(mutex); body; if next_count > 0 V(next) else V(mutex). So the monitor lock is released exactly once on exit — either to a woken waiter or to the next entrant.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "procedure wrapper"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x.wait becomes: x_count++; release the monitor lock (V(next) if someone is on next, else V(mutex)); then E1; x_count--. The waiter must SLEEP on x_sem: E1 = P(x_sem).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "E1 = P(x_sem)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x.signal becomes: if x_count > 0 { next_count++; E2; P(next); next_count-- }. The signaler must WAKE one sleeper on x_sem: E2 = V(x_sem), then park itself on next until the woken process exits.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "E2 = V(x_sem)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only D = (P(x_sem), V(x_sem)) is correct. Simulated as a 1-slot bounded-buffer monitor with one producer and one consumer over all interleavings: D always completes with produced = consumed = 2; A, B, C deadlock or lose wakeups.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D works"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Intuition: x_sem is the 'sleeping pill' for condition x — a waiter must P it (sleep) after releasing the monitor lock, and a signaler must V it (wake one). 'next' is only the hand-over mechanism for the lock itself.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "intuition"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Notice the hand-over: after V(x_sem) the signaler does P(next) — it cannot re-enter the monitor until the woken process exits and does V(next). That is signal-and-wait implemented on semaphores.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hand-over"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer D. The rule: x.wait sleeps on x_sem AFTER releasing the monitor lock (E1 = P(x_sem)); x.signal wakes a waiter with E2 = V(x_sem) and then waits on 'next' to get the lock back.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: D"
+     }
+    }
+   ]
+  }
+ ]
+}
