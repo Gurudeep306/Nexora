@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ChevronRight, Lock, RefreshCw, RotateCcw } from 'lucide-react'
@@ -50,8 +51,8 @@ function useSubjectRoute() {
   return { subject: subject ?? (pathname.startsWith('/learn/dsa') ? 'dsa' : ''), node: node ?? null }
 }
 
-type Tab = 'lessons' | 'contents' | 'tree' | 'plan' | 'ranks' | 'board'
-const VIEWS: Tab[] = ['lessons', 'contents', 'tree', 'plan', 'ranks', 'board']
+type Tab = 'lessons' | 'questions' | 'contents' | 'tree' | 'plan' | 'ranks' | 'board'
+const VIEWS: Tab[] = ['lessons', 'questions', 'contents', 'tree', 'plan', 'ranks', 'board']
 
 export default function SubjectPage() {
   const { subject, node: nodeParam } = useSubjectRoute()
@@ -303,7 +304,7 @@ export default function SubjectPage() {
   const notesHref = cluster?.gate?.notes && notesOpen.data?.some((x) => x.id === cluster.gate!.notes) ? `/gate/notes/${cluster.gate.notes}` : null
   const notesId = notesHref ? cluster!.gate!.notes! : null
   const hasBook = isDsa || !!notesId
-  const tab: Tab = tabPick === 'lessons' && !hasBook ? 'contents' : tabPick
+  const tab: Tab = (tabPick === 'lessons' && !hasBook) || (tabPick === 'questions' && !notesId) ? 'contents' : tabPick
   const roadmap = roadmapApi.data
   const currentZone = isDsa ? player.level : (zones.find((z) => z.current)?.level ?? 1)
   const minutes = Object.fromEntries(Object.entries(ins?.nodes ?? {}).map(([id, x]) => [id, x.min]))
@@ -473,6 +474,7 @@ export default function SubjectPage() {
         <Tabs
           items={[
             ...(hasBook ? [{ id: 'lessons', label: 'Lessons' }] : []),
+            ...(notesId ? [{ id: 'questions', label: 'Questions' }] : []),
             { id: 'contents', label: hasBook ? 'Skills' : 'Contents' },
             { id: 'tree', label: 'Skill tree' },
             { id: 'plan', label: 'Plan' },
@@ -514,6 +516,8 @@ export default function SubjectPage() {
         ) : (
           <NotesBook notesId={notesId!} aside={structure ? <div className="ed-card-sm p-5"><SubjectMiniMap structure={structure} subject={subject} /></div> : undefined} />
         )
+      ) : tab === 'questions' && notesId ? (
+        <QuestionBank subject={notesId} />
       ) : tab === 'contents' ? (
         <SubjectContents
           zones={zones}

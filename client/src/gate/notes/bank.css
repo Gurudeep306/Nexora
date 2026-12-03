@@ -1,0 +1,178 @@
+/* The question bank (QuestionBank.tsx): the reader's paper, hairlines between items, one quiet label per kind. */
+.qb {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 52rem;
+}
+.qb-head {
+  display: grid;
+  gap: 0.15rem;
+}
+.qb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.qb-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  width: min(100%, 30rem);
+}
+.qb-count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.qb-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.qb-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem 0 1.3rem;
+  border-top: 1px solid var(--ed-line, var(--color-border));
+  min-width: 0;
+}
+.qb-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+.qb-lesson {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-underline-offset: 3px;
+}
+.qb-lesson:hover {
+  color: var(--color-text-primary);
+}
+.qb-example > :first-child {
+  margin-top: 0;
+}
+.qb-more {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.qb-more:hover:not(:disabled) {
+  background: var(--color-bg-surface-2);
+}
+.qb-more:focus-visible,
+.qb-lesson:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .qb-selects {
+    width: 100%;
+  }
+}
+
+/* Related questions (RelatedQuestions.tsx): a quiet fold under a question. */
+.rq {
+  margin-top: 0.6rem;
+}
+.rq-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.rq-toggle:hover {
+  color: var(--color-text-primary);
+}
+.rq-toggle svg {
+  transition: transform 0.2s ease;
+}
+.rq-toggle:focus-visible,
+.rq-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.rq-body {
+  margin-top: 0.35rem;
+}
+.rq-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ed-line, var(--color-border));
+}
+.rq-link {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.15rem 0.8rem;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--ed-line, var(--color-border));
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+}
+.rq-link:hover {
+  background: color-mix(in oklab, var(--color-text-primary) 4%, transparent);
+}
+.rq-kind {
+  grid-row: span 2;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-top: 0.15rem;
+}
+.rq-kind.is-pyq {
+  color: var(--color-accent-brand);
+}
+.rq-text {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.rq-where {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+/* Inside a lesson the reader styles lists and links as prose; the list here is a plain index. */
+.rq .rq-list {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.rq .rq-list > li {
+  margin: 0;
+}
+.rq .rq-list > li::before {
+  content: none;
+}
+.rq a.rq-link {
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+@media (max-width: 640px) {
+  .rq-link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rq-kind {
+    grid-row: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rq-toggle svg {
+    transition: none;
+  }
+}

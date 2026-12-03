@@ -8,6 +8,9 @@
  *   GROQ_API_KEY=… node scripts/gate-notes/second-solve.mjs os                # every OS question
  *   GROQ_API_KEY=… node scripts/gate-notes/second-solve.mjs os nx-os-05-01    # ids starting with this
  *
+ * Behind an HTTPS proxy (as in cloud sessions) run with NODE_USE_ENV_PROXY=1, since Node's fetch
+ * ignores HTTPS_PROXY otherwise.
+ *
  * Results are kept in content/gate-notes/_checks/<subject>/second-solve.json (by question id and a
  * hash of its text), so a re-run asks only about new or changed questions. Free limits are slow
  * (about 8,000 tokens a minute per model): the script waits when told to.
@@ -66,6 +69,11 @@ async function ask(model, text) {
       await sleep(wait * 1000)
       continue
     }
+    if (r.status === 401 || r.status === 403) {
+      console.error(`The key was refused (HTTP ${r.status}). Stopping.`)
+      fs.writeFileSync(store, JSON.stringify(saved, null, 1))
+      process.exit(3)
+    }
     if (!r.ok) return { error: `HTTP ${r.status}` }
     const j = await r.json()
     const out = j.choices?.[0]?.message?.content ?? ''
@@ -96,7 +104,9 @@ const flagged = []
 for (const q of questions) {
   const hash = crypto.createHash('sha1').update(JSON.stringify([q.text, q.options, q.answer])).digest('hex').slice(0, 12)
   let rec = saved[q.id]
-  if (!rec || rec.hash !== hash) {
+  // A failed call (refused key, limits) is asked again next time, never kept as an answer.
+  const failed = rec && MODELS.some((m) => !rec.votes?.[m] || rec.votes[m].error)
+  if (!rec || rec.hash !== hash || failed) {
     const text = prompt(q)
     const votes = {}
     for (const m of MODELS) votes[m] = await ask(m, text)
@@ -110,4 +120,5 @@ for (const q of questions) {
 fs.mkdirSync(path.dirname(store), { recursive: true })
 fs.writeFileSync(store, JSON.stringify(saved, null, 1))
 for (const f of flagged) console.log(`✗ ${f.id}: key ${JSON.stringify(f.key)}, both models said ${f.got.map((g) => JSON.stringify(g)).join(' / ')}`)
-console.log(`\n${questions.length} questions, ${asked} asked now, ${flagged.length} where both models disagree with the key`)
+const unanswered = questions.filter((q) => MODELS.some((m) => saved[q.id]?.votes?.[m]?.error)).length
+console.log(`\n${questions.length} questions, ${asked} asked now, ${flagged.length} where both models disagree with the key${unanswered ? `, ${unanswered} not answered (run again)` : ''}`)

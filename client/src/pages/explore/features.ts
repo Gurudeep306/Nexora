@@ -63,6 +63,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       { id: 'gate-practice', name: 'Practice past papers', what: 'Every PYQ with a verified solution and figures.', where: 'GATE → Practice', to: '/gate/practice', icon: 'gate' },
       { id: 'gate-notes', name: 'GATE notes', what: 'Subject notes with animations and live labs.', where: 'GATE → Notes', to: '/gate/notes', icon: 'book' },
+      { id: 'question-bank', name: 'Question bank', what: 'Every worked example, practice question and past GATE question of a subject, searchable in one place.', where: 'A subject page → Questions (Operating Systems, Digital Logic…)', to: '/learn/os?view=questions', icon: 'search', tags: 'examples pyq search database' },
+      { id: 'related-questions', name: 'Related questions', what: 'Under every question: worked examples, practice and past GATE questions on the same idea.', where: 'Under any question → Related questions', to: '/gate/practice', icon: 'route', tags: 'similar linked pyq examples' },
       { id: 'gate-tests', name: 'Timed tests', what: 'Mock papers in an exam console like the real one — even answer by voice.', where: 'GATE → Tests', to: '/gate/tests', icon: 'timer', tags: 'cbt mock exam' },
       { id: 'gate-review', name: 'Review queue', what: 'Spaced repetition brings back what you are about to forget.', where: 'GATE → Review', to: '/gate/review', icon: 'clock' },
       { id: 'gate-daily', name: 'Daily question', what: 'One question a day to keep the streak.', where: 'GATE → Daily', to: '/gate/daily', icon: 'calendar' },

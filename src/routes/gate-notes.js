@@ -8,6 +8,7 @@ const { hasAnyAdminPerm, mayUseHive } = require("../authz/permissions");
 const sitemap = require("../sitemap");
 const { peekSettings } = require("../authz/site-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
+const { queryBank, relatedTo } = require("../gate/notes-bank");
 
 /*
  * GATE Notes — the course reader's API.
@@ -18,6 +19,9 @@ const { invalidateNexusUser } = require("../nexus/user-cache");
  *   GET /api/gate/notes                       subjects (cards for the grid)
  *   GET /api/gate/notes/search?q=             lessons matching every term
  *   GET /api/gate/notes/:subject              chapter / lesson tree
+ *   GET /api/gate/notes/:subject/bank?q=      the question bank: worked examples, practice, PYQs
+ *   GET /api/gate/notes/:subject/bank/related?kind=&id=   questions of every kind related to one
+ *   GET /api/gate/questions/:id/related       for a PYQ: related examples, practice and PYQs in the notes
  *   GET /api/gate/notes/:subject/:lesson      one lesson: AST, its practice
  *                                             questions and viz specs, prev/next
  *   GET /api/gate/questions/:id/teaching      the lesson blocks that teach a PYQ
@@ -341,6 +345,32 @@ function createGateNotesRouter() {
     res.json({ ok: true, ...s.tree });
   });
 
+  // The GATE bank, loaded lazily: it is large and most notes requests never need it.
+  const find = (id) => {
+    try {
+      return require("./gate").findGateQuestion(id);
+    } catch {
+      return null;
+    }
+  };
+
+  /* Questions of every kind related to one (src/gate/notes-bank.js, relatedTo). */
+  router.get("/api/gate/notes/:subject/bank/related", cache, (req, res) => {
+    const s = subjectFor(req, req.params.subject);
+    if (!s) return fail(res, 404, "Unknown subject");
+    const related = relatedTo(s, find, String(req.query.kind || ""), String(req.query.id || ""));
+    if (!related) return fail(res, 404, "Unknown question");
+    res.json({ ok: true, subject: s.card.id, related });
+  });
+
+  /* The subject's question bank (src/gate/notes-bank.js): one search over every example and question. */
+  router.get("/api/gate/notes/:subject/bank", cache, (req, res) => {
+    const s = subjectFor(req, req.params.subject);
+    if (!s) return fail(res, 404, "Unknown subject");
+    const { q, kind, lesson, type, offset, limit } = req.query;
+    res.json({ ok: true, ...queryBank(s, find, { q: String(q || "").slice(0, 200), kind: String(kind || ""), lesson: String(lesson || ""), type: String(type || ""), offset, limit }) });
+  });
+
   router.get("/api/gate/notes/:subject/:lesson", cache, (req, res) => {
     const s = subjectFor(req, req.params.subject);
     if (!s) return fail(res, 404, "Unknown subject");
@@ -361,6 +391,19 @@ function createGateNotesRouter() {
   });
 
   /* Which lesson blocks teach a PYQ (for "Concepts this tests" and mistake links). */
+  /* A past GATE question anywhere on the site: what the notes hold that is related to it. */
+  router.get("/api/gate/questions/:id/related", cache, (req, res) => {
+    const id = String(req.params.id || "");
+    const out = [];
+    for (const sid of load().subjects.keys()) {
+      const s = subjectFor(req, sid);
+      if (!s) continue;
+      const related = relatedTo(s, find, "pyq", id);
+      if (related) out.push({ subject: sid, subjectTitle: s.card.title, related });
+    }
+    res.json({ ok: true, id, subjects: out });
+  });
+
   router.get("/api/gate/questions/:id/teaching", cache, (req, res) => {
     const id = String(req.params.id || "");
     const teaching = [];

@@ -4,7 +4,7 @@
 */
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
-import type { LectureScript, LessonPayload, LessonProgress, NotesColor, NotesLang, NotesSubject, SearchResult, SubjectTree } from './types'
+import type { DirectiveNode, LectureScript, LessonPayload, PracticeQuestion, LessonProgress, NotesColor, NotesLang, NotesSubject, SearchResult, SubjectTree } from './types'
 
 export const NOTES_ROUTES = {
   all: '/gate/notes',
@@ -15,6 +15,32 @@ export const NOTES_ROUTES = {
 
 const enc = encodeURIComponent
 
+/** One entry of a subject's question bank (src/gate/notes-bank.js). */
+export interface BankItem {
+  kind: 'example' | 'practice' | 'pyq'
+  id: string
+  lesson: string
+  lessonTitle: string
+  chapter: number
+  title?: string
+  level?: string | null
+  type?: 'MCQ' | 'MSQ' | 'NAT' | null
+  marks?: number | null
+  year?: number | null
+  preview: string
+  /** A worked example's block, drawn with the lesson's renderer. */
+  block?: DirectiveNode
+  question?: PracticeQuestion
+}
+type Counts = { example: number; practice: number; pyq: number }
+export interface BankPage {
+  total: number
+  counts: Counts
+  totals: Counts
+  lessons: { id: string; title: string; chapter: number }[]
+  items: BankItem[]
+}
+
 export const notesApi = {
   subjects: () => api.get<{ ok: true; subjects: NotesSubject[] }>('/api/gate/notes').then((r) => r.subjects),
   tree: (subject: string) => api.get<{ ok: true } & SubjectTree>(`/api/gate/notes/${enc(subject)}`),
@@ -22,6 +48,8 @@ export const notesApi = {
     api.get<{ ok: true } & LessonPayload>(`/api/gate/notes/${enc(subject)}/${enc(lesson)}`, lang === 'en' ? undefined : { query: { lang } }),
   lecture: (subject: string, lesson: string, lang: NotesLang) =>
     api.get<{ ok: true } & LectureScript>(`/api/gate/notes/${enc(subject)}/${enc(lesson)}/lecture`, { query: { lang } }),
+  bank: (subject: string, f: { q?: string; kind?: string; lesson?: string; type?: string; offset?: number; limit?: number }) =>
+    api.get<{ ok: true } & BankPage>(`/api/gate/notes/${enc(subject)}/bank`, { query: f as Record<string, string | number> }),
   search: (q: string) => api.get<{ ok: true; results: SearchResult[] }>('/api/gate/notes/search', { query: { q } }).then((r) => r.results),
   progress: (subject?: string) =>
     api.get<{ ok: true; progress: Record<string, LessonProgress> }>('/api/gate/me/notes-progress', { query: { subject } }).then((r) => r.progress),
