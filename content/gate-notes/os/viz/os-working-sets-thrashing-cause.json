@@ -1,0 +1,599 @@
+{
+ "version": 1,
+ "title": "Why thrashing happens: working set bigger than the frames given",
+ "width": 640,
+ "height": 382,
+ "narrow": {
+  "width": 340,
+  "height": 388,
+  "below": 560
+ },
+ "intro": "A process cycles through 8 pages but has only 3 frames. Every reference faults — the machine thrashes.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "one process, working set = 8 pages, only 3 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "fr",
+   "type": "queue",
+   "x": 20,
+   "y": 80,
+   "cell": 60,
+   "items": [],
+   "label": "frames (FIFO)",
+   "narrow": {
+    "x": 10,
+    "cell": 52
+   }
+  },
+  {
+   "id": "cur",
+   "type": "text",
+   "x": 20,
+   "y": 152,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 158,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 192,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "faults",
+     "value": 0
+    }
+   ],
+   "max": 12,
+   "unit": "",
+   "label": "page faults so far",
+   "narrow": {
+    "x": 10,
+    "y": 198,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 342,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 348,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Thrashing's cause in one picture: a process whose working set is 8 pages but which gets only 3 frames. It cycles through pages 0,1,2,…,7,0,1,2,3. Watch the frames: every new page must evict another, and by the time the process comes back to an evicted page, that page is gone.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "8-page working set in 3 frames: nothing stays resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 1: page 0. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page (free slot).",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "0"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 1: page 0 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 1,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 0: FAULT — 1/1 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 2: page 1. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page (free slot).",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "0",
+       "1"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 2: page 1 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 2,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 1: FAULT — 2/2 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 3: page 2. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "0",
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 3: page 2 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 3,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 2: FAULT — 3/3 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 4: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 1.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 4: page 3 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 4,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 3: FAULT — 4/4 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 5: page 4. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 2.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "2",
+       "3",
+       "4"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 5: page 4 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 5,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 4: FAULT — 5/5 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 6: page 5. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 3.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "3",
+       "4",
+       "5"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 6: page 5 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 6,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 5: FAULT — 6/6 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 7: page 6. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 4.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 7: page 6 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 7,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 6: FAULT — 7/7 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 8: page 7. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 5.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "5",
+       "6",
+       "7"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 8: page 7 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 8,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 7: FAULT — 8/8 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 9: page 0. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 6.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "6",
+       "7",
+       "0"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 9: page 0 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 9,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 0: FAULT — 9/9 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 10: page 1. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 7.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "7",
+       "0",
+       "1"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 10: page 1 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 10,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 1: FAULT — 10/10 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 11: page 2. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "0",
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 11: page 2 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 11,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 2: FAULT — 11/11 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reference 12: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 1.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "items": [
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "id": "cur",
+     "set": {
+      "text": "ref 12: page 3 -> FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "faults",
+        "value": 12,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "page 3: FAULT — 12/12 faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Result: 12 faults in 12 references — the process faults on nearly EVERY access. The CPU spends all its time in the page-fault handler (disk I/O), not running the process: this is thrashing. The fix is to give the process at least its working-set size in frames (or suspend it).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "12/12 fault — CPU busy with page I/O, not work: THRASHING",
+      "weight": "bold",
+      "tone": "danger"
+     }
+    }
+   ]
+  }
+ ]
+}

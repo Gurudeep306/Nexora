@@ -1,0 +1,800 @@
+{
+ "version": 1,
+ "title": "The working-set model: W(t, Δ) computed reference by reference",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Reference string 1 2 3 1 4 2 1 3 5 2 with window Δ = 3. Each row: the working set before the reference, whether it faults, and the frames the working set needs after it.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "working-set model, Δ = 3",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 62,
+   "cellW": 120,
+   "cellH": 22,
+   "rows": [
+    [
+     "t",
+     "page",
+     "W before",
+     "result",
+     "frames"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 350,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The working set W(t, Δ) of a process at time t is the set of DISTINCT pages referenced in the last Δ references (times t−Δ+1 … t). It is the set of pages the process is actively using — and therefore the number of frames it needs to run without faulting.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "W(t, Δ) = distinct pages among the last Δ references"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE's convention for faults: a reference at time t FAULTS if the page is not in W(t−1, Δ) — the working set just BEFORE this reference. Frames needed at t are |W(t, Δ)| (the current reference included).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fault iff page ∉ W(t−1, Δ);  frames needed = |W(t, Δ)|"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: page 1. Before it, W = {∅}. Page 1 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 1 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=1 page 1: FAULT; needs 1 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: page 2. Before it, W = {1}. Page 2 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 2 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=2 page 2: FAULT; needs 2 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: page 3. Before it, W = {1, 2}. Page 3 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=3 page 3: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: page 1. Before it, W = {1, 2, 3}. Page 1 IS in the working set -> hit, no disk I/O; the working set now holds 3 pages.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=4 page 1: hit; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: page 4. Before it, W = {1, 2, 3}. Page 4 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=5 page 4: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: page 2. Before it, W = {1, 3, 4}. Page 2 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "6",
+        "2",
+        "1,3,4",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=6 page 2: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: page 1. Before it, W = {1, 2, 4}. Page 1 IS in the working set -> hit, no disk I/O; the working set now holds 3 pages.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "6",
+        "2",
+        "1,3,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "7",
+        "1",
+        "1,2,4",
+        "hit",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=7 page 1: hit; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: page 3. Before it, W = {1, 2, 4}. Page 3 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "6",
+        "2",
+        "1,3,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "7",
+        "1",
+        "1,2,4",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "3",
+        "1,2,4",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=8 page 3: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: page 5. Before it, W = {1, 2, 3}. Page 5 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "6",
+        "2",
+        "1,3,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "7",
+        "1",
+        "1,2,4",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "3",
+        "1,2,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "9",
+        "5",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=9 page 5: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: page 2. Before it, W = {1, 3, 5}. Page 2 is NOT in the working set -> PAGE FAULT; it is loaded and the process now needs 3 frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "page",
+        "W before",
+        "result",
+        "frames"
+       ],
+       [
+        "1",
+        "1",
+        "-",
+        "FAULT",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "1",
+        "FAULT",
+        "2"
+       ],
+       [
+        "3",
+        "3",
+        "1,2",
+        "FAULT",
+        "3"
+       ],
+       [
+        "4",
+        "1",
+        "1,2,3",
+        "hit",
+        "3"
+       ],
+       [
+        "5",
+        "4",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "6",
+        "2",
+        "1,3,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "7",
+        "1",
+        "1,2,4",
+        "hit",
+        "3"
+       ],
+       [
+        "8",
+        "3",
+        "1,2,4",
+        "FAULT",
+        "3"
+       ],
+       [
+        "9",
+        "5",
+        "1,2,3",
+        "FAULT",
+        "3"
+       ],
+       [
+        "10",
+        "2",
+        "1,3,5",
+        "FAULT",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "t=10 page 2: FAULT; needs 3 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Over the 10 references: 8 faults, and the working set stayed small (at most 3 pages, average 2.7 frames). If the OS gives the process |W| frames, almost every reference hits — that is the whole idea of the model.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "8 faults in 10 refs; WS size ≤ 3, avg 2.7 frames",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

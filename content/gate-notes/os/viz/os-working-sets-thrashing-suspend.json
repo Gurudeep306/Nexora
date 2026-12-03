@@ -1,0 +1,343 @@
+{
+ "version": 1,
+ "title": "The working-set strategy: suspend a process when the working sets don't fit",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Three processes with working sets 4, 5, 3 pages on a machine with 10 frames. Sum 12 > 10: someone must be suspended.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "working-set strategy: 10 frames total",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 90,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "P1",
+     "value": 4,
+     "tone": "accent"
+    },
+    {
+     "label": "P2",
+     "value": 5,
+     "tone": "accent"
+    },
+    {
+     "label": "P3",
+     "value": 3,
+     "tone": "accent"
+    }
+   ],
+   "max": 12.0,
+   "unit": " pages",
+   "label": "working-set sizes",
+   "narrow": {
+    "x": 10,
+    "y": 100,
+    "w": 320
+   }
+  },
+  {
+   "id": "tot",
+   "type": "line",
+   "points": [
+    [
+     20,
+     115
+    ],
+    [
+     620,
+     115
+    ]
+   ],
+   "tone": "danger",
+   "dashed": true,
+   "narrow": {
+    "points": [
+     [
+      10,
+      125
+     ],
+     [
+      330,
+      125
+     ]
+    ]
+   }
+  },
+  {
+   "id": "totlab",
+   "type": "text",
+   "x": 26,
+   "y": 131.0,
+   "text": "frames = 10",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "danger",
+   "narrow": {
+    "x": 16,
+    "y": 141.0
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 20,
+   "y": 280,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 290,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 340,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The working-set strategy (GATE IT 2006): the OS tries to keep every RUNNING process's working set resident in memory. Three processes are running; the machine has the frame budget shown by the red line.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "machine has 10 frames (red line)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "goal: sum of running working sets ≤ frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's working set is 4 pages: its recent references touched 4 distinct pages.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "P2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "P3",
+        "value": 0,
+        "tone": "muted"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P1 WS = 4 pages"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P1 needs 4 frames to avoid faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's working set is 5 pages — the largest. P3's is 3.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "P2",
+        "value": 5,
+        "tone": "accent"
+       },
+       {
+        "label": "P3",
+        "value": 3,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "P2 WS = 5, P3 WS = 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "WS sizes: [4, 5, 3]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sum of working sets = 4 + 5 + 3 = 12 > 10 frames (red line): they cannot all be resident — if the OS does nothing, every process thrashes. Decision: SUSPEND.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "Σ WS = 12 > 10 frames -> must suspend someone",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 > 10: not enough frames for all three"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule: suspend the process with the LARGEST working set until the sum fits. Largest is P2 (5 pages) -> suspend P2. Remaining: P1 + P3 = 7 ≤ 10 frames: they fit and stop faulting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "P1",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "P2",
+        "value": 5,
+        "tone": "muted"
+       },
+       {
+        "label": "P3",
+        "value": 3,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "suspend P2 (WS 5) -> running sum 7 <= 10"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "suspend largest WS -> sum fits -> thrashing stops"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The other half of the rule: if there are enough EXTRA frames, the OS initiates (resumes) another process. After suspending P2, 3 frames are spare — a suspended process may be started again. Both halves together are what GATE IT 2006's answer D states (both 1 and 2 are done).",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "spare 3 frames -> may initiate/resume a process"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "initiate if spare frames, suspend if Σ WS > frames — both true (IT 2006: D)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why this prevents thrashing: a suspended process's pages are swapped out, freeing frames so the running processes can hold their whole working sets. CPU utilisation recovers because faults stop. This is load control — the OS controls the degree of multiprogramming directly instead of letting the machine slide down the thrashing curve.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "suspended process frees frames; running ones hold full working sets; faults stop"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: with WS sizes [4, 5, 3] and 10 frames, the strategy suspends the largest working set (P2) whenever the running sum exceeds the frames, and initiates a process when spare frames exist. That keeps Σ WS(running) ≤ frames at all times — the definition of a non-thrashing system.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "Σ WS(running) ≤ 10 always — no thrashing",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "working-set strategy keeps Σ WS(running) ≤ frames",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

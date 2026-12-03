@@ -168,10 +168,12 @@ assert P["nx-os-06-01-q14"]["answer"] == "C" and M.page_table_size_bytes(64, 12,
 assert P["nx-os-06-01-q15"]["answer"] == "B" and "(X - M) / (D - M)" in opt("cse-2018-cs-10", "B")
 assert P["nx-os-06-01-q16"]["answer"] == "C"
 
-# Every practice question names blocks that exist in the lesson.
+# Every practice question OF THIS LESSON names blocks that exist in the lesson.
+# (practice.json is shared by the whole chapter; other lessons' ids are skipped.)
 block_ids = set(re.findall(r"\{#([a-z0-9-]+)", LESSON_TEXT))
 for q in P.values():
-    assert q["id"].startswith("nx-os-06-01-"), q["id"]
+    if not q["id"].startswith("nx-os-06-01-"):
+        continue
     assert q["blocks"], q["id"]
     for b in q["blocks"]:
         assert b in block_ids, f"{q['id']}: block #{b} not in lesson"
