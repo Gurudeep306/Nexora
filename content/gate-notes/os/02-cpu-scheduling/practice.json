@@ -325,5 +325,473 @@
   ],
   "common_wrong": [],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement correctly separates hard and soft real-time systems?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A soft real-time system guarantees every deadline but allows small jitter; a hard one does not allow jitter"
+   },
+   {
+    "l": "B",
+    "t": "In a hard real-time system a result produced after its deadline counts as a failure; a soft real-time system only gives real-time work preference over other work"
+   },
+   {
+    "l": "C",
+    "t": "A hard real-time system must be faster on average than a soft real-time system"
+   },
+   {
+    "l": "D",
+    "t": "Soft real-time systems use EDF and hard real-time systems use RMS"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Hard real time: missing a deadline is a failure, so every deadline must be guaranteed in advance.",
+   "Soft real time: real-time tasks get preference (higher priority) but no deadline is guaranteed.",
+   "Neither kind is defined by average speed or by a particular algorithm, so C and D are wrong; A reverses the guarantee."
+  ],
+  "concept": "Hard real time = guaranteed deadlines; soft real time = preference only.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Real time is about a bound on response time, not about being fast on average."
+   }
+  ],
+  "blocks": [
+   "hard-soft",
+   "real-time-system",
+   "trap-fast"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three periodic tasks $T_1$, $T_2$, $T_3$ have periods 5, 8 and 20 ms and execution times 1, 2 and 6 ms. All are released at $t = 0$, preemption is allowed, and each task's priority is the inverse of its period. The first job of $T_3$ completes at $t =$ ______ ms.",
+  "answer": [
+   13,
+   13
+  ],
+  "solution": [
+   "Rate-monotonic priorities: $T_1$ (period 5) > $T_2$ (8) > $T_3$ (20). Releases: $T_1$ at 0, 5, 10, 15; $T_2$ at 0, 8, 16.",
+   "$T_1$ 0–1, $T_2$ 1–3, $T_3$ 3–5 (2 of 6 done).",
+   "$T_1$ is released at 5 and preempts: $T_1$ 5–6, then $T_3$ 6–8 (4 done).",
+   "$T_2$ is released at 8: $T_2$ 8–10, $T_1$ (released 10) 10–11, $T_3$ 11–13 (6 done).",
+   "Check: up to 13 the CPU did $T_1$ 3 × 1, $T_2$ 2 × 2 and $T_3$ 6: 3 + 4 + 6 = 13, no idle time."
+  ],
+  "concept": "Preemptive rate-monotonic timeline, read a completion time.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Forgetting that $T_2$'s second job (released at 8) preempts $T_3$."
+   },
+   {
+    "answer": 9,
+    "why": "Running $T_3$ without preemption once it starts."
+   }
+  ],
+  "blocks": [
+   "rms",
+   "rms-procedure",
+   "ex-rms-pyqlike"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The Liu–Layland utilisation bound for rate-monotonic scheduling of 3 tasks, expressed as a percentage, is ______ (to one decimal place).",
+  "answer": [
+   77.9,
+   78.0
+  ],
+  "solution": [
+   "The bound is $n(2^{1/n} - 1)$; for $n = 3$: $3(2^{1/3} - 1)$.",
+   "$2^{1/3} \\approx 1.2599$, so the bound is $3 \\times 0.2599 \\approx 0.7798$, that is 78.0 % (77.98 %)."
+  ],
+  "concept": "Liu–Layland bound $n(2^{1/n}-1)$.",
+  "common_wrong": [
+   {
+    "answer": 69.3,
+    "why": "That is the limit $\\ln 2$ as $n \\to \\infty$, not the value for 3 tasks."
+   },
+   {
+    "answer": 82.8,
+    "why": "That is the bound for 2 tasks."
+   }
+  ],
+  "blocks": [
+   "ll-bound",
+   "ll-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each set lists periodic tasks as (period, execution time), all released at 0 with deadlines equal to periods. Which set is NOT schedulable by preemptive rate-monotonic scheduling?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(3, 1), (6, 2), (12, 3)"
+   },
+   {
+    "l": "B",
+    "t": "(4, 2), (6, 3)"
+   },
+   {
+    "l": "C",
+    "t": "(6, 2), (8, 2), (12, 3)"
+   },
+   {
+    "l": "D",
+    "t": "(5, 1), (10, 4), (20, 5)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A: U = 0.917 with harmonic periods 3, 6, 12; RMS meets every deadline up to the hyperperiod 12.",
+   "B: U = 0.5 + 0.5 = 1. RMS: the (4, 2) task runs 0–2, the (6, 3) task 2–4, the (4, 2) task again 4–6. At 6 the second task has done only 2 of 3 units: deadline missed.",
+   "C: U = 0.833 > 0.780 (bound inconclusive), but simulating to the hyperperiod 24 shows no miss.",
+   "D: U = 0.85, harmonic periods; no miss up to 20."
+  ],
+  "concept": "U ≤ 1 is not enough for RMS; the bound is only sufficient; simulate to the hyperperiod.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Its utilisation is above the three-task bound, but the bound is sufficient, not necessary."
+   },
+   {
+    "answer": "A",
+    "why": "0.917 is above the bound, but harmonic periods let RMS reach 100 %."
+   }
+  ],
+  "blocks": [
+   "ll-sufficient",
+   "ex-above-bound",
+   "ex-rms-miss",
+   "ex-harmonic"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements are TRUE for independent periodic tasks with deadlines equal to periods on one CPU?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Preemptive EDF meets every deadline whenever the total utilisation is at most 1"
+   },
+   {
+    "l": "B",
+    "t": "If the total utilisation exceeds $n(2^{1/n} - 1)$, rate-monotonic scheduling misses some deadline"
+   },
+   {
+    "l": "C",
+    "t": "Rate-monotonic priorities depend only on the tasks' periods"
+   },
+   {
+    "l": "D",
+    "t": "Under EDF every job of a task has the same priority relative to the jobs of other tasks"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is the EDF theorem: schedulable if and only if U ≤ 1.",
+   "B is false: the Liu–Layland bound is sufficient, not necessary (Set A in the lesson has U = 0.833 > 0.780 and is schedulable).",
+   "C is the definition of RMS: shorter period, higher priority.",
+   "D is false: EDF priorities are per job and change with each job's absolute deadline."
+  ],
+  "concept": "EDF's exact test vs RMS's sufficient bound; static vs dynamic priorities.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "B confuses a sufficient condition with a necessary one."
+   }
+  ],
+  "blocks": [
+   "edf-bound",
+   "ll-sufficient",
+   "rms",
+   "edf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Three periodic tasks have periods 6, 10 and 15 ms and are all released at time 0. The number of jobs released in one hyperperiod (counting the jobs released at time 0) is ______.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "Hyperperiod $H = \\operatorname{lcm}(6, 10, 15) = 30$.",
+   "Jobs: $30/6 + 30/10 + 30/15 = 5 + 3 + 2 = 10$."
+  ],
+  "concept": "Hyperperiod = LCM of periods; task i releases H/p_i jobs in it.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "Counting the jobs released at 30, which belong to the next hyperperiod."
+   },
+   {
+    "answer": 900,
+    "why": "Multiplying the periods instead of taking their LCM."
+   }
+  ],
+  "blocks": [
+   "hyperperiod",
+   "ex-hyperperiod"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match Group 1 with Group 2.\n\n| Group 1 | Group 2 |\n|---|---|\n| P. SCHED_RR | 1. Proportional share of the CPU |\n| Q. Stride scheduling | 2. Dynamic-priority real-time scheduling |\n| R. Earliest deadline first | 3. Fixed-priority real-time scheduling with time slices among equal priorities |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3; Q-1; R-2"
+   },
+   {
+    "l": "B",
+    "t": "P-1; Q-3; R-2"
+   },
+   {
+    "l": "C",
+    "t": "P-3; Q-2; R-1"
+   },
+   {
+    "l": "D",
+    "t": "P-2; Q-1; R-3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "SCHED_RR is a POSIX fixed-priority real-time class that round-robins among threads of equal priority: P-3.",
+   "Stride scheduling is the deterministic form of lottery scheduling, giving CPU in proportion to tickets: Q-1.",
+   "EDF assigns priorities by each job's absolute deadline, so they change at run time: R-2."
+  ],
+  "concept": "What each scheduler is for (the GATE 2007 matching pattern).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "EDF is a real-time policy, not a proportional-share one."
+   }
+  ],
+  "blocks": [
+   "sched-fifo-rr",
+   "proportional-share",
+   "edf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Periodic tasks $T_1$ (period 5, execution 2), $T_2$ (period 8, execution 3) and $T_3$ (period 20, execution 4) are released at $t = 0$ with deadlines equal to their periods and scheduled by preemptive earliest deadline first. On equal deadlines the running job continues. The first job of $T_3$ completes at $t =$ ______.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "Deadlines at 0: $T_1$ 5, $T_2$ 8, $T_3$ 20. $T_1$ 0–2, $T_2$ 2–5.",
+   "At 5 $T_1$'s second job (deadline 10) runs 5–7. Then $T_3$ (deadline 20) runs 7–8.",
+   "At 8 $T_2$'s second job (deadline 16) preempts $T_3$: $T_2$ 8–10. At 10 $T_1$'s third job (deadline 15) preempts: $T_1$ 10–12, then $T_2$ 12–13.",
+   "$T_3$ resumes at 13 with 3 units left. At 15 $T_1$'s fourth job has deadline 20, a tie with $T_3$, so $T_3$ continues and finishes at 16.",
+   "(Under RMS the same set misses: $T_3$'s first job is still unfinished at 20. U = 0.975 is above the three-task bound.)"
+  ],
+  "concept": "EDF timeline with preemptions by absolute deadline.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "Letting $T_3$ run 13–15 and forgetting it still needs a third unit."
+   },
+   {
+    "answer": 18,
+    "why": "Letting $T_1$'s job released at 15 preempt on a tie."
+   }
+  ],
+  "blocks": [
+   "edf",
+   "ex-edf-setb",
+   "edf-bound"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "For a sensor interrupt, the interrupt latency is 5 µs, the interrupt service routine runs for 4 µs, the conflict phase of dispatching takes 12 µs and the context switch takes 3 µs. The event latency is ______ µs.",
+  "answer": [
+   24,
+   24
+  ],
+  "solution": [
+   "Dispatch latency = conflict phase + dispatch phase = 12 + 3 = 15 µs.",
+   "Event latency = interrupt latency + ISR + dispatch latency = 5 + 4 + 15 = 24 µs."
+  ],
+  "concept": "Event latency = interrupt latency + ISR + dispatch latency.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "Leaving out the ISR time."
+   },
+   {
+    "answer": 12,
+    "why": "Counting only the conflict phase."
+   }
+  ],
+  "blocks": [
+   "event-latency",
+   "latency-sum",
+   "dispatch-latency-rt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An EDF system already runs tasks (period 10, execution 3) and (period 20, execution 6), deadlines equal to periods. A new task with period 25 asks to be admitted. What is the largest integer execution time it can have and still be admitted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "8"
+   },
+   {
+    "l": "B",
+    "t": "10"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "15"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Existing utilisation: 3/10 + 6/20 = 0.6.",
+   "EDF admits the set if and only if the total utilisation stays at most 1: $0.6 + t/25 \\le 1$, so $t \\le 10$."
+  ],
+  "concept": "Admission control with EDF's exact test U ≤ 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "8 is admitted but is not the largest."
+   },
+   {
+    "answer": "C",
+    "why": "12/25 = 0.48 pushes the total to 1.08 > 1."
+   }
+  ],
+  "blocks": [
+   "admission-control",
+   "edf-bound",
+   "ex-admission"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A proportional-share scheduler has 200 shares in total. Applications already hold 70, 50 and 45 shares. The largest CPU percentage that a new application can be guaranteed is ______ %.",
+  "answer": [
+   17.5,
+   17.5
+  ],
+  "solution": [
+   "Free shares: 200 − (70 + 50 + 45) = 35.",
+   "A new application can be admitted with at most 35 shares, that is 35/200 = 17.5 % of the CPU."
+  ],
+  "concept": "Proportional share: N/T of the CPU, with admission control on free shares.",
+  "common_wrong": [
+   {
+    "answer": 35,
+    "why": "35 is the number of shares, not the percentage of 200."
+   }
+  ],
+  "blocks": [
+   "proportional-share",
+   "ex-shares"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-06-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about the POSIX policies SCHED_FIFO and SCHED_RR are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A running SCHED_RR thread is preempted at once when a SCHED_FIFO thread of higher priority becomes ready"
+   },
+   {
+    "l": "B",
+    "t": "A SCHED_FIFO thread is moved to the back of its queue when its time slice expires"
+   },
+   {
+    "l": "C",
+    "t": "A ready thread of either class runs before every SCHED_OTHER thread"
+   },
+   {
+    "l": "D",
+    "t": "When a SCHED_RR thread's slice expires, a ready thread of lower priority gets the CPU"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Both classes are fixed-priority and preemptive and share one priority scale, so A is true.",
+   "SCHED_FIFO has no time slice; that is the difference from SCHED_RR. B is false.",
+   "Real-time classes always come before the normal time-sharing class. C is true.",
+   "An expired SCHED_RR thread goes behind threads of the SAME priority; a lower-priority thread still cannot run while it is ready. D is false."
+  ],
+  "concept": "SCHED_FIFO vs SCHED_RR: identical except for slicing among equal priorities.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Time slices only rotate threads of equal priority."
+   }
+  ],
+  "blocks": [
+   "sched-fifo-rr",
+   "ex-fifo-rr"
+  ],
+  "source": "nexora"
  }
 ]

@@ -1,0 +1,324 @@
+{
+ "version": 1,
+ "title": "The Liu–Layland bound falls towards ln 2",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "RMS is guaranteed to meet every deadline when the total utilisation is at most n(2^(1/n) − 1), where n is the number of tasks. We plot the bound for n = 1 to 6.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 20,
+   "w": 600,
+   "h": 260,
+   "bars": [
+    {
+     "label": "n=1",
+     "value": 0
+    },
+    {
+     "label": "n=2",
+     "value": 0
+    },
+    {
+     "label": "n=3",
+     "value": 0
+    },
+    {
+     "label": "n=4",
+     "value": 0
+    },
+    {
+     "label": "n=5",
+     "value": 0
+    },
+    {
+     "label": "n=6",
+     "value": 0
+    },
+    {
+     "label": "ln 2",
+     "value": 0
+    },
+    {
+     "label": "Set A",
+     "value": 0
+    }
+   ],
+   "max": 1,
+   "label": "utilisation bound",
+   "narrow": {
+    "x": 6,
+    "w": 328
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "n = 1: a single task is schedulable as long as it fits, U ≤ 1.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 2: 2(√2 − 1) = 0.828. Two tasks can lose about 17 % of the CPU in the worst case of periods.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 3 to 6: 0.780, 0.757, 0.743, 0.735. Each extra task lowers the bound a little less.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0.743,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0.735,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "As n grows the bound approaches ln 2 = 0.693. So any set with U ≤ 0.693 is RMS-schedulable, however many tasks it has.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0.743,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0.735,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0.693,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Set A has U = 0.833, above its bound 0.780 (n = 3), so the test says nothing. The simulation showed it is schedulable anyway: the bound is sufficient, not necessary.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0.743,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0.735,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0.693,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0.833,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

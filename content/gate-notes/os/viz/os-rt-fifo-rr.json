@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "title": "SCHED_FIFO and SCHED_RR at the same priority",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "Two real-time threads with the same priority are ready at time 0: X needs 6 ms, Y needs 4 ms. Nothing of higher priority is running.",
+ "elements": [
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 50,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "label": "SCHED_FIFO",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "label": "SCHED_RR, time slice 2 ms",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SCHED_FIFO: X runs until it blocks, yields or ends; equal-priority Y just waits. X ends at 6, Y at 10.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "X"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "Y"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCHED_RR: the same, except a thread that uses up its 2 ms slice goes to the back of its priority's queue. X and Y alternate; Y ends at 8, X at 10.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "X"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "Y"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "X"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "Y"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "X"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In both policies a thread of higher priority preempts at once, and a lower-priority thread never runs while one of these is ready. The time slice only matters among threads of equal priority.",
+   "patches": []
+  }
+ ]
+}
