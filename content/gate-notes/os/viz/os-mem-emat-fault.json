@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "title": "Page faults: rare, but they dominate the average",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Average memory access 20 ns; a page fault costs 10,000,000 ns (10 ms) and happens once in every 10^6 accesses (p = 10^-6).",
+ "elements": [
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 60,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "no fault (1−p)·20",
+     "value": 19.99998,
+     "tone": "success"
+    },
+    {
+     "label": "fault p·10 ms",
+     "value": 10.0,
+     "tone": "danger"
+    },
+    {
+     "label": "EMAT",
+     "value": 29.99998,
+     "tone": "accent"
+    }
+   ],
+   "max": 20.0,
+   "unit": " ns",
+   "label": "effective memory access time",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 240,
+    "size": 12
+   }
+  },
+  {
+   "id": "expl",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 170.0,
+    "y": 280,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "With probability 1 − p = 0.999999 the page is in memory and the access costs 20 ns. Contribution: (1−p)·20 = 20 ns.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability p = 10^-6 the access faults and costs 10,000,000 ns. Contribution: p·10,000,000 = 10 ns — as large as the normal path despite being a million times rarer. This is the trap: intuition says 'ignore it', arithmetic says it doubles the average.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fault share = 10 ns of 30 ns total — half the average!"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = (1−p)·20 + p·10,000,000 = 20 + 10 = 30 ≈ 30 ns. A '99.9999 % hit ratio' is NOT good enough when the miss costs 10 ms: the effective time is 50 % worse than the raw 20 ns. (GATE 2011; same idea in GATE 2000 with a 99.99 % ratio giving 1.9999 µs instead of 1 µs.)",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 29.99998,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "expl",
+     "set": {
+      "text": "EMAT = (1−1e-06)·20 + 1e-06·10,000,000 ≈ 30 ns"
+     }
+    }
+   ]
+  }
+ ]
+}

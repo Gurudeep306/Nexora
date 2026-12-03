@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "title": "Two-level page tables + TLB + cache: counting every access",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "32-bit VA split 10 | 10 | 12, both page-table levels in memory. TLB hit 0.96, cache hit 0.9; TLB 1 ns, cache 1 ns, memory 10 ns. VA 0x00403ABC = L1 1, L2 3, offset 0xABC.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "box",
+   "x": 20,
+   "y": 46,
+   "w": 130,
+   "h": 42,
+   "label": "VA 0x00403ABC",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "split",
+   "type": "text",
+   "x": 20,
+   "y": 100,
+   "text": "",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "tlb",
+   "type": "box",
+   "x": 180,
+   "y": 46,
+   "w": 110,
+   "h": 42,
+   "label": "TLB",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "l1t",
+   "type": "box",
+   "x": 180,
+   "y": 120,
+   "w": 110,
+   "h": 42,
+   "label": "level-1 table",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "l2t",
+   "type": "box",
+   "x": 180,
+   "y": 194,
+   "w": 110,
+   "h": 42,
+   "label": "level-2 table",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 320,
+   "y": 46,
+   "w": 120,
+   "h": 42,
+   "label": "main memory",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 120
+   }
+  },
+  {
+   "id": "cache",
+   "type": "box",
+   "x": 320,
+   "y": 120,
+   "w": 120,
+   "h": 42,
+   "label": "cache (phys.)",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 46
+   }
+  },
+  {
+   "id": "pa",
+   "type": "box",
+   "x": 470,
+   "y": 46,
+   "w": 150,
+   "h": 42,
+   "label": "PA / word",
+   "tone": "muted",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 160,
+    "w": 170
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "va",
+   "to": "tlb"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "tlb",
+   "to": "l1t",
+   "label": "miss",
+   "tone": "danger"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "l1t",
+   "to": "l2t",
+   "label": "access 1"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "l2t",
+   "to": "mem",
+   "label": "access 2"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "mem",
+   "to": "pa"
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "tlb",
+   "to": "mem",
+   "label": "hit: frame",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The address 0x00403ABC splits as L1 index 1 (10 bits), L2 index 3 (10 bits), offset 0xABC (12 bits). First the TLB is searched (1 ns): with probability 0.96 it holds the frame.",
+   "patches": [
+    {
+     "id": "split",
+     "set": {
+      "text": "L1 = 1, L2 = 3, offset = 0xABC"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB hit (96 %): translation done in 1 ns. Then the DATA: the cache is physically addressed, so it is searched with the physical address — hit with probability 0.9 (1 ns), else main memory (10 ns). Expected data time = 0.9·1 + 0.1·10 = 1.9 ns.",
+   "patches": [
+    {
+     "id": "tlb",
+     "set": {
+      "label": "TLB: hit",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cache",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit: 1 ns TLB + data (0.9·1 + 0.1·10 = 1.9 ns)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB miss (4 %): the level-1 table is in memory — access 1 (10 ns) fetches the level-2 table's address; access 2 (10 ns) fetches the PTE with the frame. Translation alone: 1 + 2·10 = 21 ns, then the data as before (1.9 ns).",
+   "patches": [
+    {
+     "id": "tlb",
+     "set": {
+      "label": "TLB: miss",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "l1t",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "l2t",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss: 1 + 2·10 = 21 ns translation + 1.9 ns data"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 0.96·(1 + 1.9) + 0.04·(1 + 20 + 1.9) = 2.784 + 0.916 = 3.7 ns ≈ 4 ns. Multilevel tables make misses expensive (one memory access per level), which is exactly why the TLB exists. (GATE 2003.)",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 0.96·2.9 + 0.04·22.9 = 3.7 ns ≈ 4 ns"
+     }
+    }
+   ]
+  }
+ ]
+}

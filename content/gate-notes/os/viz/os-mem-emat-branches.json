@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "title": "EMAT with a TLB: two branches, one weighted average",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "Paging hardware with a TLB: searching the TLB takes 10 ms, accessing physical memory takes 80 ms, TLB hit ratio 0.6. Every reference takes exactly one of two paths.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "box",
+   "x": 20,
+   "y": 50,
+   "w": 150,
+   "h": 46,
+   "label": "memory reference",
+   "tone": "ink",
+   "size": 13,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "hit",
+   "type": "box",
+   "x": 220,
+   "y": 40,
+   "w": 170,
+   "h": 46,
+   "label": "TLB hit (p = 0.6)",
+   "tone": "success",
+   "size": 13,
+   "narrow": {
+    "x": 150
+   }
+  },
+  {
+   "id": "miss",
+   "type": "box",
+   "x": 220,
+   "y": 120,
+   "w": 170,
+   "h": 46,
+   "label": "TLB miss (p = 0.4)",
+   "tone": "danger",
+   "size": 13,
+   "narrow": {
+    "x": 150
+   }
+  },
+  {
+   "id": "ah",
+   "type": "arrow",
+   "from": "root",
+   "to": "hit"
+  },
+  {
+   "id": "am",
+   "type": "arrow",
+   "from": "root",
+   "to": "miss"
+  },
+  {
+   "id": "cost-hit",
+   "type": "text",
+   "x": 410,
+   "y": 52,
+   "text": "",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 40,
+    "size": 11
+   }
+  },
+  {
+   "id": "cost-miss",
+   "type": "text",
+   "x": 410,
+   "y": 132,
+   "text": "",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 120,
+    "size": 11
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 200,
+   "w": 600,
+   "h": 140,
+   "bars": [
+    {
+     "label": "hit path (10+80)",
+     "value": 90,
+     "tone": "success"
+    },
+    {
+     "label": "miss path (10+160)",
+     "value": 170,
+     "tone": "danger"
+    },
+    {
+     "label": "EMAT",
+     "value": 122.0,
+     "tone": "accent"
+    }
+   ],
+   "max": 170,
+   "unit": " ms",
+   "label": "cost per branch",
+   "narrow": {
+    "x": 10,
+    "y": 190,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 370,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 360,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every memory reference starts with a TLB search (10 ms). With probability 0.6 the VPN is found: the physical frame is known at once.",
+   "patches": [
+    {
+     "id": "hit",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ah",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hit path: TLB 10 ms + one memory access for the word 80 ms = 90 ms. The page table is NOT read.",
+   "patches": [
+    {
+     "id": "cost-hit",
+     "set": {
+      "text": "10 + 80 = 90 ms"
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "hit path",
+        "value": 90,
+        "tone": "success"
+       },
+       {
+        "label": "miss path",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability 0.4 the TLB misses: the page-table entry must be read from memory (access 1, 80 ms), then the word itself (access 2, 80 ms).",
+   "patches": [
+    {
+     "id": "miss",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "am",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "cost-miss",
+     "set": {
+      "text": "10 + 80 + 80 = 170 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = h × hit path + (1−h) × miss path = 0.6·90 + 0.4·170 = 54 + 68 = 122 ms. The miss costs almost twice as much, so the hit ratio dominates the average.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "hit path",
+        "value": 90,
+        "tone": "success"
+       },
+       {
+        "label": "miss path",
+        "value": 170,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 122.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 0.6·90 + 0.4·170 = 122 ms"
+     }
+    }
+   ]
+  }
+ ]
+}

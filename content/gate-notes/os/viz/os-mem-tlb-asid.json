@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "title": "Context switch: flush the TLB — or use ASIDs",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "Two processes, each with VPN 5 mapped to a DIFFERENT frame (105 vs 205). Without ASIDs the whole TLB must be flushed on every context switch; with ASIDs both mappings coexist.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 70,
+   "cellW": 120,
+   "cellH": 26,
+   "rows": [
+    [
+     "valid",
+     "ASID",
+     "VPN",
+     "frame"
+    ],
+    [
+     "1",
+     "1",
+     "5",
+     "105"
+    ],
+    [
+     "1",
+     "1",
+     "9",
+     "109"
+    ],
+    [
+     "1",
+     "2",
+     "5",
+     "205"
+    ],
+    [
+     "1",
+     "2",
+     "7",
+     "207"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 240,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 250,
+    "size": 12
+   }
+  },
+  {
+   "id": "p",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "running: process 1",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "mode",
+   "type": "text",
+   "x": 200,
+   "y": 60,
+   "text": "TLB WITH ASIDs",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Process 1 runs; its pages 5 and 9 are in the TLB (frames 105, 109). Process 2's pages 5 and 7 are also cached (frames 205, 207). Note both processes use VPN 5 — with different frames.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch to process 2 happens. Each entry is matched against the CURRENT ASID: process 2's reference to VPN 5 matches only the ASID-2 entry (frame 205), never process 1's frame 105. Correct translation with no flush.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "label": "running: process 2"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ASID 2 + VPN 5 → frame 205 (not 105): ASIDs keep processes apart"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without ASIDs (older hardware), the OS must FLUSH the TLB on every context switch: all valid bits go to 0, and the new process pays a cold-start run of misses until its working set is cached again.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "TLB WITHOUT ASIDs → FLUSH"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "ASID",
+        "VPN",
+        "frame"
+       ],
+       [
+        "0",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "0",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "0",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "0",
+        "—",
+        "—",
+        "—"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "flush: every entry invalidated; the next process starts with 0 % hit ratio"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule of thumb for GATE: a context switch does NOT necessarily save or flush the TLB — it need not be saved (the OS can just flush it), and with ASIDs it need not even be flushed. What must be saved is the CPU state (registers, PC); the TLB is a cache, refillable at will.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB = cache: never saved on a context switch; flushed unless ASIDs are used"
+     }
+    }
+   ]
+  }
+ ]
+}

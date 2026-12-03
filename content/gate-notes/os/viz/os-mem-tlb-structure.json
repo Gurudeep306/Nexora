@@ -1,0 +1,321 @@
+{
+ "version": 1,
+ "title": "Inside the TLB: tags, sets and a parallel search",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "A 4-way set-associative TLB with 128 entries. An incoming VPN is split into a 5-bit set index and a 15-bit tag; all 4 ways of the set are compared at once.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 108,
+   "cellH": 26,
+   "rows": [
+    [
+     "valid",
+     "asid",
+     "tag (15b)",
+     "VPN",
+     "frame"
+    ],
+    [
+     "1",
+     "1",
+     "0x0000",
+     "0x00000",
+     "200"
+    ],
+    [
+     "1",
+     "1",
+     "0x0000",
+     "0x00015",
+     "221"
+    ],
+    [
+     "1",
+     "1",
+     "0x0001",
+     "0x0002A",
+     "242"
+    ],
+    [
+     "1",
+     "1",
+     "0x0001",
+     "0x0003F",
+     "263"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 64
+   }
+  },
+  {
+   "id": "q",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "incoming VPN 0x2A…  (index = low 5 bits of VPN = set 10)",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 240,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 250,
+    "size": 12
+   }
+  },
+  {
+   "id": "calc",
+   "type": "table",
+   "x": 20,
+   "y": 280,
+   "cellW": 300.0,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "page size 4 KB",
+     "offset 12 b"
+    ],
+    [
+     "VPN bits = 32 − 12",
+     "20 b"
+    ],
+    [
+     "TLB 128 entries, 4-way",
+     "32 sets → index 5 b"
+    ],
+    [
+     "tag = 20 − 5",
+     "15 b"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "cellW": 160.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each TLB entry holds: a valid bit, an ASID (process id), the tag, the full VPN (for verification) and the frame. The dirty bit (not shown) records whether the page was written to.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "asid",
+        "tag (15b)",
+        "VPN",
+        "frame"
+       ],
+       [
+        "1",
+        "1",
+        "0x0000",
+        "0x00000",
+        "200"
+       ],
+       [
+        "1",
+        "1",
+        "0x0000",
+        "0x00015",
+        "221"
+       ],
+       [
+        "1",
+        "1",
+        "0x0001",
+        "0x0002A",
+        "242"
+       ],
+       [
+        "1",
+        "1",
+        "0x0001",
+        "0x0003F",
+        "263"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The incoming VPN 0x2A0 = 0b…00101010. Low 5 bits = 01010 = set 10. The remaining high bits are the tag that must match: 0x2A0 >> 5 = 0x15.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "text": "incoming VPN 0x02A0 → set index = low 5 bits = 10, tag = 0x15"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Associative search: the hardware compares the tag against ALL valid entries of set 10 in ONE cycle, in parallel — not one by one. That is why the TLB is called a fully associative (content-addressable) memory within each set.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Match: entry with VPN 0x2A0 has tag 0x15 → HIT, frame 0x2A0+200 returned. A lookup is O(1) in the number of entries because the comparison is parallel, which is exactly what makes a TLB practical at all.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "rows": [
+       [
+        "valid",
+        "asid",
+        "tag (15b)",
+        "VPN",
+        "frame"
+       ],
+       [
+        "1",
+        "1",
+        "0x0000",
+        "0x00000",
+        "200"
+       ],
+       [
+        "1",
+        "1",
+        "0x0000",
+        "0x00015",
+        "221"
+       ],
+       [
+        "1",
+        "1",
+        "0x0001",
+        "0x0002A",
+        "242"
+       ],
+       [
+        "1",
+        "1",
+        "0x0001",
+        "0x0003F",
+        "263"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HIT: VPN 0x02A0 → frame 712, one TLB cycle, no memory access for translation"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tag size: page 4 KB → offset 12 bits, so VPN has 32 − 12 = 20 bits. 128 entries in 4 ways → 32 sets → 5 index bits. Tag = 20 − 5 = 15 bits. That is the minimum tag the entry must store (GATE 2006, 2015).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "tag = VPN bits − index bits = 20 − 5 = 15 bits"
+     }
+    },
+    {
+     "id": "calc",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
