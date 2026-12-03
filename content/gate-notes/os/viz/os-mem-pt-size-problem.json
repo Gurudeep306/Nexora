@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "title": "A single-level page table is sized by the virtual address space",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 310,
+  "below": 560
+ },
+ "intro": "A page table has one entry for every virtual page, not every physical frame. The number of entries comes from the virtual address space, so a bigger virtual space means a bigger table, for every process, whether it uses the pages or not.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 30,
+   "y": 60,
+   "w": 450,
+   "h": 170,
+   "bars": [
+    {
+     "label": "32-bit VA, 4 KB, 4 B",
+     "value": 0
+    }
+   ],
+   "max": 1024,
+   "unit": " MB",
+   "label": "one single-level page table per process",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 270,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 262,
+    "size": 11
+   }
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 36,
+   "text": "Page-table size = number of virtual pages x entry size",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One entry per virtual page: with 32-bit addresses and 4 KB pages there are 2^32 / 2^12 = 2^20 = about a million pages, so the table has 2^20 entries.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit VA, 4 KB, 4 B",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 4 bytes per entry the table is 2^20 x 4 B = 4 MB — for every process, even one that uses a few pages. A machine with many processes pays this many times over.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit VA, 4 KB, 4 B",
+        "value": 4,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^20 entries x 4 B = 4 MB per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 40-bit virtual space with 16 KB pages and 48-bit entries needs 2^26 entries x 6 B = 384 MB per process — larger than many whole memories.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit VA, 4 KB, 4 B",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "40-bit VA, 16 KB, 6 B",
+        "value": 384,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2^26 entries x 6 B = 384 MB per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 39-bit space with 4 KB pages and 8-byte entries needs 2^27 x 8 B = 1 GB per process. And a full 64-bit space would need 2^52 x 8 B = 32 PiB per process: impossible. This is why one flat table cannot work, and why this lesson exists.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32-bit VA, 4 KB, 4 B",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "40-bit VA, 16 KB, 6 B",
+        "value": 384,
+        "tone": "danger"
+       },
+       {
+        "label": "39-bit VA, 4 KB, 8 B",
+        "value": 1024,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "64-bit VA would need 2^52 x 8 B = 32 PiB per process"
+     }
+    }
+   ]
+  }
+ ]
+}

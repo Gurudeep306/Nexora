@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "title": "Three-level tables for a 2 GB process: 4108 KB, not 1 GB",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "A process using 2 GB of a 39-bit address space (4 KB pages, 8-byte entries, 9 bits per level) needs 1 outer table, 2 level-2 tables and 1024 level-3 tables: 1027 pages = 4108 KB.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 56,
+   "w": 450,
+   "h": 160,
+   "bars": [
+    {
+     "label": "single-level, full VA",
+     "value": 1024,
+     "tone": "danger"
+    }
+   ],
+   "max": 1100,
+   "unit": " MB",
+   "label": "page-table memory for a 2 GB process (39-bit VA)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "Tables per level: L1 + L2 + L3",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "2 GB = 2^31 bytes = 2^19 pages of 4 KB. A single-level table for the whole 39-bit space would be 2^27 entries x 8 B = 1 GB per process.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "single-level, full VA",
+        "value": 1024,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each level-3 table holds 4 KB / 8 B = 512 entries, so the 2^19 used pages need 2^19 / 2^9 = 1024 level-3 tables.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "L3 tables = 2^19 pages / 512 = 1024"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each level-2 table holds 512 pointers to L3 tables, so 1024 L3 tables need ceil(1024 / 512) = 2 level-2 tables; the outer level-1 table is always exactly one.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "L2 tables = ceil(1024 / 512) = 2,  L1 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total = (1 + 2 + 1024) x 4 KB = 1027 x 4 KB = 4108 KB — about 256 times smaller than the 1 GB single-level table.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "single-level, full VA",
+        "value": 1024,
+        "tone": "danger"
+       },
+       {
+        "label": "three-level (2 GB used)",
+        "value": 4,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "(1 + 2 + 1024) tables x 4 KB = 4108 KB"
+     }
+    }
+   ]
+  }
+ ]
+}

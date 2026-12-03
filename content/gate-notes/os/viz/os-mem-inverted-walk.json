@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "title": "Inverted page table: search by (pid, vpn) over the frames",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "An inverted page table has exactly one entry per physical frame; entry f stores which (pid, vpn) lives in frame f. Translating (pid 7, vpn 43) means scanning until the match: frame 6, after 7 reads.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 34,
+   "text": "one entry per physical frame — indexed by frame, not by page",
+   "size": 13,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 200.0,
+   "cellH": 26,
+   "rows": [
+    [
+     "frame",
+     "pid",
+     "vpn"
+    ],
+    [
+     "0",
+     "-",
+     "-"
+    ],
+    [
+     "1",
+     "-",
+     "-"
+    ],
+    [
+     "2",
+     "-",
+     "-"
+    ],
+    [
+     "3",
+     "7",
+     "42"
+    ],
+    [
+     "4",
+     "-",
+     "-"
+    ],
+    [
+     "5",
+     "-",
+     "-"
+    ],
+    [
+     "6",
+     "7",
+     "43"
+    ],
+    [
+     "7",
+     "-",
+     "-"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.33333333333333
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "acc",
+   "type": "text",
+   "x": 320.0,
+   "y": 332,
+   "text": "reads: 0",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Eight frames, so the table has exactly 8 entries — no matter how large the virtual address space is. Entry 3 holds (pid 7, vpn 42), entry 6 holds (pid 7, vpn 43).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate (pid 7, vpn 43): scan from frame 0. Frames 0, 1, 2 are empty; frame 3 has (7, 42) — pid matches but vpn does not. Reads so far: 4.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "reads: 4 (frames 0-3 scanned, no match)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frames 4, 5 empty. Frame 6 holds (7, 43): match at frame 6 after 7 reads. The physical address is simply frame 6 << 12 | offset — the offset is never translated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "match at frame 6: PA = 6 << 12 | offset"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "reads: 7 + 1 for data = 8 accesses"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The table is small (one entry per frame, so a 2^24-frame machine needs only 2^24 entries), but the search cost is not constant: vpn 42 would be found in 4 reads, vpn 43 in 7. That is why the statement 'access time is always the same' is false for an inverted page table without associative hardware.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 reads for vpn 42 vs 7 for vpn 43: not constant"
+     }
+    }
+   ]
+  }
+ ]
+}

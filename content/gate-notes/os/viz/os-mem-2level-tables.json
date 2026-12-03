@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "title": "A process pays only for the tables its pages actually touch",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "Five pages of one process: two code pages at 0x0, two data pages at 0x400000, one stack page at 0xFFFFF000. They touch three outer entries, so only three inner tables exist.",
+ "elements": [
+  {
+   "id": "outer",
+   "type": "box",
+   "x": 160.0,
+   "y": 46,
+   "w": 320,
+   "h": 54,
+   "label": "outer table: 1024 entries x 4 B = 4 KB (1 page)",
+   "size": 13,
+   "tone": "info",
+   "narrow": {
+    "x": 40.0,
+    "w": 260
+   }
+  },
+  {
+   "id": "lbl",
+   "type": "text",
+   "x": 320.0,
+   "y": 122,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0
+   }
+  },
+  {
+   "id": "in0",
+   "type": "box",
+   "x": 81.0,
+   "y": 140,
+   "w": 150,
+   "h": 62,
+   "label": "inner table #0\nL1[0]",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": -15.0,
+    "w": 118
+   }
+  },
+  {
+   "id": "ao0",
+   "type": "arrow",
+   "from": "outer",
+   "to": "in0",
+   "tone": "muted",
+   "label": "entry 0"
+  },
+  {
+   "id": "in1",
+   "type": "box",
+   "x": 245.0,
+   "y": 140,
+   "w": 150,
+   "h": 62,
+   "label": "inner table #1\nL1[1]",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 111.0,
+    "w": 118
+   }
+  },
+  {
+   "id": "ao1",
+   "type": "arrow",
+   "from": "outer",
+   "to": "in1",
+   "tone": "muted",
+   "label": "entry 1"
+  },
+  {
+   "id": "in2",
+   "type": "box",
+   "x": 409.0,
+   "y": 140,
+   "w": 150,
+   "h": 62,
+   "label": "inner table #2\nL1[1023]",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 237.0,
+    "w": 118
+   }
+  },
+  {
+   "id": "ao2",
+   "type": "arrow",
+   "from": "outer",
+   "to": "in2",
+   "tone": "muted",
+   "label": "entry 1023"
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 240,
+   "w": 430,
+   "h": 130,
+   "bars": [
+    {
+     "label": "single-level",
+     "value": 4096,
+     "tone": "danger"
+    }
+   ],
+   "max": 4096,
+   "unit": " KB",
+   "label": "page-table memory for this process",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The process uses 5 pages: VPNs 0, 1 (code), 1024, 1025 (data) and 1048575 (stack). A single-level table would still reserve 2^20 entries x 4 B = 4 MB.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "single-level",
+        "value": 4096,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The outer (level-1) table always exists and is one page: 1024 entries x 4 B = 4 KB. Its entries 0, 1 and 1023 are valid — the five pages fall into exactly three outer indices: [0, 1, 1023].",
+   "patches": [
+    {
+     "id": "outer",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "lbl",
+     "set": {
+      "text": "L1 indices used: [0, 1, 1023]  (entries 0, 1, 1023)"
+     }
+    },
+    {
+     "id": "in0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "inner table 0\nL1[0]: pages 0, 1"
+     }
+    },
+    {
+     "id": "ao0",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each valid outer entry gets one inner table (also one page, 4 KB): L1[0] covers the two code pages, L1[1] the two data pages.",
+   "patches": [
+    {
+     "id": "in1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "inner table 1\nL1[1]: pages 1024, 1025"
+     }
+    },
+    {
+     "id": "ao1",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L1[1023] gets the third inner table, holding the single stack page. Entries that are invalid cost nothing — no table is allocated for them.",
+   "patches": [
+    {
+     "id": "in2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "inner table 1023\nL1[1023]: page 1048575"
+     }
+    },
+    {
+     "id": "ao2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "outer",
+     "set": {
+      "tone": "info",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total: 1 outer + 3 inner = 4 tables x 4 KB = 16 KB, against 4 MB for a single-level table — about 256 times smaller for this process. This is exactly why multilevel tables win.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "single-level",
+        "value": 4096,
+        "tone": "danger"
+       },
+       {
+        "label": "two-level, 5 pages",
+        "value": 16,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lbl",
+     "set": {
+      "text": "1 + 3 tables x 4 KB = 16 KB"
+     }
+    }
+   ]
+  }
+ ]
+}
