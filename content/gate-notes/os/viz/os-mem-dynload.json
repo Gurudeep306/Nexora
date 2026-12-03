@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "title": "Dynamic loading: foo() is not in memory until it is called",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "With dynamic loading, a routine is not loaded when the program starts. Only main (10 KB) is in memory. The first call to foo() traps to the OS, which loads foo (6 KB) and relocates it at run time.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 60,
+   "w": 600,
+   "h": 46,
+   "t0": 0,
+   "t1": 16,
+   "bars": [
+    {
+     "from": 0,
+     "to": 10,
+     "label": "main"
+    }
+   ],
+   "cursor": 0,
+   "label": "memory (KB)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "call",
+   "type": "box",
+   "x": 20,
+   "y": 150,
+   "w": 170,
+   "h": 40,
+   "label": "call foo()",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 160,
+    "w": 140
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 260,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At start, only main is loaded: memory holds 10 KB. foo (6 KB) exists only on disk — nothing about it occupies memory yet.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "main"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "loaded: main 10 KB; foo still on disk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The program calls foo(). The call targets an address with no code behind it, so the hardware traps ('module not loaded'). The OS finds foo on disk, allocates 6 KB, loads it and patches the call.",
+   "patches": [
+    {
+     "id": "call",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "call foo() -> TRAP"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "first call to foo traps: not loaded yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the load, memory holds main 10 KB plus foo 6 KB = 16 KB, and foo's addresses were relocated at run time to wherever it landed (here 10..16). Later calls jump straight in — no trap.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "main"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "foo",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "call",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "call foo()"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "foo loaded at 10..16 KB, relocated at run time; later calls are direct"
+     }
+    }
+   ]
+  }
+ ]
+}

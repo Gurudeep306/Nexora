@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "title": "Sharing: two processes, one shared segment",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Process P and process Q each have their own segment table. Their code segments are private (different bases), but both tables point segment 4 at the same base 12288 and limit 768: a shared library.",
+ "elements": [
+  {
+   "id": "tp",
+   "type": "table",
+   "x": 20,
+   "y": 44,
+   "cellW": 62,
+   "cellH": 24,
+   "rows": [
+    [
+     "s",
+     "base",
+     "limit"
+    ],
+    [
+     "0",
+     "2048",
+     "512"
+    ],
+    [
+     "4",
+     "12288",
+     "768"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 52
+   }
+  },
+  {
+   "id": "tq",
+   "type": "table",
+   "x": 20,
+   "y": 150,
+   "cellW": 62,
+   "cellH": 24,
+   "rows": [
+    [
+     "s",
+     "base",
+     "limit"
+    ],
+    [
+     "0",
+     "30000",
+     "512"
+    ],
+    [
+     "4",
+     "12288",
+     "768"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 160,
+    "cellW": 52
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 240,
+   "y": 90,
+   "w": 150,
+   "h": 60,
+   "label": "physical memory",
+   "size": 12,
+   "narrow": {
+    "x": 202,
+    "y": 100,
+    "w": 120
+   }
+  },
+  {
+   "id": "sh",
+   "type": "box",
+   "x": 240,
+   "y": 170,
+   "w": 150,
+   "h": 40,
+   "label": "12288: shared lib",
+   "tone": "info",
+   "fill": "info",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "x": 202,
+    "y": 180,
+    "w": 120
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 260,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 300,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P reads <4, 100>: its segment 4 has base 12288, limit 768. 100 < 768, so the physical address is 12288 + 100 = 12388 — inside the shared library.",
+   "patches": [
+    {
+     "id": "tp",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P: <4,100> -> 12388 (shared lib)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q reads <4, 100>: Q's segment 4 has the SAME base 12288 and limit 768, so Q gets 12288 + 100 = 12388 too. Both processes see the same physical bytes — that is sharing.",
+   "patches": [
+    {
+     "id": "tq",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Q: <4,100> -> 12388 as well: same physical memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But P's <0, 100> maps to 2048 + 100 = 2148 while Q's <0, 100> maps to 30000 + 100 = 30100: private code segments have different bases, so they stay separate. Sharing is per segment, by pointing entries at the same base.",
+   "patches": [
+    {
+     "id": "tp",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tq",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "private segments: P <0,100> -> 2148, Q <0,100> -> 30100"
+     }
+    }
+   ]
+  }
+ ]
+}

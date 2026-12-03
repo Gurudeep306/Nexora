@@ -1,0 +1,479 @@
+{
+ "version": 1,
+ "title": "Overlays: only one root-to-leaf path is in memory at a time",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "The overlay tree: root (2 KB) calls A (4 KB), B (6 KB) or C (8 KB); A calls D (6 KB) or E (8 KB); B calls F (2 KB); C calls G (4 KB). At run time only one path from root to a leaf is resident.",
+ "elements": [
+  {
+   "id": "erootA",
+   "type": "arrow",
+   "from": "root",
+   "to": "A",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "erootB",
+   "type": "arrow",
+   "from": "root",
+   "to": "B",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "erootC",
+   "type": "arrow",
+   "from": "root",
+   "to": "C",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eAD",
+   "type": "arrow",
+   "from": "A",
+   "to": "D",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eAE",
+   "type": "arrow",
+   "from": "A",
+   "to": "E",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eBF",
+   "type": "arrow",
+   "from": "B",
+   "to": "F",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eCG",
+   "type": "arrow",
+   "from": "C",
+   "to": "G",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "root",
+   "type": "node",
+   "cx": 320,
+   "cy": 46,
+   "r": 17,
+   "label": "root 2",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 40,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "A",
+   "type": "node",
+   "cx": 150,
+   "cy": 126,
+   "r": 17,
+   "label": "A 4",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 62,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "B",
+   "type": "node",
+   "cx": 320,
+   "cy": 126,
+   "r": 17,
+   "label": "B 6",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "C",
+   "type": "node",
+   "cx": 490,
+   "cy": 126,
+   "r": 17,
+   "label": "C 8",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 278,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "D",
+   "type": "node",
+   "cx": 80,
+   "cy": 206,
+   "r": 17,
+   "label": "D 6",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 45,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "E",
+   "type": "node",
+   "cx": 220,
+   "cy": 206,
+   "r": 17,
+   "label": "E 8",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 125,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "F",
+   "type": "node",
+   "cx": 320,
+   "cy": 206,
+   "r": 17,
+   "label": "F 2",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 215,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "G",
+   "type": "node",
+   "cx": 490,
+   "cy": 206,
+   "r": 17,
+   "label": "G 4",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 295,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 260,
+   "w": 600,
+   "h": 140,
+   "bars": [
+    {
+     "label": "-",
+     "value": 0
+    }
+   ],
+   "max": 16,
+   "unit": " KB",
+   "label": "memory needed per root-to-leaf path",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 248,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 218,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Path root -> A -> D: sizes 2 + 4 + 6 = 12 KB. Only this path's modules are in memory at once, so this path needs a 12 KB partition.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "A",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "D",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A-D",
+        "value": 12,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "path root (2 KB) -> A (4 KB) -> D (6 KB) needs 12 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path root -> A -> E: sizes 2 + 4 + 8 = 14 KB. Only this path's modules are in memory at once, so this path needs a 14 KB partition.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "A",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "E",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A-D",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "A-E",
+        "value": 14,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "path root (2 KB) -> A (4 KB) -> E (8 KB) needs 14 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path root -> B -> F: sizes 2 + 6 + 2 = 10 KB. Only this path's modules are in memory at once, so this path needs a 10 KB partition.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "B",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "F",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A-D",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "A-E",
+        "value": 14,
+        "tone": "accent"
+       },
+       {
+        "label": "B-F",
+        "value": 10,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "path root (2 KB) -> B (6 KB) -> F (2 KB) needs 10 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path root -> C -> G: sizes 2 + 8 + 4 = 14 KB. Only this path's modules are in memory at once, so this path needs a 14 KB partition.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "C",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "G",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A-D",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "A-E",
+        "value": 14,
+        "tone": "accent"
+       },
+       {
+        "label": "B-F",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "C-G",
+        "value": 14,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "path root (2 KB) -> C (8 KB) -> G (4 KB) needs 14 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The partition must hold the WORST path, the maximum over all four: max(12, 14, 10, 14) = 14 KB. A 14 KB partition can run the whole program even though the modules sum to more than that.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "required partition = max path = 14 KB"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A-D",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "A-E",
+        "value": 14,
+        "tone": "accent"
+       },
+       {
+        "label": "B-F",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "C-G",
+        "value": 14,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "title": "Segmentation: logical address <s, d> to physical address",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "A segment table entry holds the base (starting physical address) and the limit (length) of one segment. To translate a logical address <s, d>, the hardware checks d against the limit of segment s and then adds the base.",
+ "elements": [
+  {
+   "id": "st",
+   "type": "table",
+   "x": 20,
+   "y": 44,
+   "cellW": 74,
+   "cellH": 26,
+   "rows": [
+    [
+     "seg",
+     "name",
+     "base",
+     "limit",
+     "prot"
+    ],
+    [
+     "0",
+     "code",
+     "2048",
+     "512",
+     "rx"
+    ],
+    [
+     "1",
+     "data",
+     "8192",
+     "256",
+     "rw"
+    ],
+    [
+     "2",
+     "stack",
+     "15360",
+     "1024",
+     "rw"
+    ],
+    [
+     "3",
+     "heap",
+     "4096",
+     "2048",
+     "rw"
+    ],
+    [
+     "4",
+     "lib",
+     "12288",
+     "768",
+     "rx"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 60
+   }
+  },
+  {
+   "id": "va",
+   "type": "box",
+   "x": 430,
+   "y": 60,
+   "w": 120,
+   "h": 44,
+   "label": "<0, 100>",
+   "mono": true,
+   "size": 15,
+   "tone": "accent",
+   "fill": "accent",
+   "narrow": {
+    "x": 328,
+    "w": 96
+   }
+  },
+  {
+   "id": "ar",
+   "type": "arrow",
+   "from": "va",
+   "to": "phys",
+   "label": "base[s] + d"
+  },
+  {
+   "id": "phys",
+   "type": "box",
+   "x": 430,
+   "y": 150,
+   "w": 120,
+   "h": 44,
+   "label": "2148",
+   "mono": true,
+   "size": 15,
+   "tone": "success",
+   "fill": "success",
+   "narrow": {
+    "x": 328,
+    "w": 96
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 300,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Translate <0, 100>: segment 0 is code, base 2048, limit 512. Check the offset: 100 < 512, so it is inside the segment. Physical address = base + offset = 2048 + 100 = 2148.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "label": "<0, 100>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "2148"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<0, 100> -> code: 100 < 512 OK, 2048 + 100 = 2148"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <1, 255>: segment 1 is data, base 8192, limit 256. Check the offset: 255 < 256, so it is inside the segment. Physical address = base + offset = 8192 + 255 = 8447.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "label": "<1, 255>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "8447"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<1, 255> -> data: 255 < 256 OK, 8192 + 255 = 8447"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <2, 1000>: segment 2 is stack, base 15360, limit 1024. Check the offset: 1000 < 1024, so it is inside the segment. Physical address = base + offset = 15360 + 1000 = 16360.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "label": "<2, 1000>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "16360"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<2, 1000> -> stack: 1000 < 1024 OK, 15360 + 1000 = 16360"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <3, 2047>: segment 3 is heap, base 4096, limit 2048. Check the offset: 2047 < 2048, so it is inside the segment. Physical address = base + offset = 4096 + 2047 = 6143.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "label": "<3, 2047>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "6143"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<3, 2047> -> heap: 2047 < 2048 OK, 4096 + 2047 = 6143"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <4, 767>: segment 4 is lib, base 12288, limit 768. Check the offset: 767 < 768, so it is inside the segment. Physical address = base + offset = 12288 + 767 = 13055.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "label": "<4, 767>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "13055"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<4, 767> -> lib: 767 < 768 OK, 12288 + 767 = 13055"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every valid logical address maps to exactly one physical address, base[s] + d, as long as d < limit[s]. The limit check is what turns a wild offset into a trap instead of silent memory corruption (next scene).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "rule: d < limit[s], then physical = base[s] + d"
+     }
+    }
+   ]
+  }
+ ]
+}
