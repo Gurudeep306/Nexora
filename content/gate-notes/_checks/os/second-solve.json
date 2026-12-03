@@ -328,5 +328,225 @@
     "answer": "A,B"
    }
   }
+ },
+ "nx-os-01-03-q03": {
+  "hash": "c3ca4830815e",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "C"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "C"
+   }
+  }
+ },
+ "nx-os-01-03-q04": {
+  "hash": "b23eea03de63",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "4"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "4"
+   }
+  }
+ },
+ "nx-os-01-03-q05": {
+  "hash": "fbafa0779b1c",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "2688"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "2688"
+   }
+  }
+ },
+ "nx-os-01-03-q06": {
+  "hash": "f1eac3e9078a",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "65280"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "65280"
+   }
+  }
+ },
+ "nx-os-01-03-q07": {
+  "hash": "7e4343762c68",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "B"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "B"
+   }
+  }
+ },
+ "nx-os-01-03-q08": {
+  "hash": "95aef92ea676",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "15"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "15"
+   }
+  }
+ },
+ "nx-os-01-03-q09": {
+  "hash": "a542b5d4d558",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "A"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A"
+   }
+  }
+ },
+ "nx-os-01-03-q10": {
+  "hash": "85a3d9212fa8",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "60"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "60"
+   }
+  }
+ },
+ "nx-os-01-03-q11": {
+  "hash": "482fe5fabf27",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "C,D"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "C,D"
+   }
+  }
+ },
+ "nx-os-01-03-q12": {
+  "hash": "3bdbfedff4ab",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "B"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "B"
+   }
+  }
+ },
+ "nx-os-01-03-q13": {
+  "hash": "103b4a7f6107",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "62592"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "62592"
+   }
+  }
+ },
+ "nx-os-01-03-q14": {
+  "hash": "f3e3234d05be",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "D"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "D"
+   }
+  }
+ },
+ "nx-os-01-06-q01": {
+  "hash": "55ccec0f58e3",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "C"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "C"
+   }
+  }
+ },
+ "nx-os-01-06-q02": {
+  "hash": "6f5a5c27f565",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "A,B,D"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A,B,D"
+   }
+  }
+ },
+ "nx-os-01-06-q03": {
+  "hash": "bbd92bd28754",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "B"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "B"
+   }
+  }
+ },
+ "nx-os-01-06-q04": {
+  "hash": "c889b3635939",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "A"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A"
+   }
+  }
+ },
+ "nx-os-01-06-q05": {
+  "hash": "279b93483091",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": " B,C,D"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "B,C,D"
+   }
+  }
+ },
+ "nx-os-01-06-q06": {
+  "hash": "ba380cf341f9",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "20"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "20"
+   }
+  }
+ },
+ "nx-os-01-06-q07": {
+  "hash": "4a965d080499",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "1"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "1"
+   }
+  }
+ },
+ "nx-os-01-06-q08": {
+  "hash": "6763f665ee68",
+  "votes": {
+   "openai/gpt-oss-120b": {
+    "answer": "A,B"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A,B"
+   }
+  }
  }
 }
