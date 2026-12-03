@@ -531,7 +531,7 @@ export function speak(text: string, lang: string) {
     const voice = voiceFor(lang, status)
     // On the device: the voice the student chose (voices.ts), else the clearest one for the teacher; Hindi in a Hindi voice.
     const male = teacherById(getVoicePrefs().teacher)?.body === 'M'
-    const usual = (s: string) => aheadClip(clipKey(engine, voice, lang, s), () => inTime(engine === 'natural' ? naturalClip(s, lang, voice, ctrl.signal).then(withEnergy) : kokoroClip(s, pickVoice(getVoicePrefs().kokoroVoice, male, s))))
+    const usual = (s: string) => inTime(aheadClip(clipKey(engine, voice, lang, s), () => (engine === 'natural' ? naturalClip(s, lang, voice, ctrl.signal).then(withEnergy) : kokoroClip(s, pickVoice(getVoicePrefs().kokoroVoice, male, s)))))
     // The voice the student gave (clone/clone.ts), when it is on and ready; Hindi and anything it can't say use the usual voice.
     // The saved voice is looked up once per page (it lives in this browser), not only when Settings is opened.
     if (getVoicePrefs().ownVoice) await checkSavedOnce()
