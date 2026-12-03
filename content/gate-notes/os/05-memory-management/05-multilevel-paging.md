@@ -94,6 +94,11 @@ $2^{v-o}$, and entries are contiguous because the MMU computes `entry address = 
 Each process has its own virtual space, hence its own table. ∎
 :::
 
+::::aside{#aside-size-gate title="Why it matters in GATE" depth="quick"}
+GATE 2001, 2015 and 2016 are exactly this formula with different numbers; the trap answer sizes the
+table by physical memory instead of the virtual space.
+::::
+
 The animation shows what this means for three realistic machines.
 
 :::viz{#viz-ptsize spec="os-mem-pt-size-problem" mode="animate" depth="standard"}
@@ -237,6 +242,11 @@ frame number). The page holds $2^o$ bytes, each entry takes $e$ bytes, so the ta
 ∎
 :::
 
+::::aside{#aside-entries-gate title="Why it matters in GATE" depth="quick"}
+GATE 2002 and GATE 2025 both hinge on entries per table = page size / entry size; every multilevel
+split in the paper comes from this one division.
+::::
+
 :::trick{#trick-entries-per-table title="The 10-second trick: entries per table = page size / entry size" depth="quick"}
 Whenever a question gives page size and PTE size, divide: $4096/4 = 1024 = 2^{10}$ entries, so each
 level takes 10 bits; $4096/8 = 512 = 2^9$ entries, so each level takes 9 bits. Then check the split:
@@ -267,6 +277,11 @@ Induction on the levels: level 1 reads the outer entry (1 access); each deeper l
 entry; the last level's entry supplies the frame for the data access (1 more). Total $k + 1$. ∎
 :::
 
+::::aside{#aside-access-gate title="Why it matters in GATE" depth="quick"}
+Forgetting the data read (answering k instead of k+1) is the single most common wrong answer on
+multilevel-walk questions; the EMAT questions below build directly on k+1.
+::::
+
 ::::example{#ex-split-easy level="easy" title="Split an address" depth="quick"}
 A 32-bit system uses 4 KB pages, 4-byte entries and two equal levels. Split the virtual address
 0x00401ABC.
@@ -296,6 +311,9 @@ Consistent.
 1024 entries per table.
 :::
 ::::
+
+:::viz{#viz-pyq-2025 spec="os-mem-pyq-2025" mode="animate" depth="standard"}
+:::
 
 ::::example{#ex-split-gate level="gate" title="Find the outer index width b (GATE 2025)" depth="standard"}
 A system has a $2^{32}$-byte logical address space, 4096-byte pages and two-level hierarchical paging. The
@@ -339,6 +357,11 @@ A level-$i$ table is needed exactly when some used page has that level-$(i-1)$ i
 at level $i-1$ correspond one-to-one to level-$i$ tables. The outer table is unconditional. ∎
 :::
 
+::::aside{#aside-tables-gate title="Why it matters in GATE" depth="quick"}
+GATE 2003, 2021 and 2024 are all "count the distinct indices" questions; the wrong answer assumes
+every inner table exists.
+::::
+
 :::viz{#viz-2level-tables spec="os-mem-2level-tables" mode="animate" depth="standard"}
 :::
 
@@ -358,6 +381,9 @@ Memory = $2 \times 4\ \text{KB} = 8\ \text{KB}$.
 2 tables, 8 KB (against 4 MB for a single-level table).
 :::
 ::::
+
+:::viz{#viz-pyq-2024 spec="os-mem-pyq-2024" mode="animate" depth="standard"}
+:::
 
 ::::example{#ex-tables-medium level="medium" title="Scattered pages, more tables (GATE 2024 style)" depth="standard"}
 Same system as above. A process accesses 2000 unique pages. The outer directory is one page and each
@@ -420,6 +446,13 @@ A process pays for 1 outer table plus one inner table per distinct outer index i
 
 ## Three levels, and the 64-bit case
 
+:::intuition{#three-levels-intuition title="A skyscraper's directory system" depth="standard"}
+A 40-storey tower does not print one giant directory in the lobby; each floor has a small directory of
+the offices on that floor, and the lobby directory points to the right floor's directory. When the
+tower gets too tall for two levels of directories, you add a wing directory in between. Three-level
+paging is the same idea: when two page-sized tables cannot cover the page-number bits, add a level.
+:::
+
 Two levels are enough for 32-bit addresses when the entries are small, but not always. The rule is
 simple: **each level's index must fit in one table**. If the page-number bits don't fit into two
 fields of $o - \log_2 e$ bits each, you need a third level (or bigger pages).
@@ -438,6 +471,11 @@ consumes that many bits of index. $L$ levels consume $L \cdot (o - \log_2 e) \ge
 smallest such $L$ is the ceiling. ∎
 :::
 
+::::aside{#aside-levels-gate title="Why it matters in GATE" depth="quick"}
+GATE 2023 asks for L directly; the same ceiling appears whenever a question asks how many levels a
+given address space needs.
+::::
+
 :::trick{#trick-levels-needed title="Shortcut for 'how many levels'" depth="quick"}
 Compute bits-per-level $= \log_2(\text{page size} / \text{entry size})$, then divide the page-number bits
 by it and round **up**. 57-bit VA, 4 KB pages, 8-byte entries: bits per level $= \log_2 512 = 9$,
@@ -445,6 +483,9 @@ page-number bits $= 45$, $L = \lceil 45/9 \rceil = 5$.
 :::
 
 :::viz{#viz-3level-walk spec="os-mem-3level-walk" mode="animate" depth="standard"}
+:::
+
+:::viz{#viz-pyq-2023 spec="os-mem-pyq-2023" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-levels-gate level="gate" title="Levels for a 57-bit address space (GATE 2023)" depth="standard"}
@@ -459,6 +500,9 @@ $L = \lceil 45/9 \rceil = 5$.
 $L = 5$.
 :::
 ::::
+
+:::viz{#viz-pyq-2008 spec="os-mem-pyq-2008" mode="animate" depth="standard"}
+:::
 
 ::::example{#ex-3level-medium level="medium" title="Bits inside the entries of a three-level table (GATE 2008)" depth="standard"}
 A processor has 36-bit physical addresses and 32-bit virtual addresses, 4 KB frames, 4-byte entries, and
@@ -690,6 +734,14 @@ position, the hashed table's on the chain length. Only a fully associative (para
 time constant. If a statement claims "always the same access time" for either, it is false.
 :::
 
+::::aside{#aside-structures-gate title="Why it matters in GATE" depth="quick"}
+GATE 2022 is a true/false question on exactly these cost properties; know both structures' size
+rule and both structures' variable-cost rule and the statement questions solve themselves.
+::::
+
+:::viz{#viz-pyq-2022 spec="os-mem-pyq-2022" mode="animate" depth="standard"}
+:::
+
 ::::check{#check-inverted title="Your turn" depth="standard"}
 A machine has 32-bit physical addresses and 4 KB frames and uses an inverted page table. How many entries
 does the table have, and what does each entry store?
@@ -707,6 +759,13 @@ frame number is found by searching. Its size is tiny; its search cost varies wit
 
 ## What is inside a page-table entry (bit budgets)
 
+:::intuition{#pte-intuition title="A luggage tag has a fixed number of characters" depth="standard"}
+An airline luggage tag has a fixed width: enough characters to print the destination airport code
+(the frame number), a few for handling marks (valid, dirty, protection), and whatever space is left
+can carry extra notes like an aging counter. If the airport codes are longer, fewer characters are
+left for the notes. Page-table entries work exactly like that tag.
+:::
+
 Whether the table is flat, multilevel, hashed or inverted, each entry must at least hold the **frame
 number** (for the last level) or the **base of the next table**, plus flag bits (valid, dirty,
 protection, reference/aging…). GATE asks the arithmetic both ways: given the entry size and the frame
@@ -719,6 +778,14 @@ entry is $w$ bits wide and $f$ flag bits are mandatory (valid, dirty, protection
 for anything else (aging counters, etc.) are
 
 $$w - (\text{address bits}) - f.$$
+:::
+
+::::aside{#aside-pte-gate title="Why it matters in GATE" depth="quick"}
+GATE 1999, 2002, 2004 IT and 2015 are all this subtraction; the trap is using the virtual width
+instead of the physical width for the frame number.
+::::
+
+:::viz{#viz-pte-layout spec="os-mem-pte-layout" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-pte-easy level="easy" title="Bits left for protection (GATE 2002)" depth="standard"}
@@ -769,6 +836,9 @@ Entries = $24\ \text{MB} / 3\ \text{B} = 2^{23}$.
 :::
 ::::
 
+:::viz{#viz-pyq-2015 spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::
+
 ::::example{#ex-pte-phys level="medium" title="Maximum protection bits (GATE 2004 IT)" depth="standard"}
 Virtual address 32 bits, physical address 30 bits, page 4 KB, entry 32 bits. What is the maximum number
 of bits usable for protection and other information in each entry?
@@ -788,6 +858,13 @@ In PTE bit-budget questions, the address bits in an entry are set by the **physi
 
 ## Effective access time with multilevel tables
 
+:::intuition{#emat-intuition title="A cashier with a loyalty-card scanner" depth="standard"}
+A supermarket cashier who knows a customer's usual item (a TLB hit) scans one product. A new
+customer needs the cashier to look up every item in the store's book (the page-table walk) before
+the real scan. The average wait is the hit time weighted by how often customers are known - exactly
+the EMAT formula: most accesses are fast, the rare miss pays for all the extra reads.
+:::
+
 Each extra level adds one memory read on a TLB miss. With a TLB hit ratio $h$, TLB access time
 $t_{tlb}$ and memory access time $t_m$:
 
@@ -799,6 +876,12 @@ $$\text{EMAT} = h\,(t_{tlb} + t_m) + (1-h)\,(t_{tlb} + (k+1)\,t_m).$$
 
 Sanity check: $k = 1$, $h = 0$: $\text{EMAT} = 2 t_m$, the classic two-access single-level case.
 :::
+
+::::aside{#aside-emat-gate title="Why it matters in GATE" depth="quick"}
+NAT questions on effective access time give h, k, t_tlb and t_m; compute the hit path and the miss
+path separately, then mix. Mixing before computing the miss path (forgetting the k table reads) is
+the usual error.
+::::
 
 ::::example{#ex-emat-easy level="easy" title="Two levels, 90% TLB hit" depth="quick"}
 Two-level paging, TLB hit ratio 0.9, TLB access 10 ns, memory access 100 ns. Find the EMAT.
@@ -827,6 +910,9 @@ Without the TLB (h = 0) the difference would be a full 100 ns per access.
 :::
 ::::
 
+:::viz{#viz-emat spec="os-mem-emat" mode="animate" depth="standard"}
+:::
+
 :::note{#recap-emat title="Recap" depth="quick"}
 EMAT $= h(t_{tlb}+t_m) + (1-h)(t_{tlb} + (k+1)t_m)$. Every level costs one memory read on a miss; the
 TLB is what keeps multilevel tables fast in practice.
@@ -844,6 +930,10 @@ per level plus one for the data. Every PYQ in this lesson is one of these six mo
 
 ## The four structures side by side
 
+Think of four ways to organise a city's phone book: one giant printed book (single-level), a book of
+area directories (multilevel), a hash-indexed card file (hashed), or one card per phone line in the
+city, searched by name (inverted). Same numbers, four different ways to find them.
+
 :::table{#compare-structures title="Single-level vs multilevel vs hashed vs inverted" depth="standard"}
 | Structure | Entries | Sized by | Translation cost (no TLB) | Best when |
 |:--|:--|:--|:--|:--|
@@ -859,58 +949,76 @@ memory the index costs and how many reads a translation takes.
 
 ## GATE questions on this lesson
 
+Tests why a one-level table is impractical (memory overhead, not speed or fragmentation). Revise section "Why one big page table is too large" and scene os-mem-pt-size-problem.
 :::pyq{id="cse-2003-cs-26" tests="page-table-size,ex-ptsize-gate,trap-count-frames" depth="standard"}
 :::
 
+Tests sizing entries to the physical memory (2-byte entries) while the entry count still comes from the virtual space. Revise ex-ptsize-phys and scene os-mem-pt-size-problem.
 :::pyq{id="cse-2001-a-46" tests="page-table-size,ex-ptsize-phys,table-size-theorem" depth="standard"}
 :::
 
+Tests the single-level size formula: 2^20 entries x 4 B = 4 MB. Revise page-table-size and scene os-mem-pt-size-problem.
 :::pyq{id="cse-2015-1-cs-12" tests="page-table-size,table-size-theorem,ex-ptsize-easy" depth="standard"}
 :::
 
+Tests the size formula with a 40-bit space: 2^26 x 6 B = 384 MB. Revise ex-ptsize-medium and scene os-mem-pt-size-problem.
 :::pyq{id="cse-2016-1-cs-47" tests="table-size-theorem,ex-ptsize-medium" depth="standard"}
 :::
 
+Tests the 10 | 10 | 12 split and the walk PTBR + p1 -> L2 base + p2 -> frame. Revise two-level-split and scenes os-mem-va-split, os-mem-2level-walk.
 :::pyq{id="cse-2002-b-67-a" tests="two-level-split,multilevel-paging,ex-split-easy" depth="standard"}
 :::
 
+Tests entries per table = page size / entry size = 1024. Revise entries-per-table and trick-entries-per-table.
 :::pyq{id="cse-2002-b-67-b" tests="entries-per-table,trick-entries-per-table,ex-split-medium" depth="standard"}
 :::
 
-:::pyq{id="cse-2002-b-67-c" tests="pte-bits,ex-pte-easy" depth="standard"}
+Tests the PTE bit budget: 32 - 20 = 12 free bits. Revise ex-pte-easy and scene os-mem-pte-layout.
+:::pyq{id="cse-2002-b-67-c" tests="pte-bits,ex-pte-easy,viz-pte-layout" depth="standard"}
 :::
 
-:::pyq{id="cse-1999-b-67-c" tests="pte-bits,ex-pte-medium" depth="standard"}
+Tests the 16-bit entry budget: 7 frame bits + 5 flags leave 4 aging bits. Revise ex-pte-medium and scene os-mem-pte-layout.
+:::pyq{id="cse-1999-b-67-c" tests="pte-bits,ex-pte-medium,viz-pte-layout" depth="standard"}
 :::
 
+Tests the bit budget with a 30-bit physical space: 32 - 18 = 14 bits. Revise ex-pte-phys and trap-pte-physical.
 :::pyq{id="it-2004-it-66" tests="pte-bits,ex-pte-phys,trap-pte-physical" depth="standard"}
 :::
 
-:::pyq{id="cse-2015-2-cs-47" tests="pte-bits,ex-pte-gate" depth="standard"}
+Tests the reverse budget: 24 MB cap -> 3-byte entries -> 2^23 entries -> 36-bit VA. Revise ex-pte-gate and scene os-mem-pyq-2015.
+:::pyq{id="cse-2015-2-cs-47" tests="pte-bits,ex-pte-gate,viz-pyq-2015" depth="standard"}
 :::
 
+Tests counting tables actually used (1 outer + 3 inner = 16 KB). Revise tables-used-theorem and scene os-mem-2level-tables.
 :::pyq{id="cse-2003-cs-79" tests="tables-used-theorem,ex-tables-gate,viz-2level-tables" depth="standard"}
 :::
 
-:::pyq{id="cse-2024-2-cs-54" tests="tables-used-theorem,ex-tables-medium,trap-all-inner-tables" depth="standard"}
+Tests min/max inner tables for 2000 pages: X + Y = 1028. Revise ex-tables-medium and scene os-mem-pyq-2024.
+:::pyq{id="cse-2024-2-cs-54" tests="tables-used-theorem,ex-tables-medium,trap-all-inner-tables,viz-pyq-2024" depth="standard"}
 :::
 
+Tests which cost a multilevel walk adds (one memory read per level). Revise the walk definition and scene os-mem-2level-walk.
 :::pyq{id="cse-2009-cs-34" tests="multilevel-paging,trap-all-inner-tables" depth="standard"}
 :::
 
-:::pyq{id="cse-2025-2-cs-48" tests="two-level-split,trick-entries-per-table,ex-split-gate" depth="standard"}
+Tests the outer index width with 8-byte inner entries: b = 11. Revise ex-split-gate and scene os-mem-pyq-2025.
+:::pyq{id="cse-2025-2-cs-48" tests="two-level-split,trick-entries-per-table,ex-split-gate,viz-pyq-2025" depth="standard"}
 :::
 
-:::pyq{id="cse-2008-cs-67" tests="levels-needed,alignment-bits,ex-3level-medium" depth="standard"}
+Tests alignment bit budgets: 25, 25, 24. Revise alignment-bits, ex-3level-medium and scene os-mem-pyq-2008.
+:::pyq{id="cse-2008-cs-67" tests="levels-needed,alignment-bits,ex-3level-medium,viz-pyq-2008" depth="standard"}
 :::
 
-:::pyq{id="cse-2023-cs-48" tests="levels-needed,trick-levels-needed,ex-levels-gate" depth="standard"}
+Tests levels needed for a 57-bit VA: L = 5. Revise levels-needed and scene os-mem-pyq-2023.
+:::pyq{id="cse-2023-cs-48" tests="levels-needed,trick-levels-needed,ex-levels-gate,viz-pyq-2023" depth="standard"}
 :::
 
+Tests three-level table memory for a 2 GB process: 4108 KB. Revise ex-3level-gate and scene os-mem-3level-memory.
 :::pyq{id="cse-2021-2-cs-48" tests="tables-used-theorem,ex-3level-gate,viz-3level-memory" depth="standard"}
 :::
 
-:::pyq{id="cse-2022-cs-28" tests="hashed-page-table,inverted-page-table,trap-inverted-constant,ex-hashed-medium" depth="standard"}
+Tests the true/false cost properties of hashed vs inverted tables. Revise trap-inverted-constant and scene os-mem-pyq-2022.
+:::pyq{id="cse-2022-cs-28" tests="hashed-page-table,inverted-page-table,trap-inverted-constant,ex-hashed-medium,viz-pyq-2022" depth="standard"}
 :::
 
 ## Practice

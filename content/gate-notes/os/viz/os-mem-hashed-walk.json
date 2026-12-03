@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Hashed page table: hash the page number, walk the chain",
  "width": 640,
- "height": 280,
+ "height": 300,
  "narrow": {
   "width": 340,
-  "height": 280,
+  "height": 330,
   "below": 560
  },
  "intro": "A hashed page table has one bucket per hash value; entries that hash to the same bucket form a chain. Looking up (pid 1, vpn 9): hash 9 % 4 = bucket 1, then walk the chain until pid and vpn match.",
@@ -15,13 +15,13 @@
    "type": "text",
    "x": 320.0,
    "y": 34,
-   "text": "hash(vpn) = vpn % 4",
-   "size": 14,
+   "text": "hash(vpn) = vpn % 4;  chain = (pid,vpn)>frame",
+   "size": 13,
    "anchor": "middle",
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 11
    }
   },
   {
@@ -34,22 +34,22 @@
    "rows": [
     [
      "bucket",
-     "chain (pid, vpn -> frame)"
+     "chain"
     ],
     [
-     "0  (vpn % 4 = 0)",
+     "0",
      "empty"
     ],
     [
-     "1  (vpn % 4 = 1)",
-     "(1,5)->100, (1,9)->101"
+     "1",
+     "(1,5)>100,(1,9)>101"
     ],
     [
-     "2  (vpn % 4 = 2)",
-     "(2,2)->50"
+     "2",
+     "(2,2)>50"
     ],
     [
-     "3  (vpn % 4 = 3)",
+     "3",
      "empty"
     ]
    ],
@@ -64,12 +64,13 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 210,
+   "y": 240,
    "text": "",
    "size": 13,
    "anchor": "middle",
    "narrow": {
     "x": 170.0,
+    "y": 262,
     "size": 11
    }
   },
@@ -77,19 +78,20 @@
    "id": "acc",
    "type": "text",
    "x": 320.0,
-   "y": 244,
+   "y": 274,
    "text": "table reads: 0",
    "size": 14,
    "anchor": "middle",
    "weight": "bold",
    "narrow": {
-    "x": 170.0
+    "x": 170.0,
+    "y": 296
    }
   }
  ],
  "steps": [
   {
-   "caption": "The table has 4 buckets here (in a real system: about the number of frames). Each entry stores (pid, vpn, frame). vpn 5 and vpn 9 of pid 1 both hash to bucket 1 — a collision — so bucket 1 is a chain of two.",
+   "caption": "The table has 4 buckets here (in a real system: about one bucket per frame). Each entry stores (pid, vpn, frame) - the page number and process id are stored because several entries can share a bucket.",
    "patches": [
     {
      "id": "tb",
@@ -109,7 +111,27 @@
    ]
   },
   {
-   "caption": "Lookup of (pid 1, vpn 9): compute 9 % 4 = 1. Read bucket 1, first entry: (1, 5) -> frame 100. The vpn does not match (5 != 9), so keep walking: read 1.",
+   "caption": "vpn 5 and vpn 9 of pid 1 both hash to bucket 1 (5 % 4 = 9 % 4 = 1) - a collision - so bucket 1 is a chain of two entries. vpn 2 of pid 2 sits alone in bucket 2.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lookup of (pid 1, vpn 9): compute 9 % 4 = 1. Read the first entry of bucket 1: (1, 5) -> frame 100. The vpn does not match (5 != 9), so keep walking. Read count: 1.",
    "patches": [
     {
      "id": "tb",
@@ -125,7 +147,7 @@
     {
      "id": "note",
      "set": {
-      "text": "bucket 1, entry 1: (pid 1, vpn 5) — no match"
+      "text": "bucket 1, entry 1: (pid 1, vpn 5) - no match"
      }
     },
     {
@@ -137,7 +159,7 @@
    ]
   },
   {
-   "caption": "Second entry of bucket 1: (1, 9) -> frame 101. Match after 2 reads. The physical address is frame 101 concatenated with the offset, then the data is read.",
+   "caption": "Second entry of bucket 1: (1, 9) -> frame 101. Match after 2 reads. The physical address is frame 101 << 12 | offset, then the data read.",
    "patches": [
     {
      "id": "tb",
@@ -154,19 +176,19 @@
     {
      "id": "note",
      "set": {
-      "text": "entry 2 matches: frame 101 -> PA = 101 << 12 | offset"
+      "text": "entry 2 matches: frame 101"
      }
     },
     {
      "id": "acc",
      "set": {
-      "text": "table reads: 2, +1 for data = 3 accesses"
+      "text": "table reads: 2, +1 data = 3 accesses"
      }
     }
    ]
   },
   {
-   "caption": "The table's size tracks the pages actually used, not the whole virtual space. But the cost is not fixed: vpn 5 would have been found in 1 read, vpn 9 needed 2 — collisions make the access time vary.",
+   "caption": "Compare: looking up vpn 5 in the same bucket takes only 1 read, because it sits first in the chain. Two addresses that hash to the same bucket can cost different amounts - access time is not constant.",
    "patches": [
     {
      "id": "tb",
@@ -177,7 +199,40 @@
     {
      "id": "note",
      "set": {
-      "text": "access time depends on the chain length (1 read for vpn 5, 2 for vpn 9)"
+      "text": "vpn 5: 1 read vs vpn 9: 2 reads - varies"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The pid is compared too, so two processes can use the same vpn: an entry of another process in the chain is skipped, not matched.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "(pid, vpn) both compared - processes share the table safely"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Size tracks pages actually mapped, not the virtual space: B buckets with chains totalling one entry per mapped page. No address splitting is needed - any hash works.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "size ~ mapped pages; VA is not split into fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: hash -> bucket -> walk the chain comparing (pid, vpn). vpn 9 here cost 2 table reads + 1 data read; the cost is the chain position, so it varies with collisions.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "chain walk: 2 reads for vpn 9"
      }
     }
    ]

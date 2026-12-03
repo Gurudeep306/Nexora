@@ -1,34 +1,76 @@
 {
  "version": 1,
- "title": "Three-level tables for a 2 GB process: 4108 KB, not 1 GB",
+ "title": "PYQ 2021: three-level tables for a 2 GB process - 4108 KB, not 1 GB",
  "width": 640,
- "height": 300,
+ "height": 400,
  "narrow": {
   "width": 340,
-  "height": 300,
+  "height": 430,
   "below": 560
  },
- "intro": "A process using 2 GB of a 39-bit address space (4 KB pages, 8-byte entries, 9 bits per level) needs 1 outer table, 2 level-2 tables and 1024 level-3 tables: 1027 pages = 4108 KB.",
+ "intro": "A process using 2 GB of a 39-bit address space (4 KB pages, 8-byte entries, 9 bits per level) needs 1 outer table, 2 level-2 tables and 1024 level-3 tables: 1027 pages = 4108 KB. GATE 2021 answer: 4108.",
  "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 56,
+   "cellW": 200.0,
+   "cellH": 28,
+   "rows": [
+    [
+     "level",
+     "per table",
+     "tables"
+    ],
+    [
+     "L1 outer",
+     "512",
+     "1"
+    ],
+    [
+     "L2",
+     "512",
+     "2"
+    ],
+    [
+     "L3",
+     "512",
+     "1024"
+    ],
+    [
+     "total",
+     "",
+     "1027"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.33333333333333
+   }
+  },
   {
    "id": "ch",
    "type": "chart",
    "x": 20,
-   "y": 56,
-   "w": 450,
-   "h": 160,
+   "y": 230,
+   "w": 600,
+   "h": 120,
    "bars": [
     {
-     "label": "single-level, full VA",
-     "value": 1024,
+     "label": "single",
+     "value": 1048576,
      "tone": "danger"
     }
    ],
-   "max": 1100,
-   "unit": " MB",
-   "label": "page-table memory for a 2 GB process (39-bit VA)",
+   "max": 1048576,
+   "unit": " KB",
+   "label": "page-table memory for a 2 GB process",
    "narrow": {
     "x": 12,
+    "y": 250,
     "w": 316
    }
   },
@@ -36,85 +78,133 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 250,
+   "y": 216,
    "text": "",
    "size": 13,
    "anchor": "middle",
    "narrow": {
     "x": 170.0,
+    "y": 236,
     "size": 11
-   }
-  },
-  {
-   "id": "cap",
-   "type": "text",
-   "x": 320.0,
-   "y": 34,
-   "text": "Tables per level: L1 + L2 + L3",
-   "size": 14,
-   "anchor": "middle",
-   "weight": "bold",
-   "narrow": {
-    "x": 170.0,
-    "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "2 GB = 2^31 bytes = 2^19 pages of 4 KB. A single-level table for the whole 39-bit space would be 2^27 entries x 8 B = 1 GB per process.",
+   "caption": "2 GB = 2^31 bytes = 524288 = 2^19 pages of 4 KB. A single-level table for the whole 39-bit space would be 2^27 entries x 8 B = 1 GB = 1048576 KB per process - absurd for a 2 GB process.",
    "patches": [
     {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "single-level, full VA",
-        "value": 1024,
+        "label": "single",
+        "value": 1048576,
         "tone": "danger"
        }
       ]
      }
-    }
-   ]
-  },
-  {
-   "caption": "Each level-3 table holds 4 KB / 8 B = 512 entries, so the 2^19 used pages need 2^19 / 2^9 = 1024 level-3 tables.",
-   "patches": [
+    },
     {
      "id": "note",
      "set": {
-      "text": "L3 tables = 2^19 pages / 512 = 1024"
+      "text": "2 GB = 2^19 pages; single-level table = 1048576 KB"
      }
     }
    ]
   },
   {
-   "caption": "Each level-2 table holds 512 pointers to L3 tables, so 1024 L3 tables need ceil(1024 / 512) = 2 level-2 tables; the outer level-1 table is always exactly one.",
+   "caption": "Each level-3 table holds 4 KB / 8 B = 512 = 2^9 entries, so the 2^19 used pages need 2^19 / 2^9 = 1024 level-3 tables.",
    "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
     {
      "id": "note",
      "set": {
-      "text": "L2 tables = ceil(1024 / 512) = 2,  L1 = 1"
+      "text": "L3 tables = 2^19 / 2^9 = 1024"
      }
     }
    ]
   },
   {
-   "caption": "Total = (1 + 2 + 1024) x 4 KB = 1027 x 4 KB = 4108 KB — about 256 times smaller than the 1 GB single-level table.",
+   "caption": "Each level-2 table holds 512 pointers to L3 tables, so 1024 L3 tables need ceil(1024 / 512) = 2 level-2 tables.",
    "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "L2 tables = ceil(1024 / 512) = 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The outer level-1 table always exists and is exactly one table - it is the root the PTBR points at.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "L1 = 1 (always)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every table is one page (4 KB). Total = (1 + 2 + 1024) x 4 KB = 1027 x 4 KB = 4108 KB - about 256 times smaller than the 1 GB single-level table.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
     {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "single-level, full VA",
-        "value": 1024,
+        "label": "single",
+        "value": 1048576,
         "tone": "danger"
        },
        {
-        "label": "three-level (2 GB used)",
-        "value": 4,
+        "label": "3-level",
+        "value": 4108,
         "tone": "success"
        }
       ]
@@ -123,7 +213,46 @@
     {
      "id": "note",
      "set": {
-      "text": "(1 + 2 + 1024) tables x 4 KB = 4108 KB"
+      "text": "(1027) x 4 KB = 4108 KB vs 1048576 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2021 (2 marks) asks exactly this: minimum page-table memory = 4108 KB. Answer: 4108.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 4108 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why minimum? We assumed the 2 GB of used pages are contiguous, so they pack into as few L3 tables as possible. Scattered pages would need more tables.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "contiguous pages -> minimum; scattered -> more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The pattern generalises: at each level, tables = ceil(tables below / entries per table), and the outer level is always 1. Count from the bottom up.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "count bottom-up: L3, then L2 = ceil(L3/512), L1 = 1"
      }
     }
    ]
