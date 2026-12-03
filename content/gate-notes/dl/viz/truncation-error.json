@@ -1,0 +1,205 @@
+{
+ "version": 1,
+ "title": "Truncation error of 0.3 in six bits",
+ "width": 560,
+ "height": 260,
+ "intro": "A number line from 0 to 1. The 6-bit truncation of 0.3 is the mark at 0.296875; the true value 0.3 is slightly right of it; the gap between them is the truncation error, always smaller than 2⁻⁶.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "Truncating 0.3 to six binary digits: how big is the error?",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     60,
+     150
+    ],
+    [
+     500,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "z",
+   "type": "text",
+   "x": 60,
+   "y": 182,
+   "text": "0",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "muted"
+  },
+  {
+   "id": "o",
+   "type": "text",
+   "x": 500,
+   "y": 182,
+   "text": "1",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "muted"
+  },
+  {
+   "id": "tickT",
+   "type": "line",
+   "points": [
+    [
+     190.625,
+     136
+    ],
+    [
+     190.625,
+     164
+    ]
+   ],
+   "tone": "subject"
+  },
+  {
+   "id": "labT",
+   "type": "text",
+   "x": 190.625,
+   "y": 182,
+   "text": "(0.010011)₂ = 0.296875",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "subject"
+  },
+  {
+   "id": "tickX",
+   "type": "line",
+   "points": [
+    [
+     192.0,
+     136
+    ],
+    [
+     192.0,
+     164
+    ]
+   ],
+   "tone": "danger",
+   "hidden": true
+  },
+  {
+   "id": "labX",
+   "type": "text",
+   "x": 192.0,
+   "y": 124,
+   "text": "0.3",
+   "size": 15,
+   "tone": "danger",
+   "anchor": "middle",
+   "hidden": true
+  },
+  {
+   "id": "errbar",
+   "type": "line",
+   "points": [
+    [
+     190.625,
+     90
+    ],
+    [
+     192.0,
+     90
+    ]
+   ],
+   "tone": "warning",
+   "hidden": true
+  },
+  {
+   "id": "errlab",
+   "type": "text",
+   "x": 191.3125,
+   "y": 78,
+   "text": "",
+   "size": 15,
+   "tone": "warning",
+   "anchor": "middle",
+   "hidden": true
+  },
+  {
+   "id": "bound",
+   "type": "text",
+   "x": 280,
+   "y": 236,
+   "text": "",
+   "size": 16,
+   "mono": true,
+   "anchor": "middle",
+   "hidden": true
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Double and peel six times: the digits of 0.3 in binary begin 010011, so the 6-bit truncation is (0.010011)₂ = 19/64 = 0.296875.",
+   "patches": [
+    {
+     "id": "tickT",
+     "set": {}
+    },
+    {
+     "id": "labT",
+     "set": {}
+    },
+    {
+     "id": "tickX",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "labX",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The dropped tail is worth less than the last kept place: error = 0.3 − 0.296875 = 0.003125 < 2⁻⁶ = 0.015625. Drawn as the gap between the two marks.",
+   "patches": [
+    {
+     "id": "errbar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "errlab",
+     "set": {
+      "text": "error 0.003125 < 2⁻⁶"
+     }
+    },
+    {
+     "id": "bound",
+     "set": {
+      "hidden": false,
+      "text": "0 ≤ 0.3 − (0.010011)₂ < 2⁻⁶"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General rule: truncating to k digits after the point in base b leaves an error in [0, b⁻ᵏ). Rounding to nearest halves it: at most ½·b⁻ᵏ.",
+   "patches": [
+    {
+     "id": "bound",
+     "set": {
+      "text": "truncate: < b⁻ᵏ      round: ≤ ½·b⁻ᵏ"
+     }
+    }
+   ]
+  }
+ ]
+}
