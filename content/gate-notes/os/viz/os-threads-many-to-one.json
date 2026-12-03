@@ -1,0 +1,284 @@
+{
+ "version": 1,
+ "title": "Many-to-one model",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Many user threads are multiplexed onto ONE kernel thread by a user-space library.",
+ "elements": [
+  {
+   "id": "ulab",
+   "type": "text",
+   "x": 320,
+   "y": 32,
+   "text": "user threads",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "U1",
+   "type": "node",
+   "cx": 90,
+   "cy": 70,
+   "r": 24,
+   "label": "U1",
+   "tone": "accent",
+   "narrow": {
+    "cx": 45,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U2",
+   "type": "node",
+   "cx": 240,
+   "cy": 70,
+   "r": 24,
+   "label": "U2",
+   "tone": "accent",
+   "narrow": {
+    "cx": 129,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "U3",
+   "type": "node",
+   "cx": 390,
+   "cy": 70,
+   "r": 24,
+   "label": "U3",
+   "tone": "accent",
+   "narrow": {
+    "cx": 213,
+    "cy": 76,
+    "r": 20,
+    "size": 11
+   }
+  },
+  {
+   "id": "klab",
+   "type": "text",
+   "x": 320,
+   "y": 192,
+   "text": "kernel threads / LWPs",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170,
+    "y": 186,
+    "size": 11
+   }
+  },
+  {
+   "id": "K",
+   "type": "node",
+   "cx": 170,
+   "cy": 230,
+   "r": 26,
+   "label": "K",
+   "tone": "ink",
+   "size": 12,
+   "narrow": {
+    "cx": 100,
+    "cy": 220,
+    "r": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "mU1",
+   "type": "arrow",
+   "from": "U1",
+   "to": "K",
+   "tone": "muted"
+  },
+  {
+   "id": "mU2",
+   "type": "arrow",
+   "from": "U2",
+   "to": "K",
+   "tone": "muted"
+  },
+  {
+   "id": "mU3",
+   "type": "arrow",
+   "from": "U3",
+   "to": "K",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 310,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The many-to-one model: a thread library in USER space manages U1, U2, U3; the kernel is told about none of them.",
+   "patches": [
+    {
+     "id": "U1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "U2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "U3",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The user-space library creates U1, U2, U3 — the kernel is told about none of them.",
+   "patches": [
+    {
+     "id": "U1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "U2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "U3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All three user threads are multiplexed onto a single kernel thread K. The kernel schedules K, not U1–U3.",
+   "patches": [
+    {
+     "id": "mU1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mU3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "K",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Consequence 1: switching U1→U2 is pure user-space code — very fast, no kernel entry.",
+   "patches": [
+    {
+     "id": "mU1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "mU2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "mU3",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Consequence 2: if U1 blocks in a system call, K blocks and the WHOLE process stops — the kernel cannot rescue U2 or U3.",
+   "patches": [
+    {
+     "id": "K",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Consequence 3: with one kernel thread the process can use only one CPU — no parallelism on a multiprocessor.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "many-to-one: fast switch, blocks all, 1 CPU only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Used by: early thread libraries (green threads, GNU Pth). Good when threads rarely block.",
+   "patches": [
+    {
+     "id": "K",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tests exactly these three properties (2004, 2007, 2014). Remember: invisible to the kernel.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "ULT are transparent to the kernel"
+     }
+    }
+   ]
+  }
+ ]
+}
