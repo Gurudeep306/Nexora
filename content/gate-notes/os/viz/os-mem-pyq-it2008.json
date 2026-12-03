@@ -1,0 +1,793 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2008: EMAT with 90% hits",
+ "width": 640,
+ "height": 668,
+ "narrow": {
+  "width": 340,
+  "height": 668,
+  "below": 560
+ },
+ "intro": "GATE IT 2008: TLB access 10 ns, main memory access 50 ns, TLB hit ratio 0.9, no page faults, page table in memory. Effective memory access time?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "TLB search t_tlb",
+     "10 ns"
+    ],
+    [
+     "memory access t_m",
+     "50 ns"
+    ],
+    [
+     "TLB hit ratio h",
+     "0.9"
+    ],
+    [
+     "page table",
+     "in memory"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 468,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "hit",
+     "value": 0
+    },
+    {
+     "label": "miss",
+     "value": 0
+    },
+    {
+     "label": "EMAT",
+     "value": 0
+    }
+   ],
+   "max": 110,
+   "unit": " ns",
+   "label": "IT 2008: cost per branch",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 644,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "IT 2008: the TLB search (10 ns) happens on EVERY reference, hit or miss. With probability h = 0.9 the VPN is in the TLB: no page-table access at all.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB search always: 10 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 0
+       },
+       {
+        "label": "miss",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hit path: TLB 10 + one memory access for the word 50 = 60 ns. The page table in memory is not touched.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit: 10+50 = 60 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 60,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss path (probability 0.09999999999999998): TLB 10 + read the PTE from memory 50 + read the word 50 = 110 ns. The miss costs 50 ns more than the hit.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss: 10+2*50 = 110 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 60,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Weight by probability: hit contributes 0.9 x 60 = 54 ns. The hit ratio is high, so most of the average comes from this cheap path.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ],
+       [
+        "miss contrib",
+        "0.09999999999999998 x 110",
+        "11 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit part: 0.9*60 = 54"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 60,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 110,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss contributes 0.09999999999999998 x 110 = 11 ns. Small probability, big cost — the two effects balance here.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ],
+       [
+        "miss contrib",
+        "0.09999999999999998 x 110",
+        "11 ns"
+       ],
+       [
+        "EMAT",
+        "54+11",
+        "65 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss part: 0.09999999999999998*110 = 11"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 60,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 110,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = h(t_tlb+t_m) + (1-h)(t_tlb+2 t_m) = 54 + 11 = 65 ns.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ],
+       [
+        "miss contrib",
+        "0.09999999999999998 x 110",
+        "11 ns"
+       ],
+       [
+        "EMAT",
+        "54+11",
+        "65 ns"
+       ],
+       [
+        "shortcut",
+        "10+50+0.09999999999999998*50",
+        "65 ns"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 65 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit part",
+        "value": 54.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss part",
+        "value": 10.999999999999998,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 65.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shortcut: EMAT = t_tlb + t_m + (1-h) t_m = 10 + 50 + 0.09999999999999998 x 50 = 65 ns. One line instead of two branches — same number.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ],
+       [
+        "miss contrib",
+        "0.09999999999999998 x 110",
+        "11 ns"
+       ],
+       [
+        "EMAT",
+        "54+11",
+        "65 ns"
+       ],
+       [
+        "shortcut",
+        "10+50+0.09999999999999998*50",
+        "65 ns"
+       ],
+       [
+        "check h=1/0",
+        "60 / 110",
+        "matches"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shortcut t_tlb+t_m+(1-h)t_m"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit part",
+        "value": 54.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss part",
+        "value": 10.999999999999998,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 65.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "IT 2008 answer: EMAT = 65 ns. Sanity: h=1 gives 60 ns, h=0 gives 110 ns — both ends match, and the units never change inside the sum.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "hit path",
+        "10+50",
+        "60 ns"
+       ],
+       [
+        "miss path",
+        "10+2*50",
+        "110 ns"
+       ],
+       [
+        "hit contrib",
+        "0.9 x 60",
+        "54 ns"
+       ],
+       [
+        "miss contrib",
+        "0.09999999999999998 x 110",
+        "11 ns"
+       ],
+       [
+        "EMAT",
+        "54+11",
+        "65 ns"
+       ],
+       [
+        "shortcut",
+        "10+50+0.09999999999999998*50",
+        "65 ns"
+       ],
+       [
+        "check h=1/0",
+        "60 / 110",
+        "matches"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 65 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit part",
+        "value": 54.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss part",
+        "value": 10.999999999999998,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 65.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 65 ns",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

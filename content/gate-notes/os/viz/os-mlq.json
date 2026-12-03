@@ -2,13 +2,13 @@
  "version": 1,
  "title": "Multilevel queue: fixed priority or time slicing",
  "width": 640,
- "height": 520,
+ "height": 530,
  "narrow": {
   "width": 340,
-  "height": 520,
+  "height": 560,
   "below": 560
  },
- "intro": "Two permanent queues. Interactive jobs I1 (arrives 2, burst 3) and I2 (3, 2) live in Q0; batch jobs B1 (0, 6) and B2 (1, 4) live in Q1. A job never changes queue.",
+ "intro": "Two permanent queues. Interactive jobs I1 (arrives 2, burst 3) and I2 (3, 2) live in Q0; batch jobs B1 (0, 6) and B2 (1, 4) live in Q1. A job never changes queue. Top row: fixed priority. Bottom row: time slicing (every 4th unit to Q1).",
  "elements": [
   {
    "id": "q0",
@@ -69,7 +69,7 @@
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "label": "time slicing: 3 of every 4 units to Q0",
+   "label": "time slicing: every 4th unit to Q1",
    "size": 11,
    "narrow": {
     "x": 12,
@@ -80,28 +80,28 @@
    "id": "ch",
    "type": "chart",
    "x": 110,
-   "y": 340,
+   "y": 356,
    "w": 420,
-   "h": 160,
+   "h": 150,
    "bars": [
     {
-     "label": "I1 fixed",
+     "label": "I1 fix",
      "value": 0
     },
     {
-     "label": "I1 sliced",
+     "label": "I1 slice",
      "value": 0
     },
     {
-     "label": "B1 fixed",
+     "label": "B1 fix",
      "value": 0
     },
     {
-     "label": "B1 sliced",
+     "label": "B1 slice",
      "value": 0
     }
    ],
-   "max": 12,
+   "max": 16,
    "label": "completion time",
    "narrow": {
     "x": 12,
@@ -111,7 +111,36 @@
  ],
  "steps": [
   {
-   "caption": "Fixed priority: B1 runs from 0 because Q0 is empty. At 2, I1 arrives in Q0 and preempts B1 at once; B1 waits at the front of Q1.",
+   "caption": "t = 0: only B1 exists and Q0 is empty, so Q1 is served in both modes: B1 runs.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: I1 arrives in Q0. Fixed priority: Q0 preempts B1 at once (B1 waits at the front of Q1). Time slicing: t = 2 belongs to Q0, so I1 runs anyway.",
    "patches": [
     {
      "id": "ga",
@@ -120,7 +149,320 @@
        {
         "from": 0,
         "to": 2,
-        "label": "B1"
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: time slicing: t = 3 is Q1's turn (every 4th unit), so B1 runs one unit even though Q0 has work. Fixed priority: I1 continues.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: both modes run I1 (fixed: Q0 round robin; sliced: t = 4 is Q0's turn). I2 arrived at 3 and waits in Q0.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: sliced: t = 5 is Q0's turn, so I2 runs 5–7. Fixed: I2 finished at 6, I1 runs its last unit to 7.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: fixed priority: I2 finishes at 6, then I1 runs its last unit to 7. Sliced: I2 runs 5–7.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "I2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: fixed: Q0 is empty at 7, so B1 resumes and runs to 11. Sliced: t = 7 is Q1's turn, B1 runs.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
        },
        {
         "from": 2,
@@ -139,11 +481,364 @@
        }
       ]
      }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
     }
    ]
   },
   {
-   "caption": "Q0 runs I1 and I2 in round robin until it is empty at 7. Only then does Q1 get the CPU: B1 finishes at 11 and B2 at 15. With a steady flow of interactive jobs, the batch queue would starve.",
+   "caption": "t = 8: sliced: t = 8 is Q0's turn, I1 runs its last unit (8–9). Fixed: B1 still running.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "I1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: sliced: t = 9 is Q1's turn, B1 runs 9–11. Fixed: B1 runs to 11, then B2 11–15.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "I1"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "I1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: fixed: B1 finishes at 11; B2 runs 11–15. Sliced: B1 finishes at 11 too, B2 runs 11–15.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "I1"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "I1"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: both end. Fixed priority starves Q1 while Q0 has work; time slicing gives Q1 a guaranteed share (here 1 unit in 4).",
    "patches": [
     {
      "id": "ga",
@@ -187,59 +882,7 @@
        }
       ]
      }
-    }
-   ]
-  },
-  {
-   "caption": "Time slicing: the CPU's time is divided between the queues. Here every 4th time unit (3, 7, 11, …) belongs to Q1, so Q0 gets 75 % and Q1 at least 25 % whenever both have work.",
-   "patches": [
-    {
-     "id": "gb",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 2,
-        "label": "B1"
-       },
-       {
-        "from": 2,
-        "to": 3,
-        "label": "I1"
-       },
-       {
-        "from": 3,
-        "to": 4,
-        "label": "B1"
-       },
-       {
-        "from": 4,
-        "to": 5,
-        "label": "I1"
-       },
-       {
-        "from": 5,
-        "to": 7,
-        "label": "I2"
-       },
-       {
-        "from": 7,
-        "to": 8,
-        "label": "B1"
-       },
-       {
-        "from": 8,
-        "to": 9,
-        "label": "I1"
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "caption": "B1 now runs at 3 and at 7 even though Q0 has work, and finishes at 11; I1 finishes at 9 instead of 7. The batch queue can no longer starve, at a small cost to the interactive jobs.",
-   "patches": [
+    },
     {
      "id": "gb",
      "set": {
@@ -303,26 +946,43 @@
      }
     },
     {
+     "id": "q0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Completion times — fixed priority: I1 7, I2 6, B1 11, B2 15; time slicing: I1 9, B1 11. The batch queue can no longer starve under slicing, at a small cost to the interactive jobs.",
+   "patches": [
+    {
      "id": "ch",
      "set": {
       "bars": [
        {
-        "label": "I1 fixed",
+        "label": "I1 fix",
         "value": 7,
         "tone": "success"
        },
        {
-        "label": "I1 sliced",
+        "label": "I1 slice",
         "value": 9,
         "tone": "warning"
        },
        {
-        "label": "B1 fixed",
+        "label": "B1 fix",
         "value": 11,
         "tone": "warning"
        },
        {
-        "label": "B1 sliced",
+        "label": "B1 slice",
         "value": 11,
         "tone": "success"
        }

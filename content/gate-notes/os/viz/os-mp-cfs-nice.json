@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "title": "CFS weights: nice levels and slices",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 530,
+  "below": 560
+ },
+ "intro": "A task's weight comes from its nice value: nice 0 is 1024, and each nice step multiplies the weight by about 1.25. vruntime grows as Δt × 1024/w, so shares end up proportional to weights.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 44,
+   "cellW": 100,
+   "cellH": 26,
+   "rows": [
+    [
+     "nice",
+     "weight"
+    ],
+    [
+     "-5",
+     ""
+    ],
+    [
+     "-1",
+     ""
+    ],
+    [
+     "0",
+     ""
+    ],
+    [
+     "1",
+     ""
+    ],
+    [
+     "5",
+     ""
+    ],
+    [
+     "10",
+     ""
+    ],
+    [
+     "19",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "la",
+   "type": "text",
+   "x": 20,
+   "y": 28,
+   "text": "nice → weight",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 260,
+   "y": 44,
+   "w": 360,
+   "h": 200,
+   "bars": [
+    {
+     "label": "nice 0",
+     "value": 0
+    },
+    {
+     "label": "nice 5",
+     "value": 0
+    },
+    {
+     "label": "nice 1",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": "%",
+   "label": "CPU share vs a nice-0 task",
+   "narrow": {
+    "x": 10,
+    "y": 270,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 300,
+   "text": "",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 495,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "CFS gives every task a weight from its nice value and always runs the smallest vruntime. Two consequences to watch: shares become proportional to weights, and slices shrink when many tasks share the CPU.",
+   "patches": []
+  },
+  {
+   "caption": "The weight table fills in: nice −5 is 3121 (a very important task ages slowly), nice 0 is 1024, nice 5 is 335, nice 19 is 15. Each step of nice changes the weight by a factor of about 1.25.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "nice",
+        "weight"
+       ],
+       [
+        "-5",
+        "3121"
+       ],
+       [
+        "-1",
+        "1277"
+       ],
+       [
+        "0",
+        "1024"
+       ],
+       [
+        "1",
+        "820"
+       ],
+       [
+        "5",
+        "335"
+       ],
+       [
+        "10",
+        "110"
+       ],
+       [
+        "19",
+        "15"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two CPU-bound tasks, nice 0 (1024) and nice 5 (335): shares are 1024/1359 = 75.3495 % and 335/1359 = 24.6505 %. The nicer task gets about a quarter of the CPU — roughly 10 % less CPU per nice level.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "nice 0",
+        "value": 75.3495,
+        "tone": "accent"
+       },
+       {
+        "label": "nice 5",
+        "value": 24.6505,
+        "tone": "info"
+       },
+       {
+        "label": "nice 1",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "nice 0 vs nice 5: 75.3495 % vs 24.6505 %"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nice 0 against nice 1: 55.5315 % against 44.4685 % — one nice level is about a 10 % CPU difference, the rule of thumb.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "nice 0",
+        "value": 75.3495,
+        "tone": "accent"
+       },
+       {
+        "label": "nice 5",
+        "value": 24.6505,
+        "tone": "info"
+       },
+       {
+        "label": "nice 1",
+        "value": 44.4685,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "nice 0 vs nice 1: 55.5315 % vs 44.4685 %"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "vruntime check: a nice-5 task running for 10 ms gains Δvruntime = 10 × 1024/335 = 30.57 ms of virtual time, so it must wait about three times as long as a nice-0 task to be 'behind' again.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Δvruntime = Δt × 1024/w: 10 ms at nice 5 → +30.57 ms vruntime"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Slices: with a target latency of 12 ms and weights 1024, 1024, 2048, each task's slice is 12 × w/4096 → 3, 3 and 6 ms. One round serves everyone, heavier tasks getting longer slices.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "slices for 12 ms target: 3, 3, 6 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But 40 equal tasks would get 12/40 = 0.3 ms each, below the 0.75 ms minimum granularity. Each gets the 0.75 ms floor and one round takes 40 × 0.75 = 30 ms: the floor exists so tiny slices are not eaten by context switches.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "40 tasks: slice floor 0.75 ms → one round = 30 ms, past the target"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: CPU share = weight ÷ Σweights; vruntime grows at 1024/w times real time; slices are target latency × w/Σw with a minimum-granularity floor. All three follow from one rule — always run the smallest vruntime.",
+   "patches": []
+  }
+ ]
+}

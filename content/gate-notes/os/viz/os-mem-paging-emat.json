@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "title": "Cost of one access without a TLB: two memory reads",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Each main-memory access takes 100 ns and the page table lives in main memory. One data read therefore costs two memory reads: the PTE first, then the data — effective access time 200 ns.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 40,
+   "y": 120,
+   "w": 560,
+   "h": 56,
+   "t0": 0,
+   "t1": 200,
+   "bars": [],
+   "ticks": [
+    0,
+    100,
+    200
+   ],
+   "label": "one memory access by the process",
+   "narrow": {
+    "x": 20,
+    "w": 260
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The process issues one data read. The MMU must translate the address first, and the page table is in main memory — so the PTE itself must be fetched with a memory access.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "translation needs the PTE, and the PTE is in memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read 1 (0-100 ns): the MMU reads the page-table entry at PTBR + page x entry size.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "PTE",
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "first 100 ns: read the PTE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The entry is valid and holds the frame number. Read 2 (100-200 ns): the actual data is read at PA = frame x page size + offset.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "PTE",
+        "tone": "info"
+       },
+       {
+        "from": 100,
+        "to": 200,
+        "label": "DATA",
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "second 100 ns: read the data"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Effective memory access time EMAT = 100 + 100 = 200 ns — every access pays double while the page table is in memory and there is no TLB.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 2 x 100 = 200 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The axis shows the two reads back to back: 0, 100, 200 ns. Nothing overlaps — the second read can only start after the first finishes.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "reads are sequential: 0 -> 100 -> 200 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A TLB hit (next lesson) caches the PTE in fast hardware, so the translation adds ~0 ns and the access costs one read, 100 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB hit: only the data read, 100 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE formula: EMAT = 2 x memory access time when the page table is in memory and there is no TLB hit. Here: 2 x 100 = 200 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 2 x 100 = 200 ns (no TLB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: one data read = PTE read (100 ns) + data read (100 ns) = 200 ns. With a TLB hit it would be just 100 ns — that is the next lesson.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "cursor": 200
+     }
+    }
+   ]
+  }
+ ]
+}

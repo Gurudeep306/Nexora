@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "title": "PYQ 2015-2: a 24 MB page-table cap implies a 36-bit VA (answer 36)",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 360,
+  "below": 560
+ },
+ "intro": "8 KB pages, 32-bit physical space, each entry carries valid + dirty + 3 permission bits plus the translation, and no process's table may exceed 24 MB. Working line by line gives a 36-bit virtual address. GATE 2015 answer: 36.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 52,
+   "w": 600,
+   "lineH": 34,
+   "lines": [
+    "frame bits = 32 - 13 = 19",
+    "flags = 1 valid + 1 dirty + 3 perm = 5",
+    "PTE = 19 + 5 = 24 bits = 3 B",
+    "entries = 24 MB / 3 B = 2^23",
+    "VA = entries x 8 KB = 2^36",
+    "VA bits = 36  -> answer"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 316,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The entry must hold the frame number. With 8 KB pages (2^13) and a 32-bit physical space that is 32 - 13 = 19 bits. Use the physical width, not the virtual one.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "frame number = 32 - 13 = 19 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add the mandatory flags: 1 valid + 1 dirty + 3 permission = 5 bits.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "flags = 5 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So each entry is 19 + 5 = 24 bits = 3 bytes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PTE = 24 bits = 3 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 24 MB table cap then allows 24 MB / 3 B = 2^23 entries.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entries = 24 MB / 3 B = 2^23"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Virtual space = entries x page size = 2^23 x 2^13 = 2^36 bytes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VA space = 2^23 x 2^13 = 2^36"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the virtual address is 36 bits. GATE 2015 (2 marks) answer: 36 (NAT).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 36-bit VA"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reverse check: a 36-bit VA with 8 KB pages has 2^23 pages; at 3 B per entry the table is exactly 24 MB - the cap is tight, as 'maximum' says.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "check: 2^23 pages x 3 B = 24 MB exactly"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: frame bits 19 + flags 5 -> 3 B entries -> 2^23 entries in 24 MB -> VA = 36 bits. Answer 36.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5,
+      "marks": [
+       5
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 36"
+     }
+    }
+   ]
+  }
+ ]
+}

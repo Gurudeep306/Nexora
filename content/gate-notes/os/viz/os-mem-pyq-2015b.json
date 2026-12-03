@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2015-2: virtual-address length from a 24 MB table cap (8 KB pages, 32-bit PA)",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "GATE 2015-2 asked: 8 KB pages, 32-bit physical address, PTE = valid + dirty + 3 permission bits + translation, max table 24 MB — the supported virtual-address length? Answer: 36 bits.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 60,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "8 KB pages = 2^13 -> offset 13 bits",
+    "frame no = 32 - 13 = 19 bits",
+    "PTE = 19 + 5 flag bits = 24 bits = 3 B",
+    "max entries = 24 MB / 3 B = 2^23",
+    "check: 2^23 x 3 B = 24 MB exactly",
+    "VA bits = 23 + 13 = 36"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 260,
+   "w": 592,
+   "h": 46,
+   "label": "virtual address = 36 bits  (NAT answer: 36)",
+   "tone": "success",
+   "size": 15,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Page size 8 KB = 2^13: the offset is 13 bits.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frame number of a 32-bit physical address: 32 - 13 = 19 bits.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add the 5 flag bits (valid, dirty, 3 permission): PTE = 24 bits = exactly 3 bytes — count bits exactly, do not round up to 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Max entries = 24 MB / 3 B = 8,388,608 = 2^23, so the page number is 23 bits.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check: 2^23 entries x 3 B = 24 MB exactly — the cap is used up precisely.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "VA bits = page bits + offset bits = 23 + 13 = 36. NAT answer 36.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: rounding the PTE to 4 bytes gives 2^22 entries and a wrong 35-bit answer.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 19 frame bits + 5 flags = 3 B; 24 MB -> 2^23 entries; VA = 36 bits. Answer 36.",
+   "patches": []
+  }
+ ]
+}

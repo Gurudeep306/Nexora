@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "title": "PYQ 2008: bits in each entry - 25, 25 and 24 (option D)",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "36-bit physical addresses, 4 KB frames, 4-byte entries, VA split 2|9|9|12. A level-2/3 table has 2^9 x 4 B = 2 KB, stored 2 KB-aligned, so its base needs 36 - 11 = 25 bits; a frame needs 36 - 12 = 24 bits. GATE 2008 answer: D (25, 25, 24).",
+ "elements": [
+  {
+   "id": "pa",
+   "type": "bits",
+   "x": 20,
+   "y": 60,
+   "bits": "000000000000000000000000000000000000",
+   "cell": 16.6667,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cell": 8.7778
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 228.33333333333331,
+   "y": 44,
+   "text": "25 bits: base of a 2 KB table",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 121.72222222222221,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 100,
+   "cellW": 150.0,
+   "cellH": 30,
+   "rows": [
+    [
+     "entry",
+     "points at",
+     "size",
+     "bits"
+    ],
+    [
+     "L1",
+     "L2 table",
+     "2 KB",
+     "25"
+    ],
+    [
+     "L2",
+     "L3 table",
+     "2 KB",
+     "25"
+    ],
+    [
+     "L3",
+     "frame",
+     "4 KB",
+     "24"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 79.0
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A 36-bit physical address. The question: how many bits must an entry hold to point at the next-level table (or the frame)?",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "36-bit PA; entries are 4 B; split 2|9|9|12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A level-2 or level-3 table has 2^9 entries of 4 B = 2048 B = 2 KB. It is stored aligned to its own size (2 KB), so its base address has 11 low bits zero.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "L2/L3 table size = 2^9 x 4 B = 2 KB, 2 KB-aligned"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 2 KB-aligned base in a 36-bit space needs 36 - log2(2048) = 36 - 11 = 25 bits. So L1 and L2 entries need 25 bits each.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "36 - 11 = 25 bits for a 2 KB table base"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A level-3 entry points at a page frame: 4 KB-aligned, so it needs 36 - 12 = 24 bits - that is exactly the frame number.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "36 - 12 = 24 bits for a 4 KB frame (frame number)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The highlighted ranges on the 36-bit address show both: 25 bits reach any 2 KB block, 24 bits reach any 4 KB frame.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "25 bits -> 2 KB granularity; 24 bits -> 4 KB frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: L1 = 25, L2 = 25, L3 = 24 bits - GATE 2008 option D.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 25, 25, 24 (option D)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General rule: an entry pointing at an s-byte aligned target in a p-bit physical space needs p - log2(s) bits. A frame is the special case s = page size.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bits = p - log2(target size); frame -> p - o"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: using the virtual width (32) instead of the physical width (36) gives 21/20 - wrong. The entry holds a physical address.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap: use physical width p, not the VA width"
+     }
+    }
+   ]
+  }
+ ]
+}

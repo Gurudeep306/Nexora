@@ -1,0 +1,298 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2003: which policy wastes the CPU most?",
+ "width": 640,
+ "height": 424,
+ "narrow": {
+  "width": 340,
+  "height": 404,
+  "below": 560
+ },
+ "intro": "Two processes, each alternating a 10 ms CPU burst with a 90 ms I/O burst, both created at nearly the same time; their I/O proceeds in parallel. Compare FCFS / SRTF / priority (all equivalent here) with round robin, quantum 5 ms.",
+ "elements": [
+  {
+   "id": "gF",
+   "type": "gantt",
+   "x": 20,
+   "y": 48,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 120,
+   "bars": [],
+   "label": "FCFS (options A, B, C): one period 0–100",
+   "narrow": {
+    "x": 10,
+    "y": 44,
+    "w": 320
+   }
+  },
+  {
+   "id": "gR",
+   "type": "gantt",
+   "x": 20,
+   "y": 140,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 120,
+   "bars": [],
+   "label": "round robin q=5 (option D)",
+   "narrow": {
+    "x": 10,
+    "y": 126,
+    "w": 320
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 120,
+   "y": 218,
+   "w": 480,
+   "h": 150,
+   "bars": [
+    {
+     "label": "FCFS etc.",
+     "value": 0
+    },
+    {
+     "label": "RR q=5",
+     "value": 0
+    }
+   ],
+   "max": 25,
+   "unit": " %",
+   "label": "long-run CPU utilisation",
+   "narrow": {
+    "x": 10,
+    "y": 198,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 392,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 372,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both processes repeat: 10 ms of CPU, then 90 ms of I/O. Each 10 ms of CPU work is followed by 90 ms where that process needs no CPU. The I/O of both runs in parallel, and context switches are free.",
+   "patches": []
+  },
+  {
+   "caption": "FCFS (same for SRTF and static priority here, since both bursts are 10 ms): P1 runs 0–10, then P2 runs 10–20. Both bursts are done by t = 20.",
+   "patches": [
+    {
+     "id": "gF",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 20,
+        "label": "P2"
+       },
+       {
+        "from": 100,
+        "to": 110,
+        "label": "P1"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "P2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now both processes are in I/O (P1 until t = 100, P2 until t = 110), so the CPU idles from 20 to 100. The whole pattern repeats every 100 ms: 20 ms of work per period.",
+   "patches": [
+    {
+     "id": "gF",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 20,
+        "label": "P2"
+       },
+       {
+        "from": 20,
+        "to": 100,
+        "label": "idle"
+       },
+       {
+        "from": 100,
+        "to": 110,
+        "label": "P1"
+       },
+       {
+        "from": 110,
+        "to": 120,
+        "label": "P2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS long-run utilisation = 20 / 100 = 20 %. SRTF and static priority give the same 100 ms period here, because both bursts have equal length.",
+   "patches": []
+  },
+  {
+   "caption": "Round robin with q = 5 slices each burst into two halves: P1 0–5, P2 5–10, P1 10–15, P2 15–20. No switch costs anything, yet the bursts now finish at 15 and 20, not 10 and 20.",
+   "patches": [
+    {
+     "id": "gR",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "P1"
+       },
+       {
+        "from": 15,
+        "to": 20,
+        "label": "P2"
+       },
+       {
+        "from": 105,
+        "to": 110,
+        "label": "P1"
+       },
+       {
+        "from": 110,
+        "to": 115,
+        "label": "P2"
+       },
+       {
+        "from": 115,
+        "to": 120,
+        "label": "P1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because P1's burst ends at 15 instead of 10, its I/O ends at 105 instead of 100. The CPU therefore idles from 20 all the way to 105: the idle gap grew by 5 ms.",
+   "patches": [
+    {
+     "id": "gR",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P1"
+       },
+       {
+        "from": 5,
+        "to": 10,
+        "label": "P2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "P1"
+       },
+       {
+        "from": 15,
+        "to": 20,
+        "label": "P2"
+       },
+       {
+        "from": 20,
+        "to": 105,
+        "label": "idle"
+       },
+       {
+        "from": 105,
+        "to": 110,
+        "label": "P1"
+       },
+       {
+        "from": 110,
+        "to": 115,
+        "label": "P2"
+       },
+       {
+        "from": 115,
+        "to": 120,
+        "label": "P1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Round robin's period is now 105 ms with the same 20 ms of work: utilisation = 20 / 105 ≈ 19 %. Slicing the bursts delayed the start of each process's I/O, stretched the cycle, and lowered utilisation even with free switches.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS etc.",
+        "value": 20,
+        "tone": "info"
+       },
+       {
+        "label": "RR q=5",
+        "value": 19,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Least CPU utilisation: round robin with quantum 5 ms (19 % against 20 %). Answer D. The trap is thinking a smaller quantum is harmless when switches are free — it still delays I/O.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer D: RR q=5 gives the least utilisation (19 % < 20 %)"
+     }
+    }
+   ]
+  }
+ ]
+}

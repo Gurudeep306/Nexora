@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2021: which statements are correct?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "MSQ: which statements are correct in the context of CPU scheduling? Evaluate each statement against the definitions from this lesson.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 290,
+   "cellH": 36,
+   "rows": [
+    [
+     "statement",
+     "verdict"
+    ],
+    [
+     "A: TAT includes WT",
+     ""
+    ],
+    [
+     "B: max util, min thr.",
+     ""
+    ],
+    [
+     "C: RR needs no BT",
+     ""
+    ],
+    [
+     "D: preempt needs HW",
+     ""
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 165,
+    "cellH": 38
+   }
+  },
+  {
+   "id": "why",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 252,
+    "size": 12
+   }
+  },
+  {
+   "id": "ans",
+   "type": "text",
+   "x": 20,
+   "y": 292,
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 296,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Four statements to judge. Work through them one at a time, from the definitions: turnaround, the goals of scheduling, what round robin needs to know, and what preemption needs.",
+   "patches": []
+  },
+  {
+   "caption": "A: TRUE. Turnaround time is completion − arrival, and it includes the time spent waiting in the ready queue: TAT = WT + burst + I/O. Waiting time is part of turnaround by definition.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "A: TAT includes WT",
+        "true"
+       ],
+       [
+        "B: max util, min thr.",
+        ""
+       ],
+       [
+        "C: RR needs no BT",
+        ""
+       ],
+       [
+        "D: preempt needs HW",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "why",
+     "set": {
+      "text": "TAT = WT + burst + I/O — waiting is inside TAT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B: FALSE. The goals are to MAXIMISE CPU utilisation and throughput, and to MINIMISE turnaround, waiting and response time. 'Minimise throughput' contradicts the definition of a good schedule.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "A: TAT includes WT",
+        "true"
+       ],
+       [
+        "B: max util, min thr.",
+        "false"
+       ],
+       [
+        "C: RR needs no BT",
+        ""
+       ],
+       [
+        "D: preempt needs HW",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "why",
+     "set": {
+      "text": "we maximise throughput, never minimise it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C: TRUE. Round robin gives each process the CPU for one time quantum in turn; it never needs to know any burst time in advance. That is exactly why it suits time-sharing systems.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "A: TAT includes WT",
+        "true"
+       ],
+       [
+        "B: max util, min thr.",
+        "false"
+       ],
+       [
+        "C: RR needs no BT",
+        "true"
+       ],
+       [
+        "D: preempt needs HW",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "why",
+     "set": {
+      "text": "RR only needs a quantum, not burst times"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D: TRUE. To preempt a running process the kernel must regain control, which a hardware timer interrupt provides. Without a timer, a process in an infinite loop would keep the CPU forever.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "A: TAT includes WT",
+        "true"
+       ],
+       [
+        "B: max util, min thr.",
+        "false"
+       ],
+       [
+        "C: RR needs no BT",
+        "true"
+       ],
+       [
+        "D: preempt needs HW",
+        "true"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "why",
+     "set": {
+      "text": "preemption needs the timer interrupt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A, C and D are correct; B is wrong. MSQ answer: A, C, D.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "Answer: A, C, D"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The two traps in this question: thinking turnaround excludes waiting (it does not), and thinking preemption needs a multiprocessor or burst-time knowledge (it needs only a timer).",
+   "patches": [
+    {
+     "id": "why",
+     "set": {
+      "text": "traps: TAT ≠ WT alone; preemption ≠ multiprocessor"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Recap of the definitions that decided it: TAT = WT + burst + I/O; goals are max utilisation/throughput, min TAT/WT/RT; RR is preemptive and needs no burst times; preemption needs a hardware timer.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "A; C; D"
+     }
+    }
+   ]
+  }
+ ]
+}

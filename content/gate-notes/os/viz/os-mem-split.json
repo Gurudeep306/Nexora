@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "title": "A virtual address splits into page number and offset",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 260,
+  "below": 560
+ },
+ "intro": "A 16-bit virtual address 5900 (0001011100001100) with 1 KB pages: the low 10 bits are the offset inside the page, the high 6 bits are the page number.",
+ "elements": [
+  {
+   "id": "lab",
+   "type": "text",
+   "x": 48.0,
+   "y": 44,
+   "text": "virtual address 5900 = 0001011100001100",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 18.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 48.0,
+   "y": 62,
+   "bits": "0001011100001100",
+   "cell": 34,
+   "below": [
+    "page",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "off"
+   ],
+   "narrow": {
+    "x": 18.0,
+    "cell": 19
+   }
+  },
+  {
+   "id": "pn",
+   "type": "text",
+   "x": 150.0,
+   "y": 148,
+   "text": "",
+   "anchor": "middle",
+   "weight": "bold",
+   "size": 14,
+   "narrow": {
+    "x": 75.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "of",
+   "type": "text",
+   "x": 422.0,
+   "y": 148,
+   "text": "",
+   "anchor": "middle",
+   "weight": "bold",
+   "size": 14,
+   "narrow": {
+    "x": 227.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 216,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The address 5900 in binary is 0001011100001100. Page size 1 KB = 2^10, so the offset needs 10 bits and the page number gets the remaining 6 — the split is a bit cut, no division in hardware.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page number = the high 6 bits = 000101 = 5. This is the index into the page table: entry 5 is the one the MMU will read.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "id": "pn",
+     "set": {
+      "text": "page 5",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Offset = the low 10 bits = 1100001100 = 780. It is the byte's position inside the page and is copied to the physical address unchanged.",
+   "patches": [
+    {
+     "id": "of",
+     "set": {
+      "text": "offset 780",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5900 = 5 x 1024 + 780"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Decimal agrees: 5 x 1024 = 5120, and 5900 - 5120 = 780. Both ways give the same split, so work in whichever is easier in the exam.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "check: 5*1024+780 = 5900"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So VA 5900 means page 5, offset 780. The page table of this system has 2^(16-10) = 64 entries, one per page (pages 0..63).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA 5900 -> page 5, offset 780; table has 64 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge case: VA 4096 = 4 x 1024 exactly, so it is page 4 with offset 0 — an exact multiple starts a NEW page, it never ends the old one.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA 4096 -> page 4, offset 0 (boundary starts a new page)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The largest 16-bit address 65535 = 63 x 1024 + 1023: page 63, offset 1023, the very last byte of the last page.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA 65535 -> page 63, offset 1023 (last byte)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: low log2(page size) = 10 bits are the offset (copied unchanged), the high 6 bits are the page number (the table index). 5900 = page 5, offset 780.",
+   "patches": [
+    {
+     "id": "pn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "of",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

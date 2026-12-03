@@ -1,0 +1,421 @@
+{
+ "version": 1,
+ "title": "A loader places modules one after another: relocation constants are the load bases",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "Four object modules of lengths 200, 800, 600, 500 words are loaded contiguously starting at physical address 0. Each module's relocation constant is the address where it starts.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 44,
+   "t0": 0,
+   "t1": 2100,
+   "bars": [],
+   "cursor": 0,
+   "label": "load-module memory (words)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 120,
+   "cellW": 110,
+   "cellH": 24,
+   "rows": [
+    [
+     "module",
+     "length",
+     "reloc const"
+    ],
+    [
+     "M1",
+     "200",
+     ""
+    ],
+    [
+     "M2",
+     "800",
+     ""
+    ],
+    [
+     "M3",
+     "600",
+     ""
+    ],
+    [
+     "M4",
+     "500",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 130,
+    "cellW": 98
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 270,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Module M1 is 200 words long; the next free address is 0, so it is placed at [0, 200). Its relocation constant is 0 — every address inside the module is shifted by this amount when it is loaded.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       }
+      ],
+      "cursor": 200
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M1: [0, 200)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record the constant in the loader's table: module M1 starts at 0. The constant is just the sum of the lengths of all modules loaded before it (a prefix sum).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "module",
+        "length",
+        "reloc const"
+       ],
+       [
+        "M1",
+        "200",
+        "0"
+       ],
+       [
+        "M2",
+        "800",
+        ""
+       ],
+       [
+        "M3",
+        "600",
+        ""
+       ],
+       [
+        "M4",
+        "500",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M1 relocation constant = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module M2 is 800 words long; the next free address is 200, so it is placed at [200, 1000). Its relocation constant is 200 — every address inside the module is shifted by this amount when it is loaded.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       }
+      ],
+      "cursor": 1000
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M2: [200, 1000)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record the constant in the loader's table: module M2 starts at 200. The constant is just the sum of the lengths of all modules loaded before it (a prefix sum).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "module",
+        "length",
+        "reloc const"
+       ],
+       [
+        "M1",
+        "200",
+        "0"
+       ],
+       [
+        "M2",
+        "800",
+        "200"
+       ],
+       [
+        "M3",
+        "600",
+        ""
+       ],
+       [
+        "M4",
+        "500",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M2 relocation constant = 200"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module M3 is 600 words long; the next free address is 1000, so it is placed at [1000, 1600). Its relocation constant is 1000 — every address inside the module is shifted by this amount when it is loaded.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       },
+       {
+        "from": 1000,
+        "to": 1600,
+        "label": "M3"
+       }
+      ],
+      "cursor": 1600
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M3: [1000, 1600)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record the constant in the loader's table: module M3 starts at 1000. The constant is just the sum of the lengths of all modules loaded before it (a prefix sum).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "module",
+        "length",
+        "reloc const"
+       ],
+       [
+        "M1",
+        "200",
+        "0"
+       ],
+       [
+        "M2",
+        "800",
+        "200"
+       ],
+       [
+        "M3",
+        "600",
+        "1000"
+       ],
+       [
+        "M4",
+        "500",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M3 relocation constant = 1000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module M4 is 500 words long; the next free address is 1600, so it is placed at [1600, 2100). Its relocation constant is 1600 — every address inside the module is shifted by this amount when it is loaded.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       },
+       {
+        "from": 1000,
+        "to": 1600,
+        "label": "M3"
+       },
+       {
+        "from": 1600,
+        "to": 2100,
+        "label": "M4"
+       }
+      ],
+      "cursor": 2100
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M4: [1600, 2100)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record the constant in the loader's table: module M4 starts at 1600. The constant is just the sum of the lengths of all modules loaded before it (a prefix sum).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "module",
+        "length",
+        "reloc const"
+       ],
+       [
+        "M1",
+        "200",
+        "0"
+       ],
+       [
+        "M2",
+        "800",
+        "200"
+       ],
+       [
+        "M3",
+        "600",
+        "1000"
+       ],
+       [
+        "M4",
+        "500",
+        "1600"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M4 relocation constant = 1600"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Loaded in order, the relocation constants are 0, 200, 1000, 1600. Sanity check: the last module ends at 2100 = the total of all lengths (2100 words). Consistent.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "relocation constants: 0, 200, 1000, 1600"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Two processes reach the queue at the same instant",
  "width": 640,
- "height": 380,
+ "height": 490,
  "narrow": {
   "width": 340,
   "height": 410,
@@ -88,11 +88,69 @@
     "anchor": "start",
     "size": 12
    }
+  },
+  {
+   "id": "dtx",
+   "type": "text",
+   "x": 490,
+   "y": 352,
+   "text": "both events fire at the same instant t",
+   "anchor": "middle",
+   "size": 12,
+   "only": "wide"
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "cx": 405,
+   "cy": 392,
+   "r": 24,
+   "label": "timer fires",
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "cx": 575,
+   "cy": 392,
+   "r": 24,
+   "label": "arrival",
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "cx": 490,
+   "cy": 444,
+   "r": 24,
+   "label": "join tail",
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "n2",
+   "to": "n3",
+   "label": "first (GATE)",
+   "tone": "accent",
+   "only": "wide"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "n1",
+   "to": "n3",
+   "label": "second",
+   "tone": "muted",
+   "only": "wide"
   }
  ],
  "steps": [
   {
-   "caption": "Up to t = 2. Top: at 2 P1 expires as P3 arrives: P3 joins ahead of P1. Bottom: at 2 P1 expires as P3 arrives: P1 goes back ahead of P3.",
+   "caption": "Up to t = 2. Top: at 2 P1 expires as P3 arrives: P3 joins ahead of P1. Bottom: at 2 P1 expires as P3 arrives: P1 goes back ahead of P3. At this instant both events fire: the diagram shows who joins the tail first.",
    "patches": [
     {
      "id": "ga",
@@ -138,6 +196,33 @@
        "P1",
        "P3"
       ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "label": "first (GATE)"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "muted",
+      "label": "second"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "warning"
      }
     }
    ]

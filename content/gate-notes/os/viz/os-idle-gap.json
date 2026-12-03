@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "title": "FCFS with an idle gap: a process cannot run before it arrives",
+ "width": 640,
+ "height": 322,
+ "narrow": {
+  "width": 340,
+  "height": 304,
+  "below": 560
+ },
+ "intro": "P1 arrives at 0 (burst 3), P2 at 5 (burst 4), P3 at 6 (burst 2). Between P1's end and P2's arrival the CPU has nobody to run: it idles.",
+ "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 24,
+   "cell": 42,
+   "items": [],
+   "cap": 3,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 38
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 94,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 11,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 162,
+   "cellW": 96,
+   "cellH": 26,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "start",
+     "end",
+     "wait"
+    ],
+    [
+     "P1",
+     "0",
+     "3",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P2",
+     "5",
+     "4",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P3",
+     "6",
+     "2",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 158,
+    "cellW": 53,
+    "cellH": 24
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 292,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 268,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: P1 runs 0–3 (waiting 0).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "3",
+        "0",
+        "3",
+        "0"
+       ],
+       [
+        "P2",
+        "5",
+        "4",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "2",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: P1 arrives and joins the back of the ready queue (P1).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P1 is done and nobody else has arrived, so the CPU idles 3–5 (dashed bar). A process cannot start before it arrives, even when the CPU is free. Then at t = 5, P2 runs 5–9 (waiting 0).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "idle"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "3",
+        "0",
+        "3",
+        "0"
+       ],
+       [
+        "P2",
+        "5",
+        "4",
+        "5",
+        "9",
+        "0"
+       ],
+       [
+        "P3",
+        "6",
+        "2",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P2 arrives and joins the back of the ready queue ().",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P3 arrives and joins the back of the ready queue ().",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: P3 runs 9–11 (waiting 3).",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "idle"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "P3"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "3",
+        "0",
+        "3",
+        "0"
+       ],
+       [
+        "P2",
+        "5",
+        "4",
+        "5",
+        "9",
+        "0"
+       ],
+       [
+        "P3",
+        "6",
+        "2",
+        "9",
+        "11",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Waiting times are 0, 0 and 3: average 1. The idle gap does not count as anyone's waiting time.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "waits 0, 0, 3; average 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Utilisation = busy / total = 9 / 11 = 81.8 %. The idle interval counts in the time but not in the work — that is why idle time lowers utilisation.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "U = 9/11 = 81.8 %"
+     }
+    }
+   ]
+  }
+ ]
+}

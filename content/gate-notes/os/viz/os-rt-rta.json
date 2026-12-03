@@ -1,0 +1,661 @@
+{
+ "version": 1,
+ "title": "Response-time analysis on Set A",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "For fixed priorities, the worst case for a task is a release together with all higher-priority tasks (the critical instant). Iterate R = t_i + Σ ⌈R/p_j⌉·t_j until it stops changing; safe if R ≤ deadline.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 20,
+   "cellW": 88,
+   "cellH": 34,
+   "rows": [
+    [
+     "task",
+     "R",
+     "⌈R/4⌉",
+     "⌈R/6⌉",
+     "new R",
+     "dl",
+     "ok?"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "cellW": 46
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The recurrence: R_i = t_i + Σ_{j<i} ⌈R_i/p_j⌉·t_j, iterated from R = t_i + Σ t_j until it stops changing. In a window of length R, each higher-priority task releases ⌈R/p⌉ jobs.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Response-time analysis computes the worst-case response time of each task without drawing a timeline. T1 has no higher-priority task: R = its own time 1 ≤ deadline 4.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T2: start R = 2 + 1 = 3. In a window of 3, T1 releases ⌈3/4⌉ = 1 job: R = 2 + 1 = 3, unchanged. So R2 = 3 ≤ 6.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "T2",
+        "3",
+        "1",
+        "—",
+        "3",
+        "6",
+        "yes"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T3 iteration 1: with R = 6, T1 releases ⌈6/4⌉ = 2 jobs and T2 ⌈6/6⌉ = 1, so R = 3 + 2·1 + 1·2 = 7.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "T2",
+        "3",
+        "1",
+        "—",
+        "3",
+        "6",
+        "yes"
+       ],
+       [
+        "T3",
+        "6",
+        "2",
+        "2",
+        "7",
+        "12",
+        "…"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T3 iteration 2: with R = 7, T1 releases ⌈7/4⌉ = 2 jobs and T2 ⌈7/6⌉ = 2, so R = 3 + 2·1 + 2·2 = 9.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "T2",
+        "3",
+        "1",
+        "—",
+        "3",
+        "6",
+        "yes"
+       ],
+       [
+        "T3",
+        "6",
+        "2",
+        "2",
+        "7",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "7",
+        "2",
+        "4",
+        "9",
+        "12",
+        "…"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "T3 iteration 3: with R = 9, T1 releases ⌈9/4⌉ = 3 jobs and T2 ⌈9/6⌉ = 2, so R = 3 + 3·1 + 2·2 = 10.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "T2",
+        "3",
+        "1",
+        "—",
+        "3",
+        "6",
+        "yes"
+       ],
+       [
+        "T3",
+        "6",
+        "2",
+        "2",
+        "7",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "7",
+        "2",
+        "4",
+        "9",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "9",
+        "3",
+        "4",
+        "10",
+        "12",
+        "…"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R has stopped changing at 10: ⌈10/4⌉ = 3, ⌈10/6⌉ = 2 give 10 again. R3 = 10 ≤ deadline 12, so T3 is safe — the same finish time the timeline showed.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "task",
+        "R",
+        "⌈R/4⌉",
+        "⌈R/6⌉",
+        "new R",
+        "dl",
+        "ok?"
+       ],
+       [
+        "T1",
+        "1",
+        "—",
+        "—",
+        "1",
+        "4",
+        "yes"
+       ],
+       [
+        "T2",
+        "3",
+        "1",
+        "—",
+        "3",
+        "6",
+        "yes"
+       ],
+       [
+        "T3",
+        "6",
+        "2",
+        "2",
+        "7",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "7",
+        "2",
+        "4",
+        "9",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "9",
+        "3",
+        "4",
+        "10",
+        "12",
+        "…"
+       ],
+       [
+        "T3",
+        "10",
+        "3",
+        "4",
+        "10 =",
+        "12",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: R = 1, 3, 10 for T1, T2, T3, each within its period — the exact test passes, so Set A is RMS-schedulable, no timeline needed.",
+   "patches": []
+  }
+ ]
+}

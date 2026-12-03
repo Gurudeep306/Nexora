@@ -132,7 +132,7 @@
        {
         "from": 7,
         "to": 13,
-        "label": "conflict",
+        "label": "con",
         "tone": "warning",
         "fill": "warning"
        }
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "caption": "Dispatch phase (2 µs): the context switch to the real-time task. At 15 µs the task finally starts to respond.",
+   "caption": "Dispatch phase (2 µs): the context switch to the real-time task. At 15 µs the task can finally be switched in.",
    "patches": [
     {
      "id": "g",
@@ -166,14 +166,14 @@
        {
         "from": 7,
         "to": 13,
-        "label": "conflict",
+        "label": "con",
         "tone": "warning",
         "fill": "warning"
        },
        {
         "from": 13,
         "to": 15,
-        "label": "disp",
+        "label": "sw",
         "tone": "warning",
         "fill": "warning"
        }
@@ -184,7 +184,7 @@
    ]
   },
   {
-   "caption": "Event latency = 4 + 3 + 6 + 2 = 15 µs. The task then does its 5 µs of work.",
+   "caption": "Event latency = 4 + 3 + 6 + 2 = 15 µs. The task then does its 5 µs of work, finishing at 20 µs.",
    "patches": [
     {
      "id": "g",
@@ -207,14 +207,14 @@
        {
         "from": 7,
         "to": 13,
-        "label": "conflict",
+        "label": "con",
         "tone": "warning",
         "fill": "warning"
        },
        {
         "from": 13,
         "to": 15,
-        "label": "disp",
+        "label": "sw",
         "tone": "warning",
         "fill": "warning"
        },
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "caption": "With a preemptible kernel the long system call can be interrupted, so the conflict phase shrinks to 1 µs and the event latency to 10 µs. Hard real-time systems need a preemptible kernel for exactly this reason.",
+   "caption": "In a preemptible kernel the long system call can be interrupted, so the conflict phase shrinks to 1 µs.",
    "patches": [
     {
      "id": "g2",
@@ -261,14 +261,48 @@
        {
         "from": 7,
         "to": 8,
-        "label": "conflict",
+        "label": "con",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rest is the same, so the event latency drops to 10 µs. Hard real-time systems need a preemptible kernel for exactly this reason.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "int",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "ISR",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "con",
         "tone": "warning",
         "fill": "warning"
        },
        {
         "from": 8,
         "to": 10,
-        "label": "disp",
+        "label": "sw",
         "tone": "warning",
         "fill": "warning"
        },
@@ -279,7 +313,8 @@
         "tone": "success",
         "fill": "success"
        }
-      ]
+      ],
+      "cursor": 20
      }
     },
     {
@@ -289,6 +324,10 @@
      }
     }
    ]
+  },
+  {
+   "caption": "Summary: event latency = interrupt latency + ISR + conflict phase + dispatch phase. Every one of the four must be bounded in a hard real-time kernel; here 15 µs became 10 µs only by making the kernel preemptible.",
+   "patches": []
   }
  ]
 }

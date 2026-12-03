@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "title": "The MMU raises traps: invalid page, protection fault",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "Two bad accesses to the same page table: a read of VA 7268 (page 7, valid bit 0) and a write to VA 200 (page 0 is read-only). The MMU traps both to the OS instead of touching memory.",
+ "elements": [
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 78,
+   "cellH": 24,
+   "rows": [
+    [
+     "page",
+     "frame",
+     "V",
+     "perm"
+    ],
+    [
+     "0",
+     "5",
+     "1",
+     "r-x"
+    ],
+    [
+     "1",
+     "2",
+     "1",
+     "rw-"
+    ],
+    [
+     "2",
+     "7",
+     "1",
+     "r-x"
+    ],
+    [
+     "3",
+     "0",
+     "1",
+     "rw-"
+    ],
+    [
+     "4",
+     "3",
+     "1",
+     "rw-"
+    ],
+    [
+     "5",
+     "1",
+     "1",
+     "rw-"
+    ],
+    [
+     "6",
+     "6",
+     "1",
+     "rw-"
+    ],
+    [
+     "7",
+     "-",
+     "0",
+     "---"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 66,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "acc",
+   "type": "box",
+   "x": 20,
+   "y": 350,
+   "w": 600,
+   "h": 46,
+   "label": "access: read VA 7268",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 420,
+    "w": 300,
+    "size": 11
+   }
+  },
+  {
+   "id": "trap",
+   "type": "box",
+   "x": 20,
+   "y": 410,
+   "w": 600,
+   "h": 40,
+   "label": "",
+   "tone": "muted",
+   "size": 13,
+   "hidden": true,
+   "narrow": {
+    "x": 12,
+    "y": 480,
+    "w": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Access 1: read VA 7268 = 7 x 1024 + 100: page 7, offset 100. The MMU indexes entry 7 of the page table.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        8,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entry 7 has valid = 0: the page is not in memory (or does not exist). The MMU cannot form a physical address.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So instead of accessing memory, the MMU raises a page-fault trap to the OS. In demand paging (Chapter 6) the OS loads the page and retries the instruction.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "hidden": false,
+      "label": "page-fault trap -> OS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "label": "read VA 7268: page 7 invalid",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The OS handles the fault — load the page from disk, or kill the process if the address was illegal. The faulting instruction is then restarted.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "label": "OS loads page, retries instruction",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Access 2: a WRITE to VA 200 = page 0, offset 200. Entry 0 is valid, frame 5, permission r-x — no write allowed.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "label": "write VA 200: page 0 is r-x",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The MMU checks permission bits BEFORE translating: a write to a read-only page is a protection fault.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A protection trap goes to the OS too — physical memory is never touched by a bad access, in either case.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "hidden": false,
+      "label": "protection trap -> OS",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both traps are how the OS stays in control: it decides what the access really meant (missing page? illegal write?) and reacts.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: valid = 0 -> page-fault trap; permission bits forbid the access -> protection trap. The MMU traps, the OS acts, and the instruction is retried.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

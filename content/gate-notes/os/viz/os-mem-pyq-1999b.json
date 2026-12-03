@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "PYQ 1999(b): tag bits in a 16-entry direct-mapped TLB",
+ "width": 640,
+ "height": 305,
+ "narrow": {
+  "width": 340,
+  "height": 295,
+  "below": 560
+ },
+ "intro": "GATE 1999: 16-bit virtual addresses, 512-byte pages, a direct-mapped TLB with 16 entries. How many tag bits does each TLB entry store?",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "VA 0x0A64 = 0000101001100100",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 20,
+   "y": 54,
+   "bits": "0000101001100100",
+   "cell": 24,
+   "labels": [
+    "v6",
+    "v5",
+    "v4",
+    "v3",
+    "v2",
+    "v1",
+    "v0",
+    "o8",
+    "o7",
+    "o6",
+    "o5",
+    "o4",
+    "o3",
+    "o2",
+    "o1",
+    "o0"
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "narrow": {
+    "x": 12,
+    "cell": 16
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 20,
+   "y": 106,
+   "text": "VPN (page number) = high 7 bits",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 98,
+    "size": 11
+   }
+  },
+  {
+   "id": "vpn",
+   "type": "bits",
+   "x": 20,
+   "y": 130,
+   "bits": "0000101",
+   "cell": 34,
+   "labels": [
+    "v6",
+    "v5",
+    "v4",
+    "v3",
+    "v2",
+    "v1",
+    "v0"
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "narrow": {
+    "x": 12,
+    "y": 122,
+    "cell": 28
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 20,
+   "y": 178,
+   "text": "direct-mapped TLB, 16 entries: VPN = tag + index",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 170,
+    "size": 11
+   }
+  },
+  {
+   "id": "sp",
+   "type": "bits",
+   "x": 20,
+   "y": 202,
+   "bits": "0000101",
+   "cell": 34,
+   "labels": [
+    "t2",
+    "t1",
+    "t0",
+    "i3",
+    "i2",
+    "i1",
+    "i0"
+   ],
+   "highlight": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "narrow": {
+    "x": 12,
+    "y": 194,
+    "cell": 28
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 262,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 254,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Page size 512 = 2^9, so the offset inside a page needs 9 bits: the LOW 9 bits of the virtual address. The remaining high bits are the virtual page number (VPN).",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "offset = low 9 bits; VPN = 16 - 9 = 7 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For our example address 0x0A64 the high 7 bits are 0000101 = page 5 and the low 9 bits are the offset 100. So the VPN field is 7 bits wide: 128 possible pages.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "vpn",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN bits = 16 - log2(512) = 7; example page = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A direct-mapped TLB with 16 entries has 16 sets (one entry per set), so the VPN is split into an index of log2(16) = 4 bits and the rest is the tag stored with the entry.",
+   "patches": [
+    {
+     "id": "sp",
+     "set": {
+      "highlight": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "16 sets -> index = log2(16) = 4 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The LOW 4 VPN bits choose the set (index i3..i0); the HIGH 3 bits are the tag (t2..t0) that must match on a hit.",
+   "patches": [
+    {
+     "id": "sp",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "high 3 VPN bits = tag; low 4 = index"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tag bits = VPN bits - index bits = 7 - 4 = 3. Check: tag + index = 3 + 4 = 7 = all VPN bits, so nothing is lost.",
+   "patches": [
+    {
+     "id": "sp",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "tag = 7 - 4 = 3 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Concrete check with our address: VPN 0000101 (page 5) — the low 4 bits 0101 pick set 5, and the high 3 bits 000 are the tag that must match in that set.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "page 5: index 0101 -> set 5, tag 000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why it matters: the tag is what the TLB compares on a lookup — a bigger TLB (more sets) means fewer tag bits and a smaller index. GATE asks exactly this subtraction.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB lookup = index selects set, tag must match"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 3 tag bits per entry (stored key: '3'). The common mistake is forgetting to subtract the index bits and answering 7.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 3 tag bits"
+     }
+    }
+   ]
+  }
+ ]
+}

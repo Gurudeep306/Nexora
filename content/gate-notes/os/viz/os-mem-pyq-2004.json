@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2004: max bits for protection and other info in a 32-bit PTE (30-bit PA, 4 KB pages)",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "GATE 2004 asked: 32-bit virtual, 30-bit physical, 4 KB pages, 32-bit entries, byte addressable — the maximum number of bits usable for protection and other information? Answer: 14 (option D).",
+ "elements": [
+  {
+   "id": "f0",
+   "type": "box",
+   "x": 30,
+   "y": 56,
+   "w": 580,
+   "h": 36,
+   "label": "frame number — 18 bits",
+   "tone": "info",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 30,
+   "y": 100,
+   "w": 580,
+   "h": 36,
+   "label": "valid — 1 bit",
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 30,
+   "y": 144,
+   "w": 580,
+   "h": 36,
+   "label": "protection — 3 bits",
+   "tone": "warning",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f3",
+   "type": "box",
+   "x": 30,
+   "y": 188,
+   "w": 580,
+   "h": 36,
+   "label": "dirty — 1 bit",
+   "tone": "danger",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f4",
+   "type": "box",
+   "x": 30,
+   "y": 232,
+   "w": 580,
+   "h": 36,
+   "label": "reference — 1 bit",
+   "tone": "success",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "f5",
+   "type": "box",
+   "x": 30,
+   "y": 276,
+   "w": 580,
+   "h": 36,
+   "label": "other / spare — 8 bits",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 16,
+    "w": 308,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 336,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Offset = log2(4 KB) = 12 bits, so the frame number of a 30-bit PA is 30 - 12 = 18 bits. The page number is the index and is not stored.",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "fill": "info",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Valid bit: 1 bit.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "fill": "accent",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Protection r/w/x: 3 bits.",
+   "patches": [
+    {
+     "id": "f2",
+     "set": {
+      "fill": "warning",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dirty: 1 bit. Reference: 1 bit.",
+   "patches": [
+    {
+     "id": "f3",
+     "set": {
+      "fill": "danger",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Everything else is free for protection and other info.",
+   "patches": [
+    {
+     "id": "f4",
+     "set": {
+      "fill": "success",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Spare = 32 - 18 = 14 bits. Trap: subtracting the whole 30-bit PA (32 - 30 = 2) instead of the frame-number width.",
+   "patches": [
+    {
+     "id": "f5",
+     "set": {
+      "fill": "muted",
+      "emphasis": "strong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The paper's options were 2, 14, 18 and 32: only 14 = 32 - 18 survives the correct subtraction.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: frame 18 bits; spare = PTE bits - (PA bits - offset bits) = 32 - 18 = 14. Answer 14 (option D).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spare = 32 - 18 = 14 bits"
+     }
+    }
+   ]
+  }
+ ]
+}

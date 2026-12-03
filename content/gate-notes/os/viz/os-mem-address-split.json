@@ -1,0 +1,472 @@
+{
+ "version": 1,
+ "title": "A virtual address splits into page number and offset",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "A 32-bit virtual address 0x12345678, byte addressable, 4 KB pages: the low 12 bits pick a byte inside the page (offset), the high 20 bits pick the page (VPN). Then the same for a two-level table and a 16-bit address.",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "32-bit VA 0x12345678",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "x": 20,
+   "y": 60,
+   "bits": "00010010001101000101011001111000",
+   "cell": 18.75,
+   "narrow": {
+    "x": 10,
+    "cell": 10
+   }
+  },
+  {
+   "id": "lab-off",
+   "type": "text",
+   "x": 20,
+   "y": 112,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "lab-vpn",
+   "type": "text",
+   "x": 20,
+   "y": 134,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 20,
+   "y": 176,
+   "text": "same VA, two-level table (10 | 10 | 12)",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "x": 20,
+   "y": 196,
+   "bits": "00010010001101000101011001111000",
+   "cell": 18.75,
+   "narrow": {
+    "x": 10,
+    "cell": 10
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 20,
+   "y": 268,
+   "text": "16-bit VA 0x3A2F, 1 KB pages",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "x": 20,
+   "y": 288,
+   "bits": "0011101000101111",
+   "cell": 37.5,
+   "narrow": {
+    "x": 10,
+    "cell": 20
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 420,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 480,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The address in binary: 00010010001101000101011001111000. 4 KB = 2^12, so the LOW 12 bits are the offset inside the page: 0x678 = 1656. Those 12 bits are never translated — they pass straight through to the physical address.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "below": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "lab-off",
+     "set": {
+      "text": "offset = low 12 b = 0x678 = 1656"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The HIGH 20 bits are the virtual page number: 0x12345 = 74565. The MMU must translate THIS number into a physical frame number — and it is exactly this VPN that the TLB caches and compares in parallel.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "below": [
+       "VPN",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "lab-vpn",
+     "set": {
+      "text": "VPN = high 20 b = 0x12345 = 74565"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check by recombining: 74565 x 4096 + 1656 = 305419896 = 0x12345678. The split is lossless — VPN and offset together rebuild the address exactly, which is why the offset can skip translation.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "check: 74565 x 4096 + 1656 = 305419896 = 0x12345678"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In decimal: 0x12345678 = 305419896. The offset (1656) rides along unchanged into the physical address — only the VPN (74565) is translated. So the whole cost of paging is hidden in translating one 20-bit number.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "0x12345678 = 305419896; only the VPN 74565 is translated"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a two-level page table the 20 VPN bits split evenly: top 10 bits index the level-1 table, next 10 the level-2 table, low 12 stay the offset. Both levels live in memory — a TLB miss pays one memory access per level.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "below": [
+       "L1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "L2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "off",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For 0x12345678: level-1 index = 72 (0x048), level-2 index = 837 (0x345), offset = 0x678. Recombine: 72 x 2^22 + 837 x 2^12 + 0x678 = 0x12345678. A miss reads entry 72 of level 1, then entry 837 of level 2.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "L1=72, L2=837, off=0x678: two reads on a miss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 16-bit address with 1 KB (2^10) pages: the low 10 bits are the offset. 0x3A2F mod 2^10 = 0x22F = 559.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "below": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "offset",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The high 6 bits are the VPN: floor(0x3A2F / 1024) = 14. Check: 14 x 1024 + 559 = 14895 = 0x3A2F. In GATE, always compute the offset FIRST (from the page size); whatever bits are left are the VPN.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "below": [
+       "VPN",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 14, offset 559: 14x1024+559 = 0x3A2F",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

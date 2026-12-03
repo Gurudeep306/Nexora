@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2024: VA 2500 with 2 KB pages",
+ "width": 640,
+ "height": 560,
+ "narrow": {
+  "width": 340,
+  "height": 640,
+  "below": 560
+ },
+ "intro": "GATE 2024 asked: page size 2 KB, pages 0-3 in frames 1, 3, 2, 0 — what is the physical address of VA 2500? Answer: 6596. Here is the walk.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 60,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "VA 2500, page size 2048 = 2^11",
+    "page = 2500 // 2048 = 1",
+    "offset = 2500 % 2048 = 452",
+    "page 1 -> frame 3 (given map)",
+    "PA = 3*2048 + 452 = 6596"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "tbl",
+   "type": "table",
+   "x": 24,
+   "y": 240,
+   "cellW": 90,
+   "cellH": 24,
+   "rows": [
+    [
+     "page",
+     "frame"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "2"
+    ],
+    [
+     "3",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 260,
+    "cellW": 76,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 380,
+   "w": 592,
+   "h": 46,
+   "label": "PA = 6596",
+   "tone": "success",
+   "size": 15,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 420,
+    "w": 292,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 470,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 520,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Given: page size 2048 bytes = 2^11, so the offset is the low 11 bits and the page number is the rest. VA 2500.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page number = floor(2500 / 2048) = 1, because 1 x 2048 = 2048 <= 2500 < 4096 = 4096.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Offset = 2500 mod 2048 = 2500 - 2048 = 452. This is copied to the physical address unchanged.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The given map says page 1 is in frame 3. Look it up in the table — the page number is the index.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "PA = frame x page size + offset = 3 x 2048 + 452 = 6596. Only the page bits were replaced; the offset is untouched.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check: 3 x 2048 = 6144, plus 452 = 6596. The answer is a NAT: 6596 to 6596.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3*2048+452 = 6596  (NAT answer 6596)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Classic trap: answering 2500 (the VA) or using the page number instead of the frame number in the PA. The page number indexes; the frame number translates.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap: PA uses the FRAME number, not the page number"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: VA 2500 -> page 1, offset 452; page 1 -> frame 3; PA = 3*2048+452 = 6596.",
+   "patches": [
+    {
+     "id": "tbl",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

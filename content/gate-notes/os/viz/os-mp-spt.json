@@ -1,0 +1,437 @@
+{
+ "version": 1,
+ "title": "SPT: best average completion, not best makespan",
+ "width": 640,
+ "height": 450,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "The six jobs J1 2, J2 3, J3 4, J4 6, J5 2, J6 7 on three CPUs, scheduled shortest-first (SPT). Short jobs go first and finish early; the long jobs fill the gaps at the end.",
+ "elements": [
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 20,
+   "y": 60.0,
+   "text": "CPU 0",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 120.0,
+   "text": "CPU 1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 84,
+   "y": 100,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 180.0,
+   "text": "CPU 2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 84,
+   "y": 160,
+   "w": 536,
+   "h": 32,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 60,
+    "w": 270
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 230,
+   "w": 420,
+   "h": 170,
+   "bars": [
+    {
+     "label": "SPT",
+     "value": 0
+    },
+    {
+     "label": "list",
+     "value": 0
+    },
+    {
+     "label": "LPT",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "average completion time",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 420,
+   "text": "",
+   "anchor": "start",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SPT order: J1 2, J5 2, J2 3, J3 4, J4 6, J6 7. Each job goes to the first free CPU.",
+   "patches": []
+  },
+  {
+   "caption": "t = 0: CPU 0 takes J1 (length 2), finishing at 2.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 1 takes J5 (length 2), finishing at 2.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J5"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: CPU 2 takes J2 (length 3), finishing at 3.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "J2"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: CPU 0 takes J3 (length 4), finishing at 6.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "J3"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: CPU 1 takes J4 (length 6), finishing at 8.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J5"
+       },
+       {
+        "from": 2,
+        "to": 8,
+        "label": "J4"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: CPU 2 takes J6 (length 7), finishing at 10.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "J2"
+       },
+       {
+        "from": 3,
+        "to": 10,
+        "label": "J6"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Completions: J1 2, J5 2, J2 3, J3 6, J4 8, J6 10. Sum 31, average 5.16667 ≈ 5.17 — the smallest of the three orders. But the makespan is 10, worse than LPT's 9.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SPT",
+        "value": 5.1667,
+        "tone": "success"
+       },
+       {
+        "label": "list",
+        "value": 5.5,
+        "tone": "warning"
+       },
+       {
+        "label": "LPT",
+        "value": 6.8333,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "avg SPT 5.17 < list 5.5 < LPT 6.83 · makespan 10/11/9"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the two goals pull apart: SPT minimises the average completion time (5.16667 vs list 5.5 and LPT 6.83333), while LPT minimises the makespan (9 vs SPT 10). Pick the order by the goal — the same lesson as SJF versus finishing everything early on one shared queue.",
+   "patches": []
+  }
+ ]
+}

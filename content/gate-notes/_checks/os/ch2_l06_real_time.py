@@ -32,6 +32,7 @@ def finish(r):
 assert sum(d for _, d, _ in viz.LATENCY) == 15 and 6 + 2 == 8
 assert 4 + 3 + viz.LATENCY_PREEMPTIBLE_CONFLICT + 2 == 10
 assert 8 + 6 + 30 + 4 == 48 > 40 and 8 + 6 + 5 + 4 == 23 <= 40 and 48 - 40 == 8 and 40 - 23 == 17
+assert [d for _, d in viz.BUDGET] == [8, 6, 30, 4] and viz.BUDGET_FAST_CONFLICT == 5 and viz.BUDGET_DEADLINE == 40
 
 # ── The model ────────────────────────────────────────────────────────────────
 s = tasks([("A", 10, 2), ("B", 15, 3), ("C", 30, 6)])
@@ -128,6 +129,14 @@ assert simulate(adm[:4], "rms").ok and simulate(adm[:4], "edf").ok
 # ── Proportional share, FIFO/RR, inversion ───────────────────────────────────
 assert 100 - (40 + 25 + 20) == 15 < 20
 assert F(30, 100) == F(3, 10) and 50 * F(3, 10) == 15
+# Stride scheduling (the scene's numbers): strides 10/20/60, exact shares over 60 draws.
+_strides, _seq = viz.stride_seq(viz.STRIDE_DRAWS)
+assert _strides == {"A": 10, "B": 20, "C": 60}
+assert [(d, w) for d, w, _ in _seq] == [(1, "A"), (2, "B"), (3, "C"), (4, "A"), (5, "A"), (6, "B"), (7, "A"), (8, "A"), (9, "B"), (10, "A")]
+from collections import Counter as _C
+assert _C(w for _, w, _ in viz.stride_seq(60)[1]) == {"A": 36, "B": 18, "C": 6}
+# Overload scene: demand 7 > capacity 6 in H = 6; RMS misses B.1 at 3, EDF misses B.2 at 6.
+assert utilisation(tasks(viz.OVERLOAD)) == F(7, 6) and hyperperiod(tasks(viz.OVERLOAD)) == 6 and int(6 * F(7, 6)) == 7
 fifo = run(make(viz.FIFO_RR), "fcfs")
 rr = run(make(viz.FIFO_RR), "rr", quantum=viz.RR_Q)
 assert fifo.completion == {"X": 6, "Y": 10} and rr.completion == {"X": 10, "Y": 8}
@@ -208,7 +217,12 @@ else:
 
 # ── Scenes are current ───────────────────────────────────────────────────────
 for name, fn in viz.SCENES.items():
-    viz.save_viz(name, fn())
+    spec = fn()
+    viz.save_viz(name, spec)
+    assert 8 <= len(spec["steps"]) <= 25, (name, len(spec["steps"]))
+    assert all(len(st["caption"]) <= 400 for st in spec["steps"]), name
+    assert spec.get("narrow"), name  # every scene has a phone layout
+assert len(viz.SCENES) >= 12
 used = set(re.findall(r'spec="([^"]+)"', LESSON))
 assert used == set(viz.SCENES), used ^ set(viz.SCENES)
 print("ch2_l06_real_time: ok")

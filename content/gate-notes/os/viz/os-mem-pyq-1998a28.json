@@ -1,0 +1,315 @@
+{
+ "version": 1,
+ "title": "PYQ 1998: relocation constants of modules 200, 800, 600, 500 loaded in order",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "GATE 1998: a linker reads four modules of lengths 200, 800, 600 and 500 words and loads them in that order starting at address 0. What are the relocation constants?",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 46,
+   "w": 600,
+   "h": 44,
+   "t0": 0,
+   "t1": 2100,
+   "bars": [],
+   "cursor": 0,
+   "label": "memory (words)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 120,
+   "cellW": 150,
+   "cellH": 24,
+   "rows": [
+    [
+     "option",
+     "constants",
+     "ok?"
+    ],
+    [
+     "A",
+     "0,200,500,600",
+     "no"
+    ],
+    [
+     "B",
+     "0,200,1000,1600",
+     "YES"
+    ],
+    [
+     "C",
+     "200,800,600,500",
+     "no"
+    ],
+    [
+     "D",
+     "0,200,800,1400",
+     "no"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 130,
+    "cellW": 104
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 260,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 280,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Module 1 (M1, 200 words) is placed at the running total of previous lengths: 0 = 0. That running total IS its relocation constant.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       }
+      ],
+      "cursor": 200
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M1 starts at 0 (prefix sum of lengths)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module 2 (M2, 800 words) is placed at the running total of previous lengths: 200 = 200. That running total IS its relocation constant.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       }
+      ],
+      "cursor": 1000
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M2 starts at 200 (prefix sum of lengths)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module 3 (M3, 600 words) is placed at the running total of previous lengths: 200 + 800 = 1000. That running total IS its relocation constant.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       },
+       {
+        "from": 1000,
+        "to": 1600,
+        "label": "M3"
+       }
+      ],
+      "cursor": 1600
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M3 starts at 1000 (prefix sum of lengths)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Module 4 (M4, 500 words) is placed at the running total of previous lengths: 200 + 800 + 600 = 1600. That running total IS its relocation constant.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 200,
+        "label": "M1"
+       },
+       {
+        "from": 200,
+        "to": 1000,
+        "label": "M2"
+       },
+       {
+        "from": 1000,
+        "to": 1600,
+        "label": "M3"
+       },
+       {
+        "from": 1600,
+        "to": 2100,
+        "label": "M4"
+       }
+      ],
+      "cursor": 2100
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "M4 starts at 1600 (prefix sum of lengths)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "As prefix sums: 0, 0+200 = 200, 200+800 = 1000, 1000+600 = 1600. The constants are 0, 200, 1000, 1600.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "prefix sums: 0, 200, 1000, 1600"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the constants are 0, 200, 1000, 1600 — match against the options: option B lists exactly 0, 200, 1000, 1600.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "constants: 0, 200, 1000, 1600 = option B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the wrong options fail: A (0,200,500,600) adds each module's own length instead of the running total; C lists the lengths themselves, not addresses; D skips the 600-word module. Prefix sums, not increments.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "wrong options add lengths, not prefix sums"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 0, 200, 1000, 1600 (option B). Sanity check: the last constant 1600 plus the last length 500 = 2100 = 200+800+600+500, the total footprint.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: option B, 0/200/1000/1600; total 2100"
+     }
+    }
+   ]
+  }
+ ]
+}

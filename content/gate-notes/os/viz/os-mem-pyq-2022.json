@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "title": "PYQ 2022: neither hashed nor inverted access time is constant",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "GATE 2022 asks which statement is true. The data: in the inverted table vpn 42 sits at frame 3 (4 reads) and vpn 43 at frame 6 (7 reads); in the hashed table vpn 5 costs 1 read and vpn 9 costs 2 reads. Both structures vary - 'always the same' is false for both.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 56,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "inv 42",
+     "value": 0
+    }
+   ],
+   "max": 7,
+   "unit": " reads",
+   "label": "table reads before the match",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 272,
+    "size": 11
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 320.0,
+   "y": 284,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 306,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Inverted table (one entry per frame): vpn 42 is found at frame 3 after 4 reads.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "inv 42",
+        "value": 4,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "inverted: (7,42) at frame 3 -> 4 reads"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same table, vpn 43 sits at frame 6: 7 reads. Position in the table decides the cost - the scan cannot know where the match is.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "inv 42",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "inv 43",
+        "value": 7,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "inverted: (7,43) at frame 6 -> 7 reads"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hashed table: vpn 5 is first in its bucket chain - 1 read.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "inv 42",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "inv 43",
+        "value": 7,
+        "tone": "danger"
+       },
+       {
+        "label": "hash 5",
+        "value": 1,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hashed: vpn 5 first in chain -> 1 read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "vpn 9 shares the bucket with vpn 5 and sits second: 2 reads. Two addresses with the same hash value cost different amounts - 'same hash -> same time' is false too.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "inv 42",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "inv 43",
+        "value": 7,
+        "tone": "danger"
+       },
+       {
+        "label": "hash 5",
+        "value": 1,
+        "tone": "info"
+       },
+       {
+        "label": "hash 9",
+        "value": 2,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hashed: vpn 9 second in chain -> 2 reads"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So: inverted access time depends on the entry's position (4 vs 7 reads here); hashed access time depends on the chain position (1 vs 2 reads). Neither is constant.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "both vary with position - neither is constant"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2022's false statement was 'memory access time using an inverted page table is always the same for all virtual addresses' - false, as the 4-vs-7 reads show. It is true only with fully associative parallel search.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "'always the same' = FALSE for inverted (and hashed)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "GATE 2022: constant-time claim is false without associative HW"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What IS true (the correct option): in a hashed page table, two addresses mapping to the same hash value CAN take different times (different chain positions) - exactly the vpn 5 vs vpn 9 case.",
+   "patches": [
+    {
+     "id": "verdict",
+     "set": {
+      "text": "same hash value CAN mean different times - TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: inverted cost 4 vs 7 reads by position; hashed cost 1 vs 2 reads by chain position. Variable cost is the price both structures pay for their small size.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "inv 42",
+        "value": 4,
+        "tone": "warning"
+       },
+       {
+        "label": "inv 43",
+        "value": 7,
+        "tone": "danger"
+       },
+       {
+        "label": "hash 5",
+        "value": 1,
+        "tone": "success"
+       },
+       {
+        "label": "hash 9",
+        "value": 2,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "access time varies in both structures"
+     }
+    }
+   ]
+  }
+ ]
+}

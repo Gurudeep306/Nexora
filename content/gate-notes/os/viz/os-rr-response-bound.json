@@ -2,19 +2,38 @@
  "version": 1,
  "title": "How long until a process runs again?",
  "width": 640,
- "height": 300,
+ "height": 350,
  "narrow": {
   "width": 340,
-  "height": 300,
+  "height": 360,
   "below": 560
  },
- "intro": "Four CPU-bound processes, each needing 6, all ready at 0. Quantum q = 3, and every switch between processes costs s = 1 (orange).",
+ "intro": "Four CPU-bound processes, each needing 6, all ready at 0. Quantum q = 3, and every switch between processes costs s = 1 (orange). Follow P1: how long is it away from the CPU?",
  "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 30,
+   "cell": 38,
+   "items": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "cap": 4,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
   {
    "id": "g",
    "type": "gantt",
    "x": 20,
-   "y": 40,
+   "y": 96,
    "w": 600,
    "h": 36,
    "t0": 0,
@@ -31,9 +50,9 @@
    "id": "gap",
    "type": "gantt",
    "x": 20,
-   "y": 130,
+   "y": 176,
    "w": 600,
-   "h": 28,
+   "h": 26,
    "t0": 0,
    "t1": 31,
    "bars": [],
@@ -47,32 +66,62 @@
    "id": "f1",
    "type": "text",
    "x": 320.0,
-   "y": 222,
+   "y": 244,
    "text": "",
    "anchor": "middle",
-   "size": 14,
+   "size": 13,
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 11
    }
   },
   {
    "id": "f2",
    "type": "text",
    "x": 320.0,
-   "y": 252,
+   "y": 272,
    "text": "",
    "anchor": "middle",
-   "size": 14,
+   "size": 13,
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 11
+   }
+  },
+  {
+   "id": "f3",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "y": 306,
+    "size": 11
    }
   }
  ],
  "steps": [
   {
-   "caption": "P1 runs its first quantum, 0 to 3, and goes to the back of the queue.",
+   "caption": "All four processes are ready at t = 0. The dispatcher takes P1 from the front and sets the timer to q = 3.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P4"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs 0–3 (one quantum) and goes to the back of the queue.",
    "patches": [
     {
      "id": "g",
@@ -86,11 +135,21 @@
       ],
       "cursor": 3
      }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
     }
    ]
   },
   {
-   "caption": "Now each of the other 3 processes gets one quantum, and every change of process costs a switch. P1 gets the CPU again at 16.",
+   "caption": "A context switch 3–4: the CPU changes process, costing s = 1 of pure overhead.",
    "patches": [
     {
      "id": "g",
@@ -104,9 +163,77 @@
        {
         "from": 3,
         "to": 4,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs 4–7 (one quantum) and goes to the back of the queue.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3",
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch 7–8: the CPU changes process, costing s = 1 of pure overhead.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
        },
        {
         "from": 4,
@@ -116,9 +243,95 @@
        {
         "from": 7,
         "to": 8,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3",
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 runs 8–11 (one quantum) and goes to the back of the queue.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch 11–12: the CPU changes process, costing s = 1 of pure overhead.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs"
        },
        {
         "from": 8,
@@ -128,9 +341,112 @@
        {
         "from": 11,
         "to": 12,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 runs 12–15 (one quantum) and goes to the back of the queue.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
+       },
+       {
+        "from": 12,
+        "to": 15,
+        "label": "P4"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch 15–16: the CPU changes process, costing s = 1 of pure overhead.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
        },
        {
         "from": 12,
@@ -140,14 +456,87 @@
        {
         "from": 15,
         "to": 16,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
        }
       ],
       "cursor": 16
      }
     },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 is dispatched again at 16: after its turn ended at 3, it waited exactly 13 — the whole gap is now visible.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
+       },
+       {
+        "from": 12,
+        "to": 15,
+        "label": "P4"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "cs"
+       },
+       {
+        "from": 16,
+        "to": 19,
+        "label": "P1"
+       }
+      ],
+      "cursor": 19
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count what fits in P1's gap: the other 3 processes each run at most one quantum (3·3 = 9) plus one switch into each of them and back into P1 (n·s = 4). Total: (n − 1)q + ns = 13. With s = 0 this is the textbook bound (n − 1)q.",
+   "patches": [
     {
      "id": "gap",
      "set": {
@@ -161,12 +550,7 @@
        }
       ]
      }
-    }
-   ]
-  },
-  {
-   "caption": "Count what fits in the gap: (n − 1) quanta of the others and n switches (into each of them, and back into P1): (n − 1)q + ns = 3·3 + 4·1 = 13. With s = 0 this is the textbook bound (n − 1)q.",
-   "patches": [
+    },
     {
      "id": "f1",
      "set": {
@@ -176,7 +560,7 @@
    ]
   },
   {
-   "caption": "Measured from start to start instead, the cycle is n(q + s) = 4·4 = 16. GATE 1998 counts the gap after a turn ends, giving (n − 1)q + ns ≤ t.",
+   "caption": "Measured from the start of one P1 turn to the start of the next, the cycle is n(q + s) = 4·(3 + 1) = 16. GATE 1998 counts the gap after a turn ends, giving (n − 1)q + ns ≤ t.",
    "patches": [
     {
      "id": "f2",
@@ -187,7 +571,7 @@
    ]
   },
   {
-   "caption": "The rest of the schedule repeats the pattern. Everything ends at 31: 24 units of work and 7 of switching, so useful utilisation is 77.4 %.",
+   "caption": "The rest of the schedule repeats the same pattern. Everything ends at 31: 24 units of useful work and 7 of switching, so the useful utilisation is 77.4 %.",
    "patches": [
     {
      "id": "g",
@@ -284,6 +668,12 @@
        }
       ],
       "cursor": 31
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "text": "utilisation 77.4% = q/(q+s) here"
      }
     }
    ]

@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "title": "PYQ 2023: a 57-bit VA needs 5 levels (answer 5)",
+ "width": 640,
+ "height": 276,
+ "narrow": {
+  "width": 340,
+  "height": 286,
+  "below": 560
+ },
+ "intro": "57-bit virtual addresses, 4 KB pages, 8-byte entries: each table holds 512 = 2^9 entries, so one level consumes 9 page-number bits. The 45 page-number bits need ceil(45/9) = 5 levels. GATE 2023 answer: 5.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 52,
+   "cellW": 200.0,
+   "cellH": 28,
+   "rows": [
+    [
+     "level",
+     "bits used",
+     "left"
+    ],
+    [
+     "L1",
+     "9",
+     "36"
+    ],
+    [
+     "L2",
+     "18",
+     "27"
+    ],
+    [
+     "L3",
+     "27",
+     "18"
+    ],
+    [
+     "L4",
+     "36",
+     "9"
+    ],
+    [
+     "L5",
+     "45",
+     "0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 105.33333333333333
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 246,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Page size 4 KB = 2^12, so the page number has 57 - 12 = 45 bits. The offset is never part of the walk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "page-number bits = 57 - 12 = 45"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each table is one page: 4 KB / 8 B = 512 = 2^9 entries, so each level indexes 9 bits.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entries per table = 512 = 2^9 -> 9 bits per level"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After L1: 9 bits consumed, 36 left. After L2: 18 consumed. After L3: 27.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cumulative: 9, 18, 27 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After L4: 36 bits consumed, only 9 left - not enough for the 45 page-number bits.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 levels cover only 36 of 45 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After L5: 45 bits consumed >= 45, so all page-number bits are indexed. L = ceil(45/9) = 5.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ],
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "L = ceil(45/9) = 5 levels"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2023 (2 marks) asks for the number of levels L: the answer is 5 (NAT).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: L = 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cost check: 5 levels mean 6 memory accesses on a TLB miss. Each extra level is one more memory read - the reason 64-bit chips cap the effective width.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "5 levels -> 6 accesses on a miss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: bits per level = log2(page size / entry size) = 9; L = ceil(page-number bits / bits per level) = ceil(45/9) = 5.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "L = ceil(45/9) = 5 -> answer 5"
+     }
+    }
+   ]
+  }
+ ]
+}

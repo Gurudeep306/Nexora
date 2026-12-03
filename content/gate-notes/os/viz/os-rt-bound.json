@@ -165,7 +165,163 @@
    ]
   },
   {
-   "caption": "n = 3 to 6: 0.780, 0.757, 0.743, 0.735. Each extra task lowers the bound a little less.",
+   "caption": "n = 3: 3(2^(1/3) − 1) = 0.780.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 4: 0.757.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 5: 0.743.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "n=1",
+        "value": 1.0,
+        "tone": "info"
+       },
+       {
+        "label": "n=2",
+        "value": 0.828,
+        "tone": "info"
+       },
+       {
+        "label": "n=3",
+        "value": 0.78,
+        "tone": "info"
+       },
+       {
+        "label": "n=4",
+        "value": 0.757,
+        "tone": "info"
+       },
+       {
+        "label": "n=5",
+        "value": 0.743,
+        "tone": "info"
+       },
+       {
+        "label": "n=6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "ln 2",
+        "value": 0,
+        "tone": "muted"
+       },
+       {
+        "label": "Set A",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n = 6: 0.735. Each extra task lowers the bound a little less.",
    "patches": [
     {
      "id": "ch",

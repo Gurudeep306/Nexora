@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "title": "EMAT with a TLB: two branches, one weighted average",
+ "width": 640,
+ "height": 450,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "TLB search 10 ms, physical memory access 80 ms, TLB hit ratio 0.6, page table in memory. Every reference takes exactly one of two paths — this is GATE 2014's setup.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "box",
+   "x": 20,
+   "y": 110,
+   "w": 130,
+   "h": 44,
+   "label": "memory reference",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "y": 170
+   }
+  },
+  {
+   "id": "hit",
+   "type": "box",
+   "x": 220,
+   "y": 50,
+   "w": 170,
+   "h": 44,
+   "label": "TLB hit (p=0.6)",
+   "tone": "success",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 170
+   }
+  },
+  {
+   "id": "miss",
+   "type": "box",
+   "x": 220,
+   "y": 190,
+   "w": 170,
+   "h": 44,
+   "label": "TLB miss (p=0.4)",
+   "tone": "danger",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 170,
+    "y": 120
+   }
+  },
+  {
+   "id": "ah",
+   "type": "arrow",
+   "from": "root",
+   "to": "hit"
+  },
+  {
+   "id": "am",
+   "type": "arrow",
+   "from": "root",
+   "to": "miss"
+  },
+  {
+   "id": "cost-hit",
+   "type": "text",
+   "x": 410,
+   "y": 74,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "cost-miss",
+   "type": "text",
+   "x": 410,
+   "y": 214,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 144,
+    "size": 11
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 260,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "hit",
+     "value": 0
+    },
+    {
+     "label": "miss",
+     "value": 0
+    },
+    {
+     "label": "EMAT",
+     "value": 0
+    }
+   ],
+   "max": 170,
+   "unit": " ms",
+   "label": "cost per branch",
+   "narrow": {
+    "x": 10,
+    "y": 240,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 420,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 400,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every memory reference starts with a TLB search (10 ms). With probability 0.6 the VPN is found: the frame is known at once, the page table is NOT read.",
+   "patches": [
+    {
+     "id": "hit",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ah",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hit path: TLB 10 + one memory access for the word 80 = 90 ms.",
+   "patches": [
+    {
+     "id": "cost-hit",
+     "set": {
+      "text": "10 + 80 = 90 ms"
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 90,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 0
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability 0.4 the TLB misses: the PTE must be read from memory (access 1, 80 ms), then the word itself (access 2, 80 ms).",
+   "patches": [
+    {
+     "id": "miss",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "am",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Miss path: TLB 10 + PTE 80 + word 80 = 170 ms — nearly twice the hit path.",
+   "patches": [
+    {
+     "id": "cost-miss",
+     "set": {
+      "text": "10 + 80 + 80 = 170 ms"
+     }
+    },
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "hit",
+        "value": 90,
+        "tone": "success"
+       },
+       {
+        "label": "miss",
+        "value": 170,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Contributions: hit 0.6 x 90 = 54 ms; miss 0.4 x 170 = 68 ms. The miss costs almost twice as much, so the hit ratio dominates the average.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "0.6 x 90 = 54;  0.4 x 170 = 68"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 54 + 68 = 122 ms. This is the GATE 2014 answer (122 ms). Formula: EMAT = h(t_tlb+t_m) + (1-h)(t_tlb+2 t_m) = t_tlb + t_m + (1-h) t_m.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "hit path",
+        "value": 90,
+        "tone": "success"
+       },
+       {
+        "label": "miss path",
+        "value": 170,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 122.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 0.6*90 + 0.4*170 = 122 ms",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity check h = 1: EMAT = 10 + 80 = 90 ms — every access hits, the TLB search plus one memory access. Formula agrees: 90.0 ms.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "h=1: EMAT = 10+80 = 90 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity check h = 0: EMAT = 10 + 2 x 80 = 170 ms — always walk the page table, and the TLB search is wasted. GATE always charges that search. Formula agrees: 170.0 ms.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "h=0: EMAT = 10+2*80 = 170 ms"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+{
+ "version": 1,
+ "title": "GATE 2013 walkthrough: priority = time waited so far",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "All three processes arrive at 0. Priority = waiting time so far (larger is higher), re-evaluated every T = 2 units. The table shows each process's waited time as it grows; the schedule follows the table.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 10,
+   "bars": [],
+   "cursor": 0,
+   "label": "schedule (T = 2)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 140,
+   "cellW": 76,
+   "cellH": 26,
+   "rows": [
+    [
+     "t",
+     "P1 wait",
+     "P2 wait",
+     "P3 wait",
+     "runs"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 8,
+    "y": 130,
+    "cellW": 60
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: decision time. Waited so far: P1 0, P2 0, P3 0. The largest waited time runs next for up to T = 2 units (ties to the lower process number).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: mid-quantum, nothing is re-evaluated. Waited: P1 0, P2 0, P3 0. Only at multiples of T (and at burst ends) does the priority change.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: decision time. Waited so far: P1 0, P2 2, P3 2. The largest waited time runs next for up to T = 2 units (ties to the lower process number).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "P2"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: mid-quantum, nothing is re-evaluated. Waited: P1 0, P2 2, P3 2. Only at multiples of T (and at burst ends) does the priority change.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: decision time. Waited so far: P1 2, P2 2, P3 4. The largest waited time runs next for up to T = 2 units (ties to the lower process number).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "P3"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: mid-quantum, nothing is re-evaluated. Waited: P1 2, P2 2, P3 4. Only at multiples of T (and at burst ends) does the priority change.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "5",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: decision time. Waited so far: P1 4, P2 4, P3 4. The largest waited time runs next for up to T = 2 units (ties to the lower process number).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "5",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "6",
+        "4",
+        "4",
+        "4",
+        "P1"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: mid-quantum, nothing is re-evaluated. Waited: P1 4, P2 5, P3 5. Only at multiples of T (and at burst ends) does the priority change.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "P2"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "5",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "6",
+        "4",
+        "4",
+        "4",
+        "P1"
+       ],
+       [
+        "7",
+        "4",
+        "5",
+        "5",
+        "P2"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: mid-quantum, nothing is re-evaluated. Waited: P1 4, P2 5, P3 5. Only at multiples of T (and at burst ends) does the priority change.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "5",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "6",
+        "4",
+        "4",
+        "4",
+        "P1"
+       ],
+       [
+        "7",
+        "4",
+        "5",
+        "5",
+        "P2"
+       ],
+       [
+        "8",
+        "4",
+        "5",
+        "5",
+        "P2"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: all done. The schedule P1, P2, P3, P1, P2 with quantum 2 is exactly round robin: the process that just ran has waited least, so it goes to the back.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "P2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "P3"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P1"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "P2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "t",
+        "P1 wait",
+        "P2 wait",
+        "P3 wait",
+        "runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "0",
+        "P1"
+       ],
+       [
+        "2",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "3",
+        "0",
+        "2",
+        "2",
+        "P2"
+       ],
+       [
+        "4",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "5",
+        "2",
+        "2",
+        "4",
+        "P3"
+       ],
+       [
+        "6",
+        "4",
+        "4",
+        "4",
+        "P1"
+       ],
+       [
+        "7",
+        "4",
+        "5",
+        "5",
+        "P2"
+       ],
+       [
+        "8",
+        "4",
+        "5",
+        "5",
+        "P2"
+       ],
+       [
+        "10",
+        "7",
+        "5",
+        "8",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

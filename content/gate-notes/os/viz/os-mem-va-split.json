@@ -1,0 +1,312 @@
+{
+ "version": 1,
+ "title": "Two-level paging splits the virtual address 10 | 10 | 12",
+ "width": 640,
+ "height": 240,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "A 32-bit virtual address 0x00401ABC with 4 KB pages and 4-byte entries: the top 10 bits index the outer table, the next 10 bits index an inner table, the last 12 bits are the offset inside the page.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 20,
+   "y": 64,
+   "bits": "00000000010000000001101010111100",
+   "cell": 18.75,
+   "highlight": [],
+   "narrow": {
+    "x": 12,
+    "cell": 9.875
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 113.75,
+   "y": 46,
+   "text": "L1: bits 31-22",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 61.375,
+    "size": 11
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 301.25,
+   "y": 46,
+   "text": "L2: bits 21-12",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 160.125,
+    "size": 11
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 507.5,
+   "y": 46,
+   "text": "offset: bits 11-0",
+   "size": 12,
+   "anchor": "middle",
+   "narrow": {
+    "x": 268.75,
+    "size": 11
+   }
+  },
+  {
+   "id": "v1",
+   "type": "box",
+   "x": 20,
+   "y": 116,
+   "w": 187.5,
+   "h": 46,
+   "label": "L1 = 1",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 12,
+    "w": 98.75
+   }
+  },
+  {
+   "id": "v2",
+   "type": "box",
+   "x": 215.5,
+   "y": 116,
+   "w": 187.5,
+   "h": 46,
+   "label": "L2 = 1",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 118.75,
+    "w": 98.75
+   }
+  },
+  {
+   "id": "v3",
+   "type": "box",
+   "x": 411,
+   "y": 116,
+   "w": 225,
+   "h": 46,
+   "label": "off = 0xABC",
+   "size": 13,
+   "tone": "muted",
+   "narrow": {
+    "x": 225.5,
+    "w": 118.5
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 200,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The address 0x00401ABC in binary. The page size 4 KB = 2^12 fixes the offset at 12 bits; the remaining 20 page-number bits split 10 + 10 because each table must fit in one page: 4 KB / 4 B = 1024 = 2^10 entries.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Top 10 bits = 1: the index into the outer (level-1) page table. Extracted by shifting: p1 = VA >> 22.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "label": "L1 = 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p1 = VA >> 22 = 1 -> outer table entry 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Next 10 bits = 1: the index into the inner (level-2) table that the outer entry points to. Extracted by p2 = (VA >> 12) mod 2^10.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "L2 = 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p2 = (VA >> 12) % 1024 = 1 -> inner entry 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Low 12 bits = 0xABC: the byte offset inside the page. It is never translated - it is copied unchanged into the physical address.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ]
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "off = 0xABC",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d = VA % 4096 = 0xABC, copied unchanged"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All three fields extracted at once. The physical address will be: frame number (20 bits) concatenated with this same 12-bit offset.",
+   "patches": [
+    {
+     "id": "v1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PA = frame << 12 | offset"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why equal 10-bit levels here? Because 4 KB pages / 4 B entries = 1024 = 2^10 entries per table, so one level indexes exactly 10 bits. With 8-byte entries it would be 512 = 2^9, i.e. 9 bits per level.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "entries per table = page size / entry size = 2^10 -> 10 bits/level"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The split need not be equal: GATE 2008 uses 2 | 9 | 9 | 12 on purpose. Always read the given bit ranges first; assume equal only when the question says so or the arithmetic forces it.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "unequal splits exist (GATE 2008: 2|9|9|12) - read the givens"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: VA 0x00401ABC splits as L1 = 1, L2 = 1, offset = 0xABC. Ten seconds of shifting, no table needed yet - the walk comes next.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "0x00401ABC -> L1=1, L2=1, off=0xABC"
+     }
+    },
+    {
+     "id": "va",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

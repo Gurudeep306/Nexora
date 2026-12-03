@@ -134,7 +134,28 @@
  ],
  "steps": [
   {
-   "caption": "Stay (affinity kept): A waits for CPU 0. B runs 0–3, then A runs 3–13 with a warm cache. CPU 1 idles the whole time.",
+   "caption": "t = 0: B (3 units) is already on CPU 0. A (10 units) is ready, its home is CPU 0, and CPU 1 is idle with a cold cache. Three choices: wait on CPU 0, or move to CPU 1 and pay a refill.",
+   "patches": []
+  },
+  {
+   "caption": "Choice 1 — stay: B runs 0–3 on CPU 0 while A waits in its queue (waiting is free; only the cache would be lost by moving).",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Stay (affinity kept): A waits. B runs 0–3, then A runs with a warm cache and finishes at 13. CPU 1 idles the whole time.",
    "patches": [
     {
      "id": "g0",
@@ -184,7 +205,7 @@
    ]
   },
   {
-   "caption": "Move: CPU 1 pulls A at once. A's data must first be fetched into CPU 1's cache, which slows A by 4 units (orange). A finishes at 14: one unit LATER than waiting 3 units for the warm CPU.",
+   "caption": "Move with a 4-unit refill: CPU 1 pulls A at once. The orange block is the cold cache being refilled; A finishes at 14 — one unit LATER than waiting 3 units for the warm CPU.",
    "patches": [
     {
      "id": "g0",
@@ -208,13 +229,6 @@
         "label": "cold",
         "tone": "warning",
         "fill": "warning"
-       },
-       {
-        "from": 4,
-        "to": 14,
-        "label": "A",
-        "tone": "info",
-        "fill": "info"
        }
       ]
      }
@@ -225,6 +239,52 @@
       "label": "CPU 1 cache: refilling",
       "tone": "warning",
       "fill": "warning"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "stay",
+        "value": 13,
+        "tone": "success"
+       },
+       {
+        "label": "move, refill 4",
+        "value": 0
+       },
+       {
+        "label": "move, refill 2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the 4-unit refill, A itself runs 4–14 on CPU 1. Total finish 14: moving cost more than the 3-unit wait.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "cold",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 14,
+        "label": "A",
+        "tone": "info",
+        "fill": "info"
+       }
+      ]
      }
     },
     {
@@ -251,7 +311,7 @@
    ]
   },
   {
-   "caption": "If the refill cost only 2 units (a smaller working set), moving wins: A finishes at 12. Rule: move a process away from its warm CPU only when it would wait there longer than the refill costs.",
+   "caption": "If the refill costs only 2 units (a smaller working set), moving wins: A runs 0–12 on CPU 1 and finishes EARLIER than waiting (13).",
    "patches": [
     {
      "id": "g1",
@@ -275,6 +335,14 @@
      }
     },
     {
+     "id": "c1",
+     "set": {
+      "label": "CPU 1 cache: warm enough",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
      "id": "ch",
      "set": {
       "bars": [
@@ -294,6 +362,22 @@
         "tone": "success"
        }
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The three finishes side by side: stay 13, move with refill 4 → 14 (worse), move with refill 2 → 12 (better). The decision rule follows in the next step.",
+   "patches": []
+  },
+  {
+   "caption": "Rule: move a process away from its warm CPU only when it would wait there LONGER than the refill costs. Here waiting 3 < refill 4, so stay; but 3 > refill 2, so move. Real schedulers approximate this with a 'cache-hot' flag (Linux) or hard affinity (taskset).",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
      }
     }
    ]

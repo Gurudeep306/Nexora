@@ -2,13 +2,13 @@
  "version": 1,
  "title": "Waiting, turnaround and response time, read off the chart",
  "width": 640,
- "height": 470,
+ "height": 480,
  "narrow": {
   "width": 340,
-  "height": 470,
+  "height": 480,
   "below": 560
  },
- "intro": "The same FCFS schedule, now one row per process. A dashed bar is time the process spends in the ready queue; a solid bar is time on the CPU.",
+ "intro": "The same FCFS schedule, one row per process. An outlined bar is time in the ready queue (waiting); a solid bar is time on the CPU. Everything is read off the two bar edges.",
  "elements": [
   {
    "id": "lP1",
@@ -21,7 +21,7 @@
    "mono": true,
    "size": 14,
    "narrow": {
-    "x": 12
+    "x": 10
    }
   },
   {
@@ -30,111 +30,117 @@
    "x": 60,
    "y": 40,
    "w": 560,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 46,
-    "w": 282
+    "x": 44,
+    "w": 286
    }
   },
   {
    "id": "lP2",
    "type": "text",
    "x": 20,
-   "y": 118,
+   "y": 114,
    "text": "P2",
    "anchor": "start",
    "weight": "bold",
    "mono": true,
    "size": 14,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 110
    }
   },
   {
    "id": "gP2",
    "type": "gantt",
    "x": 60,
-   "y": 102,
+   "y": 98,
    "w": 560,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 46,
-    "w": 282
+    "x": 44,
+    "y": 94,
+    "w": 286
    }
   },
   {
    "id": "lP3",
    "type": "text",
    "x": 20,
-   "y": 180,
+   "y": 172,
    "text": "P3",
    "anchor": "start",
    "weight": "bold",
    "mono": true,
    "size": 14,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 164
    }
   },
   {
    "id": "gP3",
    "type": "gantt",
    "x": 60,
-   "y": 164,
+   "y": 156,
    "w": 560,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 46,
-    "w": 282
+    "x": 44,
+    "y": 148,
+    "w": 286
    }
   },
   {
    "id": "lP4",
    "type": "text",
    "x": 20,
-   "y": 242,
+   "y": 230,
    "text": "P4",
    "anchor": "start",
    "weight": "bold",
    "mono": true,
    "size": 14,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 218
    }
   },
   {
    "id": "gP4",
    "type": "gantt",
    "x": 60,
-   "y": 226,
+   "y": 214,
    "w": 560,
-   "h": 30,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "size": 12,
    "narrow": {
-    "x": 46,
-    "w": 282
+    "x": 44,
+    "y": 202,
+    "w": 286
    }
   },
   {
    "id": "ch",
    "type": "chart",
    "x": 20,
-   "y": 300,
+   "y": 286,
    "w": 600,
    "h": 150,
    "bars": [
@@ -154,14 +160,32 @@
    "max": 12,
    "label": "averages (ms)",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 272,
+    "w": 320
+   }
+  },
+  {
+   "id": "idline",
+   "type": "text",
+   "x": 20,
+   "y": 452,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 436,
+    "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "P1 arrives at 0, first gets the CPU at 0 and finishes at 5. Waiting = 0 (time in the queue), turnaround = 5 − 0 = 5, response = 0 − 0 = 0.",
+   "caption": "How to read one row: the left edge of the outlined bar is the arrival time, the right edge is the first run on the CPU, and the end of the solid bar is the completion time. Everything else is a subtraction.",
+   "patches": []
+  },
+  {
+   "caption": "P1 arrives at 0, first runs at 0, finishes at 5. Waiting = 0 − 0 = 0; turnaround = 5 − 0 = 5; response = 0 − 0 = 0.",
    "patches": [
     {
      "id": "gP1",
@@ -187,7 +211,7 @@
    ]
   },
   {
-   "caption": "P2 arrives at 1, first gets the CPU at 5 and finishes at 8. Waiting = 4 (time in the queue), turnaround = 8 − 1 = 7, response = 5 − 1 = 4.",
+   "caption": "P2 arrives at 1, first runs at 5, finishes at 8. Waiting = 5 − 1 = 4; turnaround = 8 − 1 = 7; response = 5 − 1 = 4.",
    "patches": [
     {
      "id": "gP2",
@@ -226,7 +250,7 @@
    ]
   },
   {
-   "caption": "P3 arrives at 2, first gets the CPU at 8 and finishes at 16. Waiting = 6 (time in the queue), turnaround = 16 − 2 = 14, response = 8 − 2 = 6.",
+   "caption": "P3 arrives at 2, first runs at 8, finishes at 16. Waiting = 8 − 2 = 6; turnaround = 16 − 2 = 14; response = 8 − 2 = 6.",
    "patches": [
     {
      "id": "gP3",
@@ -265,7 +289,7 @@
    ]
   },
   {
-   "caption": "P4 arrives at 4, first gets the CPU at 16 and finishes at 18. Waiting = 12 (time in the queue), turnaround = 18 − 4 = 14, response = 16 − 4 = 12.",
+   "caption": "P4 arrives at 4, first runs at 16, finishes at 18. Waiting = 16 − 4 = 12; turnaround = 18 − 4 = 14; response = 16 − 4 = 12.",
    "patches": [
     {
      "id": "gP4",
@@ -304,7 +328,7 @@
    ]
   },
   {
-   "caption": "Averages: waiting 5.5, turnaround 10, response 5.5. Turnaround always equals waiting plus the burst (here 10 = 5.5 + the average burst 4.5). In a non-preemptive scheduler a process runs in one piece, so response equals waiting.",
+   "caption": "Averages: waiting 5.5 ms, turnaround 10 ms, response 5.5 ms — shown as the three bars below.",
    "patches": [
     {
      "id": "lP4",
@@ -332,6 +356,28 @@
         "tone": "subject"
        }
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check the identity: average turnaround − average waiting = 10 − 5.5 = 4.5, which is exactly the average burst (18/4). TAT = WT + burst holds for every process, so WT = CT − AT − BT always.",
+   "patches": [
+    {
+     "id": "idline",
+     "set": {
+      "text": "TAT = WT + burst: 10 = 5.5 + 4.5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because FCFS is non-preemptive, each process runs in one piece, so its response time equals its waiting time (both 0, 4, 6, 12 here). With a preemptive policy that would not hold — use WT = CT − AT − BT there.",
+   "patches": [
+    {
+     "id": "idline",
+     "set": {
+      "text": "non-preemptive: RT = WT; preemptive: use WT = CT − AT − BT"
      }
     }
    ]

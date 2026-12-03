@@ -1,0 +1,1787 @@
+[
+  {
+    "id": "nx-os-05-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In pure segmentation, a process references logical address $\\langle s, d\\rangle$ where segment $s$ has limit $L$ and $d = L$. What does the hardware do?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Computes base[s] + L and returns that physical address"
+      },
+      {
+        "l": "B",
+        "t": "Traps with a segmentation fault"
+      },
+      {
+        "l": "C",
+        "t": "Clamps the offset to L − 1 and continues"
+      },
+      {
+        "l": "D",
+        "t": "Reads physical address base[s] + limit[s] from the segment table"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Legal offsets are 0 .. L−1; the limit is the length of the segment, not a legal offset.",
+      "The hardware checks d < limit before adding the base; d = L fails the check and raises a trap (segmentation fault)."
+    ],
+    "concept": "The limit check: d < limit[s], else trap. The limit is a length.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That accepts offset = limit, which is one past the last legal byte (limit − 1)."
+      }
+    ],
+    "blocks": [
+      "seg-translation",
+      "trap-seg-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A segment table has segment 0: base 1000, limit 400; segment 1: base 5000, limit 200. The physical address produced by logical address $\\langle 1, 150\\rangle$ is ______ .",
+    "answer": [
+      5150,
+      5150
+    ],
+    "solution": [
+      "Segment 1 has base 5000 and limit 200; offset 150 < 200, so the check passes.",
+      "Physical address = base + offset = 5000 + 150 = 5150."
+    ],
+    "concept": "Segmentation translation: check d < limit, then physical = base + d.",
+    "common_wrong": [
+      {
+        "answer": 5200,
+        "why": "5200 = 5000 + 200 uses the limit as the offset instead of the given d = 150."
+      }
+    ],
+    "blocks": [
+      "seg-translation",
+      "ex-seg-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Segment 2 of a process has base 3200 and limit 112. The physical address of the LAST byte of this segment (the largest legal offset) is ______ .",
+    "answer": [
+      3311,
+      3311
+    ],
+    "solution": [
+      "Legal offsets are 0 .. limit−1 = 0 .. 111, so the last byte is at offset 111.",
+      "Physical address = 3200 + 111 = 3311."
+    ],
+    "concept": "The largest legal offset is limit − 1; largest physical address is base + limit − 1.",
+    "common_wrong": [
+      {
+        "answer": 3312,
+        "why": "3312 = 3200 + 112 uses offset = limit, which traps."
+      }
+    ],
+    "blocks": [
+      "trap-seg-limit",
+      "ex-seg-2"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A segment-table entry has protection bits r-x (read and execute allowed, write forbidden). The process attempts a WRITE to offset 10 of this segment (offset is within the limit). What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The write succeeds because the offset is within the limit"
+      },
+      {
+        "l": "B",
+        "t": "The write traps because the protection bits forbid it"
+      },
+      {
+        "l": "C",
+        "t": "The write succeeds but sets the dirty bit"
+      },
+      {
+        "l": "D",
+        "t": "The offset is clamped and the write goes to offset limit−1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The limit check passes (10 < limit), but protection is checked separately: the entry allows only r and x.",
+      "A write to an r-x segment traps to the OS — code segments are protected from being overwritten."
+    ],
+    "concept": "Protection bits police the kind of access; the limit only polices the range.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A legal offset is necessary but not sufficient; the access type must also be allowed."
+      }
+    ],
+    "blocks": [
+      "seg-protect",
+      "ex-seg-6"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following ARE advantages of shared, dynamically linked libraries over statically linked libraries?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Smaller executable files"
+      },
+      {
+        "l": "B",
+        "t": "Lesser overall page-fault rate, because one copy of the library is shared"
+      },
+      {
+        "l": "C",
+        "t": "Faster program startup"
+      },
+      {
+        "l": "D",
+        "t": "Existing programs need not be re-linked when the library is updated"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Dynamic linking leaves only a reference in the executable, so the exe is smaller (A).",
+      "One shared physical copy of the library serves all processes, so its pages are faulted in once: lower total page-fault rate (B).",
+      "A library update is picked up at the next load; no re-linking of the programs (D).",
+      "Startup is SLOWER with dynamic linking: the linker resolves and patches at load/run time, so C is not an advantage."
+    ],
+    "concept": "Dynamic linking advantages; startup is slower, not faster.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C is false: dynamic linking defers work to load time, making startup slower."
+      }
+    ],
+    "blocks": [
+      "dynamic-linking",
+      "trap-dynlink-startup",
+      "ex-link-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Dynamic linking can cause a security concern because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Security settings change at run time"
+      },
+      {
+        "l": "B",
+        "t": "The path searched for the dynamic libraries is not known until run time"
+      },
+      {
+        "l": "C",
+        "t": "The linker itself cannot be trusted"
+      },
+      {
+        "l": "D",
+        "t": "Cryptographic checks are not available for dynamically linked code"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The dynamic linker searches directories (e.g. LD_LIBRARY_PATH) at run time.",
+      "A hostile library placed on that path can be loaded in place of a system library — the search path is the security concern."
+    ],
+    "concept": "Run-time library search path is the security hole (DLL hijacking).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Cryptography is irrelevant to how the loader resolves library paths."
+      }
+    ],
+    "blocks": [
+      "dynamic-linking",
+      "trap-dynlink-path"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A loader loads four modules of lengths 300, 100, 50 and 250 words contiguously from address 0, in that order. The relocation constant of the LAST module (the fourth) is ______ .",
+    "answer": [
+      450,
+      450
+    ],
+    "solution": [
+      "Relocation constants are prefix sums: 0, 300, 300+100 = 400, 400+50 = 450.",
+      "The fourth module starts at 450, so its relocation constant is 450. Check: it ends at 450+250 = 700 = total of all lengths."
+    ],
+    "concept": "Relocation constants are prefix sums of the module lengths.",
+    "common_wrong": [
+      {
+        "answer": 400,
+        "why": "400 is the third module's constant; the fourth starts after 300+100+50."
+      }
+    ],
+    "blocks": [
+      "relocation",
+      "ex-reloc-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An overlay tree is: root 3 KB; root's children A 5 KB and B 7 KB; B's child C 2 KB (A and C are leaves). The partition size required to run the program is ______ KB.",
+    "answer": [
+      12,
+      12
+    ],
+    "solution": [
+      "Paths: root→A = 3+5 = 8; root→B→C = 3+7+2 = 12.",
+      "Partition = max path sum = max(8, 12) = 12 KB."
+    ],
+    "concept": "Overlay partition = maximum root-to-leaf path sum, not the total (3+5+7+2 = 17).",
+    "common_wrong": [
+      {
+        "answer": 17,
+        "why": "17 is the sum of all modules; only one path is resident at a time."
+      }
+    ],
+    "blocks": [
+      "overlays",
+      "trap-overlay",
+      "ex-overlay-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a paged segmented scheme of memory management, the segment table itself must have a page table because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "The segment table is often too large to fit in one page"
+      },
+      {
+        "l": "B",
+        "t": "Each segment is spread over a number of pages"
+      },
+      {
+        "l": "C",
+        "t": "Segment tables point to page tables and not to physical locations of segments"
+      },
+      {
+        "l": "D",
+        "t": "The processor's base register points to a page table"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A process can have thousands of segments, so its segment table can span many pages; a contiguous multi-page table is exactly the fragmentation paging avoids.",
+      "Hence the segment table is itself stored in pages and has its own page table. Options B, C and D describe other facts but not the reason."
+    ],
+    "concept": "The segment table is paged because it may not fit in one page.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Segments being spread over pages explains paging of segments, not paging of the segment table."
+      }
+    ],
+    "blocks": [
+      "segpaging",
+      "seg-table-paged"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A byte-addressable system has $2^{16}$ bytes of virtual address space divided into 8 equal segments, and 2-byte page-table entries. The minimum page size (a power of 2) so that one segment's page table fits in at most one page is ______ bytes.",
+    "answer": [
+      128,
+      128
+    ],
+    "solution": [
+      "Each segment is 2^16 / 8 = 8192 bytes. With page size P the segment has 8192/P pages and the page table needs (8192/P)*2 bytes.",
+      "Need (8192/P)*2 ≤ P, i.e. P^2 ≥ 16384 = 2^14, so the smallest power-of-two P is 2^7 = 128. At P = 128 the table is 64*2 = 128 bytes = exactly one page."
+    ],
+    "concept": "Page table fits one page iff P^2 ≥ S·B (segment bytes × PTE bytes).",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "At P = 64 the table needs 128*2 = 256 bytes > 64, so it spills into a second page."
+      }
+    ],
+    "blocks": [
+      "segpage-fit",
+      "ex-fit-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses 16-bit virtual addresses and 512-byte pages. A direct-mapped TLB holds 16 entries. The number of tag bits per TLB entry is ______ .",
+    "answer": [
+      3,
+      3
+    ],
+    "solution": [
+      "Page size 512 = 2^9, so the VPN has 16 − 9 = 7 bits (128 virtual pages).",
+      "A direct-mapped TLB with 16 entries has 16 sets, so log2(16) = 4 index bits; tag = 7 − 4 = 3 bits."
+    ],
+    "concept": "TLB tag bits = VPN bits − log2(TLB entries) for a direct-mapped TLB.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "4 is the index bits, not the tag; the tag is the remaining VPN bits."
+      }
+    ],
+    "blocks": [
+      "tlb-bits",
+      "ex-tlb-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q12",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Page-table entries are 2 bytes. Physical address space is $2^{16}$ bytes and the page size is 512 bytes. Each PTE already uses 1 valid bit, 3 protection bits and 1 dirty bit. The number of bits left in a PTE for aging information is ______ .",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "Frame number: 2^16 / 2^9 = 2^7 = 128 frames → 7 bits.",
+      "PTE has 16 bits; used = 7 (frame) + 1 + 3 + 1 (flags) = 12; spare = 16 − 12 = 4 bits."
+    ],
+    "concept": "Spare PTE bits = total bits − frame bits − flag bits.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "11 forgets to subtract the 7 frame-number bits as well as the 5 flag bits."
+      }
+    ],
+    "blocks": [
+      "pte-bits",
+      "ex-pte-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Three processes have sizes 100 KB, 50 KB and 300 KB, and 2, 3 and 4 segments respectively. Page size is 1 KB, page-table entries are 4 bytes (256 per page table), and segment-table entries are 4 bytes. Let P, S and T be the storage overheads of two-level paging, pure segmentation, and segmentation with paging. Which is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$P < S < T$"
+      },
+      {
+        "l": "B",
+        "t": "$S < P < T$"
+      },
+      {
+        "l": "C",
+        "t": "$S < T < P$"
+      },
+      {
+        "l": "D",
+        "t": "$T < S < P$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Paging: 450 pages → 450 inner PTEs; outer entries = ceil(100/256)+ceil(50/256)+ceil(300/256) = 1+1+2 = 4; P = (450+4)*4 = 1816 bytes.",
+      "Segmentation: 9 entries → S = 9*4 = 36 bytes.",
+      "Segmentation + paging: page tables (450*4 = 1800 bytes) + segment table (36 bytes) → T = 1836 bytes.",
+      "36 < 1816 < 1836, so S < P < T."
+    ],
+    "concept": "Overheads count entries: one per segment < one per page < both combined.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would need more segment entries than page entries; here pages (450) far outnumber segments (9)."
+      }
+    ],
+    "blocks": [
+      "segpage-overhead",
+      "trap-overhead",
+      "ex-overhead-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a segmented-paging system with page size 1 KB, segment 1 has 3 pages whose page-table entries map to frames 20, 21 and 22. The physical address of logical address $\\langle 1, 2, 500\\rangle$ is ______ .",
+    "answer": [
+      23028,
+      23028
+    ],
+    "solution": [
+      "Segment table (hardware) gives segment 1's page table; page 2 of it holds frame 22; offset 500 < 1024.",
+      "Physical = 22 * 1024 + 500 = 22528 + 500 = 23028."
+    ],
+    "concept": "Segmented-paging walk: <s,p,d> → page table → frame → f·P + d.",
+    "common_wrong": [
+      {
+        "answer": 2500,
+        "why": "2500 forgets to multiply the frame by the page size (22*1024)."
+      }
+    ],
+    "blocks": [
+      "segpaging",
+      "ex-segpaging-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-02-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a segmented-paging system with the segment table in hardware registers, one memory access takes 100 ns and a TLB access takes 10 ns. With a TLB hit ratio of 0.9, the effective memory access time (in ns) is ______ .",
+    "answer": [
+      120,
+      120
+    ],
+    "solution": [
+      "Hit: TLB 10 + one memory access 100 = 110 ns, with probability 0.9 → 0.9 * 110 = 99 ns.",
+      "Miss: TLB 10 + page table 100 + data 100 = 210 ns, with probability 0.1 → 0.1 * 210 = 21 ns.",
+      "EMAT = 99 + 21 = 120 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1−h)(t_tlb + 2 t_m).",
+    "common_wrong": [
+      {
+        "answer": 130,
+        "why": "130 ns corresponds to a hit ratio of 0.8, not 0.9."
+      }
+    ],
+    "blocks": [
+      "segpage-emat",
+      "ex-emat-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A page table is indexed by the virtual page number. Which field must every valid page-table entry store for address translation to work?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The virtual page number"
+      },
+      {
+        "l": "B",
+        "t": "The physical frame number"
+      },
+      {
+        "l": "C",
+        "t": "The size of the page"
+      },
+      {
+        "l": "D",
+        "t": "The PID of the owning process"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The page number is the index into the table, so it does not need to be stored in the entry.",
+      "Translation computes physical address = frame number x page size + offset, so the entry must carry the frame number.",
+      "Valid, protection, dirty and reference bits are control bits stored alongside, but the frame number is the essential content."
+    ],
+    "concept": "PTE essential content: the frame number; the page number is the index.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The virtual page number is the index used to find the entry, not a field stored in it."
+      }
+    ],
+    "blocks": [
+      "page-table",
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses 16-bit virtual addresses and a page size of 256 bytes, with one page-table entry per virtual page. The number of entries in one process's page table is ________.",
+    "answer": 256,
+    "solution": [
+      "Page size 256 = 2^8, so the offset is 8 bits and the page number is 16 - 8 = 8 bits.",
+      "Number of entries = 2^8 = 256."
+    ],
+    "concept": "Entries in a page table = 2^(VA bits - log2(page size)).",
+    "common_wrong": [
+      {
+        "answer": 65536,
+        "why": "That is 2^16, the number of bytes, not the number of pages; the offset bits do not index the table."
+      }
+    ],
+    "blocks": [
+      "split-address",
+      "pt-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 24-bit virtual addresses, 4 KB pages and 2-byte page-table entries, one entry per virtual page. The size of one process's page table in bytes is ________.",
+    "answer": 8192,
+    "solution": [
+      "Page size 4 KB = 2^12, so entries = 2^(24-12) = 2^12 = 4096.",
+      "Table size = 4096 x 2 B = 8192 B = 8 KB."
+    ],
+    "concept": "Page-table size = number of pages x PTE size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "4096 is the number of entries; each entry is 2 bytes, so the table is 8192 bytes."
+      },
+      {
+        "answer": 32768,
+        "why": "That multiplies by 8 (bytes in a 64-bit word) instead of the given 2-byte entries."
+      }
+    ],
+    "blocks": [
+      "pt-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A paging system uses a page size of 1 KB. Pages 0, 1, 2 and 3 are stored in frames 2, 0, 3 and 1 respectively. The physical address corresponding to virtual address 3200 (decimal) is ________.",
+    "answer": 1152,
+    "solution": [
+      "Page size 1 KB = 1024. Virtual address 3200: page = floor(3200/1024) = 3, offset = 3200 - 3072 = 128.",
+      "Page 3 is in frame 1, so physical address = 1 x 1024 + 128 = 1152."
+    ],
+    "concept": "Translation: split the VA, look up the frame, keep the offset.",
+    "common_wrong": [
+      {
+        "answer": 3200,
+        "why": "The offset is copied unchanged but the page number must be replaced by the frame number."
+      },
+      {
+        "answer": 2176,
+        "why": "2176 = 2 x 1024 + 128 uses frame 2, which holds page 0, not page 3."
+      }
+    ],
+    "blocks": [
+      "translate-walk",
+      "split-address"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The hardware sets the dirty bit of a page-table entry when the page is written. What is the bit used for?",
+    "options": [
+      {
+        "l": "A",
+        "t": "To decide whether the page must be written back to disk when its frame is reused"
+      },
+      {
+        "l": "B",
+        "t": "To record the least-recently-used page for LRU replacement"
+      },
+      {
+        "l": "C",
+        "t": "To forbid all reads of the page"
+      },
+      {
+        "l": "D",
+        "t": "To mark the page as the first page of the process"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A clean page (dirty = 0) is identical to its copy on disk, so on eviction it can be discarded without a write.",
+      "A dirty page (dirty = 1) must be written back before its frame is reused, which is why the bit avoids unnecessary disk writes.",
+      "LRU uses the reference bit or counters, not the dirty bit."
+    ],
+    "concept": "Dirty bit: skip write-back of unmodified pages.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "LRU information comes from the reference (use) bit or age counters; the dirty bit tracks writes only."
+      }
+    ],
+    "blocks": [
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following statements about paging are correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Paging eliminates external fragmentation"
+      },
+      {
+        "l": "B",
+        "t": "On average a process wastes half a page of memory due to internal fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "Each process has its own page table"
+      },
+      {
+        "l": "D",
+        "t": "The frames holding a process's pages must be contiguous in physical memory"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Any free frame can hold any page, so free memory never breaks into unusable slivers: no external fragmentation (A true).",
+      "Only the last page of a process can be partly empty; over uniformly random process sizes the expected waste is page_size/2 (B true).",
+      "Virtual addresses are per-process, so each process needs its own page table, located via its own PTBR value (C true).",
+      "Frames may be scattered anywhere in physical memory; the page table is exactly what makes that work (D false)."
+    ],
+    "concept": "Paging facts: no external fragmentation, ~half-page internal waste, per-process page tables, non-contiguous frames.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is false: contiguity is precisely what paging removes."
+      }
+    ],
+    "blocks": [
+      "internal-frag",
+      "pages-frames",
+      "ptbr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system has 32-bit physical addresses, 32-bit page-table entries and 8 KB pages, memory byte addressable. The number of bits in one page-table entry available for protection and other information (i.e. not used by the frame number) is ________.",
+    "answer": 13,
+    "solution": [
+      "Page size 8 KB = 2^13, so the offset is 13 bits and the frame number needs 32 - 13 = 19 bits.",
+      "Spare bits = 32 - 19 = 13."
+    ],
+    "concept": "PTE spare bits = PTE size - frame-number bits.",
+    "common_wrong": [
+      {
+        "answer": 19,
+        "why": "19 is the frame-number width, not the spare bits."
+      },
+      {
+        "answer": 32,
+        "why": "The whole entry is 32 bits; 19 of them carry the frame number."
+      }
+    ],
+    "blocks": [
+      "pte-contents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process occupies 5000 bytes of memory in a paging system with a page size of 1 KB. The number of bytes wasted by internal fragmentation inside its allocated frames is ________.",
+    "answer": 120,
+    "solution": [
+      "Pages needed = ceil(5000 / 1024) = 5 pages = 5120 bytes of frames.",
+      "Waste = 5120 - 5000 = 120 bytes (the unused tail of the last page)."
+    ],
+    "concept": "Internal fragmentation = allocated frames - process size.",
+    "common_wrong": [
+      {
+        "answer": 512,
+        "why": "512 is the average waste over random sizes (half a page); this process wastes 5120 - 5000 = 120."
+      },
+      {
+        "answer": 24,
+        "why": "24 = 1024 - 1000 confuses 5000 bytes with 5 x 1000."
+      }
+    ],
+    "blocks": [
+      "internal-frag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q09",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system uses 32-bit virtual addresses, 2 KB pages and one-level page tables with 4-byte entries. What is the main problem with this design?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Too much internal fragmentation per process"
+      },
+      {
+        "l": "B",
+        "t": "Too much external fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "The page table itself takes 8 MB of memory per process"
+      },
+      {
+        "l": "D",
+        "t": "Translation needs too many arithmetic operations"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Entries = 2^(32-11) = 2^21; table size = 2^21 x 4 B = 8 MB per process, mostly for pages the process never uses — a memory overhead, not fragmentation.",
+      "Internal fragmentation depends on the process size, not on the table depth (A false); paging has no external fragmentation (B false); translation is one table lookup plus an add (D false)."
+    ],
+    "concept": "One-level tables cost one entry per virtual page: memory overhead, the reason for multi-level tables.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Internal fragmentation is at most one page per process and averages half a page; the table overhead is 8 MB."
+      }
+    ],
+    "blocks": [
+      "pt-size",
+      "internal-frag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a system with paging, which of the following are done by the MMU hardware on each memory access?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Translating the virtual address to a physical address using the page table"
+      },
+      {
+        "l": "B",
+        "t": "Creating and filling the page table of a newly created process"
+      },
+      {
+        "l": "C",
+        "t": "Raising a trap when the page-table entry is invalid"
+      },
+      {
+        "l": "D",
+        "t": "Raising a trap when the access violates the entry's permission bits"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The MMU walks the page table (PTBR + page number x entry size), checks the valid bit and the permission bits, and forms the physical address (A).",
+      "An invalid entry or a forbidden access raises a trap to the OS (C and D).",
+      "Allocating and filling page tables is operating-system software work, done at process creation and on faults, not per-access hardware work (B false)."
+    ],
+    "concept": "MMU = translate + trap on invalid/protection; the OS owns the tables.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is OS work: the kernel builds the page table at exec/fork time and on page faults."
+      }
+    ],
+    "blocks": [
+      "mmu",
+      "page-fault-trap",
+      "protection-trap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a paging system the page table is kept in main memory and there is no TLB. Each main-memory access takes 100 ns. The effective time for one memory access by a process (in ns) is ________.",
+    "answer": 200,
+    "solution": [
+      "Every access first reads the PTE from the page table in memory (100 ns), then reads or writes the data (100 ns).",
+      "Effective access time = 2 x 100 = 200 ns."
+    ],
+    "concept": "EMAT with the page table in memory = 2 memory accesses (the TLB removes one).",
+    "common_wrong": [
+      {
+        "answer": 100,
+        "why": "100 ns is one access; the page-table read is an extra access unless a TLB hit avoids it."
+      }
+    ],
+    "blocks": [
+      "emat",
+      "page-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two processes run the same editor program and share its code pages in physical memory. For this sharing to be safe, the shared pages must be marked in both page tables as",
+    "options": [
+      {
+        "l": "A",
+        "t": "read-only (or execute-only)"
+      },
+      {
+        "l": "B",
+        "t": "read-write, so both can patch the code"
+      },
+      {
+        "l": "C",
+        "t": "invalid, so neither can run it"
+      },
+      {
+        "l": "D",
+        "t": "dirty, so they are written back on every exit"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "One physical copy is mapped into both address spaces; if either process could write it, the other would see the modification.",
+      "Marking the shared code read-only/execute-only keeps the single copy consistent; writable pages are shared via copy-on-write instead."
+    ],
+    "concept": "Shared (reentrant) code: one frame, many page tables, read-only protection.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Read-write sharing of one frame would let one process corrupt the code the other is running."
+      }
+    ],
+    "blocks": [
+      "shared-pages"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-03-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During a context switch from process P1 to process P2, which register must the kernel update so that the MMU translates addresses with P2's page table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The program counter"
+      },
+      {
+        "l": "B",
+        "t": "The page-table base register (PTBR)"
+      },
+      {
+        "l": "C",
+        "t": "The stack pointer"
+      },
+      {
+        "l": "D",
+        "t": "The condition-code register"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The MMU forms the PTE address as PTBR + page number x entry size, so the PTBR must hold the base of the running process's page table.",
+      "The context switch loads P2's saved PTBR (with P2's PC and SP), so from then on the same virtual addresses resolve through P2's table."
+    ],
+    "concept": "PTBR selects the current page table; a context switch reloads it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The PC says where P2 executes, but address translation reads the PTBR."
+      }
+    ],
+    "blocks": [
+      "ptbr",
+      "mmu"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A TLB performs its lookup by comparing the incoming virtual page number against which of the following?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only the most recently used entry"
+      },
+      {
+        "l": "B",
+        "t": "The entry selected by a hash of the page number"
+      },
+      {
+        "l": "C",
+        "t": "All valid entries in parallel, in one cycle (associative search)"
+      },
+      {
+        "l": "D",
+        "t": "The page-table entry in main memory, one entry at a time"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The TLB is associative (content-addressable) memory: dedicated hardware compares the incoming VPN against every valid entry simultaneously and returns the matching frame in a single cycle.",
+      "That is why the lookup time does not grow with the number of TLB entries."
+    ],
+    "concept": "Associative search: the TLB compares the VPN against all valid entries in parallel.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A hash selects one set in a set-associative TLB, but all ways of that set are still compared in parallel; a plain hash lookup is not what the TLB does."
+      },
+      {
+        "answer": "D",
+        "why": "Reading the page table in memory is the MISS path, not the TLB lookup."
+      }
+    ],
+    "blocks": [
+      "associative-search",
+      "tlb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In a paging system with a TLB, searching the TLB takes 20 ns and a main memory access takes 100 ns. The page table is in memory and the TLB hit ratio is 0.8. The effective memory access time (in ns, no page faults) is ________.",
+    "answer": 140,
+    "solution": [
+      "Hit path (probability 0.8): TLB 20 ns + one memory access 100 ns = 120 ns; contribution 0.8 x 120 = 96 ns.",
+      "Miss path (probability 0.2): TLB 20 ns + page-table access 100 ns + data access 100 ns = 220 ns; contribution 0.2 x 220 = 44 ns.",
+      "EMAT = 96 + 44 = 140 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + 2 t_m).",
+    "common_wrong": [
+      {
+        "answer": 120,
+        "why": "That is the hit path only; the miss path must be weighted in."
+      },
+      {
+        "answer": 220,
+        "why": "That is the miss path only."
+      },
+      {
+        "answer": 60,
+        "why": "20 + 100 - 60 mixes the paths without the hit-ratio weights."
+      }
+    ],
+    "blocks": [
+      "emat-tlb",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A demand-paging system has an average memory access time of 50 ns when the page is present, and servicing a page fault takes 5 ms. One page fault occurs for every 10^5 memory accesses. The effective memory access time in ns is ________ (round to the nearest integer).",
+    "answer": 100,
+    "solution": [
+      "p = 1/10^5 = 10^-5; fault service 5 ms = 5 x 10^6 ns.",
+      "EMAT = (1-p) x 50 + p x 5x10^6 = 49.9995 + 50 = 99.9995 ns, which rounds to 100 ns.",
+      "The fault term (p x t_f = 50 ns) is as large as the normal access: rare but huge."
+    ],
+    "concept": "EMAT with page faults: (1-p) t_m + p t_f.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "Ignores the fault path entirely; a 10^-5 rate still adds 50 ns here."
+      },
+      {
+        "answer": 5000050,
+        "why": "Adds the full fault time instead of weighting it by p."
+      }
+    ],
+    "blocks": [
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A CPU generates 32-bit virtual addresses and the page size is 4 KB. Its TLB holds 64 entries and is 2-way set associative. The minimum number of tag bits per TLB entry is",
+    "options": [
+      {
+        "l": "A",
+        "t": "11 bits"
+      },
+      {
+        "l": "B",
+        "t": "15 bits"
+      },
+      {
+        "l": "C",
+        "t": "18 bits"
+      },
+      {
+        "l": "D",
+        "t": "20 bits"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "4 KB = 2^12, so the offset is 12 bits and the VPN is 32 - 12 = 20 bits.",
+      "64 entries in 2 ways = 32 sets = 2^5, so the index is 5 bits.",
+      "Tag = VPN bits - index bits = 20 - 5 = 15 bits."
+    ],
+    "concept": "tag bits = (VA bits - offset bits) - log2(entries/ways).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "20 bits is the full VPN, which would be the tag only for a fully associative TLB (index 0)."
+      },
+      {
+        "answer": "C",
+        "why": "18 comes from subtracting 2 (the ways) instead of 5 (the index bits) from 20."
+      }
+    ],
+    "blocks": [
+      "tlb-organization",
+      "tlb-tag-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A processor's TLB entries do not store any address-space identifier. On every context switch the operating system must",
+    "options": [
+      {
+        "l": "A",
+        "t": "Save the TLB contents into the old process's PCB"
+      },
+      {
+        "l": "B",
+        "t": "Flush the TLB (invalidate all entries)"
+      },
+      {
+        "l": "C",
+        "t": "Copy the TLB into the new process's page table"
+      },
+      {
+        "l": "D",
+        "t": "Nothing — the TLB is shared safely between processes"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Without ASIDs, two processes can map the same VPN to different frames; a stale entry would translate the new process's addresses wrongly.",
+      "The TLB is a cache, so the safe move on a context switch is to flush it (all valid bits to 0); the new process refills it on demand. It is never saved into the PCB."
+    ],
+    "concept": "Context switch: the TLB is flushed unless entries carry ASIDs; it is never saved.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The TLB is not part of the saved CPU state; saving it into the PCB is neither required nor standard."
+      },
+      {
+        "answer": "D",
+        "why": "Without ASIDs the entries are ambiguous across processes, so sharing them is unsafe."
+      }
+    ],
+    "blocks": [
+      "asid",
+      "tlb-context-switch"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TLB has 256 entries and the page size is 16 KB. The TLB reach, i.e. the total memory whose translations fit in the TLB at once, in MB, is ________.",
+    "answer": 4,
+    "solution": [
+      "Reach = entries x page size = 256 x 16 KB = 4096 KB = 4 MB.",
+      "Equivalently 2^8 x 2^14 = 2^22 bytes = 4 MB."
+    ],
+    "concept": "TLB reach = number of entries x page size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "That is the reach in KB, not MB."
+      },
+      {
+        "answer": 256,
+        "why": "That counts entries, not bytes covered."
+      }
+    ],
+    "blocks": [
+      "tlb-reach"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about a TLB are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The TLB search compares the incoming VPN against all valid entries in parallel in one cycle."
+      },
+      {
+        "l": "B",
+        "t": "With a one-level page table in memory, EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + 2 t_m), where h is the TLB hit ratio."
+      },
+      {
+        "l": "C",
+        "t": "On a context switch the TLB contents must be saved in the outgoing process's PCB."
+      },
+      {
+        "l": "D",
+        "t": "A TLB hit implies the referenced page is present in main memory."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: true — the TLB is associative memory; the search is parallel, O(1) in the entry count.",
+      "B: true — hit path t_tlb + t_m, miss path t_tlb + 2 t_m (page table + word), weighted by h and 1-h.",
+      "C: false — the TLB is a cache; it is flushed (or made irrelevant by ASIDs) on a context switch, never saved in the PCB.",
+      "D: true — the TLB only holds translations that were valid when loaded; a hit means the page is in memory (a fault is only discovered on the miss path)."
+    ],
+    "concept": "Associative search, the EMAT two-path formula, TLB flush vs save, hit implies present.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C is false: the TLB need not be saved on a context switch."
+      }
+    ],
+    "blocks": [
+      "associative-search",
+      "emat-tlb",
+      "tlb-context-switch",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system uses two-level paging with both page-table levels in main memory, plus a TLB. TLB lookup takes 5 ns, a main memory access takes 50 ns, the TLB hit ratio is 0.9, and no page faults occur. The effective memory access time in ns is ________.",
+    "answer": 65,
+    "solution": [
+      "Hit path (0.9): 5 + 50 = 55 ns; contribution 49.5 ns.",
+      "Miss path (0.1): 5 + 2 x 50 (two table levels) + 50 (word) = 155 ns; contribution 15.5 ns.",
+      "EMAT = 49.5 + 15.5 = 65 ns. Each extra page-table level adds one memory access to the miss path."
+    ],
+    "concept": "EMAT with multilevel tables: miss path is t_tlb + (k+1) t_m.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "That charges only one table access on a miss, i.e. a one-level table."
+      },
+      {
+        "answer": 55,
+        "why": "That is the hit path only."
+      }
+    ],
+    "blocks": [
+      "emat-multilevel",
+      "emat-tlb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a demand-paging system, a memory access costs M = 100 ns when the page is in memory and D = 10 ms when it faults. The measured average access time is X = 200 ns. The page fault rate p is closest to",
+    "options": [
+      {
+        "l": "A",
+        "t": "10^-5"
+      },
+      {
+        "l": "B",
+        "t": "10^-4"
+      },
+      {
+        "l": "C",
+        "t": "10^-3"
+      },
+      {
+        "l": "D",
+        "t": "10^-2"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "X = (1-p) M + p D, so p = (X - M) / (D - M) = (200 - 100) / (10^7 - 100) = 100 / 9999900 ≈ 1.0 x 10^-5."
+    ],
+    "concept": "Solving for the fault rate: p = (X - M)/(D - M).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "10^-4 would need X - M = 1000 ns, i.e. X = 1100 ns, not 200 ns."
+      }
+    ],
+    "blocks": [
+      "fault-rate",
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A demand-paging system with no TLB has a memory access time of 100 ns. Servicing a page fault takes 8 ms, and 25% of all page faults require the dirty victim page to be written back first, costing an extra 8 ms. The page fault rate is 1 in every 10^4 accesses. The effective memory access time in ns (round to the nearest integer) is ________.",
+    "answer": 1100,
+    "solution": [
+      "p = 10^-4. Average fault cost = 8 ms + 0.25 x 8 ms = 10 ms = 10^7 ns.",
+      "EMAT = (1-p) x 100 + p x 10^7 = 99.99 + 1000 = 1099.99 ns, which rounds to 1100 ns."
+    ],
+    "concept": "Dirty pages: fault cost = read + q x write-back, q = fraction of dirty faults.",
+    "common_wrong": [
+      {
+        "answer": 900,
+        "why": "That uses 8 ms x (1 + 0.25) incorrectly as 9 ms? No: 900 comes from p x 9 ms; the write-back is an EXTRA 8 ms on 25% of faults, so the average fault cost is 8 + 0.25 x 8 = 10 ms."
+      },
+      {
+        "answer": 100,
+        "why": "Ignores the fault path; p x 10 ms = 1000 ns is ten times the normal access."
+      }
+    ],
+    "blocks": [
+      "emat-dirty",
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system has a physically addressed cache and an MMU with a TLB. Whenever a page is evicted from main memory, its blocks are marked invalid in the cache. For one memory reference, which sequence of events can NEVER happen?",
+    "options": [
+      {
+        "l": "A",
+        "t": "TLB miss, page-table hit, cache hit"
+      },
+      {
+        "l": "B",
+        "t": "TLB hit, page-table miss, cache hit"
+      },
+      {
+        "l": "C",
+        "t": "TLB miss, page-table hit, cache miss"
+      },
+      {
+        "l": "D",
+        "t": "TLB hit, page-table hit, cache miss"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A page-table miss means the page is not in main memory; since evicted pages have their cache blocks invalidated, the word cannot be in the cache — so a cache hit after a page-table miss is impossible.",
+      "A TLB hit means the translation is cached, which implies the page is in memory; the cache may or may not hold the word, so A and D are possible. C is the plain cold miss."
+    ],
+    "concept": "Physically addressed cache sits after the TLB; page-table miss + cache hit is impossible.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "TLB miss + page-table hit just means the translation was not cached but the page is present; the word may well be cached."
+      }
+    ],
+    "blocks": [
+      "cache-vs-tlb",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A machine uses two-level paging with both page-table levels stored in main memory and has no TLB. One main memory access takes 80 ns. One virtual memory access by the CPU takes ________ ns.",
+    "answer": 240,
+    "solution": [
+      "Without a TLB every reference walks the page table: 2 accesses (level 1, level 2) plus 1 access for the word itself.",
+      "Cost = 3 x 80 = 240 ns."
+    ],
+    "concept": "No TLB: one logical access costs (levels + 1) physical accesses.",
+    "common_wrong": [
+      {
+        "answer": 160,
+        "why": "That is a one-level walk (2 accesses); two levels need 3 accesses."
+      }
+    ],
+    "blocks": [
+      "page-table-in-memory",
+      "emat"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A system has 32-bit virtual addresses, 4 KB pages and 4-byte page-table entries. Why is a single-level page table for virtual-to-physical translation not practical?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It causes a large amount of internal fragmentation"
+      },
+      {
+        "l": "B",
+        "t": "It causes a large amount of external fragmentation"
+      },
+      {
+        "l": "C",
+        "t": "It needs a large amount of memory just to store the page table (2^20 entries x 4 B = 4 MB per process)"
+      },
+      {
+        "l": "D",
+        "t": "It makes each address translation a slow multi-step computation"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The number of entries is set by the virtual space: 2^32 / 2^12 = 2^20 entries; at 4 B each the table is 4 MB, contiguous, per process.",
+      "That is a memory cost, not a time cost: one lookup is still a single indexed read, so D is wrong.",
+      "Internal/external fragmentation concern free memory between allocations; the page table is one allocated block, so A and B are wrong."
+    ],
+    "concept": "A single-level page table is sized by the virtual address space, not by physical memory or by use.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Internal fragmentation is unused space inside allocated blocks (here: inside pages); the table's 4 MB is fully used by entries."
+      },
+      {
+        "answer": "D",
+        "why": "Translation is one indexed read (base + page number x entry size); the problem is space, not speed."
+      }
+    ],
+    "blocks": [
+      "page-table-size",
+      "table-size-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system has byte-addressable memory, 32-bit logical addresses, 2 KB pages and 4-byte page-table entries. What is the size of one process's single-level page table, in megabytes? (Answer in integer.)",
+    "answer": 8,
+    "solution": [
+      "Offset = log2(2048) = 11 bits, so the page number has 32 - 11 = 21 bits.",
+      "Entries = 2^21; table size = 2^21 x 4 B = 2^23 B = 8 MB."
+    ],
+    "concept": "Page-table size = 2^(va_bits - offset_bits) x entry size.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That uses 4 KB pages (2^20 entries x 4 B); with 2 KB pages the offset is 11 bits, not 12."
+      }
+    ],
+    "blocks": [
+      "table-size-theorem",
+      "page-table-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A computer uses 32-bit virtual and physical addresses, 4 KB pages, two-level page tables with an equal number of bits for each level, and 4-byte entries. How many page-table entries can each page table (each page of a table) contain? (Answer in integer.)",
+    "answer": 1024,
+    "solution": [
+      "Each table occupies exactly one page = 4096 bytes.",
+      "Entries per table = 4096 / 4 = 1024 (which is why each level indexes 10 bits: 10 + 10 + 12 = 32)."
+    ],
+    "concept": "Entries per table = page size / entry size; every table is one page.",
+    "common_wrong": [
+      {
+        "answer": 1000,
+        "why": "4096/4 = 1024 exactly (2^10), not a decimal 1000."
+      },
+      {
+        "answer": 4096,
+        "why": "That counts bytes, not entries; each entry is 4 bytes."
+      }
+    ],
+    "blocks": [
+      "entries-per-table",
+      "trick-entries-per-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A virtual memory system has 36-bit physical addresses, 8 KB pages and 4-byte (32-bit) page-table entries. The main memory is byte addressable. How many bits of each entry are available for protection and other information (the entry holds only the frame number and flags)? (Answer in integer.)",
+    "answer": 9,
+    "solution": [
+      "Offset = log2(8192) = 13 bits, so the frame number needs 36 - 13 = 23 bits.",
+      "Bits available = 32 - 23 = 9."
+    ],
+    "concept": "Frame number width comes from the physical address space: pa_bits - offset bits; the rest of the entry is free for flags.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That would be 36 - 12 (4 KB pages); with 8 KB pages the offset is 13 bits, leaving 32 - 23 = 9."
+      },
+      {
+        "answer": 19,
+        "why": "That is the frame number width for 32-bit physical addresses; here the physical space is 36 bits."
+      }
+    ],
+    "blocks": [
+      "pte-bits",
+      "trap-pte-physical"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which one of the following is a reason a multilevel page table is preferred over a single-level page table for virtual-to-physical translation?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It reduces the number of memory accesses needed to read or write a memory location"
+      },
+      {
+        "l": "B",
+        "t": "It reduces the amount of memory needed to store the page tables of a process, because only the parts of the address space in use get tables"
+      },
+      {
+        "l": "C",
+        "t": "It is required for the translation lookaside buffer to work"
+      },
+      {
+        "l": "D",
+        "t": "It reduces the number of page faults during page replacement"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A multilevel table allocates the outer table (one page) plus one inner table per valid outer entry, so a process using a few scattered pages pays a few pages, not 2^(v-o) entries.",
+      "It actually increases the accesses per translation on a TLB miss (k+1 instead of 2), so A is wrong.",
+      "The TLB works with any page-table structure (C wrong); page faults depend on replacement, not on table structure (D wrong)."
+    ],
+    "concept": "Multilevel tables trade extra memory reads for page-table memory proportional to use.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "On a TLB miss a k-level walk costs k+1 accesses, more than the single level's 2; the TLB is what restores speed."
+      },
+      {
+        "answer": "D",
+        "why": "Page faults are governed by the replacement algorithm and the frames available, not by how the page table is structured."
+      }
+    ],
+    "blocks": [
+      "multilevel-paging",
+      "access-count-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 32-bit system uses 4 KB pages, 4-byte entries and a two-level page table with split 10 | 10 | 12. A process touches exactly the pages with virtual page numbers 0, 1, 1024, 2048 and 3072. How many kilobytes of memory do this process's page tables occupy in total? (Answer in integer.)",
+    "answer": 20,
+    "solution": [
+      "The outer index of a VPN is VPN >> 10: 0>>10=0, 1>>10=0, 1024>>10=1, 2048>>10=2, 3072>>10=3, so the distinct outer indices are {0, 1, 2, 3} — four of them.",
+      "Tables used = 1 outer + 4 inner = 5 tables; each is one page = 4 KB.",
+      "Total = 5 x 4 KB = 20 KB."
+    ],
+    "concept": "Tables used = 1 outer + one inner table per distinct outer index among the used pages.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "That counts 5 inner tables (one per page); pages 0 and 1 share outer index 0, so they share one inner table."
+      },
+      {
+        "answer": 4096,
+        "why": "That is the single-level table size in KB (4 MB); the two-level structure only allocates the touched branches."
+      }
+    ],
+    "blocks": [
+      "tables-used-theorem",
+      "trap-all-inner-tables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system uses 42-bit virtual addresses, 4 KB pages and 8-byte page-table entries at every level of a tree-structured (multilevel) page table. What is the minimum number of levels L? (Answer in integer.)",
+    "answer": 4,
+    "solution": [
+      "Page-number bits = 42 - 12 = 30.",
+      "Entries per table = 4096 / 8 = 512 = 2^9, so each level consumes 9 bits.",
+      "L = ceil(30 / 9) = ceil(3.33) = 4."
+    ],
+    "concept": "Minimum levels = ceil((va_bits - offset_bits) / log2(page_size / entry_size)).",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "3 levels cover only 27 page-number bits; 30 bits need a 4th level (round up, not down)."
+      }
+    ],
+    "blocks": [
+      "levels-needed",
+      "trick-levels-needed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A three-level page table translates a 39-bit virtual address with split 9 | 9 | 9 | 12. The page size is 4 KB and every page-table entry is 8 bytes. A process uses 512 MB of virtual memory (assume the used pages are contiguous, which gives the minimum). What is the minimum total memory used by the process's page tables across all levels, in KB? (Answer in integer.)",
+    "answer": 1032,
+    "solution": [
+      "Used pages = 512 MB / 4 KB = 2^29 / 2^12 = 2^17 pages.",
+      "Level-3 tables = 2^17 / 2^9 = 2^8 = 256; level-2 tables = ceil(256 / 512) = 1; level-1 table = 1.",
+      "Total = (256 + 1 + 1) x 4 KB = 258 x 4 KB = 1032 KB."
+    ],
+    "concept": "Per-level table counts divide the used pages by the entries per table, rounding up; the outer level is always one table.",
+    "common_wrong": [
+      {
+        "answer": 1028,
+        "why": "That is the 2 GB process's answer (1 + 2 + 1024 tables); with 512 MB the level-3 count is 256, not 1024."
+      },
+      {
+        "answer": 1024,
+        "why": "That counts only the level-3 tables and forgets the level-2 and level-1 tables."
+      }
+    ],
+    "blocks": [
+      "tables-used-theorem",
+      "ex-3level-gate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q09",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following statements about hashed page tables are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The size of the table is proportional to the number of pages actually mapped, not to the size of the virtual address space"
+      },
+      {
+        "l": "B",
+        "t": "Two distinct virtual page numbers that hash to the same bucket always take the same number of table reads to translate"
+      },
+      {
+        "l": "C",
+        "t": "Each entry stores the virtual page number and the process id along with the frame number"
+      },
+      {
+        "l": "D",
+        "t": "The hash function is computed on the physical frame number"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The bucket count is chosen around the number of mapped pages (often near the number of frames), so the table tracks use, not the address space: A is true.",
+      "Entries store (vpn, pid, frame) because several entries share a bucket and the vpn/pid must be compared: C is true.",
+      "Colliding entries form a chain walked in order, so the read count depends on the match's position in the chain: B is false.",
+      "The hash is computed on the virtual page number (that is the key being looked up), never on a frame number: D is false."
+    ],
+    "concept": "Hashed page tables: size tracks mapped pages; entries carry (vpn, pid, frame); cost varies with chain position.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "B is false: two VPNs in the same bucket are at different chain positions, so one may need more reads than the other."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "D is false: the hash input is the virtual page number, the lookup key; frame numbers are the output."
+      }
+    ],
+    "blocks": [
+      "hashed-page-table",
+      "ex-hashed-medium"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A machine has 16 GB of physical memory and 4 KB frames, and uses one system-wide inverted page table. How many entries does the inverted page table have? (Answer in integer.)",
+    "answer": 4194304,
+    "solution": [
+      "Number of frames = 16 GB / 4 KB = 2^34 / 2^12 = 2^22.",
+      "An inverted page table has exactly one entry per physical frame, shared by all processes: 2^22 = 4194304 entries."
+    ],
+    "concept": "An inverted page table has one entry per physical frame, independent of the virtual address space and the process count.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "That divides 16 MB by 4 KB; the memory is 16 GB = 2^34 bytes, giving 2^22 frames."
+      }
+    ],
+    "blocks": [
+      "inverted-page-table",
+      "ex-inverted-easy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A system uses two-level page tables. The TLB has a hit ratio of 0.9, a TLB access takes 10 ns and a memory access takes 100 ns. What is the effective memory access time, in nanoseconds? (Answer in integer.)",
+    "answer": 130,
+    "solution": [
+      "On a TLB hit: TLB access + one memory access for the data = 10 + 100 = 110 ns.",
+      "On a miss: TLB access + two page-table reads + the data read = 10 + 3 x 100 = 310 ns.",
+      "EMAT = 0.9 x 110 + 0.1 x 310 = 99 + 31 = 130 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + (k+1) t_m); a k-level walk costs k+1 memory accesses on a miss.",
+    "common_wrong": [
+      {
+        "answer": 120,
+        "why": "That uses 2 memory accesses on a miss (single-level); with two levels the miss costs 3 accesses, giving 130 ns."
+      }
+    ],
+    "blocks": [
+      "emat-derivation",
+      "access-count-theorem"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-05-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A processor has 40-bit physical addresses and 32-bit virtual addresses, with 4 KB frames and 4-byte page-table entries. It uses a three-level page table where the virtual address splits as 10 | 9 | 9 | 12 (level-1 index, level-2 index, level-3 index, offset). The number of bits required in a level-1, level-2 and level-3 entry for addressing the next-level page table (or the page frame) are respectively:",
+    "options": [
+      {
+        "l": "A",
+        "t": "28, 28, 28"
+      },
+      {
+        "l": "B",
+        "t": "29, 29, 28"
+      },
+      {
+        "l": "C",
+        "t": "28, 29, 29"
+      },
+      {
+        "l": "D",
+        "t": "29, 28, 28"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A level-2 or level-3 table has 2^9 = 512 entries x 4 B = 2 KB, so its base is 2 KB-aligned and needs 40 - 11 = 29 bits in the parent entry.",
+      "A level-1 entry points at a 2 KB level-2 table (29 bits); a level-2 entry points at a 2 KB level-3 table (29 bits); a level-3 entry points at a 4 KB frame and needs the 40 - 12 = 28-bit frame number.",
+      "So the answer is 29, 29, 28."
+    ],
+    "concept": "A next-level table of s bytes needs pa_bits - log2(s) address bits; a frame needs pa_bits - offset bits.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That assumes every table is page-aligned (4 KB); the 2 KB level-2/3 tables are only 2 KB-aligned, so their base needs one more bit (29)."
+      }
+    ],
+    "blocks": [
+      "alignment-bits",
+      "ex-3level-medium"
+    ],
+    "source": "nexora"
+  }
+]

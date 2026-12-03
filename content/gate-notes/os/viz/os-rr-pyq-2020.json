@@ -1,0 +1,397 @@
+{
+ "version": 1,
+ "title": "GATE 2020: SJF against round robin (q = 4)",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "P1, P2, P3, P4 all arrive at 0 with bursts 8, 7, 2, 4. Top: SJF (shortest first). Bottom: round robin with quantum 4, queued P1, P2, P3, P4. The chart compares the average turnaround times.",
+ "elements": [
+  {
+   "id": "gs",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 21,
+   "bars": [],
+   "label": "SJF (P3, P4, P2, P1)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gr",
+   "type": "gantt",
+   "x": 20,
+   "y": 106,
+   "w": 600,
+   "h": 30,
+   "t0": 0,
+   "t1": 21,
+   "bars": [],
+   "cursor": 0,
+   "label": "RR q = 4",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 190,
+   "w": 460,
+   "h": 170,
+   "bars": [
+    {
+     "label": "SJF",
+     "value": 0
+    },
+    {
+     "label": "RR",
+     "value": 0
+    }
+   ],
+   "max": 14,
+   "unit": " ms",
+   "label": "average turnaround",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 490,
+   "y": 210,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 380,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SJF runs P3 from 0 to 2: shortest burst first, so short jobs finish early.",
+   "patches": [
+    {
+     "id": "gs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF runs P4 from 2 to 6: shortest burst first, so short jobs finish early.",
+   "patches": [
+    {
+     "id": "gs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P3"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "P4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF runs P2 from 6 to 13: shortest burst first, so short jobs finish early.",
+   "patches": [
+    {
+     "id": "gs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P3"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "P4"
+       },
+       {
+        "from": 6,
+        "to": 13,
+        "label": "P2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF runs P1 from 13 to 21: shortest burst first, so short jobs finish early.",
+   "patches": [
+    {
+     "id": "gs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P3"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "P4"
+       },
+       {
+        "from": 6,
+        "to": 13,
+        "label": "P2"
+       },
+       {
+        "from": 13,
+        "to": 21,
+        "label": "P1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P1 runs 0–4 with 4 left; back to the tail.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P2 runs 4–8 with 3 left; back to the tail.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "P2"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P3 runs 8–10 and finishes.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P3"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P4 runs 10–14 and finishes.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P3"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "P4"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P1 runs 14–18 and finishes.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P3"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "P4"
+       },
+       {
+        "from": 14,
+        "to": 18,
+        "label": "P1"
+       }
+      ],
+      "cursor": 18
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q = 4: P2 runs 18–21 and finishes.",
+   "patches": [
+    {
+     "id": "gr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "P1"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "P2"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "P3"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "P4"
+       },
+       {
+        "from": 14,
+        "to": 18,
+        "label": "P1"
+       },
+       {
+        "from": 18,
+        "to": 21,
+        "label": "P2"
+       }
+      ],
+      "cursor": 21
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average turnaround: SJF 10.5 ms, RR 15.75 ms. The absolute difference is |10.5 − 15.75| = 5.25 = 5.25 ms — the answer.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SJF",
+        "value": 10.5,
+        "tone": "success"
+       },
+       {
+        "label": "RR",
+        "value": 15.75,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "|diff| = 5.25 ms"
+     }
+    }
+   ]
+  }
+ ]
+}

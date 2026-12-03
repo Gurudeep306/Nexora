@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "title": "The preemptive-priority decision procedure",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Every preemptive-priority schedule is produced by these nine lines: on an arrival, preempt only if the newcomer's priority is strictly higher; on a burst end, run the best process in the ready queue. The current line is highlighted as the running example unfolds.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 40,
+   "w": 340,
+   "lineH": 26,
+   "lines": [
+    "on arrival of X at time t:",
+    "  if X.prio < running.prio: # strictly higher",
+    "    preempt running      # keeps remainder",
+    "    run X",
+    "  else:",
+    "    ready.push(X)",
+    "on burst end:",
+    "  run best of ready # ties: earliest arrival"
+   ],
+   "current": 0,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "lineH": 24,
+    "size": 11
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 390,
+   "y": 60,
+   "cell": 52,
+   "items": [],
+   "cap": 4,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 276,
+    "cell": 48
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 292,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "cursor": 0,
+   "label": "running example",
+   "narrow": {
+    "x": 12,
+    "y": 366,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: P1 arrives into an empty system. There is no running process, so the 'on burst end' rule applies: run the best of the ready queue, which is P1 alone.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: P2 arrives while P1 runs. Line 2 compares priorities: P2 (2) < P1 (3), strictly higher — the condition is true.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "P2"
+       }
+      ],
+      "cursor": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: P1 is preempted and goes back to the ready queue with its remaining 4 units; P2 runs (line 3).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "P2"
+       }
+      ],
+      "cursor": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: P3 (4) arrives. P3 (4) < P2 (2) is false, so P3 just joins the ready queue (line 6). No preemption on equal-or-worse priority.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P4 (1) arrives. P4 (1) < P2 (2): true again, P2 is preempted with 1 unit left.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2·2",
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "P4"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P4 runs 3–5 and finishes. A finish is also a burst end, so line 8 picks the best of the ready queue: P2 (2), 1 unit left.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2·2",
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "P4"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5–6: P2 finishes at 6, exactly when P5 (2) arrives. The CPU is free, so the best ready process runs: P5 (2) beats P1 (3) and P3 (4), and runs 6–9.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "P5"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: P5 finishes. No more arrivals, so the tail is just 'run best of ready' repeatedly: P1 (3) 9–13, then P3 (4) 13–17.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 17: everything finished. The same nine lines produced the whole schedule: compare on arrival (strictly better only), pick the best ready on burst end.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "P1"
+       },
+       {
+        "from": 13,
+        "to": 17,
+        "label": "P3"
+       }
+      ],
+      "cursor": 17
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,479 @@
+{
+ "version": 1,
+ "title": "PYQ 1998: partition size for the overlay tree (root 2; A 4 -> D 6, E 8; B 6 -> F 2; C 8 -> G 4)",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "GATE 1998: an overlay tree has root 2 KB; children A 4 KB, B 6 KB, C 8 KB; A's children D 6 KB, E 8 KB; B's child F 2 KB; C's child G 4 KB. What partition size is required to load and run the program?",
+ "elements": [
+  {
+   "id": "erootA",
+   "type": "arrow",
+   "from": "root",
+   "to": "A",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "erootB",
+   "type": "arrow",
+   "from": "root",
+   "to": "B",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "erootC",
+   "type": "arrow",
+   "from": "root",
+   "to": "C",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eAD",
+   "type": "arrow",
+   "from": "A",
+   "to": "D",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eAE",
+   "type": "arrow",
+   "from": "A",
+   "to": "E",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eBF",
+   "type": "arrow",
+   "from": "B",
+   "to": "F",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "eCG",
+   "type": "arrow",
+   "from": "C",
+   "to": "G",
+   "tone": "muted",
+   "head": "end"
+  },
+  {
+   "id": "root",
+   "type": "node",
+   "cx": 320,
+   "cy": 46,
+   "r": 17,
+   "label": "root 2",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 40,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "A",
+   "type": "node",
+   "cx": 150,
+   "cy": 126,
+   "r": 17,
+   "label": "A 4",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 62,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "B",
+   "type": "node",
+   "cx": 320,
+   "cy": 126,
+   "r": 17,
+   "label": "B 6",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 170,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "C",
+   "type": "node",
+   "cx": 490,
+   "cy": 126,
+   "r": 17,
+   "label": "C 8",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 278,
+    "cy": 108,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "D",
+   "type": "node",
+   "cx": 80,
+   "cy": 206,
+   "r": 17,
+   "label": "D 6",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 45,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "E",
+   "type": "node",
+   "cx": 220,
+   "cy": 206,
+   "r": 17,
+   "label": "E 8",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 125,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "F",
+   "type": "node",
+   "cx": 320,
+   "cy": 206,
+   "r": 17,
+   "label": "F 2",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 215,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "G",
+   "type": "node",
+   "cx": 490,
+   "cy": 206,
+   "r": 17,
+   "label": "G 4",
+   "size": 11,
+   "mono": true,
+   "narrow": {
+    "cx": 295,
+    "cy": 176,
+    "r": 15,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 260,
+   "cellW": 140,
+   "cellH": 24,
+   "rows": [
+    [
+     "candidate",
+     "KB",
+     "verdict"
+    ],
+    [
+     "sum of all",
+     "40",
+     "wrong"
+    ],
+    [
+     "max module",
+     "8",
+     "wrong"
+    ],
+    [
+     "max path",
+     "14",
+     "RIGHT"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "cellW": 100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 248,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 218,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The call structure is a tree: the root is always resident, and each node calls only its own children, so at any moment exactly one root-to-leaf path is active. Siblings never run at the same time and can share one memory region (overlay each other).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "resident set = root + one root-to-leaf path"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Root-to-leaf path root -> A -> D: sizes 2 + 4 + 6 = 12 KB. Only this path is resident at once, so this path needs 12 KB.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "A",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "D",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root -> A -> D = 12 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Root-to-leaf path root -> A -> E: sizes 2 + 4 + 8 = 14 KB. Only this path is resident at once, so this path needs 14 KB.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "A",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "E",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root -> A -> E = 14 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Root-to-leaf path root -> B -> F: sizes 2 + 6 + 2 = 10 KB. Only this path is resident at once, so this path needs 10 KB.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "B",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "F",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root -> B -> F = 10 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Root-to-leaf path root -> C -> G: sizes 2 + 8 + 4 = 14 KB. Only this path is resident at once, so this path needs 14 KB.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "C",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "G",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root -> C -> G = 14 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four paths: A/D=12, A/E=14, B/F=10, C/G=14. The partition must cover the maximum: max = 14 KB.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "max path = 14 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The sum of ALL modules (40 KB) is a trap — no execution ever holds all of them; the largest single module (8 KB) is another trap — a path also needs the root and the parent.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total 40 KB and max module 8 KB are wrong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 14 KB (option B in the original). Rule: overlay partition = maximum over root-to-leaf paths of the summed module sizes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 14 KB (option B)"
+     }
+    }
+   ]
+  }
+ ]
+}

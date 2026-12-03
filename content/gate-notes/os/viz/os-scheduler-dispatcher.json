@@ -2,46 +2,47 @@
  "version": 1,
  "title": "Scheduler and dispatcher: a context switch from P1 to P2",
  "width": 640,
- "height": 340,
+ "height": 360,
  "narrow": {
   "width": 340,
-  "height": 370,
+  "height": 380,
   "below": 560
  },
- "intro": "P1 is running. P2 and P3 wait in the ready queue. A timer interrupt arrives: the kernel takes over and switches the CPU to another process. The code on the right of the kernel is the dispatcher; one line of it, the call to scheduler(), is the scheduler.",
+ "intro": "P1 is running; P2 and P3 wait in the ready queue. A timer interrupt arrives at t = 12 ms. The kernel stack (right) grows as the interrupt is handled; the code is the dispatcher, and one line of it calls the scheduler.",
  "elements": [
   {
    "id": "rq",
    "type": "queue",
    "x": 20,
-   "y": 60,
-   "cell": 50,
+   "y": 34,
+   "cell": 46,
    "items": [
     "P2",
     "P3"
    ],
-   "cap": 5,
+   "cap": 3,
    "label": "ready queue",
    "mono": true,
    "narrow": {
     "x": 14,
-    "cell": 46
+    "y": 28,
+    "cell": 40
    }
   },
   {
    "id": "cpu",
    "type": "box",
-   "x": 430,
-   "y": 44,
-   "w": 170,
-   "h": 58,
+   "x": 440,
+   "y": 30,
+   "w": 180,
+   "h": 52,
    "label": "CPU: P1 (user mode)",
    "tone": "accent",
    "fill": "accent",
-   "size": 14,
+   "size": 13,
    "narrow": {
     "x": 14,
-    "y": 128,
+    "y": 96,
     "w": 150
    }
   },
@@ -49,8 +50,8 @@
    "id": "code",
    "type": "code",
    "x": 20,
-   "y": 150,
-   "w": 600,
+   "y": 128,
+   "w": 400,
    "lineH": 26,
    "lines": [
     "save registers of P1 into PCB[P1]",
@@ -60,26 +61,78 @@
     "switch to user mode",
     "jump to P2's saved PC"
    ],
-   "size": 14,
+   "size": 13,
    "narrow": {
     "x": 10,
-    "y": 200,
+    "y": 176,
     "w": 320,
-    "lineH": 24,
-    "size": 11
+    "lineH": 22,
+    "size": 10
+   }
+  },
+  {
+   "id": "st",
+   "type": "stack",
+   "x": 470,
+   "y": 128,
+   "w": 100,
+   "cellH": 30,
+   "items": [],
+   "cap": 3,
+   "label": "kernel stack",
+   "narrow": {
+    "x": 150,
+    "y": 24,
+    "cellH": 20
+   }
+  },
+  {
+   "id": "tm",
+   "type": "text",
+   "x": 20,
+   "y": 316,
+   "text": "t = 12.0 ms",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 330,
+    "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "The timer interrupts P1. The CPU jumps into the kernel (kernel mode) and the dispatcher first saves P1's registers and program counter into P1's PCB, so P1 can later continue exactly where it stopped.",
+   "caption": "The hardware timer interrupts P1 at t = 12 ms. The CPU jumps into the kernel (kernel mode) and the interrupt handler is pushed on the kernel stack. No user process runs now.",
    "patches": [
     {
      "id": "cpu",
      "set": {
-      "label": "kernel: saving P1",
+      "label": "kernel: interrupt",
       "tone": "warning",
       "fill": "warning"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "items": [
+       "timer ISR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The dispatcher starts: it saves P1's registers and program counter into P1's PCB, so P1 can later continue exactly where it stopped. The dispatcher frame goes on the stack.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "items": [
+       "timer ISR",
+       "dispatcher"
+      ]
      }
     },
     {
@@ -91,7 +144,7 @@
    ]
   },
   {
-   "caption": "P1 is still runnable, so it goes back to the tail of the ready queue.",
+   "caption": "P1 is still runnable, so its state becomes READY and it joins the tail of the ready queue, behind P2 and P3.",
    "patches": [
     {
      "id": "rq",
@@ -115,13 +168,23 @@
    ]
   },
   {
-   "caption": "Now the scheduler decides who runs next. That choice is the policy (FCFS, SJF, round robin…). Here it picks P2, the front of the queue.",
+   "caption": "Now the scheduler decides who runs next — this one line is the whole policy (FCFS, SJF, round robin…). Here it picks P2, the front of the queue. The scheduler frame is pushed and popped inside this call.",
    "patches": [
     {
      "id": "rq",
      "set": {
       "highlight": [
        0
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "items": [
+       "timer ISR",
+       "dispatcher",
+       "scheduler"
       ]
      }
     },
@@ -134,8 +197,17 @@
    ]
   },
   {
-   "caption": "The dispatcher carries the decision out: it removes P2 from the queue and loads P2's saved registers from its PCB.",
+   "caption": "The choice is made. The dispatcher removes P2 from the queue and loads P2's saved registers from its PCB — the context switch itself.",
    "patches": [
+    {
+     "id": "st",
+     "set": {
+      "items": [
+       "timer ISR",
+       "dispatcher"
+      ]
+     }
+    },
     {
      "id": "rq",
      "set": {
@@ -161,7 +233,7 @@
    ]
   },
   {
-   "caption": "It switches the CPU back to user mode…",
+   "caption": "The CPU mode bit switches back to user mode…",
    "patches": [
     {
      "id": "code",
@@ -172,7 +244,7 @@
    ]
   },
   {
-   "caption": "…and jumps to the instruction where P2 last stopped. P2 now runs. The time from the interrupt to this moment is the dispatch latency: pure overhead, no process made progress.",
+   "caption": "…and the CPU jumps to the instruction where P2 last stopped. P2 now runs. The kernel stack is empty again.",
    "patches": [
     {
      "id": "cpu",
@@ -180,6 +252,12 @@
       "label": "CPU: P2 (user mode)",
       "tone": "accent",
       "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "items": []
      }
     },
     {
@@ -193,6 +271,28 @@
        4,
        5
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From the interrupt at t = 12.0 to P2 actually running at t = 12.4, no process made progress: those 0.4 ms are the dispatch latency, pure overhead that every switch pays.",
+   "patches": [
+    {
+     "id": "tm",
+     "set": {
+      "text": "t = 12.0 → 12.4 ms (dispatch latency 0.4 ms)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: the scheduler only chooses (policy); the dispatcher saves, loads, switches mode and jumps (mechanism). Separating the two is why the same dispatcher serves every policy.",
+   "patches": [
+    {
+     "id": "tm",
+     "set": {
+      "text": "policy = scheduler(); mechanism = dispatcher"
      }
     }
    ]

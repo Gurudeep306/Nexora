@@ -1,54 +1,76 @@
 {
  "version": 1,
- "title": "The convoy effect: one long job in front",
+ "title": "The convoy effect: one long job in front of short ones",
  "width": 640,
- "height": 420,
+ "height": 440,
  "narrow": {
   "width": 340,
-  "height": 420,
+  "height": 400,
   "below": 560
  },
- "intro": "Four jobs arrive together at time 0: one long job L (12 ms) and three short ones (2 ms each). FCFS serves them in the order they are listed. We try two orders.",
+ "intro": "Four jobs arrive together at time 0: one long job L (12 ms) and three short ones (2 ms each). Top chart: FCFS in the listed order. Bottom chart: the same jobs with the short ones first.",
  "elements": [
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 26,
+   "cell": 40,
+   "items": [
+    "L",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "cap": 4,
+   "label": "ready queue (listed order)",
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cell": 36
+   }
+  },
   {
    "id": "ga",
    "type": "gantt",
    "x": 20,
-   "y": 40,
+   "y": 88,
    "w": 600,
-   "h": 36,
+   "h": 34,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "label": "order L, S1, S2, S3",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 82,
+    "w": 320
    }
   },
   {
    "id": "gb",
    "type": "gantt",
    "x": 20,
-   "y": 134,
+   "y": 162,
    "w": 600,
-   "h": 36,
+   "h": 34,
    "t0": 0,
    "t1": 18,
    "bars": [],
    "label": "order S1, S2, S3, L",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 152,
+    "w": 320
    }
   },
   {
    "id": "ch",
    "type": "chart",
-   "x": 100,
-   "y": 220,
-   "w": 440,
-   "h": 180,
+   "x": 130,
+   "y": 240,
+   "w": 470,
+   "h": 170,
    "bars": [
     {
      "label": "L first",
@@ -63,14 +85,136 @@
    "unit": " ms",
    "label": "average waiting time",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 226,
+    "w": 320
    }
   }
  ],
  "steps": [
   {
-   "caption": "L first: the three short jobs queue behind it like cars behind a slow truck. They wait 12, 14 and 16 ms.",
+   "caption": "All four jobs are in the queue at t = 0 in the listed order L, S1, S2, S3. FCFS takes them exactly like this: nobody is overtaken.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "L",
+       "S1",
+       "S2",
+       "S3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: L runs 0–12. Its waiting time is 0 ms — the short jobs queue behind the long one like cars behind a slow truck.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "L",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "S1",
+       "S2",
+       "S3"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: S1 runs 12–14. Its waiting time is 12 ms — the short jobs queue behind the long one like cars behind a slow truck.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "L",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "S2",
+       "S3"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 14: S2 runs 14–16. Its waiting time is 14 ms — the short jobs queue behind the long one like cars behind a slow truck.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "L",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S1"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "S3"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: S3 runs 16–18. Its waiting time is 16 ms — the short jobs queue behind the long one like cars behind a slow truck.",
    "patches": [
     {
      "id": "ga",
@@ -100,11 +244,18 @@
        }
       ]
      }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
     }
    ]
   },
   {
-   "caption": "Average waiting time = (0 + 12 + 14 + 16) / 4 = 10.5 ms.",
+   "caption": "L first: average waiting = (0 + 12 + 14 + 16) / 4 = 10.5 ms. The three short jobs wait 12–16 ms for a 2 ms burst.",
    "patches": [
     {
      "id": "ch",
@@ -125,7 +276,92 @@
    ]
   },
   {
-   "caption": "Short jobs first: each waits only for the short jobs ahead of it, and L waits 6 ms, which is small next to its own 12 ms.",
+   "caption": "Now the same four jobs with the short ones first: queue S1, S2, S3, L. Same total work, same finishing time — only the order changed.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "S1",
+       "S2",
+       "S3",
+       "L"
+      ],
+      "highlight": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: S1 runs 0–2, waiting 0 ms. The short jobs barely wait; only L waits, and 6 ms is small next to its own 12 ms burst.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "S1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: S2 runs 2–4, waiting 2 ms. The short jobs barely wait; only L waits, and 6 ms is small next to its own 12 ms burst.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "S1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: S3 runs 4–6, waiting 4 ms. The short jobs barely wait; only L waits, and 6 ms is small next to its own 12 ms burst.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "S1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: L runs 6–18, waiting 6 ms. The short jobs barely wait; only L waits, and 6 ms is small next to its own 12 ms burst.",
    "patches": [
     {
      "id": "gb",
@@ -159,7 +395,7 @@
    ]
   },
   {
-   "caption": "Average waiting time = (0 + 2 + 4 + 6) / 4 = 3 ms. Same work, same finishing time 18 ms, but more than three times less waiting. This is why shortest-job-first is the next lesson.",
+   "caption": "Short first: average waiting = (0 + 2 + 4 + 6) / 4 = 3 ms — more than three times less, with the same makespan 18 ms. This is the convoy effect, and it is why shortest-job-first is the next lesson.",
    "patches": [
     {
      "id": "ch",

@@ -20,12 +20,15 @@ sources:
 updated: "2026-12-02"
 ---
 
-A computer usually has far more programs that want to run than processors to run them. Your phone has
-a few cores and a few hundred processes; a server has a few dozen cores and thousands of threads. Most
-of those processes are not computing most of the time: they are waiting for a key press, a disk block or
-a network packet. The operating system's job is to make sure that, whenever a processor is free, it is
-given to some process that can actually use it, and to make that choice **well**. The part of the kernel
-that makes this choice is the **CPU scheduler**, and this chapter is about how it decides.
+A computer usually has far more programs that want to run than processors to run them. Think of a
+single-ticket counter at a busy railway station: a hundred people want a ticket, one clerk can serve
+one person at a time, and the clerk's real skill is choosing whom to serve next so that the queue moves
+*well*. Your phone has a few cores and a few hundred processes; a server has a few dozen cores and
+thousands of threads. Most of those processes are not computing most of the time: they are waiting for a
+key press, a disk block or a network packet. The operating system's job is to make sure that, whenever a
+processor is free, it is given to some process that can actually use it, and to make that choice **well**.
+The part of the kernel that makes this choice is the **CPU scheduler**, and this chapter is about how it
+decides.
 
 This first lesson builds the vocabulary that every later lesson uses. We see *why* scheduling is needed
 (processes alternate between computing and waiting), *who* makes the decision (the scheduler) and *who*
@@ -47,7 +50,7 @@ solves disk-scheduling and page-replacement questions in later chapters.
 :::table{#radar title="GATE radar: scheduling basics" depth="quick"}
 | What | Detail |
 |:--|:--|
-| PYQs mapped to this lesson | 4 (1995, 2003, 2021, 2026) |
+| PYQs mapped to this lesson | 4 (1995, 2003, 2021, 2026) — each has its own animated walkthrough in the last section |
 | Marks | 1 one-mark MCQ (1995), 1 one-mark MSQ (2021), 1 two-mark MCQ (2003), 1 two-mark NAT (2026) |
 | Pattern 1 | True/false statements about criteria and preemption: 2021 |
 | Pattern 2 | Which policy suits a kind of system (time-sharing, batch): 1995 |
@@ -62,10 +65,11 @@ solves disk-scheduling and page-replacement questions in later chapters.
 Watch any ordinary program and you see a rhythm. It computes for a short while, then asks for something
 slow: it reads a file, sends a packet, waits for the user. While that request is in progress, the program
 cannot do anything useful, so it does not need the CPU. Then the data arrives and it computes again. If
-the computer ran only this one program, the processor would sit idle during every wait. The fix is to keep
-**several** programs in memory and, whenever the running one starts waiting, hand the CPU to another one
-that is ready. That is **multiprogramming**, and choosing which ready program gets the CPU next is **CPU
-scheduling**.
+the computer ran only this one program, the processor would sit idle during every wait — like the station
+clerk standing idle because the only customer in line has stepped out to make a phone call. The fix is
+to keep **several** programs in memory and, whenever the running one starts waiting, hand the CPU to
+another one that is ready. That is **multiprogramming**, and choosing which ready program gets the CPU
+next is **CPU scheduling**.
 :::
 
 The textbooks describe a process's life as an alternation of two kinds of interval.
@@ -76,6 +80,10 @@ to wait. An **I/O burst** is a stretch in which it waits for an input/output ope
 terminal, a child process) to finish. Every process starts with a CPU burst and ends with a CPU burst (the
 final one ends with a request to exit); in between, CPU and I/O bursts alternate.
 :::
+
+**Why it matters in GATE:** almost every numeric scheduling question starts from a burst pattern like the
+one below, and the first mark usually comes from reading it correctly. The common mistake is treating I/O
+time as waiting time — it is not (see the waiting-time definition below).
 
 The animation follows one process, A, whose bursts are CPU 3 ms, I/O 4 ms, CPU 2 ms, I/O 5 ms, CPU 1 ms.
 
@@ -107,6 +115,8 @@ the devices busy.
 ## Who decides: the scheduler and the dispatcher
 
 When the CPU becomes free, two different things have to happen, and the textbooks give them two names.
+Picture a relay race: one runner decides *who runs the next leg* (the team captain), and a second person
+physically hands over the baton and starts the stopwatch. You would not say the captain does the handover.
 
 :::definition{#scheduler term="CPU scheduler (short-term scheduler)" depth="standard"}
 The **CPU scheduler** is the part of the kernel that chooses, from the processes in the **ready queue**
@@ -131,7 +141,11 @@ to starting the next is the **dispatch latency**. During it, no process makes pr
 overhead.
 :::
 
-The animation walks through one switch from P1 to P2 after a timer interrupt.
+**Why it matters in GATE:** questions sometimes ask which component performs the context switch. The answer
+is the dispatcher, not the scheduler.
+
+The animation walks through one switch from P1 to P2 after a timer interrupt, with the kernel stack and
+the dispatcher's code.
 
 :::viz{#dispatcher-viz spec="os-scheduler-dispatcher" mode="animate" depth="standard"}
 :::
@@ -150,10 +164,10 @@ deciding (although in practice both are counted as overhead).
 
 ## When decisions happen: preemptive and non-preemptive scheduling
 
-A process moves through a small set of states: it is **new** while being created, **ready** while waiting
-for the CPU, **running** while on the CPU, **waiting** (also called **blocked**) while waiting for an
-event such as I/O, and **terminated** when it has finished. Only some transitions give the scheduler a
-reason to act.
+A process moves through a small set of states, like a train moving along a fixed timetable of stations: it
+is **new** while being created, **ready** while waiting for the CPU, **running** while on the CPU,
+**waiting** (also called **blocked**) while waiting for an event such as I/O, and **terminated** when it has
+finished. Only some transitions give the scheduler a reason to act.
 
 :::viz{#when-to-schedule-viz spec="os-when-to-schedule" mode="animate" depth="standard"}
 :::
@@ -195,7 +209,8 @@ why older kernels disabled preemption inside system calls.
 A GATE statement such as "implementing preemptive scheduling needs hardware support" is **true**: the
 support is the timer interrupt (and the interrupt mechanism that lets the kernel save the running
 process's state). Do not confuse it with "needs a multiprocessor" (false) or "needs knowledge of burst
-times" (false: round robin is preemptive and needs no burst times).
+times" (false: round robin is preemptive and needs no burst times). The common mistake is answering this
+from intuition instead of from the mechanism: the kernel cannot preempt what it never gets control of.
 :::
 
 :::note{#recap-preempt title="Recap" depth="quick"}
@@ -206,8 +221,12 @@ Preemption needs a timer interrupt and brings race conditions.
 
 ## Measuring a schedule: the criteria
 
-Before comparing algorithms we need to say what "better" means. The standard criteria are five numbers.
-Two describe the **system** and three describe each **process**.
+Before comparing algorithms we need to say what "better" means. Imagine a tiffin-delivery service: the
+owner cares about how many lunch boxes go out per hour (**throughput**) and how busy the kitchen is
+(**utilisation**); each customer cares about how long their box takes in total (**turnaround**), how long
+they waited without any food arriving (**waiting**) and how quickly the first chapati reached them
+(**response**). The standard criteria are five numbers. Two describe the **system** and three describe
+each **process**.
 
 :::definition{#cpu-utilisation term="CPU utilisation" depth="standard"}
 **CPU utilisation** is the fraction of time the CPU does useful work:
@@ -232,7 +251,8 @@ The **turnaround time** is the whole time from arrival to completion:
 $$\text{TAT} = C - A.$$
 
 It includes running, waiting in the ready queue, doing I/O and any switching overhead. We want it
-**low**.
+**low**. **Why it matters in GATE:** the 2021 MSQ (walkthrough at the end of this lesson) asks exactly
+whether turnaround includes waiting time — it does.
 :::
 
 :::definition{#waiting-time term="Waiting time" depth="standard"}
@@ -249,7 +269,8 @@ $$\text{RT} = F - A.$$
 
 It matters for interactive programs, where the user notices how quickly the program starts reacting, not
 how long it takes to finish. We want it **low**. (Some books measure response until the first output is
-produced; GATE questions use "first time on the CPU".)
+produced; GATE questions use "first time on the CPU".) **Common mistake:** for a preemptive policy, RT is
+not the total waiting time — the process may wait again after its first run.
 :::
 
 The three per-process times are linked by a simple identity. It is the most useful equation in this
@@ -270,9 +291,13 @@ switched in). The first adds up to $B$, the second to the I/O time, and the thir
 waiting time. The three add up to the length of the interval, $C - A = \text{TAT}$.
 :::
 
-The identity gives a shortcut used in nearly every numeric question: you never need to add up the gaps in
-a Gantt chart. Read each process's completion time, subtract its arrival time and its burst, and you have
-its waiting time.
+:::trick{#trick-wt title="Shortcut: get waiting time in one subtraction" depth="standard"}
+You never need to add up the gaps in a Gantt chart. For each process, read its completion time $C$ off the
+chart, then compute $\text{WT} = C - A - B$. This works for **every** policy, preemptive or not.
+
+**Worked use:** in the running example below, P4 arrives at 4, has burst 2 and completes at 18, so
+$\text{WT} = 18 - 4 - 2 = 12$ — no need to trace its two waiting gaps by hand.
+:::
 
 :::trap{#trap-waiting-start title="Waiting time is not always start time minus arrival" depth="standard"}
 For a **non-preemptive** policy a process runs in one piece, so $\text{WT} = F - A = \text{RT}$. For a
@@ -292,6 +317,11 @@ matters depends on the system:
 | Real-time (car brakes, audio, industrial control) | Meet every deadline; predictable timing | Rate-monotonic, earliest deadline first (beyond GATE) |
 | All systems | Fairness (no process starves); balance (keep CPU and devices busy) | depends |
 :::
+
+**Why it matters in GATE:** the 1995 MCQ (walkthrough at the end) asks which policy suits a time-shared
+system. Match the system to what it is judged on: batch systems are judged by throughput and turnaround,
+interactive systems by response time — and only a round-robin-style policy gives everyone a quick first
+turn.
 
 A time-sharing system serves many users at once and must give each a quick reaction, so it needs a
 preemptive policy that gives every process a slice of time in turn. That policy is **round robin**
@@ -386,11 +416,31 @@ $\text{WT} = 18 - 7 - 5 = 6$.
 :::
 ::::
 
+::::example{#ex-rt-interactive level="easy" title="Response time of an interactive process" depth="quick"}
+An interactive process arrives at time 5, first gets the CPU at time 9, and completes at time 14 with CPU
+bursts totalling 4. Find its response, waiting and turnaround times.
+
+:::step{why="Response is first run minus arrival — this is the number the user at the terminal feels."}
+$\text{RT} = 9 - 5 = 4$.
+:::
+
+:::step{why="Turnaround is completion minus arrival; waiting is what is left after removing the burst."}
+$\text{TAT} = 14 - 5 = 9$; $\text{WT} = 9 - 4 = 5$.
+:::
+
+:::answer
+RT 4, WT 5, TAT 9. Note WT > RT: the process waited 4 ms before its first run and 1 ms more afterwards, so
+"start − arrival" would undercount the waiting. This is why time-sharing systems are judged by response
+time while batch problems usually ask for average waiting time.
+:::
+::::
+
 ## Gantt charts
 
-Every numeric scheduling question is solved by drawing the schedule as a timeline, a **Gantt chart**: a
-horizontal bar marked with which process is on the CPU in each interval, with the time written at every
-boundary. Drawing one correctly is a skill worth practising until it is automatic.
+Every numeric scheduling question is solved by drawing the schedule as a timeline, a **Gantt chart**: think
+of it as the day's train timetable at a station — a horizontal line of time, divided into consecutive
+slots, each labelled with the train (process) occupying it, and the time written at every boundary. Drawing
+one correctly is a skill worth practising until it is automatic.
 
 :::definition{#gantt-chart term="Gantt chart" depth="standard"}
 A **Gantt chart** of a schedule is a time axis divided into consecutive intervals, each labelled with the
@@ -416,9 +466,13 @@ the averages. Writing the table is what stops arithmetic slips.
 :::
 
 GATE questions write AT for arrival time, BT for burst time and CT for completion time; we use the same
-names in tables.
+names in tables. **Common mistake:** starting a process before it arrives just because the CPU is free —
+the animation in the worked example below shows exactly this trap.
 
 ## First-come, first-served (FCFS)
+
+FCFS is the single-line shop queue: whoever arrived first is served first, and each customer is served to
+the end of their errand. Nobody is overtaken.
 
 :::definition{#fcfs term="First-come, first-served (FCFS)" depth="standard"}
 **FCFS** (also called FIFO) gives the CPU to processes in the order they arrived in the ready queue. The
@@ -428,7 +482,7 @@ the head. A process keeps the CPU until its CPU burst ends. FCFS is **non-preemp
 
 It is the simplest possible policy and it is fair in one sense: nobody is overtaken, so nobody starves.
 Here it is on the lesson's running example. Four processes arrive: P1 at 0 (burst 5), P2 at 1 (burst 3),
-P3 at 2 (burst 8) and P4 at 4 (burst 2).
+P3 at 2 (burst 8) and P4 at 4 (burst 2). Watch the queue, the chart and the table grow together:
 
 :::viz{#fcfs-gantt-viz spec="os-fcfs-gantt" mode="animate" depth="standard"}
 :::
@@ -499,6 +553,9 @@ arrives.
 :::
 ::::
 
+:::viz{#idle-gap-viz spec="os-idle-gap" mode="animate" depth="standard"}
+:::
+
 ::::example{#ex-fcfs-tie level="medium" title="Arrival at the very moment the CPU frees" depth="standard"}
 P1 arrives at 0 (burst 4); P2 and P3 both arrive at 4 (bursts 3 and 1), and the question lists P2 before
 P3. Find each process's waiting time under FCFS.
@@ -544,6 +601,9 @@ the table.
 :::
 ::::
 
+:::viz{#periodic-viz spec="os-periodic-jobs" mode="animate" depth="standard"}
+:::
+
 ::::example{#ex-fcfs-sum level="gate" title="FCFS waiting time is a sum of prefixes" depth="standard"}
 Four jobs arrive at time 0 with bursts 6, 3, 8, 1 (in that order). Find the average waiting time under
 FCFS, then under the order that minimises it.
@@ -563,6 +623,24 @@ idea of SJF, proved in Lesson 2.
 :::
 ::::
 
+::::example{#ex-avg-identity level="medium" title="A check that catches arithmetic slips" depth="standard"}
+For the running example (P1–P4 above), verify that average TAT − average WT equals the average burst.
+
+:::step{why="From the table: average TAT = 10, average WT = 5.5."}
+$10 - 5.5 = 4.5$.
+:::
+
+:::step{why="The average burst is (5 + 3 + 8 + 2)/4 = 18/4 = 4.5 — the same."}
+Because TAT = WT + burst holds for every process, it also holds for the averages. If your two averages
+differ by anything else, a cell in the table is wrong.
+:::
+
+:::answer
+4.5 = 4.5. Use this identity as a built-in calculator check on every Gantt-chart table you draw in an
+exam.
+:::
+::::
+
 ## The convoy effect
 
 :::viz{#convoy-viz spec="os-convoy" mode="animate" depth="standard"}
@@ -574,6 +652,10 @@ ones: the short processes pile up behind it, like cars behind a slow truck on a 
 waiting time becomes large, and if the short processes are I/O-bound, the I/O devices also sit idle while
 they wait, so **both** CPU and device utilisation suffer.
 :::
+
+**Why it matters in GATE:** "convoy effect" is the expected one-line answer whenever a question asks what
+goes wrong with FCFS when a long job arrives first. The common mistake is to say only "waiting time
+increases" and miss the second half — the I/O devices idling too.
 
 The second half of the definition is the more damaging. Picture one CPU-bound process and several
 I/O-bound ones. The CPU-bound process holds the CPU for its long burst; the I/O-bound ones finish their I/O
@@ -609,9 +691,10 @@ ones (the convoy effect) makes it large and also idles the devices.
 ## Overlapping CPU and I/O
 
 When processes do I/O, a schedule has to track two things at once: who is on the CPU, and who is busy
-with a device. GATE questions say whether I/O can proceed **in parallel** (each process has its own device,
-or the device serves all at once) or not; unless stated otherwise, assume I/O operations proceed in
-parallel with the CPU and with each other.
+with a device. Picture two cooks in one kitchen: while one waits for the oven, the other chops. GATE
+questions say whether I/O can proceed **in parallel** (each process has its own device, or the device
+serves all at once) or not; unless stated otherwise, assume I/O operations proceed in parallel with the
+CPU and with each other.
 
 :::viz{#io-overlap-viz spec="os-io-overlap" mode="animate" depth="standard"}
 :::
@@ -665,10 +748,10 @@ utilisation drops. This is the reasoning behind GATE 2003.
 
 ## The cost of switching
 
-So far switching was free. In reality each context switch takes time: the dispatcher saves and loads
-registers, the kernel updates its data structures, and the caches and the TLB lose the old process's
-entries, which slows the new process for a while afterwards. GATE models the direct part as a fixed time
-$s$ per switch.
+So far switching was free. In reality each context switch takes time: think of a toll booth on a highway —
+every car that changes lanes pays a few seconds. The dispatcher saves and loads registers, the kernel
+updates its data structures, and the caches and the TLB lose the old process's entries, which slows the
+new process for a while afterwards. GATE models the direct part as a fixed time $s$ per switch.
 
 :::viz{#cs-overhead-viz spec="os-cs-overhead" mode="animate" depth="standard"}
 :::
@@ -683,6 +766,12 @@ Whether the first dispatch is charged a switch is a convention; questions state 
 at time 0 is ignored" or "there is a context switch at the start"). When there is a switch, it is time the
 incoming process is not running, so it counts in that process's waiting time: $\text{WT} = \text{TAT} - B$
 still holds.
+:::
+
+:::trick{#trick-util title="Shortcut: utilisation from three numbers" depth="standard"}
+$U = W/(W + I + ks)$ — you only need the useful work $W$, the idle time $I$ and the number of switches
+$k$. **Worked use:** in the 1 ms-switch example below, $W = 18$, $I = 0$, $k = 3$, $s = 1$, so
+$U = 18/21 \approx 85.7\%$ without drawing anything.
 :::
 
 ::::example{#ex-cs-fcfs level="medium" title="Switching cost on the running example" depth="standard"}
@@ -784,16 +873,44 @@ multilevel feedback queue is often FCFS.
 
 ## GATE questions on this lesson
 
-:::pyq{id="cse-2021-2-cs-14" tests="turnaround,tat-identity,preemptive,trap-preemptive-hardware" depth="standard"}
+Each question below has its own animated walkthrough; watch the scene, then read the question. If you get
+one wrong, the line under it names the section and scene to revise.
+
+This NAT asks for the average waiting time of ten processes under FCFS with staggered arrivals — it tests
+the Gantt-chart-plus-table method of the FCFS section. Revise *First-come, first-served* and the scene
+below if you miss it.
+
+:::viz{#pyq-2026-viz spec="os-fcfs-pyq-2026" mode="animate" depth="standard"}
 :::
 
-:::pyq{id="cse-1995-a-15" tests="goals-by-system,preemptive" depth="standard"}
+:::pyq{id="cse-2026-1-cs-54" tests="fcfs,ex-fcfs-periodic,waiting-time,pyq-2026-viz" depth="standard"}
 :::
 
-:::pyq{id="cse-2003-cs-77" tests="ex-io-pair,cpu-utilisation,cpu-io-burst" depth="standard"}
+This MSQ asks which statements about the criteria and preemption are correct — it tests the definitions in
+*Measuring a schedule* and *When decisions happen*. Revise those sections and the scene below.
+
+:::viz{#pyq-2021-viz spec="os-criteria-pyq-2021" mode="animate" depth="standard"}
 :::
 
-:::pyq{id="cse-2026-1-cs-54" tests="fcfs,ex-fcfs-periodic,waiting-time" depth="standard"}
+:::pyq{id="cse-2021-2-cs-14" tests="turnaround,tat-identity,preemptive,trap-preemptive-hardware,pyq-2021-viz" depth="standard"}
+:::
+
+This MCQ asks which policy gives the least CPU utilisation when two processes alternate 10 ms CPU bursts
+with 90 ms I/O bursts — it tests *Overlapping CPU and I/O*. Revise that section and the scene below.
+
+:::viz{#pyq-2003-viz spec="os-util-pyq-2003" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2003-cs-77" tests="ex-io-pair,cpu-utilisation,cpu-io-burst,pyq-2003-viz" depth="standard"}
+:::
+
+This one-mark MCQ asks which policy suits a time-shared operating system — it tests *What each kind of
+system cares about*. Revise that table and the scene below.
+
+:::viz{#pyq-1995-viz spec="os-policy-pyq-1995" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-1995-a-15" tests="goals-by-system,preemptive,pyq-1995-viz" depth="standard"}
 :::
 
 ## Practice
@@ -841,7 +958,8 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
   conditions.
 - Criteria: **utilisation** and **throughput** (high), **turnaround**, **waiting** and **response** time
   (low). **TAT = WT + burst + I/O**; with no I/O, **WT = CT − AT − BT**.
-- Solve every numeric question with a **Gantt chart** and an AT/BT/CT/TAT/WT table.
+- Solve every numeric question with a **Gantt chart** and an AT/BT/CT/TAT/WT table; check it with
+  average TAT − average WT = average burst.
 - **FCFS** runs processes in arrival order to the end of each burst: simple, non-preemptive,
   starvation-free, but suffers the **convoy effect**. With all jobs present at once, running the shortest
   first minimises the average waiting time.

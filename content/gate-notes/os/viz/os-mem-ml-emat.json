@@ -1,0 +1,253 @@
+{
+ "version": 1,
+ "title": "EMAT: TLB hit vs miss on a two-level table - 130 ns",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Two-level paging, TLB hit ratio 0.9, TLB access 10 ns, memory access 100 ns. Hit: 110 ns. Miss: 310 ns (TLB + 2 table reads + data). EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 130.0 ns.",
+ "elements": [
+  {
+   "id": "cap1",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "TLB hit (90%):",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 50,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 110,
+   "bars": [],
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "cap2",
+   "type": "text",
+   "x": 20,
+   "y": 122,
+   "text": "TLB miss (10%):",
+   "size": 13,
+   "anchor": "start",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 132,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 310,
+   "bars": [],
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 216,
+   "w": 600,
+   "h": 120,
+   "bars": [
+    {
+     "label": "hit part",
+     "value": 0
+    }
+   ],
+   "max": 130.0,
+   "unit": " ns",
+   "label": "EMAT = 0.9 x 110 + 0.1 x 310",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 396,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170.0,
+    "y": 412,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "On a TLB hit the frame number comes straight from the TLB: 10 ns TLB access + 100 ns for the one data read = 110 ns total.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "TLB",
+        "tone": "info"
+       },
+       {
+        "from": 10,
+        "to": 110,
+        "label": "data",
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a TLB miss the MMU walks both levels first: TLB 10 ns + L1 read 100 + L2 read 100 + data read 100 = 310 ns - three memory accesses, the k+1 rule.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "",
+        "tone": "info"
+       },
+       {
+        "from": 10,
+        "to": 110,
+        "label": "L1",
+        "tone": "warning"
+       },
+       {
+        "from": 110,
+        "to": 210,
+        "label": "L2",
+        "tone": "warning"
+       },
+       {
+        "from": 210,
+        "to": 310,
+        "label": "data",
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 99.0 + 31.0 = 130.0 ns. The hit path contributes 99.0 ns, the miss path 31.0 ns.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "hit part",
+        "value": 99.0,
+        "tone": "success"
+       },
+       {
+        "label": "miss part",
+        "value": 31.0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 130.0 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every extra level adds one memory read on the miss path only: with 3 levels the miss is 410 ns and EMAT = 140.0 ns - the TLB absorbs 90% of that penalty.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "3 levels: miss 410 ns, EMAT 140.0 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without any TLB (hit ratio 0) the two-level EMAT would be 310.0 ns = 3 memory accesses every time - the walk is the whole cost.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "h=0: EMAT = 310.0 ns = k+1 accesses"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General formula: EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + (k+1) t_m). Plug in h, k, t_tlb, t_m - nothing else.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = h(ttlb+tm) + (1-h)(ttlb+(k+1)tm)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: hit 110 ns, miss 310 ns, EMAT = 0.9 x 110 + 0.09999999999999998 x 310 = 130.0 ns. GATE-style questions give h, k and the two times - compute both paths and mix.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: EMAT = 130.0 ns"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "EMAT",
+        "value": 130.0,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

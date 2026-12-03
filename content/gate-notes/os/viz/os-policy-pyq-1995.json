@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 1995: best policy for a time-shared OS",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "MCQ (1 mark): which scheduling policy is most suitable for a time-shared operating system? A time-shared system has many users at terminals, each waiting for a quick reaction.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 190,
+   "cellH": 34,
+   "rows": [
+    [
+     "option",
+     "policy",
+     "time-share?"
+    ],
+    [
+     "A",
+     "SJF",
+     ""
+    ],
+    [
+     "B",
+     "round robin",
+     ""
+    ],
+    [
+     "C",
+     "FCFS",
+     ""
+    ],
+    [
+     "D",
+     "elevator",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106,
+    "cellH": 36
+   }
+  },
+  {
+   "id": "why",
+   "type": "text",
+   "x": 20,
+   "y": 246,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 250,
+    "size": 12
+   }
+  },
+  {
+   "id": "ans",
+   "type": "text",
+   "x": 20,
+   "y": 288,
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 294,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "What does a time-shared OS need? Many interactive users each expect the machine to react quickly to them. So the policy must give every process a first slice of the CPU soon: low response time for all, and no starvation.",
+   "patches": [
+    {
+     "id": "why",
+     "set": {
+      "text": "need: quick first response for every user"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D (elevator) is a disk-scheduling algorithm, not a CPU policy at all. Eliminated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "policy",
+        "time-share?"
+       ],
+       [
+        "A",
+        "SJF",
+        ""
+       ],
+       [
+        "B",
+        "round robin",
+        ""
+       ],
+       [
+        "C",
+        "FCFS",
+        ""
+       ],
+       [
+        "D",
+        "elevator",
+        "no: disk algo"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C (FCFS) runs each process to the end of its burst. A user behind one long job waits a long time for their first response — the convoy effect. Poor for time-sharing. Eliminated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "policy",
+        "time-share?"
+       ],
+       [
+        "A",
+        "SJF",
+        ""
+       ],
+       [
+        "B",
+        "round robin",
+        ""
+       ],
+       [
+        "C",
+        "FCFS",
+        "no: convoy"
+       ],
+       [
+        "D",
+        "elevator",
+        "no: disk algo"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A (SJF) needs burst times in advance (unknown for interactive work) and can starve long jobs. It minimises average waiting time, but time-sharing cares about response time, not averages. Eliminated.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "policy",
+        "time-share?"
+       ],
+       [
+        "A",
+        "SJF",
+        "no: needs BT"
+       ],
+       [
+        "B",
+        "round robin",
+        ""
+       ],
+       [
+        "C",
+        "FCFS",
+        "no: convoy"
+       ],
+       [
+        "D",
+        "elevator",
+        "no: disk algo"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B (round robin) gives every process one quantum of CPU in turn, then moves it to the back of the queue. Every user gets a first slice quickly, nobody starves, and no burst times are needed. This is the standard answer for time-sharing.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "option",
+        "policy",
+        "time-share?"
+       ],
+       [
+        "A",
+        "SJF",
+        "no: needs BT"
+       ],
+       [
+        "B",
+        "round robin",
+        "yes"
+       ],
+       [
+        "C",
+        "FCFS",
+        "no: convoy"
+       ],
+       [
+        "D",
+        "elevator",
+        "no: disk algo"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "why",
+     "set": {
+      "text": "RR: a slice for everyone, in turn"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: B, round robin. The reasoning: time-sharing is judged by response time, and only a preemptive round-robin-style policy guarantees each process a quick first turn.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "Answer: B — round robin"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Where the others fit instead: FCFS and SJF suit batch systems (throughput and average turnaround matter there, and batch jobs' lengths are roughly known). Real-time systems need deadline guarantees (beyond GATE).",
+   "patches": [
+    {
+     "id": "why",
+     "set": {
+      "text": "batch → FCFS/SJF; time-sharing → RR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: match the policy to what the system is judged on — batch: throughput/TAT; interactive: response time → round robin. Answer B.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "B"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2025: max page-table entries, 32-bit logical / 20-bit physical, 2 KB pages",
+ "width": 640,
+ "height": 600,
+ "narrow": {
+  "width": 340,
+  "height": 660,
+  "below": 560
+ },
+ "intro": "GATE 2025 asked: 32-bit logical address, 20-bit physical address, 2048-byte pages, byte addressable — the maximum number of page-table entries? Answer: 2^21 = 2097152. The VIRTUAL space sizes the table.",
+ "elements": [
+  {
+   "id": "b1",
+   "type": "bits",
+   "x": 40,
+   "y": 66,
+   "bits": "0001001000110100",
+   "cell": 18,
+   "below": [
+    "page",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "narrow": {
+    "x": 18.0,
+    "cell": 19
+   }
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "x": 344,
+   "y": 70,
+   "bits": "0101011001111000",
+   "cell": 18,
+   "below": [
+    "page",
+    "",
+    "",
+    "",
+    "",
+    "offset",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "narrow": {
+    "x": 18.0,
+    "y": 128,
+    "cell": 19
+   }
+  },
+  {
+   "id": "vaL",
+   "type": "text",
+   "x": 20,
+   "y": 48,
+   "text": "example 32-bit VA 0x12345678",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 160,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "offset bits = log2(2048) = 11",
+    "page bits = 32 - 11 = 21",
+    "entries = 2^21 = 2097152",
+    "physical frames = 2^(20-11) = 512",
+    "max entries = 2^21 (option A)"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 330,
+   "w": 592,
+   "h": 44,
+   "label": "max entries = 2^21 = 2097152",
+   "tone": "success",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "y": 366,
+    "w": 292,
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 410,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 446,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Page size 2048 = 2^11, so every address splits into 21 page bits + 11 offset bits (shown on a sample 32-bit address).",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The offset is 11 bits — it is copied in translation and never indexes anything.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "highlight": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page number bits = 32 - 11 = 21. One table entry per virtual page.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entries = 2^21 = 2097152. This is the maximum — it comes from the LOGICAL (32-bit) space, not the physical one.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 20-bit physical address only limits how many entries can be valid at once: frames = 2^(20-11) = 512. It does NOT size the table.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entries are indexed 0 .. 2^21-1 by the page number; the MMU picks exactly one per access at PTBR + page x entry size.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 2^21 = 2097152 entries (option A in the paper). Trap: computing 2^20 (physical addresses) or 2^32 (bytes).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 2097152; trap: 2^20 or 2^32 are wrong bases"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: offset = log2(page size) = 11 bits; entries = 2^(VA bits - 11) = 2^21 = 2097152; frames = 2^(20-11) = 512.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

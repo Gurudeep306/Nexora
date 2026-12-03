@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2016: per-process page table, 40-bit VA, 16 KB pages, 48-bit PTEs",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "GATE 2016 asked for the per-process page-table size in MB: 40-bit virtual addressing, 16 KB pages, 48-bit entries. Answer: 384.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 60,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "40-bit virtual address, 16 KB pages = 2^14",
+    "offset = 14 bits -> page bits = 40 - 14 = 26",
+    "entries = 2^26 = 67108864",
+    "PTE = 48 bits = 6 B",
+    "table = 2^26 x 6 B = 402653184 B",
+    "402653184 B = 384 MB"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 260,
+   "w": 592,
+   "h": 46,
+   "label": "page table = 384 MB  (NAT answer: 384)",
+   "tone": "success",
+   "size": 15,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "16 KB = 2^14, so the offset is 14 bits — taken from the PAGE SIZE, not from the VA width.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page bits = 40 - 14 = 26, so there are 2^26 virtual pages.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entries = 2^26 = 67,108,864 — a huge table, one per virtual page.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each entry needs 48 bits = 6 bytes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Table = 2^26 x 6 B = 402653184 B per process.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "402653184 B = 384 MB — the NAT answer is 384.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: using 40 - 6 = 34 bits or multiplying 2^40 by 6 B directly; always subtract the offset bits first.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 2^26 entries x 6 B = 384 MB. Answer 384.",
+   "patches": []
+  }
+ ]
+}

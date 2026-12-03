@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Starvation, and how aging ends it",
  "width": 640,
- "height": 380,
+ "height": 400,
  "narrow": {
   "width": 340,
-  "height": 380,
+  "height": 430,
   "below": 560
  },
  "intro": "A low-priority job L (priority 5) arrives at 0. High-priority jobs (priority 1, 2 units each) arrive at 0, 2, 4, … so a better job is always ready. Top: plain priority. Bottom: aging, where a waiting job's priority number drops by 1 every 2 units it waits.",
@@ -32,7 +32,7 @@
    "id": "ga",
    "type": "gantt",
    "x": 20,
-   "y": 134,
+   "y": 140,
    "w": 600,
    "h": 34,
    "t0": 0,
@@ -50,8 +50,8 @@
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 230,
-   "cellW": 70,
+   "y": 236,
+   "cellW": 66,
    "cellH": 28,
    "rows": [
     [
@@ -60,29 +60,36 @@
      "2",
      "4",
      "6",
-     "8"
+     "8",
+     "10",
+     "14",
+     "18"
     ],
     [
      "L",
-     "",
-     "",
-     "",
-     "",
-     ""
+     "5",
+     "4",
+     "3",
+     "2",
+     "1",
+     "ran",
+     "ran",
+     "ran"
     ]
    ],
    "header": true,
    "mono": true,
    "narrow": {
     "x": 8,
-    "cellW": 46
+    "cellW": 36
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 330,
+   "y": 340,
+   "anchor": "middle",
    "text": "L's priority number under aging",
    "size": 13,
    "narrow": {
@@ -124,24 +131,6 @@
     {
      "id": "tb",
      "set": {
-      "rows": [
-       [
-        "t",
-        "0",
-        "2",
-        "4",
-        "6",
-        "8"
-       ],
-       [
-        "L",
-        "5",
-        "",
-        "",
-        "",
-        ""
-       ]
-      ],
       "highlight": [
        [
         1,
@@ -194,24 +183,6 @@
     {
      "id": "tb",
      "set": {
-      "rows": [
-       [
-        "t",
-        "0",
-        "2",
-        "4",
-        "6",
-        "8"
-       ],
-       [
-        "L",
-        "5",
-        "4",
-        "",
-        "",
-        ""
-       ]
-      ],
       "highlight": [
        [
         1,
@@ -274,24 +245,6 @@
     {
      "id": "tb",
      "set": {
-      "rows": [
-       [
-        "t",
-        "0",
-        "2",
-        "4",
-        "6",
-        "8"
-       ],
-       [
-        "L",
-        "5",
-        "4",
-        "3",
-        "",
-        ""
-       ]
-      ],
       "highlight": [
        [
         1,
@@ -364,24 +317,6 @@
     {
      "id": "tb",
      "set": {
-      "rows": [
-       [
-        "t",
-        "0",
-        "2",
-        "4",
-        "6",
-        "8"
-       ],
-       [
-        "L",
-        "5",
-        "4",
-        "3",
-        "2",
-        ""
-       ]
-      ],
       "highlight": [
        [
         1,
@@ -466,24 +401,6 @@
     {
      "id": "tb",
      "set": {
-      "rows": [
-       [
-        "t",
-        "0",
-        "2",
-        "4",
-        "6",
-        "8"
-       ],
-       [
-        "L",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1"
-       ]
-      ],
       "highlight": [
        [
         1,
@@ -495,7 +412,349 @@
    ]
   },
   {
-   "caption": "By 20, plain priority has run ten high-priority jobs and L not at all. With aging L waited only 8 units. Aging bounds the wait: a job's number reaches the best value after (5 − 1) × 2 = 8 units at most, so it cannot be passed over for ever.",
+   "caption": "t = 10: L has already run and finished at 10 (green bar). Without aging the high-priority stream keeps the CPU and L never runs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H5"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "L",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H4"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 14: L has already run and finished at 10 (green bar). Without aging the high-priority stream keeps the CPU and L never runs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H7"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "L",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H4"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H5"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H6"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 18: L has already run and finished at 10 (green bar). Without aging the high-priority stream keeps the CPU and L never runs.",
+   "patches": [
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "H4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "H8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "H9"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "H0"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "H1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "H2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "H3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "L",
+        "tone": "success",
+        "fill": "success"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "H4"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "H5"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "H6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "H7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "H8"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        8
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "By 20, plain priority has run ten high-priority jobs and L not at all. With aging L waited only 8 units. Aging bounds the wait: a job's number reaches the stream's value after (5 − 1) × 2 = 8 units at most, so it cannot be passed over for ever.",
    "patches": [
     {
      "id": "gn",

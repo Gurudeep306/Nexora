@@ -2,113 +2,118 @@
  "version": 1,
  "title": "Two processes keep the CPU busier than one",
  "width": 640,
- "height": 440,
+ "height": 430,
  "narrow": {
   "width": 340,
-  "height": 440,
+  "height": 400,
   "below": 560
  },
- "intro": "A is I/O-heavy (CPU 2, I/O 6, CPU 2, I/O 6, CPU 2). B is CPU-heavy (CPU 5, I/O 3, CPU 5). Each has its own device, so I/O runs in parallel with the CPU.",
+ "intro": "A is I/O-heavy (CPU 2, I/O 6, CPU 2, I/O 6, CPU 2). B is CPU-heavy (CPU 5, I/O 3, CPU 5). Each has its own device, so I/O runs in parallel with the CPU. First A alone, then both together.",
  "elements": [
   {
    "id": "lcpu",
    "type": "text",
    "x": 20,
-   "y": 65,
+   "y": 55,
    "text": "CPU",
    "anchor": "start",
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 51
    }
   },
   {
    "id": "cpu",
    "type": "gantt",
-   "x": 90,
-   "y": 50,
-   "w": 530,
-   "h": 30,
+   "x": 84,
+   "y": 40,
+   "w": 536,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
-   "fill": "subject",
    "size": 12,
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 60,
+    "y": 36,
+    "w": 270
    }
   },
   {
    "id": "lioA",
    "type": "text",
    "x": 20,
-   "y": 131,
+   "y": 115,
    "text": "A I/O",
    "anchor": "start",
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 107
    }
   },
   {
    "id": "ioA",
    "type": "gantt",
-   "x": 90,
-   "y": 116,
-   "w": 530,
-   "h": 30,
+   "x": 84,
+   "y": 100,
+   "w": 536,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
+   "size": 12,
    "tone": "info",
    "fill": "info",
-   "size": 12,
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 60,
+    "y": 92,
+    "w": 270
    }
   },
   {
    "id": "lioB",
    "type": "text",
    "x": 20,
-   "y": 197,
+   "y": 175,
    "text": "B I/O",
    "anchor": "start",
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 10,
+    "y": 163
    }
   },
   {
    "id": "ioB",
    "type": "gantt",
-   "x": 90,
-   "y": 182,
-   "w": 530,
-   "h": 30,
+   "x": 84,
+   "y": 160,
+   "w": 536,
+   "h": 28,
    "t0": 0,
    "t1": 18,
    "bars": [],
+   "size": 12,
    "tone": "info",
    "fill": "info",
-   "size": 12,
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 60,
+    "y": 148,
+    "w": 270
    }
   },
   {
    "id": "ch",
    "type": "chart",
-   "x": 110,
-   "y": 250,
-   "w": 420,
-   "h": 170,
+   "x": 120,
+   "y": 236,
+   "w": 480,
+   "h": 160,
    "bars": [
     {
      "label": "A alone",
@@ -123,14 +128,15 @@
    "unit": " %",
    "label": "CPU utilisation",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 216,
+    "w": 320
    }
   }
  ],
  "steps": [
   {
-   "caption": "First A alone: the CPU works only 6 ms out of 18 ms, utilisation 33.3 %. While A waits for I/O, the CPU idles.",
+   "caption": "First A alone: it runs 0–2, waits for I/O 2–8, runs 8–10, waits 10–16, runs 16–18. The CPU is busy only 6 of 18 ms.",
    "patches": [
     {
      "id": "cpu",
@@ -206,7 +212,28 @@
    ]
   },
   {
-   "caption": "Now B joins. FCFS: whenever A leaves for I/O, B takes the CPU; when B leaves for I/O, A runs again.",
+   "caption": "A alone: utilisation 33.3 %. While A waits for its device, the CPU has nothing to do — the gaps are wasted.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A alone",
+        "value": 33.3,
+        "tone": "danger"
+       },
+       {
+        "label": "A and B",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 0: A runs 0–2 on the CPU.",
    "patches": [
     {
      "id": "cpu",
@@ -215,16 +242,114 @@
        {
         "from": 0,
         "to": 2,
-        "label": "A",
-        "tone": "subject",
-        "fill": "subject"
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: A is in I/O, so B takes the CPU and runs 2–7.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
        },
        {
         "from": 2,
         "to": 7,
-        "label": "B",
-        "tone": "info",
-        "fill": "info"
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: both processes are in I/O, so the CPU idles 7–8 — a small gap.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "B"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "idle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: A runs 8–10 on the CPU.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "B"
        },
        {
         "from": 7,
@@ -234,16 +359,195 @@
        {
         "from": 8,
         "to": 10,
-        "label": "A",
-        "tone": "subject",
-        "fill": "subject"
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 7,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: A is in I/O, so B takes the CPU and runs 10–15.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "B"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "idle"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "A"
        },
        {
         "from": 10,
         "to": 15,
-        "label": "B",
-        "tone": "info",
-        "fill": "info"
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 7,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: both processes are in I/O, so the CPU idles 15–16 — a small gap.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "B"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "idle"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "A"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "B"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "idle"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 8,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 7,
+        "to": 10,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: A runs 16–18 on the CPU.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 7,
+        "label": "B"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "idle"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "A"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "B"
        },
        {
         "from": 15,
@@ -253,9 +557,7 @@
        {
         "from": 16,
         "to": 18,
-        "label": "A",
-        "tone": "subject",
-        "fill": "subject"
+        "label": "A"
        }
       ]
      }
@@ -292,7 +594,7 @@
    ]
   },
   {
-   "caption": "Together the CPU is busy 16 of 18 ms: utilisation 88.9 %. Each process's I/O hides behind the other's computing. A good scheduler keeps both the CPU and the devices busy.",
+   "caption": "Together the CPU is busy 16 of 18 ms: utilisation 88.9 %. Each process's I/O hides behind the other's computing — exactly what multiprogramming is for.",
    "patches": [
     {
      "id": "ch",

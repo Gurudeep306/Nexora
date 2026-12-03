@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "title": "PYQ walkthrough — GATE 2015-1: page-table size in MB (32-bit LA, 4 KB pages, 4 B PTEs)",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "GATE 2015-1 asked for the page-table size in MB: 32-bit logical addresses, 4 KB page size, 4-byte entries, byte addressable. Answer: 4.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 24,
+   "y": 60,
+   "w": 592,
+   "lineH": 30,
+   "lines": [
+    "32-bit logical address, 4 KB pages = 2^12",
+    "offset = 12 bits -> page bits = 32 - 12 = 20",
+    "entries = 2^20 = 1048576",
+    "PTE = 4 B -> table = 2^20 x 4 B = 2^22 B",
+    "2^22 B = 4194304 B = 4 MB"
+   ],
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 11
+   }
+  },
+  {
+   "id": "res",
+   "type": "box",
+   "x": 24,
+   "y": 230,
+   "w": 592,
+   "h": 46,
+   "label": "page table = 4 MB  (NAT answer: 4)",
+   "tone": "success",
+   "size": 15,
+   "hidden": true,
+   "narrow": {
+    "x": 14,
+    "w": 292,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 310,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Page size 4 KB = 2^12, so the offset is the low 12 bits of the logical address.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page number bits = 32 - 12 = 20; one entry per virtual page.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entries = 2^20 = 1,048,576. The count depends only on the logical space and the page size.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each entry is 4 bytes, so the table is 2^20 x 4 B = 2^22 bytes.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2^22 bytes = 4194304 B = 4 MB per process — the NAT answer is 4.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The table is sized by the VIRTUAL address space; physical memory only limits how many entries can be valid.",
+   "patches": [
+    {
+     "id": "res",
+     "set": {
+      "hidden": false,
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: 2^32 bytes of logical space is not the entry count — divide by the page size first.",
+   "patches": []
+  },
+  {
+   "caption": "Summary: offset 12 bits, 2^20 entries, 4 B each -> 4 MB. Answer 4.",
+   "patches": []
+  }
+ ]
+}

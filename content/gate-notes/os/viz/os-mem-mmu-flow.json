@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "title": "What the MMU does on every memory access",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 580,
+  "below": 560
+ },
+ "intro": "Every single memory access a process makes goes through this path: the MMU splits the virtual address, reads one page-table entry, checks it, and only then touches memory.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "node",
+   "cx": 60,
+   "cy": 70,
+   "r": 40,
+   "label": "CPU",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 55,
+    "cy": 60,
+    "size": 11
+   }
+  },
+  {
+   "id": "mmu",
+   "type": "node",
+   "cx": 250,
+   "cy": 70,
+   "r": 40,
+   "label": "MMU",
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "cx": 230,
+    "cy": 60,
+    "size": 11
+   }
+  },
+  {
+   "id": "spl",
+   "type": "node",
+   "cx": 250,
+   "cy": 190,
+   "r": 40,
+   "label": "split VA",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 230,
+    "cy": 160,
+    "size": 11
+   }
+  },
+  {
+   "id": "pt",
+   "type": "node",
+   "cx": 450,
+   "cy": 190,
+   "r": 40,
+   "label": "page table",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 230,
+    "cy": 260,
+    "size": 11
+   }
+  },
+  {
+   "id": "chk",
+   "type": "node",
+   "cx": 450,
+   "cy": 310,
+   "r": 40,
+   "label": "check",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 110,
+    "cy": 360,
+    "size": 11
+   }
+  },
+  {
+   "id": "pa",
+   "type": "node",
+   "cx": 610,
+   "cy": 310,
+   "r": 40,
+   "label": "memory",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "cx": 230,
+    "cy": 460,
+    "size": 11
+   }
+  },
+  {
+   "id": "trap",
+   "type": "node",
+   "cx": 290,
+   "cy": 310,
+   "r": 40,
+   "label": "trap",
+   "tone": "danger",
+   "size": 13,
+   "narrow": {
+    "cx": 60,
+    "cy": 460,
+    "size": 11
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "mmu"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "mmu",
+   "to": "spl",
+   "label": "VA"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "spl",
+   "to": "pt",
+   "label": "PTBR+pg x 8",
+   "tone": "info"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "pt",
+   "to": "chk",
+   "label": "PTE"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "chk",
+   "to": "pa",
+   "label": "PA=f*s+d",
+   "tone": "success"
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "chk",
+   "to": "trap",
+   "label": "fault",
+   "tone": "danger",
+   "curve": 0.25
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "y": 540,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU issues a virtual address for every load and store — it never knows physical addresses.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The MMU receives it. This is hardware, not the OS: the OS is not involved in a normal access.",
+   "patches": [
+    {
+     "id": "mmu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 1: split the VA into page number and offset (low log2(page size) bits = offset).",
+   "patches": [
+    {
+     "id": "spl",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: compute the PTE address as PTBR + page number x entry size and read that one entry from the page table in memory — an extra memory access.",
+   "patches": [
+    {
+     "id": "pt",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: check the entry — valid bit must be 1 and the permission bits must allow this access (read/write/execute).",
+   "patches": [
+    {
+     "id": "chk",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4 (good entry): form PA = frame x page size + offset and access memory at that physical address.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bad entry: valid = 0 or a forbidden access — the MMU traps to the OS instead of touching memory. The OS loads the page or kills the process, then the instruction is retried.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the MMU does exactly three things: translate via the page table, trap on an invalid entry, trap on a protection violation. Building and filling page tables is OS work.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "MMU = translate + 2 kinds of trap; tables are the OS's job"
+     }
+    }
+   ]
+  }
+ ]
+}

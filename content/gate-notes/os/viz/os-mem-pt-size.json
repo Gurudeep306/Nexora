@@ -1,0 +1,329 @@
+{
+ "version": 1,
+ "title": "Page-table size shrinks as pages grow (32-bit VA, 4-byte entries)",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "One entry per virtual page. With a 32-bit virtual address space and 4-byte entries, the table size is 2^(32 - log2(page size)) x 4 bytes, per process.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 30,
+   "y": 66,
+   "w": 580,
+   "h": 250,
+   "bars": [
+    {
+     "label": "512B",
+     "value": 0
+    },
+    {
+     "label": "1K",
+     "value": 0
+    },
+    {
+     "label": "2K",
+     "value": 0
+    },
+    {
+     "label": "4K",
+     "value": 0
+    },
+    {
+     "label": "8K",
+     "value": 0
+    },
+    {
+     "label": "16K",
+     "value": 0
+    },
+    {
+     "label": "32K",
+     "value": 0
+    },
+    {
+     "label": "64K",
+     "value": 0
+    }
+   ],
+   "max": 32,
+   "unit": " MB",
+   "label": "page-table size per process",
+   "narrow": {
+    "x": 16,
+    "w": 280
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 360,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Entries = 2^(VA bits - offset bits). With a 32-bit VA the offset bits come only from the page size, so smaller pages mean more entries.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "entries = 2^(32 - log2(page size))"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4 KB pages: 2^(32-12) = 2^20 = 1,048,576 entries, so the table is 2^20 x 4 B = 4 MB per process — even for a process that uses a few KB.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512B",
+        "value": 0
+       },
+       {
+        "label": "1K",
+        "value": 0
+       },
+       {
+        "label": "2K",
+        "value": 0
+       },
+       {
+        "label": "4K",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "8K",
+        "value": 0
+       },
+       {
+        "label": "16K",
+        "value": 0
+       },
+       {
+        "label": "32K",
+        "value": 0
+       },
+       {
+        "label": "64K",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 KB pages: 4 MB per process"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "1 KB pages: 2^22 entries = 16 MB. 512 B pages: 2^23 entries = 32 MB. This memory overhead of the page tables is why one-level tables are impractical for small pages (GATE 2003).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512B",
+        "value": 32,
+        "tone": "danger"
+       },
+       {
+        "label": "1K",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "2K",
+        "value": 8,
+        "tone": "danger"
+       },
+       {
+        "label": "4K",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "8K",
+        "value": 2
+       },
+       {
+        "label": "16K",
+        "value": 1
+       },
+       {
+        "label": "32K",
+        "value": 0.5
+       },
+       {
+        "label": "64K",
+        "value": 0.25
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 KB -> 16 MB, 512 B -> 32 MB: overhead grows fast"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Doubling the page size halves the entries: 8 KB -> 2 MB, 16 KB -> 1 MB, 64 KB -> 512 KB.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512B",
+        "value": 32,
+        "tone": "danger"
+       },
+       {
+        "label": "1K",
+        "value": 16,
+        "tone": "danger"
+       },
+       {
+        "label": "2K",
+        "value": 8,
+        "tone": "danger"
+       },
+       {
+        "label": "4K",
+        "value": 4,
+        "tone": "accent"
+       },
+       {
+        "label": "8K",
+        "value": 2,
+        "tone": "success"
+       },
+       {
+        "label": "16K",
+        "value": 1,
+        "tone": "success"
+       },
+       {
+        "label": "32K",
+        "value": 0.5,
+        "tone": "success"
+       },
+       {
+        "label": "64K",
+        "value": 0.25,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bigger pages -> smaller table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But bigger pages waste more inside the last page of each process (internal fragmentation, average half a page, doubled per doubling of page size).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trade-off: table memory vs internal waste"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The count comes from the VIRTUAL address space, never from physical memory: 64 MB of RAM does not shrink the table, it only limits how many entries can be valid.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VA bits size the table; PA bits size the frame field"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The table is per process and lives in main memory — that is also why each translation costs an extra memory read (see the EMAT scene).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "per-process table in main memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: table = 2^(VA bits - p) x PTE size. For 32-bit VA and 4 B entries: 4 KB -> 4 MB, 1 KB -> 16 MB, 64 KB -> 512 KB per process.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "512B",
+        "value": 32
+       },
+       {
+        "label": "1K",
+        "value": 16
+       },
+       {
+        "label": "2K",
+        "value": 8
+       },
+       {
+        "label": "4K",
+        "value": 4
+       },
+       {
+        "label": "8K",
+        "value": 2
+       },
+       {
+        "label": "16K",
+        "value": 1
+       },
+       {
+        "label": "32K",
+        "value": 0.5
+       },
+       {
+        "label": "64K",
+        "value": 0.25
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

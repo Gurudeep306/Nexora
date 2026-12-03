@@ -143,7 +143,11 @@
  ],
  "steps": [
   {
-   "caption": "Independent scheduling: each CPU time-slices its own queue (CPU 0: A1, B1; CPU 1: B2, A2). In slot 0, A1 runs with B2: neither partner is running, so both spin.",
+   "caption": "Independent scheduling: each CPU time-slices its own queue (CPU 0: A1, B1; CPU 1: B2, A2). Four slots follow; in each, highlight marks a thread whose partner is NOT running — it spins for the whole slot.",
+   "patches": []
+  },
+  {
+   "caption": "Slot 0: A1 runs with B2. Neither A2 nor B1 is on stage, so both threads spin (red cells).",
    "patches": [
     {
      "id": "ta",
@@ -190,7 +194,125 @@
    ]
   },
   {
-   "caption": "The CPUs stay out of step: A1 never runs at the same time as A2, nor B1 with B2. All 8 thread-slots are spent spinning, and the jobs make 0 rounds of progress.",
+   "caption": "Slot 1: B1 with A2 — same problem, the other way round.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "B2"
+       ],
+       [
+        "1",
+        "B1",
+        "A2"
+       ],
+       [
+        "2",
+        "",
+        ""
+       ],
+       [
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Slot 2: A1 with B2 again. The CPUs stay out of step for the whole run.",
+   "patches": [
+    {
+     "id": "ta",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "B2"
+       ],
+       [
+        "1",
+        "B1",
+        "A2"
+       ],
+       [
+        "2",
+        "A1",
+        "B2"
+       ],
+       [
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Slot 3: B1 with A2. All 8 thread-slots were spent spinning and the jobs made 0 rounds of progress — the CPU time was not wrong, only the pairing was.",
    "patches": [
     {
      "id": "ta",
@@ -277,7 +399,109 @@
    ]
   },
   {
-   "caption": "Gang scheduling: in each slot both CPUs run threads of the SAME job. A's threads meet in slots 0 and 2, B's in slots 1 and 3. 4 rounds of progress, 0 slots spinning. Same CPUs, same quanta: only the coordination changed.",
+   "caption": "Gang scheduling: slot 0 runs A1 with A2 — A's threads meet and finish one round of real work.",
+   "patches": [
+    {
+     "id": "tg",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "A2"
+       ],
+       [
+        "1",
+        "",
+        ""
+       ],
+       [
+        "2",
+        "",
+        ""
+       ],
+       [
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Slot 1 runs B1 with B2: B makes its round too. Partners are always on stage together.",
+   "patches": [
+    {
+     "id": "tg",
+     "set": {
+      "rows": [
+       [
+        "slot",
+        "CPU 0",
+        "CPU 1"
+       ],
+       [
+        "0",
+        "A1",
+        "A2"
+       ],
+       [
+        "1",
+        "B1",
+        "B2"
+       ],
+       [
+        "2",
+        "",
+        ""
+       ],
+       [
+        "3",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Slots 2 and 3 give A and B a second round each. Total: 4 rounds of progress, 0 slots spinning. Same CPUs, same quanta: only the coordination changed.",
    "patches": [
     {
      "id": "tg",

@@ -1,0 +1,407 @@
+{
+ "version": 1,
+ "title": "A three-level walk: 39-bit address, split 9 | 9 | 9 | 12",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "A 39-bit virtual address 0x123456789 with 4 KB pages and 8-byte entries: each level's table fits in one page (4 KB / 8 B = 512 = 2^9 entries), so 9 bits index each level. On a TLB miss the walk costs 3 table reads + 1 data read.",
+ "elements": [
+  {
+   "id": "va",
+   "type": "bits",
+   "x": 20,
+   "y": 46,
+   "bits": "000000100100011010001010110011110001001",
+   "cell": 15.3846,
+   "highlight": [],
+   "narrow": {
+    "x": 10,
+    "cell": 8.2051
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 20,
+   "y": 104,
+   "w": 112,
+   "h": 66,
+   "label": "L1 read\nidx 4",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "w": 150,
+    "h": 60,
+    "size": 10
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 142,
+   "y": 104,
+   "w": 112,
+   "h": 66,
+   "label": "L1 entry\n-> L2 base",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "w": 150,
+    "h": 60,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "b0",
+   "to": "b1",
+   "tone": "muted"
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 264,
+   "y": 104,
+   "w": 112,
+   "h": 66,
+   "label": "L2 read\nidx 282",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "y": 178,
+    "w": 150,
+    "h": 60,
+    "size": 10
+   }
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "b1",
+   "to": "b2",
+   "tone": "muted"
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 386,
+   "y": 104,
+   "w": 112,
+   "h": 66,
+   "label": "L2 entry\n-> L3 base",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 178,
+    "w": 150,
+    "h": 60,
+    "size": 10
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "b2",
+   "to": "b3",
+   "tone": "muted"
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 508,
+   "y": 104,
+   "w": 112,
+   "h": 66,
+   "label": "L3 entry\n987654",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 95,
+    "y": 252,
+    "w": 150,
+    "h": 60,
+    "size": 10
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "b3",
+   "to": "b4",
+   "tone": "muted"
+  },
+  {
+   "id": "pa",
+   "type": "box",
+   "x": 245,
+   "y": 216,
+   "w": 150,
+   "h": 50,
+   "label": "PA = 0xF1206789",
+   "size": 12,
+   "tone": "success",
+   "fill": "success",
+   "narrow": {
+    "x": 95,
+    "y": 336
+   }
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "b4",
+   "to": "pa",
+   "tone": "info"
+  },
+  {
+   "id": "acc",
+   "type": "text",
+   "x": 320.0,
+   "y": 312,
+   "text": "memory accesses: 0",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 398
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "0x123456789 splits into L1 = 4 (bits 38-30), L2 = 282 (bits 29-21), L3 = 86 (bits 20-12) and offset 0x789 (bits 11-0). Each table holds 4096/8 = 512 = 2^9 entries, so 9 bits per level.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The PTBR points at the L1 table. First memory read: entry L1[4].",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 1 (L1 entry)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L1[4] gives the base of an L2 table. Second memory read: entry L2[282] from that table.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "L2 read\nidx 282"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 2 (L1 + L2 entries)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L2[282] gives the base of an L3 table. Third memory read: entry L3[86].",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26
+      ]
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "L2 read"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 3 (L1 + L2 + L3 entries)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "L3[86] = frame 987654. The innermost entry holds the frame number of the data page.",
+   "patches": [
+    {
+     "id": "b4",
+     "set": {
+      "label": "L3 entry\n987654",
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Physical address = frame concatenated with the unchanged offset: 0xF1206 << 12 | 0x789 = 0xF1206789.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "highlight": [
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38
+      ]
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "label": "PA = 0xF1206789",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU reads the data at 0xF1206789: the fourth memory access. Three levels therefore cost 3 + 1 = 4 accesses on a TLB miss - the k+1 rule.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "memory accesses: 4 (3 table reads + data)"
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each extra level costs exactly one more memory read on a miss. That is why the TLB (next lesson) matters: a TLB hit collapses this whole walk into a single data read.",
+   "patches": [
+    {
+     "id": "acc",
+     "set": {
+      "text": "k levels -> k+1 accesses; TLB hit -> 1"
+     }
+    }
+   ]
+  }
+ ]
+}
