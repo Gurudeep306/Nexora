@@ -548,7 +548,8 @@ def doubling_peel():
         els.append(text(f"r{i}", 40, y, f"{fmt_dec(xb)} × 2 = {fmt_dec(p)}", size=19, mono=True, hidden=True))
         els.append(box(f"d{i}", 300, y - 19, 44, 38, str(d), mono=True, size=20, tone="subject", hidden=True))
         els.append(text(f"k{i}", 356, y, f"keep {fmt_dec(xa)}", size=15, tone="muted", hidden=True))
-    els.append(arrow("down", [322, 40], [322, 70 + 48 * 2 + 30], tone="success", hidden=True))
+    els.append(arrow("down", [272, 40], [272, 70 + 48 * 2 + 30], tone="success", hidden=True))
+    els.append(text("downlab", 272, 52, "read top to bottom", size=14, tone="success", anchor="end", hidden=True))
     els.append(text("bits", 28, 238, "0.", size=24, mono=True, weight="bold"))
     for i in range(3):
         els.append(box(f"b{i}", 62 + 40 * i, 218, 38, 40, "", mono=True, size=22, tone="success"))
@@ -560,7 +561,7 @@ def doubling_peel():
             f"{fmt_dec(xb)} × 2 = {fmt_dec(p)}. The integer part {d} is the next bit after the point; keep the fraction {fmt_dec(xa)} for the next round.{tail}",
             (f"r{i}", {"hidden": False}), (f"d{i}", {"hidden": False}), (f"k{i}", {"hidden": False}), (f"b{i}", {"label": str(d)})))
     steps.append(step("The bits come out first-to-last from the top, so read the column downward: 0.625 = (0.101)₂ = 1/2 + 1/8.",
-                      ("down", {"hidden": False}), ("ans", {"text": "= 1/2 + 1/8 = 0.625"})))
+                      ("down", {"hidden": False}), ("downlab", {"hidden": False}), ("ans", {"text": "= 1/2 + 1/8 = 0.625"})))
     assert nl.value("0.101", 2) == x
     return spec("Repeated doubling: 0.625 to binary", 560, 270,
                 "We will double the fraction again and again. Each integer part that pops out is one bit after the point.", els, steps)
@@ -641,6 +642,78 @@ def fixed_point_bits():
     return spec("Bit weights in a 5.3 fixed-point byte", 560, 240,
                 "Eight bit cells b7 to b0 with the binary point between b3 and b2. Weights above the point are 16, 8, 4, 2, 1; below it ½, ¼, ⅛. The pattern 01011.010 is 8 + 2 + 1 + ¼ = 11.25. The format covers 0 to 31.875 in steps of ⅛.",
                 els, [])
+
+
+@scene
+def truncation_error():
+    x = F(3, 10)
+    k = 6
+    digits = nl.frac_digits(x, 2, k)
+    assert digits == "010011"
+    trunc = nl.value("0." + digits, 2)
+    err = x - trunc
+    assert trunc == F(19, 64) and err == F(1, 320)
+    x0, x1, y = 60, 500, 150
+    scale = (x1 - x0)  # maps 0…1 to the axis
+    px = lambda val: x0 + float(val) * scale
+    els = [text("head", 280, 22, "Truncating 0.3 to six binary digits: how big is the error?", anchor="middle", size=17, weight="bold"),
+           {"id": "axis", "type": "line", "points": [[x0, y], [x1, y]]},
+           text("z", x0, y + 32, "0", anchor="middle", size=15, tone="muted"),
+           text("o", x1, y + 32, "1", anchor="middle", size=15, tone="muted"),
+           {"id": "tickT", "type": "line", "points": [[px(trunc), y - 14], [px(trunc), y + 14]], "tone": "subject"},
+           text("labT", px(trunc), y + 32, f"(0.{digits})₂ = 0.296875", anchor="middle", size=15, tone="subject"),
+           {"id": "tickX", "type": "line", "points": [[px(x), y - 14], [px(x), y + 14]], "tone": "danger", "hidden": True},
+           text("labX", px(x), y - 26, "0.3", size=15, tone="danger", anchor="middle", hidden=True),
+           {"id": "errbar", "type": "line", "points": [[px(trunc), y - 60], [px(x), y - 60]], "tone": "warning", "hidden": True},
+           text("errlab", (px(trunc) + px(x)) / 2, y - 72, "", size=15, tone="warning", anchor="middle", hidden=True),
+           text("bound", 280, 236, "", size=16, mono=True, anchor="middle", hidden=True)]
+    steps = [
+        step("Double and peel six times: the digits of 0.3 in binary begin 010011, so the 6-bit truncation is (0.010011)₂ = 19/64 = 0.296875.",
+             ("tickT", {}), ("labT", {}), ("tickX", {"hidden": False}), ("labX", {"hidden": False})),
+        step(f"The dropped tail is worth less than the last kept place: error = 0.3 − 0.296875 = 0.003125 < 2⁻⁶ = 0.015625. Drawn as the gap between the two marks.",
+             ("errbar", {"hidden": False}), ("errlab", {"text": "error 0.003125 < 2⁻⁶"}),
+             ("bound", {"hidden": False, "text": "0 ≤ 0.3 − (0.010011)₂ < 2⁻⁶"})),
+        step("General rule: truncating to k digits after the point in base b leaves an error in [0, b⁻ᵏ). Rounding to nearest halves it: at most ½·b⁻ᵏ.",
+             ("bound", {"text": "truncate: < b⁻ᵏ      round: ≤ ½·b⁻ᵏ"})),
+    ]
+    assert err < F(1, 64) and err >= 0
+    return spec("Truncation error of 0.3 in six bits", 560, 260,
+                "A number line from 0 to 1. The 6-bit truncation of 0.3 is the mark at 0.296875; the true value 0.3 is slightly right of it; the gap between them is the truncation error, always smaller than 2⁻⁶.",
+                els, steps)
+
+
+@scene
+def format_design():
+    M, r = F(100), F(1, 100)
+    f = 0
+    while F(1, 2 ** f) > r:
+        f += 1
+    i = 0
+    while 2 ** i - F(1, 2 ** f) < M:
+        i += 1
+    assert (i, f) == (7, 7)
+    mn, mx, res, cnt = nl.fixed_range(i, f)
+    assert mx == F(16383, 128) and res == F(1, 128)
+    els = [text("head", 280, 22, "Design: store 0…100 with steps of at most 0.01", anchor="middle", size=17, weight="bold"),
+           text("req1", 40, 70, "", size=17, mono=True),
+           text("req2", 40, 104, "", size=17, mono=True),
+           text("res1", 40, 150, "", size=16),
+           text("res2", 40, 182, "", size=16),
+           text("ans", 280, 232, "", anchor="middle", size=18, mono=True, weight="bold", tone="success")]
+    steps = [
+        step(f"Resolution first: the step is 2⁻ᶠ, so we need 2⁻ᶠ ≤ 0.01. 2⁻⁶ = 0.015625 is too coarse; 2⁻⁷ = 0.0078125 works. So f = 7 fraction bits.",
+             ("req1", {"text": "need 2⁻ᶠ ≤ 0.01:  2⁻⁶ = 0.015625 ✗"}),
+             ("res1", {"text": "→ f = 7, step 2⁻⁷ = 0.0078125", "tone": "subject"})),
+        step(f"Range next: the largest value is 2ⁱ − 2⁻⁷ and must reach 100. 2⁶ − 2⁻⁷ = 63.9921875 is too small; 2⁷ − 2⁻⁷ = 127.9921875 works. So i = 7 integer bits.",
+             ("req2", {"text": "need 2ⁱ − 2⁻⁷ ≥ 100:  2⁶ − 2⁻⁷ ✗"}),
+             ("res2", {"text": "→ i = 7, max 2⁷ − 2⁻⁷ = 127.9921875", "tone": "subject"})),
+        step("The word is i + f = 14 bits, format 7.7: it holds 0 to 127.9921875 in steps of 0.0078125, with 2¹⁴ = 16384 values. Nothing smaller meets both requirements.",
+             ("ans", {"text": "14-bit unsigned 7.7 fixed point  (2¹⁴ = 16384 values)"})),
+    ]
+    assert i + f == 14 and cnt == 16384
+    return spec("Choosing i and f for a sensor spec", 560, 260,
+                "A design worksheet: given a required maximum of 100 and a required resolution of 0.01, pick the fraction bits first, then the integer bits, then the word length.",
+                els, steps)
 
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────

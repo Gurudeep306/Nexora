@@ -4386,6 +4386,1525 @@
     "source": "nexora"
   },
   {
+    "id": "nx-dl-01-03-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.6875$ in binary. Enter the four bits after the point read as an integer, $(d_1d_2d_3d_4)_2$.",
+    "answer": 11,
+    "solution": [
+      "Double and peel: $0.6875 \\times 2 = 1.375$ → 1; $0.375 \\times 2 = 0.75$ → 0; $0.75 \\times 2 = 1.5$ → 1; $0.5 \\times 2 = 1.0$ → 1.",
+      "Bits: $(0.1011)_2$; as an integer $(1011)_2 = 11$."
+    ],
+    "concept": "Repeated multiplication gives the bits first to last.",
+    "common_wrong": [
+      {
+        "answer": 13,
+        "why": "The bits were read bottom-to-top: $(1101)_2 = 13$."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.7$ in octal. Enter the first four digits after the point read as an octal integer, $(d_1d_2d_3d_4)_8$.",
+    "answer": 2867,
+    "solution": [
+      "Multiply by 8 and peel: $0.7 \\to 5.6$ (5), $0.6 \\to 4.8$ (4), $0.8 \\to 6.4$ (6), $0.4 \\to 3.2$ (3).",
+      "First four octal digits 5463: $(5463)_8 = 5\\cdot512 + 4\\cdot64 + 6\\cdot8 + 3 = 2867$."
+    ],
+    "concept": "Fraction to base 8 by repeated multiplication by 8.",
+    "common_wrong": [
+      {
+        "answer": 3645,
+        "why": "The digits were read in reverse order."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.921875$ in hexadecimal. Enter the first hex digit after the point (A=10 … F=15).",
+    "answer": 14,
+    "solution": [
+      "$0.921875 \\times 16 = 14.75$ → digit E, keep 0.75; $0.75 \\times 16 = 12.0$ → digit C, stop.",
+      "$0.921875 = (0.EC)_{16}$; the first digit E = 14."
+    ],
+    "concept": "Hex fraction digits come from repeated multiplication by 16.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "The second digit was given instead of the first."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q13",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $27.625$ in binary. Enter the integer part read as a binary integer, $(11011)_2$.",
+    "answer": 27,
+    "solution": [
+      "Integer: $27 = 16+8+2+1 = (11011)_2$. Fraction: $0.625\\times2=1.25$→1, $0.25\\times2=0.5$→0, $0.5\\times2=1.0$→1: $(0.101)_2$.",
+      "$27.625 = (11011.101)_2$; integer part $(11011)_2 = 27$."
+    ],
+    "concept": "Mixed numbers: convert both parts and join at the point.",
+    "common_wrong": [
+      {
+        "answer": 51,
+        "why": "The whole value's bits were concatenated and read as one integer."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q14",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these decimals have a terminating binary expansion?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$0.375$"
+      },
+      {
+        "l": "B",
+        "t": "$0.7$"
+      },
+      {
+        "l": "C",
+        "t": "$0.0625$"
+      },
+      {
+        "l": "D",
+        "t": "$5/12$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Reduce to lowest terms: $3/8$, $7/10$, $1/16$, $5/12$.",
+      "Binary terminates iff the denominator is a power of 2: $8 = 2^3$ ✓, $10$ has a 5 ✗, $16 = 2^4$ ✓, $12 = 2^2\\cdot3$ ✗."
+    ],
+    "concept": "Termination test: denominator (lowest terms) must be a power of 2 in binary.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "D's denominator 12 has a prime 3, which binary lacks."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Write $5/12$ in base 6. Enter the two digits after the point read as $(d_1d_2)_6$.",
+    "answer": 15,
+    "solution": [
+      "$12 = 2^2\\cdot3$; both primes divide 6, so it terminates. $5/12 \\times 6 = 2.5$ → 2; $0.5 \\times 6 = 3.0$ → 3.",
+      "$(0.23)_6$; digits $(23)_6 = 2\\cdot6+3 = 15$."
+    ],
+    "concept": "In base 6, denominators with only primes 2 and 3 terminate.",
+    "common_wrong": [
+      {
+        "answer": 32,
+        "why": "The digits were read as a base-10 number."
+      }
+    ],
+    "blocks": [
+      "terminates",
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q16",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$0.7$ is truncated to four binary digits after the point. Enter the truncation error multiplied by 1000.",
+    "answer": 12,
+    "solution": [
+      "$0.7$ in binary truncated to 4 bits is $(0.1011)_2 = 0.6875$.",
+      "Error $= 0.7 - 0.6875 = 0.0125$; times 1000 $= 12.5$, i.e. 75."
+    ],
+    "concept": "Truncation to k bits leaves an error in $[0, 2^{-k})$.",
+    "common_wrong": [
+      {
+        "answer": 625,
+        "why": "The kept value was subtracted from 1 instead of from 0.7."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q17",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A binary fraction is truncated to $k$ digits after the point. Which bound on the truncation error is correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The error is exactly $2^{-k}$."
+      },
+      {
+        "l": "B",
+        "t": "The error is at least 0 and strictly less than $2^{-k}$."
+      },
+      {
+        "l": "C",
+        "t": "The error is at most $2^{-(k+1)}$."
+      },
+      {
+        "l": "D",
+        "t": "The error can equal $2^{-k}$ when the dropped tail is all 1s."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The dropped tail is less than $2^{-k}$; it would equal $2^{-k}$ only for an infinite tail of 1s, which the peeling expansion never produces ($0.0111…_2$ is written $0.1_2$).",
+      "So $0 \\le x - x_{trunc} < 2^{-k}$."
+    ],
+    "concept": "Truncation error bound.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$0.0111\\dots_2 = 0.1_2$, so a tail of all 1s never appears."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q18",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$0.3$ is rounded to the nearest value with four binary digits after the point. What is the rounded value?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(0.0100)_2 = 0.25$"
+      },
+      {
+        "l": "B",
+        "t": "$(0.0101)_2 = 0.3125$"
+      },
+      {
+        "l": "C",
+        "t": "$(0.0110)_2 = 0.375$"
+      },
+      {
+        "l": "D",
+        "t": "$(0.0011)_2 = 0.1875$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$0.3 = (0.0100\\overline{1100})_2$. Neighbours at 4 bits: $0.0100_2 = 0.25$ (error 0.05) and $0.0101_2 = 0.3125$ (error 0.0125).",
+      "Nearest is $0.0101_2 = 0.3125$; rounding error $0.0125 \\le 2^{-5} = 0.03125$."
+    ],
+    "concept": "Rounding to nearest halves the truncation bound.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the truncation, not the nearest value."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q19",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An unsigned fixed-point format has 10 integer bits and 6 fraction bits. Enter the largest value multiplied by 64.",
+    "answer": 65535,
+    "solution": [
+      "Max $= 2^{10} - 2^{-6} = 65535/64$. Times 64: 65535."
+    ],
+    "concept": "Unsigned i.f max is $2^i - 2^{-f}$.",
+    "common_wrong": [
+      {
+        "answer": 65536,
+        "why": "$2^i$ was used instead of $2^i - 2^{-f}$."
+      }
+    ],
+    "blocks": [
+      "fixed-point",
+      "fixed-max"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q20",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A fixed-point format has 5 fraction bits. Enter the resolution multiplied by 1000, rounded down.",
+    "answer": 31,
+    "solution": [
+      "Resolution $= 2^{-5} = 1/32 = 0.03125$; times 1000 → 31."
+    ],
+    "concept": "Resolution is the weight of the last fraction bit.",
+    "common_wrong": [
+      {
+        "answer": 32,
+        "why": "1/32 was rounded up to 32 instead of truncating the scaled value."
+      }
+    ],
+    "blocks": [
+      "fixed-point"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q21",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "How many distinct values can a 12-bit fixed-point word hold, whatever the position of the point?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{12} - 1$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{12} = 4096$"
+      },
+      {
+        "l": "C",
+        "t": "$2^6 = 64$"
+      },
+      {
+        "l": "D",
+        "t": "It depends on the point"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Every one of the $2^{12}$ bit patterns is a distinct value; moving the point changes spacing and reach, not the count."
+    ],
+    "concept": "A word of n bits always holds $2^n$ values.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "All-zeros is a value too."
+      }
+    ],
+    "blocks": [
+      "fixed-point"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q22",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which values are exactly representable in unsigned 4.4 fixed point?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$15.9375$"
+      },
+      {
+        "l": "B",
+        "t": "$7.1$"
+      },
+      {
+        "l": "C",
+        "t": "$0.0625$"
+      },
+      {
+        "l": "D",
+        "t": "$16$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Multiply each by $2^4 = 16$: $15.9375\\cdot16 = 255$ ✓; $7.1\\cdot16 = 113.6$ ✗; $0.0625\\cdot16 = 1$ ✓; $16\\cdot16 = 256 > 255$ ✗ (out of range)."
+    ],
+    "concept": "Exact iff $x\\cdot 2^f$ is a whole number in $[0, 2^n - 1]$.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "16 was forgotten to be out of range: the max is $2^4 - 2^{-4}$."
+      }
+    ],
+    "blocks": [
+      "representable"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q23",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Is $0.1$ exactly representable in some unsigned fixed-point format with $f$ fraction bits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "No, for every $f$"
+      },
+      {
+        "l": "B",
+        "t": "Yes, when $f = 4$"
+      },
+      {
+        "l": "C",
+        "t": "Yes, when $f \\ge 10$"
+      },
+      {
+        "l": "D",
+        "t": "Only in an infinite word"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$0.1\\cdot 2^f = 2^{f}/10 = 2^{f-1}/5$ is never an integer, since 5 never divides a power of 2."
+    ],
+    "concept": "Recurring fractions are never exact in binary fixed point.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$2^{10}/10 = 102.4$ is still not a whole number."
+      }
+    ],
+    "blocks": [
+      "representable",
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q24",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A value in $[0, 200]$ must be stored unsigned with resolution at most $0.05$. Enter the smallest total number of bits needed.",
+    "answer": 13,
+    "solution": [
+      "Resolution: $2^{-4} = 0.0625 > 0.05$ fails; $2^{-5} = 0.03125 \\le 0.05$, so $f = 5$.",
+      "Range: $2^7 - 2^{-5} = 127.96875 < 200$; $2^8 - 2^{-5} = 255.96875 \\ge 200$, so $i = 8$. Total $n = 13$."
+    ],
+    "concept": "Choose f from the resolution, then i from the range.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "$f = 4$ was wrongly accepted although $0.0625 > 0.05$."
+      }
+    ],
+    "blocks": [
+      "choose-format",
+      "fixed-point"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q25",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "An 8-bit word is read as 2's-complement Q4.4 (sign inside the integer bits). What is its range and resolution?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$[-8, 7.9375]$, resolution $1/8$"
+      },
+      {
+        "l": "B",
+        "t": "$[-7.9375, 7.9375]$, resolution $1/16$"
+      },
+      {
+        "l": "C",
+        "t": "$[-8, 7.9375]$, resolution $1/16 = 0.0625$"
+      },
+      {
+        "l": "D",
+        "t": "$[-16, 15.9375]$, resolution $1/16$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The 8 bits as a 2's-complement integer range over $[-128, 127]$; scaled by $2^{-4}$: $[-8, 127/16] = [-8, 7.9375]$, step $1/16$."
+    ],
+    "concept": "Q format: 2's-complement integer scaled by $2^{-f}$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "2's complement has one extra negative value; the range is not symmetric."
+      }
+    ],
+    "blocks": [
+      "signed-q"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q26",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Encode $-2.5$ in Q4.4 (8-bit 2's complement, point after 4 bits). Enter the unsigned integer value of the 8-bit pattern.",
+    "answer": 216,
+    "solution": [
+      "$-2.5 \\times 2^4 = -40$. In 8-bit 2's complement, $-40$ is $256 - 40 = 216 = (11011000)_2$, i.e. $1101.1000$ as a Q4.4 pattern."
+    ],
+    "concept": "Signed fixed point stores the 2's-complement integer scaled by $2^{-f}$.",
+    "common_wrong": [
+      {
+        "answer": 40,
+        "why": "The sign was dropped instead of taking the 2's complement."
+      }
+    ],
+    "blocks": [
+      "signed-q"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q27",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In $(C012.25)_{16}$, enter the decimal value of the fraction part multiplied by 256.",
+    "answer": 37,
+    "solution": [
+      "Fraction part $= \\tfrac{2}{16} + \\tfrac{5}{256} = \\tfrac{37}{256} = 0.14453125$. Times 256: 37."
+    ],
+    "concept": "Hex fraction digits weigh $16^{-1}, 16^{-2}, …$.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "The fraction was read as if it were decimal 0.25."
+      }
+    ],
+    "blocks": [
+      "trap-hex-fraction"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q28",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Compute $(0.5)_8 - (0.25)_8$. Enter the two digits after the point of the octal result read as $(d_1d_2)_8$.",
+    "answer": 19,
+    "solution": [
+      "$(0.5)_8 = 5/8$, $(0.25)_8 = 21/64$. Difference $= 40/64 - 21/64 = 19/64$.",
+      "$19/64$ in octal: $19/64 \\times 8 = 2.375$ → 2; $0.375 \\times 8 = 3.0$ → 3: $(0.23)_8$. Digits $(23)_8 = 19$."
+    ],
+    "concept": "Convert to a common base, subtract, convert back.",
+    "common_wrong": [
+      {
+        "answer": 23,
+        "why": "The digits 23 were read as decimal."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q29",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the length of the recurring period of $1/10$ in binary?",
+    "answer": 4,
+    "solution": [
+      "$1/10 = (0.0\\overline{0011})_2$; the period 0011 has length 4 (the order of 2 mod 5)."
+    ],
+    "concept": "Period = multiplicative order of the base modulo the odd part of the denominator.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "The non-repeating prefix 0 was counted into the period."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q30",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $5/9$ in base 3. Enter $(d_1d_2)_3$.",
+    "answer": 5,
+    "solution": [
+      "$5/9 \\times 3 = 5/3$ → 1; $2/3 \\times 3 = 2.0$ → 2. So $(0.12)_3 = 1/3 + 2/9 = 5/9$. Digits $(12)_3 = 5$."
+    ],
+    "concept": "Repeated multiplication works in any base.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "Digits read in reverse."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q31",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the value of $(0.1011)_2$ multiplied by 16.",
+    "answer": 11,
+    "solution": [
+      "$(0.1011)_2 = 1/2 + 1/8 + 1/16 = 11/16 = 0.6875$. Times 16: 11."
+    ],
+    "concept": "Binary fraction to decimal by place values.",
+    "common_wrong": [
+      {
+        "answer": 1011,
+        "why": "The bits were read as a decimal integer."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q32",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 16-bit unsigned fixed-point format has 8 fraction bits. Enter the largest value multiplied by 256, rounded down.",
+    "answer": 65535,
+    "solution": [
+      "Max $= 2^8 - 2^{-8} = 65535/256 = 255.99609375$. Times 256: 65535."
+    ],
+    "concept": "16-bit 8.8 format.",
+    "common_wrong": [
+      {
+        "answer": 65536,
+        "why": "$2^i$ used as the max."
+      }
+    ],
+    "blocks": [
+      "fixed-point",
+      "fixed-max"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q33",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A temperature in $[0, 50]$ must be stored unsigned with resolution at most $0.1$. Enter the smallest total number of bits.",
+    "answer": 10,
+    "solution": [
+      "$2^{-3} = 0.125 > 0.1$ fails; $2^{-4} = 0.0625 \\le 0.1$, so $f = 4$.",
+      "$2^5 - 2^{-4} = 31.9375 < 50$; $2^6 - 2^{-4} = 63.9375 \\ge 50$, so $i = 6$. Total $n = 10$."
+    ],
+    "concept": "Format design from range and resolution.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "$i = 5$ was accepted although $31.9375 < 50$."
+      }
+    ],
+    "blocks": [
+      "choose-format"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q34",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many values strictly between 0 and 1 are exactly representable in unsigned 0.6 fixed point (6 fraction bits, no integer bits)?",
+    "answer": 63,
+    "solution": [
+      "Values are $k/64$ for $k = 1 … 63$ ($k=0$ is 0; the max is $1 - 2^{-6}$, so 1 is not in range). Hence 63."
+    ],
+    "concept": "Representable values in 0.f are $k \\cdot 2^{-f}$.",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "1 itself was counted, but the max is $1 - 2^{-6}$."
+      }
+    ],
+    "blocks": [
+      "representable"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q35",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which fractions terminate in base 8?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1/8$"
+      },
+      {
+        "l": "B",
+        "t": "$1/3$"
+      },
+      {
+        "l": "C",
+        "t": "$5/16$"
+      },
+      {
+        "l": "D",
+        "t": "$1/6$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Base 8 has only the prime 2. $8 = 2^3$ ✓; 3 ✗; $16 = 2^4$ ✓; $6 = 2\\cdot3$ ✗."
+    ],
+    "concept": "Termination in base $2^m$: denominator must be a power of 2.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "1/3 was wrongly accepted."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q36",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$0.7$ is truncated to three hexadecimal digits after the point. Enter the error multiplied by 4096, rounded down.",
+    "answer": 0,
+    "solution": [
+      "$0.7$ in hex truncated to 3 digits is $(0.B33)_{16} = 0.69995117$.",
+      "Error $= 0.7 - 0.69995117 = 0.00004882$; times 4096 $= 0.2$ → 0."
+    ],
+    "concept": "Truncation to k base-b digits: error $< b^{-k}$.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "The bound $16^{-3}$ was given instead of the actual error."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q37",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In an unsigned $i.f$ fixed-point format, the smallest positive value is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "0"
+      },
+      {
+        "l": "B",
+        "t": "$2^{-n}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^{-f}$, the resolution"
+      },
+      {
+        "l": "D",
+        "t": "$2^i - 2^{-f}$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The pattern with only the last fraction bit set has value $2^{-f}$. Zero is the smallest value, not the smallest positive one."
+    ],
+    "concept": "Resolution vs minimum.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Zero is the minimum; the question asks for the smallest positive."
+      }
+    ],
+    "blocks": [
+      "fixed-point",
+      "trap-max"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q38",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An unsigned fixed-point format must represent every value up to 1000 with step at most $2^{-8}$. What is the smallest word length?",
+    "options": [
+      {
+        "l": "A",
+        "t": "17 bits"
+      },
+      {
+        "l": "B",
+        "t": "18 bits"
+      },
+      {
+        "l": "C",
+        "t": "19 bits"
+      },
+      {
+        "l": "D",
+        "t": "16 bits"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$f = 8$. Need $2^i - 2^{-8} \\ge 1000$: $2^9 - 2^{-8} = 511.996 < 1000$; $2^{10} - 2^{-8} = 1023.996 \\ge 1000$, so $i = 10$. Total $n = 18$."
+    ],
+    "concept": "Word length from range + resolution.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$2^9 = 512$ was wrongly treated as enough for 1000."
+      }
+    ],
+    "blocks": [
+      "choose-format"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q39",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Write $155.625$ in hexadecimal. Enter the integer part as a decimal number plus 16 times the first fraction digit.",
+    "answer": 315,
+    "solution": [
+      "Integer: $155 = 9\\cdot16 + 11 = (9B)_{16}$. Fraction: $0.625 \\times 16 = 10.0$ → A, stop: $(0.A)_{16}$.",
+      "$155.625 = (9B.A)_{16}$. $155 + 16\\cdot10 = 315$."
+    ],
+    "concept": "Mixed number to hex.",
+    "common_wrong": [
+      {
+        "answer": 171,
+        "why": "The fraction digit A = 10 was added without the factor 16."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q40",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 16-bit word is read as 2's-complement Q8.8. Enter the largest value multiplied by 256.",
+    "answer": 32767,
+    "solution": [
+      "Integer range $[-2^{15}, 2^{15}-1]$ scaled by $2^{-8}$: $[-128, 32767/256]$.",
+      "Largest $= 32767/256 = 127.99609375$; times 256: 32767."
+    ],
+    "concept": "Q8.8 range.",
+    "common_wrong": [
+      {
+        "answer": 32768,
+        "why": "The max was taken as $2^7$ instead of $2^7 - 2^{-8}$."
+      }
+    ],
+    "blocks": [
+      "signed-q"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q41",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which are exactly representable in unsigned 5.3 fixed point?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$20.625$"
+      },
+      {
+        "l": "B",
+        "t": "$7.3$"
+      },
+      {
+        "l": "C",
+        "t": "$40$"
+      },
+      {
+        "l": "D",
+        "t": "$0.0625$"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "solution": [
+      "×8 must be whole and the value ≤ 31.875: $20.625\\cdot8 = 165$ ✓; $7.3\\cdot8 = 58.4$ ✗; $40 > 31.875$ ✗; $0.0625\\cdot8 = 0.5$ ✗."
+    ],
+    "concept": "Representability test.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "$7.3\\cdot8 = 58.4$ is not a whole number."
+      }
+    ],
+    "blocks": [
+      "representable"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "What is the period length of $1/7$ in binary?",
+    "answer": 3,
+    "solution": [
+      "$1/7 = (0.\\overline{001})_2$: period 001 has length 3, since $2^3 = 8 \\equiv 1 \\pmod 7$."
+    ],
+    "concept": "Period = order of the base mod the denominator.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The denominator was used as the period."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q43",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.2$ in base 4. Enter the length of the recurring period.",
+    "answer": 2,
+    "solution": [
+      "$1/5$ in base 4: $\\times4 = 0.8$ → 0; $0.8\\times4 = 3.2$ → 3; $0.2\\times4 = 0.8$ → 0 (0.8 repeats). $(0.\\overline{03})_4$, period 2."
+    ],
+    "concept": "Recurrence detection by a repeating fraction part.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only one period digit was counted."
+      }
+    ],
+    "blocks": [
+      "terminates",
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q44",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.85$ in binary to eight digits after the point. How many of those eight bits are 1?",
+    "answer": 5,
+    "solution": [
+      "$0.85$ in binary begins $(0.11011001)_2$; the number of 1s is 5."
+    ],
+    "concept": "Repeated multiplication.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "All eight positions were counted instead of only the 1s."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q45",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The range and resolution of an unsigned 6.6 fixed-point format are:",
+    "options": [
+      {
+        "l": "A",
+        "t": "$[0, 64]$, step $2^{-6}$"
+      },
+      {
+        "l": "B",
+        "t": "$[0, 63]$, step $2^{-6}$"
+      },
+      {
+        "l": "C",
+        "t": "$[0, 63.5]$, step $2^{-12}$"
+      },
+      {
+        "l": "D",
+        "t": "$[0, 63.984375]$, step $2^{-6} = 0.015625$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Max $= 2^6 - 2^{-6} = 4095/64 = 63.984375$; step $1/64 = 0.015625$."
+    ],
+    "concept": "Range and resolution of i.f.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The max was rounded up to $2^i$; it is one step short."
+      }
+    ],
+    "blocks": [
+      "fixed-point",
+      "fixed-max"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q46",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$1/3$ is truncated to eight binary digits. Enter the error multiplied by 256, rounded down.",
+    "answer": 0,
+    "solution": [
+      "$(0.01010101)_2 = 0.33203125$. Error $= 1/3 - 0.33203125 = 0.00130208$; times 256 $= 0.33333333$ → 0."
+    ],
+    "concept": "Truncation error computation.",
+    "common_wrong": [
+      {
+        "answer": 256,
+        "why": "The bound $2^{-8}$ was given, not the actual error."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q47",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In which of these bases does $1/6$ terminate?",
+    "options": [
+      {
+        "l": "A",
+        "t": "base 2"
+      },
+      {
+        "l": "B",
+        "t": "base 6"
+      },
+      {
+        "l": "C",
+        "t": "base 12"
+      },
+      {
+        "l": "D",
+        "t": "base 10"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$6 = 2\\cdot3$; terminates iff the base contains both primes 2 and 3: base 6 ✓, base 12 ✓, base 10 ✗, base 2 ✗."
+    ],
+    "concept": "Termination test in arbitrary bases.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Base 10 lacks the prime 3."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q48",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A fixed-point format must store values in $[0, 10]$ with resolution at most $0.001$. What is the smallest word length?",
+    "options": [
+      {
+        "l": "A",
+        "t": "13 bits"
+      },
+      {
+        "l": "B",
+        "t": "14 bits"
+      },
+      {
+        "l": "C",
+        "t": "15 bits"
+      },
+      {
+        "l": "D",
+        "t": "16 bits"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Resolution: $2^{-9} \\approx 0.00195 > 0.001$ fails; $2^{-10} = 1/1024 \\le 0.001$, so $f = 10$.",
+      "Range: $2^3 - 2^{-10} < 10$; $2^4 - 2^{-10} = 15.999 \\ge 10$, so $i = 4$. Total $n = 14$."
+    ],
+    "concept": "Format design.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$f = 9$ was accepted although $2^{-9} > 0.001$."
+      }
+    ],
+    "blocks": [
+      "choose-format"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q49",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the value of $(0.8)_{16}$ multiplied by 16.",
+    "answer": 8,
+    "solution": [
+      "$(0.8)_{16} = 8/16 = 0.5$. Times 16: 8."
+    ],
+    "concept": "Hex fraction place value.",
+    "common_wrong": [
+      {
+        "answer": 80,
+        "why": "The digit 8 was read as decimal 0.8 then scaled by 100."
+      }
+    ],
+    "blocks": [
+      "trap-hex-fraction"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q50",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about an unsigned $i.f$ fixed-point format are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It holds $2^{i+f}$ distinct values."
+      },
+      {
+        "l": "B",
+        "t": "Its maximum is $2^i$."
+      },
+      {
+        "l": "C",
+        "t": "Its resolution is $2^{-f}$."
+      },
+      {
+        "l": "D",
+        "t": "Moving the point one place left doubles the number of values."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: $2^{i+f} = 2^n$ patterns ✓. B: max is $2^i - 2^{-f}$ ✗. C: step is $2^{-f}$ ✓. D: the count is always $2^n$, so it does not change ✗."
+    ],
+    "concept": "Fixed-point properties.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The max is one step below $2^i$."
+      }
+    ],
+    "blocks": [
+      "fixed-point"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q51",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $(0.24)_8$ in binary. Enter the six bits after the point as an integer, $(d_1…d_6)_2$.",
+    "answer": 20,
+    "solution": [
+      "Each octal digit is 3 bits: $2 = 010$, $4 = 100$. So $(0.24)_8 = (0.010100)_2$; bits $(010100)_2 = 20$."
+    ],
+    "concept": "Octal to binary by 3-bit grouping.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "The octal digits were read as binary directly."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q52",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Write $0.375$ in hexadecimal. Enter the hex digit after the point (A=10 … F=15).",
+    "answer": 6,
+    "solution": [
+      "$0.375 \\times 16 = 6.0$ → 6, stop. $(0.6)_{16}$; digit 6."
+    ],
+    "concept": "Fraction to hex.",
+    "common_wrong": [
+      {
+        "answer": 96,
+        "why": "The digit 6 was scaled by 16 a second time."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q53",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A value in $[0, 1)$ is truncated to six binary digits. Which statement about the truncation error is correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is exactly $2^{-6}$."
+      },
+      {
+        "l": "B",
+        "t": "It is strictly less than $2^{-6}$, with supremum $2^{-6}$."
+      },
+      {
+        "l": "C",
+        "t": "It is at most $2^{-7}$."
+      },
+      {
+        "l": "D",
+        "t": "It is at most $2^{-5}$."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The dropped tail is $< 2^{-6}$; it can approach $2^{-6}$ arbitrarily closely but never reaches it."
+    ],
+    "concept": "Truncation bound is strict.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The bound is a strict inequality, not an equality."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q54",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these is exactly representable in unsigned 6.2 fixed point?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$63.3$"
+      },
+      {
+        "l": "B",
+        "t": "$0.3$"
+      },
+      {
+        "l": "C",
+        "t": "$31.75$"
+      },
+      {
+        "l": "D",
+        "t": "$64$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "×4 must be whole and ≤ 255: $63.3\\cdot4 = 253.2$ ✗; $0.3\\cdot4 = 1.2$ ✗; $31.75\\cdot4 = 127$ ✓; $64 > 63.75$ ✗."
+    ],
+    "concept": "Representability test.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "64 exceeds the max $2^6 - 2^{-2} = 63.75$."
+      }
+    ],
+    "blocks": [
+      "representable",
+      "fixed-max"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q55",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Encode $3.5$ in Q4.4. Enter the unsigned integer value of the 8-bit pattern.",
+    "answer": 56,
+    "solution": [
+      "$3.5 \\times 16 = 56 = (00111000)_2$; as Q4.4 the pattern is $0011.1000$; unsigned value 56."
+    ],
+    "concept": "Q encode of a positive value.",
+    "common_wrong": [
+      {
+        "answer": 35,
+        "why": "The point was ignored and 3.5 was rounded to 35."
+      }
+    ],
+    "blocks": [
+      "signed-q"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q56",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these fractions terminate in binary?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$1/2$"
+      },
+      {
+        "l": "B",
+        "t": "$1/4$"
+      },
+      {
+        "l": "C",
+        "t": "$1/5$"
+      },
+      {
+        "l": "D",
+        "t": "$1/8$"
+      },
+      {
+        "l": "E",
+        "t": "$1/16$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "solution": [
+      "Denominators 2, 4, 8, 16 are powers of 2 ✓; 5 is not ✗: $1/5 = (0.\\overline{0011})_2$."
+    ],
+    "concept": "Power-of-2 denominators terminate in binary.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "why": "1/5 recurs in binary."
+      }
+    ],
+    "blocks": [
+      "terminates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q57",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the decimal value of $(101.11)_2$ multiplied by 4.",
+    "answer": 23,
+    "solution": [
+      "$(101.11)_2 = 4 + 1 + 1/2 + 1/4 = 5.75$. Times 4: 23."
+    ],
+    "concept": "Binary mixed number to decimal.",
+    "common_wrong": [
+      {
+        "answer": 511,
+        "why": "The bits were concatenated and read as one integer."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q58",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "To store $[0, 3.9]$ with resolution at most $0.01$, the smallest unsigned fixed-point format is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "2.6 (8 bits)"
+      },
+      {
+        "l": "B",
+        "t": "3.7 (10 bits)"
+      },
+      {
+        "l": "C",
+        "t": "2.7 (9 bits)"
+      },
+      {
+        "l": "D",
+        "t": "1.7 (8 bits)"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$f = 7$ since $2^{-6} = 0.015625 > 0.01$ and $2^{-7} = 0.0078125 \\le 0.01$.",
+      "$i = 2$ since $2^1 - 2^{-7} = 1.99 < 3.9$ and $2^2 - 2^{-7} = 3.9921875 \\ge 3.9$. Format 2.7 = 9 bits."
+    ],
+    "concept": "Format design.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "2.6 has resolution $2^{-6} = 0.015625 > 0.01$."
+      }
+    ],
+    "blocks": [
+      "choose-format"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q59",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Enter the decimal value of $(0.7)_8$ multiplied by 8.",
+    "answer": 7,
+    "solution": [
+      "$(0.7)_8 = 7/8 = 0.875$. Times 8: 7."
+    ],
+    "concept": "Octal fraction place value.",
+    "common_wrong": [
+      {
+        "answer": 70,
+        "why": "The digit 7 was scaled by 10 instead of 8."
+      }
+    ],
+    "blocks": [
+      "repeated-multiplication"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dl-01-03-q60",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "For truncation to $k$ digits after the point in base $b$, which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The truncation error is always $< b^{-k}$."
+      },
+      {
+        "l": "B",
+        "t": "The truncation error can equal $b^{-k}$."
+      },
+      {
+        "l": "C",
+        "t": "Rounding to nearest gives an error $\\le \\tfrac12 b^{-k}$."
+      },
+      {
+        "l": "D",
+        "t": "The truncation error is always 0."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A ✓ (strict). B ✗ (a tail of all (b−1)s would equal $b^{-k}$, but the peeling expansion never ends that way). C ✓. D ✗."
+    ],
+    "concept": "Truncation and rounding bounds.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B confuses the supremum with an attainable error."
+      }
+    ],
+    "blocks": [
+      "truncation"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-dl-01-04-q01",
     "type": "NAT",
     "marks": 1,

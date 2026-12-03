@@ -214,6 +214,74 @@ $(0.5\overline{4631})_8$. A recurring expansion may start after some non-repeati
 :::
 ::::
 
+::::example{#ex-frac-base3 level="medium" title="A fraction in base 3" depth="standard"}
+Write $5/9$ in base 3.
+
+:::step{why="The repeated-multiplication rule works in any base, not just 2 and 16."}
+$\tfrac59 \times 3 = \tfrac53 = 1.666\dots$ → digit 1, keep $\tfrac23$.
+:::
+
+:::step{why="One more multiplication: the fraction part becomes exactly 0."}
+$\tfrac23 \times 3 = 2.0$ → digit 2, stop.
+:::
+
+:::step{why="Check with place values in base 3."}
+$(0.12)_3 = \tfrac13 + \tfrac29 = \tfrac59$.
+:::
+
+:::answer
+$5/9 = (0.12)_3$.
+:::
+::::
+
+::::example{#ex-frac-octal2 level="medium" title="One tenth in octal" depth="standard"}
+Write $0.1$ in octal and find the period.
+
+:::step{why="Multiply by 8 and peel."}
+$0.1 \to 0.8$ (0), $0.8 \to 6.4$ (6), $0.4 \to 3.2$ (3), $0.2 \to 1.6$ (1), $0.6 \to 4.8$ (4), $0.8 \to 6.4$ (6), …
+:::
+
+:::step{why="The kept fraction 0.8 returns after five rows, so the digits 6314 repeat for ever."}
+$0.1 = (0.0\overline{6314})_8$.
+:::
+
+:::answer
+$(0.0\overline{6314})_8$, period 4 after a one-digit prefix.
+:::
+::::
+
+::::example{#ex-frac-hex2 level="medium" title="A hex fraction in one digit" depth="standard"}
+Write $0.6875$ in hexadecimal.
+
+:::step{why="Multiply by 16, not 2."}
+$0.6875 \times 16 = 11.0$ → digit B (11), fraction 0: stop.
+:::
+
+:::step{why="Check."}
+$(0.B)_{16} = \tfrac{11}{16} = 0.6875$.
+:::
+
+:::answer
+$(0.B)_{16}$.
+:::
+::::
+
+::::example{#ex-frac-mixed-octal level="gate" title="A mixed number in octal" depth="standard"}
+Write $2.6$ in octal.
+
+:::step{why="Integer part by division: $2$ stays $2$."}
+Fraction $\tfrac35$: $0.6 \times 8 = 4.8$ → 4, keep $0.8$; $0.8 \times 8 = 6.4$ → 6, keep $0.4$; $0.4 \times 8 = 3.2$ → 3, keep $0.2$; $0.2 \times 8 = 1.6$ → 1, keep $0.6$.
+:::
+
+:::step{why="The kept fraction 0.6 is back: the digits 4631 repeat."}
+$2.6 = (2.\overline{4631})_8$.
+:::
+
+:::answer
+$(2.\overline{4631})_8$. Check the prefix: $\tfrac48 + \tfrac6{64} + \tfrac3{512} + \tfrac1{4096} = 0.5996…$, converging to $0.6$.
+:::
+::::
+
 :::note{#recap-mult title="Recap" depth="quick"}
 Fraction → base $b$: multiply by $b$, peel the integer part, keep the fraction, read top to
 bottom. It stops when the fraction becomes 0 and recurs when a fraction part repeats.
@@ -320,6 +388,38 @@ $1/3 = (0.1)_3 = (0.\overline{01})_2$. "Exact" is a property of the number **and
 :::
 ::::
 
+::::example{#ex-term-base4 level="medium" title="One fifth in base 4" depth="standard"}
+Write $0.2$ in base 4 and give the period.
+
+:::step{why="$0.2 = 1/5$; 5 does not divide 4, so it must recur."}
+$\tfrac15 \times 4 = 0.8$ → 0, keep $0.8$; $0.8 \times 4 = 3.2$ → 3, keep $0.2$; $0.2 \times 4 = 0.8$ → 0, and $0.8$ has been seen.
+:::
+
+:::step{why="The kept fraction repeats, so the digits 03 repeat."}
+$0.2 = (0.\overline{03})_4$.
+:::
+
+:::answer
+$(0.\overline{03})_4$, period 2. Check: $\tfrac{0}{4} + \tfrac{3}{16} + \tfrac{0}{64} + \tfrac{3}{256} + \dots = \tfrac{3/16}{1 - 1/16} = \tfrac{3}{15} = \tfrac15$.
+:::
+::::
+
+::::example{#ex-period level="gate" title="Period lengths: 1/7 and 1/10 in binary" depth="standard"}
+Find the period of $1/7$ and of $1/10$ in binary.
+
+:::step{why=" Peel until a kept fraction repeats."}
+$1/7$: $\tfrac17\to\tfrac27$ (0), $\tfrac27\to\tfrac47$ (0), $\tfrac47\to\tfrac17$ (1): the fraction $\tfrac17$ is back after three rows.
+:::
+
+:::step{why="So $1/7 = (0.\overline{001})_2$, period 3 — the order of 2 modulo 7, since $2^3 = 8 \equiv 1 \pmod 7$."}
+$1/10 = 1/(2\cdot5)$: the factor 2 gives a one-digit prefix, then the odd part 5 rules: $2^4 = 16 \equiv 1 \pmod 5$, so the period is 4: $(0.0\overline{0011})_2$.
+:::
+
+:::answer
+$1/7$: period 3. $1/10$: period 4 (after one non-repeating digit).
+:::
+::::
+
 :::trap{#trap-not-exact title="0.1 recurs, so 0.25 must too" depth="quick"}
 Students who remember "decimal fractions are not exact in binary" wrongly reject $0.25$ or
 $0.375$. Only denominators with a prime other than 2 cause recurrence: $0.25 = 1/4 = (0.01)_2$
@@ -347,6 +447,83 @@ Rounding to the nearest $k$-digit value halves the bound: the error is at most $
 
 **Sanity check.** $0.3$ truncated to 6 bits had error $0.003125 < 2^{-6} = 0.015625$. ✓
 :::
+
+:::viz{#trunc-err spec="truncation-error" mode="animate" depth="standard"}
+:::
+
+### Worked examples: truncation and rounding
+
+::::example{#ex-trunc-13 level="gate" title="Truncating 1/3 to five bits" depth="standard"}
+$\tfrac13$ is truncated to five binary digits. Find the truncated value and the error.
+
+:::step{why="Peel five bits."}
+$\tfrac13 \to \tfrac23$ (0), $\tfrac23 \to \tfrac13$ (1), then the cycle 01 repeats: digits $01010$.
+:::
+
+:::step{why="The truncated value is $(0.01010)_2 = \tfrac{10}{32} = \tfrac5{16} = 0.3125$."}
+Error $= \tfrac13 - \tfrac5{16} = \tfrac{16 - 15}{48} = \tfrac1{48} \approx 0.0208$.
+:::
+
+:::step{why="Check the bound: the error must be less than $2^{-5} = 0.03125$."}
+$1/48 \approx 0.0208 < 0.03125$. ✓
+:::
+
+:::answer
+Truncated value $0.3125$; error $\tfrac1{48} \approx 0.0208 < 2^{-5}$.
+:::
+::::
+
+::::example{#ex-round level="medium" title="Rounding 0.3 to four bits (vs truncating)" depth="standard"}
+Round $0.3$ to the nearest value with four binary digits; compare with truncation.
+
+:::step{why="$0.3 = (0.0100\overline{1100})_2$. The two neighbouring 4-bit values are $(0.0100)_2 = 0.25$ and $(0.0101)_2 = 0.3125$."}
+Errors: $|0.3 - 0.25| = 0.05$; $|0.3 - 0.3125| = 0.0125$.
+:::
+
+:::step{why="The nearer value wins: rounding gives $(0.0101)_2 = 0.3125$."}
+Rounding error $0.0125 \le \tfrac12 \cdot 2^{-4} = 0.03125$. ✓ Truncation would have given $0.25$ with error $0.05 < 2^{-4} = 0.0625$.
+:::
+
+:::answer
+Rounded: $(0.0101)_2 = 0.3125$ (error 0.0125); truncated: $(0.0100)_2 = 0.25$ (error 0.05).
+:::
+::::
+
+::::example{#ex-trunc-085 level="medium" title="Truncating 0.85 to eight bits" depth="standard"}
+$0.85$ is truncated to eight binary digits. Find the truncated value and the error.
+
+:::step{why="Peel eight bits."}
+$0.85 = (0.11011001\dots)_2$: doubling gives bits $1,1,0,1,1,0,0,1$.
+:::
+
+:::step{why="The truncated value is $(0.11011001)_2 = \tfrac{217}{256} = 0.84765625$."}
+Error $= 0.85 - 0.84765625 = \tfrac{3}{1280} = 0.00234375$.
+:::
+
+:::step{why="Check the bound."}
+$0.00234375 < 2^{-8} = 0.00390625$. ✓
+:::
+
+:::answer
+Truncated value $0.84765625$; error $0.00234375 < 2^{-8}$.
+:::
+::::
+
+::::example{#ex-round-13 level="gate" title="Rounding 1/3 to four bits" depth="standard"}
+Round $\tfrac13$ to the nearest four-bit binary fraction.
+
+:::step{why="$\tfrac13 = (0.\overline{01})_2 = 0.01010101\dots$ The 4-bit neighbours are $(0.0101)_2 = 0.3125$ and $(0.0110)_2 = 0.375$."}
+Errors: $|\tfrac13 - 0.3125| = \tfrac1{48} \approx 0.0208$; $|\tfrac13 - 0.375| = \tfrac1{24} \approx 0.0417$.
+:::
+
+:::step{why="The nearer value is $0.0101_2$; its error satisfies the rounding bound."}
+$\tfrac1{48} \le \tfrac12 \cdot 2^{-4} = 0.03125$. ✓
+:::
+
+:::answer
+$(0.0101)_2 = 0.3125$.
+:::
+::::
 
 ## Fixed-point numbers
 
@@ -399,6 +576,9 @@ Suppose values from $0$ up to $M$ must be stored with a step no coarser than $r$
 **Sanity check.** $M = 100$, $r = 0.01$: $2^{-6} = 0.015625$ is too coarse and $2^{-7} = 0.0078125$
 is fine, so $f = 7$; $2^6 = 64$ is too small and $2^7 = 128$ is enough, so $i = 7$. A 14-bit
 7.7 format covers $0$ to $127.9921875$ in steps of $0.0078125$.
+:::
+
+:::viz{#fmt-design spec="format-design" mode="animate" depth="standard"}
 :::
 
 :::viz{#fp-bits spec="fixed-point-bits" mode="static" depth="standard"}
@@ -582,6 +762,88 @@ $31.875$ is exact (it is the maximum, $11111.111$); $31.9$ is not.
 :::
 ::::
 
+::::example{#ex-fx-16bit level="easy" title="A 16-bit 8.8 format" depth="standard"}
+An unsigned 16-bit format has 8 fraction bits. Give its range, resolution and value count.
+
+:::step{why="$i = 16 - 8 = 8$."}
+Resolution $2^{-8} = 1/256 = 0.00390625$.
+:::
+
+:::step{why="Max $= 2^8 - 2^{-8} = 65535/256 = 255.99609375$."}
+Values: $2^{16} = 65536$.
+:::
+
+:::answer
+$[0, 255.99609375]$ in steps of $0.00390625$; 65536 values.
+:::
+::::
+
+::::example{#ex-fx-design2 level="gate" title="Design for a bigger spec: range 1000, step 0.001" depth="standard"}
+Values up to $1000$ must be stored unsigned with step at most $0.001$. Find the smallest format.
+
+:::step{why="$2^{-9} = 1/512 \approx 0.00195$ is too coarse; $2^{-10} = 1/1024 \approx 0.000977 \le 0.001$. So $f = 10$."}
+:::
+
+:::step{why="Need $2^i - 2^{-10} \ge 1000$: $i = 9$ gives $511.999 < 1000$; $i = 10$ gives $1023.999 \ge 1000$."}
+:::
+
+:::step{why="Total $n = 10 + 10 = 20$ bits, format 10.10: max $1048575/1024 = 1023.9990234375$, step $1/1024$."}
+:::
+
+:::answer
+20-bit unsigned 10.10 fixed point.
+:::
+::::
+
+::::example{#ex-q-signed level="gate" title="Encoding −2.5 in Q4.4" depth="standard"}
+Encode $-2.5$ in 8-bit 2's-complement Q4.4 and check the range.
+
+:::step{why="Scale: $-2.5 \times 2^4 = -40$."}
+:::
+
+:::step{why="8-bit 2's complement of $-40$ is $256 - 40 = 216 = (11011000)_2$."}
+As Q4.4 the pattern reads $1101.1000$.
+:::
+
+:::step{why="Range check: Q4.4 covers $[-2^3, 2^3 - 2^{-4}] = [-8, 7.9375]$; $-2.5$ is inside. Decode: $1101.1000$ as 2's complement is $-40$, scaled by $2^{-4}$ gives $-2.5$. ✓"}
+:::
+
+:::answer
+$1101.1000$ (unsigned integer 216).
+:::
+::::
+
+::::example{#ex-hex-frac-read level="medium" title="Reading the fraction part of a hex number" depth="standard"}
+What is the decimal value of the fraction part of $(C012.25)_{16}$?
+
+:::step{why="The digits after the point belong to the numeral's own base, so they weigh $16^{-1}$ and $16^{-2}$, not $10^{-1}$ and $10^{-2}$."}
+$\tfrac{2}{16} + \tfrac{5}{256}$.
+:::
+
+:::step{why="Put over a common denominator and convert."}
+$\tfrac{2}{16} + \tfrac{5}{256} = \tfrac{32 + 5}{256} = \tfrac{37}{256} = 0.14453125$.
+:::
+
+:::answer
+$0.14453125$ — not $0.25$.
+:::
+::::
+
+::::example{#ex-octal-sub level="gate" title="Subtracting octal fractions" depth="standard"}
+Compute $(0.5)_8 - (0.25)_8$ and give the octal result.
+
+:::step{why="Convert to fractions: $(0.5)_8 = 5/8$, $(0.25)_8 = 2/8 + 5/64 = 21/64$."}
+Difference $= 40/64 - 21/64 = 19/64$.
+:::
+
+:::step{why="Convert back to octal by repeated multiplication: $19/64 \times 8 = 2.375$ → 2; $0.375 \times 8 = 3.0$ → 3, stop."}
+:::
+
+:::answer
+$(0.23)_8$. Check: $\tfrac28 + \tfrac3{64} = \tfrac{19}{64}$.
+:::
+::::
+
 :::trap{#trap-max title="Giving 2^i as the fixed-point maximum" depth="quick"}
 The all-ones pattern is $2^i - 2^{-f}$, one resolution step below $2^i$. GATE 2017 offers "0 to
 $2^i$" as a distractor. Also, the smallest value of an unsigned format is $0$, not $2^{-f}$
@@ -644,6 +906,158 @@ All five previous-year questions for this lesson, from the easiest to the hardes
 :::
 
 :::practice{id="nx-dl-01-03-q09" depth="standard"}
+:::
+:::practice{id="nx-dl-01-03-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-03-q60" depth="standard"}
 :::
 
 ## Summary

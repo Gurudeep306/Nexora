@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "title": "Choosing i and f for a sensor spec",
+ "width": 560,
+ "height": 260,
+ "intro": "A design worksheet: given a required maximum of 100 and a required resolution of 0.01, pick the fraction bits first, then the integer bits, then the word length.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "Design: store 0…100 with steps of at most 0.01",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "req1",
+   "type": "text",
+   "x": 40,
+   "y": 70,
+   "text": "",
+   "size": 17,
+   "mono": true
+  },
+  {
+   "id": "req2",
+   "type": "text",
+   "x": 40,
+   "y": 104,
+   "text": "",
+   "size": 17,
+   "mono": true
+  },
+  {
+   "id": "res1",
+   "type": "text",
+   "x": 40,
+   "y": 150,
+   "text": "",
+   "size": 16
+  },
+  {
+   "id": "res2",
+   "type": "text",
+   "x": 40,
+   "y": 182,
+   "text": "",
+   "size": 16
+  },
+  {
+   "id": "ans",
+   "type": "text",
+   "x": 280,
+   "y": 232,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "mono": true,
+   "weight": "bold",
+   "tone": "success"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Resolution first: the step is 2⁻ᶠ, so we need 2⁻ᶠ ≤ 0.01. 2⁻⁶ = 0.015625 is too coarse; 2⁻⁷ = 0.0078125 works. So f = 7 fraction bits.",
+   "patches": [
+    {
+     "id": "req1",
+     "set": {
+      "text": "need 2⁻ᶠ ≤ 0.01:  2⁻⁶ = 0.015625 ✗"
+     }
+    },
+    {
+     "id": "res1",
+     "set": {
+      "text": "→ f = 7, step 2⁻⁷ = 0.0078125",
+      "tone": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Range next: the largest value is 2ⁱ − 2⁻⁷ and must reach 100. 2⁶ − 2⁻⁷ = 63.9921875 is too small; 2⁷ − 2⁻⁷ = 127.9921875 works. So i = 7 integer bits.",
+   "patches": [
+    {
+     "id": "req2",
+     "set": {
+      "text": "need 2ⁱ − 2⁻⁷ ≥ 100:  2⁶ − 2⁻⁷ ✗"
+     }
+    },
+    {
+     "id": "res2",
+     "set": {
+      "text": "→ i = 7, max 2⁷ − 2⁻⁷ = 127.9921875",
+      "tone": "subject"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The word is i + f = 14 bits, format 7.7: it holds 0 to 127.9921875 in steps of 0.0078125, with 2¹⁴ = 16384 values. Nothing smaller meets both requirements.",
+   "patches": [
+    {
+     "id": "ans",
+     "set": {
+      "text": "14-bit unsigned 7.7 fixed point  (2¹⁴ = 16384 values)"
+     }
+    }
+   ]
+  }
+ ]
+}

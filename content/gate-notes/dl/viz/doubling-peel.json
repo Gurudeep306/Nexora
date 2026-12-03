@@ -118,14 +118,25 @@
    "id": "down",
    "type": "arrow",
    "from": [
-    322,
+    272,
     40
    ],
    "to": [
-    322,
+    272,
     196
    ],
    "tone": "success",
+   "hidden": true
+  },
+  {
+   "id": "downlab",
+   "type": "text",
+   "x": 272,
+   "y": 52,
+   "text": "read top to bottom",
+   "size": 14,
+   "tone": "success",
+   "anchor": "end",
    "hidden": true
   },
   {
@@ -278,6 +289,12 @@
    "patches": [
     {
      "id": "down",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "downlab",
      "set": {
       "hidden": false
      }
