@@ -201,7 +201,7 @@
     {
      "id": "out",
      "set": {
-      "text": "counter=200000"
+      "text": ""
      }
     }
    ]
@@ -247,7 +247,7 @@
     {
      "id": "out",
      "set": {
-      "text": ""
+      "text": "counter=200000"
      }
     }
    ]

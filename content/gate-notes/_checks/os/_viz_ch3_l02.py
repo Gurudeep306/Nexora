@@ -668,7 +668,7 @@ def mutex_lock():
             steps.append({"caption": e["cap"], "patches": [
                 {"id": "c", "set": {"current": e["code"]}},
                 {"id": "status", "set": {"text": e["status"]}},
-                {"id": "out", "set": {"text": "counter=200000" if e["code"] == 4 else ""}},
+                {"id": "out", "set": {"text": "counter=200000" if e["code"] == 6 else ""}},
             ]})
         return {"title": "Mutex lock: block instead of spin", "height": 280 if wide else 300, "intro": "", "elements": els, "steps": steps}
     spec = responsive(build)
@@ -679,17 +679,16 @@ def mutex_lock():
 
 # ── 15. Priority inversion ───────────────────────────────────────────────────
 def priority_inversion():
-    gantt = [("L", 0, 2, "accent"), ("M", 2, 6, "warning"), ("H", 6, 8, "danger")]
+    gantt = [("L", 0, 2, "accent"), ("M", 2, 6, "warning"), ("L", 6, 7, "accent"), ("H", 7, 9, "danger")]
     events = [
-        (0, "L (low priority) acquires the lock at t=0 and starts its critical section.", [], "L holds the lock"),
-        (1, "L keeps running its CS (0–2 shown as the first bar). Nobody else needs the CPU yet.", [], "L in CS"),
-        (2, "H (high priority) arrives at t=2 and preempts L — but H's next step needs the lock, which L holds. H blocks on the lock.", ["M", "H*"], "H blocked; M ready"),
-        (3, "H is blocked, so the scheduler picks the highest READY process: M (medium), which needs no lock. M runs from t=2.", ["M", "H*"], "M runs 2–6"),
-        (4, "M continues (2–6). H — the most important process — cannot run because it waits for the lock.", ["M", "H*"], "priority inversion!"),
-        (5, "M is still running at t=5. H waits behind a medium-priority process: that is priority inversion.", ["M", "H*"], "H still waiting"),
-        (6, "L resumes, finishes its CS and releases the lock at t=6. (L holds the lock from t=0 to t=6; the first bar shows L running 0–2, then M 2–6 while H is blocked.)", ["H"], "L releases at 6"),
-        (7, "With the lock free at t=6, H finally becomes ready and preempts M.", ["H"], "H ready"),
-        (8, "H runs 6–8 and finishes. H was delayed from t=2 to t=6 by M. Fix: priority inheritance — while L holds the lock, L runs at H's priority, so M never preempts it.", [], "H runs 6–8"),
+        (0, "L (low priority) acquires the lock at t=0 and starts its critical section, which needs 3 units of CPU.", [], "L holds the lock"),
+        (2, "H (high priority) arrives at t=2 and preempts L, but H's next step needs the lock, which L holds. H blocks. M (medium, needs no lock) also becomes ready at t=2.", ["M", "L", "H*"], "H blocked; M ready"),
+        (3, "H is blocked, so the scheduler runs the highest READY process: M. L, which could finish its critical section and free the lock, has lower priority than M and waits.", ["L", "H*"], "M runs, L waits"),
+        (4, "Halfway through M's run. L still holds the lock but never gets the CPU, so the lock cannot be freed while M runs.", ["L", "H*"], "lock stuck with L"),
+        (5, "M is still running at t=5. H, the most important process, waits behind a medium-priority process that has nothing to do with the lock: that is priority inversion.", ["L", "H*"], "priority inversion!"),
+        (6, "M finishes at t=6. Now L is the highest ready process; it resumes its critical section.", ["H*"], "L resumes"),
+        (7, "L finishes its critical section and releases the lock at t=7. H becomes ready and preempts L at once.", ["L"], "L releases at 7"),
+        (9, "H runs 7–9 and finishes. H arrived at 2 but started at 7: 4 of those 5 units were M's. Fix: priority inheritance. While L holds the lock it runs at H's priority, so M cannot preempt it; L would finish at 3 and H would start at 3.", ["L"], "H runs 7–9"),
     ]
 
     def build(W):
@@ -697,7 +696,7 @@ def priority_inversion():
         pad = 16 if wide else 10
         bars = [{"from": a, "to": b, "label": n, "tone": t, "fill": t} for n, a, b, t in gantt]
         els = [
-            {"id": "g", "type": "gantt", "x": pad, "y": 46, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": 8,
+            {"id": "g", "type": "gantt", "x": pad, "y": 46, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": 9,
              "bars": [], "cursor": 0, "label": "CPU (one core)"},
             {"id": "rq", "type": "queue", "x": pad, "y": 142, "cell": 52 if wide else 46, "items": [], "cap": 3, "label": "ready queue (H* = blocked, not ready)", "mono": True},
             {"id": "blk", "type": "box", "x": pad, "y": 200, "w": (W - 2 * pad) / 2 - 6, "h": 40, "label": "H: blocked on lock", "tone": "danger", "fill": "danger", "size": 12},
@@ -706,12 +705,12 @@ def priority_inversion():
         ]
         steps = []
         for t, cap, rq, know in events:
-            shown = [b for b in bars if b["to"] <= t] if t < 8 else bars
+            shown = [dict(b, to=min(b["to"], t)) for b in bars if b["from"] < t]
             steps.append({"caption": cap, "patches": [
                 {"id": "g", "set": {"bars": [dict(b) for b in shown], "cursor": t}},
                 {"id": "rq", "set": {"items": rq}},
-                {"id": "blk", "set": {"hidden": t < 2}},
-                {"id": "cs", "set": {"hidden": t >= 6}},
+                {"id": "blk", "set": {"hidden": t < 2 or t >= 7}},
+                {"id": "cs", "set": {"hidden": t >= 7}},
                 {"id": "know", "set": {"text": know}},
             ]})
         return {"title": "Priority inversion", "height": 330 if wide else 350, "intro": "", "elements": els, "steps": steps}

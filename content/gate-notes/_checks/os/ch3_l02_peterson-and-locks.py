@@ -215,7 +215,21 @@ old, nxt = L.fetch_add(nxt, 1); assert old == 2 and nxt == 3
 assert P["nx-os-03-02-q09"]["answer"] == 1 and ev[5]["L"] == 1
 assert P["nx-os-03-02-q10"]["answer"] == 10
 assert P["nx-os-03-02-q11"]["answer"] == "A"
-assert P["nx-os-03-02-q12"]["answer"] == 6
+def _prio_inversion_start(inherit):
+    # one core, priority scheduler, unit steps: L (low) holds the lock from 0 and needs 3 units;
+    # H (high) arrives at 2 and needs the lock; M (medium, no lock) arrives at 2 and needs 4 units.
+    left, t, lock = {"L": 3, "M": 4}, 0, "L"
+    while True:
+        ready = [p for p in ("H", "M", "L") if (p != "H" or (t >= 2 and lock is None)) and (p == "H" or (left[p] > 0 and (p == "L" or t >= 2)))]
+        if "H" in ready:
+            return t
+        prio = {"M": 2, "L": 3 if inherit and t >= 2 else 1}
+        p = max(ready, key=lambda x: prio[x])
+        left[p] -= 1; t += 1
+        if p == "L" and left["L"] == 0:
+            lock = None
+assert _prio_inversion_start(False) == P["nx-os-03-02-q12"]["answer"] == 7
+assert _prio_inversion_start(True) == 3
 assert P["nx-os-03-02-q13"]["answer"] == ["A", "C"]
 assert P["nx-os-03-02-q14"]["answer"] == "B" and it07()
 for q in P.values():

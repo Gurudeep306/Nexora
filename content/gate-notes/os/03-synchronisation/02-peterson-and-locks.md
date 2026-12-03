@@ -656,22 +656,23 @@ priority, so M cannot preempt it and H is delayed only by L's critical section.
 :::viz{#prio-viz spec="os-peterson-and-locks-prio" mode="animate" depth="standard"}
 :::
 
-In the animation: L runs 0–2 holding the lock, H arrives at 2 and blocks, M runs 2–6, L releases at 6
-and H finally runs 6–8. H was delayed by 4 units of M's time — pure inversion. (Mars Pathfinder, 1997,
+In the animation: L runs 0–2 holding the lock (its critical section needs 3 units), H arrives at 2 and
+blocks, M runs 2–6, only then does L get the CPU back, finish at 7 and release the lock, and H finally
+runs 7–9. H waited 5 units, and 4 of them were M's: pure inversion. (Mars Pathfinder, 1997,
 was famously hit by exactly this.)
 
 ::::example{#ex-prio level="medium" title="How long is H delayed?" depth="standard"}
 In the animation's schedule, H arrives at t=2. When does H start running, and which process caused the
-delay?
+delay? When would H start with priority inheritance?
 
-:::step{why="H blocks on L's lock from t=2; M is the highest ready process, so M runs 2–6."}
-H starts at t=6, delayed 4 units — by M, not by L.
+:::step{why="H blocks on L's lock from t=2; M is the highest ready process, so M runs 2–6; L then runs 6–7 and releases the lock."}
+H starts at t=7, delayed 5 units: 4 by M and 1 by the rest of L's critical section.
 :::
 
 :::answer
-H starts at t=6; the delay beyond L's CS is caused by M (2–6). With priority inheritance, L would run
-at H's priority while holding the lock and M would never preempt, so H would start as soon as L
-releases.
+H starts at t=7; the delay beyond L's critical section is caused by M (2–6). With priority
+inheritance, L would run at H's priority while holding the lock, M would never preempt it, L would
+release at t=3 and H would start at t=3.
 :::
 ::::
 

@@ -919,18 +919,27 @@
     "id": "nx-os-03-02-q12",
     "type": "NAT",
     "marks": 2,
-    "text": "On one core with a priority scheduler: low-priority L holds a lock from t = 0 and releases it at t = 6; high-priority H arrives at t = 2 and blocks on the lock; medium-priority M (needing no lock) is ready from t = 2. At what time does H start running?",
-    "answer": 6,
+    "text": "On one core with a priority scheduler: low-priority L takes a lock at t = 0 and needs 3 units of CPU to finish its critical section and release it; high-priority H arrives at t = 2 and blocks on the lock; medium-priority M (needing no lock) is ready from t = 2 and needs 4 units. At what time does H start running?",
+    "answer": 7,
     "solution": [
-      "H preempts L at t = 2 but blocks on the lock, so H is not ready.",
-      "M is the highest-priority READY process and runs from t = 2 to t = 6 — priority inversion.",
-      "When L releases the lock at t = 6, H becomes ready and runs: H starts at t = 6."
+      "L runs 0–2 (2 of its 3 units). H arrives at t = 2, preempts L, but blocks on the lock, so H is not ready.",
+      "M is the highest-priority READY process and runs from t = 2 to t = 6: priority inversion.",
+      "L is now the highest ready process: it runs 6–7, finishes its critical section and releases the lock.",
+      "H becomes ready at t = 7 and preempts at once: H starts at t = 7."
     ],
     "concept": "Priority inversion delays H behind M until the lock is released.",
     "common_wrong": [
       {
         "answer": 2,
-        "why": "H arrives at 2 but cannot run: it blocks on L's lock, and M outranks it while blocked."
+        "why": "H arrives at 2 but cannot run: it blocks on L's lock."
+      },
+      {
+        "answer": 6,
+        "why": "When M finishes, the lock is still held: L must first run its last unit and release it."
+      },
+      {
+        "answer": 3,
+        "why": "That is the start time with priority inheritance, not with a plain priority scheduler."
       }
     ],
     "blocks": [
