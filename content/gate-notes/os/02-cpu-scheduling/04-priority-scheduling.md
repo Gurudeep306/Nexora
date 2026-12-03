@@ -107,7 +107,10 @@ option that corresponds to the wrong convention as a distractor. Before drawing 
 
 ## Non-preemptive priority
 
-Like every policy, priority scheduling has a non-preemptive and a preemptive form. In the
+Picture a bank with a single counter. The clerk finishes serving the customer standing there —
+counting every note, however long it takes — and only then looks at the queue to choose whom to
+serve next, even if someone clearly more important is waiting. Like every policy, priority
+scheduling has a non-preemptive and a preemptive form. In the
 **non-preemptive** form, priorities matter only when the CPU becomes free.
 
 :::definition{#nonpreemptive-priority term="Non-preemptive priority scheduling" depth="standard"}
@@ -120,6 +123,10 @@ So the method of [scheduling basics](lesson:scheduling-basics) applies with one 
 decision point, instead of taking the head of a FIFO queue, take the highest-priority process present at
 that moment. The trap is the word "present". A process that has not yet arrived cannot be chosen, no
 matter how important it is.
+
+**Why it matters in GATE:** IT 2005 asks for the same jobs under both forms and the two answers differ
+(30 against 42 for the middle job). **Common mistake:** choosing a process that arrives later than the
+decision point, because it looks more important on paper.
 
 ### Worked examples: non-preemptive priority
 
@@ -170,7 +177,9 @@ arrived earlier goes first (that is FCFS among equals, the usual default).
 
 ## Preemptive priority scheduling
 
-In the **preemptive** form, the scheduler also acts when a process becomes ready (it arrives, or it comes
+Now picture the same emergency room as before, but with a rule posted on the wall: the moment a more
+urgent patient arrives, the doctor leaves the current treatment — bandage half done — and takes the
+new patient. In the **preemptive** form, the scheduler also acts when a process becomes ready (it arrives, or it comes
 back from I/O). If the newcomer is more important than the running process, it takes the CPU at once.
 
 :::definition{#preemptive-priority term="Preemptive priority scheduling" depth="standard"}
@@ -184,6 +193,17 @@ The word "strictly" matters. Preempting for an *equal* priority would buy nothin
 important) and would cost a context switch, so no textbook scheduler does it and GATE questions assume it
 is not done. The same rule appears in SRTF, where an arrival preempts only if its burst is strictly
 shorter than the running process's remaining time.
+
+**Why it matters in GATE:** GATE 2017 is exactly this — five processes, preemptive priority, and the
+average waiting time comes out to 29; watch it worked step by step in the scenes `os-prio-pyq-2017` and
+`os-prio-pyq-2017b` at the end of the lesson. **Common mistake:** preempting on an equal priority; only
+a strictly higher priority preempts.
+
+The whole decision fits in nine lines of code. The animation runs the running example through them,
+with the current line highlighted, the ready queue on the right and the Gantt chart below.
+
+:::viz{#prio-code-viz spec="os-prio-code" mode="animate" depth="standard"}
+:::
 
 The animation runs the running example under preemptive priority. The ready queue is drawn in priority
 order, best first; each item is written as name·priority.
@@ -369,12 +389,18 @@ low-priority one.
 
 ## Priority with I/O
 
-When processes do I/O, the moment a process **comes back from I/O** is a decision point just like an
+Think of a doctor on ward rounds. While the doctor walks the ward, a nurse's pager can interrupt: the
+moment a lab result arrives for a waiting patient, the doctor re-checks who is most urgent and may
+switch. When processes do I/O, the moment a process **comes back from I/O** is a decision point just like an
 arrival: a preemptive scheduler compares its priority with the running process's. This is how an
 interactive process with a high priority gets the CPU back the instant its key press or disk block
 arrives. The rest of the method is the same as in [scheduling basics](lesson:scheduling-basics): track
 the CPU row and each process's I/O separately, and assume each process has its own device unless told
 otherwise.
+
+**Why it matters in GATE:** IT 2006 gives CPU and I/O bursts and asks for finish times; the two I/O
+returns are the moments everything changes. **Common mistake:** treating only arrivals as decision
+points and forgetting that a return from I/O can preempt.
 
 :::viz{#prio-io-viz spec="os-prio-io" mode="animate" depth="standard"}
 :::
@@ -410,8 +436,15 @@ gives 15. ✓
 
 ## Starvation and aging
 
-The emergency-room danger is real for a computer. If high-priority processes keep arriving, a
+Picture a 24-hour photocopy shop. Every new customer announces "urgent, one page only" and the shop
+always takes them next, so the customer with the 200-page thesis at the back of the queue may wait
+until morning — or forever, if the urgent ones keep coming. The emergency-room danger is real for a
+computer. If high-priority processes keep arriving, a
 low-priority process can wait without limit.
+
+**Why it matters in GATE:** GATE 2023 asks which policies can starve a process; the test is "can later
+arrivals overtake a waiting one without limit?". **Common mistake:** saying FCFS or round robin can
+starve — new arrivals join the tail, so the wait is bounded.
 
 :::definition{#starvation term="Starvation (indefinite blocking)" depth="standard"}
 A process **starves** if it is ready to run but the scheduler keeps choosing other processes, so that its
@@ -455,6 +488,15 @@ are later). That last part is a finite wait, so the total wait is bounded.
 A practical detail: once an aged process has run, systems usually restore its normal priority, so that
 aging does not permanently promote it. In our simulations an aged process keeps its improved priority
 until its burst ends, which is enough for every GATE-style question.
+
+:::trick{#trick-aging title="Aging arithmetic in one line" depth="standard"}
+To reach priority 0, a process with starting number $p$ that loses 1 every $k$ units waits at most
+$p \cdot k$ units. To be **strictly better** than a stream at priority $s$, it only needs to reach
+$s - 1$, i.e. $(p - s + 1) \cdot k$ units — often much less. Worked use: a process enters at 100
+while a stream at 20 keeps the CPU busy, with a drop every 10 ms. Reaching 0 takes $100 \cdot 10 =
+1000$ ms, but strictly beating the stream needs only $(100 - 20 + 1) \cdot 10 = 810$ ms; at 800 ms it
+merely ties at 20.
+:::
 
 ### Worked examples: starvation and aging
 
@@ -530,9 +572,16 @@ all processes arrive together, this rule is round robin with quantum $T$, which 
 
 ## Priority with round robin among equals
 
-Real systems have few priority values and many processes, so many processes share each value. FCFS
+Back at the railway station: suppose the senior-citizen counter has three windows. People of the same
+kind still have to take a number and be called in turn, or one person would stand at the window
+arguing for an hour. Real systems have few priority values and many processes, so many processes share
+each value. FCFS
 among equals would let one CPU-bound process at a priority level hold the CPU against all its equals.
 The standard combination is therefore: **priority between levels, round robin within a level**.
+
+**Why it matters in GATE:** questions that say "one queue per priority, round robin inside each" expect
+exactly this schedule. **Common mistake:** letting a lower level run while a higher level still has
+work — levels never share the CPU.
 
 :::definition{#rr-among-equals term="Priority with round robin" depth="standard"}
 Keep one ready queue per priority value. Always serve the highest-priority non-empty queue; inside it,
@@ -568,8 +617,18 @@ things fair *within* a level.
 
 ## Priority inversion: when priorities backfire
 
-Priorities have one surprising failure that involves locks. It belongs to Chapter 3 (synchronisation),
+Picture the key of the VIP room hanging on the intern's desk. The intern (low priority) has it and is
+slowly packing up; the CEO (high priority) is waiting at the door; and a manager (medium priority),
+who needs nothing from the room, keeps calling the intern away to sign papers. The CEO ends up
+waiting for the manager. Priorities have one surprising failure that involves locks. It belongs to Chapter 3 (synchronisation),
 where it is solved, but every scheduling student should know its shape.
+
+:::viz{#inversion-viz spec="os-inversion" mode="animate" depth="standard"}
+:::
+
+**Why it matters in GATE:** questions describe the shape (H blocked on L's lock, M preempting L) and ask
+how long H waits with and without inheritance. **Common mistake:** forgetting that M — which needs no
+lock — is what actually delays H.
 
 :::definition{#priority-inversion term="Priority inversion" depth="standard"}
 **Priority inversion** happens when a high-priority process H waits for a resource (a lock) held by a
@@ -748,6 +807,13 @@ their quanta and sink, where they run only when no short job is waiting, again a
 Interactive processes, which run briefly and then block for input, keep finding themselves in the top
 queue and get fast response.
 
+:::trick{#trick-mlfq-queue title="Which queue does a job finish in? (no simulation)" depth="standard"}
+Add the quanta up: a job needing $b$ units finishes in the first queue $k$ with
+$b \le q_0 + q_1 + \dots + q_k$. Worked use: quanta 4, 8, then FCFS. A job of 15 needs more than
+$4 + 8 = 12$, so it reaches the FCFS queue and splits $4 + 8 + 3$; a job of 3 finishes in $Q_0$; a job
+of exactly 12 finishes at the end of its $Q_1$ quantum and is never demoted, because it has nothing left.
+:::
+
 ### Two problems, two rules
 
 Rules 1–3 alone (with the simpler rule "demote when a single burst uses the whole quantum") have two
@@ -899,7 +965,9 @@ learning burst lengths from behaviour and favours interactive, I/O-bound jobs.
 
 ## Which algorithms can starve?
 
-Starvation is about whether a process can be **overtaken without limit**. A policy that lets later
+Starvation is about whether a process can be **overtaken without limit**. Picture a toll booth where
+ambulances keep flashing through but the single truck behind them never gets a turn — that is
+starvation. A policy that lets later
 arrivals go ahead of a waiting process because they are "better" (more important, shorter) can starve;
 a policy in which later arrivals queue behind cannot.
 
@@ -926,6 +994,14 @@ scheduler choosing others again and again (the usual meaning of starvation) but 
 GATE 2023 accepted both readings: "C, D" and "A, C, D".
 :::
 
+:::trick{#trick-starve title="The one-line starvation test" depth="standard"}
+Ask only: *can a later arrival overtake a waiting process without limit?* If yes (aging, boost and time
+shares stop it; "joins the tail" stops it), the policy can starve. Worked use: a two-queue system
+where queue 1 runs only when queue 0 is empty — a busy queue 0 keeps queue 1 waiting forever, so it
+can starve; add "every second, move everyone from queue 1 to queue 0" and the wait is bounded by one
+second, so it cannot.
+:::
+
 ::::example{#ex-starve level="easy" title="Spot the starver" depth="quick"}
 For each system, can a process starve? (a) Preemptive priority where priorities never change. (b) Round
 robin with quantum 10 ms. (c) A two-queue system in which queue 1 runs only when queue 0 is empty, and
@@ -948,11 +1024,17 @@ share, joining at the tail) that bounds the wait?
 
 ## Priority scheduling on two processors
 
-Most computers today have several processors (cores). The general theory of multiprocessor scheduling
+Picture a toll plaza with two booths. Each booth keeps its own list of which vehicle it likes best, and
+when a booth frees up it waves over the waiting vehicle that is highest on *its* list — the two lists
+need not agree. Most computers today have several processors (cores). The general theory of multiprocessor scheduling
 (one shared queue or one per core, load balancing, processor affinity) is the subject of the chapter's
 multiprocessor lesson. GATE has asked a narrower kind of question: two processors, a **rule stated in the
 question**, and an instruction to apply it. The method is to simulate both processors together on one
 time axis.
+
+**Why it matters in GATE:** GATE 2025 is exactly this — two processors with different orders, average
+waiting time 9. **Common mistake:** applying one shared order to both processors instead of each
+processor's own.
 
 :::definition{#two-cpu-rule term="Simulating two processors" depth="standard"}
 Keep the set of waiting processes and, for each processor, the time it becomes free. At each moment when
@@ -965,6 +1047,13 @@ some processor is free and some process is waiting:
 
 Draw one Gantt row per processor. With non-preemptive scheduling and all arrivals at 0, a process's
 waiting time is simply its start time.
+:::
+
+:::trick{#trick-two-cpu title="Two processors in three moves" depth="standard"}
+Keep one clock. At every moment a processor frees, list the processes waiting *then* and give each free
+processor the one its own rule points to; draw one Gantt row per processor. Worked use: with all jobs at
+0, waiting time = start time, so the average waiting time is just the average of the start times —
+in the GATE 2025 walkthrough below: $(0 + 0 + 16 + 20)/4 = 9$.
 :::
 
 :::viz{#two-cpu-viz spec="os-two-cpu" mode="animate" depth="standard"}
@@ -1044,22 +1133,73 @@ processor frees, apply the rule exactly as written to the processes waiting then
 
 ## GATE questions on this lesson
 
+Each question below says what it tests and where to revise it; the animated walkthrough of the exact
+question follows each one.
+
+Tests: a preemptive-priority Gantt chart and the average waiting time (numeric). Revise
+[preemptive priority](#preemptive-priority-scheduling) and the example "the running example,
+preemptive"; then watch the walkthrough.
+
 :::pyq{id="cse-2017-2-cs-51" tests="preemptive-priority,ex-pp-running,priority-convention,prio-procedure" depth="standard"}
 :::
+
+:::viz{#pyq-2017-viz spec="os-prio-pyq-2017" mode="animate" depth="standard"}
+:::
+
+:::viz{#pyq-2017b-viz spec="os-prio-pyq-2017b" mode="animate" depth="standard"}
+:::
+
+Tests: the same jobs under preemptive and non-preemptive priority, with a larger number meaning a
+higher priority (numeric turnaround times). Revise [non-preemptive priority](#non-preemptive-priority)
+and the example "turnaround with and without preemption"; then watch the walkthrough.
 
 :::pyq{id="it-2005-cs-60" tests="nonpreemptive-priority,preemptive-priority,ex-two-modes,priority-convention" depth="standard"}
 :::
 
+:::viz{#pyq-2005-viz spec="os-prio-pyq-2005" mode="animate" depth="standard"}
+:::
+
+:::viz{#pyq-2005b-viz spec="os-prio-pyq-2005b" mode="animate" depth="standard"}
+:::
+
+Tests: preemptive priority where CPU and I/O bursts alternate — a return from I/O can preempt (numeric
+finish times). Revise [priority with I/O](#priority-with-i-o) and the example "finish times with CPU and
+I/O bursts"; then watch the walkthrough.
+
 :::pyq{id="it-2006-cs-54" tests="preemptive-priority,ex-prio-io" depth="standard"}
 :::
+
+:::viz{#pyq-2006-viz spec="os-prio-pyq-2006" mode="animate" depth="standard"}
+:::
+
+Tests: priority set equal to the time waited so far — which well-known policy is that? Revise
+[starvation and aging](#starvation-and-aging) and the example "priority equal to waiting time"; then
+watch the walkthrough.
 
 :::pyq{id="cse-2013-cs-10" tests="aging,ex-wait-prio,rr-among-equals" depth="standard"}
 :::
 
+:::viz{#pyq-2013-viz spec="os-prio-pyq-2013" mode="animate" depth="standard"}
+:::
+
+Tests: which of FCFS, round robin, SJF/SRTF and priority can starve a process (conceptual). Revise
+[which algorithms can starve?](#which-algorithms-can-starve) and the starvation table; then watch the
+walkthrough.
+
 :::pyq{id="cse-2023-cs-17" tests="starvation,starve-table,trap-fifo-starve,ex-starve" depth="standard"}
 :::
 
+:::viz{#pyq-2023-viz spec="os-starve-pyq-2023" mode="animate" depth="standard"}
+:::
+
+Tests: non-preemptive priority on two processors, each with its own stated order (numeric average
+waiting time). Revise [priority scheduling on two processors](#priority-scheduling-on-two-processors)
+and the example "each processor with its own order"; then watch the walkthrough.
+
 :::pyq{id="cse-2025-1-cs-28" tests="two-cpu-rule,ex-two-cpu,trap-two-cpu" depth="standard"}
+:::
+
+:::viz{#pyq-2025-viz spec="os-prio-pyq-2025" mode="animate" depth="standard"}
 :::
 
 ## Common mistakes

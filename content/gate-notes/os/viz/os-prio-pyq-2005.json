@@ -1,0 +1,358 @@
+{
+ "version": 1,
+ "title": "IT 2005 walkthrough, part 1: preemptive vs non-preemptive (0–25)",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "P3 (0, 15, 8), P2 (3, 10, 9), P1 (5, 20, 10); a LARGER priority number is higher. Top row: preemptive. Bottom row: non-preemptive. Watch P2's turnaround time in both.",
+ "elements": [
+  {
+   "id": "gp",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 25,
+   "bars": [],
+   "cursor": 0,
+   "label": "preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gn",
+   "type": "gantt",
+   "x": 20,
+   "y": 130,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 25,
+   "bars": [],
+   "cursor": 0,
+   "label": "non-preemptive",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 220,
+   "w": 420,
+   "h": 150,
+   "bars": [
+    {
+     "label": "preemptive",
+     "value": 0
+    },
+    {
+     "label": "non-preempt.",
+     "value": 0
+    }
+   ],
+   "max": 45,
+   "unit": "",
+   "label": "P2 turnaround time",
+   "narrow": {
+    "x": 12,
+    "y": 230,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: P3 (priority 8) is alone and runs. Remember: a LARGER number is the higher priority here.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P2 (9) arrives, better than P3 (8). Preemptive: P2 takes the CPU; non-preemptive: P3 continues to 15.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P1 (10, the best) arrives. Preemptive: P1 preempts P2 (2 left) and runs to 25. Non-preemptive: still P3.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 5,
+        "label": "P3"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: preemptive: P1 mid-run, untouchable (10 is the maximum). Non-preemptive: P3 still running.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P3"
+       }
+      ],
+      "cursor": 10
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: non-preemptive: P3's burst ends. Ready: P2 (9), P1 (10) — P1 is better, so P1 runs 15–35. Preemptive: P1 already running.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 15,
+        "label": "P1"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 20: preemptive: P1 finishes at 25. Non-preemptive: P1 runs 15–35.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 20,
+        "label": "P1"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 20,
+        "label": "P1"
+       }
+      ],
+      "cursor": 20
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 25: preemptive: P1 done. Ready: P3 (8), P2 (9) — P2 runs 25–33. Non-preemptive: P1 continues.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P3"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       },
+       {
+        "from": 5,
+        "to": 25,
+        "label": "P1"
+       }
+      ],
+      "cursor": 25
+     }
+    },
+    {
+     "id": "gn",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 25,
+        "label": "P1"
+       }
+      ],
+      "cursor": 25
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's turnaround: preemptive 30 (finishes 33, arrived 3), non-preemptive 42 (finishes 45). The IT 2005 answer: 30 with preemption, 42 without.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "preemptive",
+        "value": 30,
+        "tone": "success"
+       },
+       {
+        "label": "non-preempt.",
+        "value": 42,
+        "tone": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

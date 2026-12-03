@@ -20,7 +20,8 @@
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 8,
+    "size": 12
    }
   },
   {
@@ -36,8 +37,8 @@
    "size": 12,
    "cursor": 0,
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 54,
+    "w": 278
    }
   },
   {
@@ -50,7 +51,8 @@
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 8,
+    "size": 12
    }
   },
   {
@@ -67,8 +69,8 @@
    "tone": "info",
    "fill": "info",
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 54,
+    "w": 278
    }
   },
   {
@@ -81,7 +83,8 @@
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 8,
+    "size": 12
    }
   },
   {
@@ -98,8 +101,8 @@
    "tone": "info",
    "fill": "info",
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 54,
+    "w": 278
    }
   },
   {
@@ -112,7 +115,8 @@
    "weight": "bold",
    "size": 13,
    "narrow": {
-    "x": 12
+    "x": 8,
+    "size": 12
    }
   },
   {
@@ -129,8 +133,8 @@
    "tone": "info",
    "fill": "info",
    "narrow": {
-    "x": 64,
-    "w": 264
+    "x": 54,
+    "w": 278
    }
   },
   {
@@ -138,6 +142,7 @@
    "type": "text",
    "x": 320.0,
    "y": 300,
+   "anchor": "middle",
    "text": "priorities: C = 1 (best), A = 2, B = 3",
    "size": 13,
    "narrow": {
@@ -420,7 +425,80 @@
    ]
   },
   {
-   "caption": "t = 9: B finally gets its remaining 2 units, then does its I/O from 11 to 13. Nobody else is ready, so the CPU is idle.",
+   "caption": "t = 9: B finally gets its remaining 2 units, then does its I/O from 11 to 13.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: nobody is ready, so the CPU idles while B is in I/O. Idle time is not waiting time for anybody.",
    "patches": [
     {
      "id": "cpu",
