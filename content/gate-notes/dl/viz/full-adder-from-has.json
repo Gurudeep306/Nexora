@@ -15,7 +15,7 @@
    "x": 340.0,
    "y": 22,
    "text": "A full adder from two half adders and an OR gate",
-   "size": 17,
+   "size": 20,
    "anchor": "middle",
    "weight": "bold",
    "only": "wide"
@@ -26,7 +26,7 @@
    "x": 180.0,
    "y": 22,
    "text": "Full adder = 2 HAs + OR",
-   "size": 15,
+   "size": 16,
    "anchor": "middle",
    "weight": "bold",
    "only": "narrow"
@@ -51,7 +51,7 @@
    "x": 175,
    "y": 66,
    "text": "HA1",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "tone": "muted",
    "weight": "bold",
@@ -80,7 +80,7 @@
    "x": 355,
    "y": 66,
    "text": "HA2",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "tone": "muted",
    "weight": "bold",
@@ -160,7 +160,7 @@
    "x": 26,
    "y": 92,
    "text": "A",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
@@ -175,7 +175,7 @@
    "x": 26,
    "y": 132,
    "text": "B",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
@@ -190,7 +190,7 @@
    "x": 26,
    "y": 232,
    "text": "Cin",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
@@ -204,7 +204,7 @@
    "type": "line",
    "points": [
     [
-     76,
+     100,
      92
     ],
     [
@@ -223,7 +223,7 @@
    "narrow": {
     "points": [
      [
-      54.0,
+      66.0,
       92
      ],
      [
@@ -280,7 +280,7 @@
    "type": "line",
    "points": [
     [
-     76,
+     100,
      132
     ],
     [
@@ -299,7 +299,7 @@
    "narrow": {
     "points": [
      [
-      54.0,
+      66.0,
       132
      ],
      [
@@ -432,7 +432,7 @@
    "type": "line",
    "points": [
     [
-     76,
+     100,
      232
     ],
     [
@@ -451,7 +451,7 @@
    "narrow": {
     "points": [
      [
-      54.0,
+      66.0,
       232
      ],
      [
@@ -520,11 +520,11 @@
      262
     ],
     [
-     440,
+     456,
      262
     ],
     [
-     440,
+     456,
      164.67
     ],
     [
@@ -547,11 +547,11 @@
       262
      ],
      [
-      236.0,
+      244.0,
       262
      ],
      [
-      236.0,
+      244.0,
       164.67
      ],
      [
@@ -661,7 +661,7 @@
    "x": 564,
    "y": 106.0,
    "text": "S",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
@@ -676,7 +676,7 @@
    "x": 564,
    "y": 172.0,
    "text": "Cout",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
@@ -691,7 +691,7 @@
    "x": 248,
    "y": 88.0,
    "text": "p",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -705,7 +705,7 @@
    "x": 190,
    "y": 250,
    "text": "g",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -716,14 +716,14 @@
   {
    "id": "vt",
    "type": "text",
-   "x": 426,
+   "x": 424,
    "y": 206.0,
    "text": "t",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
-    "x": 250,
+    "x": 272,
     "y": 234.0,
     "size": 12
    }
@@ -734,7 +734,7 @@
    "x": 340.0,
    "y": 300,
    "text": "",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "weight": "bold",
    "narrow": {

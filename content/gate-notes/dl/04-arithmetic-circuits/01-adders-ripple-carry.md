@@ -15,7 +15,7 @@ sources:
   - "Coverage checklist only (internal digests, never copied): set A pp. 48–59, set B pp. 129–131 and 133, set C pp. 279–288, set D pp. 400–401, set E pp. 408–409."
   - "Facts checked against standard textbooks: M. Morris Mano, Digital Design (half and full adders and subtractors, the binary adder and its carry propagation)."
   - "PYQs: src/gate/questions.json (cse-1999-a-41, cse-2002-b-56-a/b, cse-2015-2-cs-48, cse-2016-2-cs-7), keys re-derived in l4_01_ripple.py; cse-2015-2-cs-48's key 19.2 is the block model (the gate-level path is 12 µs; both are taught)."
-updated: "2026-10-19"
+updated: "2026-12-03"
 ---
 
 Every processor spends most of its arithmetic time adding. In [Chapter 1, Lesson 9](lesson:code-arithmetic)
@@ -298,6 +298,24 @@ replace the OR" question: any gate equal to OR on $(0,0)$, $(0,1)$, $(1,0)$ work
 :::
 ::::
 
+::::example{#ex-fa-count level="easy" title="Gate count of an 8-bit adder with and without a carry in" depth="quick"}
+An 8-bit ripple adder is built from half and full adders of 2-input gates only (an FA is 2 HA + OR =
+5 gates, a HA is 2 gates). How many gates are needed (a) with a carry in, (b) without?
+
+:::step{why="With a carry in every column adds three bits, so all 8 stages are full adders."}
+(a) $8 \times 5 = 40$ gates.
+:::
+
+:::step{why="Without a carry in, stage 0 adds only two bits: one half adder (2 gates) plus 7 full adders."}
+(b) $2 + 7 \times 5 = 37$ gates.
+:::
+
+:::answer
+(a) 40 gates, (b) 37 gates. The 3-gate difference is exactly the extra HA + OR that turns stage 0
+into a full adder.
+:::
+::::
+
 ## Gate counts in NAND and NOR
 
 :::intuition{#count-intuition title="Why examiners ask for NAND counts" depth="standard"}
@@ -480,6 +498,15 @@ with an adder and a row of XORs, and there the carry out is the **complement** o
 Half subtractor: $D = x \oplus y$, $B_o = \bar x y$. Full subtractor: $D = x \oplus y \oplus b$,
 $B_{out} = \text{maj}(\bar x, y, b)$. Same structure as the adders: two half units and an OR.
 :::
+
+:::viz{#borrow-viz spec="ripple-borrow-wave" mode="animate" depth="standard"}
+:::
+
+The animation runs $0101 - 0111$ ($5 - 7$) through four full subtractors with every gate taking one
+unit. Watch the borrow wave: stage 1 borrows first (its $y_1 = 1 > x_1 = 0$), the borrow then travels
+through stages 2 and 3 and finally out of the word, while each difference bit settles to its final
+value. The final borrow 1 says $5 < 7$ unsigned; the difference pattern $1110$ reads $-2$ in two's
+complement.
 
 ### Worked examples: subtractors
 
@@ -887,6 +914,25 @@ $t_{ab\to c} + (n-2)t_{c\to c} + t_{c\to s} = 5 + 2 \cdot 2 + 3 = 12$. Always co
 :::
 ::::
 
+::::example{#ex-delay-block level="medium" title="The same 8-bit adder under the block and two-level models" depth="standard"}
+An 8-bit ripple adder is built from full adders counted as single boxes of delay $t_{FA} = 3$ units.
+What is its total delay in the block model, and what would it be if each full adder were two-level
+AND-OR logic (complements free) with unit gates?
+
+:::step{why="Block model: the 8 boxes are in a chain, each waiting for the previous one."}
+$c_8$ at $8 \times 3 = 24$ units; the last sum is ready with $c_8$, so the total is 24.
+:::
+
+:::step{why="Two-level model: every stage's outputs are two gate levels after its latest input."}
+$c_1$ at 2, each later carry +2: $c_8$ at $16$; $s_7$ also at $16$. Total $2n = 16$.
+:::
+
+:::answer
+Block model 24 units, two-level model 16 units. The block model overcounts because real gates do
+not wait for a whole stage to finish before the carry moves on.
+:::
+::::
+
 ## The slowest operands
 
 :::intuition{#worst-intuition title="A carry travels only through propagating columns" depth="standard"}
@@ -919,6 +965,15 @@ through propagating columns, and this choice makes all of them propagate. **When
 (then $B = \bar A$, all columns propagating, is slower still), or for $A = 0$ (nothing can generate; only a carry in
 can start a chain).
 :::
+
+:::viz{#worst-viz spec="worst-carry-chain" mode="animate" depth="standard"}
+:::
+
+The animation clocks the worst pair for an 8-bit adder, $A = 00000001$ and $B = 11111111$, with the
+transport-delay simulation: stage 0 generates the carry through $g_0 = a_0 b_0$ (one gate, no XOR
+wait), and every higher stage propagates it in AND + OR = 2 units, so $c_8$ settles at $t = 16 = 2n$.
+The caption of the last frame also gives the absolute worst case: with $c_0 = 1$ and every stage
+propagating, the carry in itself must wait for $p_0$, and the adder needs $2n + 1 = 17$ units.
 
 :::aside{#data-dependent title="Further depth: the average carry chain is short" depth="deep"}
 The worst case grows like $n$, but for random operands the longest propagate run is only about
@@ -1014,6 +1069,25 @@ $c_1$ at 3, $c_8$ at $3 + 7 \times 2 = 17$.
 :::answer
 17 = $2n + 1$, the theorem's worst case. With carry in 0 and bit 0 generating ($1 + (-1)$) the carry leaves stage 0
 one gate earlier, at 16.
+:::
+::::
+
+::::example{#ex-worst-list level="medium" title="All partners of A = 3 whose carry reaches c8 in 8 bits" depth="standard"}
+An 8-bit ripple adder (carry in 0) adds $A = 0000\,0011$ (3). List every $B$ for which the carry out
+$c_8$ is 1.
+
+:::step{why="A has 1s at bits 0 and 1 only, so a carry can be generated only there: $g_0 = b_0$, $g_1 = b_1$, and $g_k = 0$ for $k \ge 2$."}
+Generate at bit 0 ($b_0 = 1$) or bit 1 ($b_1 = 1$).
+:::
+
+:::step{why="Bits 2–7 of A are 0, so stage k propagates exactly when b_k = 1; the carry survives to $c_8$ only if b2 … b7 are all 1. If the chain starts at bit 0, bit 1 must propagate too, so $b_1 = 0$; if it starts at bit 1, $b_0$ is free."}
+Propagate: $b_2 = \dots = b_7 = 1$, and ($b_0 = 1, b_1 = 0$) or ($b_1 = 1$).
+:::
+
+:::answer
+$B \in \{1111\,1101, 1111\,1110, 1111\,1111\} = \{253, 254, 255\}$: $253$ generates at bit 0, $254$
+and $255$ at bit 1. The simulation confirms exactly these three give $c_8 = 1$; $252$ has
+$b_0 = b_1 = 0$ and generates nothing.
 :::
 ::::
 
@@ -1136,6 +1210,25 @@ external skew. A pipeline that drops these "travelling" bits would mix bits of d
 :::
 ::::
 
+::::example{#ex-pipe2 level="medium" title="A 2-stage pipeline doing 20 additions" depth="standard"}
+A 16-bit adder is split into a 2-stage pipeline; each stage's logic takes 4 units and each register
+adds 1 unit. One addition takes 40 units unpipelined. Compare latency and total time for 20
+back-to-back additions.
+
+:::step{why="The clock period covers one stage's logic plus its register."}
+Clock period $= 4 + 1 = 5$ units.
+:::
+
+:::step{why="Latency is k clocks; N additions take (k + N − 1) clocks once the pipeline overlaps."}
+Latency $= 2 \times 5 = 10$; 20 additions take $(2 + 20 - 1) \times 5 = 105$ units.
+:::
+
+:::answer
+Latency 10 units (one result still needs both stages), but 20 additions finish in 105 units instead
+of $20 \times 40 = 800$: throughput is one result per 5 units.
+:::
+::::
+
 ## Try it
 
 Open the Adder Race. Leave the width at 8 bits and press Race with $A = 1$, $B = -1$: watch the carries in
@@ -1164,7 +1257,8 @@ before. Try $A = 1$, $B = 2$: no carry is generated, and both adders finish almo
 
 ## Practice
 
-Our own questions in GATE formats: warm-ups first, then exam-level questions, then two that need care.
+Our own questions in GATE formats: warm-ups first, then exam-level questions, then the ones that need
+care. Sixty questions, every pattern of this lesson.
 
 :::practice{id="nx-dl-04-01-q01" depth="standard"}
 :::
@@ -1195,6 +1289,173 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions, th
 
 :::practice{id="nx-dl-04-01-q10" depth="standard"}
 :::
+
+:::practice{id="nx-dl-04-01-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-04-01-q60" depth="standard"}
+:::
+
+## Common mistakes
+
+- **Counting 16 full adders for a 16-bit adder** when no carry in is mentioned: without $c_0$ the
+  right count is 1 half adder + 15 full adders. The carry in decides column 0.
+- **Converting gates one by one to NAND**: XOR = 4 NAND and AND = 2 NAND gives 6, but the half adder
+  is **5**, because the XOR's first NAND $\overline{AB}$ is shared with the carry. Same for the full
+  adder: 9, not 11 or 15.
+- **Mixing delay models**: the block model ($n \cdot t_{FA}$, GATE 2015's 19.2 µs) assumes each stage
+  starts only when the previous one has finished; at gate level the later carries cost only
+  AND + OR each (12 µs there). Read the convention in the question and give that number.
+- **Forgetting the last sum**: the adder is done only when the slowest output settles — compare
+  $c_n$ with $s_{n-1}$; with an unusually slow XOR the sum can be later.
+- **Reading the final borrow as "the answer is negative"**: it only says $x < y$ unsigned; signed
+  correctness is the overflow flag's job (next lesson).
+- **Pipelining arithmetic**: latency never improves (it usually gets slightly worse); what improves is
+  throughput, one result per clock once the pipeline is full.
 
 ## Summary
 

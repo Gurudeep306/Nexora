@@ -15,7 +15,7 @@
    "x": 350.0,
    "y": 22,
    "text": "A 3-stage pipelined adder (GATE 2002)",
-   "size": 17,
+   "size": 20,
    "anchor": "middle",
    "weight": "bold",
    "only": "wide"
@@ -26,7 +26,7 @@
    "x": 180.0,
    "y": 22,
    "text": "Pipelined 3-bit adder",
-   "size": 15,
+   "size": 16,
    "anchor": "middle",
    "weight": "bold",
    "only": "narrow"
@@ -40,7 +40,7 @@
    "h": 52,
    "mono": true,
    "label": "R0: 0…0",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "y": 56,
     "w": 300,
@@ -55,7 +55,7 @@
    "w": 120,
    "h": 40,
    "label": "FA (bit 0)",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "x": 110.0,
     "y": 132,
@@ -99,7 +99,7 @@
    "h": 52,
    "mono": true,
    "label": "R1: 0…0",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "x": 30,
     "y": 196,
@@ -115,7 +115,7 @@
    "w": 120,
    "h": 40,
    "label": "FA (bit 1)",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "x": 110.0,
     "y": 272,
@@ -159,7 +159,7 @@
    "h": 52,
    "mono": true,
    "label": "R2: 0…0",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "x": 30,
     "y": 336,
@@ -175,7 +175,7 @@
    "w": 120,
    "h": 40,
    "label": "FA (bit 2)",
-   "size": 14,
+   "size": 18,
    "narrow": {
     "x": 110.0,
     "y": 412,
@@ -300,12 +300,12 @@
    "x": 30,
    "y": 240,
    "text": "clock 0",
-   "size": 15,
+   "size": 19,
    "anchor": "start",
    "weight": "bold",
    "narrow": {
     "y": 470,
-    "size": 13
+    "size": 14
    }
   },
   {
@@ -314,14 +314,14 @@
    "x": 670,
    "y": 240,
    "text": "Z = 0000",
-   "size": 16,
+   "size": 19,
    "anchor": "end",
    "weight": "bold",
    "mono": true,
    "narrow": {
     "x": 330,
     "y": 470,
-    "size": 14
+    "size": 15
    }
   },
   {
@@ -330,7 +330,7 @@
    "x": 350.0,
    "y": 274,
    "text": "",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {

@@ -47,6 +47,12 @@ def bstr(v, n):
     return format(v % 2 ** n, f"0{n}b")
 
 
+def big_head(s, wide_text, narrow_text, W, NW):
+    """Scene title at a size the viz-audit still reads as >= 12 px at 487 px wide."""
+    s.head(wide_text, narrow_text, W, NW)
+    s.els[-1]["size"] = s.v(20, 16)
+
+
 # ── Lesson 1: half adder, full adder, ripple carry, pipelining ─────────────
 
 @scene
@@ -104,24 +110,24 @@ def full_adder_from_has(L):
     W, NW = 680, 360
     net = al.full_adder("A", "B", "Cin", "S", "Cout", "")
     cases = [(1, 1, 1), (1, 0, 1), (0, 1, 0), (1, 1, 0)]
-    s.head("A full adder from two half adders and an OR gate", "Full adder = 2 HAs + OR", W, NW)
+    big_head(s, "A full adder from two half adders and an OR gate", "Full adder = 2 HAs + OR", W, NW)
     X = (lambda x: x) if s.wd else (lambda x: round(x * 0.5 + 16, 2))
     gw = s.v(50, 34)
     yA, yB, yC = 92, 132, 232
     s.box("hl1", X(130), 54, s.v(90, 60), 150, dashed=True, tone="muted")
-    s.text("hl1t", X(130) + s.v(45, 30), 66, "HA1", s.v(13, 12), anchor="middle", tone="muted", weight="bold")
+    s.text("hl1t", X(130) + s.v(45, 30), 66, "HA1", s.v(18, 12), anchor="middle", tone="muted", weight="bold")
     s.box("hl2", X(310), 54, s.v(90, 60), 200, dashed=True, tone="muted")
-    s.text("hl2t", X(310) + s.v(45, 30), 66, "HA2", s.v(13, 12), anchor="middle", tone="muted", weight="bold")
+    s.text("hl2t", X(310) + s.v(45, 30), 66, "HA2", s.v(18, 12), anchor="middle", tone="muted", weight="bold")
     xp1, xo1 = s.gate("x1", X(150), 78, gw, 44, "xor")
     ap1, ao1 = s.gate("a1", X(150), 146, gw, 44, "and")
     xp2, xo2 = s.gate("x2", X(330), 84, gw, 44, "xor")
     ap2, ao2 = s.gate("a2", X(330), 196, gw, 44, "and")
     op_, oo = s.gate("o1", X(470), 150, gw, 44, "or")
     lx = s.v(26, 6)
-    s.text("iA", lx, yA, "A", s.v(14, 12), anchor="start", mono=True, weight="bold")
-    s.text("iB", lx, yB, "B", s.v(14, 12), anchor="start", mono=True, weight="bold")
-    s.text("iC", lx, yC, "Cin", s.v(14, 12), anchor="start", mono=True, weight="bold")
-    st = X(76)
+    s.text("iA", lx, yA, "A", s.v(18, 12), anchor="start", mono=True, weight="bold")
+    s.text("iB", lx, yB, "B", s.v(18, 12), anchor="start", mono=True, weight="bold")
+    s.text("iC", lx, yC, "Cin", s.v(18, 12), anchor="start", mono=True, weight="bold")
+    st = X(100)
     s.line("wA1", [[st, yA], [X(100), yA], [X(100), xp1[0][1]], xp1[0]])
     s.line("wA2", [[X(100), yA], [X(100), ap1[0][1]], ap1[0]])
     s.line("wB1", [[st, yB], [X(116), yB], [X(116), xp1[1][1]], xp1[1]])
@@ -130,17 +136,17 @@ def full_adder_from_has(L):
     s.line("wp2", [[X(270), xp2[0][1]], [X(270), ap2[0][1]], ap2[0]])
     s.line("wC1", [[st, yC], [X(290), yC], [X(290), xp2[1][1]], xp2[1]])
     s.line("wC2", [[X(290), yC], [X(290), ap2[1][1]], ap2[1]])
-    s.line("wg", [[ao1[0], ao1[1]], [X(240), ao1[1]], [X(240), 262], [X(440), 262], [X(440), op_[0][1]], op_[0]])
+    s.line("wg", [[ao1[0], ao1[1]], [X(240), ao1[1]], [X(240), 262], [X(456), 262], [X(456), op_[0][1]], op_[0]])
     s.line("wt", [[ao2[0], ao2[1]], [X(452), ao2[1]], [X(452), op_[1][1]], op_[1]])
     endx = X(560)
     s.line("wS", [[xo2[0], xo2[1]], [endx, xo2[1]]])
     s.line("wCo", [[oo[0], oo[1]], [endx, oo[1]]])
-    s.text("vS", endx + 4, xo2[1], "S", s.v(14, 12), anchor="start", mono=True, weight="bold")
-    s.text("vCo", endx + 4, oo[1], "Cout", s.v(14, 12), anchor="start", mono=True, weight="bold")
-    s.text("vp", s.v(248, 158), xo1[1] - 12, "p", s.v(13, 12), anchor="middle", mono=True)
-    s.text("vg", X(190), 262 - 12, "g", s.v(13, 12), anchor="middle", mono=True)
-    s.text("vt", s.v(426, 250), ao2[1] + s.v(-12, 16), "t", s.v(13, 12), anchor="middle", mono=True)
-    s.text("note", s.v(W / 2, NW / 2), 300, "", s.v(14, 12), anchor="middle", weight="bold")
+    s.text("vS", endx + 4, xo2[1], "S", s.v(18, 12), anchor="start", mono=True, weight="bold")
+    s.text("vCo", endx + 4, oo[1], "Cout", s.v(18, 12), anchor="start", mono=True, weight="bold")
+    s.text("vp", s.v(248, 158), xo1[1] - 12, "p", s.v(18, 12), anchor="middle", mono=True)
+    s.text("vg", X(190), 262 - 12, "g", s.v(18, 12), anchor="middle", mono=True)
+    s.text("vt", s.v(424, 272), ao2[1] + s.v(-12, 16), "t", s.v(18, 12), anchor="middle", mono=True)
+    s.text("note", s.v(W / 2, NW / 2), 300, "", s.v(18, 12), anchor="middle", weight="bold")
     s.step("HA1 adds A and B: its XOR gives the partial sum p = A ⊕ B, its AND gives g = A·B (a carry made here).")
     s.step("HA2 adds p and Cin: S = p ⊕ Cin is the full sum, t = p·Cin is a carry made by passing Cin along.")
     s.step("The OR merges the two possible carries: Cout = g + t = A·B + Cin·(A ⊕ B).",
@@ -171,8 +177,8 @@ def fa_chain(s, n, vertical):
         if vertical:
             x, y, w, h = 130, 70 + i * 104, 100, 56
         else:
-            x, y, w, h = 560 - i * 160, 120, 96, 70
-        s.box(f"fa{i}", x, y, w, h, label=f"FA{i}", size=s.v(15, 13))
+            x, y, w, h = 550 - i * 160, 120, 96, 70
+        s.box(f"fa{i}", x, y, w, h, label=f"FA{i}", size=s.v(19, 14))
         G.append((x, y, w, h))
     return G
 
@@ -192,20 +198,20 @@ def ripple_carry_wave(L):
     worst = al.arrival(net, ins)
     assert worst["c4"] == al.rca_delay_unit(4) == 9
     vert = not s.wd
-    s.head("A 4-bit ripple-carry adder: the carry travels one stage at a time", "Ripple carry: 0111 + 0001", W, NW)
+    big_head(s, "4-bit ripple-carry adder: the carry wave", "Ripple carry: 0111 + 0001", W, NW)
     G = fa_chain(s, n, vert)
-    s.text("clk", s.v(W - 20, NW - 14), s.v(60, 44), "t = 0", s.v(16, 14), anchor="end", weight="bold", mono=True, tone="accent")
+    s.text("clk", s.v(W - 20, NW - 14), s.v(60, 44), "t = 0", s.v(19, 15), anchor="end", weight="bold", mono=True, tone="accent")
     for i, (x, y, w, h) in enumerate(G):
         a, b = A >> i & 1, B >> i & 1
         if vert:
-            s.text(f"in{i}", x - 12, y + h / 2, f"a{i}={a} b{i}={b}", 13, anchor="end", mono=True)
+            s.text(f"in{i}", x - 12, y + h / 2, f"a{i}={a} b{i}={b}", s.v(18, 13), anchor="end", mono=True)
             s.line(f"so{i}", [[x + w, y + h / 2], [x + w + 22, y + h / 2]])
-            s.text(f"s{i}", x + w + 28, y + h / 2, f"s{i}=0", 13, anchor="start", mono=True)
+            s.text(f"s{i}", x + w + 28, y + h / 2, f"s{i}=0", s.v(18, 13), anchor="start", mono=True)
         else:
-            s.text(f"in{i}", x + w / 2, y - 36, f"a{i}={a} b{i}={b}", 14, anchor="middle", mono=True)
-            s.line(f"ia{i}", [[x + w / 2, y - 24], [x + w / 2, y]])
+            s.text(f"in{i}", x + w / 2, y - 40, f"a{i}={a} b{i}={b}", s.v(18, 14), anchor="middle", mono=True)
+            s.line(f"ia{i}", [[x + w / 2, y - 28], [x + w / 2, y]])
             s.line(f"so{i}", [[x + w / 2, y + h], [x + w / 2, y + h + 26]])
-            s.text(f"s{i}", x + w / 2, y + h + 40, f"s{i}=0", 14, anchor="middle", mono=True)
+            s.text(f"s{i}", x + w / 2, y + h + 44, f"s{i}=0", s.v(18, 14), anchor="middle", mono=True)
     # carry wires: c0 into FA0, c_i between FA_{i-1} and FA_i, c_n out of FA_{n-1}
     for i in range(n + 1):
         if vert:
@@ -213,14 +219,17 @@ def ripple_carry_wave(L):
             y0 = 40 if i == 0 else G[i - 1][1] + G[i - 1][3]
             y1 = G[i][1] if i < n else G[n - 1][1] + G[n - 1][3] + 40
             s.line(f"c{i}", [[x, y0], [x, y1]])
-            s.text(f"cl{i}", x + 10, (y0 + y1) / 2, f"c{i}=0", 13, anchor="start", mono=True)
+            s.text(f"cl{i}", x + 10, (y0 + y1) / 2, f"c{i}=0", s.v(18, 13), anchor="start", mono=True)
         else:
             y = 155
             x0 = (G[i][0] + G[i][2]) if i < n else G[n - 1][0]
             x0 = 699 if i == 0 else G[i - 1][0]
             x1 = G[i][0] + G[i][2] if i < n else 20
             s.line(f"c{i}", [[x0, y], [x1, y]])
-            s.text(f"cl{i}", (x0 + x1) / 2 + (3 if i == 0 else 0), y - 14, f"c{i}=0", 13, anchor="middle", mono=True)
+            if i == 0:
+                s.text(f"cl{i}", x0 - 6, y - 16, f"c{i}=0", s.v(18, 13), anchor="end", mono=True)
+            else:
+                s.text(f"cl{i}", (x0 + x1) / 2, y - 16, f"c{i}=0", s.v(18, 13), anchor="middle", mono=True)
 
     def at(x, t):
         return wave[x][t]
@@ -262,7 +271,7 @@ def pipeline_adder(L):
     A_seq, B_seq = [6, 3, 7, 5, 0, 0, 0, 0], [5, 5, 3, 6, 0, 0, 0, 0]
     Z = al.pipeline_2002(A_seq, B_seq)
     assert Z == ["0000", "0000", "1011", "1000", "1010", "1011", "0000", "0000"]
-    s.head("A 3-stage pipelined adder (GATE 2002)", "Pipelined 3-bit adder", W, NW)
+    big_head(s, "A 3-stage pipelined adder (GATE 2002)", "Pipelined 3-bit adder", W, NW)
     if s.wd:
         cols = [(30, 70), (260, 70), (490, 70)]
         bw, fy, fh = 190, 150, 40
@@ -271,9 +280,9 @@ def pipeline_adder(L):
         bw, fy, fh = 300, 0, 34
     names = ["R0", "R1", "R2"]
     for k, (x, y) in enumerate(cols):
-        s.box(f"r{k}", x, y, bw, 52, label=f"{names[k]}: 0…0", size=s.v(14, 12), mono=True)
+        s.box(f"r{k}", x, y, bw, 52, label=f"{names[k]}: 0…0", size=s.v(18, 12), mono=True)
         fy_ = y + 80 if s.wd else y + 76
-        s.box(f"f{k}", x + bw / 2 - s.v(60, 70), fy_, s.v(120, 140), fh, label=f"FA (bit {k})", size=s.v(14, 12))
+        s.box(f"f{k}", x + bw / 2 - s.v(60, 70), fy_, s.v(120, 140), fh, label=f"FA (bit {k})", size=s.v(18, 12))
         s.line(f"w{k}", [[x + bw / 2, y + 52], [x + bw / 2, fy_]])
     if s.wd:
         for k in range(2):
@@ -284,9 +293,9 @@ def pipeline_adder(L):
             x, y = cols[k]
             s.line(f"n{k}", [[x + bw / 2 + 70, y + 93], [x + bw + 14, y + 93], [x + bw + 14, cols[k + 1][1] + 26], [x + bw, cols[k + 1][1] + 26]])
     zy = s.v(240, 470)
-    s.text("clk", s.v(30, 30), zy, "clock 0", s.v(15, 13), anchor="start", weight="bold")
-    s.text("z", s.v(670, 330), zy, "Z = 0000", s.v(16, 14), anchor="end", weight="bold", mono=True)
-    s.text("hist", s.v(W / 2, NW / 2), zy + s.v(34, 34), "", s.v(14, 12), anchor="middle", mono=True)
+    s.text("clk", s.v(30, 30), zy, "clock 0", s.v(19, 14), anchor="start", weight="bold")
+    s.text("z", s.v(670, 330), zy, "Z = 0000", s.v(19, 15), anchor="end", weight="bold", mono=True)
+    s.text("hist", s.v(W / 2, NW / 2), zy + s.v(34, 34), "", s.v(18, 12), anchor="middle", mono=True)
     # Register contents per clock, recomputed here (independent of pipeline_2002's internals).
     R0 = R1 = R2 = None
     hist = []
@@ -315,6 +324,199 @@ def pipeline_adder(L):
                ("hist", {"text": " ".join(hist[-4:])}))
     return s.done("Three register stages and three full adders form a pipelined adder", (W, 300), (NW, 530),
                   "Registers R0, R1, R2 separate three full adders; each stage adds one bit position. A and B enter R0 at every clock.")
+
+
+@scene
+def worst_carry_chain(L):
+    """The slowest operands of an 8-bit ripple adder: A = 1, B = 255 (bit 0 generates, all bits above
+    propagate), watched with the transport-delay simulation; ends with the c0 = 1 absolute worst case."""
+    s = S(L)
+    W, NW = 700, 360
+    n = 8
+    A, B = 1, 255
+    net = al.rca(n)
+    ins = al.inputs_of(n)
+    st, wave = al.simulate(net, ins, al.env_of(n, 0, 0), al.env_of(n, A, B))
+    fin = cl.evaluate(net, al.env_of(n, A, B))
+    assert al.word(fin, "s", n) == (A + B) % 256 == 0 and fin[f"c{n}"] == 1
+    T = max(st[x] for x in [f"s{i}" for i in range(n)] + [f"c{n}"])
+    assert T == 16 == 2 * n and st["c8"] == 16 and all(st[f"c{i}"] == 2 * i for i in range(1, n + 1))
+    st2, _ = al.simulate(net, ins, al.env_of(n, 0, 0, 1), al.env_of(n, 255, 0, 1))
+    assert st2["c8"] == 17 == 2 * n + 1
+    vert = not s.wd
+    big_head(s, "Slowest operands: 1 + 255 ripples all 8 stages", "Slowest: 1 + 255 in 8 bits", W, NW)
+    G = []
+    for i in range(n):
+        a, b = A >> i & 1, B >> i & 1
+        if vert:
+            x, y, w, h = 150, 50 + i * 60, 110, 44
+            s.box(f"fa{i}", x, y, w, h, label=f"FA{i}", size=s.v(19, 14))
+        else:
+            x, y, w, h = 616 - 82 * i, 140, 76, 62
+            s.box(f"fa{i}", x, y, w, h, label=f"FA{i} {a}{b}", size=s.v(17, 14))
+        G.append((x, y, w, h))
+    s.text("clk", s.v(W - 20, NW - 14), s.v(266, 44), "t = 0", s.v(19, 15), anchor="end", weight="bold", mono=True, tone="accent")
+    for i, (x, y, w, h) in enumerate(G):
+        a, b = A >> i & 1, B >> i & 1
+        if vert:
+            s.text(f"in{i}", x - 12, y + h / 2, f"a{i}={a} b{i}={b}", s.v(18, 13), anchor="end", mono=True)
+            s.line(f"so{i}", [[x + w, y + h / 2], [x + w + 20, y + h / 2]])
+            s.text(f"s{i}", x + w + 26, y + h / 2, f"s{i}=0", s.v(18, 13), anchor="start", mono=True)
+        else:
+            s.line(f"so{i}", [[x + w / 2, y + h], [x + w / 2, y + h + 24]])
+            s.text(f"s{i}", x + w / 2, y + h + 42, f"s{i}=0", s.v(18, 14), anchor="middle", mono=True)
+    if not vert:
+        s.text("inh", 14, 266, "box label: FAi aᵢbᵢ", s.v(18, 13), anchor="start", tone="muted")
+    for i in range(n + 1):
+        if vert:
+            x = 202
+            y0 = 30 if i == 0 else G[i - 1][1] + G[i - 1][3]
+            y1 = G[i][1] if i < n else G[n - 1][1] + G[n - 1][3] + 36
+            s.line(f"c{i}", [[x, y0], [x, y1]])
+            s.text(f"cl{i}", x + 10, (y0 + y1) / 2, f"c{i}=0", s.v(18, 13), anchor="start", mono=True)
+        else:
+            y = 171
+            x0 = 698 if i == 0 else G[i - 1][0]
+            x1 = G[i][0] + G[i][2] if i < n else 14
+            s.line(f"c{i}", [[x0, y], [x1, y]])
+            if i == 0:
+                s.text(f"cl{i}", 692, 124, f"c{i}=0", s.v(18, 13), anchor="end", mono=True)
+            else:
+                s.text(f"cl{i}", (x0 + x1) / 2, 124, f"c{i}=0", s.v(18, 13), anchor="middle", mono=True)
+
+    def at(x, t):
+        return wave[x][t]
+
+    s.step(f"t = 0: A = {bstr(A, n)} (1), B = {bstr(B, n)} (255), c0 = 0. Bit 0 generates (a0 = b0 = 1); all higher bits propagate (a_i ≠ b_i).",
+           *([(f"in{i}", {"tone": "accent"}) for i in range(n)] if vert else [(f"fa{i}", {"tone": "accent"}) for i in range(n)]))
+    for t in range(1, T + 1):
+        ch_c = [i for i in range(1, n + 1) if at(f"c{i}", t) != at(f"c{i}", t - 1)]
+        ch_s = [i for i in range(n) if at(f"s{i}", t) != at(f"s{i}", t - 1)]
+        if not ch_c and not ch_s:
+            continue
+        parts = []
+        if ch_c:
+            parts.append(", ".join(f"c{i} becomes {at(f'c{i}', t)}" for i in ch_c))
+        if ch_s:
+            runs, start, prev = [], ch_s[0], ch_s[0]
+            for i in ch_s[1:]:
+                if i == prev + 1:
+                    prev = i
+                    continue
+                runs.append((start, prev))
+                start = prev = i
+            runs.append((start, prev))
+            parts.append("; ".join(f"s{a}…s{b} become {at(f's{b}', t)}" if a != b else f"s{a} becomes {at(f's{a}', t)}" for a, b in runs))
+        cap = f"t = {t}: " + "; ".join(parts) + "."
+        if t == 2:
+            cap += " c1 left stage 0 via g0 (no XOR wait); the sums first show a_i ⊕ b_i = 1."
+        elif ch_c:
+            cap += f" Stage {ch_c[0] - 1} only propagated, so the carry crossed it in 2 units (AND + OR)."
+        pats = [("clk", {"text": f"t = {t}"})]
+        for i in range(1, n + 1):
+            v = at(f"c{i}", t)
+            pats += [(f"c{i}", {"tone": "accent" if i in ch_c else tv(v)}), (f"cl{i}", {"text": f"c{i}={v}", "tone": "accent" if i in ch_c else tv(v)})]
+        for i in range(n):
+            v = at(f"s{i}", t)
+            pats += [(f"s{i}", {"text": f"s{i}={v}", "tone": "accent" if i in ch_s else tv(v)}), (f"so{i}", {"tone": tv(v)})]
+        s.step(cap, *pats)
+    s.step(f"Settled at t = {T} = 2n: sum {bstr(al.word(fin, 's', n), n)} = 0, c8 = 1 (1 + 255 = 256). With c0 = 1 and all stages propagating, the worst case is {st2['c8']} = 2n + 1.",
+           *[(f"c{i}", {"tone": tv(fin[f'c{i}'])}) for i in range(1, n + 1)], *[(f"cl{i}", {"tone": tv(fin[f'c{i}'])}) for i in range(1, n + 1)],
+           *[(f"s{i}", {"text": f"s{i}={fin[f's{i}']}", "tone": tv(fin[f's{i}'])}) for i in range(n)])
+    return s.done("The longest carry chain of an 8-bit ripple-carry adder", (W, 280), (NW, 560),
+                  "Eight full adders FA0 (least significant, right) to FA7. The clock counts gate delays. A = 00000001, B = 11111111: stage 0 generates, every stage above propagates.")
+
+
+@scene
+def ripple_borrow_wave(L):
+    """A 4-bit ripple-borrow subtractor computing 5 − 7, watched with the transport-delay simulation."""
+    s = S(L)
+    W, NW = 700, 360
+    n = 4
+    X_, Y_ = 0b0101, 0b0111
+    net = []
+    for i in range(n):
+        net += al.full_subtractor(f"x{i}", f"y{i}", "b0" if i == 0 else f"b{i}", f"d{i}", f"b{i + 1}", str(i))
+    ins = [f"x{i}" for i in range(n)] + [f"y{i}" for i in range(n)] + ["b0"]
+    env = {**{f"x{i}": X_ >> i & 1 for i in range(n)}, **{f"y{i}": Y_ >> i & 1 for i in range(n)}, "b0": 0}
+    old = {**{k: 0 for k in ins}}
+    st, wave = al.simulate(net, ins, old, env)
+    fin = cl.evaluate(net, env)
+    D = al.word(fin, "d", n)
+    assert D == 0b1110 and fin["b4"] == 1 and D - 16 * fin["b4"] == X_ - Y_ and al.tc(D, 4) == X_ - Y_
+    T = max(st[x] for x in [f"d{i}" for i in range(n)] + ["b4"])
+    assert T == 6 and st["b4"] == 6 and st["b3"] == 4 and st["b2"] == 2
+    vert = not s.wd
+    big_head(s, "A 4-bit ripple-borrow subtractor: 5 − 7", "Subtractor: 0101 − 0111", W, NW)
+    G = []
+    for i in range(n):
+        if vert:
+            x, y, w, h = 130, 70 + i * 104, 100, 56
+        else:
+            x, y, w, h = 550 - i * 160, 120, 96, 70
+        s.box(f"fs{i}", x, y, w, h, label=f"FS{i}", size=s.v(19, 14))
+        G.append((x, y, w, h))
+    s.text("clk", s.v(W - 20, NW - 14), s.v(60, 44), "t = 0", s.v(19, 15), anchor="end", weight="bold", mono=True, tone="accent")
+    for i, (x, y, w, h) in enumerate(G):
+        xv, yv = X_ >> i & 1, Y_ >> i & 1
+        if vert:
+            s.text(f"in{i}", x - 12, y + h / 2, f"x{i}={xv} y{i}={yv}", s.v(18, 13), anchor="end", mono=True)
+            s.line(f"so{i}", [[x + w, y + h / 2], [x + w + 22, y + h / 2]])
+            s.text(f"d{i}", x + w + 28, y + h / 2, f"d{i}=0", s.v(18, 13), anchor="start", mono=True)
+        else:
+            s.text(f"in{i}", x + w / 2, y - 40, f"x{i}={xv} y{i}={yv}", s.v(18, 14), anchor="middle", mono=True)
+            s.line(f"ia{i}", [[x + w / 2, y - 28], [x + w / 2, y]])
+            s.line(f"so{i}", [[x + w / 2, y + h], [x + w / 2, y + h + 26]])
+            s.text(f"d{i}", x + w / 2, y + h + 44, f"d{i}=0", s.v(18, 14), anchor="middle", mono=True)
+    for i in range(n + 1):
+        if vert:
+            x = 180
+            y0 = 40 if i == 0 else G[i - 1][1] + G[i - 1][3]
+            y1 = G[i][1] if i < n else G[n - 1][1] + G[n - 1][3] + 40
+            s.line(f"b{i}", [[x, y0], [x, y1]])
+            s.text(f"bl{i}", x + 10, (y0 + y1) / 2, f"b{i}=0", s.v(18, 13), anchor="start", mono=True)
+        else:
+            y = 155
+            x0 = 699 if i == 0 else G[i - 1][0]
+            x1 = G[i][0] + G[i][2] if i < n else 20
+            s.line(f"b{i}", [[x0, y], [x1, y]])
+            if i == 0:
+                s.text(f"bl{i}", x0 - 6, y - 16, f"b{i}=0", s.v(18, 13), anchor="end", mono=True)
+            else:
+                s.text(f"bl{i}", (x0 + x1) / 2, y - 16, f"b{i}=0", s.v(18, 13), anchor="middle", mono=True)
+
+    def at(x, t):
+        return wave[x][t]
+
+    s.step(f"t = 0: x = {bstr(X_, 4)} (5), y = {bstr(Y_, 4)} (7), b0 = 0. Stage i: d_i = x_i ⊕ y_i ⊕ b_i, b_(i+1) = maj(x_i′, y_i, b_i).",
+           *[(f"in{i}", {"tone": "accent"}) for i in range(n)])
+    for t in range(1, T + 1):
+        ch_b = [i for i in range(1, n + 1) if at(f"b{i}", t) != at(f"b{i}", t - 1)]
+        ch_d = [i for i in range(n) if at(f"d{i}", t) != at(f"d{i}", t - 1)]
+        if not ch_b and not ch_d:
+            continue
+        parts = []
+        if ch_b:
+            parts.append(", ".join(f"b{i} becomes {at(f'b{i}', t)}" for i in ch_b))
+        if ch_d:
+            parts.append(", ".join(f"d{i} becomes {at(f'd{i}', t)}" for i in ch_d))
+        cap = f"t = {t}: " + "; ".join(parts) + "."
+        if ch_b:
+            i = ch_b[0] - 1
+            cap += f" Stage {i} borrows: y_i + b_i > x_i."
+        pats = [("clk", {"text": f"t = {t}"})]
+        for i in range(1, n + 1):
+            v = at(f"b{i}", t)
+            pats += [(f"b{i}", {"tone": "accent" if i in ch_b else tv(v)}), (f"bl{i}", {"text": f"b{i}={v}", "tone": "accent" if i in ch_b else tv(v)})]
+        for i in range(n):
+            v = at(f"d{i}", t)
+            pats += [(f"d{i}", {"text": f"d{i}={v}", "tone": "accent" if i in ch_d else tv(v)}), (f"so{i}", {"tone": tv(v)})]
+        s.step(cap, *pats)
+    s.step(f"Settled at t = {T}: D = {bstr(D, 4)}, final borrow b4 = 1. Unsigned 5 < 7 and 1110 = 14 = 5 − 7 + 16; as two's complement 1110 = −2 = 5 − 7 ✓.",
+           *[(f"b{i}", {"tone": tv(fin[f'b{i}'])}) for i in range(1, n + 1)], *[(f"bl{i}", {"tone": tv(fin[f'b{i}'])}) for i in range(1, n + 1)],
+           *[(f"d{i}", {"text": f"d{i}={fin[f'd{i}']}", "tone": tv(fin[f'd{i}'])}) for i in range(n)])
+    return s.done("The borrow rippling through a 4-bit ripple-borrow subtractor", (W, 280), (NW, 520),
+                  "Four full subtractors FS0 (least significant) to FS3; each stage's borrow out is the next stage's borrow in. The clock counts gate delays. Inputs x = 0101, y = 0111.")
 
 
 # ── Lesson 2: carry look-ahead ─────────────────────────────────────────────
@@ -916,23 +1118,23 @@ def delay_models(L):
     gl = [round(t[f"c{i}"] * 1.2, 1) for i in range(1, 5)]
     s3 = round(t["s3"] * 1.2, 1)
     assert round(tfa, 1) == 4.8 and gl == [4.8, 7.2, 9.6, 12.0] and s3 == 12.0
-    s.head("GATE 2015: block model vs gate level (µs)", "2015: block vs gate level", W, NW)
+    big_head(s, "GATE 2015: block model vs gate level (µs)", "2015: block vs gate level", W, NW)
     x0, sc = s.v(120, 56), s.v(28, 15)
     X = lambda us: round(x0 + sc * us, 2)  # noqa: E731
     yB, yG = s.v(76, 76), s.v(196, 214)
-    s.text("lb", s.v(20, 10), yB - 16, "block model: each FA waits for the previous one", s.v(14, 12), anchor="start", weight="bold")
-    s.text("lg", s.v(20, 10), yG - 16, "gate level: after FA0 a carry needs only AND + OR", s.v(14, 12), anchor="start", weight="bold")
+    s.text("lb", s.v(20, 10), yB - 18, "block model: each FA waits for the previous one", s.v(18, 12), anchor="start", weight="bold")
+    s.text("lg", s.v(20, 10), yG - 18, "gate level: after FA0 a carry needs only AND + OR", s.v(18, 12), anchor="start", weight="bold")
     for k in range(4):
-        s.box(f"b{k}", X(4.8 * k), yB + s.v(0, 0), sc * 4.8, 36, label=f"FA{k}" + s.v(" 4.8", ""), size=s.v(13, 12), hidden=True)
-        s.text(f"bl{k}", s.v(110, 50), yB + 18, "", 13, anchor="end") if k == 0 else None
+        s.box(f"b{k}", X(4.8 * k), yB + s.v(0, 0), sc * 4.8, 36, label=f"FA{k}" + s.v(" 4.8", ""), size=s.v(18, 12), hidden=True)
+        s.text(f"bl{k}", s.v(110, 50), yB + 18, "", 18, anchor="end") if k == 0 else None
     starts = [0.0] + gl[:3]
     for k in range(4):
-        s.box(f"g{k}", X(starts[k]), yG, sc * (gl[k] - starts[k]), 36, label=f"c{k + 1}", size=s.v(13, 12), hidden=True)
+        s.box(f"g{k}", X(starts[k]), yG, sc * (gl[k] - starts[k]), 36, label=f"c{k + 1}", size=s.v(18, 12), hidden=True)
     for k, us in enumerate([0, 4.8, 9.6, 14.4, 19.2]):
         s.line(f"tk{k}", [[X(us), s.v(260, 280)], [X(us), s.v(268, 288)]], tone="muted")
-        s.text(f"tt{k}", X(us), s.v(282, 302), f"{us:g}", s.v(13, 12), anchor="middle", mono=True, tone="muted")
+        s.text(f"tt{k}", X(us), s.v(284, 304), f"{us:g}", s.v(18, 12), anchor="middle", mono=True, tone="muted")
     s.line("axis", [[X(0), s.v(260, 280)], [X(19.2), s.v(260, 280)]], tone="muted")
-    s.text("res", s.v(W / 2, NW / 2), s.v(312, 336), "", s.v(15, 13), anchor="middle", weight="bold")
+    s.text("res", s.v(W / 2, NW / 2), s.v(314, 338), "", s.v(19, 14), anchor="middle", weight="bold")
     s.step(f"One full adder: sum = XOR + XOR = 4.8 µs, carry = XOR + AND + OR = 4.8 µs. In the block model FA0 occupies 0 … 4.8.",
            ("b0", {"hidden": False, "fill": "info"}))
     for k in range(1, 4):
@@ -1213,7 +1415,7 @@ def ripple_vs_csa(L):
                   "Two 4 × 4 arrays of full-adder cells (3 rows of 4). On the left the carries move along each row; on the right they move down to the next row, and a final adder merges them.")
 
 
-ORDER = ["half-adder-design", "full-adder-from-has", "ripple-carry-wave", "pipeline-adder",
+ORDER = ["half-adder-design", "full-adder-from-has", "ripple-carry-wave", "pipeline-adder", "worst-carry-chain", "ripple-borrow-wave",
          "rca-vs-cla-timing", "cla-gp-tree", "carry-select", "addsub-overflow", "bcd-adder-hw", "array-multiplier-grid", "booth-datapath",
          "delay-models", "serial-adder", "adder-converter", "alu-slice", "seq-multiplier", "ripple-vs-csa"]
 

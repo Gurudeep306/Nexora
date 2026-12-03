@@ -1,0 +1,1308 @@
+{
+ "version": 1,
+ "title": "The borrow rippling through a 4-bit ripple-borrow subtractor",
+ "width": 700,
+ "height": 280,
+ "narrow": {
+  "width": 360,
+  "height": 520
+ },
+ "intro": "Four full subtractors FS0 (least significant) to FS3; each stage's borrow out is the next stage's borrow in. The clock counts gate delays. Inputs x = 0101, y = 0111.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 350.0,
+   "y": 22,
+   "text": "A 4-bit ripple-borrow subtractor: 5 − 7",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Subtractor: 0101 − 0111",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "fs0",
+   "type": "box",
+   "x": 550,
+   "y": 120,
+   "w": 96,
+   "h": 70,
+   "label": "FS0",
+   "size": 19,
+   "narrow": {
+    "x": 130,
+    "y": 70,
+    "w": 100,
+    "h": 56,
+    "size": 14
+   }
+  },
+  {
+   "id": "fs1",
+   "type": "box",
+   "x": 390,
+   "y": 120,
+   "w": 96,
+   "h": 70,
+   "label": "FS1",
+   "size": 19,
+   "narrow": {
+    "x": 130,
+    "y": 174,
+    "w": 100,
+    "h": 56,
+    "size": 14
+   }
+  },
+  {
+   "id": "fs2",
+   "type": "box",
+   "x": 230,
+   "y": 120,
+   "w": 96,
+   "h": 70,
+   "label": "FS2",
+   "size": 19,
+   "narrow": {
+    "x": 130,
+    "y": 278,
+    "w": 100,
+    "h": 56,
+    "size": 14
+   }
+  },
+  {
+   "id": "fs3",
+   "type": "box",
+   "x": 70,
+   "y": 120,
+   "w": 96,
+   "h": 70,
+   "label": "FS3",
+   "size": 19,
+   "narrow": {
+    "x": 130,
+    "y": 382,
+    "w": 100,
+    "h": 56,
+    "size": 14
+   }
+  },
+  {
+   "id": "clk",
+   "type": "text",
+   "x": 680,
+   "y": 60,
+   "text": "t = 0",
+   "size": 19,
+   "anchor": "end",
+   "weight": "bold",
+   "mono": true,
+   "tone": "accent",
+   "narrow": {
+    "x": 346,
+    "y": 44,
+    "size": 15
+   }
+  },
+  {
+   "id": "in0",
+   "type": "text",
+   "x": 598.0,
+   "y": 80,
+   "text": "x0=1 y0=1",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 118,
+    "y": 98.0,
+    "size": 13,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "ia0",
+   "type": "line",
+   "points": [
+    [
+     598.0,
+     92
+    ],
+    [
+     598.0,
+     120
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "so0",
+   "type": "line",
+   "points": [
+    [
+     598.0,
+     190
+    ],
+    [
+     598.0,
+     216
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      230,
+      98.0
+     ],
+     [
+      252,
+      98.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d0",
+   "type": "text",
+   "x": 598.0,
+   "y": 234,
+   "text": "d0=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 258,
+    "y": 98.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in1",
+   "type": "text",
+   "x": 438.0,
+   "y": 80,
+   "text": "x1=0 y1=1",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 118,
+    "y": 202.0,
+    "size": 13,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "ia1",
+   "type": "line",
+   "points": [
+    [
+     438.0,
+     92
+    ],
+    [
+     438.0,
+     120
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "so1",
+   "type": "line",
+   "points": [
+    [
+     438.0,
+     190
+    ],
+    [
+     438.0,
+     216
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      230,
+      202.0
+     ],
+     [
+      252,
+      202.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 438.0,
+   "y": 234,
+   "text": "d1=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 258,
+    "y": 202.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in2",
+   "type": "text",
+   "x": 278.0,
+   "y": 80,
+   "text": "x2=1 y2=1",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 118,
+    "y": 306.0,
+    "size": 13,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "ia2",
+   "type": "line",
+   "points": [
+    [
+     278.0,
+     92
+    ],
+    [
+     278.0,
+     120
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "so2",
+   "type": "line",
+   "points": [
+    [
+     278.0,
+     190
+    ],
+    [
+     278.0,
+     216
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      230,
+      306.0
+     ],
+     [
+      252,
+      306.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 278.0,
+   "y": 234,
+   "text": "d2=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 258,
+    "y": 306.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in3",
+   "type": "text",
+   "x": 118.0,
+   "y": 80,
+   "text": "x3=0 y3=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "y": 410.0,
+    "size": 13,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "ia3",
+   "type": "line",
+   "points": [
+    [
+     118.0,
+     92
+    ],
+    [
+     118.0,
+     120
+    ]
+   ],
+   "only": "wide"
+  },
+  {
+   "id": "so3",
+   "type": "line",
+   "points": [
+    [
+     118.0,
+     190
+    ],
+    [
+     118.0,
+     216
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      230,
+      410.0
+     ],
+     [
+      252,
+      410.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 118.0,
+   "y": 234,
+   "text": "d3=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 258,
+    "y": 410.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b0",
+   "type": "line",
+   "points": [
+    [
+     699,
+     155
+    ],
+    [
+     646,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      40
+     ],
+     [
+      180,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bl0",
+   "type": "text",
+   "x": 693,
+   "y": 139,
+   "text": "b0=0",
+   "size": 18,
+   "anchor": "end",
+   "mono": true,
+   "narrow": {
+    "x": 190,
+    "y": 55.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b1",
+   "type": "line",
+   "points": [
+    [
+     550,
+     155
+    ],
+    [
+     486,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      126
+     ],
+     [
+      180,
+      174
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bl1",
+   "type": "text",
+   "x": 518.0,
+   "y": 139,
+   "text": "b1=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 190,
+    "y": 150.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b2",
+   "type": "line",
+   "points": [
+    [
+     390,
+     155
+    ],
+    [
+     326,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      230
+     ],
+     [
+      180,
+      278
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bl2",
+   "type": "text",
+   "x": 358.0,
+   "y": 139,
+   "text": "b2=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 190,
+    "y": 254.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b3",
+   "type": "line",
+   "points": [
+    [
+     230,
+     155
+    ],
+    [
+     166,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      334
+     ],
+     [
+      180,
+      382
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bl3",
+   "type": "text",
+   "x": 198.0,
+   "y": 139,
+   "text": "b3=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 190,
+    "y": 358.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "b4",
+   "type": "line",
+   "points": [
+    [
+     70,
+     155
+    ],
+    [
+     20,
+     155
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      438
+     ],
+     [
+      180,
+      478
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bl4",
+   "type": "text",
+   "x": 45.0,
+   "y": 139,
+   "text": "b4=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 190,
+    "y": 458.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: x = 0101 (5), y = 0111 (7), b0 = 0. Stage i: d_i = x_i ⊕ y_i ⊕ b_i, b_(i+1) = maj(x_i′, y_i, b_i).",
+   "patches": [
+    {
+     "id": "in0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in3",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: b2 becomes 1; d1 becomes 1. Stage 1 borrows: y_i + b_i > x_i.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 2"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "text": "b1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "text": "b2=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "text": "b3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "text": "b4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: d2 becomes 1.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 3"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "text": "b1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "text": "b2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "text": "b3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "text": "b4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: b3 becomes 1. Stage 2 borrows: y_i + b_i > x_i.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 4"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "text": "b1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "text": "b2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "text": "b3=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "text": "b4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: d3 becomes 1.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 5"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "text": "b1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "text": "b2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "text": "b3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "text": "b4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: b4 becomes 1. Stage 3 borrows: y_i + b_i > x_i.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 6"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "text": "b1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "text": "b2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "text": "b3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "text": "b4=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Settled at t = 6: D = 1110, final borrow b4 = 1. Unsigned 5 < 7 and 1110 = 14 = 5 − 7 + 16; as two's complement 1110 = −2 = 5 − 7 ✓.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bl2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bl4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "d0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "d1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "d2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "d3=1",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
