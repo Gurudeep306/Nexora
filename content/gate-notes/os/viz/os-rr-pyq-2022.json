@@ -1,0 +1,687 @@
+{
+ "version": 1,
+ "title": "GATE 2022: which burst set contradicts the switch counts?",
+ "width": 640,
+ "height": 510,
+ "narrow": {
+  "width": 340,
+  "height": 530,
+  "below": 560
+ },
+ "intro": "P, Q, R, S arrive at 0 in that order, round robin with quantum 4. The question fixes the switch counts: S→Q once, R→Q once, Q→R twice, S→P never. We walk option D and then test all four options.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 20,
+   "bars": [],
+   "cursor": 0,
+   "label": "option D: P=3, Q=7, R=7, S=3, q=4",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 116,
+   "cell": 40,
+   "items": [],
+   "cap": 4,
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 180,
+   "cellW": 64,
+   "cellH": 26,
+   "rows": [
+    [
+     "from\\to",
+     "P",
+     "Q",
+     "R",
+     "S"
+    ],
+    [
+     "P",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Q",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "R",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "S",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 56
+   }
+  },
+  {
+   "id": "ot",
+   "type": "table",
+   "x": 20,
+   "y": 340,
+   "cellW": 74,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "S→Q=1",
+     "R→Q=1",
+     "Q→R=2",
+     "S→P=0",
+     "ok?"
+    ],
+    [
+     "A",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "B",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "C",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "D",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "y": 330,
+    "cellW": 50
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P runs 0–3 and finishes. Queue now: Q, R, S.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q",
+       "R",
+       "S"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q runs 3–7; 3 left, back to the tail. Queue now: R, S, Q.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "Q"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "R",
+       "S",
+       "Q"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R runs 7–11; 3 left, back to the tail. Queue now: S, Q, R.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "Q"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "R"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "S",
+       "Q",
+       "R"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S runs 11–14 and finishes. Queue now: Q, R.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "Q"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "R"
+       },
+       {
+        "from": 11,
+        "to": 14,
+        "label": "S"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "Q",
+       "R"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q runs 14–17 and finishes. Queue now: R.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "Q"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "R"
+       },
+       {
+        "from": 11,
+        "to": 14,
+        "label": "S"
+       },
+       {
+        "from": 14,
+        "to": 17,
+        "label": "Q"
+       }
+      ],
+      "cursor": 17
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "R"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "R runs 17–20 and finishes. Queue now: nobody.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P"
+       },
+       {
+        "from": 3,
+        "to": 7,
+        "label": "Q"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "R"
+       },
+       {
+        "from": 11,
+        "to": 14,
+        "label": "S"
+       },
+       {
+        "from": 14,
+        "to": 17,
+        "label": "Q"
+       },
+       {
+        "from": 17,
+        "to": 20,
+        "label": "R"
+       }
+      ],
+      "cursor": 20
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D's switch counts: P→Q 1x, Q→R 2x, R→S 1x, S→Q 1x. Required: S→Q 1, R→Q 1, Q→R 2, S→P 0. D gives Q→R 2 and R→Q 0 — it does not match.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "from\\to",
+        "P",
+        "Q",
+        "R",
+        "S"
+       ],
+       [
+        "P",
+        "",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "Q",
+        "",
+        "",
+        "2",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        "",
+        "1"
+       ],
+       [
+        "S",
+        "",
+        "1",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option A (P=4, Q=10, R=6, S=2): switch counts match the requirement — possible.",
+   "patches": [
+    {
+     "id": "ot",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "S→Q=1",
+        "R→Q=1",
+        "Q→R=2",
+        "S→P=0",
+        "ok?"
+       ],
+       [
+        "A",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "B",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "C",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "D",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option B (P=2, Q=9, R=5, S=1): switch counts match the requirement — possible.",
+   "patches": [
+    {
+     "id": "ot",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "S→Q=1",
+        "R→Q=1",
+        "Q→R=2",
+        "S→P=0",
+        "ok?"
+       ],
+       [
+        "A",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "B",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "C",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "D",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option C (P=4, Q=12, R=5, S=4): switch counts match the requirement — possible.",
+   "patches": [
+    {
+     "id": "ot",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "S→Q=1",
+        "R→Q=1",
+        "Q→R=2",
+        "S→P=0",
+        "ok?"
+       ],
+       [
+        "A",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "B",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "C",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "D",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Option D (P=3, Q=7, R=7, S=3): switch counts match the requirement — contradiction: this one is NOT possible, so the answer is option D.",
+   "patches": [
+    {
+     "id": "ot",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "S→Q=1",
+        "R→Q=1",
+        "Q→R=2",
+        "S→P=0",
+        "ok?"
+       ],
+       [
+        "A",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "B",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "C",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+       ],
+       [
+        "D",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "NO"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

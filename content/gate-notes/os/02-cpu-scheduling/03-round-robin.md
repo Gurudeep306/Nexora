@@ -112,6 +112,13 @@ robin is **worse** on turnaround and waiting (11.5 and 7) and **far better** on 
 character of round robin in one line: it gives everyone a quick first turn, at the price of finishing jobs
 later, because every job is interleaved with every other one.
 
+:::note{#rr-gate-note title="Why this matters in GATE" depth="quick"}
+GATE 2012 and 2020 ask for the completion order and for average-turnaround differences under round robin —
+both come straight from the chart. **Common mistake:** forgetting to write the queue after every slice, or
+queuing the preempted process ahead of a process that arrived at the same instant. One skipped queue update
+changes the whole answer.
+:::
+
 :::trick{#rr-procedure title="How to draw a round-robin chart without mistakes" depth="standard"}
 Keep three things on paper: the clock $t$, the ready queue written left (front) to right (back), and a
 "remaining" column for every process.
@@ -174,6 +181,9 @@ and no real context switch happens.
 ::::
 
 ## When two processes join the queue at the same instant
+
+Picture two students reaching the teacher's door at the exact moment the previous student's two minutes end.
+Who goes to the back of the line first? The answer changes the whole chart, so we must fix a rule.
 
 Look again at the running example at $t = 2$. Two things happen at the very same moment: P1's quantum
 expires, and P3 arrives. Both must go to the tail. In which order?
@@ -240,6 +250,10 @@ an expiry happen at the same instant, GATE's usual rule queues the newcomer firs
 
 ## How long can a process wait? The response-time bound
 
+Think of a token counter at a busy bank: you take a token when your turn ends, and the board promises the
+next token of yours within a fixed time. Round robin makes the same promise to every process, and we can
+prove exactly how long that wait can be.
+
 The great promise of round robin is that nobody waits long for a turn. We can make that exact.
 
 :::theorem{#rr-response-bound name="The (n − 1)q bound" depth="standard"}
@@ -271,6 +285,12 @@ $$ (n - 1)q + ns \le t \quad\Longrightarrow\quad q \le \frac{t - ns}{n - 1}. $$
 Why would we want $q$ as **large** as this allows? Because the fraction of CPU time lost to switching is
 $s/(q + s)$, which shrinks as $q$ grows (next section). So the best quantum is the largest one that still
 keeps the promise of a turn every $t$.
+
+:::note{#bound-gate-note title="Why this matters in GATE" depth="quick"}
+This bound is exactly GATE 1998's question: solve $(n - 1)q + ns \le t$ for $q$. **Common mistake:** using
+the start-to-start cycle $n(q + s) \le t$ instead; GATE 1998's options only match the end-to-start reading,
+so when a question gives options, check which reading they come from.
+:::
 
 :::trap{#trap-bound-reading title="Which gap does the question mean?" depth="standard"}
 "Gets its turn at least every $t$ seconds" can be read from the **end** of one turn to the start of the next
@@ -313,6 +333,10 @@ quanta among the five other processes.
 ::::
 
 ## Choosing the quantum
+
+Think of a phone call where every interruption costs a pause while you re-explain where you were: the
+longer you can speak before being cut off, the less time is lost to the switch itself — but the longer
+everyone else waits to be heard. The quantum is that uninterrupted speaking time.
 
 The quantum is the one knob of round robin, and both ends of its range are bad.
 
@@ -362,6 +386,13 @@ practical answers:
 - OSTEP adds the hidden cost: a switch also leaves the caches, TLB and branch predictors full of the other
   process's state, so the new process runs slowly for a while. Making the slice long enough **amortises**
   this cost.
+
+:::note{#quantum-gate-note title="Why this matters in GATE" depth="quick"}
+GATE tests both ends of the range: IT 2008 (a quantum longer than every burst degenerates to FCFS) and the
+overhead fraction $s/(q + s)$. **Common mistake:** believing "a smaller quantum always improves
+performance" — it improves response time but adds switching overhead and does not necessarily improve
+average turnaround.
+:::
 
 :::trap{#trap-small-q title="A smaller quantum is not always better" depth="standard"}
 A smaller quantum improves **response** time, but it never reduces the total amount of work, and with real
@@ -438,6 +469,10 @@ $q = 7$ already differs, because P3 would be preempted after 7 units.
 ::::
 
 ## Turnaround time against the quantum
+
+Imagine four friends sharing one pencil, each allowed to write for q seconds at a time. Making q longer
+clearly lets each friend finish sooner in total — or does it? Sometimes a shorter pencil-time lets a friend
+with a short note slip in and out before the others, and the totals move in surprising ways.
 
 It is natural to guess that a longer quantum always lowers the average turnaround, since fewer
 interruptions should mean faster completion. It is not true, and GATE likes to test it.
@@ -613,6 +648,9 @@ turn), so count turns carefully, or draw the chart. With $q = 1$ the formula abo
 
 ## Counting context switches
 
+Think of a relay race: every time the baton changes hands, the team loses a moment. Counting the handovers
+is exactly counting the context switches — and GATE sometimes asks you to run the count backwards.
+
 :::definition{#cs-count term="Counting context switches in round robin" depth="standard"}
 A **context switch** happens whenever the CPU changes from one process to a **different** one: after a
 quantum expires, and also after a process finishes or blocks and another one is dispatched. If the same
@@ -629,6 +667,13 @@ in the chart, the number of pieces is $\sum \lceil b_i/q \rceil$ and the number 
 In the animation the turns add up to $2 + 3 + 1 + 2 = 8$ pieces, no two of the same process side by
 side, so there are 7 switches. When a process is alone at the end, its turns merge into one piece and the
 count is smaller (option (b) of the backwards example below has one).
+
+:::trick{#trick-cs-count title="Count the switches in one line" depth="standard"}
+Merged-chart pieces minus one. Worked use: for A, B, C with bursts 5, 3, 4 and $q = 2$ (the example below),
+the turns are $\lceil 5/2 \rceil + \lceil 3/2 \rceil + \lceil 4/2 \rceil = 3 + 2 + 2 = 7$ pieces, and no two
+neighbouring pieces are the same process, so the switches are $7 - 1 = 6$. If the last process runs alone,
+its turns merge into one piece first — subtract that merging before counting.
+:::
 
 ::::example{#ex-rr-count-cs level="medium" title="How many switches?" depth="standard"}
 A, B and C are present at 0 in that order with bursts 5, 3 and 4. Round robin, $q = 2$. Count the context
@@ -674,6 +719,10 @@ turns, then into inequalities on the bursts.
 ::::
 
 ## Round robin with I/O
+
+Think of a kitchen with one stove and several pots: a cook uses the stove for a while, then leaves the pot
+on the side counter (the I/O device) while the food cooks, and comes back later. While a pot is on the
+counter it takes no turn at the stove.
 
 Real processes do not compute once and exit; they alternate CPU and I/O bursts. Round robin handles them
 with no new rule: a process that finishes a CPU burst and starts I/O leaves the ready queue (giving up the
@@ -758,6 +807,10 @@ far more often. B still never exceeds its quantum, so the CPU-bound processes ke
 
 ## Round robin against FCFS, SJF and SRTF
 
+Picture four people debating at a round table: FCFS lets one person talk until they finish, SJF gives the
+chair to whoever has the shortest point, and round robin gives everyone two minutes per turn. Each rule
+wins on a different measure.
+
 :::viz{#compare-viz spec="os-rr-compare" mode="animate" depth="standard"}
 :::
 
@@ -839,41 +892,82 @@ useful? (b) What is the longest time between the end of one of a process's turns
 
 ## GATE questions on this lesson
 
-The two quantum-1 completion-time questions use the shortcut (or a short chart):
+Each question below says what it tests and which part of the lesson to revise. Every numeric or trace
+question also has its own animated walkthrough — watch it before you try the question.
+
+**Quantum-1 completion time of one job** — tests the round-robin chart and the completion-time shortcut
+above; revise the section "Completion time of one job". Watch the walkthrough, then try the question:
+
+:::viz{#pyq-1993-viz spec="os-rr-pyq-1993" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-1993-ii-a-7-10" tests="rr-def,rr-q1-shortcut,ex-rr-q1" depth="standard"}
+:::
+
+Same pattern with four jobs — tests the same shortcut:
+
+:::viz{#pyq-1996-viz spec="os-rr-pyq-1996" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-1996-a-45" tests="rr-def,rr-q1-shortcut,ex-rr-q1" depth="standard"}
 :::
 
-Matching policies to jobs:
+**Matching policies to jobs** — tests the comparison table above; revise "Round robin against FCFS, SJF and
+SRTF":
 
 :::pyq{id="cse-1997-a-21" tests="policy-matching,rr-def" depth="standard"}
 :::
 
-Choosing the quantum:
+**Choosing the quantum from a response promise** — tests the $(n-1)q + ns$ bound; revise "How long can a
+process wait?". The walkthrough derives the option from the guarantee:
+
+:::viz{#pyq-1998-viz spec="os-rr-pyq-1998" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-1998-a-52" tests="rr-response-bound,trap-bound-reading,ex-rr-bound-switch,rr-utilisation" depth="standard"}
+:::
+
+**A huge quantum degenerates to FCFS** — tests the large-quantum theorem; revise "Choosing the quantum":
+
+:::viz{#pyq-2008-viz spec="os-rr-pyq-2008" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="it-2008-it-55" tests="rr-large-q,ex-rr-fcfs-limit" depth="standard"}
 :::
 
-Drawing charts with arrivals (in 2012 no arrival coincides with an expiry, so both conventions agree):
+**Completion order under FCFS and RR** — tests chart drawing with mid-slice arrivals; revise "How to draw a
+round-robin chart". (In this question no arrival coincides with an expiry, so both same-instant conventions
+agree.) Watch the walkthrough:
+
+:::viz{#pyq-2012-viz spec="os-rr-pyq-2012" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-2012-cs-31" tests="rr-procedure,tie-rule,trap-tie,ex-rr-orders" depth="standard"}
+:::
+
+**SJF against RR, average turnaround difference** — tests both charts and the turnaround metric; revise
+"Round robin against FCFS, SJF and SRTF":
+
+:::viz{#pyq-2020-viz spec="os-rr-pyq-2020" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2020-cs-50" tests="rr-compare-table,ex-rr-vs-sjf,rr-procedure" depth="standard"}
 :::
 
-Round robin with I/O:
+**Round robin with I/O loops** — tests that a process in I/O leaves the circle; revise "Round robin with
+I/O". The walkthrough runs the real question and lands on 1000 ms:
+
+:::viz{#pyq-2014-viz spec="os-rr-pyq-2014" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-2014-2-cs-32" tests="rr-io,ex-rr-io,trap-io-start" depth="standard"}
 :::
 
-Counting context switches backwards:
+**Counting context switches backwards** — tests the switch-pair counts; revise "Counting context
+switches". The walkthrough tests all four options:
+
+:::viz{#pyq-2022-viz spec="os-rr-pyq-2022" mode="animate" depth="standard"}
+:::
 
 :::pyq{id="cse-2022-cs-32" tests="cs-count,ex-rr-reverse" depth="standard"}
 :::

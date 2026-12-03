@@ -2,10 +2,10 @@
  "version": 1,
  "title": "A small quantum spends the CPU on switching",
  "width": 640,
- "height": 430,
+ "height": 450,
  "narrow": {
   "width": 340,
-  "height": 430,
+  "height": 450,
   "below": 560
  },
  "intro": "Three jobs of 4 units each, all ready at 0. Every switch between processes costs 1 unit (orange). Top: q = 2. Bottom: q = 4.",
@@ -20,6 +20,7 @@
    "t0": 0,
    "t1": 17,
    "bars": [],
+   "cursor": 0,
    "label": "q = 2",
    "narrow": {
     "x": 12,
@@ -48,7 +49,7 @@
    "x": 80,
    "y": 200,
    "w": 480,
-   "h": 215,
+   "h": 200,
    "bars": [
     {
      "label": "q=1",
@@ -78,11 +79,42 @@
     "x": 12,
     "w": 316
    }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 416,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
   }
  ],
  "steps": [
   {
-   "caption": "q = 2: each job needs two slices, so the CPU changes process 5 times. Work 12, switching 5: everything ends at 17, useful utilisation 70.6 %.",
+   "caption": "q = 2: A runs 0–2. Each job needs two slices, so the CPU changes process often.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…and a context switch 2–3 costs 1 unit of pure overhead (orange).",
    "patches": [
     {
      "id": "g2",
@@ -96,9 +128,58 @@
        {
         "from": 2,
         "to": 3,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 2: B runs 3–5.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       }
+      ],
+      "cursor": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…and a context switch 5–6 costs 1 unit of pure overhead (orange).",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
        },
        {
         "from": 3,
@@ -108,9 +189,78 @@
        {
         "from": 5,
         "to": 6,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 2: C runs 6–8.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…and a context switch 8–9 costs 1 unit of pure overhead (orange).",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
        },
        {
         "from": 6,
@@ -120,9 +270,98 @@
        {
         "from": 8,
         "to": 9,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 2: A runs 9–11.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "A"
+       }
+      ],
+      "cursor": 11
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…and a context switch 11–12 costs 1 unit of pure overhead (orange).",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs"
        },
        {
         "from": 9,
@@ -132,9 +371,118 @@
        {
         "from": 11,
         "to": 12,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 2: B runs 12–14.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "B"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "…and a context switch 14–15 costs 1 unit of pure overhead (orange).",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
        },
        {
         "from": 12,
@@ -144,22 +492,84 @@
        {
         "from": 14,
         "to": 15,
-        "label": "cs",
-        "tone": "warning",
-        "fill": "warning"
+        "label": "cs"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 2: C runs 15–17.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "B"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "cs"
        },
        {
         "from": 15,
         "to": 17,
         "label": "C"
        }
-      ]
+      ],
+      "cursor": 17
      }
     }
    ]
   },
   {
-   "caption": "q = 4: each job finishes in one slice. Only 2 switches; everything ends at 14, utilisation 85.7 %. With q at least the longest burst, round robin is just FCFS.",
+   "caption": "q = 2 in full: work 12, switching 5, everything ends at 17 — useful utilisation only 70.6 %. Now q = 4: each job finishes in one slice, only 2 switches, ends at 14, utilisation 85.7 %.",
    "patches": [
     {
      "id": "g4",
@@ -196,11 +606,17 @@
        }
       ]
      }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "q=2: 70.6%   q=4: 85.7%"
+     }
     }
    ]
   },
   {
-   "caption": "In the long run, when every quantum is used in full, each q units of work cost one switch: the useful share is q/(q + s). Small quanta first: q = 1: 50 %, q = 2: 66.7 %.",
+   "caption": "In the long run, when every quantum is used in full, each q units of work are followed by one switch of s = 1: the useful share is q/(q + s). For q = 1: 50 %.",
    "patches": [
     {
      "id": "ch",
@@ -213,23 +629,23 @@
        },
        {
         "label": "q=2",
-        "value": 66.7,
-        "tone": "danger"
+        "value": 0,
+        "tone": "info"
        },
        {
         "label": "q=4",
         "value": 0,
-        "tone": "danger"
+        "tone": "info"
        },
        {
         "label": "q=8",
         "value": 0,
-        "tone": "danger"
+        "tone": "info"
        },
        {
         "label": "q=16",
         "value": 0,
-        "tone": "danger"
+        "tone": "info"
        }
       ]
      }
@@ -237,7 +653,155 @@
    ]
   },
   {
-   "caption": "Then larger ones: q = 4: 80 %, q = 8: 88.9 %, q = 16: 94.1 %. Doubling q roughly halves the waste, but every extra unit of q also delays everyone else's next turn.",
+   "caption": "In the long run, when every quantum is used in full, each q units of work are followed by one switch of s = 1: the useful share is q/(q + s). For q = 2: 66.7 %.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "info"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "danger"
+       },
+       {
+        "label": "q=4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "q=8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "q=16",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the long run, when every quantum is used in full, each q units of work are followed by one switch of s = 1: the useful share is q/(q + s). For q = 4: 80 %.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "info"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "info"
+       },
+       {
+        "label": "q=4",
+        "value": 80,
+        "tone": "warning"
+       },
+       {
+        "label": "q=8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "q=16",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the long run, when every quantum is used in full, each q units of work are followed by one switch of s = 1: the useful share is q/(q + s). For q = 8: 88.9 %.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "info"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "info"
+       },
+       {
+        "label": "q=4",
+        "value": 80,
+        "tone": "info"
+       },
+       {
+        "label": "q=8",
+        "value": 88.9,
+        "tone": "success"
+       },
+       {
+        "label": "q=16",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the long run, when every quantum is used in full, each q units of work are followed by one switch of s = 1: the useful share is q/(q + s). For q = 16: 94.1 %.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "info"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "info"
+       },
+       {
+        "label": "q=4",
+        "value": 80,
+        "tone": "info"
+       },
+       {
+        "label": "q=8",
+        "value": 88.9,
+        "tone": "info"
+       },
+       {
+        "label": "q=16",
+        "value": 94.1,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Doubling q roughly halves the waste (q = 1: 50 %, q = 16: 94.1 %), but every extra unit of q also delays everyone else's next turn by up to (n − 1)q. That is why the quantum is chosen against the response target, not made as large as possible.",
    "patches": [
     {
      "id": "ch",

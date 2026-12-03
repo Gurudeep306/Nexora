@@ -1,0 +1,2470 @@
+{
+ "version": 1,
+ "title": "GATE 1993: when does job p depart? (time slice 1)",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "Five jobs arrive at time 0+ in the order p, q, r, s, t with CPU bursts 4, 1, 8, 1, 2. Round robin with time slice 1: every turn is exactly 1 unit, so the chart is a round-by-round rotation. Watch p's 'left' column.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 30,
+   "w": 104,
+   "h": 44,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 96
+   }
+  },
+  {
+   "id": "timer",
+   "type": "box",
+   "x": 140,
+   "y": 30,
+   "w": 132,
+   "h": 44,
+   "label": "timer: q=1",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 120,
+    "w": 126
+   }
+  },
+  {
+   "id": "know",
+   "type": "text",
+   "x": 20,
+   "y": 16,
+   "text": "all arrive at t=0",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 14,
+    "size": 12
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 20,
+   "y": 114,
+   "cell": 42,
+   "items": [],
+   "cap": 6,
+   "label": "ready queue (front left)",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 102,
+    "cell": 38
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 180,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart (q = 1)",
+   "narrow": {
+    "x": 12,
+    "y": 156,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 238,
+   "cellW": 88,
+   "cellH": 25,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "left",
+     "CT"
+    ],
+    [
+     "p",
+     "0",
+     "4",
+     "4",
+     ""
+    ],
+    [
+     "q",
+     "0",
+     "1",
+     "1",
+     ""
+    ],
+    [
+     "r",
+     "0",
+     "8",
+     "8",
+     ""
+    ],
+    [
+     "s",
+     "0",
+     "1",
+     "1",
+     ""
+    ],
+    [
+     "t",
+     "0",
+     "2",
+     "2",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 210,
+    "cellW": 60
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0–1: p runs 1 of at most q = 1. the quantum expires at 1: p still has 3 and goes to the tail. Queue now: q, r, s, t, p.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: p",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p 0–1, left 3"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "q",
+       "r",
+       "s",
+       "t",
+       "p"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "3",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "8",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1–2: q runs 1 of at most q = 1. q finishes its burst at 2. Queue now: r, s, t, p.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: q",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: burst done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "q 1–2, left 0"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r",
+       "s",
+       "t",
+       "p"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "3",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "8",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2–3: r runs 1 of at most q = 1. the quantum expires at 3: r still has 7 and goes to the tail. Queue now: s, t, p, r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 2–3, left 7"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "s",
+       "t",
+       "p",
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "3",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "7",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "1",
+        ""
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3–4: s runs 1 of at most q = 1. s finishes its burst at 4. Queue now: t, p, r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: s",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: burst done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "s 3–4, left 0"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "t",
+       "p",
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "3",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "7",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "2",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4–5: t runs 1 of at most q = 1. the quantum expires at 5: t still has 1 and goes to the tail. Queue now: p, r, t.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: t",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t 4–5, left 1"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "p",
+       "r",
+       "t"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "3",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "7",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5–6: p runs 1 of at most q = 1. the quantum expires at 6: p still has 2 and goes to the tail. Queue now: r, t, p.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: p",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p 5–6, left 2"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r",
+       "t",
+       "p"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "2",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "7",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6–7: r runs 1 of at most q = 1. the quantum expires at 7: r still has 6 and goes to the tail. Queue now: t, p, r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 6–7, left 6"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "t",
+       "p",
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "2",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "6",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "1",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7–8: t runs 1 of at most q = 1. t finishes its burst at 8. Queue now: p, r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: t",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: burst done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "t 7–8, left 0"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "p",
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "2",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "6",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8–9: p runs 1 of at most q = 1. the quantum expires at 9: p still has 1 and goes to the tail. Queue now: r, p.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: p",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p 8–9, left 1"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r",
+       "p"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "1",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "6",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9–10: r runs 1 of at most q = 1. the quantum expires at 10: r still has 5 and goes to the tail. Queue now: p, r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 9–10, left 5"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "p",
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "1",
+        ""
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "5",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10–11: p runs 1 of at most q = 1. p finishes its burst at 11. Queue now: r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: p",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: burst done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "p 10–11, left 0"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "5",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11–12: r runs 1 of at most q = 1. the quantum expires at 12: r still has 4 and goes to the tail. Queue now: r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 11–12, left 4"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "r"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "4",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12–13: r runs 1 of at most q = 1. the quantum expires at 13: r still has 3 and goes to the tail. Queue now: r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 12–13, left 3"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "r"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "r"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "3",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13–14: r runs 1 of at most q = 1. the quantum expires at 14: r still has 2 and goes to the tail. Queue now: r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 13–14, left 2"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "r"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "r"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "r"
+       }
+      ],
+      "cursor": 14
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "2",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 14–15: r runs 1 of at most q = 1. the quantum expires at 15: r still has 1 and goes to the tail. Queue now: r.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: expired",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 14–15, left 1"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "r"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "r"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "r"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "r"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "r"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "1",
+        ""
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15–16: r runs 1 of at most q = 1. r finishes its burst at 16. Queue now: nobody.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: r",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "timer",
+     "set": {
+      "label": "timer: burst done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "r 15–16, left 0"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "p"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "q"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "r"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "s"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "t"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "p"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "r"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "t"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "p"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "r"
+       },
+       {
+        "from": 10,
+        "to": 11,
+        "label": "p"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "r"
+       },
+       {
+        "from": 12,
+        "to": 13,
+        "label": "r"
+       },
+       {
+        "from": 13,
+        "to": 14,
+        "label": "r"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "r"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "r"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "p",
+        "0",
+        "4",
+        "0",
+        "11"
+       ],
+       [
+        "q",
+        "0",
+        "1",
+        "0",
+        "2"
+       ],
+       [
+        "r",
+        "0",
+        "8",
+        "0",
+        "16"
+       ],
+       [
+        "s",
+        "0",
+        "1",
+        "0",
+        "4"
+       ],
+       [
+        "t",
+        "0",
+        "2",
+        "0",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "p receives its 4th unit in round 4 and departs at 11 — option C. Cross-check with the quantum-1 shortcut: 4 + min(1,3) + min(8,3) + min(1,3) + min(2,3) = 11.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "see the CT column"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

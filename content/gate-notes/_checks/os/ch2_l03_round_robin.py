@@ -255,7 +255,33 @@ for q in P.values():
     for blk in q["blocks"]:
         assert f"#{blk} " in lesson or f"#{blk}}}" in lesson, (q["id"], blk)
 
-# Scenes are current.
+# PYQ walkthrough scenes: every number they show.
+assert rr(viz.P93, 1).completion["p"] == 11                      # pyq-1993
+assert rr(viz.P96, 1).completion["A"] == 9                       # pyq-1996
+assert rr(viz.P12, 2).order() == ["P1", "P3", "P2"]               # pyq-2012
+assert abs(S(viz.P20, "sjf").avg_turnaround - rr(viz.P20, 4).avg("turnaround")) == F(21, 4)  # pyq-2020
+
+
+def p22_ok(p, q_, r_, s_):  # pyq-2022
+    pr = pairs(rr([("P", 0, p), ("Q", 0, q_), ("R", 0, r_), ("S", 0, s_)], viz.P22_Q).gantt())
+    return pr.get(("S", "Q"), 0) == 1 and pr.get(("R", "Q"), 0) == 1 and pr.get(("Q", "R"), 0) == 2 and pr.get(("S", "P"), 0) == 0
+
+
+assert [p22_ok(*o[1:]) for o in viz.P22_OPTS] == [True, True, True, False]
+e1 = S(viz.P14, "rr", quantum=viz.P14_Q)                         # pyq-2014, first iteration only
+got = 0
+for s, t, l in e1.segments:
+    if l == "C":
+        got += t - s
+        if got == 200:
+            assert t + viz.P14_TIO == 1000
+            break
+assert rr(J, 10).gantt() == fc.gantt()                           # pyq-2008
+
+# Scenes are current, and each meets the animation bar (8–25 steps, captions ≤ 400 chars).
 for name, fn in viz.SCENES.items():
-    viz.save_viz(name, fn())
+    spec = fn()
+    assert 8 <= len(spec["steps"]) <= 25, (name, len(spec["steps"]))
+    assert all(len(s["caption"]) <= 400 for s in spec["steps"]), name
+    viz.save_viz(name, spec)
 print("ch2_l03_round_robin: ok")
