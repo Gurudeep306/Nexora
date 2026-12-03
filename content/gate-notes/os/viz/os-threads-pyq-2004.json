@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2004 walkthrough: user vs kernel threads",
  "width": 640,
- "height": 322,
+ "height": 326,
  "narrow": {
   "width": 340,
-  "height": 360,
+  "height": 362,
   "below": 560
  },
  "intro": "GATE 2004 CSE Q11: which statements about user-level and kernel-supported threads are true? Mark each one.",
@@ -15,8 +15,8 @@
    "type": "table",
    "x": 20,
    "y": 32,
-   "cellW": 230,
-   "cellH": 44,
+   "cellW": 250,
+   "cellH": 46,
    "rows": [
     [
      "statement",
@@ -42,23 +42,23 @@
    "header": true,
    "narrow": {
     "x": 10,
-    "cellW": 150,
-    "cellH": 52
+    "cellW": 163,
+    "cellH": 54
    }
   },
   {
    "id": "ans",
    "type": "text",
    "x": 320,
-   "y": 282,
+   "y": 292,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 312,
-    "size": 12
+    "y": 322,
+    "size": 11
    }
   }
  ],
@@ -68,7 +68,7 @@
    "patches": []
   },
   {
-   "caption": "Statement 1 — '1. Context switch is FASTER with kernel threads' — is FALSE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 1 — '1 kernel switch is FASTER' — is FALSE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "caption": "Statement 2 — '2. With user threads, a system call can block the whole process' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 2 — '2 ULT: syscall blocks all' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -144,7 +144,7 @@
    ]
   },
   {
-   "caption": "Statement 3 — '3. Kernel threads can be scheduled independently' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 3 — '3 KLT scheduled alone' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -182,7 +182,7 @@
    ]
   },
   {
-   "caption": "Statement 4 — '4. User threads are transparent to the kernel' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 4 — '4 ULT hidden from kernel' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",

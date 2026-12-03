@@ -1,2186 +1,3995 @@
 [
-  {
-    "id": "nx-os-01-01-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "In a batch computer with a resident monitor, which of the following system software must reside in main memory under all circumstances?",
-    "options": [
-      {
-        "l": "A",
-        "t": "Text editor"
-      },
-      {
-        "l": "B",
-        "t": "Assembler"
-      },
-      {
-        "l": "C",
-        "t": "Linker"
-      },
-      {
-        "l": "D",
-        "t": "Loader"
-      }
+ {
+  "id": "nx-os-01-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a batch computer with a resident monitor, which of the following system software must reside in main memory under all circumstances?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Text editor"
+   },
+   {
+    "l": "B",
+    "t": "Assembler"
+   },
+   {
+    "l": "C",
+    "t": "Linker"
+   },
+   {
+    "l": "D",
+    "t": "Loader"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The resident monitor must run before any job can be loaded, so it stays in memory permanently; the loader is its part that copies each job into memory.",
+   "Editor, assembler and linker are ordinary programs that run as jobs and are loaded only when needed."
+  ],
+  "concept": "Only the resident monitor / loader is guaranteed resident in a batch system.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The assembler compiles source code as a job; it is not needed to load jobs."
+   },
+   {
+    "answer": "C",
+    "why": "The linker combines object modules into a loadable program — again an ordinary job."
+   }
+  ],
+  "blocks": [
+   "batch-def",
+   "resident-monitor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is an example of a spooled device?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A terminal used to enter input data to a running program"
+   },
+   {
+    "l": "B",
+    "t": "A line printer used to print the output of a number of jobs"
+   },
+   {
+    "l": "C",
+    "t": "A secondary storage device in a virtual memory system"
+   },
+   {
+    "l": "D",
+    "t": "A graphic display device"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Spooling buffers a slow shared device's data on disk while the CPU continues: the printer's queue of many jobs' output is the classic case.",
+   "A terminal is interactive (not buffered), and secondary storage in virtual memory is the backing store itself, not a spool in front of a device."
+  ],
+  "concept": "Spooling = disk buffer in front of a slow device (printer), overlapping I/O with CPU.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is virtual memory (backing store), not spooling."
+   },
+   {
+    "answer": "A",
+    "why": "A terminal is interactive; its input cannot be buffered ahead of time."
+   }
+  ],
+  "blocks": [
+   "spool-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following are defining features of a multiprogrammed operating system? (One or more options may be correct.)\n\n(A) More than one program may be loaded in main memory at the same time.\n(B) If a program waits for an event such as I/O, another program is immediately scheduled.\n(C) The computer has more than one CPU.\n(D) The CPU is never idle.",
+  "options": [
+   {
+    "l": "A",
+    "t": "More than one program may be loaded in main memory at the same time"
+   },
+   {
+    "l": "B",
+    "t": "If a program waits for an event such as I/O, another program is immediately scheduled"
+   },
+   {
+    "l": "C",
+    "t": "The computer has more than one CPU"
+   },
+   {
+    "l": "D",
+    "t": "The CPU is never idle"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "(A) and (B) are the definition: several resident programs, and a switch to another when one blocks.",
+   "(C) describes multiprocessing, not multiprogramming. (D) is an ideal, not a feature: the CPU can still idle if every resident program is waiting."
+  ],
+  "concept": "Multiprogramming = resident jobs + switch on blocking; several CPUs is multiprocessing.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
     ],
+    "why": "More than one CPU is multiprocessing, a different kind of system."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The CPU can idle when all resident programs wait for I/O simultaneously."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "multiproc-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a multiprogramming system, each of n = 3 processes spends a fraction p = 0.5 of its time waiting for I/O, independently of the others. Using the model U(n) = 1 − p^n, what is the CPU utilisation, in percent? (Answer to one decimal place.)",
+  "answer": [
+   87.5,
+   87.5
+  ],
+  "solution": [
+   "Idle probability = p^n = 0.5^3 = 0.125.",
+   "Utilisation U = 1 − 0.125 = 0.875 = 87.5 %."
+  ],
+  "concept": "U(n) = 1 − p^n: the CPU idles only when all n processes wait simultaneously.",
+  "common_wrong": [
+   {
+    "answer": "50",
+    "why": "That is U(1), one process; with 3 processes the idle probability shrinks to p^3."
+   }
+  ],
+  "blocks": [
+   "util-model",
+   "trick-util"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each of n = 4 processes in a system is I/O-bound 80 % of the time (p = 0.8). What is the CPU utilisation in percent under the model U(n) = 1 − p^n? (Answer to two decimal places.)",
+  "answer": [
+   59.04,
+   59.04
+  ],
+  "solution": [
+   "Idle probability = 0.8^4 = 0.4096.",
+   "U = 1 − 0.4096 = 0.5904 = 59.04 %."
+  ],
+  "concept": "Heavy I/O load needs many jobs: 0.8^4 is still 0.4096 idle.",
+  "common_wrong": [
+   {
+    "answer": "20",
+    "why": "20 % is the idle probability for ONE process (p = 0.8); for 4 it is p^4."
+   }
+  ],
+  "blocks": [
+   "util-model"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Job A alternates CPU 30, I/O 70, CPU 30 (minutes); job B alternates CPU 80, I/O 20, CPU 20. When both jobs are in memory on one CPU, the CPU is busy for the entire makespan. What is the CPU utilisation in percent?",
+  "answer": [
+   100,
+   100
+  ],
+  "solution": [
+   "Schedule: A 0–30, B 30–110, A 110–140, B 140–160; no idle gap because B's CPU work fills A's I/O wait.",
+   "Busy = 160 of 160 minutes, so utilisation = 100 %."
+  ],
+  "concept": "Complementary jobs fill each other's idle time: degree 2 gives 100 % here, degree 1 gave 60/130 ≈ 46.2 %.",
+  "common_wrong": [
+   {
+    "answer": "46.2",
+    "why": "46.2 % is job A alone; with B resident the idle gap disappears."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "ex-sim-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When an interrupt occurs, an operating system",
+  "options": [
+   {
+    "l": "A",
+    "t": "ignores the interrupt"
+   },
+   {
+    "l": "B",
+    "t": "always changes the state of the interrupted process to 'blocked' and schedules another process"
+   },
+   {
+    "l": "C",
+    "t": "always resumes execution of the interrupted process after processing the interrupt"
+   },
+   {
+    "l": "D",
+    "t": "may change the state of the interrupted process to 'blocked' and schedule another process"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "After the ISR runs, the OS decides: resume the interrupted process, or run another one if the interrupt made a higher-priority process ready (e.g. I/O completion, timer expiry).",
+   "So the correct statement is 'may', not 'always'."
+  ],
+  "concept": "An interrupt gives the OS a choice; it does not force blocking or resuming.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The OS may resume the interrupted process instead — blocking is not mandatory."
+   },
+   {
+    "answer": "C",
+    "why": "The OS may schedule another process after handling the interrupt."
+   }
+  ],
+  "blocks": [
+   "interrupt-flow",
+   "ex-interrupt-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following does NOT interrupt a running process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A device"
+   },
+   {
+    "l": "B",
+    "t": "Timer"
+   },
+   {
+    "l": "C",
+    "t": "Scheduler process"
+   },
+   {
+    "l": "D",
+    "t": "Power failure"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Devices, the timer and power failure all raise hardware interrupts that stop the running process.",
+   "The scheduler is ordinary kernel code: it runs only because some interrupt (usually the timer) occurred, then chooses the next process; by itself it is not an interrupt source."
+  ],
+  "concept": "Only hardware events (and traps) interrupt; the scheduler is a consequence, not a source.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The timer's interrupt is exactly what ends a time slice and lets the scheduler run."
+   }
+  ],
+  "blocks": [
+   "interrupt-kinds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A time-sharing system serves n = 6 users on one CPU with a time quantum q = 15 ms. In the worst case, how many milliseconds does a user wait between the end of one of their slices and the start of their next?",
+  "answer": [
+   75,
+   75
+  ],
+  "solution": [
+   "At most the other n − 1 = 5 users each get one quantum first: (n − 1)q = 5 × 15 = 75 ms."
+  ],
+  "concept": "Bounded response in time sharing: worst wait = (n − 1)q.",
+  "common_wrong": [
+   {
+    "answer": "90",
+    "why": "90 = nq counts the user's own slice too; the wait is only the other users' slices."
+   }
+  ],
+  "blocks": [
+   "timeshare-def",
+   "trick-ts-response"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four jobs each print 300 lines and each needs 2 minutes of CPU. The printer prints 200 lines/min. With spooling, the CPU finishes all computing before the printer drains the queue. For how many minutes is the CPU busy in total?",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "CPU busy = 4 jobs × 2 min = 8 min; printing takes 1200/200 = 6 min and overlaps it in the background.",
+   "Without spooling the CPU would block on the printer for the 6 min of printing instead of computing."
+  ],
+  "concept": "Spooling overlaps the slow device with CPU work: CPU busy 8 min, printer 6 min, makespan 8.",
+  "common_wrong": [
+   {
+    "answer": "6",
+    "why": "6 min is the printer's time; the question asks for CPU-busy minutes."
+   }
+  ],
+  "blocks": [
+   "spool-def",
+   "ex-spool"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements about multiprogramming are TRUE? (One or more options may be correct.)\n\n(A) Several programs are resident in main memory at the same time.\n(B) The system has more than one CPU.\n(C) On one CPU, only one of the resident programs runs at any instant; the OS switches among them.\n(D) The computers of a distributed system share one main memory.",
+  "options": [
+   {
+    "l": "A",
+    "t": "Several programs are resident in main memory at the same time"
+   },
+   {
+    "l": "B",
+    "t": "The system has more than one CPU"
+   },
+   {
+    "l": "C",
+    "t": "On one CPU, only one resident program runs at any instant; the OS switches among them"
+   },
+   {
+    "l": "D",
+    "t": "The computers of a distributed system share one main memory"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) and (C) are true: multiprogramming keeps several programs resident and switches the single CPU among them.",
+   "(B) is multiprocessing; (D) is false — distributed computers cooperate by messages, never shared memory."
+  ],
+  "concept": "Multiprogramming ≠ multiprocessing ≠ distributed: one CPU switching vs many CPUs vs many machines.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "Several CPUs is multiprocessing, not multiprogramming."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Distributed systems have no shared memory; every cooperation is a message."
+   }
+  ],
+  "blocks": [
+   "multiprog-def",
+   "multiproc-def",
+   "distributed-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four jobs of 12, 8, 6 and 4 minutes must run on two identical CPUs. Jobs are assigned longest-first to the less loaded CPU (CPU 1 gets 12 then 4; CPU 2 gets 8 then 6). What is the makespan (the time when both CPUs are done), in minutes?",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "CPU 1 load = 12 + 4 = 16; CPU 2 load = 8 + 6 = 14.",
+   "Makespan = max(16, 14) = 16 minutes (single CPU would need 30; speedup 30/16 = 1.875, not 2)."
+  ],
+  "concept": "Multiprocessing makespan is the busiest CPU; loads cannot always be balanced, so speedup < number of CPUs.",
+  "common_wrong": [
+   {
+    "answer": "14",
+    "why": "14 is the lighter CPU's load; the makespan is set by the busier one (16)."
+   },
+   {
+    "answer": "15",
+    "why": "15 = 30/2 would assume a perfect split, which these job sizes do not allow."
+   }
+  ],
+  "blocks": [
+   "multiproc-def",
+   "ex-multiproc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A real-time system has two periodic tasks: T1 with C = 2, period 8, and T2 with C = 3, period 12. What is the total CPU utilisation Σ Cᵢ/Tᵢ of the task set, in percent? (The rate-monotonic bound for n = 2 is 2(2^(1/2) − 1) ≈ 0.828, so this task set is schedulable.)",
+  "answer": [
+   50,
+   50
+  ],
+  "solution": [
+   "U = C1/T1 + C2/T2 = 2/8 + 3/12 = 0.25 + 0.25 = 0.5 = 50 %.",
+   "0.5 ≤ 0.828, so rate-monotonic scheduling meets all deadlines."
+  ],
+  "concept": "RMS schedulability: Σ Cᵢ/Tᵢ ≤ n(2^(1/n) − 1).",
+  "common_wrong": [
+   {
+    "answer": "41.7",
+    "why": "That would be a single task's ratio (2/8 + 3/12 computed wrongly); the sum is 0.5."
+   }
+  ],
+  "blocks": [
+   "rt-def",
+   "trick-rms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-01-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A phone battery holds 5000 mAh. In a day the phone draws 250 mA for 2 % of the time, 10 mA for 10 % of the time, and 1 mA for the remaining 88 %. What is the average current drawn, in mA? (Answer to two decimal places.)",
+  "answer": [
+   6.88,
+   6.88
+  ],
+  "solution": [
+   "Average current = 0.02×250 + 0.10×10 + 0.88×1 = 5 + 1 + 0.88 = 6.88 mA.",
+   "Battery life would be 5000/6.88 ≈ 726.7 h — the mobile OS's whole job is keeping this average small."
+  ],
+  "concept": "Battery life = capacity / weighted average current; the OS optimises the duty cycle, not the CPU.",
+  "common_wrong": [
+   {
+    "answer": "87",
+    "why": "That is the simple average of the three currents, ignoring how much time each state is used."
+   }
+  ],
+  "blocks": [
+   "mobile-def",
+   "ex-mobile"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the usual convention, the mode bit is 0 while the OS's disk driver runs and 1 while an editor runs. Which statement is correct?",
+  "answer": "A",
+  "solution": [
+   "The convention is bit 0 = kernel (privileged) mode, bit 1 = user mode.",
+   "So the disk driver (bit 0) is kernel code and the editor (bit 1) is a user program."
+  ],
+  "concept": "Mode bit convention: 0 = kernel, 1 = user.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Reverses the convention; bit 0 is the privileged kernel mode."
+   }
+  ],
+  "blocks": [
+   "dual-mode",
+   "mode-bit",
+   "ex-modebit"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Bit 0 means kernel mode, so the disk driver is kernel code"
+   },
+   {
+    "l": "B",
+    "t": "Bit 0 means user mode, so the disk driver is a user program"
+   },
+   {
+    "l": "C",
+    "t": "Bit 1 means kernel mode, so the editor is kernel code"
+   },
+   {
+    "l": "D",
+    "t": "The bit value does not tell which code is the kernel"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these instructions is NOT privileged (i.e. a user program may execute it)?",
+  "answer": "C",
+  "solution": [
+   "Privileged = changes machine-wide state: HLT stops the machine, IN touches a shared device, CLI changes the interrupt system.",
+   "ADD touches only the running program's own registers, so it is not privileged."
+  ],
+  "concept": "Privileged rule of thumb: machine-wide state vs own state.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "HLT stops the whole CPU — machine-wide, so privileged."
+   }
+  ],
+  "blocks": [
+   "priv-table",
+   "trick-priv",
+   "ex-priv-classify"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "HLT (halt the CPU)"
+   },
+   {
+    "l": "B",
+    "t": "IN (read an I/O port)"
+   },
+   {
+    "l": "C",
+    "t": "ADD (arithmetic)"
+   },
+   {
+    "l": "D",
+    "t": "CLI (disable interrupts)"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following events transfer control from user mode to kernel mode?",
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A system call is a deliberate software interrupt; a page fault is an MMU exception; a device IRQ is a hardware interrupt — all three trap into the kernel.",
+   "An ordinary function call just jumps within user-mode code; the mode bit never changes."
+  ],
+  "concept": "Only interrupts, exceptions and system calls enter the kernel.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "B never leaves user mode — a function call is not a trap."
+   }
+  ],
+  "blocks": [
+   "event-kinds",
+   "mode-guarantee",
+   "trick-mode-count"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Executing a system call (trap instruction)"
+   },
+   {
+    "l": "B",
+    "t": "An ordinary function call inside the program"
+   },
+   {
+    "l": "C",
+    "t": "A page fault on a memory access"
+   },
+   {
+    "l": "D",
+    "t": "A device asserting an interrupt line"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "System calls are usually invoked by using:",
+  "answer": "B",
+  "solution": [
+   "The libc wrapper copies the syscall number and arguments into registers and executes a trap instruction; the hardware switches to kernel mode.",
+   "Polling wastes the CPU, an indirect jump stays in user mode, and a user-mode privileged instruction traps without doing what was asked."
+  ],
+  "concept": "System call = trap instruction = software interrupt into the kernel.",
+  "common_wrong": [
+   {
     "answer": "D",
-    "solution": [
-      "The resident monitor must run before any job can be loaded, so it stays in memory permanently; the loader is its part that copies each job into memory.",
-      "Editor, assembler and linker are ordinary programs that run as jobs and are loaded only when needed."
+    "why": "A user program cannot execute privileged instructions — it traps instead."
+   }
+  ],
+  "blocks": [
+   "syscall-def",
+   "syscall-gate-note"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "polling"
+   },
+   {
+    "l": "B",
+    "t": "a software interrupt (trap instruction)"
+   },
+   {
+    "l": "C",
+    "t": "an indirect jump"
+   },
+   {
+    "l": "D",
+    "t": "a privileged instruction executed by the user program"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A process makes 3 system calls and hits 1 page fault; none of them blocks. How many times does the mode bit flip in total?",
+  "answer": [
+   8,
+   8
+  ],
+  "solution": [
+   "Each event (system call or page fault) enters the kernel once and returns once: 2 flips per event.",
+   "4 events x 2 = 8 flips. No context switches happen because nothing blocks."
+  ],
+  "concept": "One kernel entry+return = 2 mode flips.",
+  "common_wrong": [
+   {
+    "answer": [
+     4,
+     4
     ],
-    "concept": "Only the resident monitor / loader is guaranteed resident in a batch system.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The assembler compiles source code as a job; it is not needed to load jobs."
-      },
-      {
-        "answer": "C",
-        "why": "The linker combines object modules into a loadable program — again an ordinary job."
-      }
-    ],
-    "blocks": [
-      "batch-def",
-      "resident-monitor"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q02",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of the following is an example of a spooled device?",
-    "options": [
-      {
-        "l": "A",
-        "t": "A terminal used to enter input data to a running program"
-      },
-      {
-        "l": "B",
-        "t": "A line printer used to print the output of a number of jobs"
-      },
-      {
-        "l": "C",
-        "t": "A secondary storage device in a virtual memory system"
-      },
-      {
-        "l": "D",
-        "t": "A graphic display device"
-      }
-    ],
+    "why": "That counts only the entries, forgetting the returns; each event flips the bit twice."
+   }
+  ],
+  "blocks": [
+   "trick-mode-count",
+   "syscall-def",
+   "ex-syscall-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "To change the CPU mode from privileged (kernel) to non-privileged (user), what is needed?",
+  "answer": "D",
+  "solution": [
+   "Interrupts and traps only ever RAISE privilege (user -> kernel).",
+   "Leaving kernel mode is done by the kernel itself on its return path (restoring the saved PSW with bit 1), so no interrupt is needed — a non-privileged instruction suffices."
+  ],
+  "concept": "Traps go one way: into the kernel. Dropping back needs no trap.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "Spooling buffers a slow shared device's data on disk while the CPU continues: the printer's queue of many jobs' output is the classic case.",
-      "A terminal is interactive (not buffered), and secondary storage in virtual memory is the backing store itself, not a spool in front of a device."
-    ],
-    "concept": "Spooling = disk buffer in front of a slow device (printer), overlapping I/O with CPU.",
-    "common_wrong": [
-      {
-        "answer": "C",
-        "why": "That is virtual memory (backing store), not spooling."
-      },
-      {
-        "answer": "A",
-        "why": "A terminal is interactive; its input cannot be buffered ahead of time."
-      }
-    ],
-    "blocks": [
-      "spool-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q03",
-    "type": "MSQ",
-    "marks": 2,
-    "text": "Which of the following are defining features of a multiprogrammed operating system? (One or more options may be correct.)\n\n(A) More than one program may be loaded in main memory at the same time.\n(B) If a program waits for an event such as I/O, another program is immediately scheduled.\n(C) The computer has more than one CPU.\n(D) The CPU is never idle.",
-    "options": [
-      {
-        "l": "A",
-        "t": "More than one program may be loaded in main memory at the same time"
-      },
-      {
-        "l": "B",
-        "t": "If a program waits for an event such as I/O, another program is immediately scheduled"
-      },
-      {
-        "l": "C",
-        "t": "The computer has more than one CPU"
-      },
-      {
-        "l": "D",
-        "t": "The CPU is never idle"
-      }
-    ],
+    "why": "A software interrupt (trap) enters kernel mode; it cannot be the mechanism for leaving it."
+   }
+  ],
+  "blocks": [
+   "mode-bit",
+   "dual-mode",
+   "ex-t1t2"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A hardware interrupt"
+   },
+   {
+    "l": "B",
+    "t": "A software interrupt"
+   },
+   {
+    "l": "C",
+    "t": "A privileged instruction that does not generate an interrupt"
+   },
+   {
+    "l": "D",
+    "t": "A non-privileged instruction that does not generate an interrupt"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let t1 be the time to switch between user and kernel modes, and t2 the time to switch between two processes. Which is TRUE?",
+  "answer": "C",
+  "solution": [
+   "A mode switch saves only PC, PSW and the mode bit; a context switch additionally saves the whole PCB, runs the scheduler and loads the new PCB.",
+   "Every context switch contains two mode switches, so t1 < t2 always."
+  ],
+  "concept": "Mode switch is a strict subset of a context switch.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "They differ: the context switch does the PCB save/load and the scheduling decision on top."
+   }
+  ],
+  "blocks": [
+   "t1t2-thm",
+   "ex-count-switches"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "t1 > t2"
+   },
+   {
+    "l": "B",
+    "t": "t1 = t2"
+   },
+   {
+    "l": "C",
+    "t": "t1 < t2"
+   },
+   {
+    "l": "D",
+    "t": "nothing can be said"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which standard C library functions will ALWAYS invoke a system call in a single-threaded UNIX/Linux process?",
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "open and getpid cannot be done in user mode (file access, process identity), so they always trap.",
+   "sqrt and abs are pure user-mode arithmetic — never a system call."
+  ],
+  "concept": "Always-syscall = impossible to do in user mode.",
+  "common_wrong": [
+   {
     "answer": [
-      "A",
-      "B"
+     "A",
+     "B",
+     "C",
+     "D"
     ],
-    "solution": [
-      "(A) and (B) are the definition: several resident programs, and a switch to another when one blocks.",
-      "(C) describes multiprocessing, not multiprogramming. (D) is an ideal, not a feature: the CPU can still idle if every resident program is waiting."
-    ],
-    "concept": "Multiprogramming = resident jobs + switch on blocking; several CPUs is multiprocessing.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C"
-        ],
-        "why": "More than one CPU is multiprocessing, a different kind of system."
-      },
-      {
-        "answer": [
-          "A",
-          "B",
-          "D"
-        ],
-        "why": "The CPU can idle when all resident programs wait for I/O simultaneously."
-      }
-    ],
-    "blocks": [
-      "multiprog-def",
-      "multiproc-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q04",
-    "type": "NAT",
-    "marks": 1,
-    "text": "In a multiprogramming system, each of n = 3 processes spends a fraction p = 0.5 of its time waiting for I/O, independently of the others. Using the model U(n) = 1 − p^n, what is the CPU utilisation, in percent? (Answer to one decimal place.)",
+    "why": "sqrt/abs are pure computation in user mode; they never trap."
+   }
+  ],
+  "blocks": [
+   "libc-def",
+   "trick-always-syscall"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "open"
+   },
+   {
+    "l": "B",
+    "t": "sqrt"
+   },
+   {
+    "l": "C",
+    "t": "getpid"
+   },
+   {
+    "l": "D",
+    "t": "abs"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a pure microkernel, which of these runs as a user-space server (not in the kernel)?",
+  "answer": "A",
+  "solution": [
+   "A microkernel keeps only IPC, scheduling, low-level VM and ISRs in the kernel.",
+   "The file system (and drivers) run as user-space servers reached by message passing."
+  ],
+  "concept": "Microkernel keeps only the essentials privileged.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The scheduler is one of the few things that MUST stay in the microkernel."
+   }
+  ],
+  "blocks": [
+   "structures-table",
+   "viz-micro",
+   "ex-structures"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The file system"
+   },
+   {
+    "l": "B",
+    "t": "The scheduler"
+   },
+   {
+    "l": "C",
+    "t": "Low-level virtual memory"
+   },
+   {
+    "l": "D",
+    "t": "Interrupt handling (ISRs)"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A user process installs a SIGTERM handler. When the signal is delivered, the handler executes in:",
+  "answer": "D",
+  "solution": [
+   "The kernel delivers the signal, sets up the user stack and returns to user mode; the handler is the process's own code and runs in user mode.",
+   "'Super user' is a permission id (root), not a CPU mode."
+  ],
+  "concept": "Signal handlers are user code; delivery is the kernel's job.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The ISR runs in kernel mode, but the handler itself runs in user mode."
+   }
+  ],
+  "blocks": [
+   "signal-def",
+   "ex-signal-mode"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "kernel mode"
+   },
+   {
+    "l": "B",
+    "t": "super user mode"
+   },
+   {
+    "l": "C",
+    "t": "privileged mode"
+   },
+   {
+    "l": "D",
+    "t": "user mode"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many of these 8 instructions are privileged: IN, OUT, HLT, MOV, ADD, RDTSC, CLI, IRET?",
+  "answer": [
+   5,
+   5
+  ],
+  "solution": [
+   "Privileged (machine-wide state): IN, OUT (I/O ports), HLT (halt), CLI (interrupt mask), IRET (restores PSW/mode) = 5.",
+   "Not privileged: MOV, ADD (own data only), RDTSC (read-only clock) = 3.",
+   "Total privileged = 5."
+  ],
+  "concept": "Count by the machine-wide-state rule.",
+  "common_wrong": [
+   {
     "answer": [
-      87.5,
-      87.5
+     8,
+     8
     ],
-    "solution": [
-      "Idle probability = p^n = 0.5^3 = 0.125.",
-      "Utilisation U = 1 − 0.125 = 0.875 = 87.5 %."
-    ],
-    "concept": "U(n) = 1 − p^n: the CPU idles only when all n processes wait simultaneously.",
-    "common_wrong": [
-      {
-        "answer": "50",
-        "why": "That is U(1), one process; with 3 processes the idle probability shrinks to p^3."
-      }
-    ],
-    "blocks": [
-      "util-model",
-      "trick-util"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q05",
-    "type": "NAT",
-    "marks": 2,
-    "text": "Each of n = 4 processes in a system is I/O-bound 80 % of the time (p = 0.8). What is the CPU utilisation in percent under the model U(n) = 1 − p^n? (Answer to two decimal places.)",
+    "why": "MOV, ADD and RDTSC touch only the running program, so they are not privileged."
+   }
+  ],
+  "blocks": [
+   "priv-table",
+   "trick-priv"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-02-q12",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about interrupts are TRUE?",
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The ISR always runs in kernel mode and the hardware saves PC/PSW first (A, D).",
+   "What happens to the process afterwards is the OS's choice — it may block it and schedule another (B).",
+   "The scheduler is kernel code that runs after an interrupt; it is not an interrupt source (C false)."
+  ],
+  "concept": "Interrupt mechanics + the scheduler is not an interrupt source.",
+  "common_wrong": [
+   {
     "answer": [
-      59.04,
-      59.04
+     "A",
+     "B",
+     "C",
+     "D"
     ],
-    "solution": [
-      "Idle probability = 0.8^4 = 0.4096.",
-      "U = 1 − 0.4096 = 0.5904 = 59.04 %."
-    ],
-    "concept": "Heavy I/O load needs many jobs: 0.8^4 is still 0.4096 idle.",
-    "common_wrong": [
-      {
-        "answer": "20",
-        "why": "20 % is the idle probability for ONE process (p = 0.8); for 4 it is p^4."
-      }
-    ],
-    "blocks": [
-      "util-model"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q06",
-    "type": "NAT",
-    "marks": 2,
-    "text": "Job A alternates CPU 30, I/O 70, CPU 30 (minutes); job B alternates CPU 80, I/O 20, CPU 20. When both jobs are in memory on one CPU, the CPU is busy for the entire makespan. What is the CPU utilisation in percent?",
+    "why": "The scheduler process does not interrupt a running process — only devices, the timer and power failure do."
+   }
+  ],
+  "blocks": [
+   "event-kinds",
+   "vector-table",
+   "ex-interrupt-may"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The interrupt handler (ISR) runs in kernel mode"
+   },
+   {
+    "l": "B",
+    "t": "After an interrupt, the OS may set the interrupted process to blocked and schedule another"
+   },
+   {
+    "l": "C",
+    "t": "The scheduler process is itself a source of interrupts"
+   },
+   {
+    "l": "D",
+    "t": "The hardware saves the interrupted PC and PSW before jumping to the handler"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q13",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a layered operating system, a module in layer i may call:",
+  "answer": "A",
+  "solution": [
+   "The defining rule of the layered structure is strict downward-only calls: layer i may invoke only layer i-1.",
+   "Allowing calls to any lower layer (B) or any layer (C) breaks the layering discipline."
+  ],
+  "concept": "Layered = call only the next lower layer.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Layers may call only the immediately lower layer, not any lower layer."
+   }
+  ],
+  "blocks": [
+   "structures-table",
+   "viz-mono",
+   "ex-path-length"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "only modules in layer i-1 (the next lower layer)"
+   },
+   {
+    "l": "B",
+    "t": "modules in any lower layer"
+   },
+   {
+    "l": "C",
+    "t": "modules in any layer"
+   },
+   {
+    "l": "D",
+    "t": "only the hardware directly"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-02-q14",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which hardware feature is a performance feature rather than a protection requirement for a multi-user OS?",
+  "answer": "C",
+  "solution": [
+   "Address translation (A) and dual mode (B) are protection primitives: without them users cannot be isolated.",
+   "The vector table (D) is needed to handle interrupts at all. DMA (C) only speeds up transfers; programmed I/O works without it."
+  ],
+  "concept": "Protection needs translation + dual mode; DMA is optional performance.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Address translation IS required — it isolates each process's memory from the others."
+   }
+  ],
+  "blocks": [
+   "dual-mode",
+   "ex-dualmode-need",
+   "priv-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "MMU address translation"
+   },
+   {
+    "l": "B",
+    "t": "Dual-mode execution"
+   },
+   {
+    "l": "C",
+    "t": "DMA for disk transfer"
+   },
+   {
+    "l": "D",
+    "t": "Interrupt vector table"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is a program but not (yet) a process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An executable file stored on the disk"
+   },
+   {
+    "l": "B",
+    "t": "A running instance of an executable"
+   },
+   {
+    "l": "C",
+    "t": "A process that just called fork()"
+   },
+   {
+    "l": "D",
+    "t": "A process sitting in the ready queue"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A program is passive: the executable file on disk, with its code and data.",
+   "A process is active: a program loaded into memory with a PCB, an address space and a program counter. Running, ready and forked instances are all processes."
+  ],
+  "concept": "Program (passive file) vs process (active, in memory).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A running instance has memory, a PCB and a PC — it is a process."
+   }
+  ],
+  "blocks": [
+   "prog-vs-proc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which parts of a process's memory image can change size while the process runs?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The heap"
+   },
+   {
+    "l": "B",
+    "t": "The stack"
+   },
+   {
+    "l": "C",
+    "t": "The text segment"
+   },
+   {
+    "l": "D",
+    "t": "The data segment"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The heap grows up as malloc allocates and shrinks on free; the stack grows down on each call and shrinks on return.",
+   "Text (code) and data (initialised globals) have fixed sizes set at load time."
+  ],
+  "concept": "Heap and stack are dynamic; text, data and bss are fixed.",
+  "common_wrong": [
+   {
     "answer": [
-      100,
-      100
+     "A",
+     "B",
+     "C"
     ],
-    "solution": [
-      "Schedule: A 0–30, B 30–110, A 110–140, B 140–160; no idle gap because B's CPU work fills A's I/O wait.",
-      "Busy = 160 of 160 minutes, so utilisation = 100 %."
+    "why": "The text segment is the machine code, fixed after loading — it cannot grow."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
     ],
-    "concept": "Complementary jobs fill each other's idle time: degree 2 gives 100 % here, degree 1 gave 60/130 ≈ 46.2 %.",
-    "common_wrong": [
-      {
-        "answer": "46.2",
-        "why": "46.2 % is job A alone; with B resident the idle gap disappears."
-      }
+    "why": "The data segment's size is fixed at load time from the source's initialised globals."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "seg-heap",
+   "seg-stack"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is NOT stored in the process control block (PCB)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The process id"
+   },
+   {
+    "l": "B",
+    "t": "The CPU registers and program counter"
+   },
+   {
+    "l": "C",
+    "t": "The TLB entries"
+   },
+   {
+    "l": "D",
+    "t": "The open files"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The PCB holds identification (PID), the execution state (PC, registers), scheduling, memory and I/O information.",
+   "The TLB is a hardware cache of address translations; on a context switch it is flushed or tagged, never saved in the PCB."
+  ],
+  "concept": "PCB contents; the TLB is hardware, not PCB.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Registers and PC are exactly what the PCB exists to save on a context switch."
+   }
+  ],
+  "blocks": [
+   "pcb-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A computer has 32-bit virtual addresses. What is the size of its virtual address space in GiB? (Answer in integer)",
+  "answer": 4,
+  "solution": [
+   "32 address lines give 2^32 = 4,294,967,296 bytes.",
+   "4,294,967,296 / 2^30 = 4 GiB."
+  ],
+  "concept": "Address space = 2^(address bits).",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "That confuses the number of address lines with the size; the size is 2^32 bytes."
+   }
+  ],
+  "blocks": [
+   "address-space-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 16-bit machine loads a program at 0x0400. The segments are: text 0x200, data 0x100, bss 0x80 bytes, heap 0x300 bytes (heap start 0x10-aligned), stack top 0x10000. What is the heap end address, in decimal? (Answer in integer)",
+  "answer": 2688,
+  "solution": [
+   "text: 0x0400-0x0600; data: 0x0600-0x0700; bss: 0x0700-0x0780.",
+   "heap start = next 0x10 boundary after 0x0780 = 0x0780; heap end = 0x0780 + 0x300 = 0x0A80 = 2688."
+  ],
+  "concept": "Segment layout arithmetic: end = start + size, heap start aligned.",
+  "common_wrong": [
+   {
+    "answer": 1920,
+    "why": "That forgets the heap's own 0x300 bytes; 0x780 is the heap start, not its end."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Same machine as the previous question: the stack has 0x100 bytes in use and the stack grows down from 0x10000. What is the stack pointer (sp), in decimal? (Answer in integer)",
+  "answer": 65280,
+  "solution": [
+   "sp = stack top - stack used = 0x10000 - 0x100 = 0xFF00 = 65280."
+  ],
+  "concept": "Stack grows down: sp = top - used.",
+  "common_wrong": [
+   {
+    "answer": 256,
+    "why": "That is the stack size, not the pointer; the pointer sits 0x100 bytes below the top."
+   }
+  ],
+  "blocks": [
+   "seg-stack",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "After fork(), a child modifies a variable that existed in the parent. Which statement is TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The parent sees the child's new value"
+   },
+   {
+    "l": "B",
+    "t": "The child has its own copy of the variable, at the same virtual address"
+   },
+   {
+    "l": "C",
+    "t": "Both share one physical copy of the variable"
+   },
+   {
+    "l": "D",
+    "t": "The variable must live on the heap to be copied"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "fork() copies the parent's whole address space; each process then has its own physical pages behind the same virtual addresses.",
+   "The parent's memory is untouched, so it never sees the child's writes."
+  ],
+  "concept": "fork gives the child a copy of the address space: same virtual addresses, independent values.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Without the copy, processes could trample each other's memory; the copy is the point of fork."
+   },
+   {
+    "answer": "C",
+    "why": "Sharing one physical copy would defeat the private address space (that is what threads do, not processes)."
+   }
+  ],
+  "blocks": [
+   "fork-copy-def",
+   "ex-fork-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process executes: for (i = 0; i < 4; i++) fork(); How many child processes are created in total? (Answer in integer)",
+  "answer": 15,
+  "solution": [
+   "Each fork() doubles the number of processes: after n iterations there are 2^n processes.",
+   "Children = 2^4 - 1 = 16 - 1 = 15."
+  ],
+  "concept": "fork in a loop: total processes 2^n, children 2^n - 1.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "16 counts the original process too; the question asks for children only."
+   }
+  ],
+  "blocks": [
+   "create-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which kind of process keeps the CPU busy for the largest fraction of its own lifetime?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A CPU-bound process"
+   },
+   {
+    "l": "B",
+    "t": "An I/O-bound process"
+   },
+   {
+    "l": "C",
+    "t": "Both keep it equally busy"
+   },
+   {
+    "l": "D",
+    "t": "It depends on the scheduler only"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A CPU-bound process alternates long CPU bursts with short I/O waits, so most of its lifetime is CPU time.",
+   "An I/O-bound process spends most of its lifetime blocked in I/O, leaving the CPU to others."
+  ],
+  "concept": "CPU-bound vs I/O-bound: share of lifetime spent on the CPU.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "An I/O-bound process is in I/O most of the time — the CPU is free, not busy, because of it."
+   }
+  ],
+  "blocks": [
+   "cpu-io-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process runs alone on a CPU. Its phases are: CPU for 60 ms, then I/O for 40 ms. What percentage of its lifetime is the CPU busy with it? (Answer in integer)",
+  "answer": 60,
+  "solution": [
+   "Lifetime = 60 + 40 = 100 ms; CPU time = 60 ms.",
+   "CPU share = 60/100 = 60%."
+  ],
+  "concept": "CPU utilisation of a lone process = total CPU time / lifetime.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "That is the I/O share; the CPU is busy during the 60 ms of CPU bursts."
+   }
+  ],
+  "blocks": [
+   "cpu-io-def",
+   "ex-cpu-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "On a context switch between two processes, which of the following need NOT be saved into the PCB?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The program counter"
+   },
+   {
+    "l": "B",
+    "t": "The CPU registers"
+   },
+   {
+    "l": "C",
+    "t": "The TLB entries"
+   },
+   {
+    "l": "D",
+    "t": "The CPU data cache contents"
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "PC and registers are the execution state — they must be saved so the process can resume.",
+   "The TLB and the caches are hardware caches: they are flushed or tagged (or left stale), never saved in the PCB."
+  ],
+  "concept": "Context switch saves the PCB (CPU state); caches are flushed, not saved.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
     ],
-    "blocks": [
-      "multiprog-def",
-      "ex-sim-1"
+    "why": "The data cache is also a cache — it need not be saved either; a partially wrong option."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
     ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q07",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "When an interrupt occurs, an operating system",
-    "options": [
-      {
-        "l": "A",
-        "t": "ignores the interrupt"
-      },
-      {
-        "l": "B",
-        "t": "always changes the state of the interrupted process to 'blocked' and schedules another process"
-      },
-      {
-        "l": "C",
-        "t": "always resumes execution of the interrupted process after processing the interrupt"
-      },
-      {
-        "l": "D",
-        "t": "may change the state of the interrupted process to 'blocked' and schedule another process"
-      }
-    ],
+    "why": "PC and registers MUST be saved; without them the process cannot resume."
+   }
+  ],
+  "blocks": [
+   "context-switch-def",
+   "pcb-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process calls exit(42) but its parent has not yet called wait(). The process is now:",
+  "options": [
+   {
+    "l": "A",
+    "t": "completely gone, PCB freed"
+   },
+   {
+    "l": "B",
+    "t": "a zombie: dead, but the PCB keeps the exit status"
+   },
+   {
+    "l": "C",
+    "t": "still running"
+   },
+   {
+    "l": "D",
+    "t": "swapped to disk"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "exit() frees the address space and resources, but the PCB survives as a zombie until the parent's wait() reaps it and collects the status.",
+   "Only after reaping is the PCB freed."
+  ],
+  "concept": "Termination: exit -> zombie -> wait -> reaped.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The PCB is freed only after the parent reaps the zombie with wait()."
+   },
+   {
     "answer": "D",
-    "solution": [
-      "After the ISR runs, the OS decides: resume the interrupted process, or run another one if the interrupt made a higher-priority process ready (e.g. I/O completion, timer expiry).",
-      "So the correct statement is 'may', not 'always'."
-    ],
-    "concept": "An interrupt gives the OS a choice; it does not force blocking or resuming.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The OS may resume the interrupted process instead — blocking is not mandatory."
-      },
-      {
-        "answer": "C",
-        "why": "The OS may schedule another process after handling the interrupt."
-      }
-    ],
-    "blocks": [
-      "interrupt-flow",
-      "ex-interrupt-block"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q08",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of the following does NOT interrupt a running process?",
-    "options": [
-      {
-        "l": "A",
-        "t": "A device"
-      },
-      {
-        "l": "B",
-        "t": "Timer"
-      },
-      {
-        "l": "C",
-        "t": "Scheduler process"
-      },
-      {
-        "l": "D",
-        "t": "Power failure"
-      }
-    ],
-    "answer": "C",
-    "solution": [
-      "Devices, the timer and power failure all raise hardware interrupts that stop the running process.",
-      "The scheduler is ordinary kernel code: it runs only because some interrupt (usually the timer) occurred, then chooses the next process; by itself it is not an interrupt source."
-    ],
-    "concept": "Only hardware events (and traps) interrupt; the scheduler is a consequence, not a source.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The timer's interrupt is exactly what ends a time slice and lets the scheduler run."
-      }
-    ],
-    "blocks": [
-      "interrupt-kinds"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q09",
-    "type": "NAT",
-    "marks": 1,
-    "text": "A time-sharing system serves n = 6 users on one CPU with a time quantum q = 15 ms. In the worst case, how many milliseconds does a user wait between the end of one of their slices and the start of their next?",
-    "answer": [
-      75,
-      75
-    ],
-    "solution": [
-      "At most the other n − 1 = 5 users each get one quantum first: (n − 1)q = 5 × 15 = 75 ms."
-    ],
-    "concept": "Bounded response in time sharing: worst wait = (n − 1)q.",
-    "common_wrong": [
-      {
-        "answer": "90",
-        "why": "90 = nq counts the user's own slice too; the wait is only the other users' slices."
-      }
-    ],
-    "blocks": [
-      "timeshare-def",
-      "trick-ts-response"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q10",
-    "type": "NAT",
-    "marks": 2,
-    "text": "Four jobs each print 300 lines and each needs 2 minutes of CPU. The printer prints 200 lines/min. With spooling, the CPU finishes all computing before the printer drains the queue. For how many minutes is the CPU busy in total?",
-    "answer": [
-      8,
-      8
-    ],
-    "solution": [
-      "CPU busy = 4 jobs × 2 min = 8 min; printing takes 1200/200 = 6 min and overlaps it in the background.",
-      "Without spooling the CPU would block on the printer for the 6 min of printing instead of computing."
-    ],
-    "concept": "Spooling overlaps the slow device with CPU work: CPU busy 8 min, printer 6 min, makespan 8.",
-    "common_wrong": [
-      {
-        "answer": "6",
-        "why": "6 min is the printer's time; the question asks for CPU-busy minutes."
-      }
-    ],
-    "blocks": [
-      "spool-def",
-      "ex-spool"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q11",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of the following statements about multiprogramming are TRUE? (One or more options may be correct.)\n\n(A) Several programs are resident in main memory at the same time.\n(B) The system has more than one CPU.\n(C) On one CPU, only one of the resident programs runs at any instant; the OS switches among them.\n(D) The computers of a distributed system share one main memory.",
-    "options": [
-      {
-        "l": "A",
-        "t": "Several programs are resident in main memory at the same time"
-      },
-      {
-        "l": "B",
-        "t": "The system has more than one CPU"
-      },
-      {
-        "l": "C",
-        "t": "On one CPU, only one resident program runs at any instant; the OS switches among them"
-      },
-      {
-        "l": "D",
-        "t": "The computers of a distributed system share one main memory"
-      }
-    ],
-    "answer": [
-      "A",
-      "C"
-    ],
-    "solution": [
-      "(A) and (C) are true: multiprogramming keeps several programs resident and switches the single CPU among them.",
-      "(B) is multiprocessing; (D) is false — distributed computers cooperate by messages, never shared memory."
-    ],
-    "concept": "Multiprogramming ≠ multiprocessing ≠ distributed: one CPU switching vs many CPUs vs many machines.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B"
-        ],
-        "why": "Several CPUs is multiprocessing, not multiprogramming."
-      },
-      {
-        "answer": [
-          "A",
-          "C",
-          "D"
-        ],
-        "why": "Distributed systems have no shared memory; every cooperation is a message."
-      }
-    ],
-    "blocks": [
-      "multiprog-def",
-      "multiproc-def",
-      "distributed-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q12",
-    "type": "NAT",
-    "marks": 2,
-    "text": "Four jobs of 12, 8, 6 and 4 minutes must run on two identical CPUs. Jobs are assigned longest-first to the less loaded CPU (CPU 1 gets 12 then 4; CPU 2 gets 8 then 6). What is the makespan (the time when both CPUs are done), in minutes?",
-    "answer": [
-      16,
-      16
-    ],
-    "solution": [
-      "CPU 1 load = 12 + 4 = 16; CPU 2 load = 8 + 6 = 14.",
-      "Makespan = max(16, 14) = 16 minutes (single CPU would need 30; speedup 30/16 = 1.875, not 2)."
-    ],
-    "concept": "Multiprocessing makespan is the busiest CPU; loads cannot always be balanced, so speedup < number of CPUs.",
-    "common_wrong": [
-      {
-        "answer": "14",
-        "why": "14 is the lighter CPU's load; the makespan is set by the busier one (16)."
-      },
-      {
-        "answer": "15",
-        "why": "15 = 30/2 would assume a perfect split, which these job sizes do not allow."
-      }
-    ],
-    "blocks": [
-      "multiproc-def",
-      "ex-multiproc"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q13",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A real-time system has two periodic tasks: T1 with C = 2, period 8, and T2 with C = 3, period 12. What is the total CPU utilisation Σ Cᵢ/Tᵢ of the task set, in percent? (The rate-monotonic bound for n = 2 is 2(2^(1/2) − 1) ≈ 0.828, so this task set is schedulable.)",
-    "answer": [
-      50,
-      50
-    ],
-    "solution": [
-      "U = C1/T1 + C2/T2 = 2/8 + 3/12 = 0.25 + 0.25 = 0.5 = 50 %.",
-      "0.5 ≤ 0.828, so rate-monotonic scheduling meets all deadlines."
-    ],
-    "concept": "RMS schedulability: Σ Cᵢ/Tᵢ ≤ n(2^(1/n) − 1).",
-    "common_wrong": [
-      {
-        "answer": "41.7",
-        "why": "That would be a single task's ratio (2/8 + 3/12 computed wrongly); the sum is 0.5."
-      }
-    ],
-    "blocks": [
-      "rt-def",
-      "trick-rms"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-01-q14",
-    "type": "NAT",
-    "marks": 1,
-    "text": "A phone battery holds 5000 mAh. In a day the phone draws 250 mA for 2 % of the time, 10 mA for 10 % of the time, and 1 mA for the remaining 88 %. What is the average current drawn, in mA? (Answer to two decimal places.)",
-    "answer": [
-      6.88,
-      6.88
-    ],
-    "solution": [
-      "Average current = 0.02×250 + 0.10×10 + 0.88×1 = 5 + 1 + 0.88 = 6.88 mA.",
-      "Battery life would be 5000/6.88 ≈ 726.7 h — the mobile OS's whole job is keeping this average small."
-    ],
-    "concept": "Battery life = capacity / weighted average current; the OS optimises the duty cycle, not the CPU.",
-    "common_wrong": [
-      {
-        "answer": "87",
-        "why": "That is the simple average of the three currents, ignoring how much time each state is used."
-      }
-    ],
-    "blocks": [
-      "mobile-def",
-      "ex-mobile"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-02-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "In the usual convention, the mode bit is 0 while the OS's disk driver runs and 1 while an editor runs. Which statement is correct?",
-    "answer": "A",
-    "solution": [
-      "The convention is bit 0 = kernel (privileged) mode, bit 1 = user mode.",
-      "So the disk driver (bit 0) is kernel code and the editor (bit 1) is a user program."
-    ],
-    "concept": "Mode bit convention: 0 = kernel, 1 = user.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "Reverses the convention; bit 0 is the privileged kernel mode."
-      }
-    ],
-    "blocks": [
-      "dual-mode",
-      "mode-bit",
-      "ex-modebit"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Bit 0 means kernel mode, so the disk driver is kernel code"
-      },
-      {
-        "l": "B",
-        "t": "Bit 0 means user mode, so the disk driver is a user program"
-      },
-      {
-        "l": "C",
-        "t": "Bit 1 means kernel mode, so the editor is kernel code"
-      },
-      {
-        "l": "D",
-        "t": "The bit value does not tell which code is the kernel"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q02",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of these instructions is NOT privileged (i.e. a user program may execute it)?",
-    "answer": "C",
-    "solution": [
-      "Privileged = changes machine-wide state: HLT stops the machine, IN touches a shared device, CLI changes the interrupt system.",
-      "ADD touches only the running program's own registers, so it is not privileged."
-    ],
-    "concept": "Privileged rule of thumb: machine-wide state vs own state.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "HLT stops the whole CPU — machine-wide, so privileged."
-      }
-    ],
-    "blocks": [
-      "priv-table",
-      "trick-priv",
-      "ex-priv-classify"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "HLT (halt the CPU)"
-      },
-      {
-        "l": "B",
-        "t": "IN (read an I/O port)"
-      },
-      {
-        "l": "C",
-        "t": "ADD (arithmetic)"
-      },
-      {
-        "l": "D",
-        "t": "CLI (disable interrupts)"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q03",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of the following events transfer control from user mode to kernel mode?",
-    "answer": [
-      "A",
-      "C",
-      "D"
-    ],
-    "solution": [
-      "A system call is a deliberate software interrupt; a page fault is an MMU exception; a device IRQ is a hardware interrupt — all three trap into the kernel.",
-      "An ordinary function call just jumps within user-mode code; the mode bit never changes."
-    ],
-    "concept": "Only interrupts, exceptions and system calls enter the kernel.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "why": "B never leaves user mode — a function call is not a trap."
-      }
-    ],
-    "blocks": [
-      "event-kinds",
-      "mode-guarantee",
-      "trick-mode-count"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Executing a system call (trap instruction)"
-      },
-      {
-        "l": "B",
-        "t": "An ordinary function call inside the program"
-      },
-      {
-        "l": "C",
-        "t": "A page fault on a memory access"
-      },
-      {
-        "l": "D",
-        "t": "A device asserting an interrupt line"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q04",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "System calls are usually invoked by using:",
+    "why": "Swapping moves a whole image to disk under memory pressure; exit() does not swap."
+   }
+  ],
+  "blocks": [
+   "terminate-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q13",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Same 16-bit machine as before (text 0x0400, sizes text 0x200, data 0x100, bss 0x80, heap 0x300, stack 0x100, stack top 0x10000). What is the free gap between the heap end and the stack pointer, in decimal? (Answer in integer)",
+  "answer": 62592,
+  "solution": [
+   "Heap end = 0x0A80; sp = 0x10000 - 0x100 = 0xFF00.",
+   "Free gap = 0xFF00 - 0x0A80 = 0xF480 = 62592 bytes."
+  ],
+  "concept": "Free gap = sp - heap end; heap and stack grow into it.",
+  "common_wrong": [
+   {
+    "answer": 63616,
+    "why": "That subtracts only the used bytes from the whole space; the gap is between heap end and sp, which also excludes the stack's 0x100 bytes: 0xFF00 - 0x0A80."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q14",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the process image, where do a function's local variables and return address live?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In the text segment"
+   },
+   {
+    "l": "B",
+    "t": "In the data segment"
+   },
+   {
+    "l": "C",
+    "t": "In the bss segment"
+   },
+   {
+    "l": "D",
+    "t": "On the stack"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Each active function call pushes a stack frame holding its locals, arguments and return address; the frame is popped on return.",
+   "Text is code, data/bss are globals — neither holds per-call locals."
+  ],
+  "concept": "Locals and return addresses live in stack frames.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "The libc wrapper copies the syscall number and arguments into registers and executes a trap instruction; the hardware switches to kernel mode.",
-      "Polling wastes the CPU, an indirect jump stays in user mode, and a user-mode privileged instruction traps without doing what was asked."
-    ],
-    "concept": "System call = trap instruction = software interrupt into the kernel.",
-    "common_wrong": [
-      {
-        "answer": "D",
-        "why": "A user program cannot execute privileged instructions — it traps instead."
-      }
-    ],
-    "blocks": [
-      "syscall-def",
-      "syscall-gate-note"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "polling"
-      },
-      {
-        "l": "B",
-        "t": "a software interrupt (trap instruction)"
-      },
-      {
-        "l": "C",
-        "t": "an indirect jump"
-      },
-      {
-        "l": "D",
-        "t": "a privileged instruction executed by the user program"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q05",
-    "type": "NAT",
-    "marks": 1,
-    "text": "A process makes 3 system calls and hits 1 page fault; none of them blocks. How many times does the mode bit flip in total?",
-    "answer": [
-      8,
-      8
-    ],
-    "solution": [
-      "Each event (system call or page fault) enters the kernel once and returns once: 2 flips per event.",
-      "4 events x 2 = 8 flips. No context switches happen because nothing blocks."
-    ],
-    "concept": "One kernel entry+return = 2 mode flips.",
-    "common_wrong": [
-      {
-        "answer": [
-          4,
-          4
-        ],
-        "why": "That counts only the entries, forgetting the returns; each event flips the bit twice."
-      }
-    ],
-    "blocks": [
-      "trick-mode-count",
-      "syscall-def",
-      "ex-syscall-count"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-02-q06",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "To change the CPU mode from privileged (kernel) to non-privileged (user), what is needed?",
+    "why": "The data segment holds initialised globals, not per-call locals."
+   }
+  ],
+  "blocks": [
+   "seg-stack",
+   "ex-stack-heap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is NOT shared by all threads of the same process?",
+  "answer": "C",
+  "solution": [
+   "Code, heap and the open-file table all live in the process's address space, which every thread shares.",
+   "Each thread has its OWN stack for its local variables and call frames — the stack is per-thread, not shared."
+  ],
+  "concept": "Shared = address space (code/globals/heap/files); private = stack, registers, PC.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The heap is part of the shared address space; every thread can allocate and read it."
+   },
+   {
     "answer": "D",
-    "solution": [
-      "Interrupts and traps only ever RAISE privilege (user -> kernel).",
-      "Leaving kernel mode is done by the kernel itself on its return path (restoring the saved PSW with bit 1), so no interrupt is needed — a non-privileged instruction suffices."
-    ],
-    "concept": "Traps go one way: into the kernel. Dropping back needs no trap.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "A software interrupt (trap) enters kernel mode; it cannot be the mechanism for leaving it."
-      }
-    ],
-    "blocks": [
-      "mode-bit",
-      "dual-mode",
-      "ex-t1t2"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "A hardware interrupt"
-      },
-      {
-        "l": "B",
-        "t": "A software interrupt"
-      },
-      {
-        "l": "C",
-        "t": "A privileged instruction that does not generate an interrupt"
-      },
-      {
-        "l": "D",
-        "t": "A non-privileged instruction that does not generate an interrupt"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q07",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Let t1 be the time to switch between user and kernel modes, and t2 the time to switch between two processes. Which is TRUE?",
-    "answer": "C",
-    "solution": [
-      "A mode switch saves only PC, PSW and the mode bit; a context switch additionally saves the whole PCB, runs the scheduler and loads the new PCB.",
-      "Every context switch contains two mode switches, so t1 < t2 always."
-    ],
-    "concept": "Mode switch is a strict subset of a context switch.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "They differ: the context switch does the PCB save/load and the scheduling decision on top."
-      }
-    ],
-    "blocks": [
-      "t1t2-thm",
-      "ex-count-switches"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "t1 > t2"
-      },
-      {
-        "l": "B",
-        "t": "t1 = t2"
-      },
-      {
-        "l": "C",
-        "t": "t1 < t2"
-      },
-      {
-        "l": "D",
-        "t": "nothing can be said"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q08",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which standard C library functions will ALWAYS invoke a system call in a single-threaded UNIX/Linux process?",
+    "why": "The fd table is a per-process resource; threads share it."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "shared-table",
+   "trick-shared"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Code (text) segment"
+   },
+   {
+    "l": "B",
+    "t": "Heap"
+   },
+   {
+    "l": "C",
+    "t": "Stack"
+   },
+   {
+    "l": "D",
+    "t": "Open file descriptor table"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are private to each thread of a process (not shared)? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Stack, registers and program counter are per-thread CPU/execution state.",
+   "The heap lives in the shared address space, so it is NOT private."
+  ],
+  "concept": "Private per-thread state: stack, registers, PC, thread id, thread-local storage.",
+  "common_wrong": [
+   {
     "answer": [
-      "A",
-      "C"
+     "A",
+     "B",
+     "C",
+     "D"
     ],
-    "solution": [
-      "open and getpid cannot be done in user mode (file access, process identity), so they always trap.",
-      "sqrt and abs are pure user-mode arithmetic — never a system call."
+    "why": "C (heap) is in the shared address space — including it is the common slip."
+   },
+   {
+    "answer": [
+     "C"
     ],
-    "concept": "Always-syscall = impossible to do in user mode.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "why": "sqrt/abs are pure computation in user mode; they never trap."
-      }
-    ],
-    "blocks": [
-      "libc-def",
-      "trick-always-syscall"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "open"
-      },
-      {
-        "l": "B",
-        "t": "sqrt"
-      },
-      {
-        "l": "C",
-        "t": "getpid"
-      },
-      {
-        "l": "D",
-        "t": "abs"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q09",
-    "type": "MCQ",
-    "marks": 2,
-    "text": "In a pure microkernel, which of these runs as a user-space server (not in the kernel)?",
+    "why": "Only the heap is shared among the four; the other three are private."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "trick-shared",
+   "trap-stack"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Stack"
+   },
+   {
+    "l": "B",
+    "t": "Registers"
+   },
+   {
+    "l": "C",
+    "t": "Heap"
+   },
+   {
+    "l": "D",
+    "t": "Program counter"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a process using user-level threads (many-to-one model), one user thread invokes a blocking system call such as read(). What happens?",
+  "answer": "B",
+  "solution": [
+   "User-level threads are invisible to the kernel: all of them ride on a single kernel thread.",
+   "A blocking system call blocks that one kernel thread, and with it the entire process — every user thread waits."
+  ],
+  "concept": "ULT: blocking system call blocks the whole process (kernel sees one entity).",
+  "common_wrong": [
+   {
     "answer": "A",
-    "solution": [
-      "A microkernel keeps only IPC, scheduling, low-level VM and ISRs in the kernel.",
-      "The file system (and drivers) run as user-space servers reached by message passing."
-    ],
-    "concept": "Microkernel keeps only the essentials privileged.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The scheduler is one of the few things that MUST stay in the microkernel."
-      }
-    ],
-    "blocks": [
-      "structures-table",
-      "viz-micro",
-      "ex-structures"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "The file system"
-      },
-      {
-        "l": "B",
-        "t": "The scheduler"
-      },
-      {
-        "l": "C",
-        "t": "Low-level virtual memory"
-      },
-      {
-        "l": "D",
-        "t": "Interrupt handling (ISRs)"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q10",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A user process installs a SIGTERM handler. When the signal is delivered, the handler executes in:",
+    "why": "That is the KERNEL-level behaviour; with user-level threads the kernel cannot schedule the others."
+   },
+   {
     "answer": "D",
-    "solution": [
-      "The kernel delivers the signal, sets up the user stack and returns to user mode; the handler is the process's own code and runs in user mode.",
-      "'Super user' is a permission id (root), not a CPU mode."
-    ],
-    "concept": "Signal handlers are user code; delivery is the kernel's job.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "The ISR runs in kernel mode, but the handler itself runs in user mode."
-      }
-    ],
-    "blocks": [
-      "signal-def",
-      "ex-signal-mode"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "kernel mode"
-      },
-      {
-        "l": "B",
-        "t": "super user mode"
-      },
-      {
-        "l": "C",
-        "t": "privileged mode"
-      },
-      {
-        "l": "D",
-        "t": "user mode"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q11",
-    "type": "NAT",
-    "marks": 2,
-    "text": "How many of these 8 instructions are privileged: IN, OUT, HLT, MOV, ADD, RDTSC, CLI, IRET?",
-    "answer": [
-      5,
-      5
-    ],
-    "solution": [
-      "Privileged (machine-wide state): IN, OUT (I/O ports), HLT (halt), CLI (interrupt mask), IRET (restores PSW/mode) = 5.",
-      "Not privileged: MOV, ADD (own data only), RDTSC (read-only clock) = 3.",
-      "Total privileged = 5."
-    ],
-    "concept": "Count by the machine-wide-state rule.",
-    "common_wrong": [
-      {
-        "answer": [
-          8,
-          8
-        ],
-        "why": "MOV, ADD and RDTSC touch only the running program, so they are not privileged."
-      }
-    ],
-    "blocks": [
-      "priv-table",
-      "trick-priv"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-02-q12",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which statements about interrupts are TRUE?",
-    "answer": [
-      "A",
-      "B",
-      "D"
-    ],
-    "solution": [
-      "The ISR always runs in kernel mode and the hardware saves PC/PSW first (A, D).",
-      "What happens to the process afterwards is the OS's choice — it may block it and schedule another (B).",
-      "The scheduler is kernel code that runs after an interrupt; it is not an interrupt source (C false)."
-    ],
-    "concept": "Interrupt mechanics + the scheduler is not an interrupt source.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "why": "The scheduler process does not interrupt a running process — only devices, the timer and power failure do."
-      }
-    ],
-    "blocks": [
-      "event-kinds",
-      "vector-table",
-      "ex-interrupt-may"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "The interrupt handler (ISR) runs in kernel mode"
-      },
-      {
-        "l": "B",
-        "t": "After an interrupt, the OS may set the interrupted process to blocked and schedule another"
-      },
-      {
-        "l": "C",
-        "t": "The scheduler process is itself a source of interrupts"
-      },
-      {
-        "l": "D",
-        "t": "The hardware saves the interrupted PC and PSW before jumping to the handler"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q13",
-    "type": "MCQ",
-    "marks": 2,
-    "text": "In a layered operating system, a module in layer i may call:",
-    "answer": "A",
-    "solution": [
-      "The defining rule of the layered structure is strict downward-only calls: layer i may invoke only layer i-1.",
-      "Allowing calls to any lower layer (B) or any layer (C) breaks the layering discipline."
-    ],
-    "concept": "Layered = call only the next lower layer.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "Layers may call only the immediately lower layer, not any lower layer."
-      }
-    ],
-    "blocks": [
-      "structures-table",
-      "viz-mono",
-      "ex-path-length"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "only modules in layer i-1 (the next lower layer)"
-      },
-      {
-        "l": "B",
-        "t": "modules in any lower layer"
-      },
-      {
-        "l": "C",
-        "t": "modules in any layer"
-      },
-      {
-        "l": "D",
-        "t": "only the hardware directly"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-02-q14",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which hardware feature is a performance feature rather than a protection requirement for a multi-user OS?",
-    "answer": "C",
-    "solution": [
-      "Address translation (A) and dual mode (B) are protection primitives: without them users cannot be isolated.",
-      "The vector table (D) is needed to handle interrupts at all. DMA (C) only speeds up transfers; programmed I/O works without it."
-    ],
-    "concept": "Protection needs translation + dual mode; DMA is optional performance.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "Address translation IS required — it isolates each process's memory from the others."
-      }
-    ],
-    "blocks": [
-      "dual-mode",
-      "ex-dualmode-need",
-      "priv-table"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "MMU address translation"
-      },
-      {
-        "l": "B",
-        "t": "Dual-mode execution"
-      },
-      {
-        "l": "C",
-        "t": "DMA for disk transfer"
-      },
-      {
-        "l": "D",
-        "t": "Interrupt vector table"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-03-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of the following is a program but not (yet) a process?",
-    "options": [
-      {
-        "l": "A",
-        "t": "An executable file stored on the disk"
-      },
-      {
-        "l": "B",
-        "t": "A running instance of an executable"
-      },
-      {
-        "l": "C",
-        "t": "A process that just called fork()"
-      },
-      {
-        "l": "D",
-        "t": "A process sitting in the ready queue"
-      }
-    ],
-    "answer": "A",
-    "solution": [
-      "A program is passive: the executable file on disk, with its code and data.",
-      "A process is active: a program loaded into memory with a PCB, an address space and a program counter. Running, ready and forked instances are all processes."
-    ],
-    "concept": "Program (passive file) vs process (active, in memory).",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "A running instance has memory, a PCB and a PC — it is a process."
-      }
-    ],
-    "blocks": [
-      "prog-vs-proc"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q02",
-    "type": "MSQ",
-    "marks": 2,
-    "text": "Which parts of a process's memory image can change size while the process runs?",
-    "options": [
-      {
-        "l": "A",
-        "t": "The heap"
-      },
-      {
-        "l": "B",
-        "t": "The stack"
-      },
-      {
-        "l": "C",
-        "t": "The text segment"
-      },
-      {
-        "l": "D",
-        "t": "The data segment"
-      }
-    ],
-    "answer": [
-      "A",
-      "B"
-    ],
-    "solution": [
-      "The heap grows up as malloc allocates and shrinks on free; the stack grows down on each call and shrinks on return.",
-      "Text (code) and data (initialised globals) have fixed sizes set at load time."
-    ],
-    "concept": "Heap and stack are dynamic; text, data and bss are fixed.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C"
-        ],
-        "why": "The text segment is the machine code, fixed after loading — it cannot grow."
-      },
-      {
-        "answer": [
-          "A",
-          "B",
-          "D"
-        ],
-        "why": "The data segment's size is fixed at load time from the source's initialised globals."
-      }
-    ],
-    "blocks": [
-      "process-image",
-      "seg-heap",
-      "seg-stack"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q03",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of the following is NOT stored in the process control block (PCB)?",
-    "options": [
-      {
-        "l": "A",
-        "t": "The process id"
-      },
-      {
-        "l": "B",
-        "t": "The CPU registers and program counter"
-      },
-      {
-        "l": "C",
-        "t": "The TLB entries"
-      },
-      {
-        "l": "D",
-        "t": "The open files"
-      }
-    ],
-    "answer": "C",
-    "solution": [
-      "The PCB holds identification (PID), the execution state (PC, registers), scheduling, memory and I/O information.",
-      "The TLB is a hardware cache of address translations; on a context switch it is flushed or tagged, never saved in the PCB."
-    ],
-    "concept": "PCB contents; the TLB is hardware, not PCB.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "Registers and PC are exactly what the PCB exists to save on a context switch."
-      }
-    ],
-    "blocks": [
-      "pcb-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q04",
-    "type": "NAT",
-    "marks": 1,
-    "text": "A computer has 32-bit virtual addresses. What is the size of its virtual address space in GiB? (Answer in integer)",
-    "answer": 4,
-    "solution": [
-      "32 address lines give 2^32 = 4,294,967,296 bytes.",
-      "4,294,967,296 / 2^30 = 4 GiB."
-    ],
-    "concept": "Address space = 2^(address bits).",
-    "common_wrong": [
-      {
-        "answer": 32,
-        "why": "That confuses the number of address lines with the size; the size is 2^32 bytes."
-      }
-    ],
-    "blocks": [
-      "address-space-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q05",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A 16-bit machine loads a program at 0x0400. The segments are: text 0x200, data 0x100, bss 0x80 bytes, heap 0x300 bytes (heap start 0x10-aligned), stack top 0x10000. What is the heap end address, in decimal? (Answer in integer)",
-    "answer": 2688,
-    "solution": [
-      "text: 0x0400-0x0600; data: 0x0600-0x0700; bss: 0x0700-0x0780.",
-      "heap start = next 0x10 boundary after 0x0780 = 0x0780; heap end = 0x0780 + 0x300 = 0x0A80 = 2688."
-    ],
-    "concept": "Segment layout arithmetic: end = start + size, heap start aligned.",
-    "common_wrong": [
-      {
-        "answer": 1920,
-        "why": "That forgets the heap's own 0x300 bytes; 0x780 is the heap start, not its end."
-      }
-    ],
-    "blocks": [
-      "process-image",
-      "ex-layout-calc"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q06",
-    "type": "NAT",
-    "marks": 1,
-    "text": "Same machine as the previous question: the stack has 0x100 bytes in use and the stack grows down from 0x10000. What is the stack pointer (sp), in decimal? (Answer in integer)",
-    "answer": 65280,
-    "solution": [
-      "sp = stack top - stack used = 0x10000 - 0x100 = 0xFF00 = 65280."
-    ],
-    "concept": "Stack grows down: sp = top - used.",
-    "common_wrong": [
-      {
-        "answer": 256,
-        "why": "That is the stack size, not the pointer; the pointer sits 0x100 bytes below the top."
-      }
-    ],
-    "blocks": [
-      "seg-stack",
-      "ex-layout-calc"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q07",
-    "type": "MCQ",
-    "marks": 2,
-    "text": "After fork(), a child modifies a variable that existed in the parent. Which statement is TRUE?",
-    "options": [
-      {
-        "l": "A",
-        "t": "The parent sees the child's new value"
-      },
-      {
-        "l": "B",
-        "t": "The child has its own copy of the variable, at the same virtual address"
-      },
-      {
-        "l": "C",
-        "t": "Both share one physical copy of the variable"
-      },
-      {
-        "l": "D",
-        "t": "The variable must live on the heap to be copied"
-      }
-    ],
+    "why": "No library can make a blocking kernel call non-blocking without kernel support."
+   }
+  ],
+  "blocks": [
+   "ult-def",
+   "ult-klt-table",
+   "trick-ult-klt"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only that user thread blocks; the others keep running"
+   },
+   {
+    "l": "B",
+    "t": "The whole process blocks until the call completes"
+   },
+   {
+    "l": "C",
+    "t": "The kernel terminates the calling thread"
+   },
+   {
+    "l": "D",
+    "t": "The library silently converts the call to non-blocking"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A machine has 4 CPUs. A process runs 8 user-level threads in the many-to-one model. At most how many CPUs can this process use at the same instant?",
+  "answer": "A",
+  "solution": [
+   "Many-to-one maps all user threads onto ONE kernel thread.",
+   "One kernel thread can run on only one CPU at a time, so the process can never use more than 1 CPU."
+  ],
+  "concept": "Parallelism = number of kernel-level entities; many-to-one has exactly 1.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "fork() copies the parent's whole address space; each process then has its own physical pages behind the same virtual addresses.",
-      "The parent's memory is untouched, so it never sees the child's writes."
-    ],
-    "concept": "fork gives the child a copy of the address space: same virtual addresses, independent values.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "Without the copy, processes could trample each other's memory; the copy is the point of fork."
-      },
-      {
-        "answer": "C",
-        "why": "Sharing one physical copy would defeat the private address space (that is what threads do, not processes)."
-      }
-    ],
-    "blocks": [
-      "fork-copy-def",
-      "ex-fork-values"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q08",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A process executes: for (i = 0; i < 4; i++) fork(); How many child processes are created in total? (Answer in integer)",
-    "answer": 15,
-    "solution": [
-      "Each fork() doubles the number of processes: after n iterations there are 2^n processes.",
-      "Children = 2^4 - 1 = 16 - 1 = 15."
-    ],
-    "concept": "fork in a loop: total processes 2^n, children 2^n - 1.",
-    "common_wrong": [
-      {
-        "answer": 16,
-        "why": "16 counts the original process too; the question asks for children only."
-      }
-    ],
-    "blocks": [
-      "create-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q09",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which kind of process keeps the CPU busy for the largest fraction of its own lifetime?",
-    "options": [
-      {
-        "l": "A",
-        "t": "A CPU-bound process"
-      },
-      {
-        "l": "B",
-        "t": "An I/O-bound process"
-      },
-      {
-        "l": "C",
-        "t": "Both keep it equally busy"
-      },
-      {
-        "l": "D",
-        "t": "It depends on the scheduler only"
-      }
-    ],
-    "answer": "A",
-    "solution": [
-      "A CPU-bound process alternates long CPU bursts with short I/O waits, so most of its lifetime is CPU time.",
-      "An I/O-bound process spends most of its lifetime blocked in I/O, leaving the CPU to others."
-    ],
-    "concept": "CPU-bound vs I/O-bound: share of lifetime spent on the CPU.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "An I/O-bound process is in I/O most of the time — the CPU is free, not busy, because of it."
-      }
-    ],
-    "blocks": [
-      "cpu-io-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q10",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A process runs alone on a CPU. Its phases are: CPU for 60 ms, then I/O for 40 ms. What percentage of its lifetime is the CPU busy with it? (Answer in integer)",
-    "answer": 60,
-    "solution": [
-      "Lifetime = 60 + 40 = 100 ms; CPU time = 60 ms.",
-      "CPU share = 60/100 = 60%."
-    ],
-    "concept": "CPU utilisation of a lone process = total CPU time / lifetime.",
-    "common_wrong": [
-      {
-        "answer": 40,
-        "why": "That is the I/O share; the CPU is busy during the 60 ms of CPU bursts."
-      }
-    ],
-    "blocks": [
-      "cpu-io-def",
-      "ex-cpu-io"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q11",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "On a context switch between two processes, which of the following need NOT be saved into the PCB?",
-    "options": [
-      {
-        "l": "A",
-        "t": "The program counter"
-      },
-      {
-        "l": "B",
-        "t": "The CPU registers"
-      },
-      {
-        "l": "C",
-        "t": "The TLB entries"
-      },
-      {
-        "l": "D",
-        "t": "The CPU data cache contents"
-      }
-    ],
+    "why": "That would require 4 kernel threads (many-to-many with 4 LWPs or one-to-one)."
+   },
+   {
+    "answer": "C",
+    "why": "8 user threads still share a single kernel thread in this model."
+   }
+  ],
+  "blocks": [
+   "many-to-one",
+   "models-table",
+   "trick-models"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "4"
+   },
+   {
+    "l": "C",
+    "t": "8"
+   },
+   {
+    "l": "D",
+    "t": "0"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The CPU switches from thread T1 to thread T2 of the SAME process. Which of the following must be saved? (One or more options may be correct.)",
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A same-process thread switch changes only the CPU state: PC, stack pointer, general-purpose registers, flags.",
+   "The page-table base register describes the address space, which is shared by T1 and T2 — it is NOT saved (a process switch would save it)."
+  ],
+  "concept": "Thread switch = process switch minus address-space state; save only CPU registers.",
+  "common_wrong": [
+   {
     "answer": [
-      "C",
-      "D"
+     "A",
+     "B",
+     "C",
+     "D"
     ],
-    "solution": [
-      "PC and registers are the execution state — they must be saved so the process can resume.",
-      "The TLB and the caches are hardware caches: they are flushed or tagged (or left stale), never saved in the PCB."
+    "why": "The page-table base register belongs to the shared address space, not to the thread."
+   },
+   {
+    "answer": [
+     "A"
     ],
-    "concept": "Context switch saves the PCB (CPU state); caches are flushed, not saved.",
-    "common_wrong": [
-      {
-        "answer": [
-          "C"
-        ],
-        "why": "The data cache is also a cache — it need not be saved either; a partially wrong option."
-      },
-      {
-        "answer": [
-          "A",
-          "B"
-        ],
-        "why": "PC and registers MUST be saved; without them the process cannot resume."
-      }
+    "why": "Saving the page-table base would be pointless (same value) and is what a PROCESS switch does."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-switch"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Page-table base register"
+   },
+   {
+    "l": "B",
+    "t": "Stack pointer"
+   },
+   {
+    "l": "C",
+    "t": "Program counter"
+   },
+   {
+    "l": "D",
+    "t": "General-purpose registers"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Typical costs on a modern system: fork() = 1000 µs, pthread_create = 50 µs. Creating 1000 workers as processes costs 1000 × 1000 µs; as threads, 1000 × 50 µs. How many times cheaper is the thread setup? (Integer answer.)",
+  "answer": 20,
+  "solution": [
+   "Ratio = (1000 × 1000) / (1000 × 50) = 1000/50 = 20.",
+   "The counts cancel; only the per-unit costs matter."
+  ],
+  "concept": "Compare costs as a ratio: 1000/50 = 20.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That would be 1000/500 — mixing up the per-unit and total costs."
+   },
+   {
+    "answer": 50,
+    "why": "That is the per-thread cost in µs, not the ratio."
+   }
+  ],
+  "blocks": [
+   "trick-cost",
+   "benefits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "shared = 0. Two threads each perform one increment of shared, compiled as load/add/store. The interleaving is: T1 load, T2 load, T2 add, T2 store, T1 add, T1 store. What is the final value of shared?",
+  "answer": 1,
+  "solution": [
+   "T1 loads 0 into r1; T2 loads 0 into r2; T2 computes r2=1 and stores → shared=1.",
+   "T1 computes r1 = 0+1 = 1 from its stale load and stores → shared=1 again.",
+   "Two increments happened but the final value is 1 — one lost update."
+  ],
+  "concept": "Lost update: load/add/store interleaved across threads loses one increment.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "2 is the correct value only if the increments do not interleave (or are under a lock)."
+   },
+   {
+    "answer": 0,
+    "why": "Both stores write 1, never 0 — check the register values step by step."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "race-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are advantages of kernel-level threads over user-level threads? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The kernel schedules each kernel thread independently, so one blocking call blocks only its own thread (A).",
+   "Distinct kernel threads can be placed on distinct CPUs — real parallelism (B).",
+   "C is false: a kernel switch pays a mode change, so it is SLOWER than a user-space switch. D describes user-level threads."
+  ],
+  "concept": "KLT advantages: per-thread blocking and multiprocessor parallelism; switches are slower, not faster.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
     ],
-    "blocks": [
-      "context-switch-def",
-      "pcb-def"
+    "why": "C is the trap: kernel-thread switches cost a trap into the kernel and are slower."
+   },
+   {
+    "answer": [
+     "D"
     ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q12",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A process calls exit(42) but its parent has not yet called wait(). The process is now:",
-    "options": [
-      {
-        "l": "A",
-        "t": "completely gone, PCB freed"
-      },
-      {
-        "l": "B",
-        "t": "a zombie: dead, but the PCB keeps the exit status"
-      },
-      {
-        "l": "C",
-        "t": "still running"
-      },
-      {
-        "l": "D",
-        "t": "swapped to disk"
-      }
-    ],
-    "answer": "B",
-    "solution": [
-      "exit() frees the address space and resources, but the PCB survives as a zombie until the parent's wait() reaps it and collects the status.",
-      "Only after reaping is the PCB freed."
-    ],
-    "concept": "Termination: exit -> zombie -> wait -> reaped.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "The PCB is freed only after the parent reaps the zombie with wait()."
-      },
-      {
-        "answer": "D",
-        "why": "Swapping moves a whole image to disk under memory pressure; exit() does not swap."
-      }
-    ],
-    "blocks": [
-      "terminate-def"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q13",
-    "type": "NAT",
-    "marks": 1,
-    "text": "Same 16-bit machine as before (text 0x0400, sizes text 0x200, data 0x100, bss 0x80, heap 0x300, stack 0x100, stack top 0x10000). What is the free gap between the heap end and the stack pointer, in decimal? (Answer in integer)",
-    "answer": 62592,
-    "solution": [
-      "Heap end = 0x0A80; sp = 0x10000 - 0x100 = 0xFF00.",
-      "Free gap = 0xFF00 - 0x0A80 = 0xF480 = 62592 bytes."
-    ],
-    "concept": "Free gap = sp - heap end; heap and stack grow into it.",
-    "common_wrong": [
-      {
-        "answer": 63616,
-        "why": "That subtracts only the used bytes from the whole space; the gap is between heap end and sp, which also excludes the stack's 0x100 bytes: 0xFF00 - 0x0A80."
-      }
-    ],
-    "blocks": [
-      "process-image",
-      "ex-layout-calc"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-03-q14",
-    "type": "MCQ",
-    "marks": 2,
-    "text": "In the process image, where do a function's local variables and return address live?",
-    "options": [
-      {
-        "l": "A",
-        "t": "In the text segment"
-      },
-      {
-        "l": "B",
-        "t": "In the data segment"
-      },
-      {
-        "l": "C",
-        "t": "In the bss segment"
-      },
-      {
-        "l": "D",
-        "t": "On the stack"
-      }
-    ],
+    "why": "D is a user-level-thread property; kernel threads require kernel involvement at creation."
+   }
+  ],
+  "blocks": [
+   "klt-def",
+   "ult-klt-table",
+   "trick-ult-klt"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A blocking system call blocks only the calling thread"
+   },
+   {
+    "l": "B",
+    "t": "Threads can run in parallel on different CPUs of a multiprocessor"
+   },
+   {
+    "l": "C",
+    "t": "Context switching between threads is faster than between user-level threads"
+   },
+   {
+    "l": "D",
+    "t": "No kernel involvement is needed to create a thread"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process uses the many-to-many model with 6 user threads multiplexed onto 2 kernel threads (LWPs) on a 4-CPU machine. At most how many CPUs can the process use at the same instant?",
+  "answer": "B",
+  "solution": [
+   "Parallelism is bounded by the number of kernel threads (LWPs), not user threads: min(2, 4) = 2.",
+   "The 6 user threads are multiplexed onto only 2 kernel entities."
+  ],
+  "concept": "Many-to-many parallelism = number of LWPs = min(user threads, LWPs, CPUs).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "4 CPUs exist but only 2 LWPs — the process can occupy at most 2."
+   },
+   {
     "answer": "D",
-    "solution": [
-      "Each active function call pushes a stack frame holding its locals, arguments and return address; the frame is popped on return.",
-      "Text is code, data/bss are globals — neither holds per-call locals."
-    ],
-    "concept": "Locals and return addresses live in stack frames.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The data segment holds initialised globals, not per-call locals."
-      }
-    ],
-    "blocks": [
-      "seg-stack",
-      "ex-stack-heap"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-06-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which of the following is NOT shared by all threads of the same process?",
-    "answer": "C",
-    "solution": [
-      "Code, heap and the open-file table all live in the process's address space, which every thread shares.",
-      "Each thread has its OWN stack for its local variables and call frames — the stack is per-thread, not shared."
-    ],
-    "concept": "Shared = address space (code/globals/heap/files); private = stack, registers, PC.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "The heap is part of the shared address space; every thread can allocate and read it."
-      },
-      {
-        "answer": "D",
-        "why": "The fd table is a per-process resource; threads share it."
-      }
-    ],
-    "blocks": [
-      "shared-private-def",
-      "shared-table",
-      "trick-shared"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Code (text) segment"
-      },
-      {
-        "l": "B",
-        "t": "Heap"
-      },
-      {
-        "l": "C",
-        "t": "Stack"
-      },
-      {
-        "l": "D",
-        "t": "Open file descriptor table"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q02",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of the following are private to each thread of a process (not shared)? (One or more options may be correct.)",
-    "answer": [
-      "A",
-      "B",
-      "D"
-    ],
-    "solution": [
-      "Stack, registers and program counter are per-thread CPU/execution state.",
-      "The heap lives in the shared address space, so it is NOT private."
-    ],
-    "concept": "Private per-thread state: stack, registers, PC, thread id, thread-local storage.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "why": "C (heap) is in the shared address space — including it is the common slip."
-      },
-      {
-        "answer": [
-          "C"
-        ],
-        "why": "Only the heap is shared among the four; the other three are private."
-      }
-    ],
-    "blocks": [
-      "shared-private-def",
-      "trick-shared",
-      "trap-stack"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Stack"
-      },
-      {
-        "l": "B",
-        "t": "Registers"
-      },
-      {
-        "l": "C",
-        "t": "Heap"
-      },
-      {
-        "l": "D",
-        "t": "Program counter"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q03",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "In a process using user-level threads (many-to-one model), one user thread invokes a blocking system call such as read(). What happens?",
-    "answer": "B",
-    "solution": [
-      "User-level threads are invisible to the kernel: all of them ride on a single kernel thread.",
-      "A blocking system call blocks that one kernel thread, and with it the entire process — every user thread waits."
-    ],
-    "concept": "ULT: blocking system call blocks the whole process (kernel sees one entity).",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "That is the KERNEL-level behaviour; with user-level threads the kernel cannot schedule the others."
-      },
-      {
-        "answer": "D",
-        "why": "No library can make a blocking kernel call non-blocking without kernel support."
-      }
-    ],
-    "blocks": [
-      "ult-def",
-      "ult-klt-table",
-      "trick-ult-klt"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Only that user thread blocks; the others keep running"
-      },
-      {
-        "l": "B",
-        "t": "The whole process blocks until the call completes"
-      },
-      {
-        "l": "C",
-        "t": "The kernel terminates the calling thread"
-      },
-      {
-        "l": "D",
-        "t": "The library silently converts the call to non-blocking"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q04",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A machine has 4 CPUs. A process runs 8 user-level threads in the many-to-one model. At most how many CPUs can this process use at the same instant?",
+    "why": "6 user threads cannot exceed the 2 kernel threads they are mapped onto."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "models-table",
+   "trick-models"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "2"
+   },
+   {
+    "l": "C",
+    "t": "4"
+   },
+   {
+    "l": "D",
+    "t": "6"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement about pthread_join(t, NULL) is TRUE?",
+  "answer": "B",
+  "solution": [
+   "pthread_join is the waiting call: the caller blocks until the given thread finishes (and may collect its return value via the second argument).",
+   "Creation is pthread_create; termination is pthread_exit or returning from the start routine."
+  ],
+  "concept": "pthread_join waits for a specific thread to terminate — it is what makes output deterministic.",
+  "common_wrong": [
+   {
     "answer": "A",
-    "solution": [
-      "Many-to-one maps all user threads onto ONE kernel thread.",
-      "One kernel thread can run on only one CPU at a time, so the process can never use more than 1 CPU."
-    ],
-    "concept": "Parallelism = number of kernel-level entities; many-to-one has exactly 1.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "That would require 4 kernel threads (many-to-many with 4 LWPs or one-to-one)."
-      },
-      {
-        "answer": "C",
-        "why": "8 user threads still share a single kernel thread in this model."
-      }
-    ],
-    "blocks": [
-      "many-to-one",
-      "models-table",
-      "trick-models"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "1"
-      },
-      {
-        "l": "B",
-        "t": "4"
-      },
-      {
-        "l": "C",
-        "t": "8"
-      },
-      {
-        "l": "D",
-        "t": "0"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q05",
-    "type": "MSQ",
-    "marks": 2,
-    "text": "The CPU switches from thread T1 to thread T2 of the SAME process. Which of the following must be saved? (One or more options may be correct.)",
+    "why": "That is pthread_create's job."
+   },
+   {
+    "answer": "C",
+    "why": "There is no cancel-by-join; pthread_cancel exists separately and is not join."
+   }
+  ],
+  "blocks": [
+   "pthreads-def",
+   "trick-join-order"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "It creates a new thread t"
+   },
+   {
+    "l": "B",
+    "t": "It blocks the calling thread until thread t terminates"
+   },
+   {
+    "l": "C",
+    "t": "It terminates thread t immediately"
+   },
+   {
+    "l": "D",
+    "t": "It returns the thread id of t"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q11",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "True or false: by default, the threads of one process are protected from each other by the OS, the way separate processes are.",
+  "answer": "B",
+  "solution": [
+   "Protection between processes comes from separate address spaces. Threads share ONE address space, so any thread can write any shared variable — there is no protection."
+  ],
+  "concept": "Threads share memory and are NOT protected from each other by default.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would require per-thread address spaces, which is what processes already are."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "shared-private-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "True"
+   },
+   {
+    "l": "B",
+    "t": "False"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A context switch between two processes costs 10 µs; between two threads of the same process it costs 2 µs. A program performs 5000 thread-to-thread switches within one process. What is the total switching time in milliseconds?",
+  "answer": 10,
+  "solution": [
+   "Total = 5000 × 2 µs = 10,000 µs = 10 ms.",
+   "The process-switch cost is a distractor: the switches happen inside one process."
+  ],
+  "concept": "Total = count × per-switch cost; thread switch = 2 µs → 5000 × 2 µs = 10 ms.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "That uses the process-switch cost (5000 × 10 µs = 50 ms) — the wrong model."
+   },
+   {
+    "answer": 2,
+    "why": "That is the per-switch cost, not the total."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q13",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are benefits of using threads in a process? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "All four are the standard benefits. Note D needs kernel-level threads (or many-to-many LWPs); with many-to-one user threads there is no parallelism."
+  ],
+  "concept": "The four textbook benefits: responsiveness, resource sharing, economy, scalability.",
+  "common_wrong": [
+   {
     "answer": [
-      "B",
-      "C",
-      "D"
+     "A",
+     "B",
+     "C"
     ],
-    "solution": [
-      "A same-process thread switch changes only the CPU state: PC, stack pointer, general-purpose registers, flags.",
-      "The page-table base register describes the address space, which is shared by T1 and T2 — it is NOT saved (a process switch would save it)."
-    ],
-    "concept": "Thread switch = process switch minus address-space state; save only CPU registers.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "why": "The page-table base register belongs to the shared address space, not to the thread."
-      },
-      {
-        "answer": [
-          "A"
-        ],
-        "why": "Saving the page-table base would be pointless (same value) and is what a PROCESS switch does."
-      }
-    ],
-    "blocks": [
-      "ctx-switch-def",
-      "trick-switch"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Page-table base register"
-      },
-      {
-        "l": "B",
-        "t": "Stack pointer"
-      },
-      {
-        "l": "C",
-        "t": "Program counter"
-      },
-      {
-        "l": "D",
-        "t": "General-purpose registers"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q06",
-    "type": "NAT",
-    "marks": 1,
-    "text": "Typical costs on a modern system: fork() = 1000 µs, pthread_create = 50 µs. Creating 1000 workers as processes costs 1000 × 1000 µs; as threads, 1000 × 50 µs. How many times cheaper is the thread setup? (Integer answer.)",
-    "answer": 20,
-    "solution": [
-      "Ratio = (1000 × 1000) / (1000 × 50) = 1000/50 = 20.",
-      "The counts cancel; only the per-unit costs matter."
-    ],
-    "concept": "Compare costs as a ratio: 1000/50 = 20.",
-    "common_wrong": [
-      {
-        "answer": 2,
-        "why": "That would be 1000/500 — mixing up the per-unit and total costs."
-      },
-      {
-        "answer": 50,
-        "why": "That is the per-thread cost in µs, not the ratio."
-      }
-    ],
-    "blocks": [
-      "trick-cost",
-      "benefits"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-06-q07",
-    "type": "NAT",
-    "marks": 2,
-    "text": "shared = 0. Two threads each perform one increment of shared, compiled as load/add/store. The interleaving is: T1 load, T2 load, T2 add, T2 store, T1 add, T1 store. What is the final value of shared?",
-    "answer": 1,
-    "solution": [
-      "T1 loads 0 into r1; T2 loads 0 into r2; T2 computes r2=1 and stores → shared=1.",
-      "T1 computes r1 = 0+1 = 1 from its stale load and stores → shared=1 again.",
-      "Two increments happened but the final value is 1 — one lost update."
-    ],
-    "concept": "Lost update: load/add/store interleaved across threads loses one increment.",
-    "common_wrong": [
-      {
-        "answer": 2,
-        "why": "2 is the correct value only if the increments do not interleave (or are under a lock)."
-      },
-      {
-        "answer": 0,
-        "why": "Both stores write 1, never 0 — check the register values step by step."
-      }
-    ],
-    "blocks": [
-      "thread-costs",
-      "race-viz"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-06-q08",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of the following are advantages of kernel-level threads over user-level threads? (One or more options may be correct.)",
+    "why": "D is also a benefit — but only when the threads are kernel-level; the statement as given is a standard benefit of multithreading."
+   }
+  ],
+  "blocks": [
+   "benefits",
+   "ult-klt-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Responsiveness: the program can continue while part of it is blocked"
+   },
+   {
+    "l": "B",
+    "t": "Resource sharing: threads share the process memory and files by default"
+   },
+   {
+    "l": "C",
+    "t": "Economy: creating and switching threads is cheaper than processes"
+   },
+   {
+    "l": "D",
+    "t": "Scalability: threads can run in parallel on a multiprocessor"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q14",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the many-to-many model, one LWP (kernel thread) of a process blocks in a system call while other user threads of the same process are ready. What happens?",
+  "answer": "B",
+  "solution": [
+   "The kernel blocks only that LWP. The user-space library re-maps its user threads onto the other LWPs, so ready threads continue.",
+   "This is the many-to-many advantage over many-to-one (where the single kernel thread's block stops everything)."
+  ],
+  "concept": "Many-to-many: a blocking call blocks one LWP; the library reschedules onto the remaining LWPs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the many-to-one behaviour (one kernel thread → whole process blocks)."
+   },
+   {
+    "answer": "D",
+    "why": "LWPs are kernel threads and block exactly like any kernel thread."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "models-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The whole process blocks"
+   },
+   {
+    "l": "B",
+    "t": "The thread library can map the affected user threads onto the remaining LWPs, so the ready threads keep running"
+   },
+   {
+    "l": "C",
+    "t": "The kernel kills the blocked LWP"
+   },
+   {
+    "l": "D",
+    "t": "Nothing changes, because LWPs never block"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is SHARED by all threads of the same process?",
+  "answer": "C",
+  "solution": [
+   "Code, globals, heap and open files all live in the one address space every thread shares.",
+   "The stack, registers and PC are per-thread CPU/execution state — not shared."
+  ],
+  "concept": "Shared = address space; private = CPU state and stack.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Each thread has its own stack for its locals and frames."
+   },
+   {
+    "answer": "D",
+    "why": "The program counter is per-thread — each thread is at its own instruction."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "shared-table",
+   "trick-shared"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Stack"
+   },
+   {
+    "l": "B",
+    "t": "Registers"
+   },
+   {
+    "l": "C",
+    "t": "Heap"
+   },
+   {
+    "l": "D",
+    "t": "Program counter"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q16",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are PRIVATE to each thread of a process? (One or more options may be correct.)",
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Stack and thread id are per-thread state.",
+   "Code segment and heap live in the shared address space, so they are NOT private."
+  ],
+  "concept": "Private per-thread state: stack, registers, PC, thread id, TLS.",
+  "common_wrong": [
+   {
     "answer": [
-      "A",
-      "B"
+     "A",
+     "D"
     ],
-    "solution": [
-      "The kernel schedules each kernel thread independently, so one blocking call blocks only its own thread (A).",
-      "Distinct kernel threads can be placed on distinct CPUs — real parallelism (B).",
-      "C is false: a kernel switch pays a mode change, so it is SLOWER than a user-space switch. D describes user-level threads."
+    "why": "Code and heap are in the shared address space — the common slip is including them."
+   },
+   {
+    "answer": [
+     "A"
     ],
-    "concept": "KLT advantages: per-thread blocking and multiprocessor parallelism; switches are slower, not faster.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C"
-        ],
-        "why": "C is the trap: kernel-thread switches cost a trap into the kernel and are slower."
-      },
-      {
-        "answer": [
-          "D"
-        ],
-        "why": "D is a user-level-thread property; kernel threads require kernel involvement at creation."
-      }
+    "why": "The code segment is one copy shared by all threads."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "trap-stack"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Code segment"
+   },
+   {
+    "l": "B",
+    "t": "Stack"
+   },
+   {
+    "l": "C",
+    "t": "Thread id"
+   },
+   {
+    "l": "D",
+    "t": "Heap"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q17",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A function holds a static int counter, incremented on every call. Two threads of the same process call it concurrently. Where does counter live?",
+  "answer": "B",
+  "solution": [
+   "static changes lifetime, not location: the variable still lives in the data segment.",
+   "All threads of the process therefore share the one counter — increments race unless synchronized."
+  ],
+  "concept": "static locals are shared (data segment), not per-thread.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A static keeps its value across calls, so it cannot live in a stack frame that is destroyed on return."
+   },
+   {
+    "answer": "D",
+    "why": "The heap is shared too, but nothing copies it per call — there is exactly one copy."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "shared-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "On each thread's own stack, so each thread has a private copy"
+   },
+   {
+    "l": "B",
+    "t": "In the data segment — one copy shared by all threads"
+   },
+   {
+    "l": "C",
+    "t": "In a CPU register"
+   },
+   {
+    "l": "D",
+    "t": "In the heap, with a fresh copy per call"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q18",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement about thread-local storage (for example errno in POSIX threads) is TRUE?",
+  "answer": "B",
+  "solution": [
+   "Thread-local storage (TLS) gives every thread its own copy of a variable — this is how errno is per-thread in POSIX.",
+   "The copies are private, so threads never clash on them."
+  ],
+  "concept": "TLS = per-thread copy; errno is the classic example.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Sharing errno would make one thread's error overwrite another's — the opposite of the design."
+   },
+   {
+    "answer": "D",
+    "why": "The kernel does not manage TLS; the thread library does, per thread."
+   }
+  ],
+  "blocks": [
+   "thread-def",
+   "shared-private-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is shared by all threads so error codes stay consistent"
+   },
+   {
+    "l": "B",
+    "t": "Each thread gets its own private copy"
+   },
+   {
+    "l": "C",
+    "t": "It lives on the one shared stack"
+   },
+   {
+    "l": "D",
+    "t": "It is allocated by the kernel once per process"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q19",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following are NOT shared by all threads of one process? (One or more options may be correct.)",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The fd table and globals are per-process (shared by the threads).",
+   "The stack and the general-purpose registers are per-thread — not shared."
+  ],
+  "concept": "Not shared: stack, registers, PC.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C"
     ],
-    "blocks": [
-      "klt-def",
-      "ult-klt-table",
-      "trick-ult-klt"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "A blocking system call blocks only the calling thread"
-      },
-      {
-        "l": "B",
-        "t": "Threads can run in parallel on different CPUs of a multiprocessor"
-      },
-      {
-        "l": "C",
-        "t": "Context switching between threads is faster than between user-level threads"
-      },
-      {
-        "l": "D",
-        "t": "No kernel involvement is needed to create a thread"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q09",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A process uses the many-to-many model with 6 user threads multiplexed onto 2 kernel threads (LWPs) on a 4-CPU machine. At most how many CPUs can the process use at the same instant?",
-    "answer": "B",
-    "solution": [
-      "Parallelism is bounded by the number of kernel threads (LWPs), not user threads: min(2, 4) = 2.",
-      "The 6 user threads are multiplexed onto only 2 kernel entities."
-    ],
-    "concept": "Many-to-many parallelism = number of LWPs = min(user threads, LWPs, CPUs).",
-    "common_wrong": [
-      {
-        "answer": "C",
-        "why": "4 CPUs exist but only 2 LWPs — the process can occupy at most 2."
-      },
-      {
-        "answer": "D",
-        "why": "6 user threads cannot exceed the 2 kernel threads they are mapped onto."
-      }
-    ],
-    "blocks": [
-      "many-to-many",
-      "models-table",
-      "trick-models"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "1"
-      },
-      {
-        "l": "B",
-        "t": "2"
-      },
-      {
-        "l": "C",
-        "t": "4"
-      },
-      {
-        "l": "D",
-        "t": "6"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q10",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which statement about pthread_join(t, NULL) is TRUE?",
-    "answer": "B",
-    "solution": [
-      "pthread_join is the waiting call: the caller blocks until the given thread finishes (and may collect its return value via the second argument).",
-      "Creation is pthread_create; termination is pthread_exit or returning from the start routine."
-    ],
-    "concept": "pthread_join waits for a specific thread to terminate — it is what makes output deterministic.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "That is pthread_create's job."
-      },
-      {
-        "answer": "C",
-        "why": "There is no cancel-by-join; pthread_cancel exists separately and is not join."
-      }
-    ],
-    "blocks": [
-      "pthreads-def",
-      "trick-join-order"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "It creates a new thread t"
-      },
-      {
-        "l": "B",
-        "t": "It blocks the calling thread until thread t terminates"
-      },
-      {
-        "l": "C",
-        "t": "It terminates thread t immediately"
-      },
-      {
-        "l": "D",
-        "t": "It returns the thread id of t"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q11",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "True or false: by default, the threads of one process are protected from each other by the OS, the way separate processes are.",
-    "answer": "B",
-    "solution": [
-      "Protection between processes comes from separate address spaces. Threads share ONE address space, so any thread can write any shared variable — there is no protection."
-    ],
-    "concept": "Threads share memory and are NOT protected from each other by default.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "That would require per-thread address spaces, which is what processes already are."
-      }
-    ],
-    "blocks": [
-      "thread-costs",
-      "shared-private-def"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "True"
-      },
-      {
-        "l": "B",
-        "t": "False"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q12",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A context switch between two processes costs 10 µs; between two threads of the same process it costs 2 µs. A program performs 5000 thread-to-thread switches within one process. What is the total switching time in milliseconds?",
+    "why": "Both the fd table and globals live in the process-wide shared state."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "shared-table",
+   "trick-shared"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Open file descriptors"
+   },
+   {
+    "l": "B",
+    "t": "Stack"
+   },
+   {
+    "l": "C",
+    "t": "Global variables"
+   },
+   {
+    "l": "D",
+    "t": "General-purpose registers"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q20",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Typical costs: a process context switch takes 10 µs, a same-process thread switch takes 2 µs. How many times longer is the process switch? (Integer answer.)",
+  "answer": 5,
+  "solution": [
+   "Ratio = 10 / 2 = 5.",
+   "The process switch additionally switches the address space (page-table base register, TLB flush); the thread switch does not."
+  ],
+  "concept": "Switch ratio = PROC_SWITCH_US / THREAD_SWITCH_US = 5.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That confuses the thread-switch cost with the ratio."
+   },
+   {
     "answer": 10,
-    "solution": [
-      "Total = 5000 × 2 µs = 10,000 µs = 10 ms.",
-      "The process-switch cost is a distractor: the switches happen inside one process."
-    ],
-    "concept": "Total = count × per-switch cost; thread switch = 2 µs → 5000 × 2 µs = 10 ms.",
-    "common_wrong": [
-      {
-        "answer": 50,
-        "why": "That uses the process-switch cost (5000 × 10 µs = 50 ms) — the wrong model."
-      },
-      {
-        "answer": 2,
-        "why": "That is the per-switch cost, not the total."
-      }
-    ],
-    "blocks": [
-      "ctx-switch-def",
-      "trick-cost"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-01-06-q13",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of the following are benefits of using threads in a process? (One or more options may be correct.)",
-    "answer": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "solution": [
-      "All four are the standard benefits. Note D needs kernel-level threads (or many-to-many LWPs); with many-to-one user threads there is no parallelism."
-    ],
-    "concept": "The four textbook benefits: responsiveness, resource sharing, economy, scalability.",
-    "common_wrong": [
-      {
-        "answer": [
-          "A",
-          "B",
-          "C"
-        ],
-        "why": "D is also a benefit — but only when the threads are kernel-level; the statement as given is a standard benefit of multithreading."
-      }
-    ],
-    "blocks": [
-      "benefits",
-      "ult-klt-table"
-    ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "Responsiveness: the program can continue while part of it is blocked"
-      },
-      {
-        "l": "B",
-        "t": "Resource sharing: threads share the process memory and files by default"
-      },
-      {
-        "l": "C",
-        "t": "Economy: creating and switching threads is cheaper than processes"
-      },
-      {
-        "l": "D",
-        "t": "Scalability: threads can run in parallel on a multiprocessor"
-      }
-    ]
-  },
-  {
-    "id": "nx-os-01-06-q14",
-    "type": "MCQ",
-    "marks": 2,
-    "text": "In the many-to-many model, one LWP (kernel thread) of a process blocks in a system call while other user threads of the same process are ready. What happens?",
+    "why": "That is the absolute process-switch cost in µs, not the ratio."
+   }
+  ],
+  "blocks": [
+   "trick-cost",
+   "benefits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q21",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A server performs 2000 context switches between different processes, each costing 10 µs. What is the total switching time in microseconds?",
+  "answer": 20000,
+  "solution": [
+   "Total = 2000 × 10 µs = 20000 µs = 20 ms."
+  ],
+  "concept": "Total cost = count × per-switch cost.",
+  "common_wrong": [
+   {
+    "answer": 2000,
+    "why": "That is the number of switches, not the total time."
+   },
+   {
+    "answer": 20,
+    "why": "20 is the total in milliseconds; the question asks for microseconds."
+   }
+  ],
+  "blocks": [
+   "trick-cost",
+   "thread-costs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q22",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A process has a 16 MB address space, 4 KB pages and 8-byte page-table entries. How many bytes of page table does each fork() copy?",
+  "answer": 32768,
+  "solution": [
+   "Entries = 16 MB / 4 KB = 4096; bytes = 4096 × 8 = 32768 B per fork.",
+   "A thread created in the same process copies 0 page-table bytes — it shares the table."
+  ],
+  "concept": "Page-table bytes = (address space / page size) × entry size.",
+  "common_wrong": [
+   {
+    "answer": 4096,
+    "why": "4096 is the entry count, not the byte count."
+   },
+   {
+    "answer": 16384,
+    "why": "That would be 4-byte entries; the question says 8-byte entries."
+   }
+  ],
+  "blocks": [
+   "ex-fork-memory",
+   "create-cost-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q23",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A server handles 10000 requests and creates one worker per request with fork(), each fork costing 1000 µs. What is the total creation time in milliseconds?",
+  "answer": 10000,
+  "solution": [
+   "Total = 10000 × 1000 µs = 10,000,000 µs = 10000 ms.",
+   "With pthread_create at 50 µs it would be 10000 × 50 µs = 500 ms — a 20× saving."
+  ],
+  "concept": "Total creation = count × per-create cost, converted to ms.",
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "500 ms is the THREAD total (10000 × 50 µs); the question asks about fork()."
+   },
+   {
+    "answer": 10,
+    "why": "That mixes up per-request cost with the total."
+   }
+  ],
+  "blocks": [
+   "ex-server-cost",
+   "benefits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q24",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Given a process context switch of 10 µs and a same-process thread switch of 2 µs, which statement is correct?",
+  "answer": "A",
+  "solution": [
+   "A same-process thread switch saves only CPU state (PC, SP, registers, flags).",
+   "The page-table base register and TLB stay valid, which is most of the saving."
+  ],
+  "concept": "Thread switch = process switch minus address-space state.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "The kernel blocks only that LWP. The user-space library re-maps its user threads onto the other LWPs, so ready threads continue.",
-      "This is the many-to-many advantage over many-to-one (where the single kernel thread's block stops everything)."
+    "why": "The process switch does strictly more work: it also switches the address space."
+   },
+   {
+    "answer": "C",
+    "why": "10 µs ≠ 2 µs — the costs are given and differ."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-cost"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The thread switch is cheaper because the address space does not change, so no TLB flush is needed"
+   },
+   {
+    "l": "B",
+    "t": "The process switch is cheaper because the kernel does less work"
+   },
+   {
+    "l": "C",
+    "t": "Both cost the same"
+   },
+   {
+    "l": "D",
+    "t": "It depends on the number of CPUs"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q25",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each fork() copies an 8192-byte page table. How many page-table bytes do 100 fork() calls copy in total?",
+  "answer": 819200,
+  "solution": [
+   "Total = 100 × 8192 B = 819200 B ≈ 0.8 MB.",
+   "100 threads in the same process would copy 0 B — they share the one page table."
+  ],
+  "concept": "fork duplicates the page table; threads share it.",
+  "common_wrong": [
+   {
+    "answer": 8192,
+    "why": "8192 B is the per-fork copy, not the total for 100 forks."
+   }
+  ],
+  "blocks": [
+   "ex-fork-memory",
+   "create-cost-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q26",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process runs 6 user-level threads in the many-to-one model on an 8-CPU machine. At most how many CPUs can this process use at the same instant?",
+  "answer": "A",
+  "solution": [
+   "Many-to-one maps all user threads onto ONE kernel thread, and one kernel thread runs on one CPU.",
+   "Parallelism = number of kernel-level entities = 1."
+  ],
+  "concept": "many-to-one parallelism is bounded by its single kernel thread.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "6 user threads still share one kernel thread — only 1 CPU."
+   },
+   {
+    "answer": "C",
+    "why": "8 CPUs exist but the process has only one kernel thread to place."
+   }
+  ],
+  "blocks": [
+   "many-to-one",
+   "models-table",
+   "trick-models"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "6"
+   },
+   {
+    "l": "C",
+    "t": "8"
+   },
+   {
+    "l": "D",
+    "t": "0"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q27",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the one-to-one model a process has 6 threads on a 4-CPU machine. At most how many CPUs can it use at the same instant?",
+  "answer": "B",
+  "solution": [
+   "Each thread has its own kernel thread; the 6 kernel threads are placed on the 4 CPUs, at most 4 at a time.",
+   "Usable CPUs = min(kernel threads, CPUs) = min(6, 4) = 4."
+  ],
+  "concept": "one-to-one parallelism = min(#threads, #CPUs).",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only 4 CPUs exist; 6 threads cannot exceed the hardware."
+   },
+   {
+    "answer": "C",
+    "why": "That would be the many-to-one answer."
+   }
+  ],
+  "blocks": [
+   "one-to-one",
+   "models-table",
+   "trick-models"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "6"
+   },
+   {
+    "l": "B",
+    "t": "4"
+   },
+   {
+    "l": "C",
+    "t": "1"
+   },
+   {
+    "l": "D",
+    "t": "0"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q28",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the many-to-many model, 10 user threads are multiplexed onto 3 LWPs on an 8-CPU machine. At most how many CPUs can the process use at once?",
+  "answer": 3,
+  "solution": [
+   "Usable CPUs = min(LWPs, CPUs) = min(3, 8) = 3.",
+   "Parallelism in many-to-many is bounded by the number of kernel threads."
+  ],
+  "concept": "many-to-many parallelism = min(#LWPs, #CPUs).",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "8 CPUs exist but only 3 LWPs can be placed on them."
+   },
+   {
+    "answer": 10,
+    "why": "10 user threads are multiplexed; only 3 kernel threads exist."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "trick-models"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q29",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the many-to-one model, one user thread invokes a blocking read() on a socket. What happens?",
+  "answer": "B",
+  "solution": [
+   "All user threads ride on the single kernel thread; the kernel blocks that one entity.",
+   "With it blocked, no user thread of the process can run — GATE 2004 statement 2."
+  ],
+  "concept": "ULT blocking system call blocks the entire process.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the one-to-one (kernel-level) behaviour."
+   },
+   {
+    "answer": "D",
+    "why": "No user-space library can make a blocking kernel call non-blocking."
+   }
+  ],
+  "blocks": [
+   "ult-def",
+   "ult-klt-table",
+   "ult-block-viz"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only that user thread blocks; the others continue"
+   },
+   {
+    "l": "B",
+    "t": "The whole process blocks until the read completes"
+   },
+   {
+    "l": "C",
+    "t": "The kernel terminates the blocked thread"
+   },
+   {
+    "l": "D",
+    "t": "The library turns the call into a non-blocking poll"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q30",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the one-to-one model, thread K2 of a 3-thread process blocks on read(). Which threads can still run?",
+  "answer": "C",
+  "solution": [
+   "The kernel manages each thread individually and blocks only K2.",
+   "K1 and K3 stay ready and keep the CPU busy — GATE 2007 statement D is FALSE for this reason."
+  ],
+  "concept": "KLT blocking is per-thread.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the many-to-one behaviour."
+   },
+   {
+    "answer": "B",
+    "why": "K2 is the blocked one; the question asks who can still run."
+   }
+  ],
+  "blocks": [
+   "klt-def",
+   "klt-block-viz",
+   "trick-ult-klt"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "None — the process is blocked"
+   },
+   {
+    "l": "B",
+    "t": "Only K2"
+   },
+   {
+    "l": "C",
+    "t": "K1 and K3"
+   },
+   {
+    "l": "D",
+    "t": "The whole process, including K2"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q31",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about the many-to-many model are TRUE? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The library re-maps the other user threads of the blocked LWP onto free LWPs.",
+   "The kernel sees only the LWPs, so parallelism is at most #LWPs; the mapping adds complexity."
+  ],
+  "concept": "many-to-many: local blocking, parallelism ≤ #LWPs, more complex.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C",
+     "D"
     ],
-    "concept": "Many-to-many: a blocking call blocks one LWP; the library reschedules onto the remaining LWPs.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "That is the many-to-one behaviour (one kernel thread → whole process blocks)."
-      },
-      {
-        "answer": "D",
-        "why": "LWPs are kernel threads and block exactly like any kernel thread."
-      }
+    "why": "The kernel schedules LWPs, not user threads; the library-kernel coordination makes it more complex, not less."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
     ],
-    "blocks": [
-      "many-to-many",
-      "models-table"
+    "why": "C is false — user threads are invisible to the kernel in this model too."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "models-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "A blocking system call blocks only the LWP the calling thread was running on"
+   },
+   {
+    "l": "B",
+    "t": "True parallelism is bounded by the number of kernel threads (LWPs)"
+   },
+   {
+    "l": "C",
+    "t": "The kernel schedules each user thread individually"
+   },
+   {
+    "l": "D",
+    "t": "It is simpler to implement than the one-to-one model"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q32",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two-level model: a process has 6 user threads; 2 are bound permanently to their own LWPs and the remaining 4 are multiplexed onto 2 more LWPs. How many kernel threads (LWPs) does the process have in total?",
+  "answer": "B",
+  "solution": [
+   "2 bound threads → 2 dedicated LWPs; the 4 multiplexed threads share 2 more LWPs.",
+   "Total kernel threads = 2 + 2 = 4."
+  ],
+  "concept": "two-level = some 1-1 bindings plus a many-to-many pool.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "6 counts the user threads, not the kernel threads."
+   },
+   {
+    "answer": "A",
+    "why": "2 counts only the bound threads' LWPs; the multiplexed pool adds 2 more."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "models-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "2"
+   },
+   {
+    "l": "B",
+    "t": "4"
+   },
+   {
+    "l": "C",
+    "t": "6"
+   },
+   {
+    "l": "D",
+    "t": "8"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q33",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Linux pthreads implement which multithreading model?",
+  "answer": "B",
+  "solution": [
+   "Linux maps each pthread to a kernel task — the one-to-one model (like Windows and macOS)."
+  ],
+  "concept": "Linux/Windows/macOS = one-to-one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Many-to-one is the pure user-space library model (green threads)."
+   }
+  ],
+  "blocks": [
+   "one-to-one",
+   "klt-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Many-to-one"
+   },
+   {
+    "l": "B",
+    "t": "One-to-one"
+   },
+   {
+    "l": "C",
+    "t": "Many-to-many"
+   },
+   {
+    "l": "D",
+    "t": "Two-level only"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q34",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Green threads and GNU Pth are examples of which model?",
+  "answer": "A",
+  "solution": [
+   "They are user-space libraries multiplexing many user threads onto one kernel thread."
+  ],
+  "concept": "green threads = many-to-one (ULT).",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Many-to-many uses a pool of LWPs provided by the kernel."
+   }
+  ],
+  "blocks": [
+   "many-to-one",
+   "ult-klt-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Many-to-one"
+   },
+   {
+    "l": "B",
+    "t": "One-to-one"
+   },
+   {
+    "l": "C",
+    "t": "Many-to-many"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q35",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the many-to-many model with 7 user threads and 3 LWPs, how many kernel-level entities serve the process?",
+  "answer": 3,
+  "solution": [
+   "The library multiplexes min(7, 3) = 3 LWPs.",
+   "model_map('many-to-many', 7, 3) = 3."
+  ],
+  "concept": "many-to-many kernel entities = min(user threads, LWPs).",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "7 is the user-thread count; the kernel only provides 3 LWPs."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "trick-models",
+   "models-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q36",
+  "type": "NAT",
+  "marks": 2,
+  "text": "shared = 0. Two threads each perform one increment (load/add/store). The interleaving is: T2 load, T1 load, T1 add, T1 store, T2 add, T2 store. What is the final value of shared?",
+  "answer": 1,
+  "solution": [
+   "T2 loads 0, T1 loads 0; T1 computes 1 and stores → shared = 1.",
+   "T2 computes 0 + 1 = 1 from its stale load and stores → shared = 1 again. One update is lost."
+  ],
+  "concept": "Any interleaving where both loads happen before both stores loses one update.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "2 would require each store to see the other's update — the loads were both stale."
+   },
+   {
+    "answer": 0,
+    "why": "Both threads did store, so the value cannot stay 0."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "race-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q37",
+  "type": "NAT",
+  "marks": 2,
+  "text": "shared = 0. Two threads each perform one increment (load/add/store), but each thread finishes its load/add/store completely before the other starts. What is the final value of shared?",
+  "answer": 2,
+  "solution": [
+   "T1 runs load→add→store: shared = 1. Then T2 runs load→add→store: shared = 2.",
+   "No interleaving, no lost update — counter_run on the good schedule gives (2, 0)."
+  ],
+  "concept": "Serialized increments never lose an update.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the racy schedule's result, not the serialized one."
+   }
+  ],
+  "blocks": [
+   "race-viz",
+   "trap-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q38",
+  "type": "NAT",
+  "marks": 2,
+  "text": "shared = 0. Three threads T1, T2, T3 each perform one increment (load/add/store). The interleaving is: T1 load, T2 load, T3 load, T3 add, T3 store, T2 add, T2 store, T1 add, T1 store. What is the final value of shared?",
+  "answer": 1,
+  "solution": [
+   "All three load 0 before any store; each computes 1 and stores — the last store wins.",
+   "Three increments happened but shared = 1: two updates lost (counter_run gives (1, 2))."
+  ],
+  "concept": "All-loads-first loses n−1 updates for n threads.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "3 would need each store to observe the previous one — all loads were stale."
+   },
+   {
+    "answer": 2,
+    "why": "Only the last of the three stores survives; the value is 1, not 2."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "race-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q39",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "main() joins both worker threads. Which statement is TRUE?",
+  "answer": "B",
+  "solution": [
+   "Joining waits for termination; it does not synchronize access to shared data.",
+   "Only a mutex/semaphore makes shared access safe (next chapter)."
+  ],
+  "concept": "A join is not a lock.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The lesson's lost-update example loses an update even with joins if the threads overlap."
+   },
+   {
+    "answer": "C",
+    "why": "join() has no effect on memory protection or locking."
+   }
+  ],
+  "blocks": [
+   "trap-race",
+   "trick-join-order"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The join guarantees that no update can be lost"
+   },
+   {
+    "l": "B",
+    "t": "The join only makes the print order deterministic; if the threads ran concurrently, a race could still occur"
+   },
+   {
+    "l": "C",
+    "t": "join() locks the shared variable"
+   },
+   {
+    "l": "D",
+    "t": "join() flushes the TLB"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q40",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Are the threads of one process protected from each other the way separate processes are?",
+  "answer": "B",
+  "solution": [
+   "Memory protection between processes comes from separate address spaces; threads share one, so there is nothing to protect them with (GATE 2024 statement D)."
+  ],
+  "concept": "No protection between threads by default.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "GATE 2024's correct statement is exactly that there is NO protection by default."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "shared-private-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Yes, always"
+   },
+   {
+    "l": "B",
+    "t": "No — they share one address space, so any thread can overwrite another's data"
+   },
+   {
+    "l": "C",
+    "t": "Only the stack is unprotected"
+   },
+   {
+    "l": "D",
+    "t": "Only the heap is unprotected"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q41",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The CPU switches from thread T1 to thread T2 of the SAME process. Which of the following are saved? (One or more options may be correct.)",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "CPU state is per thread: PC, stack pointer, general registers and flags are saved.",
+   "The page-table base register belongs to the shared address space, and the kernel stack to the kernel's per-task bookkeeping of a process switch — neither is part of a same-process thread switch."
+  ],
+  "concept": "Thread switch saves CPU state (PC, SP, GPRs, flags), not address-space state.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
     ],
-    "source": "nexora",
-    "options": [
-      {
-        "l": "A",
-        "t": "The whole process blocks"
-      },
-      {
-        "l": "B",
-        "t": "The thread library can map the affected user threads onto the remaining LWPs, so the ready threads keep running"
-      },
-      {
-        "l": "C",
-        "t": "The kernel kills the blocked LWP"
-      },
-      {
-        "l": "D",
-        "t": "Nothing changes, because LWPs never block"
-      }
-    ]
-  }
+    "why": "The page-table base register describes the address space, which T1 and T2 share — nothing to save."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "The kernel stack is switched on process switches, not same-process thread switches."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-switch",
+   "pyq-2023-viz"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Page-table base register"
+   },
+   {
+    "l": "B",
+    "t": "Condition flags"
+   },
+   {
+    "l": "C",
+    "t": "Kernel stack"
+   },
+   {
+    "l": "D",
+    "t": "Stack pointer"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q42",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is NOT saved on a same-process thread switch, but IS saved on a switch between processes?",
+  "answer": "C",
+  "solution": [
+   "PC, SP and GPRs are per-thread CPU state — saved on any switch.",
+   "The page-table base register is per-process address-space state: identical for T1 and T2, saved only when the process changes (GATE 2023)."
+  ],
+  "concept": "Thread switch = process switch minus the address-space state.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The program counter is the most basic thing a switch must save."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-switch"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Program counter"
+   },
+   {
+    "l": "B",
+    "t": "Stack pointer"
+   },
+   {
+    "l": "C",
+    "t": "Page-table base register"
+   },
+   {
+    "l": "D",
+    "t": "General-purpose registers"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q43",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A process context switch costs 10 µs, of which 6 µs is TLB refill after the address space changes. A same-process thread switch costs 2 µs. How many microseconds are saved per switch by switching threads instead of processes?",
+  "answer": 8,
+  "solution": [
+   "Saving = 10 µs − 2 µs = 8 µs per switch.",
+   "Most of the process-switch cost is the address-space change the thread switch avoids."
+  ],
+  "concept": "Savings = process-switch cost − thread-switch cost.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "6 µs is only the TLB refill part; the whole process switch costs 10."
+   },
+   {
+    "answer": 2,
+    "why": "2 µs is the thread-switch cost, not the saving."
+   }
+  ],
+  "blocks": [
+   "ctx-switch-def",
+   "trick-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q44",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "main() creates 3 threads, and each of those 3 threads creates 2 more threads (no joins anywhere). What is the peak number of threads, including main?",
+  "answer": "C",
+  "solution": [
+   "1 (main) + 3 (first level) + 3×2 (second level) = 10."
+  ],
+  "concept": "Each created thread can itself create threads.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "9 forgets to count main itself."
+   },
+   {
+    "answer": "A",
+    "why": "6 counts only the second-level threads."
+   }
+  ],
+  "blocks": [
+   "pthreads-def",
+   "trick-join-order"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "6"
+   },
+   {
+    "l": "B",
+    "t": "9"
+   },
+   {
+    "l": "C",
+    "t": "10"
+   },
+   {
+    "l": "D",
+    "t": "12"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q45",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the pthread program of this lesson (main joins T1 before creating T2, then joins T2), which line is printed LAST?",
+  "answer": "C",
+  "solution": [
+   "join(t1) forces T1's line first; join(t2) forces T2's second; main's printf runs after both joins.",
+   "The exact output is 100, 200, 200 — asserted by compiling and running the program in the check script."
+  ],
+  "concept": "Joins make the printed order deterministic.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "With a join before each create, the order is fixed."
+   }
+  ],
+  "blocks": [
+   "pthreads-def",
+   "trick-join-order",
+   "pthread-viz"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "thread 1: shared = 100"
+   },
+   {
+    "l": "B",
+    "t": "thread 2: shared = 200"
+   },
+   {
+    "l": "C",
+    "t": "main: shared = 200"
+   },
+   {
+    "l": "D",
+    "t": "The order is random"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q46",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "How is pthread_create's fourth argument (void *arg) passed to the new thread's start routine?",
+  "answer": "B",
+  "solution": [
+   "The start routine receives one generic void*; to pass an int you pass &x and cast back — the lesson's worker does *(int *)arg.",
+   "The pointed-to data must outlive the thread's read of it."
+  ],
+  "concept": "The argument is a pointer and must outlive the thread.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Copies would be useless for sharing; the API passes the pointer itself."
+   }
+  ],
+  "blocks": [
+   "pthreads-def",
+   "trap-arg-life"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "As a copy of the value"
+   },
+   {
+    "l": "B",
+    "t": "As a void* pointer to it"
+   },
+   {
+    "l": "C",
+    "t": "As an int"
+   },
+   {
+    "l": "D",
+    "t": "As a pthread_t handle"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q47",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "main() creates a thread that prints one line, then main immediately returns without joining. Which statement is TRUE?",
+  "answer": "B",
+  "solution": [
+   "When main returns, exit() runs and kills all threads — a missing join can truncate output.",
+   "Joining before main returns is what makes the output deterministic."
+  ],
+  "concept": "main returning kills all threads; join first.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The print races with process exit — it is not guaranteed."
+   },
+   {
+    "answer": "C",
+    "why": "The process ends when main returns; the thread does not keep it alive."
+   }
+  ],
+  "blocks": [
+   "pthreads-def",
+   "trick-join-order",
+   "trap-arg-life"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "The line is always printed"
+   },
+   {
+    "l": "B",
+    "t": "The output may be lost, because main returning terminates the whole process"
+   },
+   {
+    "l": "C",
+    "t": "The thread keeps the process alive forever"
+   },
+   {
+    "l": "D",
+    "t": "join() is required for the thread to start"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q48",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A worker thread ends with return (void *)(long)42; main calls pthread_join(t, &ret) and prints the collected value. What number is printed?",
+  "answer": 42,
+  "solution": [
+   "pthread_join optionally collects the return value through its second argument.",
+   "Returning from the start routine is equivalent to pthread_exit(ret)."
+  ],
+  "concept": "join collects the thread's return value.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "0 is what pthread_create returns on success — a different call."
+   }
+  ],
+  "blocks": [
+   "pthreads-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q49",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following end only the CALLING thread, leaving the process alive? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Return from the start routine and pthread_exit both terminate just the calling thread.",
+   "exit() terminates the whole process; pthread_join waits for another thread, it does not end the caller."
+  ],
+  "concept": "Thread termination: return or pthread_exit; exit() kills the process.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C",
+     "D"
+    ],
+    "why": "exit() kills the entire process; pthread_join blocks, it does not end the caller."
+   }
+  ],
+  "blocks": [
+   "pthreads-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Returning from its start routine"
+   },
+   {
+    "l": "B",
+    "t": "pthread_exit()"
+   },
+   {
+    "l": "C",
+    "t": "pthread_join() called by that thread on itself"
+   },
+   {
+    "l": "D",
+    "t": "exit()"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q50",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two threads each print one distinct line, and main does not join between the creates. How many distinct output orderings are possible?",
+  "answer": "B",
+  "solution": [
+   "Without a join, either thread may print first: T1-then-T2 or T2-then-T1 — 2 orderings."
+  ],
+  "concept": "No join → both orders are possible.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would require a join or a lock fixing the order."
+   }
+  ],
+  "blocks": [
+   "trick-join-order",
+   "pthreads-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "2"
+   },
+   {
+    "l": "C",
+    "t": "3"
+   },
+   {
+    "l": "D",
+    "t": "4"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q51",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following statements are TRUE? (One or more options may be correct.)",
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A is false: one kernel thread → one CPU. C is false: the PTBR belongs to the shared address space (GATE 2023).",
+   "B is true: all threads share the code segment. D is true: the library re-maps the other threads of that LWP."
+  ],
+  "concept": "Mixed model/shared/switch facts.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "why": "A is false (many-to-one has one kernel thread) and C is false (PTBR is not saved on a thread switch)."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "C is false — exactly what GATE 2023 tests."
+   }
+  ],
+  "blocks": [
+   "many-to-one",
+   "shared-private-def",
+   "ctx-switch-def",
+   "many-to-many"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "User-level threads in the many-to-one model can run in parallel on different CPUs"
+   },
+   {
+    "l": "B",
+    "t": "Kernel threads of one process share its code segment"
+   },
+   {
+    "l": "C",
+    "t": "A same-process thread switch saves the page-table base register"
+   },
+   {
+    "l": "D",
+    "t": "In the many-to-many model a blocking call affects only the LWP the calling thread was on"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q52",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which statement about context-switch speed is TRUE?",
+  "answer": "B",
+  "solution": [
+   "A user-thread switch is pure library code in user mode; a kernel-thread switch pays a mode change (GATE 2004 statement 1 is false for this reason)."
+  ],
+  "concept": "ULT switch faster; KLT switch costs a trap.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The kernel switch costs a mode change, so it is slower — GATE 2004 statement 1."
+   }
+  ],
+  "blocks": [
+   "ult-klt-table",
+   "ult-def",
+   "klt-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Kernel-thread switches are faster than user-thread switches"
+   },
+   {
+    "l": "B",
+    "t": "User-thread switches are faster because they need no entry into the kernel"
+   },
+   {
+    "l": "C",
+    "t": "Both cost exactly the same"
+   },
+   {
+    "l": "D",
+    "t": "Thread switches are free"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q53",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A compute job takes 40 s on one CPU and is split into 4 equal independent parts. Run as 4 threads of one process (one-to-one model) on a 4-CPU machine, the makespan is 10 s. What is the speedup?",
+  "answer": 4,
+  "solution": [
+   "Speedup = 40 / 10 = 4 — ideal linear speedup, possible only because the threads share one address space and run on 4 CPUs."
+  ],
+  "concept": "Speedup = old time / new time; 4 threads on 4 CPUs → 40/4 = 10 s.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "10 s is the new makespan, not the speedup."
+   },
+   {
+    "answer": 2.5,
+    "why": "That would be 40/16 — dividing twice."
+   }
+  ],
+  "blocks": [
+   "benefits",
+   "one-to-one",
+   "ex-scalability"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q54",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which of the following statements is FALSE?",
+  "answer": "C",
+  "solution": [
+   "A, B and D are true: code and fd table are shared; the stack is private.",
+   "C is FALSE — kernel threads of a process DO share the code segment (GATE 2014-1 Q20 asks exactly this)."
+  ],
+  "concept": "All threads share code; only CPU state and stack are private.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Each thread gets its own stack at creation — B is true."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "ult-klt-table",
+   "shared-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Threads of one process share the code segment"
+   },
+   {
+    "l": "B",
+    "t": "Each thread has its own stack"
+   },
+   {
+    "l": "C",
+    "t": "Kernel threads of one process cannot share the code segment"
+   },
+   {
+    "l": "D",
+    "t": "The file-descriptor table is shared by the threads"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q55",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following does the operating system keep PER THREAD rather than per process? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Per thread: thread id, register set (incl. PC/SP) and stack (GATE 2011).",
+   "Virtual-memory state belongs to the process — all its threads share the one page table."
+  ],
+  "concept": "Per-thread OS state excludes virtual-memory state.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "D is per-process: the page table is shared by all threads of the process."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "The page table is exactly the part that is NOT per-thread."
+   }
+  ],
+  "blocks": [
+   "thread-def",
+   "shared-private-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Thread id"
+   },
+   {
+    "l": "B",
+    "t": "CPU register state"
+   },
+   {
+    "l": "C",
+    "t": "Stack"
+   },
+   {
+    "l": "D",
+    "t": "Virtual-memory (page-table) state"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q56",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Many-to-many: 4 user threads U1–U4 run on 2 LWPs (U1, U2 on LWP1; U3, U4 on LWP2). U1 makes a blocking call. How many user threads can still run while it is blocked?",
+  "answer": 3,
+  "solution": [
+   "LWP1 blocks; the library re-maps U2 onto LWP2, so U2, U3 and U4 keep running.",
+   "Only the blocked LWP's group stops — 4 − 1 = 3 threads still run."
+  ],
+  "concept": "many-to-many blocking is local to one LWP's group; the library re-maps the rest.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "U1 is blocked, so it cannot run; the other three can."
+   },
+   {
+    "answer": 2,
+    "why": "That counts only U3 and U4; U2 is re-mapped onto the free LWP2 and runs too."
+   }
+  ],
+  "blocks": [
+   "many-to-many",
+   "models-table",
+   "ex-m2m-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q57",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two threads of one process both call malloc(). The pointers they get refer to:",
+  "answer": "B",
+  "solution": [
+   "There is one heap in the process's address space and one allocator; all threads allocate from it.",
+   "The blocks are distinct (the allocator hands out different regions) but the heap itself is shared."
+  ],
+  "concept": "Heap is shared; allocations from it are distinct.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "malloc never returns the same block to two live allocations."
+   },
+   {
+    "answer": "C",
+    "why": "Threads of one process share one address space — no separate heaps."
+   }
+  ],
+  "blocks": [
+   "shared-private-def",
+   "shared-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "the same memory block"
+   },
+   {
+    "l": "B",
+    "t": "different blocks in the SAME shared heap"
+   },
+   {
+    "l": "C",
+    "t": "different address spaces"
+   },
+   {
+    "l": "D",
+    "t": "locations on their own stacks"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q58",
+  "type": "NAT",
+  "marks": 1,
+  "text": "pthread_create costs 50 µs per thread. Creating 250 worker threads costs how many microseconds in total?",
+  "answer": 12500,
+  "solution": [
+   "Total = 250 × 50 µs = 12500 µs = 12.5 ms.",
+   "The same 250 workers as processes would cost 250 × 1000 µs = 250000 µs — 20× more."
+  ],
+  "concept": "Total thread-creation cost = count × per-create cost.",
+  "common_wrong": [
+   {
+    "answer": 250,
+    "why": "250 is the thread count, not the total cost."
+   },
+   {
+    "answer": 50,
+    "why": "50 µs is the per-thread cost."
+   }
+  ],
+  "blocks": [
+   "trick-cost",
+   "ex-server-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-06-q59",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are benefits of multithreading? (One or more options may be correct.)",
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "These are exactly the four textbook benefits; all four hold (scalability needs kernel threads)."
+  ],
+  "concept": "The four benefits: responsiveness, resource sharing, economy, scalability.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "D also holds — with kernel-level threads, threads run in parallel on different CPUs."
+   }
+  ],
+  "blocks": [
+   "benefits",
+   "ult-klt-table"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Responsiveness — the program keeps running while part of it is blocked"
+   },
+   {
+    "l": "B",
+    "t": "Resource sharing — memory and files are shared automatically"
+   },
+   {
+    "l": "C",
+    "t": "Economy — creating and switching threads is cheaper than processes"
+   },
+   {
+    "l": "D",
+    "t": "Scalability — true parallelism on multiprocessors"
+   }
+  ]
+ },
+ {
+  "id": "nx-os-01-06-q60",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which of the following statements about threads is FALSE?",
+  "answer": "C",
+  "solution": [
+   "A, B and D are true. C is FALSE: in the many-to-one model a blocking system call blocks the single kernel thread, hence the whole process (GATE 2004 statement 2)."
+  ],
+  "concept": "The FALSE statement is the ULT blocking one.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "D is true — exactly GATE 2023's point: the PTBR is not saved on a thread switch."
+   },
+   {
+    "answer": "B",
+    "why": "B is true — every thread gets its own stack."
+   }
+  ],
+  "blocks": [
+   "thread-costs",
+   "ult-def",
+   "shared-private-def",
+   "ctx-switch-def"
+  ],
+  "source": "nexora",
+  "options": [
+   {
+    "l": "A",
+    "t": "Threads of a process share the heap"
+   },
+   {
+    "l": "B",
+    "t": "Each thread has its own stack"
+   },
+   {
+    "l": "C",
+    "t": "A blocking system call made by a user-level thread blocks only that thread"
+   },
+   {
+    "l": "D",
+    "t": "A same-process thread switch does not save the page-table base register"
+   }
+  ]
+ }
 ]
