@@ -1,0 +1,15 @@
+{
+  "title": "Do processes ek hi instant queue par pahunchte hain",
+  "intro": "Wahi jobs, q = 2. t = 2 par P1 ka quantum expire hota hai bilkul usi instant jab P3 aata hai; t = 4 par P2 ka expire hota hai jab P4 aata hai. Upar: naya aadmi pehle judta hai. Neeche: preempted process pehle wapas jata hai.",
+  "captions": [
+    "t = 2 tak. Upar: 2 par P1 expire hota hai jab P3 aata hai: P3 P1 ke aage judta hai. Neeche: 2 par P1 expire hota hai jab P3 aata hai: P1 P3 ke aage wapas jata hai. Is instant dono events fire hote hain: diagram dikhata hai kaun pehle tail mein judta hai.",
+    "t = 4 tak. Upar: 4 par P2 expire hota hai jab P4 aata hai: P4 P2 ke aage judta hai. Neeche: 4 par P2 expire hota hai jab P4 aata hai: P2 P4 ke aage wapas jata hai.",
+    "t = 6 tak. Upar: P3 6 par expire hota hai. Neeche: P1 6 par expire hota hai.",
+    "t = 8 tak. Upar: P1 8 par expire hota hai. Neeche: P3 8 par expire hota hai.",
+    "t = 10 tak. Upar: P4 10 par khatam hota hai. Neeche: P2 9 par khatam hota hai.",
+    "t = 12 tak. Upar: P2 11 par khatam hota hai. Neeche: P4 11 par aur P1 12 par khatam hota hai.",
+    "t = 14 tak. Upar: P3 13 par expire hota hai; P1 14 par khatam hota hai. Neeche: P3 14 par expire hota hai.",
+    "t = 18 tak. Upar: P3 16 par expire hota hai; P3 18 par khatam hota hai. Neeche: P3 16 par expire hota hai; P3 18 par khatam hota hai.",
+    "Dono 18 par khatam hote hain, magar order alag hai. Average turnaround: upar 11.5, neeche 10.75; average waiting 7 vs 6.25. Convention jawab badal deta hai, isliye question padho: GATE aam taur par upar wala maanta hai."
+  ]
+}

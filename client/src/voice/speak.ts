@@ -168,8 +168,13 @@ interface Clip {
   stretch?: number
 }
 
-/** The student's speaking speed (Teacher studio): 1 = the voice's own pace. */
-const rate = () => getVoicePrefs().rate || 1
+/** The student's speaking speed (Teacher studio): 1 = the voice's own pace. A lecture may set its own. */
+let rateOverride: number | null = null
+const rate = () => rateOverride ?? (getVoicePrefs().rate || 1)
+/** A lecture's speed (0.5–2), or null to go back to the student's usual speed. */
+export function setSpeechRate(r: number | null) {
+  rateOverride = r === null ? null : Math.min(2, Math.max(0.5, r))
+}
 
 /** Word and mouth times of a clip played `k` times as fast. */
 function faster(t: VoiceTiming | null | undefined, k: number): VoiceTiming | null | undefined {
@@ -464,6 +469,51 @@ export function aboutToSpeak(): boolean {
   return waitingFor !== 0 && waitingFor === session && !state.on && Date.now() - waitingSince < 20_000
 }
 
+/*
+  Clips made ahead (a lecture asks for its next part while this one plays), so
+  the next voice starts at once instead of after a pause to fetch or make it.
+  Keyed by everything that changes the sound; a failed clip is forgotten.
+*/
+const ahead = new Map<string, Promise<Clip | null>>()
+function aheadClip(key: string, make: () => Promise<Clip | null>): Promise<Clip | null> {
+  const hit = ahead.get(key)
+  if (hit) {
+    ahead.delete(key)
+    return hit
+  }
+  return make()
+}
+function keep(key: string, p: Promise<Clip | null>) {
+  ahead.set(key, p)
+  void p.then((c) => !c && ahead.get(key) === p && ahead.delete(key))
+  while (ahead.size > 8) ahead.delete(ahead.keys().next().value as string)
+}
+
+/** The voice to use for `lang`: the student's choice if this engine has it, else the teacher's own. */
+function voiceFor(lang: string, status: NaturalStatus | null): string {
+  const picked = getVoicePrefs().voice
+  const known = status?.voices[lang]?.some((v) => v.id === picked)
+  return (known ? picked : '') || teacherVoice(lang, status?.engine ?? null)
+}
+const clipKey = (engine: Engine, voice: string, lang: string, s: string) => `${engine}|${voice}|${lang}|${rate()}|${s}`
+
+/**
+ * Get the first sentences of `text` ready in the voice that will say them,
+ * without saying anything (a lecture's next part). The device voice needs nothing.
+ */
+export async function prepareSpeech(text: string, lang: string): Promise<void> {
+  const { engine, status } = await which()
+  if (engine === 'device' || (getVoicePrefs().ownVoice && getClone().hasVoice)) return
+  const voice = voiceFor(lang, status)
+  const male = teacherById(getVoicePrefs().teacher)?.body === 'M'
+  for (const s of speechChunks(text).slice(0, 2)) {
+    const key = clipKey(engine, voice, lang, s)
+    if (ahead.has(key)) continue
+    const ctrl = new AbortController()
+    keep(key, inTime(engine === 'natural' ? naturalClip(s, lang, voice, ctrl.signal).then(withEnergy) : kokoroClip(s, pickVoice(getVoicePrefs().kokoroVoice, male, s)), 30_000))
+  }
+}
+
 export function speak(text: string, lang: string) {
   stopSpeaking()
   const my = ++session
@@ -478,12 +528,10 @@ export function speak(text: string, lang: string) {
     if (engine === 'device') return deviceSay(parts, lang, my)
     const ctrl = new AbortController()
     abort = ctrl
-    const picked = getVoicePrefs().voice
-    const known = status?.voices[lang]?.some((v) => v.id === picked)
-    const voice = (known ? picked : '') || teacherVoice(lang, status?.engine ?? null)
+    const voice = voiceFor(lang, status)
     // On the device: the voice the student chose (voices.ts), else the clearest one for the teacher; Hindi in a Hindi voice.
     const male = teacherById(getVoicePrefs().teacher)?.body === 'M'
-    const usual = (s: string) => inTime(engine === 'natural' ? naturalClip(s, lang, voice, ctrl.signal).then(withEnergy) : kokoroClip(s, pickVoice(getVoicePrefs().kokoroVoice, male, s)))
+    const usual = (s: string) => aheadClip(clipKey(engine, voice, lang, s), () => inTime(engine === 'natural' ? naturalClip(s, lang, voice, ctrl.signal).then(withEnergy) : kokoroClip(s, pickVoice(getVoicePrefs().kokoroVoice, male, s))))
     // The voice the student gave (clone/clone.ts), when it is on and ready; Hindi and anything it can't say use the usual voice.
     // The saved voice is looked up once per page (it lives in this browser), not only when Settings is opened.
     if (getVoicePrefs().ownVoice) await checkSavedOnce()

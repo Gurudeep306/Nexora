@@ -56,6 +56,7 @@ function build() {
   const subjects = new Map();
   let search = [];
   let coverage = {};
+  const i18n = new Map();
   let files = [];
   try {
     files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
@@ -69,6 +70,10 @@ function build() {
         coverage = doc.subjects || {};
       } else if (f === "_search.json") {
         search = (doc.entries || []).map((e) => ({ ...e, _hay: [e.title, e.chapter, ...(e.headings || []), e.text].join(" \u0000 ").toLowerCase() }));
+      } else if (f.startsWith("_i18n.") && doc.version === 1 && doc.subject && doc.lang) {
+        // Other languages and lecture scripts (docs/lecture/DESIGN.md): subject → lang → document.
+        if (!i18n.has(doc.subject)) i18n.set(doc.subject, new Map());
+        i18n.get(doc.subject).set(doc.lang, doc);
       } else if (!f.startsWith("_") && doc.version === 1 && doc.subject?.id) {
         subjects.set(doc.subject.id, view(doc));
       }
@@ -76,7 +81,42 @@ function build() {
       console.error(`[gate-notes] cannot read ${f}: ${err.message}`);
     }
   }
-  return { subjects, search, coverage };
+  return { subjects, search, coverage, i18n };
+}
+
+/* ── Languages ─────────────────────────────────────────────────────────── */
+
+const LANG_IDS = ["en", "hinglish", "hi"];
+const pickLang = (q) => (LANG_IDS.includes(String(q || "")) ? String(q) : "en");
+
+/** The languages a lesson can be read in, and those with a lecture. */
+function languagesOf(i18n, subject, lesson) {
+  const docs = i18n.get(subject);
+  const languages = ["en"];
+  const lectures = [];
+  for (const lang of LANG_IDS) {
+    const d = docs?.get(lang);
+    if (d?.lessons?.[lesson]) languages.push(lang);
+    if (d?.lectures?.[lesson]) lectures.push(lang);
+  }
+  return { languages, lectures };
+}
+
+/** The lesson payload in `lang`: translated text and scene captions merged over the English. */
+function inLanguage(entry, i18n, subject, lessonId, lang) {
+  const d = lang === "en" ? null : i18n.get(subject)?.get(lang);
+  const t = d?.lessons?.[lessonId];
+  const extra = { lang: t ? lang : "en", ...languagesOf(i18n, subject, lessonId) };
+  if (!t) return { ...entry, ...extra };
+  const viz = {};
+  for (const [name, spec] of Object.entries(entry.viz)) {
+    const v = d.viz?.[name];
+    viz[name] = v
+      ? { ...spec, title: v.title, ...(v.intro ? { intro: v.intro } : {}), steps: (spec.steps || []).map((st, i) => ({ ...st, caption: v.captions[i] ?? st.caption })) }
+      : spec;
+  }
+  const lesson = { ...entry.lesson, title: t.title, outline: t.outline, blocks: t.blocks, body: t.body, ...(t.stale ? { stale: true } : {}) };
+  return { ...entry, lesson, viz, ...extra };
 }
 
 /** Derived, response-ready shapes for one compiled subject. */
@@ -306,7 +346,18 @@ function createGateNotesRouter() {
     if (!s) return fail(res, 404, "Unknown subject");
     const l = s.lessons.get(req.params.lesson);
     if (!l) return fail(res, 404, "Unknown lesson");
-    res.json({ ok: true, subject: s.card, ...l });
+    res.json({ ok: true, subject: s.card, ...inLanguage(l, load().i18n, s.card.id, req.params.lesson, pickLang(req.query.lang)) });
+  });
+
+  /* The lesson's lecture script in a language (docs/lecture/DESIGN.md). */
+  router.get("/api/gate/notes/:subject/:lesson/lecture", cache, (req, res) => {
+    const s = subjectFor(req, req.params.subject);
+    if (!s) return fail(res, 404, "Unknown subject");
+    if (!s.lessons.has(req.params.lesson)) return fail(res, 404, "Unknown lesson");
+    const lang = pickLang(req.query.lang);
+    const parts = load().i18n.get(s.card.id)?.get(lang)?.lectures?.[req.params.lesson];
+    if (!parts) return fail(res, 404, "No lecture in this language yet");
+    res.json({ ok: true, lesson: req.params.lesson, lang, parts, audio: null });
   });
 
   /* Which lesson blocks teach a PYQ (for "Concepts this tests" and mistake links). */

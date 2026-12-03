@@ -1,0 +1,24 @@
+{
+  "title": "Chhota quantum CPU ko switching par kharch karta hai",
+  "intro": "4 units ke teen jobs, sab 0 par ready. Har process ke beech har switch ka kharcha 1 unit hai (orange). Upar: q = 2. Neeche: q = 4.",
+  "captions": [
+    "q = 2: A 0–2 chalta hai. Har job ko do slices chahiye, isliye CPU aksar process badalta hai.",
+    "…aur ek context switch 2–3 ka kharcha 1 unit shudh overhead hai (orange).",
+    "q = 2: B 3–5 chalta hai.",
+    "…aur ek context switch 5–6 ka kharcha 1 unit shudh overhead hai (orange).",
+    "q = 2: C 6–8 chalta hai.",
+    "…aur ek context switch 8–9 ka kharcha 1 unit shudh overhead hai (orange).",
+    "q = 2: A 9–11 chalta hai.",
+    "…aur ek context switch 11–12 ka kharcha 1 unit shudh overhead hai (orange).",
+    "q = 2: B 12–14 chalta hai.",
+    "…aur ek context switch 14–15 ka kharcha 1 unit shudh overhead hai (orange).",
+    "q = 2: C 15–17 chalta hai.",
+    "q = 2 poora: kaam 12, switching 5, sab kuch 17 par khatam — useful utilisation sirf 70.6 %. Ab q = 4: har job ek slice mein khatam hota hai, sirf 2 switches, 14 par khatam, utilisation 85.7 %.",
+    "Long run mein, jab har quantum poora use hota hai, har q units kaam ke baad s = 1 ka ek switch aata hai: useful share q/(q + s) hai. q = 1 ke liye: 50 %.",
+    "Long run mein, jab har quantum poora use hota hai, har q units kaam ke baad s = 1 ka ek switch aata hai: useful share q/(q + s) hai. q = 2 ke liye: 66.7 %.",
+    "Long run mein, jab har quantum poora use hota hai, har q units kaam ke baad s = 1 ka ek switch aata hai: useful share q/(q + s) hai. q = 4 ke liye: 80 %.",
+    "Long run mein, jab har quantum poora use hota hai, har q units kaam ke baad s = 1 ka ek switch aata hai: useful share q/(q + s) hai. q = 8 ke liye: 88.9 %.",
+    "Long run mein, jab har quantum poora use hota hai, har q units kaam ke baad s = 1 ka ek switch aata hai: useful share q/(q + s) hai. q = 16 ke liye: 94.1 %.",
+    "q ko doaCT se badhane se waste lagbhag aadha ho jata hai (q = 1: 50 %, q = 16: 94.1 %), magar har extra unit q doosron ke agle turn ko (n − 1)q tak delay karta hai. Isliye quantum response target ke against choose kiya jata hai, jitna ho sake utna bada nahi."
+  ]
+}
