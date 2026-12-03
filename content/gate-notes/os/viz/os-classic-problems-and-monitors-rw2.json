@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Readers-writers, second solution (writer priority, no starvation)",
  "width": 640,
- "height": 446,
+ "height": 503,
  "narrow": {
   "width": 340,
   "height": 256,
@@ -109,7 +109,7 @@
    "x": 20.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(wtry)",
     "P(mutex)",
@@ -124,7 +124,7 @@
     "V(mutex)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
@@ -133,7 +133,7 @@
    "x": 324.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(wtry)",
     "wwait++",
@@ -144,14 +144,14 @@
     "V(wrt)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
    "id": "now",
    "type": "text",
    "x": 20,
-   "y": 346,
+   "y": 403,
    "text": "",
    "size": 12,
    "weight": "bold",
@@ -165,7 +165,7 @@
    "id": "out",
    "type": "text",
    "x": 20,
-   "y": 368,
+   "y": 425,
    "text": "",
    "size": 13,
    "mono": true,
@@ -179,7 +179,7 @@
    "id": "var0",
    "type": "box",
    "x": 20,
-   "y": 390,
+   "y": 447,
    "w": 112,
    "h": 32,
    "label": "rc = 0",
@@ -196,7 +196,7 @@
    "id": "var1",
    "type": "box",
    "x": 142,
-   "y": 390,
+   "y": 447,
    "w": 112,
    "h": 32,
    "label": "W = 0",
@@ -213,7 +213,7 @@
    "id": "var2",
    "type": "box",
    "x": 264,
-   "y": 390,
+   "y": 447,
    "w": 112,
    "h": 32,
    "label": "wwait = 0",

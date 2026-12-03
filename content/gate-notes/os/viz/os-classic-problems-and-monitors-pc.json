@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Bounded buffer: the correct producer-consumer run",
  "width": 640,
- "height": 504,
+ "height": 556,
  "narrow": {
   "width": 340,
   "height": 330,
@@ -109,7 +109,7 @@
    "x": 20.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(empty)",
     "P(mutex)",
@@ -123,7 +123,7 @@
     "V(full)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
@@ -132,7 +132,7 @@
    "x": 324.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(full)",
     "P(mutex)",
@@ -146,14 +146,14 @@
     "V(empty)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
    "id": "now",
    "type": "text",
    "x": 20,
-   "y": 330,
+   "y": 382,
    "text": "",
    "size": 12,
    "weight": "bold",
@@ -167,7 +167,7 @@
    "id": "out",
    "type": "text",
    "x": 20,
-   "y": 352,
+   "y": 404,
    "text": "",
    "size": 13,
    "mono": true,
@@ -181,7 +181,7 @@
    "id": "buf",
    "type": "queue",
    "x": 20,
-   "y": 374,
+   "y": 426,
    "cell": 46,
    "cap": 4,
    "items": [],
@@ -196,7 +196,7 @@
    "id": "var0",
    "type": "box",
    "x": 20,
-   "y": 448,
+   "y": 500,
    "w": 112,
    "h": 32,
    "label": "count = 0",
@@ -212,7 +212,7 @@
    "id": "var1",
    "type": "box",
    "x": 142,
-   "y": 448,
+   "y": 500,
    "w": 112,
    "h": 32,
    "label": "x = 0",

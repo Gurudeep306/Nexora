@@ -2,7 +2,7 @@
  "version": 1,
  "title": "GATE 1999: the lost wakeup — both processes asleep",
  "width": 640,
- "height": 472,
+ "height": 514,
  "narrow": {
   "width": 340,
   "height": 330,
@@ -16,7 +16,7 @@
    "x": 20.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "if count==1: sleep",
     "put item",
@@ -28,7 +28,7 @@
     "wakeup(consumer)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
@@ -37,7 +37,7 @@
    "x": 324.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "if count==0: sleep",
     "get item",
@@ -45,14 +45,14 @@
     "wakeup(producer)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
    "id": "now",
    "type": "text",
    "x": 20,
-   "y": 298,
+   "y": 340,
    "text": "",
    "size": 12,
    "weight": "bold",
@@ -66,7 +66,7 @@
    "id": "out",
    "type": "text",
    "x": 20,
-   "y": 320,
+   "y": 362,
    "text": "",
    "size": 13,
    "mono": true,
@@ -80,7 +80,7 @@
    "id": "buf",
    "type": "queue",
    "x": 20,
-   "y": 342,
+   "y": 384,
    "cell": 46,
    "cap": 1,
    "items": [],
@@ -95,7 +95,7 @@
    "id": "var0",
    "type": "box",
    "x": 20,
-   "y": 416,
+   "y": 458,
    "w": 112,
    "h": 32,
    "label": "count = 0",
@@ -112,7 +112,7 @@
    "id": "var1",
    "type": "box",
    "x": 142,
-   "y": 416,
+   "y": 458,
    "w": 112,
    "h": 32,
    "label": "x = 0",
@@ -129,7 +129,7 @@
    "id": "var2",
    "type": "box",
    "x": 264,
-   "y": 416,
+   "y": 458,
    "w": 112,
    "h": 32,
    "label": "eaten = 0",

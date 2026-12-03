@@ -2,7 +2,7 @@
  "version": 1,
  "title": "IT 2008: producer-consumer with two binary semaphores",
  "width": 640,
- "height": 462,
+ "height": 524,
  "narrow": {
   "width": 340,
   "height": 256,
@@ -74,7 +74,7 @@
    "x": 20.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(S)",
     "x = produce()",
@@ -90,7 +90,7 @@
     "V(Q)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
@@ -99,7 +99,7 @@
    "x": 324.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(Q)",
     "print C",
@@ -115,14 +115,14 @@
     "V(S)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
    "id": "now",
    "type": "text",
    "x": 20,
-   "y": 362,
+   "y": 424,
    "text": "",
    "size": 12,
    "weight": "bold",
@@ -136,7 +136,7 @@
    "id": "out",
    "type": "text",
    "x": 20,
-   "y": 384,
+   "y": 446,
    "text": "",
    "size": 13,
    "mono": true,
@@ -150,7 +150,7 @@
    "id": "var0",
    "type": "box",
    "x": 20,
-   "y": 406,
+   "y": 468,
    "w": 112,
    "h": 32,
    "label": "x = 0",
