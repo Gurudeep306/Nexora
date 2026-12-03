@@ -77,7 +77,7 @@ function SceneFrames({ scene }: { scene: string }) {
             <p className="font-mono text-xs">{name}</p>
             <div className="flex flex-wrap gap-3">
               {frames.map((f, k) => (
-                <div key={k} data-frame={k} style={{ width: 487 }}>
+                <div key={k} data-frame={k} style={{ width: 598 }}>
                   <VizScene spec={spec} layout="wide" frame={f} frames={frames} sketch={null} titleId={`${name}-${k}-t`} descId={`${name}-${k}-d`} />
                 </div>
               ))}

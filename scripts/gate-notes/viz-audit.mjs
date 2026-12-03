@@ -1,6 +1,7 @@
 /**
- * Checks how every notes animation looks, frame by frame, at the width a
- * lesson really gives it (docs/gate/notes-pipeline/animations.md, "Drawn to
+ * Checks how every notes animation looks, frame by frame, at the narrowest
+ * width a lesson gives it on a computer (598 px, at a 1280 px window; set in
+ * VizLab.tsx) (docs/gate/notes-pipeline/animations.md, "Drawn to
  * be read"). It starts the client's dev server, opens /viz-lab with every
  * frame of every scene, and measures the drawing in a real browser:
  *

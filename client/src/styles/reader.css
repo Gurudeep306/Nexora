@@ -1448,13 +1448,14 @@
 /* ═══ Animations beside their story (2026-12) ═══════════════════════════════
    When a figure is wide, the drawing takes the left and the step's caption
    and controls sit beside it, so a figure is about half as tall and its box
-   is filled with the lesson, not empty margin. Narrow figures keep the deck
-   under the drawing. */
+   is filled with the lesson, not empty margin. Only when the drawing itself
+   still gets about 680 px: below that the deck goes under it, so labels stay
+   at their drawn size (scripts/gate-notes/viz-audit.mjs checks 12 px). */
 .nr-main .nr-figure {
   container-type: inline-size;
   container-name: nr-fig;
 }
-@container nr-fig (min-width: 760px) {
+@container nr-fig (min-width: 1040px) {
   .nr-main .nr-figure .nxv.nxv:not(.nxv--static, .nxv--full) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(15rem, 34%, 21rem);
