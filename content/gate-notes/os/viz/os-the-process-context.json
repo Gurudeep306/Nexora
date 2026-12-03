@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "title": "A context switch: save A, load B",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "Switching from process A to B: the kernel saves A's execution state into A's PCB, flushes the TLB, then loads B's state from B's PCB.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "saved into the PCB",
+     "kept in"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 150
+   }
+  },
+  {
+   "id": "pcbA",
+   "type": "box",
+   "x": 440,
+   "y": 70,
+   "w": 180,
+   "h": 64,
+   "label": "PCB of A",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 20,
+    "y": 300
+   }
+  },
+  {
+   "id": "pcbB",
+   "type": "box",
+   "x": 440,
+   "y": 160,
+   "w": 180,
+   "h": 64,
+   "label": "PCB of B",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 20,
+    "y": 390
+   }
+  },
+  {
+   "id": "tlb",
+   "type": "box",
+   "x": 440,
+   "y": 250,
+   "w": 180,
+   "h": 56,
+   "label": "TLB",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 20,
+    "y": 480
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 330,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 560
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Process A is running on the CPU; the scheduler decides to run B instead. A context switch is about to happen.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "switch: A -> B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A's PC and registers live in the CPU right now. To switch away, the kernel first copies them into A's PCB — the save half of the context switch.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "saved into the PCB",
+        "kept in"
+       ],
+       [
+        "program counter",
+        "CPU"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "save PC + registers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "State, scheduling, memory, I/O and accounting fields are already in the PCB and are updated (state becomes ready, CPU time used grows).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "saved into the PCB",
+        "kept in"
+       ],
+       [
+        "program counter",
+        "CPU"
+       ],
+       [
+        "CPU registers",
+        "CPU"
+       ],
+       [
+        "process state",
+        "kernel"
+       ],
+       [
+        "scheduling info",
+        "kernel"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "update PCB fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Open files and accounting are part of the PCB too — they survive the switch untouched, which is why an open file stays open across a context switch.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "saved into the PCB",
+        "kept in"
+       ],
+       [
+        "program counter",
+        "CPU"
+       ],
+       [
+        "CPU registers",
+        "CPU"
+       ],
+       [
+        "process state",
+        "kernel"
+       ],
+       [
+        "scheduling info",
+        "kernel"
+       ],
+       [
+        "memory info",
+        "MMU/PCB"
+       ],
+       [
+        "open files",
+        "kernel"
+       ],
+       [
+        "accounting",
+        "kernel"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "files stay open"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TLB holds A's address translations. It is NOT saved into the PCB — it is flushed or tagged with B's address-space id, because A's translations are wrong for B.",
+   "patches": [
+    {
+     "id": "tlb",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "TLB flushed"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB: flushed, not saved"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The page-table base register is switched to B's address space: from this moment every address the CPU generates belongs to B.",
+   "patches": [
+    {
+     "id": "pcbB",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "pcbA",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "switch address space"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The dispatcher picks B from the ready queue; B's PCB becomes the current one.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Finally the kernel loads B's PC and registers from B's PCB — the load half — and B resumes exactly where it was stopped.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tlb",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "TLB"
+     }
+    },
+    {
+     "id": "pcbB",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B resumes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: everything the CPU was doing for A is in A's PCB; B's state is loaded; the TLB was flushed, not saved. The whole switch touches only the PCB and the page-table base — never the memory image itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "switch complete"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+{
+ "version": 1,
+ "title": "The process image in memory",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 640,
+  "below": 560
+ },
+ "intro": "One running program in one address space: text at the bottom (low addresses), then data, bss, the heap growing up, free space, and the stack at the top (high addresses) growing down. Every edge is labelled with its address.",
+ "elements": [
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     140,
+     50
+    ],
+    [
+     140,
+     422
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      96,
+      50
+     ],
+     [
+      96,
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-stack",
+   "type": "box",
+   "x": 150,
+   "y": 56,
+   "w": 210,
+   "h": 58,
+   "label": "stack (grows down)",
+   "size": 11,
+   "hidden": true,
+   "dashed": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "b-gap",
+   "type": "box",
+   "x": 150,
+   "y": 114,
+   "w": 210,
+   "h": 84,
+   "label": "free gap",
+   "size": 11,
+   "hidden": true,
+   "dashed": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "b-heap",
+   "type": "box",
+   "x": 150,
+   "y": 198,
+   "w": 210,
+   "h": 58,
+   "label": "heap (grows up)",
+   "size": 11,
+   "hidden": true,
+   "dashed": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "b-bss",
+   "type": "box",
+   "x": 150,
+   "y": 256,
+   "w": 210,
+   "h": 38,
+   "label": "bss (zeroed globals)",
+   "size": 11,
+   "hidden": true,
+   "dashed": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "b-data",
+   "type": "box",
+   "x": 150,
+   "y": 294,
+   "w": 210,
+   "h": 38,
+   "label": "data (initialised globals)",
+   "size": 11,
+   "hidden": true,
+   "dashed": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "b-text",
+   "type": "box",
+   "x": 150,
+   "y": 332,
+   "w": 210,
+   "h": 84,
+   "label": "text (machine code)",
+   "size": 11,
+   "hidden": true,
+   "dashed": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 106,
+    "w": 150
+   }
+  },
+  {
+   "id": "a-stacktop",
+   "type": "text",
+   "x": 134,
+   "y": 60,
+   "text": "0x80000000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-sp",
+   "type": "text",
+   "x": 134,
+   "y": 118,
+   "text": "0x7FFFF000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-heapend",
+   "type": "text",
+   "x": 134,
+   "y": 202,
+   "text": "0x00407000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-heapstart",
+   "type": "text",
+   "x": 134,
+   "y": 260,
+   "text": "0x00404000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-bssend",
+   "type": "text",
+   "x": 134,
+   "y": 298,
+   "text": "0x00403800",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-dataend",
+   "type": "text",
+   "x": 134,
+   "y": 336,
+   "text": "0x00403000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "a-textbase",
+   "type": "text",
+   "x": 134,
+   "y": 420,
+   "text": "0x00400000",
+   "anchor": "end",
+   "mono": true,
+   "size": 11,
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 90
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 390,
+   "y": 64,
+   "cellW": 105,
+   "cellH": 24,
+   "rows": [
+    [
+     "segment",
+     "size"
+    ],
+    [
+     "text",
+     "8 KB"
+    ],
+    [
+     "data",
+     "4 KB"
+    ],
+    [
+     "bss",
+     "2 KB"
+    ],
+    [
+     "heap",
+     "12 KB"
+    ],
+    [
+     "stack",
+     "4 KB"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 480,
+    "cellW": 90
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 390,
+   "y": 254,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 452
+   }
+  },
+  {
+   "id": "scale",
+   "type": "text",
+   "x": 150,
+   "y": 436,
+   "text": "not to scale",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 106
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The text segment holds the program's machine code, fixed after loading (often shared read-only between processes running the same program). Here 8 KB, starting at 0x00400000.",
+   "patches": [
+    {
+     "id": "b-text",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-textbase",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "text: 8 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The data segment holds initialised global and static variables — the values written in the source. Fixed size: 4 KB, right after the text.",
+   "patches": [
+    {
+     "id": "b-data",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-dataend",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data: 4 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The bss segment holds uninitialised globals and statics. The loader only reserves and zeroes the space; no file bytes are needed. 2 KB here.",
+   "patches": [
+    {
+     "id": "b-bss",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-bssend",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bss: 2 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The heap is where malloc/new allocate at run time. It starts page-aligned after the bss and GROWS UP towards higher addresses. 12 KB in use here.",
+   "patches": [
+    {
+     "id": "b-heap",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-heapstart",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "heap: 12 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Between the heap top and the stack pointer lies the free gap. Both segments grow into it; if they ever meet, the process is out of memory.",
+   "patches": [
+    {
+     "id": "b-gap",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-heapend",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "gap: free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The stack holds local variables, arguments and return addresses, one frame per active call. It sits at the top of the address space and GROWS DOWN. 4 KB in use, so sp is 0x7FFFF000.",
+   "patches": [
+    {
+     "id": "b-stack",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-stacktop",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "stack: 4 KB"
+     }
+    },
+    {
+     "id": "a-sp",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At run time the heap grows up: one malloc moves the heap end from 0x00407000 to 0x00407800. The heap box gets taller and the free gap shrinks by the same amount.",
+   "patches": [
+    {
+     "id": "b-heap",
+     "set": {
+      "y": 182,
+      "h": 74,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b-gap",
+     "set": {
+      "y": 114,
+      "h": 68
+     }
+    },
+    {
+     "id": "a-heapend",
+     "set": {
+      "text": "0x00407800",
+      "y": 186
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "heap grows up (+2 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And the stack grows down: a call pushes a frame, moving sp from 0x7FFFF000 to 0x7FFFEC00. Heap and stack grow towards each other into the same gap.",
+   "patches": [
+    {
+     "id": "b-stack",
+     "set": {
+      "h": 74,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b-gap",
+     "set": {
+      "y": 130,
+      "h": 52
+     }
+    },
+    {
+     "id": "a-sp",
+     "set": {
+      "text": "0x7FFFEC00",
+      "y": 134
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "stack grows down (-1 KB)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The full image: text 8 KB at 0x00400000, data 4 KB, bss 2 KB, heap from 0x00404000, stack top 0x80000000, sp 0x7FFFF000. Used 30720 bytes out of the 2 GiB address space; the gap is the room left for growth.",
+   "patches": [
+    {
+     "id": "b-stack",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b-heap",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b-gap",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "image complete"
+     }
+    }
+   ]
+  }
+ ]
+}

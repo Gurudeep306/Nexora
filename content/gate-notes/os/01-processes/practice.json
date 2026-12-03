@@ -494,5 +494,500 @@
    "ex-mobile"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is a program but not (yet) a process?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An executable file stored on the disk"
+   },
+   {
+    "l": "B",
+    "t": "A running instance of an executable"
+   },
+   {
+    "l": "C",
+    "t": "A process that just called fork()"
+   },
+   {
+    "l": "D",
+    "t": "A process sitting in the ready queue"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A program is passive: the executable file on disk, with its code and data.",
+   "A process is active: a program loaded into memory with a PCB, an address space and a program counter. Running, ready and forked instances are all processes."
+  ],
+  "concept": "Program (passive file) vs process (active, in memory).",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A running instance has memory, a PCB and a PC — it is a process."
+   }
+  ],
+  "blocks": [
+   "prog-vs-proc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which parts of a process's memory image can change size while the process runs?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The heap"
+   },
+   {
+    "l": "B",
+    "t": "The stack"
+   },
+   {
+    "l": "C",
+    "t": "The text segment"
+   },
+   {
+    "l": "D",
+    "t": "The data segment"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The heap grows up as malloc allocates and shrinks on free; the stack grows down on each call and shrinks on return.",
+   "Text (code) and data (initialised globals) have fixed sizes set at load time."
+  ],
+  "concept": "Heap and stack are dynamic; text, data and bss are fixed.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "The text segment is the machine code, fixed after loading — it cannot grow."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The data segment's size is fixed at load time from the source's initialised globals."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "seg-heap",
+   "seg-stack"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of the following is NOT stored in the process control block (PCB)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The process id"
+   },
+   {
+    "l": "B",
+    "t": "The CPU registers and program counter"
+   },
+   {
+    "l": "C",
+    "t": "The TLB entries"
+   },
+   {
+    "l": "D",
+    "t": "The open files"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The PCB holds identification (PID), the execution state (PC, registers), scheduling, memory and I/O information.",
+   "The TLB is a hardware cache of address translations; on a context switch it is flushed or tagged, never saved in the PCB."
+  ],
+  "concept": "PCB contents; the TLB is hardware, not PCB.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Registers and PC are exactly what the PCB exists to save on a context switch."
+   }
+  ],
+  "blocks": [
+   "pcb-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A computer has 32-bit virtual addresses. What is the size of its virtual address space in GiB? (Answer in integer)",
+  "answer": 4,
+  "solution": [
+   "32 address lines give 2^32 = 4,294,967,296 bytes.",
+   "4,294,967,296 / 2^30 = 4 GiB."
+  ],
+  "concept": "Address space = 2^(address bits).",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "That confuses the number of address lines with the size; the size is 2^32 bytes."
+   }
+  ],
+  "blocks": [
+   "address-space-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 16-bit machine loads a program at 0x0400. The segments are: text 0x200, data 0x100, bss 0x80 bytes, heap 0x300 bytes (heap start 0x10-aligned), stack top 0x10000. What is the heap end address, in decimal? (Answer in integer)",
+  "answer": 2688,
+  "solution": [
+   "text: 0x0400-0x0600; data: 0x0600-0x0700; bss: 0x0700-0x0780.",
+   "heap start = next 0x10 boundary after 0x0780 = 0x0780; heap end = 0x0780 + 0x300 = 0x0A80 = 2688."
+  ],
+  "concept": "Segment layout arithmetic: end = start + size, heap start aligned.",
+  "common_wrong": [
+   {
+    "answer": 1920,
+    "why": "That forgets the heap's own 0x300 bytes; 0x780 is the heap start, not its end."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Same machine as the previous question: the stack has 0x100 bytes in use and the stack grows down from 0x10000. What is the stack pointer (sp), in decimal? (Answer in integer)",
+  "answer": 65280,
+  "solution": [
+   "sp = stack top - stack used = 0x10000 - 0x100 = 0xFF00 = 65280."
+  ],
+  "concept": "Stack grows down: sp = top - used.",
+  "common_wrong": [
+   {
+    "answer": 256,
+    "why": "That is the stack size, not the pointer; the pointer sits 0x100 bytes below the top."
+   }
+  ],
+  "blocks": [
+   "seg-stack",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "After fork(), a child modifies a variable that existed in the parent. Which statement is TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The parent sees the child's new value"
+   },
+   {
+    "l": "B",
+    "t": "The child has its own copy of the variable, at the same virtual address"
+   },
+   {
+    "l": "C",
+    "t": "Both share one physical copy of the variable"
+   },
+   {
+    "l": "D",
+    "t": "The variable must live on the heap to be copied"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "fork() copies the parent's whole address space; each process then has its own physical pages behind the same virtual addresses.",
+   "The parent's memory is untouched, so it never sees the child's writes."
+  ],
+  "concept": "fork gives the child a copy of the address space: same virtual addresses, independent values.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Without the copy, processes could trample each other's memory; the copy is the point of fork."
+   },
+   {
+    "answer": "C",
+    "why": "Sharing one physical copy would defeat the private address space (that is what threads do, not processes)."
+   }
+  ],
+  "blocks": [
+   "fork-copy-def",
+   "ex-fork-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process executes: for (i = 0; i < 4; i++) fork(); How many child processes are created in total? (Answer in integer)",
+  "answer": 15,
+  "solution": [
+   "Each fork() doubles the number of processes: after n iterations there are 2^n processes.",
+   "Children = 2^4 - 1 = 16 - 1 = 15."
+  ],
+  "concept": "fork in a loop: total processes 2^n, children 2^n - 1.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "16 counts the original process too; the question asks for children only."
+   }
+  ],
+  "blocks": [
+   "create-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which kind of process keeps the CPU busy for the largest fraction of its own lifetime?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A CPU-bound process"
+   },
+   {
+    "l": "B",
+    "t": "An I/O-bound process"
+   },
+   {
+    "l": "C",
+    "t": "Both keep it equally busy"
+   },
+   {
+    "l": "D",
+    "t": "It depends on the scheduler only"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A CPU-bound process alternates long CPU bursts with short I/O waits, so most of its lifetime is CPU time.",
+   "An I/O-bound process spends most of its lifetime blocked in I/O, leaving the CPU to others."
+  ],
+  "concept": "CPU-bound vs I/O-bound: share of lifetime spent on the CPU.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "An I/O-bound process is in I/O most of the time — the CPU is free, not busy, because of it."
+   }
+  ],
+  "blocks": [
+   "cpu-io-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A process runs alone on a CPU. Its phases are: CPU for 60 ms, then I/O for 40 ms. What percentage of its lifetime is the CPU busy with it? (Answer in integer)",
+  "answer": 60,
+  "solution": [
+   "Lifetime = 60 + 40 = 100 ms; CPU time = 60 ms.",
+   "CPU share = 60/100 = 60%."
+  ],
+  "concept": "CPU utilisation of a lone process = total CPU time / lifetime.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "That is the I/O share; the CPU is busy during the 60 ms of CPU bursts."
+   }
+  ],
+  "blocks": [
+   "cpu-io-def",
+   "ex-cpu-io"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "On a context switch between two processes, which of the following need NOT be saved into the PCB?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The program counter"
+   },
+   {
+    "l": "B",
+    "t": "The CPU registers"
+   },
+   {
+    "l": "C",
+    "t": "The TLB entries"
+   },
+   {
+    "l": "D",
+    "t": "The CPU data cache contents"
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "PC and registers are the execution state — they must be saved so the process can resume.",
+   "The TLB and the caches are hardware caches: they are flushed or tagged (or left stale), never saved in the PCB."
+  ],
+  "concept": "Context switch saves the PCB (CPU state); caches are flushed, not saved.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The data cache is also a cache — it need not be saved either; a partially wrong option."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "PC and registers MUST be saved; without them the process cannot resume."
+   }
+  ],
+  "blocks": [
+   "context-switch-def",
+   "pcb-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process calls exit(42) but its parent has not yet called wait(). The process is now:",
+  "options": [
+   {
+    "l": "A",
+    "t": "completely gone, PCB freed"
+   },
+   {
+    "l": "B",
+    "t": "a zombie: dead, but the PCB keeps the exit status"
+   },
+   {
+    "l": "C",
+    "t": "still running"
+   },
+   {
+    "l": "D",
+    "t": "swapped to disk"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "exit() frees the address space and resources, but the PCB survives as a zombie until the parent's wait() reaps it and collects the status.",
+   "Only after reaping is the PCB freed."
+  ],
+  "concept": "Termination: exit -> zombie -> wait -> reaped.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The PCB is freed only after the parent reaps the zombie with wait()."
+   },
+   {
+    "answer": "D",
+    "why": "Swapping moves a whole image to disk under memory pressure; exit() does not swap."
+   }
+  ],
+  "blocks": [
+   "terminate-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q13",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Same 16-bit machine as before (text 0x0400, sizes text 0x200, data 0x100, bss 0x80, heap 0x300, stack 0x100, stack top 0x10000). What is the free gap between the heap end and the stack pointer, in decimal? (Answer in integer)",
+  "answer": 62592,
+  "solution": [
+   "Heap end = 0x0A80; sp = 0x10000 - 0x100 = 0xFF00.",
+   "Free gap = 0xFF00 - 0x0A80 = 0xF480 = 62592 bytes."
+  ],
+  "concept": "Free gap = sp - heap end; heap and stack grow into it.",
+  "common_wrong": [
+   {
+    "answer": 63616,
+    "why": "That subtracts only the used bytes from the whole space; the gap is between heap end and sp, which also excludes the stack's 0x100 bytes: 0xFF00 - 0x0A80."
+   }
+  ],
+  "blocks": [
+   "process-image",
+   "ex-layout-calc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-01-03-q14",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the process image, where do a function's local variables and return address live?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In the text segment"
+   },
+   {
+    "l": "B",
+    "t": "In the data segment"
+   },
+   {
+    "l": "C",
+    "t": "In the bss segment"
+   },
+   {
+    "l": "D",
+    "t": "On the stack"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Each active function call pushes a stack frame holding its locals, arguments and return address; the frame is popped on return.",
+   "Text is code, data/bss are globals — neither holds per-call locals."
+  ],
+  "concept": "Locals and return addresses live in stack frames.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The data segment holds initialised globals, not per-call locals."
+   }
+  ],
+  "blocks": [
+   "seg-stack",
+   "ex-stack-heap"
+  ],
+  "source": "nexora"
  }
 ]

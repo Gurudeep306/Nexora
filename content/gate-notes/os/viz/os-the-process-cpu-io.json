@@ -1,0 +1,397 @@
+{
+ "version": 1,
+ "title": "CPU-bound vs I/O-bound",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "Two processes on one CPU: A needs 60 units of CPU in 2 bursts; B needs only 10 units in 2 bursts and spends 50 units in I/O. Watch both timelines.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "h": 44,
+   "t0": 0,
+   "t1": 90,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU timeline",
+   "narrow": {
+    "w": 300
+   }
+  },
+  {
+   "id": "io",
+   "type": "gantt",
+   "x": 20,
+   "y": 172,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 90,
+   "bars": [],
+   "label": "I/O (each process has its own device)",
+   "narrow": {
+    "w": 300
+   }
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 258,
+   "w": 300,
+   "h": 140,
+   "bars": [
+    {
+     "label": "A cpu-bound",
+     "value": 85.7,
+     "tone": "accent"
+    },
+    {
+     "label": "B io-bound",
+     "value": 16.7,
+     "tone": "info"
+    }
+   ],
+   "max": 100,
+   "unit": "%",
+   "label": "CPU share of own lifetime",
+   "hidden": true,
+   "narrow": {
+    "y": 262
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 340,
+   "y": 280,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "x": 20,
+    "y": 440
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0-30: the CPU runs A. A starts: 30 units of pure CPU — a CPU-bound pattern.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 30
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: A 0-30"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 30-35: the CPU runs B. A blocks for I/O at 30, so B gets the CPU for its 5-unit burst.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 30,
+        "to": 35,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 35
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: B 30-35"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 35-40: nobody is ready, the CPU idles. Both are off the CPU (A in I/O until 40, B in I/O until 85): the CPU idles 35-40.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 30,
+        "to": 35,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ],
+      "cursor": 40
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: idle 35-40"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 40-70: the CPU runs A. A's I/O finished at 40, so A runs its last 30 units.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 30,
+        "to": 35,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 40,
+        "to": 70,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 70
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: A 40-70"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 70-85: nobody is ready, the CPU idles. A done at 70; B still in I/O: idle again 70-85.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 30,
+        "to": 35,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 40,
+        "to": 70,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 70,
+        "to": 85,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       }
+      ],
+      "cursor": 85
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: idle 70-85"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 85-90: the CPU runs B. B's I/O ends at 85; its last 5-unit burst finishes the makespan.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 30,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 30,
+        "to": 35,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 35,
+        "to": 40,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 40,
+        "to": 70,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 70,
+        "to": 85,
+        "label": "idle",
+        "tone": "muted",
+        "fill": "none"
+       },
+       {
+        "from": 85,
+        "to": 90,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ],
+      "cursor": 90
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU: B 85-90"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The I/O timeline runs in parallel: A is in I/O 30-40, B 35-85. An I/O-bound process spends most of its life OFF the CPU — that is exactly what keeps the CPU free for other processes (multiprogramming).",
+   "patches": [
+    {
+     "id": "io",
+     "set": {
+      "bars": [
+       {
+        "from": 30,
+        "to": 40,
+        "label": "A",
+        "tone": "info",
+        "fill": "info"
+       },
+       {
+        "from": 35,
+        "to": 85,
+        "label": "B",
+        "tone": "info",
+        "fill": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "I/O overlaps the CPU"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU share of each process's own lifetime: A is CPU-bound (60/70 = 85.7% CPU), B is I/O-bound (10/60 = 16.7% CPU). Overall the CPU was busy 70 of 90 units (77.8%).",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU busy 77.8% overall"
+     }
+    }
+   ]
+  }
+ ]
+}
