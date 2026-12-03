@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2005: what does the ln -s chain destroy?",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 270,
+  "below": 560
+ },
+ "intro": "IT 2005 Q17: file1 (hobbies), file2 (friends), file3 (courses) exist. The student runs 'ln -s file1 file2' then 'ln -s file2 file3'. Which information is lost?",
+ "elements": [
+  {
+   "id": "f1",
+   "type": "node",
+   "cx": 180.0,
+   "cy": 90,
+   "r": 30,
+   "label": "file1",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 65.0
+   }
+  },
+  {
+   "id": "f2",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 90,
+   "r": 30,
+   "label": "file2",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0
+   }
+  },
+  {
+   "id": "f3",
+   "type": "node",
+   "cx": 460.0,
+   "cy": 90,
+   "r": 30,
+   "label": "file3",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 275.0
+   }
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 180.0,
+   "y": 146,
+   "text": "hobbies",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "tone": "success",
+   "narrow": {
+    "x": 65.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 320.0,
+   "y": 146,
+   "text": "friends",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 460.0,
+   "y": 146,
+   "text": "courses",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 275.0,
+    "size": 10
+   }
+  },
+  {
+   "id": "s2",
+   "type": "arrow",
+   "from": "f2",
+   "to": "f1",
+   "head": "end",
+   "tone": "accent"
+  },
+  {
+   "id": "s3",
+   "type": "arrow",
+   "from": "f3",
+   "to": "f2",
+   "head": "end",
+   "tone": "accent"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 220,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 230,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start: three real files. file1 holds hobbies, file2 friends, file3 courses. Each name is a directory entry pointing to its own inode.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "file1=hobbies, file2=friends, file3=courses"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ln -s file1 file2: creates a symbolic link NAMED file2 pointing at 'file1'. In the exam's model the new link takes the name file2, REPLACING the old directory entry — the original file2 (friends) loses its name and is freed (red).",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "text": "friends: LOST",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "file2's old entry replaced: friends gone (II)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ln -s file2 file3: creates a symlink NAMED file3 pointing at 'file2' — replacing file3's entry too. The original file3 (courses) is freed (red).",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "text": "courses: LOST",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "file3's old entry replaced: courses gone (III)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What remains: file1 with hobbies is untouched (green). file2 and file3 are now symlinks; following file3 -> file2 -> file1 lands on hobbies.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "file3 -> file2 -> file1: all resolve to hobbies"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lost information: friends (II) and courses (III) — their directory entries were replaced by the symlinks, so their inodes were unlinked. Hobbies (I) survives. IT 2005 answer: B, '(II) and (III) only'.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer B: (II) and (III) only",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note for real Linux: today's GNU 'ln -s' refuses to overwrite an existing name unless -f is given; the exam's model is the overwrite one. Either way the lesson is the same: a symlink is a NEW name, and creating it under an existing name destroys that name's old meaning.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "modern ln -s needs -f to overwrite (see errata)"
+     }
+    }
+   ]
+  }
+ ]
+}

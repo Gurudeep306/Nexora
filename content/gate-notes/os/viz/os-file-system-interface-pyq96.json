@@ -1,0 +1,448 @@
+{
+ "version": 1,
+ "title": "PYQ 1996: max files and max file size in a one-level directory",
+ "width": 640,
+ "height": 448,
+ "narrow": {
+  "width": 340,
+  "height": 448,
+  "below": 560
+ },
+ "intro": "GATE 1996 Q71: a one-level directory on a disk with 4 KB blocks — block 0 is the FAT (8-bit entries), block 1 the directory (32-bit entries). Find (a) the max number of files and (b) the max file size in blocks.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "block size",
+     "4 KB=4096 B"
+    ],
+    [
+     "block 0",
+     "FAT, 8-bit entries"
+    ],
+    [
+     "block 1",
+     "dir, 32-bit entries"
+    ],
+    [
+     "blocks 2+",
+     "data blocks"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 424,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1996: block 0 is the FAT (one 8-bit entry per data block, giving the next block of the chain), block 1 is the one-level directory (one 32-bit entry per file), blocks 2.. are data.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAT entry = 8 b, dir entry = 32 b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part (a): the directory occupies ONE 4 KB block. A 32-bit entry is 4 bytes, so the block holds 4096 / 4 = 1024 entries — at most 1024 files, each needing one entry.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ],
+       [
+        "max files",
+        "one block",
+        "1024 files"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4096 / 4 = 1024 entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the maximum number of files is 1024: the directory block's capacity is the only limit (the disk has many more data blocks).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ],
+       [
+        "max files",
+        "one block",
+        "1024 files"
+       ],
+       [
+        "FAT width",
+        "8 bits",
+        "256 values"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "max files = 1024"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part (b): a FAT entry is 8 bits, so it can hold 2^8 = 256 different values — the chain of a file can name at most 256 data blocks before the pointer space runs out.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ],
+       [
+        "max files",
+        "one block",
+        "1024 files"
+       ],
+       [
+        "FAT width",
+        "8 bits",
+        "256 values"
+       ],
+       [
+        "max size",
+        "chain<=2^8",
+        "256 blocks"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8-bit entry -> 256 values"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The maximum file size is 256 blocks. In bytes: 256 x 4 KB = 1024 KB = 1 MB. (The exam's convention counts all 2^8 values as chain links.)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ],
+       [
+        "max files",
+        "one block",
+        "1024 files"
+       ],
+       [
+        "FAT width",
+        "8 bits",
+        "256 values"
+       ],
+       [
+        "max size",
+        "chain<=2^8",
+        "256 blocks"
+       ],
+       [
+        "max bytes",
+        "256x4 KB",
+        "1024 KB"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "max file = 256 blocks = 1 MB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 1996 answer: (a) 1024 files; (b) 256 blocks. The two limits come from two different structures — the directory block limits the COUNT of files, the FAT entry width limits the SIZE of each.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "dir entries",
+        "4096 / 4",
+        "1024"
+       ],
+       [
+        "max files",
+        "one block",
+        "1024 files"
+       ],
+       [
+        "FAT width",
+        "8 bits",
+        "256 values"
+       ],
+       [
+        "max size",
+        "chain<=2^8",
+        "256 blocks"
+       ],
+       [
+        "max bytes",
+        "256x4 KB",
+        "1024 KB"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 1024 files, 256 blocks"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 1024 files, 256 blocks",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

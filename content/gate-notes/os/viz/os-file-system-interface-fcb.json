@@ -1,0 +1,336 @@
+{
+ "version": 1,
+ "title": "The file control block: the file's system-side identity",
+ "width": 640,
+ "height": 312,
+ "narrow": {
+  "width": 340,
+  "height": 312,
+  "below": 560
+ },
+ "intro": "The FCB (in Unix, the inode) holds everything the file system needs about a file: permissions, dates, owner, size and where its blocks live. Watch it fill in for report.pdf.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "in-memory FCB of report.pdf (inode #7)",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 60,
+   "y": 96,
+   "cellW": 260,
+   "cellH": 26,
+   "rows": [
+    [
+     "FCB field",
+     "report.pdf"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 286,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "FCB field 'permissions' = 644 (rw-r--r--). While a file is open, the kernel keeps this record in memory; on disk the same record is the file's inode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "permissions: 644 (rw-r--r--)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCB field 'dates' = created, mod, acc. While a file is open, the kernel keeps this record in memory; on disk the same record is the file's inode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ],
+       [
+        "dates",
+        "created, mod, acc"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dates: created, mod, acc"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCB field 'owner/group' = user : staff. While a file is open, the kernel keeps this record in memory; on disk the same record is the file's inode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ],
+       [
+        "dates",
+        "created, mod, acc"
+       ],
+       [
+        "owner/group",
+        "user : staff"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "owner/group: user : staff"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCB field 'size' = 8192 bytes. While a file is open, the kernel keeps this record in memory; on disk the same record is the file's inode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ],
+       [
+        "dates",
+        "created, mod, acc"
+       ],
+       [
+        "owner/group",
+        "user : staff"
+       ],
+       [
+        "size",
+        "8192 bytes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "size: 8192 bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCB field 'blocks' = blocks 40-41. While a file is open, the kernel keeps this record in memory; on disk the same record is the file's inode.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ],
+       [
+        "dates",
+        "created, mod, acc"
+       ],
+       [
+        "owner/group",
+        "user : staff"
+       ],
+       [
+        "size",
+        "8192 bytes"
+       ],
+       [
+        "blocks",
+        "blocks 40-41"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "blocks: blocks 40-41"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The FCB is THE handle the file system uses internally: open() looks the name up, then works only with the FCB/inode number. The file's NAME never appears again — only the inode number does.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "FCB field",
+        "report.pdf"
+       ],
+       [
+        "permissions",
+        "644 (rw-r--r--)"
+       ],
+       [
+        "dates",
+        "created, mod, acc"
+       ],
+       [
+        "owner/group",
+        "user : staff"
+       ],
+       [
+        "size",
+        "8192 bytes"
+       ],
+       [
+        "blocks",
+        "blocks 40-41"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "internally the file IS its inode number",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

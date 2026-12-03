@@ -1,0 +1,430 @@
+{
+ "version": 1,
+ "title": "Hard link vs symbolic link: two names, one inode",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "ln file1 file2 makes a HARD link: a second directory entry pointing at the SAME inode, link count 2. ln -s file1 link1 makes a SYMBOLIC link: a NEW small file whose content is the path 'file1'.",
+ "elements": [
+  {
+   "id": "dl",
+   "type": "text",
+   "x": 20,
+   "y": 60,
+   "text": "directory entries",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "dt",
+   "type": "table",
+   "x": 20,
+   "y": 80,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "name",
+     "inode"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "il",
+   "type": "text",
+   "x": 470,
+   "y": 60,
+   "text": "inodes (FCBs)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 240,
+    "size": 11
+   }
+  },
+  {
+   "id": "i1",
+   "type": "box",
+   "x": 470,
+   "y": 80,
+   "w": 150,
+   "h": 46,
+   "label": "#1 file  links=1",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 200,
+    "y": 260,
+    "w": 130,
+    "size": 10
+   }
+  },
+  {
+   "id": "i2",
+   "type": "box",
+   "x": 470,
+   "y": 140,
+   "w": 150,
+   "h": 46,
+   "label": "#2 file  links=1",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 200,
+    "y": 320,
+    "w": 130,
+    "size": 10
+   }
+  },
+  {
+   "id": "i3",
+   "type": "box",
+   "x": 470,
+   "y": 200,
+   "w": 150,
+   "h": 46,
+   "label": "#3 symlink -> file1",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 200,
+    "y": 380,
+    "w": 130,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "dt",
+   "to": "i1",
+   "head": "end"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "dt",
+   "to": "i1",
+   "head": "end"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "dt",
+   "to": "i3",
+   "head": "end"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 320,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 480,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Create file1: directory entry file1 -> inode #1, a regular file with links = 1. The name and the inode are separate things — the name lives in the directory, the data in the inode.",
+   "patches": [
+    {
+     "id": "dt",
+     "set": {
+      "rows": [
+       [
+        "name",
+        "inode"
+       ],
+       [
+        "file1",
+        "#1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "label": "#1 file  links=1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "file1 -> inode #1, links=1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "HARD LINK: ln file1 file2 adds a second entry file2 -> inode #1 and raises the link count to 2. No data is copied; both names are equally 'real'.",
+   "patches": [
+    {
+     "id": "dt",
+     "set": {
+      "rows": [
+       [
+        "name",
+        "inode"
+       ],
+       [
+        "file1",
+        "#1"
+       ],
+       [
+        "file2",
+        "#1"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "label": "#1 file  links=2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ln file1 file2: same inode, links 1->2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SYMBOLIC LINK: ln -s file1 link1 creates a NEW inode #3 of type symlink whose content is the path string 'file1'. link1 -> #3 is a pointer to a pointer.",
+   "patches": [
+    {
+     "id": "dt",
+     "set": {
+      "rows": [
+       [
+        "name",
+        "inode"
+       ],
+       [
+        "file1",
+        "#1"
+       ],
+       [
+        "file2",
+        "#1"
+       ],
+       [
+        "link1",
+        "#3"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "set": {
+      "label": "#3 symlink -> file1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ln -s file1 link1: new inode #3 holding the path"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Resolving link1: the system sees #3 is a symlink, reads its content 'file1', and looks THAT name up — one hop, landing on inode #1. A chain of symlinks is followed hop by hop (with a loop limit).",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "link1 resolves via 'file1' to inode #1 (1 hop)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Delete file1 (rm file1): the directory entry is removed and #1's link count drops 2 -> 1. The DATA SURVIVES because file2 still points to #1. A hard link protects the content.",
+   "patches": [
+    {
+     "id": "dt",
+     "set": {
+      "rows": [
+       [
+        "name",
+        "inode"
+       ],
+       [
+        "file2",
+        "#1"
+       ],
+       [
+        "link1",
+        "#3"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "label": "#1 file  links=1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rm file1: links 2->1, data alive via file2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But if file2 were also deleted, #1's count would hit 0 and the inode and its blocks would be freed. Meanwhile link1 would DANGLE: resolving it looks up 'file1', which no longer exists.",
+   "patches": [
+    {
+     "id": "i3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "symlink dangles when its target name disappears",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: hard link = another directory entry for the SAME inode (count up, deletion safe while count > 0, cannot cross file systems, cannot link directories); symlink = a new file containing a path (can point anywhere, can dangle, resolved hop by hop).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "hard: same inode | soft: path to a name, may dangle",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

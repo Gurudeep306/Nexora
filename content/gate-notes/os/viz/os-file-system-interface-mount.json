@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "Mounting: plugging one file system into another",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "A disk, a USB stick and the cloud each carry a file system. mount() attaches one file system at a mount point of another, so /mnt/usb/pic.jpg suddenly means a file on the USB stick.",
+ "elements": [
+  {
+   "id": "root",
+   "type": "node",
+   "cx": 210.0,
+   "cy": 70,
+   "r": 24,
+   "label": "/",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 85.0
+   }
+  },
+  {
+   "id": "home",
+   "type": "node",
+   "cx": 210.0,
+   "cy": 150,
+   "r": 24,
+   "label": "home",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 85.0
+   }
+  },
+  {
+   "id": "mnt",
+   "type": "node",
+   "cx": 430.0,
+   "cy": 70,
+   "r": 22,
+   "label": "mnt",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 255.0
+   }
+  },
+  {
+   "id": "usbmp",
+   "type": "node",
+   "cx": 430.0,
+   "cy": 150,
+   "r": 26,
+   "label": "usb",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "cx": 255.0
+   }
+  },
+  {
+   "id": "usbfs",
+   "type": "box",
+   "x": 360.0,
+   "y": 220,
+   "w": 180,
+   "h": 60,
+   "label": "USB file system",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 30,
+    "y": 210,
+    "w": 150,
+    "size": 10
+   }
+  },
+  {
+   "id": "usbfiles",
+   "type": "text",
+   "x": 450.0,
+   "y": 250,
+   "text": "pic.jpg  docs/",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 192,
+    "y": 240,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "root",
+   "to": "home",
+   "head": "end"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "root",
+   "to": "mnt",
+   "head": "end"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "mnt",
+   "to": "usbmp",
+   "head": "end",
+   "label": "mount point"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "usbmp",
+   "to": "usbfs",
+   "head": "end",
+   "label": "mounted here",
+   "tone": "accent"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 340,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 330,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Before mounting: the root file system has /home and /mnt, but /mnt is just an EMPTY directory. The USB stick's own file system (pic.jpg, docs/) is invisible from the root.",
+   "patches": [
+    {
+     "id": "usbfs",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "usbfiles",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/mnt empty; USB fs not yet visible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "mount(\"/dev/sdb1\", \"/mnt/usb\", ...): the kernel records in its mount table that the subtree at /mnt/usb is served by the USB file system. The mount point is the directory /mnt/usb.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "usbmp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "mount table: /mnt/usb -> usb fs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the path /mnt/usb/pic.jpg resolves by crossing the mount point: root -> mnt -> usb (mount point) -> into the USB file system -> pic.jpg. The user sees ONE tree.",
+   "patches": [
+    {
+     "id": "usbfs",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "usbfiles",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/mnt/usb/pic.jpg -> USB's pic.jpg",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Paths that do NOT cross the mount point are unaffected: /home/user/x still resolves in the root file system. The mount only redirects the subtree below the mount point.",
+   "patches": [
+    {
+     "id": "home",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "/home/... still on the root fs"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "umount() removes the mount-table entry; files under the mount point become invisible again (and the USB fs can be unplugged safely). Mounting is how Unix makes disks, USB sticks, network shares and even virtual files appear as one tree.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "tone": "muted",
+      "dashed": true
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "umount detaches the subtree again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The root directory itself must be findable at boot WITHOUT any mount: that is why a disk's root directory sits at a FIXED location on the disk (GATE 1993) — the kernel needs a starting point before any mount table exists.",
+   "patches": [
+    {
+     "id": "root",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "root dir at a fixed disk location: boot needs it",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
