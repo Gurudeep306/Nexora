@@ -8,7 +8,7 @@
   "height": 266,
   "below": 560
  },
- "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.000 s, 9.006 s.",
+ "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.003 s, 9.006 s.",
  "elements": [
   {
    "id": "hd",
@@ -157,7 +157,7 @@
    ]
   },
   {
-   "caption": "Two buffers: the device reads into the other buffer while the CPU drains the current one — device and CPU never wait for each other: max(1000 x 14, 14 + 1000 x 3) = 14.000 s. Same here, because the device is the bottleneck.",
+   "caption": "Two buffers: the device reads into the other buffer while the CPU drains the current one: max(1000 x 14 + 3, 14 + 1000 x 3) = 14.003 s. No gain here: with a negligible copy, one buffer already overlaps every read, and the device is the bottleneck.",
    "patches": [
     {
      "id": "tb",
@@ -180,7 +180,7 @@
        ],
        [
         "2 buffers",
-        "14.000",
+        "14.003",
         "parallel"
        ]
       ],
@@ -203,7 +203,7 @@
     {
      "id": "note",
      "set": {
-      "text": "2 buffers: 14.000 s",
+      "text": "2 buffers: 14.003 s",
       "tone": "accent",
       "weight": "normal"
      }
@@ -234,7 +234,7 @@
        ],
        [
         "2 buffers",
-        "14.000",
+        "14.003",
         "parallel"
        ],
        [
@@ -270,7 +270,7 @@
    ]
   },
   {
-   "caption": "Summary: 17.000 -> 14.003 -> 14.000 -> 9.006 s. Buffering overlaps CPU and device; blocking cuts the number of accesses. Both matter, access most of all.",
+   "caption": "Summary: 17.000 -> 14.003 -> 14.003 -> 9.006 s. Buffering overlaps CPU and device; blocking cuts the number of accesses. Both matter, access most of all.",
    "patches": [
     {
      "id": "tb",
@@ -293,7 +293,7 @@
        ],
        [
         "2 buffers",
-        "14.000",
+        "14.003",
         "parallel"
        ],
        [

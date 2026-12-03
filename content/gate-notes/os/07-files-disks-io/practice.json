@@ -2383,16 +2383,23 @@
     "id": "nx-os-07-04-q29",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 200 records as q27, but TWO buffers (device and CPU never wait on each other). Elapsed time in seconds? (Three decimals.)",
-    "answer": 2.0,
+    "text": "A program reads and processes 200 records from a device. Each read takes an access time of 8 ms plus a transfer time of 2 ms, and the CPU needs 4 ms to process each record. The program uses TWO buffers: the device fills one buffer while the CPU processes the record in the other (copying a record out of a buffer takes negligible time). What is the elapsed time, in seconds, from the start of the first read until the last record is processed? (Three decimals.)",
+    "answer": 2.004,
     "solution": [
-      "T2 = max(200 x 10, 10 + 200 x 4) = max(2000, 810) = 2000 ms = 2.000 s."
+      "Each read takes a + t = 8 + 2 = 10 ms; each record needs p = 4 ms of CPU. Reads are slower than processing, so the device is the bottleneck and never waits: it reads back to back.",
+      "Follow the timeline. Record 1 is ready at 10 ms, record 2 at 20 ms, …, record 200 at 200 × 10 = 2000 ms. The CPU finishes each record (4 ms) long before the next one arrives, so it is idle between reads.",
+      "The last record arrives at 2000 ms and still has to be processed: it finishes at 2000 + 4 = 2004 ms = 2.004 s.",
+      "Notice this equals the one-buffer answer. Because copying a record out of a buffer is negligible, one read-ahead buffer already overlaps every read with processing; a second buffer only helps when the CPU processes the record inside the buffer, which would otherwise make the device wait."
     ],
-    "concept": "Two buffers: T2 = max(n(a+t), (a+t) + np).",
+    "concept": "With buffers, the elapsed time is set by the slower stage; the first read and the last record's processing are never overlapped.",
     "common_wrong": [
       {
-        "answer": 2.004,
-        "why": "That is the one-buffer answer; with two buffers the last read is overlapped too, giving max(2000, 810) = 2000 ms."
+        "answer": 2.0,
+        "why": "max(200 × 10, 10 + 200 × 4) = 2000 ms forgets that the last record still needs its 4 ms of processing after it arrives."
+      },
+      {
+        "answer": 2.81,
+        "why": "Adding everything for 200 records plus one extra read treats the run as unbuffered; with buffering, reading and processing overlap."
       }
     ],
     "blocks": [
@@ -2496,16 +2503,23 @@
     "id": "nx-os-07-04-q34",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device (a = 10 ms, t = 4 ms, p = 3 ms, n = 1000), records packed 2 per block, but TWO buffers. Elapsed time in seconds? (Three decimals.)",
-    "answer": 9.0,
+    "text": "A program reads and processes 1000 records from a device with access time 10 ms. Transferring one record takes 4 ms and processing one record takes 3 ms of CPU. Records are packed 2 per block (each read fetches one block: one access plus two record transfers), and the program uses TWO buffers, so the device reads the next block while the CPU processes the current one (copying out of a buffer is negligible). What is the elapsed time in seconds until the last record is processed? (Three decimals.)",
+    "answer": 9.006,
     "solution": [
-      "500 blocks x 18 ms per access+read vs 18 + 1000 x 3 = 3018 ms processing: T = max(9000, 3018) = 9000 ms = 9.000 s."
+      "1000 records at 2 per block is 500 blocks. One block read = access + 2 transfers = 10 + 2 × 4 = 18 ms. Processing one block = 2 × 3 = 6 ms.",
+      "Reading (18 ms) is slower than processing (6 ms), so the device is the bottleneck and reads blocks back to back: block k is in memory at 18k ms, the last at 500 × 18 = 9000 ms.",
+      "The last block still needs its 6 ms of processing: 9000 + 6 = 9006 ms = 9.006 s.",
+      "This is the same as with one buffer (GATE 1997 part (c) gives 9.006 s): with a negligible copy out of the buffer, one buffer already overlaps reading with processing, so a second buffer adds nothing."
     ],
-    "concept": "Blocking factor 2 with two buffers: T = max((n/k)(a+kt), (a+kt) + np).",
+    "concept": "Blocking cuts the number of accesses; buffering overlaps reading with processing, but the slower stage and the final processing step set the time.",
     "common_wrong": [
       {
-        "answer": 9.006,
-        "why": "9.006 s is the ONE-buffer answer (final 6 ms processing unoverlapped); with two buffers it is max(9000, 3018) = 9.000 s."
+        "answer": 9.0,
+        "why": "max(500 × 18, 18 + 1000 × 3) = 9000 ms forgets the last block's 6 ms of processing after it arrives."
+      },
+      {
+        "answer": 12.0,
+        "why": "Adding read and processing time for every block (500 × 24 ms) ignores that the buffers let them overlap."
       }
     ],
     "blocks": [

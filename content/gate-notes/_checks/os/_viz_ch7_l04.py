@@ -632,12 +632,12 @@ def buffer_types():
         caps = [
             "No buffering: every record pays access 10 ms + transfer 4 ms + process 3 ms = 17 ms, all serial: 1000 x 17 ms = 17.000 s (part a).",
             f"One buffer with read-ahead: the device reads record i+1 while the CPU processes record i. Since 14 ms > 3 ms, the device is the bottleneck: 1000 x 14 + 3 = {e1:.3f} s (part b).",
-            f"Two buffers: the device reads into the other buffer while the CPU drains the current one — device and CPU never wait for each other: max(1000 x 14, 14 + 1000 x 3) = {e2:.3f} s. Same here, because the device is the bottleneck.",
+            f"Two buffers: the device reads into the other buffer while the CPU drains the current one: max(1000 x 14 + 3, 14 + 1000 x 3) = {e2:.3f} s. No gain here: with a negligible copy, one buffer already overlaps every read, and the device is the bottleneck.",
             f"Blocking factor 2: one access fetches 2 records (transfer 8 ms), so 500 accesses: 500 x 18 + 6 = {eb2:.3f} s (part c). Fewer accesses is the big win — access time, not transfer, dominates.",
             f"Summary: 17.000 -> {e1:.3f} -> {e2:.3f} -> {eb2:.3f} s. Buffering overlaps CPU and device; blocking cuts the number of accesses. Both matter, access most of all.",
         ]
-        notes = ["serial: 17.000 s", "1 buffer: 14.003 s", "2 buffers: 14.000 s",
-                 "bf=2: 9.006 s", f"17.000 -> {eb2:.3f} s"]
+        notes = ["serial: 17.000 s", f"1 buffer: {e1:.3f} s", f"2 buffers: {e2:.3f} s",
+                 f"bf=2: {eb2:.3f} s", f"17.000 -> {eb2:.3f} s"]
         steps = []
         for i, cap in enumerate(caps):
             hl = [[i + 1, c] for c in range(3)] if i < 4 else [[r, c] for r in range(1, 5) for c in range(3)]
@@ -647,7 +647,7 @@ def buffer_types():
                                        "weight": "bold" if i == 4 else "normal"}}]})
         return {"title": "Buffering and blocking: 17 s down to 9 s for the same file",
                 "height": int(note_y + 30),
-                "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.000 s, 9.006 s.",
+                "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.003 s, 9.006 s.",
                 "elements": els, "steps": steps}
 
     return responsive(build, wide=560, narrow=340)

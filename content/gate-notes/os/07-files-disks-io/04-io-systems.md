@@ -725,14 +725,24 @@ processing, the last processing is unoverlapped:
 
 $$ T_1 = (a + t) + (n - 1)\max(a + t,\ p) + p. $$
 
-With **two buffers**: device and CPU run fully in parallel after the first read:
+With **two buffers**: the device fills one buffer while the CPU works on the other, so after the first
+read the two run in parallel. The slower stage sets the pace, and the first read and the last record's
+processing still cannot overlap anything:
 
-$$ T_2 = \max\big(n(a + t),\ (a + t) + np\big). $$
+$$ T_2 = \max\big(n(a + t) + p,\ (a + t) + np\big). $$
+
+This always equals $T_1$. When copying a record out of the buffer takes negligible time (as GATE
+questions say), one read-ahead buffer is free again the moment processing starts, so every read already
+overlaps the previous record's processing; a second buffer has nothing left to hide. Double buffering
+pays off when the CPU works on the record **inside** the buffer (or the copy takes real time): with one
+buffer the device must then wait until processing ends, with two it fills the other buffer meanwhile.
+(A common slip is $\max(n(a+t),\ (a+t)+np)$, which forgets the last record's processing.)
 
 With **blocking factor** $k$ (k records per block, block transfer $kt$): replace $t$ by $kt$ and $n$ by
 $n/k$ blocks, and the last block's processing $kp$ is unoverlapped with one buffer. Worked use: GATE
 1997-b-74 with $a = 10$, $t = 4$, $p = 3$, $n = 1000$: $T_0 = 17000$ ms, $T_1 = 14 + 999\times14 + 3 =
-14003$ ms, $T_2 = \max(14000, 3014) = 14000$ ms; with $k = 2$: $500\times18 + 6 = 9006$ ms.
+14003$ ms, $T_2 = \max(14000 + 3,\ 3014) = 14003$ ms (no gain: the device is the bottleneck); with
+$k = 2$: $500\times18 + 6 = 9006$ ms.
 :::
 
 ::::example{#ex-io-09 level="medium" title="No buffering (GATE 1997-b-74-a pattern)" depth="standard"}
@@ -800,8 +810,9 @@ $T_2 = 502$ ms.
 :::
 
 :::answer
-700, 502, 502 ms. Double buffering helps only when the DEVICE would otherwise wait for the CPU; when
-the CPU is slower, one buffer already achieves full overlap.
+700, 502, 502 ms. With a negligible copy out of the buffer, one read-ahead buffer already overlaps every
+read with processing, so a second buffer changes nothing, whichever stage is slower. Double buffering
+helps only when the record is processed inside the buffer, so that one buffer would make the device wait.
 :::
 ::::
 
@@ -820,13 +831,14 @@ $T_0 = 2800$ ms.
 $T_1 = 2004$ ms.
 :::
 
-:::step{why="Two buffers: max(200 × 10, 10 + 200 × 4) = max(2000, 810) = 2000 ms — the last read is no longer unoverlapped."}
-$T_2 = 2000$ ms.
+:::step{why="Two buffers: the device still needs 10 ms per read, so record 200 arrives at 200 × 10 = 2000 ms and is processed by 2004 ms. max(200 × 10 + 4, 10 + 200 × 4) = max(2004, 810) = 2004 ms."}
+$T_2 = 2004$ ms.
 :::
 
 :::answer
-2800 → 2004 → 2000 ms. Here the device (10 ms per read) is the bottleneck, so double buffering buys only the
-final unoverlapped read (4 ms); contrast ex-io-12, where the CPU was the bottleneck.
+2800 → 2004 → 2004 ms. Here the device (10 ms per read) is the bottleneck, so a second buffer buys nothing:
+the reads cannot go faster, and the last record's 4 ms of processing always comes after its read. With a
+negligible copy, one buffer had already hidden all the processing behind the reads.
 :::
 ::::
 
@@ -1494,7 +1506,7 @@ Our own questions in GATE formats: concepts first, then the numerical patterns.
 - **Kernel I/O subsystem:** name resolution, buffer cache, I/O scheduling, error handling, protection,
   spooling, driver interface — it turns logical requests into hardware operations.
 - **Buffering:** one read-ahead buffer gives $T_1 = (a+t) + (n-1)\max(a+t, p) + p$; two buffers give
-  $\max(n(a+t), a+t+np)$; no buffering gives $n(a+t+p)$. Blocking factor $k$ pays the access $a$ once
+  $\max(n(a+t)+p,\ a+t+np)$, the same as one buffer when the copy out is negligible; no buffering gives $n(a+t+p)$. Blocking factor $k$ pays the access $a$ once
   per $k$ records (GATE 1997-b-74: 17 s, 14.003 s, 9.006 s).
 - **Cache:** average access = hit×memory + miss×disk.
 - **Spooling:** slow shared devices (line printer) get a disk queue; submit returns after the disk write

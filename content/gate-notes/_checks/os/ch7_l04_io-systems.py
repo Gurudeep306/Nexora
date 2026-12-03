@@ -77,7 +77,7 @@ close(F.elapsed_blocked(500, 4, 5.0, 5.0, 2.0) / 1000, 3.133)                   
 assert F.elapsed_unbuffered(100, 1.0, 1.0, 5.0) == 700.0                       # ex-io-12
 close(F.elapsed_single_buffer(100, 1.0, 1.0, 5.0), 502.0)
 close(F.elapsed_double_buffer(100, 1.0, 1.0, 5.0), 502.0)
-close(F.elapsed_double_buffer(1000, 10.0, 4.0, 3.0), 14000.0)                  # 1997(b), 2 buffers
+close(F.elapsed_double_buffer(1000, 10.0, 4.0, 3.0), 14003.0)                  # 1997 data, 2 buffers (device-bound: same as one buffer)
 assert F.blocking_factor(3200, 8192) == 2
 
 # Spooling and cache (ex-io-14, ex-io-13).
@@ -104,12 +104,12 @@ close(204.8 / (2048 * 1.220703125) * 100, 8.192, 1e-3)                         #
 assert F.dma_cpu_holdup_us(4096, 0.25) == 1024.0                               # q24
 close(F.elapsed_unbuffered(200, 8.0, 2.0, 4.0), 2800.0)                        # ex-io-30
 close(F.elapsed_single_buffer(200, 8.0, 2.0, 4.0), 2004.0)                     # ex-io-30
-close(F.elapsed_double_buffer(200, 8.0, 2.0, 4.0), 2000.0)                     # ex-io-30
+close(F.elapsed_double_buffer(200, 8.0, 2.0, 4.0), 2004.0)                     # ex-io-30
 assert F.elapsed_unbuffered(100, 3.0, 5.0, 10.0) == 1800.0                     # ex-io-12/q30
 close(F.elapsed_single_buffer(100, 3.0, 5.0, 10.0), 1008.0)                    # ex-io-12/q31
 close(F.elapsed_double_buffer(100, 3.0, 5.0, 10.0), 1008.0)                    # ex-io-12/q32
 close(F.elapsed_blocked(1000, 4, 10.0, 4.0, 3.0) / 1000, 6.512)                # ex-io-31/q33
-close(F.elapsed_blocked(1000, 2, 10.0, 4.0, 3.0, nbuf=2) / 1000, 9.0)          # q34
+close(F.elapsed_blocked(1000, 2, 10.0, 4.0, 3.0, nbuf=2) / 1000, 9.006)        # q34
 close(F.elapsed_blocked(500, 5, 5.0, 5.0, 2.0) / 1000, 3.01)                   # q35
 close(F.cache_avg_access_ms(0.9, 0.1, 10.0), 1.09)                             # ex-io-32
 close(F.cache_avg_access_ms(0.7, 0.2, 20.0), 6.14)                             # ex-io-34
@@ -167,12 +167,12 @@ assert P["nx-os-07-04-q25"]["answer"] == F.interrupt_cpu_us(1024, 0.1, 0.4) == 5
 assert P["nx-os-07-04-q26"]["answer"] == 102.8 and close(F.interrupt_cpu_us(1024, 0.1, 0.4, per_byte=False), 102.8)
 assert P["nx-os-07-04-q27"]["answer"] == F.elapsed_unbuffered(200, 8, 2, 4) / 1000 == 2.8
 assert P["nx-os-07-04-q28"]["answer"] == F.elapsed_single_buffer(200, 8, 2, 4) / 1000 == 2.004
-assert P["nx-os-07-04-q29"]["answer"] == F.elapsed_double_buffer(200, 8, 2, 4) / 1000 == 2.0
+assert P["nx-os-07-04-q29"]["answer"] == F.elapsed_double_buffer(200, 8, 2, 4) / 1000 == 2.004
 assert P["nx-os-07-04-q30"]["answer"] == F.elapsed_unbuffered(100, 3, 5, 10) == 1800
 assert P["nx-os-07-04-q31"]["answer"] == F.elapsed_single_buffer(100, 3, 5, 10) == 1008
 assert P["nx-os-07-04-q32"]["answer"] == F.elapsed_double_buffer(100, 3, 5, 10) == 1008
 assert P["nx-os-07-04-q33"]["answer"] == F.elapsed_blocked(1000, 4, 10, 4, 3) / 1000 == 6.512
-assert P["nx-os-07-04-q34"]["answer"] == F.elapsed_blocked(1000, 2, 10, 4, 3, nbuf=2) / 1000 == 9.0
+assert P["nx-os-07-04-q34"]["answer"] == F.elapsed_blocked(1000, 2, 10, 4, 3, nbuf=2) / 1000 == 9.006
 assert P["nx-os-07-04-q35"]["answer"] == F.elapsed_blocked(500, 5, 5, 5, 2) / 1000 == 3.01
 assert P["nx-os-07-04-q36"]["answer"] == 1.09 and close(F.cache_avg_access_ms(0.9, 0.1, 10.0), 1.09)
 assert P["nx-os-07-04-q37"]["answer"] == 6.14 and close(F.cache_avg_access_ms(0.7, 0.2, 20.0), 6.14)
