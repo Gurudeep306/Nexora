@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "title": "A precedence graph: statements and 'before' edges",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "Five statements with constraints S1 before S2 and S3, S2 and S3 before S4, S4 before S5. Watch the arrows appear, then the ready set and the legal orders.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 70,
+   "r": 17,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 24,
+   "cy": 130,
+   "r": 17,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 616,
+   "cy": 130,
+   "r": 17,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 24,
+   "cy": 190,
+   "r": 17,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 250,
+   "r": 17,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "eS1_S2",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS2",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS2_S4",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS3_S4",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS4",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "eS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "ready",
+   "type": "text",
+   "x": 24,
+   "y": 296,
+   "text": "ready: S1",
+   "size": 13,
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "size": 12
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 324,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A program's statements become nodes. S1 must run before S2 and S3; S2 and S3 before S4; S4 before S5. No statement may start before all the statements pointing into it have finished.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "nodes = statements S1..S5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S2: whenever the program runs, S2 starts only after S1 has finished. The arrow is a 'happens-before' constraint, not data flow.",
+   "patches": [
+    {
+     "id": "eS1_S2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S1→S3: whenever the program runs, S3 starts only after S1 has finished. The arrow is a 'happens-before' constraint, not data flow.",
+   "patches": [
+    {
+     "id": "eS1_S3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S2→S4: whenever the program runs, S4 starts only after S2 has finished. The arrow is a 'happens-before' constraint, not data flow.",
+   "patches": [
+    {
+     "id": "eS2_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S3→S4: whenever the program runs, S4 starts only after S3 has finished. The arrow is a 'happens-before' constraint, not data flow.",
+   "patches": [
+    {
+     "id": "eS3_S4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Edge S4→S5: whenever the program runs, S5 starts only after S4 has finished. The arrow is a 'happens-before' constraint, not data flow.",
+   "patches": [
+    {
+     "id": "eS4_S5",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After S1 finishes, the ready set is {S2, S3} — they have no unfinished predecessors, so either may run next, even simultaneously on two CPUs.",
+   "patches": [
+    {
+     "id": "ready",
+     "set": {
+      "text": "ready: S2, S3"
+     }
+    },
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Legal execution orders are exactly the topological orders of the graph: here S1 S2 S3 S4 S5 and S1 S3 S2 S4 S5 (S2 and S3 may swap). Two orders, both respecting every arrow.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "orders: S1 S2 S3 S4 S5 · S1 S3 S2 S4 S5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: a precedence graph is a DAG whose nodes are statements and whose edges say 'must finish before'. Every run of the program follows one topological order of the graph.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "precedence graph = DAG of statements"
+     }
+    }
+   ]
+  }
+ ]
+}

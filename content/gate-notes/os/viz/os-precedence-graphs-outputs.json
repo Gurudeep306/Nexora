@@ -1,0 +1,288 @@
+{
+ "version": 1,
+ "title": "Counting the possible outputs of a concurrent program",
+ "width": 640,
+ "height": 318,
+ "narrow": {
+  "width": 340,
+  "height": 318,
+  "below": 560
+ },
+ "intro": "A prints a, B prints b, C prints c, with only A→C constrained. All interleavings give exactly 3 outputs.",
+ "elements": [
+  {
+   "id": "nA",
+   "type": "node",
+   "cx": 24,
+   "cy": 64,
+   "r": 18,
+   "label": "A",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nB",
+   "type": "node",
+   "cx": 616,
+   "cy": 64,
+   "r": 18,
+   "label": "B",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nC",
+   "type": "node",
+   "cx": 24,
+   "cy": 124,
+   "r": 18,
+   "label": "C",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "eA_C",
+   "type": "arrow",
+   "from": "nA",
+   "to": "nC",
+   "head": "end",
+   "tone": "muted",
+   "hidden": true
+  },
+  {
+   "id": "sAC",
+   "type": "arrow",
+   "from": "nA",
+   "to": "nC",
+   "head": "end",
+   "tone": "info"
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 24,
+   "y": 164,
+   "cellW": 110,
+   "cellH": 26,
+   "rows": [
+    [
+     "run",
+     "output"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 96
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 286,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three statements print a, b, c. The only constraint is A before C (edge A→C). B is free — it may run before A, between A and C, or after C. Enumerate the interleavings that respect the graph.",
+   "patches": []
+  },
+  {
+   "caption": "Legal order A → B → C prints 'abc'. Every arrow is respected, so this run is possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "run",
+        "output"
+       ],
+       [
+        "A B C",
+        "abc"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Legal order A → C → B prints 'acb'. Every arrow is respected, so this run is possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "run",
+        "output"
+       ],
+       [
+        "A B C",
+        "abc"
+       ],
+       [
+        "A C B",
+        "acb"
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Legal order B → A → C prints 'bac'. Every arrow is respected, so this run is possible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "run",
+        "output"
+       ],
+       [
+        "A B C",
+        "abc"
+       ],
+       [
+        "A C B",
+        "acb"
+       ],
+       [
+        "B A C",
+        "bac"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order C → A → B is IMPOSSIBLE: C runs before A, violating the edge A→C. Any run of the program must respect every arrow, so this output can never appear.",
+   "patches": [
+    {
+     "id": "nC",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order C → B → A is IMPOSSIBLE: C runs before A, violating the edge A→C. Any run of the program must respect every arrow, so this output can never appear.",
+   "patches": [
+    {
+     "id": "nC",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Order B → C → A is IMPOSSIBLE: C runs before A, violating the edge A→C. Any run of the program must respect every arrow, so this output can never appear.",
+   "patches": [
+    {
+     "id": "nB",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Orders with C before A violate the edge A→C and can never happen. Exactly 3 outputs are possible: abc, acb, bac. Counting possible outputs = counting topological orders when statements are atomic.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "run",
+        "output"
+       ],
+       [
+        "A B C",
+        "abc"
+       ],
+       [
+        "A C B",
+        "acb"
+       ],
+       [
+        "B A C",
+        "bac"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 possible outputs"
+     }
+    }
+   ]
+  }
+ ]
+}

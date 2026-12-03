@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "title": "Every legal run = one topological order (count them all)",
+ "width": 640,
+ "height": 548,
+ "narrow": {
+  "width": 340,
+  "height": 548,
+  "below": 560
+ },
+ "intro": "The precedence graph S1→S3, S2→S3, S3→S5, S4→S5 has 8 topological orders. Watch one order being walked through the ready set, then the full list.",
+ "elements": [
+  {
+   "id": "nS1",
+   "type": "node",
+   "cx": 24,
+   "cy": 64,
+   "r": 17,
+   "label": "S1",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS2",
+   "type": "node",
+   "cx": 320,
+   "cy": 64,
+   "r": 17,
+   "label": "S2",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 170
+   }
+  },
+  {
+   "id": "nS3",
+   "type": "node",
+   "cx": 24,
+   "cy": 120,
+   "r": 17,
+   "label": "S3",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "nS4",
+   "type": "node",
+   "cx": 616,
+   "cy": 64,
+   "r": 17,
+   "label": "S4",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true,
+   "narrow": {
+    "cx": 316
+   }
+  },
+  {
+   "id": "nS5",
+   "type": "node",
+   "cx": 24,
+   "cy": 176,
+   "r": 17,
+   "label": "S5",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "mono": true
+  },
+  {
+   "id": "xS1_S3",
+   "type": "arrow",
+   "from": "nS1",
+   "to": "nS3",
+   "head": "end",
+   "tone": "info"
+  },
+  {
+   "id": "xS2_S3",
+   "type": "arrow",
+   "from": "nS2",
+   "to": "nS3",
+   "head": "end",
+   "tone": "info"
+  },
+  {
+   "id": "xS3_S5",
+   "type": "arrow",
+   "from": "nS3",
+   "to": "nS5",
+   "head": "end",
+   "tone": "info"
+  },
+  {
+   "id": "xS4_S5",
+   "type": "arrow",
+   "from": "nS4",
+   "to": "nS5",
+   "head": "end",
+   "tone": "info"
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 24,
+   "y": 216,
+   "cell": 44,
+   "cap": 5,
+   "items": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "label": "ready set",
+   "mono": true
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 24,
+   "y": 282,
+   "cellW": 150,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "order"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "cellW": 120
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 24,
+   "y": 516,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The fork/join program of GATE 1996 gives this graph: S1→S3, S2→S3, S3→S5, S4→S5. Initially the statements with no predecessors — S1, S2, S4 — are ready.",
+   "patches": []
+  },
+  {
+   "caption": "Run S2. Now finished: S2. Ready next: S1, S4. Only orders that respect every arrow are legal.",
+   "patches": [
+    {
+     "id": "nS2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "S1",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Run S1. Now finished: S1 S2. Ready next: S3, S4. Only orders that respect every arrow are legal.",
+   "patches": [
+    {
+     "id": "nS1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "1",
+        "S1 S2 S3 S4 S5"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Run S3. Now finished: S1 S2 S3. Ready next: S4. Only orders that respect every arrow are legal.",
+   "patches": [
+    {
+     "id": "nS3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "1",
+        "S1 S2 S3 S4 S5"
+       ],
+       [
+        "2",
+        "S1 S2 S4 S3 S5"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Run S4. Now finished: S1 S2 S3 S4. Ready next: S5. Only orders that respect every arrow are legal.",
+   "patches": [
+    {
+     "id": "nS4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "S5"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "1",
+        "S1 S2 S3 S4 S5"
+       ],
+       [
+        "2",
+        "S1 S2 S4 S3 S5"
+       ],
+       [
+        "3",
+        "S1 S4 S2 S3 S5"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Run S5. Now finished: S1 S2 S3 S4 S5. Ready next: —. Only orders that respect every arrow are legal.",
+   "patches": [
+    {
+     "id": "nS5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "1",
+        "S1 S2 S3 S4 S5"
+       ],
+       [
+        "2",
+        "S1 S2 S4 S3 S5"
+       ],
+       [
+        "3",
+        "S1 S4 S2 S3 S5"
+       ],
+       [
+        "4",
+        "S2 S1 S3 S4 S5"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why not S3 first? S3 has predecessors S1 and S2, so it is not in the ready set until both have run — any order starting with S3 is illegal. The ready set is the whole test.",
+   "patches": [
+    {
+     "id": "nS3",
+     "set": {
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 8 topological orders of the graph, enumerated by always picking a ready statement: 8 legal execution orders for this program. Any run of the program follows exactly one of them.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "order"
+       ],
+       [
+        "1",
+        "S1 S2 S3 S4 S5"
+       ],
+       [
+        "2",
+        "S1 S2 S4 S3 S5"
+       ],
+       [
+        "3",
+        "S1 S4 S2 S3 S5"
+       ],
+       [
+        "4",
+        "S2 S1 S3 S4 S5"
+       ],
+       [
+        "5",
+        "S2 S1 S4 S3 S5"
+       ],
+       [
+        "6",
+        "S2 S4 S1 S3 S5"
+       ],
+       [
+        "7",
+        "S4 S1 S2 S3 S5"
+       ],
+       [
+        "8",
+        "S4 S2 S1 S3 S5"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 legal orders"
+     }
+    }
+   ]
+  }
+ ]
+}
