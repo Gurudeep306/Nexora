@@ -1,0 +1,321 @@
+{
+ "version": 1,
+ "title": "The I/O stack: from read() to the spinning disk",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "An application's read() travels down through the kernel's I/O subsystem to a device driver, then to the controller and the device. Watch each layer light up with its job.",
+ "elements": [
+  {
+   "id": "app",
+   "type": "box",
+   "x": 60,
+   "y": 60,
+   "w": 520,
+   "h": 44,
+   "label": "application: read(fd, buf, n)",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "sys",
+   "type": "box",
+   "x": 60,
+   "y": 116,
+   "w": 520,
+   "h": 44,
+   "label": "system call trap -> kernel mode",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "app",
+   "to": "sys",
+   "head": "end"
+  },
+  {
+   "id": "vfs",
+   "type": "box",
+   "x": 60,
+   "y": 172,
+   "w": 520,
+   "h": 44,
+   "label": "kernel I/O subsystem (VFS): name lookup, buffer cache, scheduling",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "sys",
+   "to": "vfs",
+   "head": "end"
+  },
+  {
+   "id": "drv",
+   "type": "box",
+   "x": 60,
+   "y": 228,
+   "w": 520,
+   "h": 44,
+   "label": "device driver: builds the command, arms DMA/interrupt",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "vfs",
+   "to": "drv",
+   "head": "end"
+  },
+  {
+   "id": "ctl",
+   "type": "box",
+   "x": 60,
+   "y": 284,
+   "w": 520,
+   "h": 44,
+   "label": "device controller: registers + local buffer",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "drv",
+   "to": "ctl",
+   "head": "end"
+  },
+  {
+   "id": "dev",
+   "type": "box",
+   "x": 60,
+   "y": 340,
+   "w": 520,
+   "h": 44,
+   "label": "the device",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 10
+   }
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "ctl",
+   "to": "dev",
+   "head": "end"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 410,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The application calls read()/write() — it never sees the device, only the file descriptor.",
+   "patches": [
+    {
+     "id": "app",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The application calls read()/write() — it never sees the device, only the file descriptor. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The system call traps into the kernel; the kernel checks the fd and permissions.",
+   "patches": [
+    {
+     "id": "sys",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The system call traps into the kernel; the kernel checks the fd and permissions. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The VFS layer resolves the file, serves the read from the buffer cache if the block is cached, else queues a block I/O request.",
+   "patches": [
+    {
+     "id": "vfs",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The VFS layer resolves the file, serves the read from the buffer cache if the block is cached, else queues a block I/O request. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The device driver translates the request into device commands (e.g. READ sector 7), programs the controller, and arms DMA or the interrupt.",
+   "patches": [
+    {
+     "id": "drv",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The device driver translates the request into device commands (e.g. READ sector 7), programs the controller, and arms DMA or the interrupt. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The controller executes the command on the device and buffers the data.",
+   "patches": [
+    {
+     "id": "ctl",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The controller executes the command on the device and buffers the data. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The device does the physical work; when done it interrupts (or the DMA finishes), and the driver completes the request.",
+   "patches": [
+    {
+     "id": "dev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The device does the physical work; when done it interrupts (or the DMA finishes), and the driver completes the request. is active now",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A driver is the kernel module that knows ONE device family: it speaks the controller's register protocol. GATE 2001-a-22: a disk requires a device driver; a register, a cache or main memory does not — those are CPU/memory hardware, not I/O devices.",
+   "patches": [
+    {
+     "id": "drv",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "driver = the device-specific kernel code",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary of the path: application -> system call -> kernel I/O subsystem -> device driver -> controller -> device, and data flows back the same way (or straight to memory via DMA).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "app -> syscall -> kernel -> driver -> controller -> device",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

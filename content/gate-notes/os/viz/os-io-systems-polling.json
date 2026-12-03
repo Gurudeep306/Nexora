@@ -1,0 +1,2335 @@
+{
+ "version": 1,
+ "title": "Polling (busy-wait): the CPU asks 'ready yet?' in a loop",
+ "width": 640,
+ "height": 282,
+ "narrow": {
+  "width": 340,
+  "height": 282,
+  "below": 560
+ },
+ "intro": "A device needs 10.0 ms to get ready. A polling CPU asks every 0.5 ms, each ask costing 50 us. Watch the CPU's timeline fill with amber poll slivers.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "CPU busy-waits for a device that needs 10 ms",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 14,
+   "bars": [
+    {
+     "from": 0,
+     "to": 0.05,
+     "label": "poll",
+     "tone": "warning",
+     "fill": "warning"
+    }
+   ],
+   "cursor": 0,
+   "label": "CPU timeline (ms)",
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 130,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value",
+     "meaning"
+    ],
+    [
+     "polls",
+     "20",
+     "one per 0.5 ms"
+    ],
+    [
+     "wasted",
+     "950 us",
+     "19 empty polls"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Poll 1 at t = 0.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 0.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 polls so far, 0 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 2 at t = 1.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 1.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2 polls so far, 50 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 3 at t = 1.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 1.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 polls so far, 100 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 4 at t = 2.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 2.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 polls so far, 150 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 5 at t = 2.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver). The amber slivers pile up: polling burns the CPU just to ask.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 2.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 polls so far, 200 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 6 at t = 3.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 3.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 polls so far, 250 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 7 at t = 3.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 3.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "7 polls so far, 300 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 8 at t = 4.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 4.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 polls so far, 350 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 9 at t = 4.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 4.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "9 polls so far, 400 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 10 at t = 5.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver). The amber slivers pile up: polling burns the CPU just to ask.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 5.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 polls so far, 450 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 11 at t = 5.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 5.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "11 polls so far, 500 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 12 at t = 6.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 6.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 polls so far, 550 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 13 at t = 6.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 6.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "13 polls so far, 600 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 14 at t = 7.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 7.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "14 polls so far, 650 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 15 at t = 7.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver). The amber slivers pile up: polling burns the CPU just to ask.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 7.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "15 polls so far, 700 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 16 at t = 8.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 8.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "16 polls so far, 750 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 17 at t = 8.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8.5,
+        "to": 8.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 8.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "17 polls so far, 800 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 18 at t = 9.0 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8.5,
+        "to": 8.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 9.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 9.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "18 polls so far, 850 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 19 at t = 9.5 ms: the CPU asks 'ready?' — each poll costs 50 us of pure overhead (amber sliver).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8.5,
+        "to": 8.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 9.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9.5,
+        "to": 9.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 9.5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "19 polls so far, 900 us wasted",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Poll 20 at t = 10.0 ms: the device is finally ready — this poll does useful work. The amber slivers pile up: polling burns the CPU just to ask.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8.5,
+        "to": 8.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 9.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9.5,
+        "to": 9.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "work",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 10.0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "20th poll finds it ready",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the device is ready the CPU does 4 ms of real work (green). Total: 20 polls, 950 us of CPU burned asking 'ready?' — and the CPU was busy the whole 10 ms wait, so polling keeps 100 % of the CPU hostage.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 0.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 0.5,
+        "to": 0.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1,
+        "to": 1.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 1.5,
+        "to": 1.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 2.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2.5,
+        "to": 2.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 3.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3.5,
+        "to": 3.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 4.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4.5,
+        "to": 4.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 5.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5.5,
+        "to": 5.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 6.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6.5,
+        "to": 6.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7,
+        "to": 7.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 7.5,
+        "to": 7.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 8.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8.5,
+        "to": 8.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 9.05,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9.5,
+        "to": 9.55,
+        "label": "poll",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "work",
+        "tone": "success",
+        "fill": "success"
+       }
+      ],
+      "cursor": 14.0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "quantity",
+        "value",
+        "meaning"
+       ],
+       [
+        "polls",
+        "20",
+        "one per 0.5 ms"
+       ],
+       [
+        "wasted",
+        "950 us",
+        "19 empty polls"
+       ],
+       [
+        "busy-wait",
+        "100 %",
+        "whole 10 ms"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "950 us wasted on 19 empty polls",
+      "weight": "bold",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is the whole cost of polling: the CPU loops on the STATUS register, so during the wait it does nothing else. Fine for a toaster, terrible for a disk — which is why real systems interrupt or use DMA.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "polling = 100 % CPU hostage during the wait",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

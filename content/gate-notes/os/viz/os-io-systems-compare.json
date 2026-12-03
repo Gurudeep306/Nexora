@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "title": "Same transfer, three techniques: CPU cost compared",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "GATE 2001-b-56's disk: 3000 rpm, 16 sectors/track of 1 KB, so one byte passes under the head every 1.2207 us. How much of that time does each technique tie up the CPU?",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "CPU time spent on the same byte-wise disk transfer",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 30,
+   "y": 90,
+   "w": 580,
+   "h": 220,
+   "bars": [
+    {
+     "label": "polling",
+     "value": 100.0,
+     "tone": "danger"
+    }
+   ],
+   "max": 100.0,
+   "unit": " %",
+   "label": "CPU busy with I/O",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 344,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Polling: the CPU loops on the status register for the whole transfer — 100 % of its time is I/O babysitting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "polling",
+        "value": 100.0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "polling: 100 %",
+      "tone": "danger",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interrupt-driven, byte-wise: each byte costs 0.1 us memory + 0.4 us interrupt = 0.5 us of CPU, while the disk takes 1.2207 us per byte — 41.0 % of the time the CPU is inside the ISR.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "polling",
+        "value": 100.0,
+        "tone": "danger"
+       },
+       {
+        "label": "interrupt",
+        "value": 41.0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "interrupt: 41.0 %",
+      "tone": "warning",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMA cycle stealing: the CPU is held up only for the stolen memory cycles, 0.1 us per byte — 8.2 %. One interrupt per block is negligible here.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "polling",
+        "value": 100.0,
+        "tone": "danger"
+       },
+       {
+        "label": "interrupt",
+        "value": 41.0,
+        "tone": "warning"
+       },
+       {
+        "label": "DMA",
+        "value": 8.2,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMA: 8.2 %",
+      "tone": "success",
+      "weight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reading: polling wastes everything, per-byte interrupts waste 41 %, DMA stealing wastes only 8.2 %. That is why disks use DMA and keyboards can get away with interrupts.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "polling",
+        "value": 100.0,
+        "tone": "danger"
+       },
+       {
+        "label": "interrupt",
+        "value": 41.0,
+        "tone": "warning"
+       },
+       {
+        "label": "DMA",
+        "value": 8.2,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMA wins for bulk transfer",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

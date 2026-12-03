@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "title": "I/O hardware: CPU talks to a controller, never to the device",
+ "width": 640,
+ "height": 460,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "A device is never wired straight to the CPU. Between them sits a device controller with three registers — data, status, control — and everything crosses the system bus. Watch one read command travel down and the data travel back.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 170.0,
+   "y": 34,
+   "w": 300,
+   "h": 52,
+   "label": "CPU + memory",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 50.0,
+    "w": 240
+   }
+  },
+  {
+   "id": "bus",
+   "type": "box",
+   "x": 170.0,
+   "y": 116,
+   "w": 300,
+   "h": 28,
+   "label": "system bus (address/data/control)",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 50.0,
+    "w": 240,
+    "size": 10
+   }
+  },
+  {
+   "id": "ctl",
+   "type": "box",
+   "x": 170.0,
+   "y": 170,
+   "w": 300,
+   "h": 60,
+   "label": "device controller",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "x": 50.0,
+    "w": 240
+   }
+  },
+  {
+   "id": "regs",
+   "type": "text",
+   "x": 320.0,
+   "y": 386,
+   "text": "controller registers: data | status | control",
+   "size": 11,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 170.0,
+    "y": 376,
+    "size": 10
+   }
+  },
+  {
+   "id": "dev",
+   "type": "box",
+   "x": 170.0,
+   "y": 304,
+   "w": 300,
+   "h": 52,
+   "label": "the device itself (disk, keyboard, printer…)",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 50.0,
+    "y": 294,
+    "w": 240,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "bus",
+   "head": "end",
+   "label": "command / address"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "bus",
+   "to": "ctl",
+   "head": "end",
+   "label": "to controller registers"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "ctl",
+   "to": "dev",
+   "head": "end",
+   "curve": 0.32
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "dev",
+   "to": "ctl",
+   "head": "end",
+   "label": "data back",
+   "curve": -0.32
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 430,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 420,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU and memory sit on one side of the system bus; the device hangs off the other side through its controller. The CPU can only read and write the controller's registers (memory-mapped I/O) or use special in/out instructions (port-mapped I/O).",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU can only address the controller's registers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The controller holds three registers: DATA (the byte or block being transferred), STATUS (ready/busy/error bits), and CONTROL (the command the CPU writes).",
+   "patches": [
+    {
+     "id": "ctl",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "regs",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "data | status | control registers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 1 of a read: the CPU writes the command (e.g. READ sector 7) into the CONTROL register, over the bus. This is a normal memory write — the controller is just an address.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU -> control register: command"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: the controller raises the BUSY bit in its STATUS register and starts the device — the disk seeks, the keyboard waits for a key. The CPU is free to do something else (or, if polling, to ask again and again).",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "controller drives the device; status = busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: when the device has the data, the controller copies it into its DATA register (or its local buffer for DMA) and clears BUSY / sets a DONE or interrupt bit in STATUS.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "device -> controller: data ready"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4 (programmed I/O): the CPU reads the DATA register to fetch the byte. One byte per CPU load — this is why byte-wise programmed I/O is so expensive (GATE 2001).",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "warning",
+      "label": "CPU fetches 1 byte"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU reads data register: 1 byte per load"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With DMA the controller moves the WHOLE block between its buffer and memory by itself (stealing bus cycles); the CPU only writes the command at the start and gets ONE interrupt at the end.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success",
+      "label": "DMA: whole block"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "DMA: one command, one interrupt, block moved"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory-mapped vs port-mapped: some CPUs map the registers into the normal address space (memory-mapped I/O), others have dedicated IN/OUT instructions (isolated I/O). Same registers, different address space; GATE never asks which a specific machine uses.",
+   "patches": [
+    {
+     "id": "bus",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "memory-mapped I/O vs port-mapped (IN/OUT)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: device -> controller (data/status/control registers) -> bus -> CPU/memory. The CPU issues commands and moves data only through the controller; DMA lets the controller move blocks alone.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU talks to the controller, DMA moves the block",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
