@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Buffering and blocking: 17 s down to 9 s for the same file",
- "width": 640,
+ "width": 560,
  "height": 266,
  "narrow": {
   "width": 340,
@@ -13,16 +13,16 @@
   {
    "id": "hd",
    "type": "text",
-   "x": 320.0,
+   "x": 280.0,
    "y": 40,
-   "text": "GATE 1997-b-74: four ways to read 1000 records of 3200 B",
-   "size": 13,
+   "text": "GATE 1997-b-74: four ways to read 1000 records",
+   "size": 17,
    "anchor": "middle",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 14
    }
   },
   {
@@ -30,7 +30,7 @@
    "type": "table",
    "x": 20,
    "y": 76,
-   "cellW": 200,
+   "cellW": 173.3333,
    "cellH": 26,
    "rows": [
     [
@@ -49,16 +49,16 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 280.0,
    "y": 236,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

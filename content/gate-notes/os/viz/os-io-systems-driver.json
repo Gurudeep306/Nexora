@@ -21,11 +21,11 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -35,15 +35,15 @@
    "y": 116,
    "w": 520,
    "h": 44,
-   "label": "system call trap -> kernel mode",
+   "label": "system call: trap to kernel mode",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -60,15 +60,15 @@
    "y": 172,
    "w": 520,
    "h": 44,
-   "label": "kernel I/O subsystem (VFS): name lookup, buffer cache, scheduling",
+   "label": "kernel I/O subsystem (VFS + cache)",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -85,15 +85,15 @@
    "y": 228,
    "w": 520,
    "h": 44,
-   "label": "device driver: builds the command, arms DMA/interrupt",
+   "label": "device driver: commands + DMA",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -110,15 +110,15 @@
    "y": 284,
    "w": 520,
    "h": 44,
-   "label": "device controller: registers + local buffer",
+   "label": "device controller: registers",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -139,11 +139,11 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -159,13 +159,13 @@
    "x": 320.0,
    "y": 410,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],
@@ -183,7 +183,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The application calls read()/write() — it never sees the device, only the file descriptor. is active now",
+      "text": "application active",
       "tone": "accent"
      }
     }
@@ -202,7 +202,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The system call traps into the kernel; the kernel checks the fd and permissions. is active now",
+      "text": "syscall traps to kernel",
       "tone": "accent"
      }
     }
@@ -221,7 +221,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The VFS layer resolves the file, serves the read from the buffer cache if the block is cached, else queues a block I/O request. is active now",
+      "text": "VFS layer active",
       "tone": "accent"
      }
     }
@@ -240,7 +240,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The device driver translates the request into device commands (e.g. READ sector 7), programs the controller, and arms DMA or the interrupt. is active now",
+      "text": "driver builds commands",
       "tone": "accent"
      }
     }
@@ -259,7 +259,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The controller executes the command on the device and buffers the data. is active now",
+      "text": "controller runs command",
       "tone": "accent"
      }
     }
@@ -278,7 +278,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The device does the physical work; when done it interrupts (or the DMA finishes), and the driver completes the request. is active now",
+      "text": "device does the work",
       "tone": "accent"
      }
     }
@@ -310,7 +310,7 @@
     {
      "id": "note",
      "set": {
-      "text": "app -> syscall -> kernel -> driver -> controller -> device",
+      "text": "app -> syscall -> kernel -> driver -> device",
       "weight": "bold",
       "tone": "success"
      }

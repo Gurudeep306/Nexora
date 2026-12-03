@@ -41,7 +41,7 @@ are worked to the digit here.
 ## Where this fits
 
 Chapter 7's earlier lessons built the file system on top of raw disk blocks; this lesson opens the box
-underneath the disk. The disk-scheduling lesson (Lesson 3) decides the ORDER of requests; this lesson
+underneath the disk. The disk-scheduling lesson of this chapter decides the ORDER of requests; this lesson
 explains how a request actually becomes spinning platters and bytes in memory. Prerequisites from other
 subjects: interrupts and DMA were introduced in Computer Organisation (coa); blocking vs non-blocking
 builds on the process states of Chapter 1.
@@ -49,8 +49,8 @@ builds on the process states of Chapter 1.
 :::table{#radar title="GATE radar: I/O systems and drivers" depth="quick"}
 | What | Detail |
 |:--|:--|
-| PYQs mapped to this lesson | 8 (1992, 1997 ×4, 2001 ×3) |
-| Marks | 3 one-mark (1992 MSQ, 1997-a-22, 2001-a-22); 2 two-mark FILL (1997-b-74 a/b); 2 two-mark FILL (b-74-c is 2 marks); 2001-b-56 c/d are parts of a 5-mark DESC |
+| PYQs mapped to this lesson | 8 (1992 ×1, 1997 ×4, 2001 ×3) |
+| Marks | 1997-a-22 and 2001-a-22 are 1-mark MCQs; 1997-b-74 a/b/c are 1+2+2-mark FILL; 1992-a-2-xii is an MSQ; 2001-b-56 c/d are parts of one descriptive question |
 | Pattern 1 | DMA cycle-stealing: CPU hold-up = memory time / byte time: 2001-b-56-d (≈ 8.2 %) |
 | Pattern 2 | Interrupt overhead per byte: CPU % = (mem + interrupt) / byte time: 2001-b-56-c (≈ 41 %) |
 | Pattern 3 | Elapsed time with/without buffering and blocking factor: 1997-b-74 a/b/c (17 s, 14.003 s, 9.006 s) |
@@ -160,11 +160,52 @@ return. Is polling reasonable here?
 Polling costs 20 µs of CPU; interrupting costs 5 µs of overhead but frees the CPU for 20 µs of other work.
 :::
 
+:::step{why="If the CPU has nothing else to do, the polling loop costs exactly the 20 µs wait — no interrupt machinery is needed at all."}
+Polling total = 20 µs of CPU, zero overhead; interrupting = 5 µs overhead + 20 µs of freed CPU.
+:::
+
 :::answer
 Both are defensible, but if the CPU has nothing else to do, polling at 20 µs is simpler and cheaper than
 a 5 µs interrupt dance. The rule of thumb: poll when the wait is shorter than (or comparable to) the
 interrupt overhead; interrupt when the wait is long. GATE never asks this numerically — it asks the
 opposite: that polling during a LONG wait wastes the whole CPU.
+:::
+::::
+
+::::example{#ex-io-17 level="easy" title="Polls when the wait is not a multiple of the interval" depth="standard"}
+A device needs 7 ms to get ready. The CPU polls every 0.3 ms and each poll costs 40 µs. How many polls
+happen, and how much CPU time is wasted on polls that find "not ready"?
+
+:::step{why="The number of polls is the wait divided by the interval, rounded UP — 7/0.3 = 23.33, so 24 polls."}
+$\\lceil 7 / 0.3 \\rceil = 24$ polls.
+:::
+
+:::step{why="Only the last poll finds the device ready; the other 23 are pure overhead."}
+$23 \\times 40\\ \\mu s = 920\\ \\mu s$ wasted.
+:::
+
+:::answer
+24 polls, 920 µs wasted — and the CPU was spinning for the whole 7 ms. Rounding up matters: answering 23
+polls forgets that a partial interval still costs a full poll.
+:::
+::::
+
+::::example{#ex-io-18 level="medium" title="Polling a slow device: the CPU is the bottleneck" depth="standard"}
+A disk needs 40 ms to answer a request. With polling the CPU spins for the entire 40 ms; with
+interrupts the CPU runs one 1 ms ISR at the end. How much CPU time does each technique spend on this
+one request, and what could the CPU do with the difference?
+
+:::step{why="Polling: the CPU is busy for the whole wait."}
+$40\\ \\text{ms} = 40000\\ \\mu s$ of CPU.
+:::
+
+:::step{why="Interrupt-driven: only the ISR runs on the CPU."}
+$1\\ \\text{ms} = 1000\\ \\mu s$ of CPU.
+:::
+
+:::answer
+40000 µs vs 1000 µs: polling spends 40× more CPU on the same request, and the 39 ms saved can run other
+processes. This is the whole argument against polling for slow devices.
 :::
 ::::
 
@@ -240,6 +281,42 @@ $100 \times 0.7 / 0.9766 \approx 71.7\%$.
 :::answer
 ≈ 71.7 % of the time the CPU is inside the ISR. Byte-wise interrupts are ruinous on a fast disk — the
 fix is DMA (next section) or block-wise interrupts.
+:::
+::::
+
+::::example{#ex-io-19 level="medium" title="Per-byte vs per-block interrupt overhead" depth="standard"}
+A device transfers 4 KB blocks. Memory copy costs 0.2 µs per byte and the interrupt overhead is 0.5 µs.
+Compare the CPU time for one block when the ISR moves bytes one at a time vs one interrupt per block.
+
+:::step{why="Byte-wise: every byte pays the interrupt overhead plus the memory copy."}
+$4096 \\times (0.2 + 0.5) = 4096 \\times 0.7 = 2867.2\\ \\mu s$.
+:::
+
+:::step{why="Block-wise: the memory copy is still per byte, but the 0.5 µs overhead is paid ONCE."}
+$4096 \\times 0.2 + 0.5 = 819.2 + 0.5 = 819.7\\ \\mu s$.
+:::
+
+:::answer
+2867.2 µs vs 819.7 µs — per-byte interrupts cost 3.5× more CPU for the same block. GATE 2001-b-56-c is the
+per-byte case; DMA removes the overhead entirely.
+:::
+::::
+
+::::example{#ex-io-20 level="gate" title="Interrupt percentage on a 7200 rpm disk" depth="standard"}
+A disk spins at 7200 rpm with 32 sectors of 512 B per track. Memory time is 0.1 µs/byte and the interrupt
+overhead 0.3 µs. If the transfer is byte-wise interrupt-driven, what percentage of the time is the CPU busy?
+
+:::step{why="Revolution: 60000/7200 = 8.333 ms; sector: 8.333/32 = 0.2604 ms = 260.4 µs; byte: 260.4/512 ≈ 0.5086 µs."}
+$b \\approx 0.5086\\ \\mu s$.
+:::
+
+:::step{why="CPU per byte = 0.1 + 0.3 = 0.4 µs; percentage = 0.4/0.5086 × 100."}
+$100 \\times 0.4 / 0.5086 \\approx 78.6\\%$.
+:::
+
+:::answer
+≈ 78.6 % — on a faster disk the same per-byte overhead is even more ruinous (a 10000 rpm disk would push
+it past 100 %, meaning the CPU literally cannot keep up byte-wise). Bulk transfer must use DMA.
 :::
 ::::
 
@@ -389,6 +466,47 @@ DMA avoids.
 :::
 ::::
 
+::::example{#ex-io-21 level="medium" title="Stolen cycles for a 2 KB block" depth="standard"}
+On the GATE 2001 disk (byte time ≈ 1.2207 µs), a 2048-byte block is moved by DMA with m = 0.1 µs/byte.
+How much CPU time is stolen, and what fraction of the block's transfer time is that?
+
+:::step{why="Stolen time = bytes × memory time per byte."}
+$2048 \\times 0.1 = 204.8\\ \\mu s$.
+:::
+
+:::step{why="The block's wall-clock transfer time is 2048 × 1.2207 ≈ 2500 µs, so the fraction is 204.8/2500."}
+$204.8 / 2500 = 0.08192$, i.e. 8.192 %.
+:::
+
+:::answer
+204.8 µs stolen = 8.192 % of the transfer time — the same m/b ratio as one byte, because both scale with the
+byte count. The CPU runs the other 91.8 %.
+:::
+::::
+
+::::example{#ex-io-22 level="gate" title="A disk so fast the CPU cannot keep up byte-wise" depth="standard"}
+A disk spins at 10000 rpm with 40 sectors of 1 KB per track. Memory time is 0.05 µs/byte, interrupt
+overhead 0.2 µs. Find (a) the CPU % for byte-wise interrupt-driven transfer and (b) the DMA hold-up %.
+
+:::step{why="Revolution: 6 ms; sector: 6/40 = 0.15 ms = 150 µs; byte: 150/1024 ≈ 0.1465 µs."}
+$b \\approx 0.1465\\ \\mu s$.
+:::
+
+:::step{why="(a) CPU per byte = 0.05 + 0.2 = 0.25 µs, which is MORE than the 0.1465 µs the disk takes per byte."}
+$100 \\times 0.25 / 0.1465 \\approx 170.6\\%$ — over 100 %: byte-wise interrupts cannot keep up at all.
+:::
+
+:::step{why="(b) DMA steals only the memory cycle: 0.05 µs per byte."}
+$100 \\times 0.05 / 0.1465 \\approx 34.1\\%$.
+:::
+
+:::answer
+(a) ≈ 170.7 % (impossible — the ISR queue would grow without bound), (b) ≈ 34.1 %. Percentages above 100 %
+are the tell-tale sign that per-byte servicing is too slow for the device rate; only DMA (or block-wise
+transfer) keeps up.
+:::
+::::
+
 ## Device drivers
 
 A shop where every servant speaks a different dialect needs a translator who knows each one. The **device
@@ -414,6 +532,10 @@ Which of the following requires a device driver: (A) a CPU register, (B) the cac
 Only the disk is an I/O device with a controller and commands.
 :::
 
+:::step{why="The disk hangs off the bus behind a controller with CONTROL/STATUS/DATA registers — exactly the register protocol a driver speaks."}
+open("/dev/sda") dispatches to the disk driver via the device number.
+:::
+
 :::answer
 (D) the disk. GATE 2001-a-22's answer is D for exactly this reason.
 :::
@@ -423,6 +545,61 @@ Only the disk is an I/O device with a controller and commands.
 GATE 2001-a-22: only the disk requires a device driver. **Common mistake:** picking "cache" or "main
 memory" — those are not I/O devices; they sit on the memory bus, not behind a controller with commands.
 :::
+
+::::example{#ex-io-23 level="easy" title="Which of these need a device driver?" depth="quick"}
+Which of the following need a device driver: (i) a keyboard, (ii) a TLB, (iii) a network card, (iv) the
+CPU's program counter?
+
+:::step{why="A driver serves an external device behind a controller with a command protocol: keyboard and NIC qualify."}
+(i) and (iii) are I/O devices with controllers.
+:::
+
+:::step{why="The TLB and the program counter are CPU-internal hardware — no controller, no command set, no driver."}
+(ii) and (iv) are reached by the CPU directly.
+:::
+
+:::answer
+Only the keyboard and the network card. TLBs, caches, registers and main memory are not I/O devices, so no
+driver exists for them (GATE 2001-a-22's trap is exactly this).
+:::
+::::
+
+::::example{#ex-io-24 level="easy" title="How /dev picks the driver" depth="standard"}
+A device file /dev/sda has device number (major 8, minor 0). Explain how an open("/dev/sda") reaches the
+right driver.
+
+:::step{why="Every device file carries a device number in its inode; the major number selects the driver, the minor selects the unit."}
+open() reads the inode of /dev/sda → (8, 0).
+:::
+
+:::step{why="The kernel's device table maps major 8 to the SCSI disk driver, which handles minor 0 = the whole disk."}
+The driver's open routine runs with the minor number as its argument.
+:::
+
+:::answer
+(major, minor) = (8, 0): the major number indexes the kernel's driver table, the minor number tells that
+driver which physical unit (here the whole disk) is being opened. This is the name-resolution service of
+the kernel I/O subsystem.
+:::
+::::
+
+::::example{#ex-io-25 level="medium" title="Mapping generic operations to device commands" depth="standard"}
+A driver must implement open/read/write/ioctl/close for its device. For a disk controller with registers
+DATA, STATUS, CONTROL, what does each generic call translate into?
+
+:::step{why="read/write become a command written to CONTROL (e.g. READ sector n) plus arming the interrupt or DMA."}
+read(fd, buf, n) → CONTROL := READ sector n; wait for DONE.
+:::
+
+:::step{why="ioctl writes device-specific control values straight into CONTROL; open/close set up and tear down the driver's per-open state."}
+ioctl(fd, cmd) → CONTROL := cmd; open/close → driver state only, no device traffic necessarily.
+:::
+
+:::answer
+The driver is the translator: generic file operations → register writes (CONTROL), data movement (DATA via
+CPU or DMA), and completion (STATUS/interrupt). The rest of the kernel never sees these registers.
+:::
+::::
 
 ## The kernel I/O subsystem
 
@@ -445,6 +622,79 @@ a controller, DMA setups, interrupts).
 
 The next three sections detail the three services GATE actually examines numerically or conceptually:
 buffering, caching, spooling.
+
+::::example{#ex-io-26 level="easy" title="Name resolution in action" depth="standard"}
+A process calls open("/dev/sda1", O_RDONLY). What does the kernel I/O subsystem do before any driver code
+runs?
+
+:::step{why="The path is resolved component by component through the directory tree to the inode of /dev/sda1."}
+/dev/sda1's inode holds the device number (major 8, minor 1).
+:::
+
+:::step{why="The kernel sees it is a device file, extracts (major, minor), and dispatches open to the driver registered for major 8."}
+Driver table[8].open(minor=1) runs.
+:::
+
+:::answer
+Path → inode → device number → driver table lookup → driver's open. The driver is chosen by the MAJOR
+number; the minor number selects the partition. No driver code runs before this resolution.
+:::
+::::
+
+::::example{#ex-io-27 level="easy" title="Error handling hides retries" depth="standard"}
+A disk command fails twice with an error bit in STATUS, then succeeds on the third try. What does the
+calling process see, and what did the kernel do?
+
+:::step{why="The kernel I/O subsystem retries the command itself (here twice) before reporting anything."}
+The driver re-issues the command on ERROR.
+:::
+
+:::step{why="Only if all retries fail (or the sector is found bad and remapped) does the process see a failure — errno = EIO."}
+The process's read() returns success after the third try.
+:::
+
+:::answer
+The process sees a normal successful read; the kernel silently retried twice. EIO reaches the application
+only after the kernel's own retries and remapping are exhausted.
+:::
+::::
+
+::::example{#ex-io-28 level="medium" title="Protection on a device file" depth="standard"}
+The device file /dev/sda has mode 660 (rw-rw----), owner root, group disk. Process P runs as user alice,
+who is NOT in group disk. What happens when P calls open("/dev/sda", O_RDWR)?
+
+:::step{why="Device files are ordinary files with permission bits; the check uses exactly one class — alice is 'other' here."}
+Other's bits are --- (0), so the open is denied.
+:::
+
+:::step{why="The kernel returns -1 with errno = EACCES before any driver code runs."}
+Only members of group disk (or root) may open the raw disk.
+:::
+
+:::answer
+open fails with EACCES: protection in the I/O subsystem is just normal file-permission checking on the
+/dev entry. This is why raw-disk access is restricted to privileged users.
+:::
+::::
+
+::::example{#ex-io-29 level="medium" title="I/O scheduling reorders requests (LOOK)" depth="standard"}
+The disk head is at block 20 and the kernel I/O scheduler holds pending requests for blocks 5 and 22, in
+that arrival order. Under LOOK (toward higher block numbers first), in what order are they served, what is
+the total head movement, and how does it compare with serving them in arrival order?
+
+:::step{why="LOOK services toward higher numbers first: 22, then reverses to 5."}
+Order: 22, then 5. Movement = (22−20) + (22−5) = 2 + 17 = 19 blocks.
+:::
+
+:::step{why="Arrival order (FCFS) would serve 5 first, then 22: movement = (20−5) + (22−5) = 15 + 17 = 32 blocks."}
+FCFS costs 32 blocks here.
+:::
+
+:::answer
+LOOK: 22 → 5, total 19 blocks, versus 32 blocks in arrival order. The kernel I/O subsystem reorders queued
+requests to cut total head movement — the disk-scheduling lesson of this chapter computes these orders.
+:::
+::::
 
 ## Buffering
 
@@ -493,6 +743,10 @@ the CPU needs 2 ms per record. No buffering. Find the elapsed time.
 Total = $500 \times 12 = 6000$ ms.
 :::
 
+:::step{why="Without a buffer nothing overlaps: the device access, the transfer and the processing all happen one after another per record."}
+Access dominates here (5 ms of the 12 ms), which is why blocking beats buffering in this family.
+:::
+
 :::answer
 6 s. Every record pays the access time again — access dominates, which is why blocking (fewer
 accesses) beats buffering (overlap) in these questions.
@@ -504,6 +758,10 @@ Same device and records as example 09, but now one buffer always reads ahead. Fi
 
 :::step{why="Each read takes a + t = 10 ms; processing is 2 ms. Since 10 > 2, reads dominate the overlap."}
 $T_1 = 10 + 499 \times 10 + 2 = 5002$ ms.
+:::
+
+:::step{why="The device reads record i+1 into the buffer while the CPU processes record i; the slower side sets the pace."}
+Reads (10 ms) are the bottleneck, so the formula charges max(10, 2) = 10 per step.
 :::
 
 :::answer
@@ -518,6 +776,10 @@ elapsed time.
 
 :::step{why="One block = 4000 B, transfer = 4000/200000 s = 20 ms; one access+block read = 5 + 20 = 25 ms; 125 blocks."}
 $T = 25 + 124 \times \max(25, 8) + 8 = 25 + 124 \times 25 + 8$.
+:::
+
+:::step{why="Packing 4 records per block cuts the number of accesses from 500 to 125 — the 5 ms access is paid 125 times, not 500."}
+Blocking trades transfer time for far fewer accesses.
 :::
 
 :::answer
@@ -545,6 +807,46 @@ the CPU is slower, one buffer already achieves full overlap.
 
 :::viz{#buf-types-viz spec="os-io-systems-buf-types" mode="animate" depth="standard"}
 :::
+
+::::example{#ex-io-30 level="medium" title="Double buffering when the device is the bottleneck" depth="standard"}
+A device has access 8 ms and transfers a record in 2 ms; the CPU needs 4 ms per record; 200 records.
+Compare no buffering, one buffer, two buffers.
+
+:::step{why="No buffering: 200 × (8+2+4) = 2800 ms, all serial."}
+$T_0 = 2800$ ms.
+:::
+
+:::step{why="One buffer: reads (10 ms) overlap processing (4 ms), so reads dominate: 10 + 199 × 10 + 4 = 2004 ms."}
+$T_1 = 2004$ ms.
+:::
+
+:::step{why="Two buffers: max(200 × 10, 10 + 200 × 4) = max(2000, 810) = 2000 ms — the last read is no longer unoverlapped."}
+$T_2 = 2000$ ms.
+:::
+
+:::answer
+2800 → 2004 → 2000 ms. Here the device (10 ms per read) is the bottleneck, so double buffering buys only the
+final unoverlapped read (4 ms); contrast ex-io-12, where the CPU was the bottleneck.
+:::
+::::
+
+::::example{#ex-io-31 level="gate" title="Blocking factor 4 on the GATE 1997 device" depth="standard"}
+Same device as GATE 1997-b-74 (a = 10 ms, t = 4 ms, p = 3 ms, n = 1000 records), but records are packed
+4 per block and one buffer reads ahead. Find the elapsed time.
+
+:::step{why="One block = 4 records, transfer = 16 ms; one access + block read = 10 + 16 = 26 ms; 250 blocks; last block's processing = 12 ms."}
+$T = 26 + 249 \\times \\max(26, 12) + 12$.
+:::
+
+:::step{why="Since 26 > 12, the device dominates every step."}
+$T = 26 + 249 \\times 26 + 12 = 26 + 6474 + 12 = 6512$ ms.
+:::
+
+:::answer
+6512 ms = 6.512 s — better than bf=2 (9.006 s) and far better than no blocking (17 s): each access now serves
+4 records instead of 2.
+:::
+::::
 
 :::note{#buffering-gate-note title="Why this matters in GATE" depth="quick"}
 GATE 1997-b-74 is the model: compute transfer time per record first, then apply the formula for the
@@ -586,6 +888,54 @@ disk read into a ~1.6 ms average.
 :::
 ::::
 
+::::example{#ex-io-32 level="medium" title="Cache average with a high hit ratio" depth="standard"}
+A block cache has hit ratio 0.9, memory access 0.1 ms, disk access 10 ms. What is the average read time?
+
+:::step{why="Weighted average: 0.9 × 0.1 + 0.1 × 10."}
+$0.09 + 1.0 = 1.09$ ms.
+:::
+
+:::step{why="Compare with always hitting the disk (10 ms): the cache cuts the average by a factor of ~9."}
+$10 / 1.09 \\approx 9.2$.
+:::
+
+:::answer
+1.09 ms on average — the same weighted-average (EMAT) pattern as the TLB.
+:::
+::::
+
+::::example{#ex-io-33 level="medium" title="Hit ratio needed for a target average" depth="standard"}
+A cache has memory access 0.1 ms and disk access 10 ms. What hit ratio makes the average access time 2 ms?
+
+:::step{why="Solve h × 0.1 + (1−h) × 10 = 2, i.e. 10 − 9.9h = 2."}
+$h = 8 / 9.9 \\approx 0.808$.
+:::
+
+:::step{why="Set up the weighted average with unknown h and collect terms: h×0.1 + 10 − 10h = 2."}
+$10 - 9.9h = 2$.
+:::
+
+:::answer
+A hit ratio of about 0.808 (≈ 81 %). Even a large disk latency can be tamed if most reads hit.
+:::
+::::
+
+::::example{#ex-io-34 level="easy" title="Cache average with a lower hit ratio" depth="quick"}
+A block cache has hit ratio 0.7, memory access 0.2 ms, disk access 20 ms. What is the average read time?
+
+:::step{why="Weighted average: 0.7 × 0.2 + 0.3 × 20."}
+$0.14 + 6.0 = 6.14$ ms.
+:::
+
+:::step{why="The miss share is 1 − 0.7 = 0.3, and misses cost the full 20 ms disk access."}
+Average = hit×mem + miss×disk — never an unweighted average.
+:::
+
+:::answer
+6.14 ms — with only 70 % hits the slow disk still dominates the average.
+:::
+::::
+
 :::note{#cache-gate-note title="Why this matters in GATE" depth="quick"}
 Cache questions (e.g. GATE 2016-2) give a miss-rate curve and ask for average latency: average =
 hit×mem + miss×disk, computed per point. **Common mistake:** averaging the latencies instead of
@@ -616,9 +966,65 @@ Disk writes to the spool are negligible. When does the last page come out?
 $350 \times 10 = 3500$ ms.
 :::
 
+:::step{why="Each submitter was freed after only its disk write to the spool, not after the 3.5 s of printing."}
+That decoupling is the whole point of spooling.
+:::
+
 :::answer
 3.5 s after the first page starts — and each submitter was freed after only its disk write, not after
 3.5 s of waiting. That is the point of spooling.
+:::
+::::
+
+::::example{#ex-io-35 level="easy" title="Spooling four print jobs" depth="quick"}
+Four jobs of 25, 75, 50 and 150 pages are submitted to a spooled printer that prints 4 ms per page. Disk
+writes to the spool are negligible. When does the last page come out?
+
+:::step{why="Total pages = 25+75+50+150 = 300; the printer works through them at 4 ms each."}
+$300 \\times 4 = 1200$ ms.
+:::
+
+:::step{why="The daemon prints the spooled files one at a time in submission order, so the last page is simply the last page of the queue."}
+Order does not change the total: sum(pages) × per-page time.
+:::
+
+:::answer
+1200 ms = 1.2 s after printing starts — and each submitter returned after only its disk write.
+:::
+::::
+
+::::example{#ex-io-36 level="medium" title="What spooling saves the submitter" depth="standard"}
+A 200-page job is submitted to a line printer printing 10 ms per page. With spooling (disk write
+negligible) vs without, how long does the submitting process wait before it can continue?
+
+:::step{why="Without spooling the process waits for the printer: 200 × 10 ms = 2000 ms."}
+Direct: 2000 ms of waiting.
+:::
+
+:::step{why="With spooling the kernel writes the output to a disk file and returns immediately."}
+Spooled: ≈ 0 ms (one disk write).
+:::
+
+:::answer
+2000 ms → ≈ 0 ms for the submitter; the daemon prints the job in the background. That is the entire point
+of spooling.
+:::
+::::
+
+::::example{#ex-io-37 level="easy" title="Which devices are spooled?" depth="quick"}
+Which of these are typically spooled: (i) a line printer shared by many jobs, (ii) the swap area of a
+virtual memory system, (iii) a plotter, (iv) an interactive keyboard?
+
+:::step{why="Spooling targets slow, shared, single-copy peripheral devices: printer and plotter qualify."}
+(i) and (iii) are spooled.
+:::
+
+:::step{why="Swap space is paging (virtual memory), and a keyboard is interactive input — neither is spooled."}
+(ii) and (iv) are not.
+:::
+
+:::answer
+The line printer and the plotter (GATE 1992-a-2-xii: the shared line printer is the spooled device).
 :::
 ::::
 
@@ -761,6 +1167,61 @@ waiting. poll() gives the middle ground: block until ready, then read.
 :::
 ::::
 
+::::example{#ex-io-38 level="medium" title="What poll() actually does" depth="standard"}
+A process has three open pipes and wants to read from whichever gets data first. It calls
+poll(fds, 3, 5000). Describe what poll does and what it does NOT do.
+
+:::step{why="poll() blocks the process until at least one fd is ready (or 5 s elapse); it returns the count of ready fds and sets revents."}
+Here it returned 1 with POLLIN set on one pipe (see Program 3's output).
+:::
+
+:::step{why="poll() moves NO data — after it returns, the process still calls read() itself."}
+The read of the byte happens separately.
+:::
+
+:::answer
+poll() = "sleep until one of these fds is ready, then tell me which" — a readiness wait, not a data
+transfer. It combines blocking (no CPU burned) with non-blocking reads (the actual read never waits).
+:::
+::::
+
+::::example{#ex-io-39 level="medium" title="Non-blocking vs asynchronous: both return early" depth="standard"}
+A process issues a read in two ways: (i) the fd has O_NONBLOCK, (ii) an asynchronous aio_read with a
+completion callback. In each case, when does the call return and when does the process get the data?
+
+:::step{why="Non-blocking: the call returns immediately — with the data if it was ready, else −1/EAGAIN; the process must retry until it succeeds."}
+Return: at once. Data: only on a later successful retry.
+:::
+
+:::step{why="Asynchronous: the call returns immediately and the kernel later delivers the data into the buffer plus a completion notification (callback/signal)."}
+Return: at once. Data: delivered later, by the kernel, into the caller's buffer.
+:::
+
+:::answer
+Both return before the operation completes, but non-blocking still hands the data over only when a retry
+finds it ready, while asynchronous completes the transfer itself and just notifies. Blocking is the odd one
+out: it returns only when the data is already there.
+:::
+::::
+
+::::example{#ex-io-40 level="easy" title="An EAGAIN retry loop" depth="quick"}
+A process reads a pipe whose fd has O_NONBLOCK. The first two read() calls return −1/EAGAIN; the third,
+after the writer wrote, returns 5 bytes. Trace the process's states and returns.
+
+:::step{why="Each EAGAIN return is immediate: the process stays running and simply retries."}
+running → read() → −1, errno=EAGAIN → running → read() → −1, errno=EAGAIN.
+:::
+
+:::step{why="The third call finds data ready and returns it at once — still no blocking anywhere."}
+running → read() → 5 bytes.
+:::
+
+:::answer
+running throughout; returns −1/EAGAIN, −1/EAGAIN, then 5. Non-blocking I/O turns waiting into retrying —
+which is why poll() exists: be told when a retry would succeed.
+:::
+::::
+
 :::note{#io-redir title="I/O redirection" depth="quick"}
 GATE 1997-a-22: I/O redirection can be employed to use an existing file as the input of a program (answer
 B) — the shell's `<` and `>` just replace fd 0/1 with the file's fd before exec, so the program's
@@ -878,6 +1339,144 @@ Our own questions in GATE formats: concepts first, then the numerical patterns.
 :::practice{id="nx-os-07-04-q14" depth="standard"}
 :::
 
+:::practice{id="nx-os-07-04-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-07-04-q60" depth="standard"}
+:::
+
 ## Summary
 
 :::summary{#summary-card title="Summary" depth="quick"}
@@ -888,8 +1487,8 @@ Our own questions in GATE formats: concepts first, then the numerical patterns.
 - **Interrupt-driven:** the CPU is free during the wait; each ISR costs the interrupt overhead $h$ plus
   memory time $m$ — per byte if byte-wise: CPU % = $(m+h)/b \times 100$ (GATE 2001-b-56-c ≈ 41 %).
 - **DMA cycle stealing:** the controller steals one memory cycle per byte; CPU hold-up = $m/b \times 100$
-  (GATE 2001-b-56-d ≈ 8.2 %); one interrupt per block. Byte time $b$ = (60000/rpm)/(sectors/track) in µs
-  ÷ sector bytes.
+  (GATE 2001-b-56-d ≈ 8.2 %); one interrupt per block. Byte time $b$ = revolution time ÷ sectors per track
+  ÷ bytes per sector, i.e. $b = \\frac{60000/\\text{rpm}}{\\text{sectors}} \\times \\frac{1000}{\\text{sector bytes}}$ µs.
 - **Device driver:** the kernel module speaking one device's register protocol; only real I/O devices
   (disk) need one — registers, cache, main memory do not (GATE 2001-a-22).
 - **Kernel I/O subsystem:** name resolution, buffer cache, I/O scheduling, error handling, protection,

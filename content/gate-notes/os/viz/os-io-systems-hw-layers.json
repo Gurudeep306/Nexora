@@ -21,10 +21,11 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 50.0,
-    "w": 240
+    "w": 240,
+    "size": 12
    }
   },
   {
@@ -38,11 +39,11 @@
    "tone": "muted",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 50.0,
     "w": 240,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -56,10 +57,11 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 50.0,
-    "w": 240
+    "w": 240,
+    "size": 12
    }
   },
   {
@@ -68,7 +70,7 @@
    "x": 320.0,
    "y": 386,
    "text": "controller registers: data | status | control",
-   "size": 11,
+   "size": 14,
    "anchor": "middle",
    "mono": true,
    "weight": "normal",
@@ -76,7 +78,7 @@
    "narrow": {
     "x": 170.0,
     "y": 376,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -86,16 +88,16 @@
    "y": 304,
    "w": 300,
    "h": 52,
-   "label": "the device itself (disk, keyboard, printer…)",
+   "label": "the device itself (disk, keyboard, printer)",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 14,
    "narrow": {
     "x": 50.0,
     "y": 294,
     "w": 240,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -103,16 +105,14 @@
    "type": "arrow",
    "from": "cpu",
    "to": "bus",
-   "head": "end",
-   "label": "command / address"
+   "head": "end"
   },
   {
    "id": "a2",
    "type": "arrow",
    "from": "bus",
    "to": "ctl",
-   "head": "end",
-   "label": "to controller registers"
+   "head": "end"
   },
   {
    "id": "a3",
@@ -128,7 +128,6 @@
    "from": "dev",
    "to": "ctl",
    "head": "end",
-   "label": "data back",
    "curve": -0.32
   },
   {
@@ -137,14 +136,14 @@
    "x": 320.0,
    "y": 430,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
     "y": 420,
-    "size": 11
+    "size": 12
    }
   }
  ],
@@ -162,7 +161,7 @@
     {
      "id": "note",
      "set": {
-      "text": "CPU can only address the controller's registers"
+      "text": "CPU can only address the controller registers"
      }
     }
    ]
@@ -254,8 +253,7 @@
     {
      "id": "a2",
      "set": {
-      "tone": "warning",
-      "label": "CPU fetches 1 byte"
+      "tone": "warning"
      }
     },
     {
@@ -272,14 +270,13 @@
     {
      "id": "a2",
      "set": {
-      "tone": "success",
-      "label": "DMA: whole block"
+      "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMA: one command, one interrupt, block moved"
+      "text": "DMA: one command, one interrupt, whole block"
      }
     }
    ]
@@ -308,7 +305,7 @@
     {
      "id": "note",
      "set": {
-      "text": "CPU talks to the controller, DMA moves the block",
+      "text": "CPU talks to the controller; DMA moves blocks",
       "weight": "bold",
       "tone": "success"
      }
