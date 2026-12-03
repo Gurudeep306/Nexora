@@ -157,7 +157,7 @@ def repeated_division_ladder():
         els.append(text(f"r{i}", 30, y + 54 * i, f"{dvd} = {b} × {q} + {r}", size=18, mono=True, hidden=True))
         els.append(box(f"d{i}", 300, y + 54 * i - 21, 56, 42, nl.DIGITS[r], mono=True, size=22, hidden=True, tone="subject"))
         els.append(text(f"n{i}", 372, y + 54 * i, f"{r} is the hex digit {nl.DIGITS[r]}", size=15, tone="muted", hidden=True))
-    els.append(arrow("up", [328, y + 54 * 2 + 32], [328, y - 32], tone="success", hidden=True))
+    els.append(arrow("up", [272, y + 54 * 2 + 32], [272, y - 32], tone="success", hidden=True, label="read up"))
     els.append(box("ans", 150, 250, 260, 44, f"{n} = (ABC)₁₆", mono=True, size=19, hidden=True, tone="success", fill="success"))
     steps = []
     for i, (dvd, q, r) in enumerate(rows):
@@ -240,6 +240,39 @@ def radix_solutions_grid():
     return spec("Counting radix solutions: every candidate pair, with the invalid ones explained", 560, 344,
                 "Two tables of candidate pairs. A tick marks a pair that satisfies the equation and every digit limit. A cross names the rule the pair breaks: y = 1 is not a base, the digit 8 needs y ≥ 9, and the digit 4 needs x ≥ 5.",
                 els, [])
+
+
+@scene
+def power_brackets():
+    # How many bits does N = 1000 need? Bracket it: 2^9 = 512 <= 1000 < 1024 = 2^10, so 10 bits.
+    n = 1000
+    lo = 9  # floor(log2 n)
+    assert 2 ** lo <= n < 2 ** (lo + 1) and nl.digit_count(n, 2) == lo + 1 == 10
+    bars = 11  # powers 2^0 .. 2^10
+    x0, y0, cw, ch = 60, 300, 44, 14
+    els = [text("head", 300, 24, f"How many bits does {n} need? Bracket it between two powers of 2.", anchor="middle", size=17, weight="bold")]
+    for k in range(bars):
+        v = 2 ** k
+        w = 26 + 9 * k
+        els.append(box(f"p{k}", x0, y0 - k * (ch + 8), w, ch, f"2{sup(k)} = {v}", mono=True, size=15, tone="muted"))
+    els.append(box("mark", x0, y0 - lo * (ch + 8) - 8, 26 + 9 * lo + 60, ch + 16, "", tone="accent", fill="none", hidden=True))
+    els.append(text("verdict", 300, 70, "", anchor="middle", size=18, weight="bold"))
+    steps = [
+        step(f"Write down the powers of two: each bar is twice the one below it. The values are 1, 2, 4, … up to 2{sup(10)} = {2**10}.",
+             *[ (f"p{k}", {"tone": "ink"}) for k in range(bars) ]),
+        step(f"Find the largest power of two that fits in {n}: 2{sup(lo)} = {2**lo} fits, because {2**lo} ≤ {n}. The next power, 2{sup(lo+1)} = {2**(lo+1)}, is already bigger than {n}.",
+             (f"p{lo}", {"tone": "accent", "fill": "accent"}), (f"p{lo+1}", {"tone": "warning"}),
+             ("mark", {"hidden": False})),
+        step(f"So 2{sup(lo)} ≤ {n} < 2{sup(lo+1)}, which is exactly the bracket for having {lo+1} digits: a k-digit binary number runs from 2^(k−1) up to 2^k − 1. Here k = {lo+1}.",
+             ("verdict", {"text": f"2^{lo} ≤ {n} < 2^{lo+1}   →   {lo+1} bits"}),
+        ),
+        step(f"Check by writing it out: {n} = ({nl.to_base(n, 2)})₂, which has {nl.digit_count(n, 2)} bits — 1 followed by {lo} zeros would be only {lo} bits if the leading 1 were dropped. Use ⌊log₂ N⌋ + 1, never ⌈log₂ N⌉ (that gives {lo} here, one short at exact powers).",
+             ("verdict", {"text": f"{n} = ({nl.to_base(n, 2)})₂  →  {nl.digit_count(n, 2)} bits ✓", "tone": "success"})),
+    ]
+    assert nl.to_base(n, 2) == "1111101000"
+    return spec("Bracketing a number between powers of two: the digit count", 600, 340,
+                "Eleven bars, one per power of two from 2⁰ = 1 up to 2¹⁰ = 1024. We will find which two bars the number 1000 falls between.",
+                els, steps)
 
 
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
