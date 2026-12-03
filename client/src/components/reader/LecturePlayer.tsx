@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { Crosshair, Gauge, ListOrdered, Pause, Play, SkipBack, SkipForward, Subtitles, X } from 'lucide-react'
+import { Check, ChevronsLeft, ChevronsRight, Crosshair, ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Subtitles, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { notesApi } from '@/gate/notes/api'
 import { NOTES_LANGS, langInfo } from '@/gate/notes/lang'
@@ -118,7 +118,8 @@ function LecturePlayer({ subject, lesson, title, available, article, onClose }: 
     const v = Number(store.get(SPEED_KEY))
     return (SPEEDS as readonly number[]).includes(v) ? v : 1
   })
-  const [menu, setMenu] = useState<'speed' | 'sections' | null>(null)
+  const [menu, setMenu] = useState<'sections' | null>(null)
+  const [mini, setMini] = useState(false)
   const [follow, setFollow] = useState(true)
   const speaking = useSpeaking()
   const run = useRef(0)
@@ -363,68 +364,61 @@ function LecturePlayer({ subject, lesson, title, available, article, onClose }: 
   }, [title, lang, go, at])
 
   const info = langInfo(lang)
-  const pct = parts.length ? ((at + 1) / parts.length) * 100 : 0
   // The sentence being said when the voice says the subtitle's own words; else the whole part.
   const sub = part ? (!part.speak && said && part.say.includes(said) ? said : part.say) : ''
-  const seek = (e: React.MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    go(Math.round(((e.clientX - r.left) / r.width) * (parts.length - 1)))
+  // What was just said stays above, faded, like a teleprompter.
+  const [lines, setLines] = useState<[string, string]>(['', ''])
+  if (sub !== lines[1]) setLines([lines[1], sub])
+  const left = parts.slice(at).reduce((ms, p) => ms + estimateMs(p.say) / speed + 700 / speed, 0)
+  const minutes = Math.max(1, Math.round(left / 60000))
+  const segs = segmentsOf(sections, parts.length)
+  const here = sections[sectionAt]
+  const prevSection = () => {
+    const t = sections[Math.max(0, at > (sections[sectionAt]?.i ?? 0) ? sectionAt : sectionAt - 1)]
+    if (t) go(t.i)
   }
+  const nextSection = () => {
+    const t = sections[sectionAt + 1]
+    if (t) go(t.i)
+  }
+  const ringC = 2 * Math.PI * 19
+  const pct = parts.length ? ((at + 1) / parts.length) * 100 : 0
 
-  return (
-    <section ref={bar} className="lec-bar" role="region" aria-label="Lecture">
-      {menu === 'sections' && (
-        <div className="lec-menu lec-sections" role="menu" aria-label="Sections">
-          {sections.map((s, k) => (
-            <button key={s.i} type="button" role="menuitem" className={cn('lec-menu-opt', k === sectionAt && 'is-on')} onClick={() => (setMenu(null), go(s.i))}>
-              <span className="lec-menu-n">{k + 1}</span>
-              {s.title}
-            </button>
-          ))}
-        </div>
-      )}
-      {menu === 'speed' && (
-        <div className="lec-menu lec-speeds" role="menu" aria-label="Speed">
-          {SPEEDS.map((v) => (
-            <button key={v} type="button" role="menuitemradio" aria-checked={v === speed} className={cn('lec-menu-opt', v === speed && 'is-on')} onClick={() => (setMenu(null), changeSpeed(v))}>
-              {v === 1 ? 'Normal' : `${v}×`}
-            </button>
-          ))}
-        </div>
-      )}
-      {resumed !== null && at === resumed && (
-        <p className="lec-note">
-          Carrying on from part {resumed + 1}.{' '}
-          <button type="button" onClick={() => go(0)}>
-            Start over
-          </button>
-        </p>
-      )}
-      {subs && part && (
-        <p className="lec-subs" lang={info.htmlLang}>
-          {sub}
-        </p>
-      )}
-      <div className="lec-track" onClick={seek} role="presentation">
-        <span className="lec-fill" style={{ width: `${pct}%` }} />
-        {parts.length > 1 &&
-          sections.map((s) => <span key={s.i} className="lec-tick" style={{ left: `${(s.i / (parts.length - 1)) * 100}%` }} title={s.title} />)}
-      </div>
-      <div className="lec-row">
-        <button type="button" className="lec-btn" onClick={() => go(at - 1)} disabled={!script || at === 0} aria-label="Previous part" title="Previous part (←)">
-          <SkipBack className="size-4" aria-hidden="true" />
-        </button>
-        <button type="button" className="lec-btn lec-main" onClick={toggle} disabled={!script} aria-label={playing ? 'Pause the lecture' : 'Play the lecture'} title={playing ? 'Pause (Space)' : 'Play (Space)'}>
+  if (mini)
+    return (
+      <section ref={bar} className="lec lec-mini" role="region" aria-label="Lecture (small)">
+        <button type="button" className="lec-ring" onClick={toggle} disabled={!script} aria-label={playing ? 'Pause the lecture' : 'Play the lecture'}>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" className="lec-ring-bg" />
+            <circle cx="22" cy="22" r="19" className="lec-ring-fg" strokeDasharray={ringC} strokeDashoffset={ringC * (1 - pct / 100)} />
+          </svg>
           {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
         </button>
-        <button type="button" className="lec-btn" onClick={() => go(at + 1)} disabled={!script || at >= parts.length - 1} aria-label="Next part" title="Next part (→)">
-          <SkipForward className="size-4" aria-hidden="true" />
+        <span className="lec-mini-text">
+          <span className="lec-eyebrow">
+            Lecture <Wave on={speaking.on} />
+          </span>
+          <span className="lec-mini-title">{here?.title ?? title}</span>
+        </span>
+        <button type="button" className="lec-icon" onClick={() => setMini(false)} aria-label="Show the full player" title="Show the full player">
+          <Maximize2 className="size-4" aria-hidden="true" />
         </button>
-        <span className="lec-where">
-          {failed ? 'Could not load the lecture.' : !script ? 'Loading the lecture…' : sections[sectionAt] ? `${sections[sectionAt].title}` : `Part ${at + 1} of ${parts.length}`}
-          {speaking.on && speaking.name && <span className="lec-voice"> · {speaking.name}</span>}
+        <button type="button" className="lec-icon" onClick={close} aria-label="Close the lecture" title="Close (Esc)">
+          <X className="size-4" aria-hidden="true" />
+        </button>
+      </section>
+    )
+
+  return (
+    <section ref={bar} className="lec" role="region" aria-label="Lecture">
+      <header className="lec-head">
+        <span className="lec-eyebrow">
+          Lecture · {info.label}
+          <Wave on={speaking.on} />
+          {speaking.on && speaking.name && <span className="lec-voice">{speaking.name}</span>}
         </span>
         <span className="lec-gap" />
+        {script && <span className="lec-time">{minutes} min left</span>}
         {!follow && (
           <button
             type="button"
@@ -438,47 +432,159 @@ function LecturePlayer({ subject, lesson, title, available, article, onClose }: 
             <Crosshair className="size-3.5" aria-hidden="true" /> Follow
           </button>
         )}
-        {available.length > 1 && (
-          <span className="lec-langs" role="group" aria-label="Lecture language">
-            {NOTES_LANGS.filter((l) => available.includes(l.id)).map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                lang={l.htmlLang}
-                className={cn('lec-lang', l.id === lang && 'is-on')}
-                aria-pressed={l.id === lang}
-                onClick={() => {
-                  if (l.id === lang) return
-                  halt()
-                  setScript(null)
-                  setFailed(false)
-                  setResumed(null)
-                  setLang(l.id)
-                }}
-              >
-                {l.label}
-              </button>
-            ))}
-          </span>
-        )}
-        {sections.length > 1 && (
-          <button type="button" className={cn('lec-btn', menu === 'sections' && 'is-on')} onClick={() => setMenu((m) => (m === 'sections' ? null : 'sections'))} aria-expanded={menu === 'sections'} aria-label="Sections" title="Sections (Shift + ← →)">
-            <ListOrdered className="size-4" aria-hidden="true" />
-          </button>
-        )}
-        <button type="button" className={cn('lec-btn lec-speed', menu === 'speed' && 'is-on')} onClick={() => setMenu((m) => (m === 'speed' ? null : 'speed'))} aria-expanded={menu === 'speed'} aria-label={`Speed ${speed}×`} title="Speed (, and .)">
-          <Gauge className="size-4" aria-hidden="true" />
-          <span>{speed}×</span>
+        <button type="button" className="lec-icon" onClick={() => setMini(true)} aria-label="Make the player small" title="Make it small">
+          <Minimize2 className="size-4" aria-hidden="true" />
         </button>
-        <button type="button" className={cn('lec-btn', subs && 'is-on')} onClick={() => setSubs((s) => !s)} aria-pressed={subs} aria-label="Subtitles" title="Subtitles (C)">
-          <Subtitles className="size-4" aria-hidden="true" />
-        </button>
-        <button type="button" className="lec-btn" onClick={close} aria-label="Close the lecture" title="Close (Esc)">
+        <button type="button" className="lec-icon" onClick={close} aria-label="Close the lecture" title="Close (Esc)">
           <X className="size-4" aria-hidden="true" />
         </button>
+      </header>
+
+      <p className="lec-section">
+        {failed ? 'Could not load the lecture.' : !script ? 'Loading the lecture…' : here ? (
+          <>
+            <span className="lec-section-n">{sectionAt + 1}</span>
+            {here.title}
+          </>
+        ) : (
+          title
+        )}
+      </p>
+
+      {menu === 'sections' && (
+        <div className="lec-menu" role="menu" aria-label="Sections">
+          {sections.map((s, k) => (
+            <button key={s.i} type="button" role="menuitem" className={cn('lec-menu-opt', k === sectionAt && 'is-on')} onClick={() => (setMenu(null), go(s.i))}>
+              <span className="lec-menu-n">{k + 1}</span>
+              <span className="min-w-0 flex-1">{s.title}</span>
+              {k < sectionAt && <Check className="size-3.5 text-text-muted" aria-label="heard" />}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {resumed !== null && at === resumed && (
+        <p className="lec-note">
+          Carrying on from where you stopped.{' '}
+          <button type="button" onClick={() => go(0)}>
+            Start over
+          </button>
+        </p>
+      )}
+
+      {subs && part && (
+        <div className="lec-prompter" lang={info.htmlLang}>
+          {lines[0] && lines[0] !== lines[1] && <p className="lec-was">{lines[0]}</p>}
+          <p className="lec-now" key={lines[1]}>
+            {lines[1]}
+          </p>
+        </div>
+      )}
+
+      <div className="lec-scrub" role="group" aria-label="Chapters">
+        {segs.map((g) => {
+          const fill = at >= g.end ? 1 : at < g.start ? 0 : (at - g.start + 1) / (g.end - g.start)
+          return (
+            <button
+              key={g.start}
+              type="button"
+              className={cn('lec-seg', at >= g.start && at < g.end && 'is-here')}
+              style={{ flexGrow: g.end - g.start }}
+              title={g.title}
+              aria-label={`Go to ${g.title}`}
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect()
+                go(g.start + Math.floor(((e.clientX - r.left) / r.width) * (g.end - g.start)))
+              }}
+            >
+              <span style={{ transform: `scaleX(${fill})` }} />
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="lec-controls">
+        <div className="lec-speeds" role="radiogroup" aria-label="Speed">
+          {SPEEDS.map((v) => (
+            <button key={v} type="button" role="radio" aria-checked={v === speed} className={cn('lec-speed', v === speed && 'is-on')} onClick={() => changeSpeed(v)} title="Speed (, and .)">
+              {v}×
+            </button>
+          ))}
+        </div>
+        <div className="lec-transport">
+          <button type="button" className="lec-icon" onClick={prevSection} disabled={!script || at === 0} aria-label="Previous section" title="Previous section (Shift + ←)">
+            <ChevronsLeft className="size-4" aria-hidden="true" />
+          </button>
+          <button type="button" className="lec-icon" onClick={() => go(at - 1)} disabled={!script || at === 0} aria-label="Previous part" title="Previous part (←)">
+            <SkipBack className="size-4" aria-hidden="true" />
+          </button>
+          <button type="button" className="lec-play" onClick={toggle} disabled={!script} aria-label={playing ? 'Pause the lecture' : 'Play the lecture'} title={playing ? 'Pause (Space)' : 'Play (Space)'}>
+            {playing ? <Pause className="size-5" aria-hidden="true" /> : <Play className="size-5" aria-hidden="true" />}
+          </button>
+          <button type="button" className="lec-icon" onClick={() => go(at + 1)} disabled={!script || at >= parts.length - 1} aria-label="Next part" title="Next part (→)">
+            <SkipForward className="size-4" aria-hidden="true" />
+          </button>
+          <button type="button" className="lec-icon" onClick={nextSection} disabled={!script || sectionAt >= sections.length - 1} aria-label="Next section" title="Next section (Shift + →)">
+            <ChevronsRight className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="lec-tools">
+          {available.length > 1 && (
+            <span className="lec-langs" role="group" aria-label="Lecture language">
+              {NOTES_LANGS.filter((l) => available.includes(l.id)).map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  lang={l.htmlLang}
+                  className={cn('lec-lang', l.id === lang && 'is-on')}
+                  aria-pressed={l.id === lang}
+                  onClick={() => {
+                    if (l.id === lang) return
+                    halt()
+                    setScript(null)
+                    setFailed(false)
+                    setResumed(null)
+                    setLang(l.id)
+                  }}
+                >
+                  {l.short}
+                </button>
+              ))}
+            </span>
+          )}
+          {sections.length > 1 && (
+            <button type="button" className={cn('lec-icon', menu === 'sections' && 'is-on')} onClick={() => setMenu((m) => (m === 'sections' ? null : 'sections'))} aria-expanded={menu === 'sections'} aria-label="Sections" title="Sections">
+              <ListOrdered className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          <button type="button" className={cn('lec-icon', subs && 'is-on')} onClick={() => setSubs((s) => !s)} aria-pressed={subs} aria-label="Subtitles" title="Subtitles (C)">
+            <Subtitles className="size-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   )
+}
+
+/** A small live sign that the voice is speaking (still when it is quiet, and for reduced motion). */
+function Wave({ on }: { on: boolean }) {
+  return (
+    <span className={cn('lec-wave', on && 'is-on')} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
+
+/** The scrubber's chapters: the opening (before the first section) and each section, by their parts. */
+function segmentsOf(sections: { i: number; title: string }[], n: number) {
+  const out: { start: number; end: number; title: string }[] = []
+  if (!n) return out
+  if (!sections.length || sections[0].i > 0) out.push({ start: 0, end: sections[0]?.i ?? n, title: 'Opening' })
+  sections.forEach((s, k) => out.push({ start: s.i, end: sections[k + 1]?.i ?? n, title: s.title }))
+  return out
 }
 
 /** A part on an animation without its own step stays on the frame the last one showed. */
