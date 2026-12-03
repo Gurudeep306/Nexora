@@ -869,7 +869,7 @@ The common mistake is claiming compaction also fixes internal fragmentation.
 For the same request $r$, best fit's leftover is $\le$ any other strategy's leftover, because best fit
 picks the smallest fitting hole $h_{min}$ and every other strategy picks some fitting hole $h \ge h_{min}$:
 $h_{min} - r \le h - r$. Worked use (GATE 2020): holes 400 and 300 KB, request 250 KB — first fit leaves
-150, best fit leaves 50 (scene os-mem-pyq-2020).
+150, best fit leaves 50 (scene os-mem-contig-pyq-2020).
 :::
 
 :::note{#recap-frag title="Recap" depth="quick"}
@@ -1006,17 +1006,17 @@ These two are conceptual: where the swap space lives and what it holds — revis
 :::pyq{id="cse-2005-cs-21" tests="swap-space,swapping" depth="standard"}
 :::
 
-This one tests best fit over six fixed partitions and which partitions stay empty — revise fixed partitions and scene os-mem-pyq-2015.
+This one tests best fit over six fixed partitions and which partitions stay empty — revise fixed partitions and scene os-mem-contig-pyq-2015.
 
-:::viz{#pyq-2015-viz spec="os-mem-pyq-2015" mode="animate" depth="standard"}
+:::viz{#pyq-2015-viz spec="os-mem-contig-pyq-2015" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2015-2-cs-30" tests="best-fit,fixed-partitions" depth="standard"}
 :::
 
-This one tests that best fit's leftover is never larger than first fit's — revise the leftover theorem and scene os-mem-pyq-2020.
+This one tests that best fit's leftover is never larger than first fit's — revise the leftover theorem and scene os-mem-contig-pyq-2020.
 
-:::viz{#pyq-2020-viz spec="os-mem-pyq-2020" mode="animate" depth="standard"}
+:::viz{#pyq-2020-viz spec="os-mem-contig-pyq-2020" mode="animate" depth="standard"}
 :::
 
 :::pyq{id="cse-2020-cs-11" tests="leftover-rule,best-fit,first-fit" depth="standard"}

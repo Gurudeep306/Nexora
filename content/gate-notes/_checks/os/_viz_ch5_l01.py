@@ -1177,8 +1177,8 @@ SCENES = {
     "os-mem-pyq-1996": pyq_1996,
     "os-mem-pyq-1998": pyq_1998,
     "os-mem-pyq-2007": pyq_2007,
-    "os-mem-pyq-2015": pyq_2015,
-    "os-mem-pyq-2020": pyq_2020,
+    "os-mem-contig-pyq-2015": pyq_2015,
+    "os-mem-contig-pyq-2020": pyq_2020,
     "os-mem-pyq-2026": pyq_2026,
 }
 
