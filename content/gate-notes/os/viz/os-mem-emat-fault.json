@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "title": "Page faults: rare, but they dominate the average",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Average memory access 20 ns; a page fault costs 10,000,000 ns (10 ms) and happens once in every 10^6 accesses (p = 10^-6). This is GATE 2011's setup.",
+ "elements": [
+  {
+   "id": "chart",
+   "type": "chart",
+   "x": 20,
+   "y": 60,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "no fault",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "fault",
+     "value": 0,
+     "tone": "danger"
+    },
+    {
+     "label": "EMAT",
+     "value": 0,
+     "tone": "accent"
+    }
+   ],
+   "max": 41.99998,
+   "unit": " ns",
+   "label": "effective memory access time",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 240,
+    "size": 11
+   }
+  },
+  {
+   "id": "expl",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "size": 12,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 280,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First, one unit everywhere: 10 ms = 10^7 ns. Mixing ms and ns in one sum is the classic way to get these wrong.",
+   "patches": [
+    {
+     "id": "expl",
+     "set": {
+      "text": "10 ms = 10000000 ns; p = 10^-6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability 1 - p = 0.999999 the page is in memory and the access costs 20 ns. Contribution: (1-p) x 20 = 20 ns.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "(1-p) x 20 = 20 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With probability p = 10^-6 the access faults and costs 10,000,000 ns. Contribution: p x 10,000,000 = 10 ns — a million times rarer, a million times costlier: the two cancel and the fault term equals the whole normal path.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "p x 10^7 ns = 10 ns = normal path!"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = (1-p) x 20 + p x 10,000,000 = 20 + 10 = 30 ns. GATE 2011's answer: 30 ns. A '99.9999% hit ratio' is NOT good enough when the miss costs 10 ms — the average is 50% worse than the raw 20 ns.",
+   "patches": [
+    {
+     "id": "chart",
+     "set": {
+      "bars": [
+       {
+        "label": "no fault",
+        "value": 19.99998,
+        "tone": "success"
+       },
+       {
+        "label": "fault",
+        "value": 10.0,
+        "tone": "danger"
+       },
+       {
+        "label": "EMAT",
+        "value": 29.99998,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "expl",
+     "set": {
+      "text": "EMAT = (1-1e-6)*20 + 1e-6*10,000,000"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 20 + 10 = 30 ns",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity check p = 0 (never faults): EMAT = 20 ns, the raw access. Sanity p = 1: EMAT = 10,000,000 ns, the full fault cost. The formula interpolates linearly between them — that is why the weighted average is safe to use.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "p=0 -> 20 ns; p=1 -> 10^7 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The general pattern behind every EMAT question: list the paths, give each its probability and total time, convert all times to one unit, then sum p_i x t_i. Nothing else.",
+   "patches": [
+    {
+     "id": "expl",
+     "set": {
+      "text": "EMAT = sum of p_i x t_i, one unit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same idea in GATE 2000 with a 99.99% ratio: EMAT = 0.9999 x 1 us + 0.0001 x 10 ms = 0.9999 + 1 = 1.9999 us — nearly double the 1 us you would guess. 'Tiny probability times huge cost' is frequently not tiny at all.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2000 variant: 1.9999 us, not 1 us"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Bottom line for GATE: whenever a rare event has a huge cost, compute p x t_fault before deciding it is negligible. Here it is 10 ns of the 30 ns average — half of it. EMAT = (1-p) t_m + p t_f, one unit throughout.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fault share 10 of 30 ns = half",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

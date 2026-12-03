@@ -956,5 +956,438 @@
       "mmu"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A TLB performs its lookup by comparing the incoming virtual page number against which of the following?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only the most recently used entry"
+      },
+      {
+        "l": "B",
+        "t": "The entry selected by a hash of the page number"
+      },
+      {
+        "l": "C",
+        "t": "All valid entries in parallel, in one cycle (associative search)"
+      },
+      {
+        "l": "D",
+        "t": "The page-table entry in main memory, one entry at a time"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The TLB is associative (content-addressable) memory: dedicated hardware compares the incoming VPN against every valid entry simultaneously and returns the matching frame in a single cycle.",
+      "That is why the lookup time does not grow with the number of TLB entries."
+    ],
+    "concept": "Associative search: the TLB compares the VPN against all valid entries in parallel.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A hash selects one set in a set-associative TLB, but all ways of that set are still compared in parallel; a plain hash lookup is not what the TLB does."
+      },
+      {
+        "answer": "D",
+        "why": "Reading the page table in memory is the MISS path, not the TLB lookup."
+      }
+    ],
+    "blocks": [
+      "associative-search",
+      "tlb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In a paging system with a TLB, searching the TLB takes 20 ns and a main memory access takes 100 ns. The page table is in memory and the TLB hit ratio is 0.8. The effective memory access time (in ns, no page faults) is ________.",
+    "answer": 140,
+    "solution": [
+      "Hit path (probability 0.8): TLB 20 ns + one memory access 100 ns = 120 ns; contribution 0.8 x 120 = 96 ns.",
+      "Miss path (probability 0.2): TLB 20 ns + page-table access 100 ns + data access 100 ns = 220 ns; contribution 0.2 x 220 = 44 ns.",
+      "EMAT = 96 + 44 = 140 ns."
+    ],
+    "concept": "EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + 2 t_m).",
+    "common_wrong": [
+      {
+        "answer": 120,
+        "why": "That is the hit path only; the miss path must be weighted in."
+      },
+      {
+        "answer": 220,
+        "why": "That is the miss path only."
+      },
+      {
+        "answer": 60,
+        "why": "20 + 100 - 60 mixes the paths without the hit-ratio weights."
+      }
+    ],
+    "blocks": [
+      "emat-tlb",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A demand-paging system has an average memory access time of 50 ns when the page is present, and servicing a page fault takes 5 ms. One page fault occurs for every 10^5 memory accesses. The effective memory access time in ns is ________ (round to the nearest integer).",
+    "answer": 100,
+    "solution": [
+      "p = 1/10^5 = 10^-5; fault service 5 ms = 5 x 10^6 ns.",
+      "EMAT = (1-p) x 50 + p x 5x10^6 = 49.9995 + 50 = 99.9995 ns, which rounds to 100 ns.",
+      "The fault term (p x t_f = 50 ns) is as large as the normal access: rare but huge."
+    ],
+    "concept": "EMAT with page faults: (1-p) t_m + p t_f.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "Ignores the fault path entirely; a 10^-5 rate still adds 50 ns here."
+      },
+      {
+        "answer": 5000050,
+        "why": "Adds the full fault time instead of weighting it by p."
+      }
+    ],
+    "blocks": [
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A CPU generates 32-bit virtual addresses and the page size is 4 KB. Its TLB holds 64 entries and is 2-way set associative. The minimum number of tag bits per TLB entry is",
+    "options": [
+      {
+        "l": "A",
+        "t": "11 bits"
+      },
+      {
+        "l": "B",
+        "t": "15 bits"
+      },
+      {
+        "l": "C",
+        "t": "18 bits"
+      },
+      {
+        "l": "D",
+        "t": "20 bits"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "4 KB = 2^12, so the offset is 12 bits and the VPN is 32 - 12 = 20 bits.",
+      "64 entries in 2 ways = 32 sets = 2^5, so the index is 5 bits.",
+      "Tag = VPN bits - index bits = 20 - 5 = 15 bits."
+    ],
+    "concept": "tag bits = (VA bits - offset bits) - log2(entries/ways).",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "20 bits is the full VPN, which would be the tag only for a fully associative TLB (index 0)."
+      },
+      {
+        "answer": "C",
+        "why": "18 comes from subtracting 2 (the ways) instead of 5 (the index bits) from 20."
+      }
+    ],
+    "blocks": [
+      "tlb-organization",
+      "tlb-tag-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A processor's TLB entries do not store any address-space identifier. On every context switch the operating system must",
+    "options": [
+      {
+        "l": "A",
+        "t": "Save the TLB contents into the old process's PCB"
+      },
+      {
+        "l": "B",
+        "t": "Flush the TLB (invalidate all entries)"
+      },
+      {
+        "l": "C",
+        "t": "Copy the TLB into the new process's page table"
+      },
+      {
+        "l": "D",
+        "t": "Nothing — the TLB is shared safely between processes"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Without ASIDs, two processes can map the same VPN to different frames; a stale entry would translate the new process's addresses wrongly.",
+      "The TLB is a cache, so the safe move on a context switch is to flush it (all valid bits to 0); the new process refills it on demand. It is never saved into the PCB."
+    ],
+    "concept": "Context switch: the TLB is flushed unless entries carry ASIDs; it is never saved.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The TLB is not part of the saved CPU state; saving it into the PCB is neither required nor standard."
+      },
+      {
+        "answer": "D",
+        "why": "Without ASIDs the entries are ambiguous across processes, so sharing them is unsafe."
+      }
+    ],
+    "blocks": [
+      "asid",
+      "tlb-context-switch"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TLB has 256 entries and the page size is 16 KB. The TLB reach, i.e. the total memory whose translations fit in the TLB at once, in MB, is ________.",
+    "answer": 4,
+    "solution": [
+      "Reach = entries x page size = 256 x 16 KB = 4096 KB = 4 MB.",
+      "Equivalently 2^8 x 2^14 = 2^22 bytes = 4 MB."
+    ],
+    "concept": "TLB reach = number of entries x page size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "That is the reach in KB, not MB."
+      },
+      {
+        "answer": 256,
+        "why": "That counts entries, not bytes covered."
+      }
+    ],
+    "blocks": [
+      "tlb-reach"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about a TLB are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The TLB search compares the incoming VPN against all valid entries in parallel in one cycle."
+      },
+      {
+        "l": "B",
+        "t": "With a one-level page table in memory, EMAT = h(t_tlb + t_m) + (1-h)(t_tlb + 2 t_m), where h is the TLB hit ratio."
+      },
+      {
+        "l": "C",
+        "t": "On a context switch the TLB contents must be saved in the outgoing process's PCB."
+      },
+      {
+        "l": "D",
+        "t": "A TLB hit implies the referenced page is present in main memory."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: true — the TLB is associative memory; the search is parallel, O(1) in the entry count.",
+      "B: true — hit path t_tlb + t_m, miss path t_tlb + 2 t_m (page table + word), weighted by h and 1-h.",
+      "C: false — the TLB is a cache; it is flushed (or made irrelevant by ASIDs) on a context switch, never saved in the PCB.",
+      "D: true — the TLB only holds translations that were valid when loaded; a hit means the page is in memory (a fault is only discovered on the miss path)."
+    ],
+    "concept": "Associative search, the EMAT two-path formula, TLB flush vs save, hit implies present.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C is false: the TLB need not be saved on a context switch."
+      }
+    ],
+    "blocks": [
+      "associative-search",
+      "emat-tlb",
+      "tlb-context-switch",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A system uses two-level paging with both page-table levels in main memory, plus a TLB. TLB lookup takes 5 ns, a main memory access takes 50 ns, the TLB hit ratio is 0.9, and no page faults occur. The effective memory access time in ns is ________.",
+    "answer": 65,
+    "solution": [
+      "Hit path (0.9): 5 + 50 = 55 ns; contribution 49.5 ns.",
+      "Miss path (0.1): 5 + 2 x 50 (two table levels) + 50 (word) = 155 ns; contribution 15.5 ns.",
+      "EMAT = 49.5 + 15.5 = 65 ns. Each extra page-table level adds one memory access to the miss path."
+    ],
+    "concept": "EMAT with multilevel tables: miss path is t_tlb + (k+1) t_m.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "That charges only one table access on a miss, i.e. a one-level table."
+      },
+      {
+        "answer": 55,
+        "why": "That is the hit path only."
+      }
+    ],
+    "blocks": [
+      "emat-multilevel",
+      "emat-tlb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q09",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a demand-paging system, a memory access costs M = 100 ns when the page is in memory and D = 10 ms when it faults. The measured average access time is X = 200 ns. The page fault rate p is closest to",
+    "options": [
+      {
+        "l": "A",
+        "t": "10^-5"
+      },
+      {
+        "l": "B",
+        "t": "10^-4"
+      },
+      {
+        "l": "C",
+        "t": "10^-3"
+      },
+      {
+        "l": "D",
+        "t": "10^-2"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "X = (1-p) M + p D, so p = (X - M) / (D - M) = (200 - 100) / (10^7 - 100) = 100 / 9999900 ≈ 1.0 x 10^-5."
+    ],
+    "concept": "Solving for the fault rate: p = (X - M)/(D - M).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "10^-4 would need X - M = 1000 ns, i.e. X = 1100 ns, not 200 ns."
+      }
+    ],
+    "blocks": [
+      "fault-rate",
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A demand-paging system with no TLB has a memory access time of 100 ns. Servicing a page fault takes 8 ms, and 25% of all page faults require the dirty victim page to be written back first, costing an extra 8 ms. The page fault rate is 1 in every 10^4 accesses. The effective memory access time in ns (round to the nearest integer) is ________.",
+    "answer": 1100,
+    "solution": [
+      "p = 10^-4. Average fault cost = 8 ms + 0.25 x 8 ms = 10 ms = 10^7 ns.",
+      "EMAT = (1-p) x 100 + p x 10^7 = 99.99 + 1000 = 1099.99 ns, which rounds to 1100 ns."
+    ],
+    "concept": "Dirty pages: fault cost = read + q x write-back, q = fraction of dirty faults.",
+    "common_wrong": [
+      {
+        "answer": 900,
+        "why": "That uses 8 ms x (1 + 0.25) incorrectly as 9 ms? No: 900 comes from p x 9 ms; the write-back is an EXTRA 8 ms on 25% of faults, so the average fault cost is 8 + 0.25 x 8 = 10 ms."
+      },
+      {
+        "answer": 100,
+        "why": "Ignores the fault path; p x 10 ms = 1000 ns is ten times the normal access."
+      }
+    ],
+    "blocks": [
+      "emat-dirty",
+      "emat-page-fault"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system has a physically addressed cache and an MMU with a TLB. Whenever a page is evicted from main memory, its blocks are marked invalid in the cache. For one memory reference, which sequence of events can NEVER happen?",
+    "options": [
+      {
+        "l": "A",
+        "t": "TLB miss, page-table hit, cache hit"
+      },
+      {
+        "l": "B",
+        "t": "TLB hit, page-table miss, cache hit"
+      },
+      {
+        "l": "C",
+        "t": "TLB miss, page-table hit, cache miss"
+      },
+      {
+        "l": "D",
+        "t": "TLB hit, page-table hit, cache miss"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A page-table miss means the page is not in main memory; since evicted pages have their cache blocks invalidated, the word cannot be in the cache — so a cache hit after a page-table miss is impossible.",
+      "A TLB hit means the translation is cached, which implies the page is in memory; the cache may or may not hold the word, so A and D are possible. C is the plain cold miss."
+    ],
+    "concept": "Physically addressed cache sits after the TLB; page-table miss + cache hit is impossible.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "TLB miss + page-table hit just means the translation was not cached but the page is present; the word may well be cached."
+      }
+    ],
+    "blocks": [
+      "cache-vs-tlb",
+      "tlb-hit-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-05-04-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A machine uses two-level paging with both page-table levels stored in main memory and has no TLB. One main memory access takes 80 ns. One virtual memory access by the CPU takes ________ ns.",
+    "answer": 240,
+    "solution": [
+      "Without a TLB every reference walks the page table: 2 accesses (level 1, level 2) plus 1 access for the word itself.",
+      "Cost = 3 x 80 = 240 ns."
+    ],
+    "concept": "No TLB: one logical access costs (levels + 1) physical accesses.",
+    "common_wrong": [
+      {
+        "answer": 160,
+        "why": "That is a one-level walk (2 accesses); two levels need 3 accesses."
+      }
+    ],
+    "blocks": [
+      "page-table-in-memory",
+      "emat"
+    ],
+    "source": "nexora"
   }
 ]

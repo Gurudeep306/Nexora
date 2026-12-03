@@ -1,0 +1,338 @@
+{
+ "version": 1,
+ "title": "TLB first, then cache: which event sequences can never happen?",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A physically addressed cache sits AFTER the TLB. Walk one reference through TLB -> page table -> cache -> memory, and see why a page-table miss plus a cache hit is impossible (GATE 2022, 2026).",
+ "elements": [
+  {
+   "id": "va",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 90,
+   "h": 40,
+   "label": "VA",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "tlb",
+   "type": "box",
+   "x": 150,
+   "y": 60,
+   "w": 90,
+   "h": 40,
+   "label": "TLB",
+   "tone": "ink",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 120
+   }
+  },
+  {
+   "id": "pt",
+   "type": "box",
+   "x": 150,
+   "y": 150,
+   "w": 90,
+   "h": 40,
+   "label": "page table",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 120
+   }
+  },
+  {
+   "id": "cache",
+   "type": "box",
+   "x": 300,
+   "y": 60,
+   "w": 100,
+   "h": 40,
+   "label": "cache (phys)",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 230
+   }
+  },
+  {
+   "id": "mem",
+   "type": "box",
+   "x": 300,
+   "y": 150,
+   "w": 100,
+   "h": 40,
+   "label": "memory",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 230
+   }
+  },
+  {
+   "id": "disk",
+   "type": "box",
+   "x": 300,
+   "y": 240,
+   "w": 100,
+   "h": 40,
+   "label": "disk (fault)",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 120
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "va",
+   "to": "tlb"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "tlb",
+   "to": "cache",
+   "label": "hit",
+   "tone": "success"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "tlb",
+   "to": "pt",
+   "label": "miss",
+   "tone": "warning"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "pt",
+   "to": "cache",
+   "label": "present",
+   "tone": "success"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "pt",
+   "to": "disk",
+   "label": "fault",
+   "tone": "danger"
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "cache",
+   "to": "mem",
+   "label": "cache miss",
+   "tone": "muted"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 330,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 320,
+    "size": 11
+   }
+  },
+  {
+   "id": "imp",
+   "type": "text",
+   "x": 460,
+   "y": 160,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "danger",
+   "narrow": {
+    "x": 10,
+    "y": 352,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every reference starts at the TLB, searched in parallel on the VPN. A physically addressed cache can only be searched AFTER translation, so the order is forced: TLB first, then cache.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB hit (green): the frame is known in one cycle, the physical address is formed, and the CACHE is still searched for the word — a TLB hit does not bypass the cache.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tlb",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB miss: the page table in memory is consulted. If the PTE says present, the translation is filled into the TLB and the cache is searched as usual — 'TLB miss + page-table hit + cache hit' IS possible (option A of GATE 2022).",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tlb",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "TLB: miss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page-table MISS means the page is not in memory at all (red, to disk). But when a page is evicted from memory its cache blocks are marked invalid — so its words cannot be in the cache. Therefore 'page-table miss + cache hit' is IMPOSSIBLE (rules out B and C).",
+   "patches": [
+    {
+     "id": "a5",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "imp",
+     "set": {
+      "text": "PT miss + cache hit: impossible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The possible cold path: TLB miss -> page-table hit -> cache miss -> memory (option D possible): the translation was not cached but the page is present and simply not cached.",
+   "patches": [
+    {
+     "id": "a6",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "cache",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cold path: all miss, word from memory"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Also impossible: 'TLB hit + page-table miss' — a TLB entry only holds a translation that was valid when loaded, and a page-table miss means the page is not in memory; the two contradict each other. GATE 2026-1's true statements rely on exactly this.",
+   "patches": [
+    {
+     "id": "imp",
+     "set": {
+      "text": "TLB hit + PT miss: contradiction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Note the TLB is searched on EVERY reference, hit or miss — the associative compare runs on the VPN regardless of outcome. That is why even the all-miss cold path pays the TLB cycle.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB searched on every reference"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A virtually addressed cache could search in parallel with the TLB, but it must still check the TLB result for protection — so the TLB is never skipped, only parallelized. GATE only tests the physically addressed order.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "virtually addressed: parallel, still checks TLB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary of what can never happen with a physically addressed cache and invalidation on eviction: (1) page-table miss + cache hit; (2) TLB hit + page-table miss. Everything else is possible. GATE 2022 answer: B and C never happen.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "never: PT miss+cache hit; TLB hit+PT miss",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

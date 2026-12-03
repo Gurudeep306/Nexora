@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "title": "Context switch: flush the TLB — or use ASIDs",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "Two processes, each with VPN 5 mapped to a DIFFERENT frame (105 vs 205). With ASIDs both mappings coexist and match on the running process's id; without them the whole TLB must be flushed on every context switch.",
+ "elements": [
+  {
+   "id": "p",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "running: process 1",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "mode",
+   "type": "text",
+   "x": 200,
+   "y": 64,
+   "text": "TLB WITH ASIDs",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 96,
+   "cellW": 120,
+   "cellH": 26,
+   "rows": [
+    [
+     "valid",
+     "ASID",
+     "VPN",
+     "frame"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 100,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 280,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Process 1 runs; its pages 5 and 9 are in the TLB (frames 105, 109). Process 2's pages 5 and 7 are also cached (frames 205, 207). Both processes use VPN 5 — with different frames. That is the danger.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "ASID",
+        "VPN",
+        "frame"
+       ],
+       [
+        "1",
+        "1",
+        "5",
+        "105"
+       ],
+       [
+        "1",
+        "1",
+        "9",
+        "109"
+       ],
+       [
+        "1",
+        "2",
+        "5",
+        "205"
+       ],
+       [
+        "1",
+        "2",
+        "7",
+        "207"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A context switch to process 2 happens. Each lookup carries the CURRENT ASID: process 2's reference to VPN 5 matches only the ASID-2 entry (frame 205) — never process 1's frame 105. Correct translation, no flush needed.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "label": "running: process 2"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ASID 2 + VPN 5 -> frame 205, not 105"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without ASIDs, that same lookup would have matched process 1's entry and returned frame 105 — process 2 would read process 1's page: wrong data, and a protection hole. So the OS must flush the TLB on every context switch.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "TLB WITHOUT ASIDs -> FLUSH",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "stale entry would give frame 105: wrong!",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The flush sets every valid bit to 0: the new process starts with a 0% hit ratio and pays a cold run of misses until its working set is cached again. That is the price of no ASIDs.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "ASID",
+        "VPN",
+        "frame"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ]
+      ],
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "flush: all entries invalid, 0% hit ratio"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With ASIDs (first design), the entries of both processes stay valid across the switch and the new process may hit immediately. Either way the TLB itself is never SAVED — it is a cache, refilled on demand.",
+   "patches": [
+    {
+     "id": "mode",
+     "set": {
+      "text": "TLB WITH ASIDs",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "ASID",
+        "VPN",
+        "frame"
+       ],
+       [
+        "1",
+        "1",
+        "5",
+        "105"
+       ],
+       [
+        "1",
+        "1",
+        "9",
+        "109"
+       ],
+       [
+        "1",
+        "2",
+        "5",
+        "205"
+       ],
+       [
+        "1",
+        "2",
+        "7",
+        "207"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ASIDs: no flush, entries coexist safely"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the flush, the new process's first references miss one by one and refill the TLB — a cold start. The flush itself is cheap (just clearing valid bits), but the misses that follow are not: that is the real price of no ASIDs.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "valid",
+        "ASID",
+        "VPN",
+        "frame"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "1",
+        "2",
+        "5",
+        "205"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cold start: misses refill the TLB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ASIDs also shrink the tag arithmetic in a different question: the ASID is stored as extra bits per entry, NOT inside the VPN tag (GATE 2015-2 says this explicitly; GATE 2026-2 counts them in the entry size).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "ASID = extra entry bits, not tag bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule for GATE (GATE 2000 asked exactly this): a context switch does NOT require saving the TLB — 'need not necessarily be saved' is correct. What must be saved is the CPU state (registers, PC, stack pointer) in the PCB. The TLB is flushed at worst, never saved.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB = cache: never saved, flushed at worst",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

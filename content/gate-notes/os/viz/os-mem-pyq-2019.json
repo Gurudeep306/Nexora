@@ -1,0 +1,580 @@
+{
+ "version": 1,
+ "title": "PYQ 2019: TLB reach in words",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "GATE 2019: 64-bit VA, word-addressable, 8 kB pages, 4 B words, 128 TLB entries. Max distinct virtual addresses translated without a miss?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "virtual address",
+     "64-bit"
+    ],
+    [
+     "physical address",
+     "48-bit"
+    ],
+    [
+     "memory",
+     "word-addressable"
+    ],
+    [
+     "word size",
+     "4 B"
+    ],
+    [
+     "page size",
+     "8 kB"
+    ],
+    [
+     "TLB entries",
+     "128"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 266,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 286,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 476,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2019: 64-bit VA, 48-bit PA, WORD-addressable memory, 8 kB pages, 4-byte words, TLB with 128 valid entries. At most how many distinct virtual addresses can be translated without a TLB miss?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2048 words/page"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each TLB entry covers one whole page: 8 kB = 8192 bytes, and each 4-byte word is one addressable unit: 8192 / 4 = 2048 = 2^11 words per page.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "reach 2^20 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB reach in bytes = entries x page size = 128 x 8192 = 2^7 x 2^13 = 2^20 bytes = 1 MB.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "words: 2^18"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But the memory is WORD-addressable, so count words, not bytes: reach = 2^20 / 4 = 2^18 = 262 144 words.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ],
+       [
+        "as 256x2^10",
+        "2^18",
+        "256 x 2^10"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "256 x 2^10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "2^18 = 256 x 2^10 — the option GATE printed. Any word inside a cached page translates without a miss, so the count is one per word in the reach.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ],
+       [
+        "as 256x2^10",
+        "2^18",
+        "256 x 2^10"
+       ],
+       [
+        "answer",
+        "word addrs",
+        "256 x 2^10"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 256x2^10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap: answering in bytes (2^20) or words per page (2^11) ignores the word-addressable clause. Always check whether the question counts bytes or words.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ],
+       [
+        "as 256x2^10",
+        "2^18",
+        "256 x 2^10"
+       ],
+       [
+        "answer",
+        "word addrs",
+        "256 x 2^10"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bytes trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shortcut: reach = entries x page size, then divide by the word size if the memory is word-addressable. In words directly: 128 x 2048 = 262 144 = 256 x 2^10.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ],
+       [
+        "as 256x2^10",
+        "2^18",
+        "256 x 2^10"
+       ],
+       [
+        "answer",
+        "word addrs",
+        "256 x 2^10"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entries x words/page"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2019 answer: 256 x 2^10 distinct virtual (word) addresses.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "words/page",
+        "8192 / 4",
+        "2048 = 2^11"
+       ],
+       [
+        "reach bytes",
+        "128 x 8192",
+        "2^20"
+       ],
+       [
+        "reach words",
+        "2^20 / 4",
+        "2^18"
+       ],
+       [
+        "as 256x2^10",
+        "2^18",
+        "256 x 2^10"
+       ],
+       [
+        "answer",
+        "word addrs",
+        "256 x 2^10"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 256x2^10"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 256x2^10",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

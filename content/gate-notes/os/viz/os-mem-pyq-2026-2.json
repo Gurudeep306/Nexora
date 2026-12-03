@@ -1,0 +1,591 @@
+{
+ "version": 1,
+ "title": "PYQ 2026-2: TLB storage with ASIDs",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "GATE 2026: reach 1 MB, 4 KB pages, 64 GB VA, 1 GB PA, entries hold 4b id + VPN + frame + 2b control. TLB size in bytes?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "TLB reach",
+     "1 MB"
+    ],
+    [
+     "page size",
+     "4 KB"
+    ],
+    [
+     "virtual space",
+     "64 GB"
+    ],
+    [
+     "physical space",
+     "1 GB"
+    ],
+    [
+     "entry fields",
+     "4b id+VPN+frame+2b"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 240,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 260,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 476,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2026: TLB reach 1 MB, pages 4 KB, virtual space 64 GB, physical space 1 GB. Each entry stores a 4-bit process id, the page number, the frame number and a 2-bit control field. Size of the TLB in bytes?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entries 256"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entries = reach / page size = 2^20 / 2^12 = 2^8 = 256.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "VPN 24 b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page number = VPN bits = log2(64 GB) - log2(4 KB) = 36 - 12 = 24 bits.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "frame 18 b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frame number = log2(1 GB) - 12 = 30 - 12 = 18 bits.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ],
+       [
+        "entry bits",
+        "4+24+18+2",
+        "48 b"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "48 b/entry"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Entry = 4 (ASID) + 24 (VPN) + 18 (frame) + 2 (control) = 48 bits = 6 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ],
+       [
+        "entry bits",
+        "4+24+18+2",
+        "48 b"
+       ],
+       [
+        "entry bytes",
+        "48 / 8",
+        "6 B"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 B/entry"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total TLB storage = 256 x 6 = 1536 bytes. The ASID is part of the entry but NOT part of the VPN tag — different questions count different fields.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ],
+       [
+        "entry bits",
+        "4+24+18+2",
+        "48 b"
+       ],
+       [
+        "entry bytes",
+        "48 / 8",
+        "6 B"
+       ],
+       [
+        "TLB size",
+        "256 x 6",
+        "1536 B"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "256 x 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Shortcut: size = entries x (asid + vpn + frame + control) / 8, with vpn = VA bits - offset and frame = PA bits - offset.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ],
+       [
+        "entry bits",
+        "4+24+18+2",
+        "48 b"
+       ],
+       [
+        "entry bytes",
+        "48 / 8",
+        "6 B"
+       ],
+       [
+        "TLB size",
+        "256 x 6",
+        "1536 B"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "asid not in tag"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2026 answer: 1536 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "entries",
+        "2^20 / 2^12",
+        "256"
+       ],
+       [
+        "VPN bits",
+        "log2(64G)-12",
+        "24 b"
+       ],
+       [
+        "frame bits",
+        "log2(1G)-12",
+        "18 b"
+       ],
+       [
+        "entry bits",
+        "4+24+18+2",
+        "48 b"
+       ],
+       [
+        "entry bytes",
+        "48 / 8",
+        "6 B"
+       ],
+       [
+        "TLB size",
+        "256 x 6",
+        "1536 B"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 1536 B"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer 1536 B",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
