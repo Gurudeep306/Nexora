@@ -2,10 +2,10 @@
  "version": 1,
  "title": "XNOR chains and XOR chains agree for an odd number of variables",
  "width": 640,
- "height": 345,
+ "height": 360,
  "narrow": {
   "width": 360,
-  "height": 315
+  "height": 340
  },
  "intro": "Truth table of x ⊕ y ⊕ z, the chain x ⊙ y ⊙ z, and a 3-input XNOR gate (the complement of the 3-input XOR).",
  "elements": [
@@ -36,7 +36,7 @@
    "type": "table",
    "x": 80,
    "y": 56,
-   "cellW": 80,
+   "cellW": 72,
    "cellH": 28,
    "rows": [
     [
@@ -51,162 +51,471 @@
      "0",
      "0",
      "0",
-     "0",
-     "0",
-     "1"
+     " ",
+     " ",
+     " "
     ],
     [
      "0",
      "0",
      "1",
-     "1",
-     "1",
-     "0"
+     " ",
+     " ",
+     " "
     ],
     [
      "0",
      "1",
      "0",
-     "1",
-     "1",
-     "0"
+     " ",
+     " ",
+     " "
     ],
     [
      "0",
      "1",
      "1",
-     "0",
-     "0",
-     "1"
+     " ",
+     " ",
+     " "
     ],
     [
      "1",
      "0",
      "0",
-     "1",
-     "1",
-     "0"
+     " ",
+     " ",
+     " "
     ],
     [
      "1",
      "0",
      "1",
-     "0",
-     "0",
-     "1"
+     " ",
+     " ",
+     " "
     ],
     [
      "1",
      "1",
      "0",
-     "0",
-     "0",
-     "1"
+     " ",
+     " ",
+     " "
     ],
     [
      "1",
      "1",
      "1",
-     "1",
-     "1",
-     "0"
+     " ",
+     " ",
+     " "
     ]
    ],
    "header": true,
    "mono": true,
-   "highlight": [
-    [
-     1,
-     3
-    ],
-    [
-     1,
-     4
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     2,
-     4
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     8,
-     4
-    ]
-   ],
    "narrow": {
     "x": 6,
     "y": 50,
-    "cellW": 58,
+    "cellW": 52,
     "cellH": 26
    }
   },
   {
-   "id": "n",
+   "id": "n1",
    "type": "text",
    "x": 320.0,
-   "y": 330,
-   "text": "With three variables the XNOR chain equals the XOR chain; a 3-input XNOR gate (XNOR₃) is their complement.",
+   "y": 312,
+   "text": "Odd n: the ⊙ chain equals the ⊕ chain.",
    "anchor": "middle",
-   "size": 13,
+   "size": 14,
+   "only": "wide"
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 320.0,
+   "y": 334,
+   "text": "A 3-input XNOR gate is their complement.",
+   "anchor": "middle",
+   "size": 14,
    "only": "wide"
   },
   {
    "id": "nn",
    "type": "text",
    "x": 180.0,
-   "y": 300,
-   "text": "Odd n: chain ⊙ = chain ⊕. XNOR₃ gate = complement.",
+   "y": 296,
+   "text": "Odd n: chain ⊙ = chain ⊕.",
    "anchor": "middle",
-   "size": 12,
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "nn2",
+   "type": "text",
+   "x": 180.0,
+   "y": 318,
+   "text": "XNOR₃ gate = complement.",
+   "anchor": "middle",
+   "size": 14,
    "only": "narrow"
   }
  ],
- "steps": []
+ "steps": [
+  {
+   "caption": "Column x⊕y⊕z: on every row it is 01101001. Three ⊕ gates in a chain count the 1s mod 2.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "z",
+        "x⊕y⊕z",
+        "x⊙y⊙z",
+        "XNOR₃"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "1",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "1",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "1",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1",
+        " ",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column x⊙y⊙z: on every row it is 01101001. Each ⊙ adds one extra ⊕ 1; with three variables two 1s cancel, so the chain is the XOR again.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "z",
+        "x⊕y⊕z",
+        "x⊙y⊙z",
+        "XNOR₃"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "1",
+        "1",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "1",
+        "1",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        8,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A catalogue 3-input XNOR gate is the complement of the 3-input XOR, so it disagrees with the chain on all 8 rows. They agree only when the number of variables is even.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "z",
+        "x⊕y⊕z",
+        "x⊙y⊙z",
+        "XNOR₃"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        8,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
 }
