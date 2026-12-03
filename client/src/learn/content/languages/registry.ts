@@ -1,0 +1,32 @@
+import type { SyllabusEntry, Topic, TopicMeta } from '../../types'
+import type { PlLang } from './langs'
+import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
+
+/**
+ * The Programming Languages course (docs/languages/README.md): every topic of
+ * curriculum.ts in teaching order. Written topics lazy-load their pages; the
+ * rest are listed and marked "being written", so the whole course is visible.
+ */
+const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {}
+
+const INFO = new Map<string, { info: PlTopicInfo; unit: PlUnit; unitNo: number; topicNo: number }>()
+PL_CURRICULUM.forEach((u, i) => u.topics.forEach((t, k) => INFO.set(t.id, { info: t, unit: u, unitNo: i + 1, topicNo: k + 1 })))
+
+export const PL_TOPICS: SyllabusEntry[] = PL_CURRICULUM.flatMap((u) =>
+  u.topics.map((t) => {
+    const w = WRITTEN[t.id]
+    const entry: SyllabusEntry = { id: t.id, unit: u.id, title: t.title, blurb: t.blurb }
+    if (w?.meta.ready) {
+      entry.pages = w.meta.pages
+      entry.load = () => w.load().then((m) => m.default)
+    }
+    return entry
+  }),
+)
+const BY_ID = new Map(PL_TOPICS.map((t) => [t.id, t]))
+export const findPlTopic = (id: string) => BY_ID.get(id)
+export const isPlTopic = (id: string) => INFO.has(id)
+/** The topic's unit and its place in the course (1-based). */
+export const plPlace = (id: string) => INFO.get(id)
+/** The languages a topic covers (all of them unless it lists some). */
+export const plTopicLangs = (id: string): PlLang[] | null => INFO.get(id)?.info.langs ?? null

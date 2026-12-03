@@ -56,6 +56,16 @@ const KW: Record<Lang, string[]> = {
   c: ['int', 'long', 'void', 'for', 'while', 'if', 'else', 'return', 'const', 'struct', 'sizeof', 'malloc', 'free', 'realloc', 'include', 'break', 'continue', 'NULL', 'bool', 'true', 'false', 'size_t', 'printf', 'scanf', 'main'],
 }
 
+/** The Programming Languages course's other languages, and fuller lists for whole programs. */
+const KW_MORE: Record<string, string[]> = {
+  go: ['package', 'import', 'func', 'var', 'const', 'type', 'struct', 'interface', 'map', 'chan', 'go', 'defer', 'select', 'switch', 'case', 'default', 'fallthrough', 'for', 'range', 'if', 'else', 'return', 'break', 'continue', 'goto', 'true', 'false', 'nil', 'int', 'int8', 'int16', 'int32', 'int64', 'uint', 'uint8', 'uint32', 'uint64', 'float32', 'float64', 'string', 'bool', 'byte', 'rune', 'error', 'make', 'new', 'len', 'cap', 'append', 'panic', 'recover', 'any'],
+  rust: ['fn', 'let', 'mut', 'const', 'static', 'struct', 'enum', 'impl', 'trait', 'type', 'pub', 'use', 'mod', 'crate', 'self', 'Self', 'super', 'match', 'if', 'else', 'loop', 'while', 'for', 'in', 'return', 'break', 'continue', 'as', 'ref', 'move', 'where', 'dyn', 'unsafe', 'async', 'await', 'true', 'false', 'Some', 'None', 'Ok', 'Err', 'Option', 'Result', 'Box', 'Vec', 'String', 'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16', 'u32', 'u64', 'u128', 'usize', 'f32', 'f64', 'bool', 'char', 'str'],
+  cpp: ['char', 'float', 'short', 'unsigned', 'signed', 'public', 'private', 'protected', 'virtual', 'override', 'static', 'this', 'operator', 'friend', 'enum', 'union', 'switch', 'case', 'default', 'do', 'try', 'catch', 'throw', 'noexcept', 'constexpr', 'explicit', 'inline', 'mutable', 'typedef', 'map', 'set', 'pair', 'unique_ptr', 'shared_ptr', 'endl', 'sizeof', 'final', 'goto'],
+  c: ['char', 'float', 'double', 'short', 'unsigned', 'signed', 'static', 'extern', 'enum', 'union', 'typedef', 'switch', 'case', 'default', 'do', 'goto', 'volatile', 'register', 'define', 'ifdef', 'ifndef', 'endif', 'calloc', 'puts', 'putchar', 'getchar', 'stdio', 'stdlib'],
+  java: ['char', 'float', 'short', 'byte', 'protected', 'abstract', 'interface', 'extends', 'implements', 'super', 'this', 'switch', 'case', 'default', 'do', 'try', 'catch', 'finally', 'throw', 'throws', 'enum', 'record', 'sealed', 'permits', 'var', 'instanceof', 'synchronized', 'volatile', 'package', 'Integer', 'Long', 'Object', 'System', 'Set', 'HashSet', 'Override'],
+  js: ['async', 'await', 'yield', 'typeof', 'instanceof', 'this', 'super', 'extends', 'static', 'get', 'set', 'switch', 'case', 'default', 'do', 'try', 'catch', 'finally', 'throw', 'delete', 'import', 'export', 'from', 'Set', 'Promise', 'console', 'Array', 'Object', 'Number', 'String', 'JSON'],
+}
+
 export interface Tok {
   t: string
   k?: 'kw' | 'str' | 'num' | 'com' | 'fn'
@@ -75,8 +85,8 @@ function commentStart(line: string, mark: string): number {
   return -1
 }
 
-export function tokenize(line: string, lang: Lang): Tok[] {
-  const kws = new Set(KW[lang])
+export function tokenize(line: string, lang: Lang | 'go' | 'rust'): Tok[] {
+  const kws = new Set([...((KW as Record<string, string[]>)[lang] ?? []), ...(KW_MORE[lang] ?? [])])
   const out: Tok[] = []
   const comment = lang === 'python' ? '#' : lang === 'pseudo' ? '//' : '//'
   const re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)|(\s+)|(.)/g
