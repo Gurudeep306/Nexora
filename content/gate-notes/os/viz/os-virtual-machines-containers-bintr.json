@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "title": "Binary translation of a basic block",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "Three basic blocks (10 instructions). The scanner rewrites sensitive instructions as calls (POPF*, LGDT*...) and caches the translated blocks.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "binary translation: patch sensitive instrs",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 250,
+   "lineH": 19,
+   "lines": [
+    "-- block 1 --",
+    "  ADD",
+    "  LGDT",
+    "  MOV",
+    "  POPF",
+    "-- block 2 --",
+    "  ADD",
+    "  HLT",
+    "  SGDT",
+    "-- block 3 --",
+    "  MOV",
+    "  PUSHF",
+    "  ADD"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 240
+   }
+  },
+  {
+   "id": "cache",
+   "type": "box",
+   "x": 320,
+   "y": 56,
+   "w": 300,
+   "h": 56,
+   "label": "translated-block cache: EMPTY",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 320,
+   "y": 150,
+   "w": 300,
+   "h": 120,
+   "bars": [
+    {
+     "label": "1st pass",
+     "value": 55,
+     "tone": "warning"
+    },
+    {
+     "label": "later",
+     "value": 45,
+     "tone": "success"
+    }
+   ],
+   "max": 55,
+   "unit": " cyc",
+   "label": "3 blocks, 2 passes",
+   "narrow": {
+    "x": 10,
+    "y": 140,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 416,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 496,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Binary translation (VMware's x86 trick): scan each basic block BEFORE running it, rewrite sensitive instructions as calls to the hypervisor, cache the patched block.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Scan, patch, cache, then run fast",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 1, ADD: innocuous — left untouched, runs natively.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: untouched",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 1, LGDT: privileged — the scanner replaces it with LGDT* (a hypervisor call, 8 cycles at run time instead of failing silently).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2,
+      "lines": [
+       "-- block 1 --",
+       "  ADD",
+       "  LGDT*",
+       "  MOV",
+       "  POPF",
+       "-- block 2 --",
+       "  ADD",
+       "  HLT",
+       "  SGDT",
+       "-- block 3 --",
+       "  MOV",
+       "  PUSHF",
+       "  ADD"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LGDT -> LGDT* (call)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 1, MOV: innocuous — left untouched, runs natively.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: untouched",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 1, POPF: sensitive — the scanner replaces it with POPF* (a hypervisor call, 8 cycles at run time instead of failing silently).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4,
+      "lines": [
+       "-- block 1 --",
+       "  ADD",
+       "  LGDT",
+       "  MOV",
+       "  POPF*",
+       "-- block 2 --",
+       "  ADD",
+       "  HLT",
+       "  SGDT",
+       "-- block 3 --",
+       "  MOV",
+       "  PUSHF",
+       "  ADD"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "POPF -> POPF* (call)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 2, ADD: innocuous — left untouched, runs natively.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: untouched",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 2, HLT: privileged — the scanner replaces it with HLT* (a hypervisor call, 8 cycles at run time instead of failing silently).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7,
+      "lines": [
+       "-- block 1 --",
+       "  ADD",
+       "  LGDT",
+       "  MOV",
+       "  POPF",
+       "-- block 2 --",
+       "  ADD",
+       "  HLT*",
+       "  SGDT",
+       "-- block 3 --",
+       "  MOV",
+       "  PUSHF",
+       "  ADD"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HLT -> HLT* (call)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 2, SGDT: sensitive — the scanner replaces it with SGDT* (a hypervisor call, 8 cycles at run time instead of failing silently).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8,
+      "lines": [
+       "-- block 1 --",
+       "  ADD",
+       "  LGDT",
+       "  MOV",
+       "  POPF",
+       "-- block 2 --",
+       "  ADD",
+       "  HLT",
+       "  SGDT*",
+       "-- block 3 --",
+       "  MOV",
+       "  PUSHF",
+       "  ADD"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SGDT -> SGDT* (call)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 3, MOV: innocuous — left untouched, runs natively.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 10
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: untouched",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 3, PUSHF: sensitive — the scanner replaces it with PUSHF* (a hypervisor call, 8 cycles at run time instead of failing silently).",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 11,
+      "lines": [
+       "-- block 1 --",
+       "  ADD",
+       "  LGDT",
+       "  MOV",
+       "  POPF",
+       "-- block 2 --",
+       "  ADD",
+       "  HLT",
+       "  SGDT",
+       "-- block 3 --",
+       "  MOV",
+       "  PUSHF*",
+       "  ADD"
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PUSHF -> PUSHF* (call)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 3, ADD: innocuous — left untouched, runs natively.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 12
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: untouched",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the first pass the translated blocks sit in the cache. 5 instructions patched; re-running a block is a cache hit — no scanning again.",
+   "patches": [
+    {
+     "id": "cache",
+     "set": {
+      "label": "cache: 3 blocks",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1st 55 cyc, later 45",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why it beats raw trap-and-emulate: patched instructions are correct AND the common path is native speed. The price is a one-time scan per new block.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Correct + fast; scan once per block",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

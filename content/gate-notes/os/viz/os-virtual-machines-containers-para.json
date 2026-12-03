@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "title": "Paravirtualisation: hypercalls instead of traps",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "A Xen-style guest issues hypercalls instead of sensitive instructions; the chart compares total cycles for the same program under all four techniques.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "Paravirtualisation: the guest knows",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 300,
+   "lineH": 20,
+   "lines": [
+    "guest OS (Xen-aware):",
+    "  ...",
+    "  hypercall(MMU_UPDATE, pte)",
+    "  hypercall(SET_IDT, ...)",
+    "  hypercall(EVENTS, ...)",
+    "  ..."
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 280
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 350,
+   "y": 56,
+   "w": 270,
+   "h": 130,
+   "bars": [
+    {
+     "label": "trap-emul",
+     "value": 30,
+     "tone": "danger"
+    },
+    {
+     "label": "bin.trans",
+     "value": 100,
+     "tone": "warning"
+    },
+    {
+     "label": "VT-x",
+     "value": 310,
+     "tone": "info"
+    },
+    {
+     "label": "paravirt",
+     "value": 40,
+     "tone": "success"
+    }
+   ],
+   "max": 310,
+   "unit": " cyc",
+   "label": "cycles, same guest",
+   "narrow": {
+    "x": 10,
+    "y": 200,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 386,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 466,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Four techniques make virtualization practical: trap-and-emulate, binary translation, hardware support (VT-x), paravirtualisation.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "4 techniques for CPU virtualization",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Paravirtualisation (Xen) modifies the guest OS: sensitive operations become explicit HYPERCALLs — documented traps, correct by construction.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2,
+      "marks": [
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Hypercalls = explicit traps"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On our 10-instruction program: 5 hypercalls at 6 extra cycles each — total 40 cycles, no scanning, no silent wrongs.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 calls -> 40 cyc",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Side by side for the same program: trap-emulate 30 cyc (wrong on 3), binary translation 100 over two passes, VT-x 310, paravirtualisation 40.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TE 30 | BT 100 | VT-x 310 | PV 40",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Paravirtualisation also fixes I/O: virtio split drivers (guest front-end, host back-end over shared rings) replace emulated NICs — far less CPU per packet.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "virtio: no emulated NIC",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Batching is the other win: a demand-paging guest can update 100 PTEs in ONE hypercall instead of trapping 100 times.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Batch 100 PTEs in 1 call",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cost: the guest OS must be modified and must trust the hypercall API. Unmodified guests need VT-x instead — which is why VT-x exists.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Price: a modified guest OS",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rule of thumb: run innocuous instructions natively; trap the sensitive ones; minimise the per-trap cost — that is all four techniques.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Native if safe, trap if not",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "title": "Nested page table walk: 4 accesses, no traps",
+ "width": 640,
+ "height": 480,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "One GVA translation through a guest PT and an EPT, access by access: EPT read, guest PTE read, EPT read, data — 4 accesses, versus 2 with a shadow page table.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "Nested PTs (EPT): GVA->GPA->HPA",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gva",
+   "type": "box",
+   "x": 20,
+   "y": 62,
+   "w": 130,
+   "h": 32,
+   "label": "GVA 2",
+   "tone": "accent",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 10,
+    "w": 72
+   }
+  },
+  {
+   "id": "gpt",
+   "type": "box",
+   "x": 170,
+   "y": 62,
+   "w": 130,
+   "h": 32,
+   "label": "guest PT",
+   "tone": "ink",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 92,
+    "w": 72
+   }
+  },
+  {
+   "id": "ept",
+   "type": "box",
+   "x": 320,
+   "y": 62,
+   "w": 130,
+   "h": 32,
+   "label": "EPT",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 174,
+    "w": 72
+   }
+  },
+  {
+   "id": "hpa",
+   "type": "box",
+   "x": 470,
+   "y": 112,
+   "w": 130,
+   "h": 32,
+   "label": "HPA 1002",
+   "tone": "success",
+   "fill": "none",
+   "mono": true,
+   "size": 12,
+   "narrow": {
+    "x": 256,
+    "y": 106,
+    "w": 72
+   }
+  },
+  {
+   "id": "s1",
+   "type": "arrow",
+   "from": "gva",
+   "to": "gpt",
+   "curve": 0.2
+  },
+  {
+   "id": "s2",
+   "type": "arrow",
+   "from": "gpt",
+   "to": "ept",
+   "curve": 0.2
+  },
+  {
+   "id": "s3",
+   "type": "arrow",
+   "from": "ept",
+   "to": "hpa",
+   "curve": 0.2
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 230,
+   "cellW": 200,
+   "cellH": 22,
+   "rows": [
+    [
+     "step",
+     "access",
+     "#"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 220,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 350,
+   "w": 600,
+   "h": 100,
+   "bars": [
+    {
+     "label": "shadow",
+     "value": 2,
+     "tone": "success"
+    },
+    {
+     "label": "EPT cold",
+     "value": 4,
+     "tone": "warning"
+    }
+   ],
+   "max": 4,
+   "unit": " acc",
+   "label": "cold-walk accesses",
+   "narrow": {
+    "x": 10,
+    "y": 340,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 466,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 546,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "With nested page tables (Intel EPT / AMD NPT) there is no shadow and no write-protect trap. The hardware walks TWO tables: guest PT (GVA->GPA) and EPT (GPA->HPA).",
+   "patches": [
+    {
+     "id": "gpt",
+     "set": {
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ept",
+     "set": {
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two tables, no shadow to sync"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guest believes its PT lives at guest-physical page 5 and maps GVA 2 -> GPA 12. The hardware combines both tables on every walk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "PT at GPA 5; GVA 2 -> GPA 12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Steps 1-2: the MMU reads the guest PTE for GVA 2 — but the PT itself is at a GUEST-PHYSICAL address, so that read first goes through the EPT: EPT[5] -> HPA 500.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "access",
+        "#"
+       ],
+       [
+        "EPT for PT",
+        "EPT[5]",
+        "1"
+       ],
+       [
+        "PTE read",
+        "via EPT",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Reading the PTE costs an EPT walk"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Steps 3-4: the PTE gives GPA 12; the data access at that GPA again needs the EPT: EPT[12] -> HPA 1002, then the data read. Total 4 accesses for one cold translation.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "hpa",
+     "set": {
+      "fill": "success",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "access",
+        "#"
+       ],
+       [
+        "EPT for PT",
+        "EPT[5]",
+        "1"
+       ],
+       [
+        "PTE read",
+        "via EPT",
+        "2"
+       ],
+       [
+        "EPT for data",
+        "EPT[12]",
+        "3"
+       ],
+       [
+        "data",
+        "HPA 1002",
+        "4"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "(k+1)(m+1) = 2x2 = 4 accesses",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare: a shadow table needs only 2 accesses for the same translation but traps on every guest PT write. EPT needs 4 cold and ZERO traps; a TLB makes hot pages 1 access either way.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "shadow 2 vs EPT 4 cold",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "General formula: k guest levels and m EPT levels give (k+1)(m+1) cold accesses — every guest-level read is itself EPT-translated. 2-level + 2-level = 9; shadow = 3.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cold walk = (k+1)(m+1)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why pay more per cold walk? The guest can write its own PT freely (demand paging, fork, munmap) with NO trap. The hypervisor only reprograms the EPT on GPA->HPA remaps (rare).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EPT: guest PT writes are free",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Modern CPUs add an EPT TLB (VPID-tagged) caching both tables, so hot translations cost 1 access under EPT too — which is why EPT/NPT won on x86-64.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EPT TLB: hot = 1 access too",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

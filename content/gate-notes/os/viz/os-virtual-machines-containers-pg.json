@@ -1,0 +1,1455 @@
+{
+ "version": 1,
+ "title": "Popek-Goldberg: sensitive must imply privileged",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "Twelve sample instructions classified as innocuous, privileged or sensitive. The theorem: an ISA is virtualizable by trap-and-emulate iff every sensitive instruction is privileged.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "Classify: innocuous / privileged / sensitive",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 58,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "instr",
+     "class",
+     "ring>0"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667,
+    "cellH": 22
+   }
+  },
+  {
+   "id": "th",
+   "type": "text",
+   "x": 20,
+   "y": 396,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 370,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 416,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 526,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Popek and Goldberg (1974) defined the classes. INNOCUOUS instructions give the same result in any ring. PRIVILEGED ones trap when CPL > 0. SENSITIVE ones depend on privilege or hidden state — the danger.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        12,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two classes are dangerous"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ADD: integer add; same in every ring. Class INNOCUOUS — identical in every ring; needs no hypervisor attention.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: innocuous",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "MOV: data move; same in every ring. Class INNOCUOUS — identical in every ring; needs no hypervisor attention.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: innocuous",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LGDT: load GDT register; CPL 0 only. Class PRIVILEGED — traps at ring>0, so the hypervisor sees it. Safe for trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LGDT: privileged",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "HLT: halt until interrupt; CPL 0 only. Class PRIVILEGED — traps at ring>0, so the hypervisor sees it. Safe for trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HLT: privileged",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CLI: clear interrupt flag; CPL 0 only. Class PRIVILEGED — traps at ring>0, so the hypervisor sees it. Safe for trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CLI: privileged",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "IN: read I/O port; CPL 0 only. Class PRIVILEGED — traps at ring>0, so the hypervisor sees it. Safe for trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IN: privileged",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "POPF: pop flags incl. IF; in ring>0 IF is silently ignored. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "POPF: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "PUSHF: push flags; in ring>0 reads different state. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PUSHF: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SGDT: store GDT register; reads the real table, not the guest's. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        1
+       ],
+       [
+        9,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SGDT: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SIDT: store IDT register; same leak. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        1
+       ],
+       [
+        10,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SIDT: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SLDT: store LDT register; reads real selector. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        1
+       ],
+       [
+        11,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SLDT: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SMSW: store machine status word; reads real CR0 bits. Class SENSITIVE — executes at ring>0 with NO trap but reads real machine state. BREAKS trap-and-emulate.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "class",
+        "ring>0"
+       ],
+       [
+        "ADD",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "MOV",
+        "innocuous",
+        "same in any ring"
+       ],
+       [
+        "LGDT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "HLT",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "CLI",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "IN",
+        "privileged",
+        "traps at ring>0"
+       ],
+       [
+        "POPF",
+        "sensitive",
+        "no trap; wrong IF"
+       ],
+       [
+        "PUSHF",
+        "sensitive",
+        "no trap; wrong st"
+       ],
+       [
+        "SGDT",
+        "sensitive",
+        "no trap; GDT leak"
+       ],
+       [
+        "SIDT",
+        "sensitive",
+        "no trap; IDT leak"
+       ],
+       [
+        "SLDT",
+        "sensitive",
+        "no trap; LDT leak"
+       ],
+       [
+        "SMSW",
+        "sensitive",
+        "no trap; CR0 bits"
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        1
+       ],
+       [
+        12,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "th",
+     "set": {
+      "text": "PG: virtualizable <=> sensitive => privileged",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SMSW: sensitive",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Theorem (Popek-Goldberg): trap-and-emulate runs an unmodified guest iff every sensitive instruction is privileged. 32-bit x86 had 17 sensitive non-privileged instructions — NOT virtualizable as shipped.",
+   "patches": [
+    {
+     "id": "th",
+     "set": {
+      "text": "THEOREM: sensitive => privileged",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "x86-32: 17 bad instrs",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The fix is hardware: VT-x/AMD-V make those instructions VM-exit in non-root, so they become privileged in effect and plain trap-and-emulate works (next scenes).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "VT-x closes the gap",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}
