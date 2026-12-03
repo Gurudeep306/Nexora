@@ -1,0 +1,957 @@
+{
+ "version": 1,
+ "title": "Preemptive priority: the best ready process always runs",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Five processes with priorities (a smaller number is a higher priority). The ready queue is kept in priority order. Whenever a process arrives, the scheduler compares it with the running one and preempts only if the newcomer is strictly better.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 34,
+   "w": 110,
+   "h": 48,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "w": 96
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 170,
+   "y": 46,
+   "cell": 54,
+   "items": [],
+   "cap": 5,
+   "label": "ready queue, best priority first",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 124,
+    "cell": 50,
+    "cap": 6
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart (name·priority, 1 = best)",
+   "narrow": {
+    "x": 12,
+    "y": 214,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 240,
+   "cellW": 92,
+   "cellH": 26,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "pri",
+     "CT",
+     "WT"
+    ],
+    [
+     "P1",
+     "0",
+     "5",
+     "3",
+     "",
+     ""
+    ],
+    [
+     "P2",
+     "1",
+     "3",
+     "2",
+     "",
+     ""
+    ],
+    [
+     "P3",
+     "2",
+     "4",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "P4",
+     "3",
+     "2",
+     "1",
+     "",
+     ""
+    ],
+    [
+     "P5",
+     "6",
+     "3",
+     "2",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "cellW": 53
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: P1 has priority 3, the best of the ready processes (nobody else is ready). At 1, P2 arrives with priority 2, strictly better than 3, so P1 is preempted and goes back to the queue.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1·3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 1: P2 has priority 2, the best of the ready processes (also waiting: P1 (3)). At 3, P4 arrives with priority 1, strictly better than 2, so P2 is preempted and goes back to the queue.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2·2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: P4 has priority 1, the best of the ready processes (also waiting: P2 (2), P1 (3), P3 (4)). It runs to 5 and finishes: CT 5, WT = 5 − 3 − burst = 0.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P4·1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2·2",
+       "P1·3",
+       "P3·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "0"
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P2 has priority 2, the best of the ready processes (also waiting: P1 (3), P3 (4)). It runs to 6 and finishes: CT 6, WT = 6 − 1 − burst = 2.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2·2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3",
+       "P3·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "6",
+        "2"
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "0"
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P5 has priority 2, the best of the ready processes (also waiting: P1 (3), P3 (4)). It runs to 9 and finishes: CT 9, WT = 9 − 6 − burst = 0.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P5·2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1·3",
+       "P3·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "6",
+        "2"
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "0"
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "9",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: P1 has priority 3, the best of the ready processes (also waiting: P3 (4)). It runs to 13 and finishes: CT 13, WT = 13 − 0 − burst = 8.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1·3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3·4"
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "P1"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "13",
+        "8"
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "6",
+        "2"
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "0"
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "9",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: P3 has priority 4, the best of the ready processes (nobody else is ready). It runs to 17 and finishes: CT 17, WT = 17 − 2 − burst = 11.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P3·4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "P1"
+       },
+       {
+        "from": 1,
+        "to": 3,
+        "label": "P2"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P4"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "label": "P5"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "P1"
+       },
+       {
+        "from": 13,
+        "to": 17,
+        "label": "P3"
+       }
+      ],
+      "cursor": 17
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "pri",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "5",
+        "3",
+        "13",
+        "8"
+       ],
+       [
+        "P2",
+        "1",
+        "3",
+        "2",
+        "6",
+        "2"
+       ],
+       [
+        "P3",
+        "2",
+        "4",
+        "4",
+        "17",
+        "11"
+       ],
+       [
+        "P4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "0"
+       ],
+       [
+        "P5",
+        "6",
+        "3",
+        "2",
+        "9",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All done at 17. Average waiting time = (8 + 2 + 11 + 0 + 0) / 5 = 4.2. P3, the lowest priority, waited longest even though it arrived early.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

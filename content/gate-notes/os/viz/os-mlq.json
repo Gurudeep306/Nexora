@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "title": "Multilevel queue: fixed priority or time slicing",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 520,
+  "below": 560
+ },
+ "intro": "Two permanent queues. Interactive jobs I1 (arrives 2, burst 3) and I2 (3, 2) live in Q0; batch jobs B1 (0, 6) and B2 (1, 4) live in Q1. A job never changes queue.",
+ "elements": [
+  {
+   "id": "q0",
+   "type": "box",
+   "x": 150,
+   "y": 30,
+   "w": 470,
+   "h": 40,
+   "label": "Q0 interactive: I1, I2 (RR, q = 2)",
+   "tone": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "q1",
+   "type": "box",
+   "x": 150,
+   "y": 84,
+   "w": 470,
+   "h": 40,
+   "label": "Q1 batch: B1, B2 (FCFS)",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "w": 316,
+    "size": 11
+   }
+  },
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 170,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "label": "fixed priority: Q0 always first",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 262,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "label": "time slicing: 3 of every 4 units to Q0",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 110,
+   "y": 340,
+   "w": 420,
+   "h": 160,
+   "bars": [
+    {
+     "label": "I1 fixed",
+     "value": 0
+    },
+    {
+     "label": "I1 sliced",
+     "value": 0
+    },
+    {
+     "label": "B1 fixed",
+     "value": 0
+    },
+    {
+     "label": "B1 sliced",
+     "value": 0
+    }
+   ],
+   "max": 12,
+   "label": "completion time",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Fixed priority: B1 runs from 0 because Q0 is empty. At 2, I1 arrives in Q0 and preempts B1 at once; B1 waits at the front of Q1.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "I1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Q0 runs I1 and I2 in round robin until it is empty at 7. Only then does Q1 get the CPU: B1 finishes at 11 and B2 at 15. With a steady flow of interactive jobs, the batch queue would starve.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "I1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "I2"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "I1"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 11,
+        "to": 15,
+        "label": "B2",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Time slicing: the CPU's time is divided between the queues. Here every 4th time unit (3, 7, 11, …) belongs to Q1, so Q0 gets 75 % and Q1 at least 25 % whenever both have work.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "I1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B1 now runs at 3 and at 7 even though Q0 has work, and finishes at 11; I1 finishes at 9 instead of 7. The batch queue can no longer starve, at a small cost to the interactive jobs.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "I1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "I1"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "I2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "I1"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B1",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 11,
+        "to": 15,
+        "label": "B2",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "I1 fixed",
+        "value": 7,
+        "tone": "success"
+       },
+       {
+        "label": "I1 sliced",
+        "value": 9,
+        "tone": "warning"
+       },
+       {
+        "label": "B1 fixed",
+        "value": 11,
+        "tone": "warning"
+       },
+       {
+        "label": "B1 sliced",
+        "value": 11,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

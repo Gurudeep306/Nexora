@@ -1,0 +1,607 @@
+{
+ "version": 1,
+ "title": "Preemptive priority with I/O: a return from I/O can preempt",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Each process computes, does I/O on its own device, and computes again: A (2, 3, 2) arrives at 0, B (4, 2, 2) at 1, C (1, 2, 2) at 2. C has the best priority, B the worst.",
+ "elements": [
+  {
+   "id": "lcpu",
+   "type": "text",
+   "x": 20,
+   "y": 65,
+   "text": "CPU",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "gantt",
+   "x": 90,
+   "y": 50,
+   "w": 530,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "cursor": 0,
+   "narrow": {
+    "x": 64,
+    "w": 264
+   }
+  },
+  {
+   "id": "lioA",
+   "type": "text",
+   "x": 20,
+   "y": 131,
+   "text": "A I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioA",
+   "type": "gantt",
+   "x": 90,
+   "y": 116,
+   "w": 530,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 64,
+    "w": 264
+   }
+  },
+  {
+   "id": "lioB",
+   "type": "text",
+   "x": 20,
+   "y": 187,
+   "text": "B I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioB",
+   "type": "gantt",
+   "x": 90,
+   "y": 172,
+   "w": 530,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 64,
+    "w": 264
+   }
+  },
+  {
+   "id": "lioC",
+   "type": "text",
+   "x": 20,
+   "y": 243,
+   "text": "C I/O",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "ioC",
+   "type": "gantt",
+   "x": 90,
+   "y": 228,
+   "w": 530,
+   "h": 30,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "tone": "info",
+   "fill": "info",
+   "narrow": {
+    "x": 64,
+    "w": 264
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 300,
+   "text": "priorities: C = 1 (best), A = 2, B = 3",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: only A has arrived, so A runs its first burst (2 units). At 2 it leaves for I/O until 5.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: C arrives with priority 1 and the CPU is free; C runs its 1-unit burst and leaves for I/O until 5.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: only B (priority 3) is ready, so B runs, although it is the least important process.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: A and C both come back from I/O. C (priority 1) is strictly better than B (3), so B is preempted with 2 units left. C runs its last burst and finishes at 7.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: A (2) beats B (3). A runs its last 2 units and finishes at 9.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "A"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": []
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: B finally gets its remaining 2 units, then does its I/O from 11 to 13. Nobody else is ready, so the CPU is idle.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "idle"
+       }
+      ],
+      "cursor": 13
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 13,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: B returns and runs its last burst; it finishes at 15.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "C"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "A"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "idle"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "B"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "ioA",
+     "set": {
+      "bars": [
+       {
+        "from": 2,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioB",
+     "set": {
+      "bars": [
+       {
+        "from": 11,
+        "to": 13,
+        "label": "I/O"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ioC",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 5,
+        "label": "I/O"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Finish times: A 9, B 15, C 7. Every arrival and every return from I/O is a moment when a preemptive scheduler compares priorities again.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "cursor": 15
+     }
+    }
+   ]
+  }
+ ]
+}

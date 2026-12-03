@@ -1,0 +1,380 @@
+{
+ "version": 1,
+ "title": "Priority boost: no job is left at the bottom for ever",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "A long job A (burst 12) and a stream of short jobs S1, S2, … (2 units each, one every 2 units from t = 2). Queues: q = 2, q = 4, FCFS. Bottom row: every 10 units all jobs are moved back to the top queue.",
+ "elements": [
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 34,
+   "bars": [],
+   "label": "no boost",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 34,
+   "bars": [],
+   "label": "boost every 10",
+   "ticks": [
+    10,
+    20,
+    30
+   ],
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 250,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Without a boost: A uses its quantum of 2 and drops to Q1. From then on a new short job is always waiting in Q0, so A never runs while the stream lasts.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S9"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "S10"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "S11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A gets the CPU again only at 24, because the stream happened to stop. If the short jobs kept coming, A would starve for ever.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "S6"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S7"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S8"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S9"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "S10"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "S11"
+       },
+       {
+        "from": 24,
+        "to": 34,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "no boost: A waits from 2 to 24"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a boost every 10: at 10 every job, A included, is put back in Q0. A is behind S5 there; when S5 finishes at 12, A runs its quantum of 2 and sinks again.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same happens after the boost at 20. A now gets 2 units in every 10 however many short jobs arrive: its wait is bounded. The boost also lets a job that has become interactive climb back up.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "S1"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "S2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "S3"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "S4"
+       },
+       {
+        "from": 10,
+        "to": 12,
+        "label": "S5"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 14,
+        "to": 16,
+        "label": "S6"
+       },
+       {
+        "from": 16,
+        "to": 18,
+        "label": "S7"
+       },
+       {
+        "from": 18,
+        "to": 20,
+        "label": "S8"
+       },
+       {
+        "from": 20,
+        "to": 22,
+        "label": "S9"
+       },
+       {
+        "from": 22,
+        "to": 24,
+        "label": "S10"
+       },
+       {
+        "from": 24,
+        "to": 26,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       },
+       {
+        "from": 26,
+        "to": 28,
+        "label": "S11"
+       },
+       {
+        "from": 28,
+        "to": 34,
+        "label": "A",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "boost: A runs at 12–14 and 24–26 too"
+     }
+    }
+   ]
+  }
+ ]
+}

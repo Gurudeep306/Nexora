@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "title": "Two processors, two priority orders",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Five processes arrive at 0 with bursts P1 12, P2 9, P3 15, P4 7, P5 8. Scheduling is non-preemptive. Each processor, when free, takes the waiting process that is highest in its own order.",
+ "elements": [
+  {
+   "id": "o1",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "M1: P3 > P1 > P5 > P2 > P4",
+   "anchor": "start",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "o2",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "M2: P2 > P4 > P1 > P3 > P5",
+   "anchor": "start",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "wq",
+   "type": "queue",
+   "x": 20,
+   "y": 90,
+   "cell": 50,
+   "items": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "cap": 5,
+   "label": "waiting",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cell": 46
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 185,
+   "text": "M1",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "m1",
+   "type": "gantt",
+   "x": 64,
+   "y": 168,
+   "w": 556,
+   "h": 34,
+   "t0": 0,
+   "t1": 27,
+   "bars": [],
+   "cursor": 0,
+   "narrow": {
+    "x": 48,
+    "w": 280
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 265,
+   "text": "M2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 14,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "m2",
+   "type": "gantt",
+   "x": 64,
+   "y": 248,
+   "w": 556,
+   "h": 34,
+   "t0": 0,
+   "t1": 27,
+   "bars": [],
+   "cursor": 0,
+   "narrow": {
+    "x": 48,
+    "w": 280
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: M1 takes P3, the highest waiting process in M1's order (P3 > P1 > P5 > P2 > P4); M2 takes P2, the highest waiting process in M2's order (P2 > P4 > P1 > P3 > P5). Still waiting: P1, P4, P5.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": [
+       "P1",
+       "P4",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       }
+      ],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       }
+      ],
+      "cursor": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: M2 takes P4, the highest waiting process in M2's order (P4 > P1 > P5). Still waiting: P1, P5.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": [
+       "P1",
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "P4"
+       }
+      ],
+      "cursor": 9
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: M1 takes P1, the highest waiting process in M1's order (P1 > P5). Still waiting: P5.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": [
+       "P5"
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 27,
+        "label": "P1"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "P4"
+       }
+      ],
+      "cursor": 15
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: M2 takes P5, the highest waiting process in M2's order (P5). Nobody is left waiting.",
+   "patches": [
+    {
+     "id": "wq",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 15,
+        "label": "P3"
+       },
+       {
+        "from": 15,
+        "to": 27,
+        "label": "P1"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 9,
+        "label": "P2"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "P4"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P5"
+       }
+      ],
+      "cursor": 16
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All arrive at 0, so each waiting time is the start time: P1 15, P2 0, P3 0, P4 9, P5 16. Average = 40/5 = 8.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "cursor": 27
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "cursor": 24
+     }
+    }
+   ]
+  }
+ ]
+}
