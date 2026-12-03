@@ -1,0 +1,447 @@
+{
+ "version": 1,
+ "title": "TTL voltage levels, the undefined band and the 0.4 V noise margins",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 360,
+  "height": 300
+ },
+ "intro": "A voltage scale from 0 to 5 V with the three TTL input bands (reads 0, undefined, reads 1), the output guarantees V_OL and V_OH, and the noise-margin brackets NM_L and NM_H.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "TTL input levels and the noise margins",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "TTL levels and margins",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 90,
+   "y": 70,
+   "w": 450,
+   "h": 102,
+   "fill": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 50,
+    "w": 260
+   }
+  },
+  {
+   "id": "bU",
+   "type": "box",
+   "x": 90,
+   "y": 172,
+   "w": 450,
+   "h": 40,
+   "fill": "warning",
+   "hidden": true,
+   "narrow": {
+    "x": 50,
+    "w": 260
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 90,
+   "y": 212,
+   "w": 450,
+   "h": 27,
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "x": 50,
+    "w": 260
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 100,
+   "y": 90,
+   "text": "reads 1  (V ≥ 2.0 V)",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "tU",
+   "type": "text",
+   "x": 100,
+   "y": 192,
+   "text": "undefined (0.8–2.0 V)",
+   "size": 14,
+   "hidden": true,
+   "narrow": {
+    "x": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 520,
+   "y": 233,
+   "text": "reads 0  (V ≤ 0.8 V)",
+   "size": 14,
+   "anchor": "end",
+   "hidden": true,
+   "narrow": {
+    "x": 290,
+    "size": 12
+   }
+  },
+  {
+   "id": "voh",
+   "type": "line",
+   "points": [
+    [
+     90,
+     158
+    ],
+    [
+     540,
+     158
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      50,
+      158
+     ],
+     [
+      310,
+      158
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vol",
+   "type": "line",
+   "points": [
+    [
+     90,
+     226
+    ],
+    [
+     540,
+     226
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      50,
+      226
+     ],
+     [
+      310,
+      226
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vohL",
+   "type": "text",
+   "x": 530,
+   "y": 150,
+   "text": "V_OH=2.4",
+   "size": 14,
+   "anchor": "end",
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 300,
+    "size": 12
+   }
+  },
+  {
+   "id": "volL",
+   "type": "text",
+   "x": 98,
+   "y": 220,
+   "text": "V_OL=0.4",
+   "size": 14,
+   "anchor": "start",
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "x": 58,
+    "size": 12
+   }
+  },
+  {
+   "id": "nmh",
+   "type": "line",
+   "points": [
+    [
+     528,
+     172
+    ],
+    [
+     528,
+     158
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      298,
+      172
+     ],
+     [
+      298,
+      158
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nml",
+   "type": "line",
+   "points": [
+    [
+     528,
+     212
+    ],
+    [
+     528,
+     226
+    ]
+   ],
+   "tone": "info",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      298,
+      212
+     ],
+     [
+      298,
+      226
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tk5",
+   "type": "text",
+   "x": 84,
+   "y": 70,
+   "text": "5",
+   "size": 14,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 44,
+    "size": 12
+   }
+  },
+  {
+   "id": "tk20",
+   "type": "text",
+   "x": 84,
+   "y": 172,
+   "text": "2.0",
+   "size": 14,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 44,
+    "size": 12
+   }
+  },
+  {
+   "id": "tk08",
+   "type": "text",
+   "x": 84,
+   "y": 212,
+   "text": "0.8",
+   "size": 14,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 44,
+    "size": 12
+   }
+  },
+  {
+   "id": "tk0",
+   "type": "text",
+   "x": 84,
+   "y": 240,
+   "text": "0",
+   "size": 14,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 44,
+    "size": 12
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 320.0,
+   "y": 280,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Inputs at or below V_IL = 0.8 V are read as logic 0.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Between V_IL = 0.8 V and V_IH = 2.0 V the receiver promises nothing: the undefined band.",
+   "patches": [
+    {
+     "id": "bU",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tU",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From V_IH = 2.0 V up to V_CC = 5 V the input is read as logic 1.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Outputs promise V_OL ≤ 0.4 V and V_OH ≥ 2.4 V. The gaps NM_L = 0.8−0.4 and NM_H = 2.4−2.0 are the noise margins: 0.4 V each.",
+   "patches": [
+    {
+     "id": "voh",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "vol",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "vohL",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "volL",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "nmh",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "nml",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Reading voltages against the bands: 0.5 V → 0, 1.5 V → undefined, 2.8 V → 1 (GATE 1998 option D).",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "0.5 V→0 · 1.5 V→undef · 2.8 V→1",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "5 V CMOS instead: V_IH = 3.5 V, V_IL = 1.5 V, V_OH = 4.9 V, V_OL = 0.1 V, so both margins are 1.4 V.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "CMOS 5 V: margins 1.4 V each",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "version": 1,
+ "title": "Power-delay products: 74LS 19 pJ, ECL 25 pJ, TTL 100 pJ",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
+ "intro": "Three bars comparing P = P_gate × t_pd for standard TTL, 74LS and ECL, with each family's typical power and delay written under its bar.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Energy per switching event: the power-delay product",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "PDP of TTL, 74LS, ECL",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 320.0,
+   "y": 48,
+   "text": "PDP = P · t_pd  (pJ per switching event)",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "sub-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 48,
+   "text": "PDP = P·t_pd (pJ)",
+   "size": 12,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     70,
+     280
+    ],
+    [
+     545,
+     280
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      0,
+      280
+     ],
+     [
+      350,
+      280
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 110,
+   "y": 100.0,
+   "w": 95,
+   "h": 180.0,
+   "fill": "accent",
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "x": 40,
+    "w": 70
+   }
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 157.5,
+   "y": 90.0,
+   "text": "100 pJ",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 75.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 157.5,
+   "y": 300,
+   "text": "TTL",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 75.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 157.5,
+   "y": 320,
+   "text": "10 ns, 10 mW",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "t0-n",
+   "type": "text",
+   "x": 75.0,
+   "y": 320,
+   "text": "10ns 10mW",
+   "size": 12,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 260,
+   "y": 245.8,
+   "w": 95,
+   "h": 34.2,
+   "fill": "success",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 140,
+    "w": 70
+   }
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 307.5,
+   "y": 235.8,
+   "text": "19 pJ",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 175.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 307.5,
+   "y": 300,
+   "text": "74LS",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 175.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 307.5,
+   "y": 320,
+   "text": "9.5 ns, 2 mW",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "t1-n",
+   "type": "text",
+   "x": 175.0,
+   "y": 320,
+   "text": "9.5ns 2mW",
+   "size": 12,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 410,
+   "y": 235.0,
+   "w": 95,
+   "h": 45.0,
+   "fill": "warning",
+   "tone": "warning",
+   "hidden": true,
+   "narrow": {
+    "x": 240,
+    "w": 70
+   }
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 457.5,
+   "y": 225.0,
+   "text": "25 pJ",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 275.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 457.5,
+   "y": 300,
+   "text": "ECL",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 275.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 457.5,
+   "y": 320,
+   "text": "1 ns, 25 mW",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "t2-n",
+   "type": "text",
+   "x": 275.0,
+   "y": 320,
+   "text": "1ns 25mW",
+   "size": 12,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Standard TTL: 10 mW × 10 ns = 100 pJ per switching event.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "74LS (low-power Schottky): 2 mW × 9.5 ns = 19 pJ, the least energy per switch of the three.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ECL: 25 mW × 1 ns = 25 pJ. It is the fastest silicon family (1 ns) but burns 25 mW standing still.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "By PDP the order is 74LS (19 pJ) < ECL (25 pJ) < TTL (100 pJ): ECL wins on raw speed only.",
+   "patches": [
+    {
+     "id": "sub",
+     "set": {
+      "text": "74LS 19 < ECL 25 < TTL 100 pJ",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "sub-n",
+     "set": {
+      "text": "74LS<ECL<TTL",
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}
