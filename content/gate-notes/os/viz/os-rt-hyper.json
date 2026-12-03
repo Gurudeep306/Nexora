@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "title": "The hyperperiod: where the schedule repeats",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Periods 4, 6 and 10. The hyperperiod H is their least common multiple: at time H every task releases a job together again, exactly as at time 0, so the schedule repeats.",
+ "elements": [
+  {
+   "id": "f1",
+   "type": "text",
+   "x": 20,
+   "y": 36,
+   "text": "4 = 2²,   6 = 2·3,   10 = 2·5",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "f2",
+   "type": "text",
+   "x": 20,
+   "y": 62,
+   "text": "",
+   "mono": true,
+   "size": 14,
+   "narrow": {
+    "x": 10,
+    "size": 12
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 84,
+   "w": 600,
+   "h": 180,
+   "bars": [
+    {
+     "label": "A p4",
+     "value": 0
+    },
+    {
+     "label": "B p6",
+     "value": 0
+    },
+    {
+     "label": "C p10",
+     "value": 0
+    },
+    {
+     "label": "total",
+     "value": 0
+    }
+   ],
+   "max": 31,
+   "label": "jobs released in [0, H)",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "sum",
+   "type": "text",
+   "x": 320.0,
+   "y": 306,
+   "text": "",
+   "anchor": "middle",
+   "size": 13,
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "To find H, factor each period: 4 = 2², 6 = 2·3, 10 = 2·5.",
+   "patches": []
+  },
+  {
+   "caption": "H = 2²·3·5 = 60. At t = 60 all three tasks release together, exactly as at t = 0.",
+   "patches": [
+    {
+     "id": "f2",
+     "set": {
+      "text": "H = 2²·3·5 = 60"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Task A (period 4) releases H/4 = 15 jobs in [0, 60).",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A p4",
+        "value": 15,
+        "tone": "info"
+       },
+       {
+        "label": "B p6",
+        "value": 0
+       },
+       {
+        "label": "C p10",
+        "value": 0
+       },
+       {
+        "label": "total",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Task B (period 6) releases H/6 = 10 jobs.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A p4",
+        "value": 15,
+        "tone": "info"
+       },
+       {
+        "label": "B p6",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "C p10",
+        "value": 0
+       },
+       {
+        "label": "total",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Task C (period 10) releases H/10 = 6 jobs.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A p4",
+        "value": 15,
+        "tone": "info"
+       },
+       {
+        "label": "B p6",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "C p10",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "total",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In total 15 + 10 + 6 = 31 jobs must be scheduled inside 60 ms.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "A p4",
+        "value": 15,
+        "tone": "info"
+       },
+       {
+        "label": "B p6",
+        "value": 10,
+        "tone": "info"
+       },
+       {
+        "label": "C p10",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "total",
+        "value": 31,
+        "tone": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because the pattern at 60 is identical to t = 0, simulating [0, 60) shows everything that will ever happen — a set with no missed deadline there never misses one.",
+   "patches": [
+    {
+     "id": "sum",
+     "set": {
+      "text": "simulate [0, 60) only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hyperperiods grow fast when periods share few factors. That is why designers prefer harmonic sets such as 5, 10, 20, 40, where each period divides the next.",
+   "patches": []
+  }
+ ]
+}

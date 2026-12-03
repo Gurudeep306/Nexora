@@ -45,7 +45,25 @@
  ],
  "steps": [
   {
-   "caption": "SCHED_FIFO: X runs until it blocks, yields or ends; equal-priority Y just waits. X ends at 6, Y at 10.",
+   "caption": "SCHED_FIFO: X runs 0–6 without yielding — equal-priority Y just waits.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "X"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only now does Y run: 6–10. FIFO finishes X at 6 and Y at 10.",
    "patches": [
     {
      "id": "ga",
@@ -61,13 +79,116 @@
         "to": 10,
         "label": "Y"
        }
-      ]
+      ],
+      "cursor": 10
      }
     }
    ]
   },
   {
-   "caption": "SCHED_RR: the same, except a thread that uses up its 2 ms slice goes to the back of its priority's queue. X and Y alternate; Y ends at 8, X at 10.",
+   "caption": "SCHED_RR with a 2 ms slice: X runs 0–2. After its slice it goes to the back of its priority's queue.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "X"
+       }
+      ],
+      "cursor": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCHED_RR with a 2 ms slice: Y runs 2–4. After its slice it goes to the back of its priority's queue.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "X"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "Y"
+       }
+      ],
+      "cursor": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCHED_RR with a 2 ms slice: X runs 4–6. After its slice it goes to the back of its priority's queue.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "X"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "Y"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "X"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCHED_RR with a 2 ms slice: Y runs 6–8. After its slice it goes to the back of its priority's queue.",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "X"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "Y"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "X"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "Y"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCHED_RR with a 2 ms slice: X runs 8–10. Y finishes at 8, X at 10.",
    "patches": [
     {
      "id": "gb",
@@ -98,13 +219,14 @@
         "to": 10,
         "label": "X"
        }
-      ]
+      ],
+      "cursor": 10
      }
     }
    ]
   },
   {
-   "caption": "In both policies a thread of higher priority preempts at once, and a lower-priority thread never runs while one of these is ready. The time slice only matters among threads of equal priority.",
+   "caption": "Both finish all work at 10 ms; the slice only changes who waits. In both classes a higher-priority thread preempts at once, and a lower-priority thread never runs while one of these is ready.",
    "patches": []
   }
  ]
