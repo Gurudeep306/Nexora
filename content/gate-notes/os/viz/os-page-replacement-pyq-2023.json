@@ -1,0 +1,1215 @@
+{
+ "version": 1,
+ "title": "GATE 2023: LRU on a column-wise array sweep",
+ "width": 640,
+ "height": 248,
+ "narrow": {
+  "width": 340,
+  "height": 256,
+  "below": 560
+ },
+ "intro": "Mini of GATE 2023-cs-47: an 8×8 row-major array with 4 elements per frame, column 0 accessed top to bottom, 6 frames. Each element's page is shown; count the faults per column, then scale up.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 2023 · LRU column sweep (mini)",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 66.6667,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "pg",
+     "0",
+     "2",
+     "4",
+     "6",
+     "8",
+     "10",
+     "12",
+     "14"
+    ],
+    [
+     "F/H",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 35.5556
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "LRU · 6 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86.0,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 173.66666666666669,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 62.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 261.33333333333337,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 114.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_3",
+   "type": "box",
+   "x": 349.0,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 166.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_4",
+   "type": "box",
+   "x": 436.6666666666667,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 218.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_5",
+   "type": "box",
+   "x": 524.3333333333334,
+   "y": 128,
+   "w": 81.66666666666667,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 270.0,
+    "y": 138,
+    "w": 46.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 222,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 230,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "D[0][0] → element 0 → page 0: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/8: page 0 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[1][0] → element 8 → page 2: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/8: page 2 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[2][0] → element 16 → page 4: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/8: page 4 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[3][0] → element 24 → page 6: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "6",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/8: page 6 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[4][0] → element 32 → page 8: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "8",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/8: page 8 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[5][0] → element 40 → page 10: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "10",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/8: page 10 FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[6][0] → element 48 → page 12: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "12",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "10",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/8: page 12 FAULT evict 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D[7][0] → element 56 → page 14: FAULT (8 distinct pages per column > 6 frames — LRU thrashes inside the column).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       [
+        "pg",
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+       ],
+       [
+        "F/H",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "F"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "12",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "14",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_5",
+     "set": {
+      "label": "10",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/8: page 14 FAULT evict 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2023 (NAT): D[128][128] row-major, 512 elements/frame → 32 pages per column; 30 frames < 32, so every column's 32 pages fault once each: 32 × 128 = 4096 (answer 4096). The mini above shows one column of an 8×8 array with 4 elements/frame and 6 frames: 8 faults.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "LRU · 6 frames: 8 faults / 8 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LRU 8F/8",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

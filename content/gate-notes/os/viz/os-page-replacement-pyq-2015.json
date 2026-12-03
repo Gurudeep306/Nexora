@@ -1,0 +1,2722 @@
+{
+ "version": 1,
+ "title": "GATE 2015: FIFO and LRU tie on 5 frames",
+ "width": 640,
+ "height": 334,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Reference string [3, 8, 2, 3, 9, 1, 6, 3, 8, 9, 3, 6, 2, 1, 3] with 5 empty frames under FIFO (top) and LRU (bottom). Count the faults in both rows.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 2015 · FIFO vs LRU · 5 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 37.5,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    [
+     "pg",
+     "3",
+     "8",
+     "2",
+     "3",
+     "9",
+     "1",
+     "6",
+     "3",
+     "8",
+     "9",
+     "3",
+     "6",
+     "2",
+     "1",
+     "3"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 20
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "FIFO · 5 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_3",
+   "type": "box",
+   "x": 368,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 196,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_4",
+   "type": "box",
+   "x": 462,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 258,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "rl1",
+   "type": "text",
+   "x": 20,
+   "y": 238.0,
+   "text": "LRU · 5 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 214,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_0",
+   "type": "box",
+   "x": 86,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_1",
+   "type": "box",
+   "x": 180,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_2",
+   "type": "box",
+   "x": 274,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_3",
+   "type": "box",
+   "x": 368,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 196,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_4",
+   "type": "box",
+   "x": 462,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 258,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct1",
+   "type": "text",
+   "x": 86,
+   "y": 270,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 278,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 308,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 314,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 3: FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 8: FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "8",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 2: FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 3: FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 3 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/15: FIFO5:H LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 9: FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 1: FIFO fault (evict None); LRU fault (evict None).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 5 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 6: FIFO fault (evict 3); LRU fault (evict 8).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 3: FIFO fault (evict 8); LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/15: FIFO5:F LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 8: FIFO fault (evict 2); LRU fault (evict 2).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "8",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 7 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 9: FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 2"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 7 · hits 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/15: FIFO5:H LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 11 = page 3: FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 3"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 7 · hits 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/15: FIFO5:H LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 12 = page 6: FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 4"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 7 · hits 5"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/15: FIFO5:H LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 13 = page 2: FIFO fault (evict 9); LRU fault (evict 1).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        13
+       ],
+       [
+        1,
+        13
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 4"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 8 · hits 5"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 13/15: FIFO5:F LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 14 = page 1: FIFO hit; LRU fault (evict 8).",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        14
+       ],
+       [
+        1,
+        14
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 5"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 9 · hits 5"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 14/15: FIFO5:H LRU5:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 15 = page 3: FIFO hit; LRU hit.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ],
+       [
+        "pg",
+        "3",
+        "8",
+        "2",
+        "3",
+        "9",
+        "1",
+        "6",
+        "3",
+        "8",
+        "9",
+        "3",
+        "6",
+        "2",
+        "1",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        15
+       ],
+       [
+        1,
+        15
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "8",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_3",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_4",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 6"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "3",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "6",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_4",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 9 · hits 6"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 15/15: FIFO5:H LRU5:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2015-1: FIFO 9 faults, LRU 9 faults with 5 frames — both incur the SAME number (answer A).",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "FIFO · 5 frames: 9 faults / 15 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "LRU · 5 frames: 9 faults / 15 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FIFO 9F/15 · LRU 9F/15",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

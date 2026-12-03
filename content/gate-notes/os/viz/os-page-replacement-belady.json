@@ -1,0 +1,1890 @@
+{
+ "version": 1,
+ "title": "Belady's anomaly: FIFO with 3 vs 4 frames",
+ "width": 640,
+ "height": 480,
+ "narrow": {
+  "width": 340,
+  "height": 486,
+  "below": 560
+ },
+ "intro": "The running string under FIFO with 3 frames (top row) and 4 frames (bottom row), reference by reference. At the end the bar chart plots faults against the frame count.",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "Belady: FIFO, 3 frames vs 4 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 46.1538,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "4",
+     "1",
+     "2",
+     "5",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 24.6154
+   }
+  },
+  {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 152.0,
+   "text": "FIFO · 3 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 130,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_0",
+   "type": "box",
+   "x": 86,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_1",
+   "type": "box",
+   "x": 180,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f0_2",
+   "type": "box",
+   "x": 274,
+   "y": 128,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 138,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct0",
+   "type": "text",
+   "x": 86,
+   "y": 184,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 194,
+    "size": 11
+   }
+  },
+  {
+   "id": "rl1",
+   "type": "text",
+   "x": 20,
+   "y": 238.0,
+   "text": "FIFO · 4 frames",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "y": 214,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_0",
+   "type": "box",
+   "x": 86,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 10,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_1",
+   "type": "box",
+   "x": 180,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 72,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_2",
+   "type": "box",
+   "x": 274,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 134,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "f1_3",
+   "type": "box",
+   "x": 368,
+   "y": 214,
+   "w": 88,
+   "h": 38,
+   "label": "–",
+   "tone": "muted",
+   "fill": "none",
+   "mono": true,
+   "size": 13,
+   "narrow": {
+    "x": 196,
+    "y": 222,
+    "w": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ct1",
+   "type": "text",
+   "x": 86,
+   "y": 270,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 278,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 308,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 314,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 324,
+   "w": 600,
+   "h": 120,
+   "bars": [
+    {
+     "label": "…",
+     "value": 1
+    }
+   ],
+   "max": 12,
+   "unit": "",
+   "label": "FIFO faults per frame count",
+   "narrow": {
+    "x": 10,
+    "y": 330,
+    "w": 320
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 1: with 3 frames FAULT free frame; with 4 frames FAULT free frame. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 1 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 2: with 3 frames FAULT free frame; with 4 frames FAULT free frame. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 2 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 3: with 3 frames FAULT free frame; with 4 frames FAULT free frame. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "–",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 3 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 4: with 3 frames FAULT evicts 1; with 4 frames FAULT free frame. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 4 · hits 0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 1: with 3 frames FAULT evicts 2; with 4 frames HIT. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 5 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 4 · hits 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/12: FIFO3:F FIFO4:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 2: with 3 frames FAULT evicts 3; with 4 frames HIT. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 6 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 4 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/12: FIFO3:F FIFO4:H"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 5: with 3 frames FAULT evicts 4; with 4 frames FAULT evicts 1. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 0"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 5 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 1: with 3 frames HIT; with 4 frames FAULT evicts 2. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 1"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 6 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/12: FIFO3:H FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 2: with 3 frames HIT; with 4 frames FAULT evicts 3. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 7 · hits 2"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 7 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/12: FIFO3:H FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 3: with 3 frames FAULT evicts 1; with 4 frames FAULT evicts 4. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 8 · hits 2"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 8 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 11 = page 4: with 3 frames FAULT evicts 2; with 4 frames FAULT evicts 5. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 2"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 9 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/12: FIFO3:F FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 12 = page 5: with 3 frames HIT; with 4 frames FAULT evicts 1. Both rows run the same FIFO policy — only the frame count differs.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       [
+        "pg",
+        "1",
+        "2",
+        "3",
+        "4",
+        "1",
+        "2",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f0_0",
+     "set": {
+      "label": "5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f0_1",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0_2",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct0",
+     "set": {
+      "text": "faults 9 · hits 3"
+     }
+    },
+    {
+     "id": "f1_0",
+     "set": {
+      "label": "4",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_1",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1_2",
+     "set": {
+      "label": "2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1_3",
+     "set": {
+      "label": "3",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "faults 10 · hits 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/12: FIFO3:H FIFO4:F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Belady's anomaly: FIFO faults with 3 frames = 9, with 4 frames = 10 — MORE frames, MORE faults. The chart shows faults for 1–6 frames (1f:12, 2f:12, 3f:9, 4f:10, 5f:5, 6f:5); the count jumps UP from 3 to 4 frames.",
+   "patches": [
+    {
+     "id": "ct0",
+     "set": {
+      "text": "FIFO · 3 frames: 9 faults / 12 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ct1",
+     "set": {
+      "text": "FIFO · 4 frames: 10 faults / 12 refs",
+      "weight": "bold",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1f",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "2f",
+        "value": 12,
+        "tone": "info"
+       },
+       {
+        "label": "3f",
+        "value": 9,
+        "tone": "accent"
+       },
+       {
+        "label": "4f",
+        "value": 10,
+        "tone": "danger"
+       },
+       {
+        "label": "5f",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6f",
+        "value": 5,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FIFO 9F/12 · FIFO 10F/12",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "version": 1,
+ "title": "GATE 2025-2: identify the policy from its frame trace",
+ "width": 640,
+ "height": 282,
+ "narrow": {
+  "width": 340,
+  "height": 292,
+  "below": 560
+ },
+ "intro": "The frame contents after each of the references [1, 2, 3, 4, 5, 4, 1, 6, 4, 5, 1, 3, 2] with 3 frames, exactly as printed in GATE 2025-2-cs-37 (star = page fault/replacement).",
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 20,
+   "y": 34,
+   "text": "GATE 2025-2 · which policy? · 3 frames",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "rt",
+   "type": "table",
+   "x": 20,
+   "y": 48,
+   "cellW": 42.8571,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    [
+     "pg",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "4",
+     "1",
+     "6",
+     "4",
+     "5",
+     "1",
+     "3",
+     "2"
+    ],
+    [
+     "F?",
+     "*",
+     "*",
+     "*",
+     "*",
+     "*",
+     "",
+     "",
+     "*",
+     "",
+     "",
+     "*",
+     "*",
+     "*"
+    ],
+    [
+     "–",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "2"
+    ],
+    [
+     "–",
+     "–",
+     "2",
+     "2",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "–",
+     "–",
+     "–",
+     "3",
+     "3",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "3",
+     "3"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 22.8571
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 242,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ref 1 = page 1: FAULT — a page was replaced (*). Frames now: 1, –, –.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 1/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 2 = page 2: FAULT — a page was replaced (*). Frames now: 1, 2, –.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 2/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 3 = page 3: FAULT — a page was replaced (*). Frames now: 1, 2, 3.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 3/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 4 = page 4: FAULT — a page was replaced (*). Frames now: 1, 4, 3.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 4/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 5 = page 5: FAULT — a page was replaced (*). Frames now: 1, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 5/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 6 = page 4: hit, frames unchanged. Frames now: 1, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 6/13: hit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 7 = page 1: hit, frames unchanged. Frames now: 1, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 7/13: hit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 8 = page 6: FAULT — a page was replaced (*). Frames now: 6, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        6,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 8/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 9 = page 4: hit, frames unchanged. Frames now: 6, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        9
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 9/13: hit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 10 = page 5: hit, frames unchanged. Frames now: 6, 4, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        6,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 10/13: hit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 11 = page 1: FAULT — a page was replaced (*). Frames now: 6, 1, 5.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        11
+       ],
+       [
+        3,
+        11
+       ],
+       [
+        4,
+        11
+       ],
+       [
+        5,
+        11
+       ],
+       [
+        6,
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 11/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 12 = page 3: FAULT — a page was replaced (*). Frames now: 6, 1, 3.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        2,
+        12
+       ],
+       [
+        3,
+        12
+       ],
+       [
+        4,
+        12
+       ],
+       [
+        5,
+        12
+       ],
+       [
+        6,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 12/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ref 13 = page 2: FAULT — a page was replaced (*). Frames now: 2, 1, 3.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "highlight": [
+       [
+        0,
+        13
+       ],
+       [
+        1,
+        13
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        3,
+        13
+       ],
+       [
+        4,
+        13
+       ],
+       [
+        5,
+        13
+       ],
+       [
+        6,
+        13
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ref 13/13: FAULT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2025-2 (MSQ): the starred references fault (9 faults). Only OPT produces exactly this trace: at each fault the evicted page is one whose next use is furthest away. LRU (11 faults), LFU…",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: OPT only (D)",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
