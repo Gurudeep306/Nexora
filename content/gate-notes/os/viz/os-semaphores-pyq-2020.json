@@ -1,0 +1,1139 @@
+{
+ "version": 1,
+ "title": "GATE 2020: a barrier built from two semaphores",
+ "width": 640,
+ "height": 407,
+ "narrow": {
+  "width": 340,
+  "height": 407,
+  "below": 560
+ },
+ "intro": "n = 3 processes run: wait(a); count++; if count==n signal(b); signal(a); wait(b); signal(b); then CODE SECTION Q. a = 1, b = 0, count = 0. P1 and P2 arrive first.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "a = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "a wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 180,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "b = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 180,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "b wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 600.0,
+   "lineH": 17,
+   "lines": [
+    "wait(a)",
+    "count++",
+    "if count==n signal(b)",
+    "signal(a)",
+    "wait(b)",
+    "signal(b)",
+    "CODE SECTION Q"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 303,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 329,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 353,
+   "w": 118,
+   "h": 34,
+   "label": "count = 0",
+   "tone": "subject",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(a) ok. Now a=0, b=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(a) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes count = 1. Now a=0, b=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: count = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes if count==3 -> no jump. Now a=0, b=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: if count==3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes jump 5. Now a=0, b=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: jump 5"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(a). Now a=1, b=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(a)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(b) -> blocks. Now a=1, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(b) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(a) ok. Now a=0, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(a) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes count = 2. Now a=0, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: count = 2"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes if count==3 -> no jump. Now a=0, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: if count==3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes jump 5. Now a=0, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: jump 5"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(a). Now a=1, b=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(a)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(b) -> blocks. Now a=1, b=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(b) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(a) ok. Now a=0, b=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(a) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes count = 3. Now a=0, b=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: count = 3"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes if count==3 -> jump. Now a=0, b=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: if count==3 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes V(b) -> wakes P1. Now a=0, b=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: V(b) -> wakes P1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes V(a). Now a=1, b=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: V(a)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(b) -> blocks. Now a=1, b=-2 (waiting: P2, P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "a = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "b = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2",
+       "P3"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "count = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(b) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 and P2 block at wait(b) — b is only signalled when count reaches n = 3, which happens when P3 arrives. So no process enters SECTION Q before every process finished SECTION P: option A. (GATE 2020-cs-34.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

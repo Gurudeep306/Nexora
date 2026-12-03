@@ -1,0 +1,609 @@
+{
+ "version": 1,
+ "title": "GATE 2013: maximum possible value of x with S = 2",
+ "width": 640,
+ "height": 339,
+ "narrow": {
+  "width": 340,
+  "height": 339,
+  "below": 560
+ },
+ "intro": "W and X each do P(S); x = x+1 (non-atomic); V(S). Y and Z do the same with x−2. S starts at 2, so two processes can be inside at once. Let W and X both in.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S = 2",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(S)",
+    "x = x+1  (read, add, write)",
+    "V(S)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 172.5,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(S)",
+    "x = x+1",
+    "V(S)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code2",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(S)",
+    "x = x-2",
+    "V(S)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code3",
+   "type": "code",
+   "x": 477.5,
+   "y": 162,
+   "w": 142.5,
+   "lineH": 17,
+   "lines": [
+    "P(S)",
+    "x = x-2",
+    "V(S)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 235,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 261,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 285,
+   "w": 118,
+   "h": 34,
+   "label": "x = 0",
+   "tone": "subject",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(S) ok. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes read x = 0. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: read x = 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes write x = 1. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: write x = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(S) ok. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes read x = 1. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: read x = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes write x = 2. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: write x = 2"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S). Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S). Now S=2.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "x = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code3",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "W and X are both inside (S = 2 allows it): x goes 0 → 1 → 2. The decrements can only lower it. Maximum possible x = 2 — option D. (GATE 2013-cs-34.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

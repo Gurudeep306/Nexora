@@ -1,0 +1,728 @@
+{
+ "version": 1,
+ "title": "Mutual exclusion with a binary semaphore (mutex = 1)",
+ "width": 640,
+ "height": 373,
+ "narrow": {
+  "width": 340,
+  "height": 373,
+  "below": 560
+ },
+ "intro": "Three processes each run P(mutex); critical section; V(mutex). mutex starts at 1. Only one can be inside at a time: the others block in the wait queue.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "mutex = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "mutex wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "print 'a'",
+    "leave CS",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 223.33333333333334,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "print 'b'",
+    "leave CS",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code2",
+   "type": "code",
+   "x": 426.6666666666667,
+   "y": 162,
+   "w": 193.33333333333334,
+   "lineH": 17,
+   "lines": [
+    "P(mutex)",
+    "critical section",
+    "print 'c'",
+    "leave CS",
+    "V(mutex)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 269,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 295,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "cs",
+   "type": "box",
+   "x": 20,
+   "y": 319,
+   "w": 118,
+   "h": 34,
+   "label": "in CS: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(mutex) ok. Now mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(mutex) ok"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes enter CS. Now mutex=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print 'a'. Now mutex=0. Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print 'a'"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(mutex) -> blocks. Now mutex=-1 (waiting: P2). Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(mutex) -> blocks"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(mutex) -> blocks. Now mutex=-2 (waiting: P2, P3). Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2",
+       "P3"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(mutex) -> blocks"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes leave CS. Now mutex=-2 (waiting: P2, P3). Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2",
+       "P3"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(mutex) -> wakes P2. Now mutex=-1 (waiting: P3). Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(mutex) -> wakes P2"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes enter CS. Now mutex=-1 (waiting: P3). Output so far: a.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: enter CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: a"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print 'b'. Now mutex=-1 (waiting: P3). Output so far: ab.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print 'b'"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: ab"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes leave CS. Now mutex=-1 (waiting: P3). Output so far: ab.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "mutex = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P3"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: leave CS"
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "label": "in CS: 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: ab"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "code2",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Exactly one process was inside the critical section at any moment (the 'a', 'b', 'c' prints never overlap). V(mutex) woke the longest-waiting process each time. With mutex initialised to 1 the semaphore is a lock: P locks, V unlocks.",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

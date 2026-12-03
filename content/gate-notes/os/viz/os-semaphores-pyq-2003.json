@@ -1,0 +1,1559 @@
+{
+ "version": 1,
+ "title": "GATE 2003: which semaphores give 00110011…?",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 340,
+  "height": 316,
+  "below": 560
+ },
+ "intro": "Process P prints '0','0' between points W and X; Q prints '1','1' between Y and Z. Option B: P(S) at W, V(T) at X, P(T) at Y, V(S) at Z, with S = 1 and T = 0. We run exactly that.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sem1",
+   "type": "box",
+   "x": 180,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "T = 0",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "q1",
+   "type": "queue",
+   "x": 180,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "T wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 172
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "W: P(S)",
+    "print '0'",
+    "print '0'",
+    "X: V(T)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "code1",
+   "type": "code",
+   "x": 325.0,
+   "y": 162,
+   "w": 295.0,
+   "lineH": 17,
+   "lines": [
+    "Y: P(T)",
+    "print '1'",
+    "print '1'",
+    "Z: V(S)"
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 252,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 278,
+   "text": "output: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(S) ok. Now S=0, T=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=0. Output so far: 0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=0. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(T). Now S=0, T=1. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(T)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(S) -> blocks. Now S=-1 (waiting: P1), T=1. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) -> blocks"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(T) ok. Now S=-1 (waiting: P1), T=0. Output so far: 00.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(T) ok"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=-1 (waiting: P1), T=0. Output so far: 001.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=-1 (waiting: P1), T=0. Output so far: 0011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S) -> wakes P1. Now S=0, T=0. Output so far: 0011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S) -> wakes P1"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(T) -> blocks. Now S=0, T=-1 (waiting: P2). Output so far: 0011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(T) -> blocks"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=-1 (waiting: P2). Output so far: 00110.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00110"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=-1 (waiting: P2). Output so far: 001100.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(T) -> wakes P2. Now S=0, T=0. Output so far: 001100.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(T) -> wakes P2"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(S) -> blocks. Now S=-1 (waiting: P1), T=0. Output so far: 001100.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) -> blocks"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=-1 (waiting: P1), T=0. Output so far: 0011001.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011001"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=-1 (waiting: P1), T=0. Output so far: 00110011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00110011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S) -> wakes P1. Now S=0, T=0. Output so far: 00110011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S) -> wakes P1"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00110011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(T) -> blocks. Now S=0, T=-1 (waiting: P2). Output so far: 00110011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(T) -> blocks"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00110011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=-1 (waiting: P2). Output so far: 001100110.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100110"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes print '0'. Now S=0, T=-1 (waiting: P2). Output so far: 0011001100.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: print '0'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011001100"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(T) -> wakes P2. Now S=0, T=0. Output so far: 0011001100.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(T) -> wakes P2"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 0011001100"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=0, T=0. Output so far: 00110011001.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 00110011001"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes print '1'. Now S=0, T=0. Output so far: 001100110011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: print '1'"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100110011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S). Now S=1, T=0. Output so far: 001100110011.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "sem1",
+     "set": {
+      "label": "T = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S)"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "text": "output: 001100110011"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "code1",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Output is 001100110011…: P starts (S = 1), signals T at X; Q waits on T, prints '11', signals S; and so on — strict alternation, which is option B. (GATE 2003-cs-80.)",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}

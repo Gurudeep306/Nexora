@@ -1,0 +1,1684 @@
+{
+ "version": 1,
+ "title": "GATE 1998: counting semaphore, 6 P then 4 V",
+ "width": 640,
+ "height": 600,
+ "narrow": {
+  "width": 340,
+  "height": 600,
+  "below": 560
+ },
+ "intro": "A counting semaphore starts at 10. Six P (wait) operations and then four V (signal) operations complete on it. Each P subtracts 1, each V adds 1 — the order does not matter for the final value.",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 40,
+   "w": 450,
+   "h": 200,
+   "bars": [
+    {
+     "label": "1",
+     "value": 0
+    },
+    {
+     "label": "2",
+     "value": 0
+    },
+    {
+     "label": "3",
+     "value": 0
+    },
+    {
+     "label": "4",
+     "value": 0
+    },
+    {
+     "label": "5",
+     "value": 0
+    },
+    {
+     "label": "6",
+     "value": 0
+    },
+    {
+     "label": "7",
+     "value": 0
+    },
+    {
+     "label": "8",
+     "value": 0
+    },
+    {
+     "label": "9",
+     "value": 0
+    },
+    {
+     "label": "10",
+     "value": 0
+    }
+   ],
+   "max": 10,
+   "label": "S after each operation (init 10)",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 480,
+   "y": 260,
+   "cellW": 64,
+   "cellH": 24,
+   "rows": [
+    [
+     "#",
+     "proc",
+     "op",
+     "S after"
+    ],
+    [
+     "1",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     "",
+     ""
+    ],
+    [
+     "6",
+     "",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     "",
+     ""
+    ],
+    [
+     "8",
+     "",
+     "",
+     ""
+    ],
+    [
+     "9",
+     "",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 58
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 560,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 runs P(S): S = 9. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "",
+        "",
+        ""
+       ],
+       [
+        "3",
+        "",
+        "",
+        ""
+       ],
+       [
+        "4",
+        "",
+        "",
+        ""
+       ],
+       [
+        "5",
+        "",
+        "",
+        ""
+       ],
+       [
+        "6",
+        "",
+        "",
+        ""
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs P(S): S = 8. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "",
+        "",
+        ""
+       ],
+       [
+        "4",
+        "",
+        "",
+        ""
+       ],
+       [
+        "5",
+        "",
+        "",
+        ""
+       ],
+       [
+        "6",
+        "",
+        "",
+        ""
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs P(S): S = 7. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "",
+        "",
+        ""
+       ],
+       [
+        "5",
+        "",
+        "",
+        ""
+       ],
+       [
+        "6",
+        "",
+        "",
+        ""
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs P(S): S = 6. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "",
+        "",
+        ""
+       ],
+       [
+        "6",
+        "",
+        "",
+        ""
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs P(S): S = 5. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "",
+        "",
+        ""
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs P(S): S = 4. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "P1",
+        "P",
+        "4"
+       ],
+       [
+        "7",
+        "",
+        "",
+        ""
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs V(S): S = 5. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "P1",
+        "P",
+        "4"
+       ],
+       [
+        "7",
+        "P1",
+        "V",
+        "5"
+       ],
+       [
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs V(S): S = 6. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 0,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "P1",
+        "P",
+        "4"
+       ],
+       [
+        "7",
+        "P1",
+        "V",
+        "5"
+       ],
+       [
+        "8",
+        "P1",
+        "V",
+        "6"
+       ],
+       [
+        "9",
+        "",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs V(S): S = 7. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 0,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "P1",
+        "P",
+        "4"
+       ],
+       [
+        "7",
+        "P1",
+        "V",
+        "5"
+       ],
+       [
+        "8",
+        "P1",
+        "V",
+        "6"
+       ],
+       [
+        "9",
+        "P1",
+        "V",
+        "7"
+       ],
+       [
+        "10",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        2
+       ],
+       [
+        9,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs V(S): S = 8. Nobody waiting.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 8,
+        "tone": "info"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "proc",
+        "op",
+        "S after"
+       ],
+       [
+        "1",
+        "P1",
+        "P",
+        "9"
+       ],
+       [
+        "2",
+        "P1",
+        "P",
+        "8"
+       ],
+       [
+        "3",
+        "P1",
+        "P",
+        "7"
+       ],
+       [
+        "4",
+        "P1",
+        "P",
+        "6"
+       ],
+       [
+        "5",
+        "P1",
+        "P",
+        "5"
+       ],
+       [
+        "6",
+        "P1",
+        "P",
+        "4"
+       ],
+       [
+        "7",
+        "P1",
+        "V",
+        "5"
+       ],
+       [
+        "8",
+        "P1",
+        "V",
+        "6"
+       ],
+       [
+        "9",
+        "P1",
+        "V",
+        "7"
+       ],
+       [
+        "10",
+        "P1",
+        "V",
+        "8"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        2
+       ],
+       [
+        10,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Final value S = 10 − 6 + 4 = 8 — option B. (GATE 1998-a-31.)",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "1",
+        "value": 9,
+        "tone": "info"
+       },
+       {
+        "label": "2",
+        "value": 8,
+        "tone": "info"
+       },
+       {
+        "label": "3",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "4",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "5",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "6",
+        "value": 4,
+        "tone": "info"
+       },
+       {
+        "label": "7",
+        "value": 5,
+        "tone": "info"
+       },
+       {
+        "label": "8",
+        "value": 6,
+        "tone": "info"
+       },
+       {
+        "label": "9",
+        "value": 7,
+        "tone": "info"
+       },
+       {
+        "label": "10",
+        "value": 8,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "final S = 8"
+     }
+    }
+   ]
+  }
+ ]
+}

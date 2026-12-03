@@ -1030,5 +1030,562 @@
       "trap-tas-nonatomic"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore S is initialised to 4. Then 9 P (wait) operations and 3 V (signal) operations are completed on it. The final value of S is ______ (a negative number means processes are blocked).",
+    "answer": [
+      -2,
+      -2
+    ],
+    "solution": [
+      "Every P subtracts 1 and every V adds 1, in any order.",
+      "Final value = 4 − 9 + 3 = −2.",
+      "The value −2 means two processes are blocked in the wait queue."
+    ],
+    "concept": "P subtracts 1, V adds 1; a negative value counts blocked processes.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 = 4 − 3 + ... forgets that P subtracts; or the sign of the result is dropped."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "sem-blocking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore was initialised to 10. Then 6 P operations and 4 V operations were completed. The resulting value of the semaphore is ______.",
+    "answer": [
+      8,
+      8
+    ],
+    "solution": [
+      "Final value = 10 − 6 + 4 = 8.",
+      "No P blocked, because the value never went below 0 (the minimum reached was 4)."
+    ],
+    "concept": "Final value = initial − #P + #V.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "Counts both P and V as adding, or adds 6 instead of subtracting."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "trick-final-value"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "During an execution, 15 P(S) operations and 9 V(S) operations are issued on a counting semaphore S in some order. The largest initial value of S for which at least one P(S) is guaranteed to remain blocked (in every order) is ______.",
+    "answer": [
+      5,
+      5
+    ],
+    "solution": [
+      "The kindest order for the waiters runs all 9 V first, so the smallest reachable value is init + 9 − 15.",
+      "For a block we need init + 9 − 15 < 0, i.e. init < 6, so the largest is 5.",
+      "With init = 6 even all-V-first leaves S = 0 and no P blocks."
+    ],
+    "concept": "Guaranteed block: worst-case (all V first) value must be negative.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "Uses init − 15 < 0 (all P first), which only shows a block is possible in some order, not guaranteed."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "trick-blocked-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three processes each run `P(m); critical section; V(m)` with binary semaphore m initialised to 1. What is the maximum number of processes that can be inside the critical section at the same time?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "3"
+      },
+      {
+        "l": "D",
+        "t": "Depends on the scheduler"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The first P(m) takes m from 1 to 0 and lets one process in.",
+      "Every other P(m) drives m negative and blocks, so only one process is inside at any time; V(m) wakes one waiter."
+    ],
+    "concept": "Binary semaphore as a mutex: mutual exclusion.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Mutual exclusion holds for every interleaving — the semaphore semantics guarantee it."
+      }
+    ],
+    "blocks": [
+      "sem-mutex",
+      "mutex-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Semaphore S is initialised to 3. Operations complete in this order: P, P, V, P. The value of S after the last operation is ______.",
+    "answer": [
+      1,
+      1
+    ],
+    "solution": [
+      "Start 3: P → 2, P → 1, V → 2, P → 1.",
+      "The value never went negative, so nobody blocked."
+    ],
+    "concept": "Trace the value op by op.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Applies P,P,V,P as +1,+1,−1,+1 or miscounts the V."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "sem-trace"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A binary semaphore is a semaphore whose value is restricted to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "0 only"
+      },
+      {
+        "l": "B",
+        "t": "0 and 1"
+      },
+      {
+        "l": "C",
+        "t": "any non-negative integer"
+      },
+      {
+        "l": "D",
+        "t": "−1, 0 and 1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A binary semaphore takes only the values 0 and 1 — it is a lock.",
+      "Internally the implementation may drive the counter negative to count waiters, but the visible value of a binary semaphore is 0 or 1."
+    ],
+    "concept": "Binary vs counting semaphore.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "That describes a counting semaphore."
+      }
+    ],
+    "blocks": [
+      "sem-binary",
+      "sem-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Process P1 executes `print 'A'; V(s)` and process P2 executes `P(s); print 'B'`, where s is a semaphore. Which initial value of s guarantees that the output always starts with 'A'?",
+    "options": [
+      {
+        "l": "A",
+        "t": "s = 0"
+      },
+      {
+        "l": "B",
+        "t": "s = 1"
+      },
+      {
+        "l": "C",
+        "t": "s = 5"
+      },
+      {
+        "l": "D",
+        "t": "Any non-negative value"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "With s = 0, P2's P(s) drives s to −1 and blocks, so P2 can print 'B' only after P1's V(s) — 'A' always comes first.",
+      "With any s ≥ 1, P2's P(s) succeeds immediately (s ≥ 1 means the value stays ≥ 0), so P2 may print 'B' before P1 ever runs."
+    ],
+    "concept": "Semaphore initialised to 0 = 'wait for an event' flag.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With s ≥ 1 the P does not block, so the ordering is not enforced."
+      }
+    ],
+    "blocks": [
+      "sem-ordering",
+      "ordering-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which bracket gives mutual exclusion for a shared resource using a binary semaphore m initialised to 1?",
+    "options": [
+      {
+        "l": "A",
+        "t": "V(m); use resource; P(m)"
+      },
+      {
+        "l": "B",
+        "t": "use resource"
+      },
+      {
+        "l": "C",
+        "t": "P(m); use resource; V(m)"
+      },
+      {
+        "l": "D",
+        "t": "P(m); use resource; P(m)"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "P(m) locks (blocks others), V(m) unlocks. The resource is used between them.",
+      "A releases before using; D locks twice and deadlocks the process itself."
+    ],
+    "concept": "The mutex pattern P(m)…V(m).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "V first would unlock an already-unlocked mutex and let everyone in."
+      }
+    ],
+    "blocks": [
+      "sem-mutex",
+      "mutex-pattern"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four processes each run `P(s); critical section; V(s)` where s is a counting semaphore initialised to 2. The maximum number of processes inside the critical section at the same time is ______.",
+    "answer": [
+      2,
+      2
+    ],
+    "solution": [
+      "The first two P(s) take s from 2 to 0 and let two processes in.",
+      "The third P(s) drives s to −1 and blocks, so at most 2 are inside; each V(s) wakes one waiter."
+    ],
+    "concept": "Counting semaphore value = number of concurrent holders allowed.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Forgets that P blocks when the value would go negative."
+      }
+    ],
+    "blocks": [
+      "sem-counting",
+      "sem-blocking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q10",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two processes run concurrently with two binary semaphores x = 1, y = 1. P1: `P(x); P(y); CS; V(y); V(x)`. P2: `P(y); P(x); CS; V(x); V(y)`. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mutual exclusion on the CS always holds"
+      },
+      {
+        "l": "B",
+        "t": "A deadlock is possible"
+      },
+      {
+        "l": "C",
+        "t": "Neither process ever blocks"
+      },
+      {
+        "l": "D",
+        "t": "If P1 gets x and P2 gets y, both block forever"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "If P1 takes x and P2 takes y, P1 blocks on y and P2 blocks on x — a circular wait: deadlock.",
+      "When they do not interleave that way, the CS is still mutually exclusive because both must hold x and y to enter."
+    ],
+    "concept": "Lock ordering: taking locks in opposite orders can deadlock.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A and B both hold — but D is the precise deadlock scenario and is also true."
+      }
+    ],
+    "blocks": [
+      "sem-deadlock",
+      "deadlock-locks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A counting semaphore starts at 5. Eight P operations and six V operations complete on it. The final value is ______.",
+    "answer": [
+      3,
+      3
+    ],
+    "solution": [
+      "Final value = 5 − 8 + 6 = 3.",
+      "The minimum value on the way was 5 − 8 = −3 (if all P ran first), so up to 3 processes could have been blocked at once."
+    ],
+    "concept": "Final value vs minimum value.",
+    "common_wrong": [
+      {
+        "answer": -3,
+        "why": "−3 is the minimum during the sequence (all P first), not the final value."
+      }
+    ],
+    "blocks": [
+      "sem-value",
+      "trick-final-value"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A semaphore s is initialised to 0. A process executes P(s). What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "s becomes −1 and the process blocks in the wait queue"
+      },
+      {
+        "l": "B",
+        "t": "s stays 0 and the process continues"
+      },
+      {
+        "l": "C",
+        "t": "s becomes 1 and the process continues"
+      },
+      {
+        "l": "D",
+        "t": "The process is terminated"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "P decrements first: s = 0 − 1 = −1. Since the result is negative, the process is blocked and enqueued.",
+      "It will be woken by a later V(s)."
+    ],
+    "concept": "P on 0 blocks; the negative value counts waiters.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A semaphore initialised to 0 is not 'pass freely' — P always decrements and blocks on a negative result."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "sem-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A counting semaphore S is initialised to 2. Six processes each execute one P(S) and then stop. How many of them end up blocked in the wait queue?",
+    "answer": [
+      4,
+      4
+    ],
+    "solution": [
+      "The first two P(S) take S from 2 to 0 and pass.",
+      "Each further P(S) drives S negative and blocks: S = −1, −2, −3, −4 — four processes blocked."
+    ],
+    "concept": "|negative value| = number of blocked processes.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Counts all six P as blocking, forgetting the first two succeed."
+      }
+    ],
+    "blocks": [
+      "sem-blocking",
+      "trick-blocked-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A shared variable x starts at 5. Two processes each run `P(s); x = x+1; V(s)` and one process runs `P(s); x = x−1; V(s)`, where s is a counting semaphore initialised to 2 and each `x = x±1` is a non-atomic read-modify-write. What is the maximum possible final value of x?",
+    "answer": [
+      7,
+      7
+    ],
+    "solution": [
+      "Without any race the result is 5 + 2 − 1 = 6.",
+      "But with s = 2 two processes can be inside together: the decrementing process and one incrementing process both read x = 5; the decrement writes 4, then the increment writes 6 — the decrement is lost. The second increment then reads 6 and writes 7.",
+      "Maximum final value = 7."
+    ],
+    "concept": "Counting semaphore limits concurrency; lost updates need overlap.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "6 is the race-free value; the maximum is higher because a lost decrement raises the total."
+      }
+    ],
+    "blocks": [
+      "sem-counting",
+      "race-lost-update"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q15",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Semaphores S0 = 1, S1 = 0. Process P0 loops: `wait(S0); print '0'; signal(S1)`. Process P1 runs once: `wait(S1); signal(S0)`. How many times does P0 print '0'?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Once"
+      },
+      {
+        "l": "B",
+        "t": "Exactly twice"
+      },
+      {
+        "l": "C",
+        "t": "Exactly three times"
+      },
+      {
+        "l": "D",
+        "t": "At least twice, possibly more"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "S0 is available twice in total: its initial value 1 and the single V(S0) from P1.",
+      "P0 can therefore pass wait(S0) exactly twice and prints '0' exactly twice."
+    ],
+    "concept": "Count the total number of V's on a semaphore to bound the prints.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "P1 runs only once, so V(S0) happens exactly once — the count is exact, not open-ended."
+      }
+    ],
+    "blocks": [
+      "sem-ordering",
+      "trick-print-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-03-03-q16",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements about semaphores are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A binary semaphore initialised to 1 can be used as a mutex"
+      },
+      {
+        "l": "B",
+        "t": "P(s) on a semaphore with value 0 blocks the caller until some V(s)"
+      },
+      {
+        "l": "C",
+        "t": "V(s) always wakes a waiting process"
+      },
+      {
+        "l": "D",
+        "t": "A counting semaphore initialised to k lets at most k processes past P(s) without an intervening V(s)"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: P(m)…V(m) with m = 1 is the standard lock.",
+      "B: P decrements to −1 and blocks.",
+      "D: after k P's the value is 0; the (k+1)-th blocks.",
+      "C is false: V(s) wakes a waiter only if the value after incrementing is ≤ 0, i.e. only when someone is waiting."
+    ],
+    "concept": "Semaphore semantics summary.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "V(s) with no waiters just increments the value; it wakes nobody."
+      }
+    ],
+    "blocks": [
+      "sem-def",
+      "sem-blocking",
+      "sem-mutex"
+    ],
+    "source": "nexora"
   }
 ]

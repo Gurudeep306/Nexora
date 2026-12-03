@@ -1,0 +1,1254 @@
+{
+ "version": 1,
+ "title": "GATE 2006: a barrier used twice in a row can deadlock",
+ "width": 640,
+ "height": 492,
+ "narrow": {
+  "width": 340,
+  "height": 492,
+  "below": 560
+ },
+ "intro": "Three processes call the barrier (lines 1–11) twice in immediate succession. S = 1, arrived = left = 0. Follow the counters: the second call's arrivals race with the first call's reset.",
+ "elements": [
+  {
+   "id": "sem0",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 150,
+   "h": 40,
+   "label": "S = 1",
+   "tone": "info",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "q0",
+   "type": "queue",
+   "x": 20,
+   "y": 106,
+   "cell": 40,
+   "cap": 4,
+   "items": [],
+   "label": "S wait queue",
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "code0",
+   "type": "code",
+   "x": 20.0,
+   "y": 162,
+   "w": 600.0,
+   "lineH": 17,
+   "lines": [
+    "P(S)",
+    "arrived++",
+    "V(S)",
+    "while arrived!=3",
+    "P(S)",
+    "left++",
+    "if left==3 reset",
+    "V(S)",
+    "— second call —",
+    "...",
+    "...",
+    "..."
+   ],
+   "current": 0,
+   "size": 11,
+   "only": "wide"
+  },
+  {
+   "id": "now",
+   "type": "text",
+   "x": 20,
+   "y": 388,
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 20,
+   "y": 414,
+   "text": "log: ",
+   "size": 14,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 13
+   }
+  },
+  {
+   "id": "var0",
+   "type": "box",
+   "x": 20,
+   "y": 438,
+   "w": 118,
+   "h": 34,
+   "label": "arrived = 0",
+   "tone": "subject",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "var1",
+   "type": "box",
+   "x": 150,
+   "y": 438,
+   "w": 118,
+   "h": 34,
+   "label": "left = 0",
+   "tone": "subject",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 142
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 executes P(S) ok. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 1
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes arrived = 1. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: arrived = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes V(S). Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: V(S)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes if arrived!=3 -> jump. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: if arrived!=3 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes if arrived!=3 -> jump. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: if arrived!=3 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(S) ok. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes arrived = 2. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: arrived = 2"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes V(S). Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: V(S)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes if arrived!=3 -> jump. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: if arrived!=3 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes if arrived!=3 -> jump. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: if arrived!=3 -> jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(S) ok. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 2",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes arrived = 3. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: arrived = 3"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes V(S). Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: V(S)"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes if arrived!=3 -> no jump. Now S=1.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: if arrived!=3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(S) ok. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(S) ok"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes if arrived!=3 -> no jump. Now S=0.",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = 0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: if arrived!=3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 executes P(S) -> blocks. Now S=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P1 runs: P(S) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes if arrived!=3 -> no jump. Now S=-1 (waiting: P1).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: if arrived!=3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 executes P(S) -> blocks. Now S=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 0",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P2 runs: P(S) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes left = 1. Now S=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: left = 1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes if left==3 -> no jump. Now S=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: if left==3 -> no jump"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes jump 10. Now S=-2 (waiting: P1, P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P1",
+       "P2"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: jump 10"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes V(S) -> wakes P1. Now S=-1 (waiting: P2).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -1",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: V(S) -> wakes P1"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 executes P(S) -> blocks. Now S=-2 (waiting: P2, P3).",
+   "patches": [
+    {
+     "id": "sem0",
+     "set": {
+      "label": "S = -2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "q0",
+     "set": {
+      "items": [
+       "P2",
+       "P3"
+      ],
+      "highlight": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "var0",
+     "set": {
+      "label": "arrived = 3",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "var1",
+     "set": {
+      "label": "left = 1",
+      "tone": "subject"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "text": "P3 runs: P(S) -> blocks"
+     }
+    },
+    {
+     "id": "code0",
+     "set": {
+      "current": 5
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Deadlock: arrived ends at 1 while all three processes spin in 'while arrived != 3' — the reset from the first barrier wiped the second barrier's arrivals. Reusing the barrier in immediate succession can deadlock (option B of 2006-cs-78); waiting for arrived == 0 before re-entering fixes it (2006-cs-79).",
+   "patches": [
+    {
+     "id": "now",
+     "set": {
+      "text": "done"
+     }
+    }
+   ]
+  }
+ ]
+}
