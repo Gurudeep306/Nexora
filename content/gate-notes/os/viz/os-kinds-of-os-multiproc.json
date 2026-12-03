@@ -1,0 +1,311 @@
+{
+ "version": 1,
+ "title": "Multiprocessing: the same jobs on two CPUs",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "Four jobs A 12, B 8, C 6, D 4 minutes. On one CPU they take 30 min. The OS spreads them over two CPUs, longest job first, so the loads balance.",
+ "elements": [
+  {
+   "id": "g0",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 30,
+   "bars": [],
+   "cursor": 0,
+   "label": "one CPU",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gantt",
+   "x": 20,
+   "y": 116,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU 1",
+   "narrow": {
+    "x": 14,
+    "y": 122,
+    "w": 312
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 190,
+   "w": 600,
+   "h": 34,
+   "t0": 0,
+   "t1": 16,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU 2",
+   "narrow": {
+    "x": 14,
+    "y": 202,
+    "w": 312
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 262,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 272,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One CPU runs the jobs in order: A from 0 to 12.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One CPU runs the jobs in order: B from 12 to 20.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 20,
+        "label": "B"
+       }
+      ],
+      "cursor": 20
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One CPU runs the jobs in order: C from 20 to 26.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 20,
+        "label": "B"
+       },
+       {
+        "from": 20,
+        "to": 26,
+        "label": "C"
+       }
+      ],
+      "cursor": 26
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One CPU runs the jobs in order: D from 26 to 30.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 20,
+        "label": "B"
+       },
+       {
+        "from": 20,
+        "to": 26,
+        "label": "C"
+       },
+       {
+        "from": 26,
+        "to": 30,
+        "label": "D"
+       }
+      ],
+      "cursor": 30
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One CPU finishes at t = 30. Now two CPUs: A (12) goes to CPU 1, B (8) to CPU 2, then C (6) joins the shorter load (CPU 2, now 14), and D (4) joins CPU 1 (now 16).",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 20,
+        "label": "B"
+       },
+       {
+        "from": 20,
+        "to": 26,
+        "label": "C"
+       },
+       {
+        "from": 26,
+        "to": 30,
+        "label": "D"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU 1: A runs 0–12.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       }
+      ],
+      "cursor": 12
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU 1: D runs 12–16.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 12,
+        "label": "A"
+       },
+       {
+        "from": 12,
+        "to": 16,
+        "label": "D"
+       }
+      ],
+      "cursor": 16
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU 2: B runs 0–8.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "B"
+       }
+      ],
+      "cursor": 8
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CPU 2: C runs 8–14.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 8,
+        "label": "B"
+       },
+       {
+        "from": 8,
+        "to": 14,
+        "label": "C"
+       }
+      ],
+      "cursor": 14
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both CPUs finish by t = 16 (CPU 1: A then D = 16, CPU 2: B then C = 14). Speedup = 30/16 = 15/8 = 1.875, not 2: the two loads cannot be split perfectly, so efficiency is 15/16 = 93.8 %. Multiprocessing = several CPUs in one machine; the OS's job is to balance them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "speedup 30/16 = 1.875 (not 2)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "version": 1,
+ "title": "Batch system: the resident monitor keeps the CPU busy",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Four jobs wait in the queue. The resident monitor — a small program that must always stay in main memory — loads the next job whenever the CPU is free. Total work 18 minutes; the CPU never idles.",
+ "elements": [
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 20,
+   "y": 40,
+   "cell": 44,
+   "items": [
+    "J1",
+    "J2",
+    "J3",
+    "J4"
+   ],
+   "cap": 4,
+   "label": "job queue (cards / tape)",
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "cell": 40
+   }
+  },
+  {
+   "id": "mon",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 220,
+   "h": 50,
+   "label": "resident monitor (always in memory)",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "w": 180,
+    "size": 11
+   }
+  },
+  {
+   "id": "arr",
+   "type": "arrow",
+   "from": "q",
+   "to": "mon"
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 210,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 18,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU — one job at a time, no idle",
+   "narrow": {
+    "x": 14,
+    "y": 224,
+    "w": 312
+   }
+  },
+  {
+   "id": "out",
+   "type": "box",
+   "x": 20,
+   "y": 290,
+   "w": 150,
+   "h": 44,
+   "label": "line printer",
+   "tone": "muted",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 308
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 620,
+   "y": 312,
+   "anchor": "end",
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 326,
+    "y": 368,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The monitor loads J1 from the queue into memory and gives it the CPU. It runs J1 for 6 minutes, alone — there is nobody to switch to. Still waiting: J2, J3, J4.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J2",
+       "J3",
+       "J4"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J1 finishes at t = 6 and its output goes to the printer. The monitor immediately loads the next job: the CPU switches directly from one job to the next, so it never sits idle.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "tone": "info",
+      "label": "printer: J1 done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The monitor loads J2 from the queue into memory and gives it the CPU. It runs J2 for 4 minutes, alone — there is nobody to switch to. Still waiting: J3, J4.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J3",
+       "J4"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J2 finishes at t = 10 and its output goes to the printer. The monitor immediately loads the next job: the CPU switches directly from one job to the next, so it never sits idle.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "tone": "info",
+      "label": "printer: J2 done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The monitor loads J3 from the queue into memory and gives it the CPU. It runs J3 for 5 minutes, alone — there is nobody to switch to. Still waiting: J4.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "J3"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "J4"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J3 finishes at t = 15 and its output goes to the printer. The monitor immediately loads the next job: the CPU switches directly from one job to the next, so it never sits idle.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "J3"
+       }
+      ],
+      "cursor": 15
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "tone": "info",
+      "label": "printer: J3 done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The monitor loads J4 from the queue into memory and gives it the CPU. It runs J4 for 3 minutes, alone — there is nobody to switch to. Still waiting: nobody.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "J3"
+       },
+       {
+        "from": 15,
+        "to": 18,
+        "label": "J4"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J4 finishes at t = 18 and its output goes to the printer. The monitor immediately loads the next job: the CPU switches directly from one job to the next, so it never sits idle.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "J1"
+       },
+       {
+        "from": 6,
+        "to": 10,
+        "label": "J2"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "J3"
+       },
+       {
+        "from": 15,
+        "to": 18,
+        "label": "J4"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "tone": "info",
+      "label": "printer: J4 done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four jobs are done at t = 18. CPU utilisation 100 % with zero idle time — but the programmer is long gone: in a batch system nobody is watching, so the only goal is throughput. The catch: the loader/monitor itself must reside in main memory under all circumstances, which is why early GATE questions ask about it.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "makespan 18 min, utilisation 100 %"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "tone": "muted",
+      "label": "line printer"
+     }
+    }
+   ]
+  }
+ ]
+}

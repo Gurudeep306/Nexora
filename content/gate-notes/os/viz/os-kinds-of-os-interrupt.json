@@ -1,0 +1,380 @@
+{
+ "version": 1,
+ "title": "An interrupt: the CPU hands control to the OS and gets it back",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "A disk finishes a read while a user program is running. Follow the six steps the hardware and kernel perform — and watch the mode bit.",
+ "elements": [
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 80,
+   "cy": 80,
+   "r": 30,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 100.0,
+    "cy": 40,
+    "r": 24
+   }
+  },
+  {
+   "id": "signal",
+   "type": "node",
+   "cx": 230,
+   "cy": 80,
+   "r": 30,
+   "label": "bell",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 240.0,
+    "cy": 92,
+    "r": 24
+   }
+  },
+  {
+   "id": "save",
+   "type": "node",
+   "cx": 380,
+   "cy": 80,
+   "r": 30,
+   "label": "save",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 100.0,
+    "cy": 144,
+    "r": 24
+   }
+  },
+  {
+   "id": "vector",
+   "type": "node",
+   "cx": 520,
+   "cy": 80,
+   "r": 30,
+   "label": "jump",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 240.0,
+    "cy": 196,
+    "r": 24
+   }
+  },
+  {
+   "id": "isr",
+   "type": "node",
+   "cx": 380,
+   "cy": 210,
+   "r": 30,
+   "label": "ISR",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 100.0,
+    "cy": 248,
+    "r": 24
+   }
+  },
+  {
+   "id": "ret",
+   "type": "node",
+   "cx": 160,
+   "cy": 210,
+   "r": 30,
+   "label": "back",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 240.0,
+    "cy": 300,
+    "r": 24
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "run",
+   "to": "signal",
+   "hidden": true,
+   "tone": "danger"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "signal",
+   "to": "save",
+   "hidden": true,
+   "tone": "muted"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "save",
+   "to": "vector",
+   "hidden": true,
+   "tone": "muted"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "vector",
+   "to": "isr",
+   "hidden": true,
+   "tone": "muted"
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "from": "isr",
+   "to": "ret",
+   "hidden": true,
+   "tone": "muted"
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "from": "ret",
+   "to": "run",
+   "curve": -0.25,
+   "hidden": true,
+   "tone": "success",
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "mode",
+   "type": "box",
+   "x": 460,
+   "y": 300,
+   "w": 160,
+   "h": 40,
+   "label": "mode bit: 0 (user)",
+   "tone": "info",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 380,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 322,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 14,
+    "y": 428,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A user program is running on the CPU in user mode (mode bit 0). Suddenly the disk raises its interrupt line: a read has finished. The CPU will finish its current instruction first.",
+   "patches": [
+    {
+     "id": "run",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "User program running. The CPU executes the program in user mode; the mode bit is 0.",
+   "patches": [
+    {
+     "id": "run",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Device raises interrupt. A hardware line (or a trap) signals the CPU; the current instruction finishes first.",
+   "patches": [
+    {
+     "id": "signal",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false,
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Save state, enter kernel mode. The CPU pushes the program counter and status register on the kernel stack and sets the mode bit to 1.",
+   "patches": [
+    {
+     "id": "save",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "signal",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "mode",
+     "set": {
+      "label": "mode bit: 1 (kernel)",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Jump to the ISR. The interrupt number indexes the interrupt vector table; the CPU jumps to the handler's address.",
+   "patches": [
+    {
+     "id": "vector",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "save",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Interrupt service routine. The handler saves registers, talks to the device (reads data, acknowledges), and restores them.",
+   "patches": [
+    {
+     "id": "isr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "vector",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Return from interrupt. The saved PC and status are popped; the mode bit returns to 0 and the program resumes exactly where it stopped.",
+   "patches": [
+    {
+     "id": "ret",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "isr",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "mode",
+     "set": {
+      "label": "mode bit: 0 (user)",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Back where it started: the interrupted program resumes exactly at its next instruction, unaware anything happened. Key points: the CPU finishes the current instruction first; the OS may schedule another process instead of resuming (that is preemption); and a timer interrupt is how time sharing forces the switch.",
+   "patches": [
+    {
+     "id": "a6",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ret",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "interrupt = the OS's doorbell"
+     }
+    }
+   ]
+  }
+ ]
+}

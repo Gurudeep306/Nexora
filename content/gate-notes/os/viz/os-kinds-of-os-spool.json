@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "title": "Spooling: the printer works while the CPU does something else",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 340,
+  "below": 560
+ },
+ "intro": "Three jobs each print 300 lines. The printer does 150 lines/min, so printing takes 6 min; each job needs only 1 min of CPU. With spooling, output goes to a disk buffer and the printer drains it in the background.",
+ "elements": [
+  {
+   "id": "gc",
+   "type": "gantt",
+   "x": 20,
+   "y": 36,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 6,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "gp",
+   "type": "gantt",
+   "x": 20,
+   "y": 112,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 6,
+   "bars": [],
+   "cursor": 0,
+   "label": "printer (150 lines/min)",
+   "narrow": {
+    "x": 14,
+    "y": 118,
+    "w": 312
+   }
+  },
+  {
+   "id": "disk",
+   "type": "box",
+   "x": 20,
+   "y": 192,
+   "w": 210,
+   "h": 44,
+   "label": "spool on disk",
+   "tone": "info",
+   "fill": "info",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 200,
+    "w": 180
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 20,
+   "y": 252,
+   "text": "each job writes its output here (a fast disk write)",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 262
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 20,
+   "y": 274,
+   "text": "the printer drains the queue in the background",
+   "size": 12,
+   "narrow": {
+    "x": 14,
+    "y": 284
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 620,
+   "y": 214,
+   "anchor": "end",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 306,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "J1 runs on the CPU for 1 minute. Its 300 lines of output go to the spool buffer on disk — a fast write, not the slow printer.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "J1"
+       }
+      ],
+      "cursor": 1
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meanwhile the printer drains the spool in the background: it prints J1's 300 lines at 150 lines/min, taking 2 minutes (bar 0–2). The CPU never waits for it.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J2 runs on the CPU for 1 minute. Its 300 lines of output go to the spool buffer on disk — a fast write, not the slow printer.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "J1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J2"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meanwhile the printer drains the spool in the background: it prints J2's 300 lines at 150 lines/min, taking 2 minutes (bar 2–4). The CPU never waits for it.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "J2"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "J3 runs on the CPU for 1 minute. Its 300 lines of output go to the spool buffer on disk — a fast write, not the slow printer.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "J1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J2"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "J3"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meanwhile the printer drains the spool in the background: it prints J3's 300 lines at 150 lines/min, taking 2 minutes (bar 4–6). The CPU never waits for it.",
+   "patches": [
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "J2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "J3"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After 3 minutes the CPU has done all the computing and idles for the rest. The printer keeps draining the spool: J1 prints 0–2, J2 2–4, J3 4–6. Total makespan 6 min, but the CPU was busy only 3 of them.",
+   "patches": [
+    {
+     "id": "gc",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 1,
+        "label": "J1"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "label": "J2"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "J3"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "idle",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "gp",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "J1"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "J2"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "J3"
+       }
+      ],
+      "cursor": 6
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Without spooling, the CPU would block on the slow printer for the whole 6 min of printing. Spooling (Simultaneous Peripheral Operations On-Line) overlaps slow I/O with computation: the printer is the classic spooled device — a terminal or a disk is not, because they are interactive or already fast.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "CPU busy 3/6 min instead of 0/6"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "version": 1,
+ "title": "Mobile OS: the battery decides what the OS may do",
+ "width": 640,
+ "height": 415,
+ "narrow": {
+  "width": 340,
+  "height": 425,
+  "below": 560
+ },
+ "intro": "A phone battery holds 4000 mAh. The screen-on state draws 200 mA, idle 20 mA, sleep 0.5 mA. In a day the phone is active 2 %, idle 8 %, asleep 90 %. What is the average current, and how long does the battery last?",
+ "elements": [
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 130,
+   "bars": [
+    {
+     "label": "active",
+     "value": 0
+    },
+    {
+     "label": "idle",
+     "value": 0
+    },
+    {
+     "label": "sleep",
+     "value": 0
+    }
+   ],
+   "max": 200,
+   "unit": " mA",
+   "label": "current drawn in each state",
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 210,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "state",
+     "current",
+     "day share"
+    ],
+    [
+     "active",
+     "200 mA",
+     "2.0 %"
+    ],
+    [
+     "idle",
+     "20 mA",
+     "8.0 %"
+    ],
+    [
+     "sleep",
+     "0.5 mA",
+     "90.0 %"
+    ],
+    [
+     "average",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "y": 216,
+    "cellW": 92
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 372,
+   "anchor": "middle",
+   "text": "",
+   "size": 13,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 380,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The battery holds 4000 mAh. Everything the OS does is judged by how much current it draws: life = capacity / average current.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "state",
+        "current",
+        "share of day"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "State “active” draws 200 mA. The screen and radios dominate.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "active",
+        "value": 200.0
+       },
+       {
+        "label": "idle",
+        "value": 0
+       },
+       {
+        "label": "sleep",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "State “idle” draws 20 mA. Idle still burns 20 mA — radios and the listening network.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "active",
+        "value": 200.0
+       },
+       {
+        "label": "idle",
+        "value": 20.0
+       },
+       {
+        "label": "sleep",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "State “sleep” draws 1/2 mA. Sleep current is half a milliamp: this is why a phone OS pushes everything into deep sleep.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "active",
+        "value": 200.0
+       },
+       {
+        "label": "idle",
+        "value": 20.0
+       },
+       {
+        "label": "sleep",
+        "value": 0.5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a typical day the phone is “active” for 2.0 % of the time.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "state",
+        "current",
+        "day share"
+       ],
+       [
+        "active",
+        "200 mA",
+        "2.0 %"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a typical day the phone is “idle” for 8.0 % of the time.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "state",
+        "current",
+        "day share"
+       ],
+       [
+        "active",
+        "200 mA",
+        "2.0 %"
+       ],
+       [
+        "idle",
+        "20 mA",
+        "8.0 %"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a typical day the phone is “sleep” for 90.0 % of the time.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "state",
+        "current",
+        "day share"
+       ],
+       [
+        "active",
+        "200 mA",
+        "2.0 %"
+       ],
+       [
+        "idle",
+        "20 mA",
+        "8.0 %"
+       ],
+       [
+        "sleep",
+        "0.5 mA",
+        "90.0 %"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Weighted average current = 0.02×200 + 0.08×20 + 0.90×0.5 = 6.05 mA. Battery life = 4000 / 6.05 ≈ 661 h ≈ 27.5 days.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "state",
+        "current",
+        "day share"
+       ],
+       [
+        "active",
+        "200 mA",
+        "2.0 %"
+       ],
+       [
+        "idle",
+        "20 mA",
+        "8.0 %"
+       ],
+       [
+        "sleep",
+        "0.5 mA",
+        "90.0 %"
+       ],
+       [
+        "average",
+        "6.05 mA",
+        "100 %"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "active",
+        "value": 200.0
+       },
+       {
+        "label": "idle",
+        "value": 20.0
+       },
+       {
+        "label": "sleep",
+        "value": 0.5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A mobile OS is a full time-sharing OS (apps, networking, touch) plus aggressive power management: it decides when to sleep the CPU, dim the screen and stop background apps, because battery life — not CPU utilisation — is the metric that matters on a phone.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "avg 6.05 mA → ~27.5 days"
+     }
+    }
+   ]
+  }
+ ]
+}
