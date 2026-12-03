@@ -2182,5 +2182,558 @@
         "t": "Nothing changes, because LWPs never block"
       }
     ]
+  },
+  {
+    "id": "nx-os-01-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the five-state process model, which transition is caused by a timer interrupt?",
+    "answer": "C",
+    "solution": [
+      "The timer interrupt fires when the quantum ends; the kernel takes the CPU away from the running process, so running -> ready.",
+      "new -> ready is admit, ready -> running is dispatch, waiting -> ready is event done — none is caused by the timer."
+    ],
+    "concept": "The running -> ready edge is the preempt transition; its presence means preemptive scheduling.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Admit is done by the long-term scheduler, not the timer."
+      },
+      {
+        "answer": "B",
+        "why": "Dispatch is the ready -> running move."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "preempt-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "new → ready"
+      },
+      {
+        "l": "B",
+        "t": "ready → running"
+      },
+      {
+        "l": "C",
+        "t": "running → ready"
+      },
+      {
+        "l": "D",
+        "t": "waiting → ready"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are valid transitions in the five-state model?",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "running -> waiting happens when the process requests I/O (valid).",
+      "waiting -> ready happens when the event completes (valid).",
+      "waiting -> running and ready -> waiting are impossible: only the running process acts."
+    ],
+    "concept": "Only six transitions exist; waiting->running and ready->waiting are the classic impossible pair.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A blocked process must wake to ready first, never straight to running."
+      },
+      {
+        "answer": "D",
+        "why": "Only a running process can issue an I/O request or wait."
+      }
+    ],
+    "blocks": [
+      "trick-valid",
+      "trans5-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "running → waiting"
+      },
+      {
+        "l": "B",
+        "t": "waiting → running"
+      },
+      {
+        "l": "C",
+        "t": "waiting → ready"
+      },
+      {
+        "l": "D",
+        "t": "ready → waiting"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process in the waiting (blocked) state can move directly to which state?",
+    "answer": "B",
+    "solution": [
+      "When its event completes, the interrupt handler moves it to ready.",
+      "It cannot go to running directly — the scheduler must dispatch it from ready; it cannot be terminated or re-created while waiting."
+    ],
+    "concept": "waiting -> ready is the only outgoing transition of the waiting state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would skip the ready queue and the scheduler — GATE 2020's statement III, false."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "ex-valid-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "running"
+      },
+      {
+        "l": "B",
+        "t": "ready"
+      },
+      {
+        "l": "C",
+        "t": "terminated"
+      },
+      {
+        "l": "D",
+        "t": "new"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A process is admitted at t=0, dispatched at t=0, preempted by the timer at t=4, dispatched again at t=6, blocks on a read at t=8, is woken by the disk interrupt at t=13, dispatched at t=15 and exits at t=19. How many state transitions does it make in total? (Answer in integer)",
+    "answer": 8,
+    "solution": [
+      "List the transitions: new->ready (0), ready->running (0), running->ready (4), ready->running (6), running->waiting (8), waiting->ready (13), ready->running (15), running->terminated (19).",
+      "That is 8 transitions."
+    ],
+    "concept": "Each event in a process's life is exactly one state transition; count the events.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "One event (often the double event at t=0, admit+dispatch) was missed."
+      },
+      {
+        "answer": 6,
+        "why": "Only the six transition *types* were counted, not this process's actual transitions."
+      }
+    ],
+    "blocks": [
+      "life-viz",
+      "ex-life-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process is swapped out (suspended) while it is waiting for its disk I/O. The disk interrupt then fires. To which state does the process move?",
+    "answer": "C",
+    "solution": [
+      "The event completed while the process was on disk, so it moves to the suspended twin of ready: ready suspend.",
+      "It cannot go to ready, because ready means in memory; only after swap-in (activate) can it reach ready, and only the scheduler can then run it."
+    ],
+    "concept": "An event completing while suspended moves the process to the corresponding SUSPENDED state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Ready requires being in memory; the process is still swapped out."
+      },
+      {
+        "answer": "D",
+        "why": "It stays in the waiting family until it is activated — the I/O did complete, so waiting is wrong."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "ex-suspend-1",
+      "suspend-io-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "ready"
+      },
+      {
+        "l": "B",
+        "t": "running"
+      },
+      {
+        "l": "C",
+        "t": "ready suspend"
+      },
+      {
+        "l": "D",
+        "t": "waiting suspend"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which scheduler controls the degree of multiprogramming (the number of processes in memory)?",
+    "answer": "A",
+    "solution": [
+      "The long-term (job) scheduler decides how many jobs from the job queue are admitted into memory.",
+      "The short-term scheduler only picks among those already ready; the medium-term swaps processes out under pressure; the dispatcher just performs the hand-over."
+    ],
+    "concept": "Degree of multiprogramming = number of processes in memory, set by the long-term scheduler.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The short-term scheduler runs every few ms but never admits new jobs."
+      },
+      {
+        "answer": "C",
+        "why": "The medium-term scheduler can lower it by swapping out, but does not set the target."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ex-degree-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "long-term scheduler"
+      },
+      {
+        "l": "B",
+        "t": "short-term scheduler"
+      },
+      {
+        "l": "C",
+        "t": "medium-term scheduler"
+      },
+      {
+        "l": "D",
+        "t": "dispatcher"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During the dispatcher's runtime (dispatch latency), the CPU:",
+    "answer": "B",
+    "solution": [
+      "The dispatcher saves the old state, switches the address space and loads the new PCB — kernel work, no user process runs.",
+      "So dispatch latency is pure overhead; that is why context switches must not happen too often."
+    ],
+    "concept": "Dispatch latency is the overhead of the context switch itself.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The running process is stopped for the whole hand-over."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ex-dispatch-1",
+      "ctx-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "executes the old process's instructions"
+      },
+      {
+        "l": "B",
+        "t": "performs no useful work for any process"
+      },
+      {
+        "l": "C",
+        "t": "runs the new process at full speed"
+      },
+      {
+        "l": "D",
+        "t": "services device interrupts only"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Each context switch costs s = 0.5 ms and the time quantum is q = 20 ms. What percentage of CPU time is spent on context switching, when every quantum is used fully? (Answer to 2 decimal places)",
+    "answer": 2.44,
+    "solution": [
+      "Overhead = s/(q+s) = 0.5/(20+0.5) = 0.5/20.5 = 0.02439... = 2.44%."
+    ],
+    "concept": "Switching overhead fraction is s/(q+s); it shrinks as q grows.",
+    "common_wrong": [
+      {
+        "answer": 2.5,
+        "why": "Used s/q instead of s/(q+s)."
+      },
+      {
+        "answer": 0.5,
+        "why": "Forgot to add s to the denominator."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation",
+      "ex-cost-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q09",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A process P is running on a CPU. Which events ALWAYS trigger a context switch that moves P to a non-running state?",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A blocking read() from disk moves P to waiting — always.",
+      "A page fault on a page that is in swap space is a blocking page fault — P waits for the disk, always.",
+      "A disk interrupt delivering another process's data does not touch P. A timer interrupt may or may not preempt P — the scheduler decides, so it is not 'always'."
+    ],
+    "concept": "Only events that block P itself always move it out of running; interrupts alone do not force it.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "An interrupt invokes the kernel but does not by itself move P out of running."
+      },
+      {
+        "answer": "D",
+        "why": "Preemption on a timer is a scheduler decision, not guaranteed."
+      }
+    ],
+    "blocks": [
+      "ctx-def",
+      "ctx-gate"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "P makes a blocking system call to read a block from disk"
+      },
+      {
+        "l": "B",
+        "t": "P accesses a page that is in swap space, triggering a page fault"
+      },
+      {
+        "l": "C",
+        "t": "the disk raises an interrupt to deliver data requested by another process"
+      },
+      {
+        "l": "D",
+        "t": "the hardware raises a timer interrupt"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q10",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a computer system with n CPUs, the maximum number of processes that can be in the Ready state is:",
+    "answer": "D",
+    "solution": [
+      "The ready queue holds every admitted process that is not running — bounded by memory and the process table.",
+      "n bounds how many are RUNNING at once, never how many are READY."
+    ],
+    "concept": "Ready-state count is independent of the number of CPUs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "n is the number running, not the number ready."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "ex-ncpu-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "n"
+      },
+      {
+        "l": "B",
+        "t": "n²"
+      },
+      {
+        "l": "C",
+        "t": "2ⁿ"
+      },
+      {
+        "l": "D",
+        "t": "independent of n"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q11",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process performs 3 scanf calls and 5 printf calls, then exits. Every I/O request and every return from I/O causes a context switch. How many times does the process enter the ready queue during its lifetime, not counting the initial entry when it is first run? (Answer in integer)",
+    "answer": 8,
+    "solution": [
+      "I/O operations = 3 + 5 = 8.",
+      "Each return from I/O is one entry into the ready queue; the initial entry is excluded. Answer: 8."
+    ],
+    "concept": "Ready-queue entries (excluding the initial one) = number of I/O operations.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "Counted both the request and the return as ready-queue entries; only the return enters the ready queue."
+      },
+      {
+        "answer": 9,
+        "why": "Included the initial entry, which the question excludes."
+      }
+    ],
+    "blocks": [
+      "ex-readycount-1",
+      "queues-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q12",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process state transition diagram has the states new, ready, running, waiting, terminated and NO running → ready arrow. The operating system is:",
+    "answer": "B",
+    "solution": [
+      "Without running -> ready, the scheduler can never take the CPU away from a running process: the OS is non-preemptive.",
+      "It can still be multiprogrammed and multi-user — those need ready and waiting states, not preemption."
+    ],
+    "concept": "Preemptive ⇔ the diagram has the running → ready edge.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Preemptive requires the running→ready edge; here it is absent (IT 2006's point)."
+      }
+    ],
+    "blocks": [
+      "preempt-def",
+      "ex-preempt-1",
+      "preempt-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "preemptive"
+      },
+      {
+        "l": "B",
+        "t": "non-preemptive"
+      },
+      {
+        "l": "C",
+        "t": "uniprogrammed only"
+      },
+      {
+        "l": "D",
+        "t": "batch only"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q13",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "On a context switch from process A to process B, which of the following must be saved into A's PCB?",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The program counter (which instruction is next), all CPU registers, and the process state — the processor-state part of the PCB.",
+      "The TLB is a hardware cache: it is flushed or tagged, never saved and restored."
+    ],
+    "concept": "A context switch saves the processor state (PC, registers, state); caches are invalidated, not saved.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The TLB is a cache — its contents can be discarded and rebuilt (GATE 2000's point)."
+      }
+    ],
+    "blocks": [
+      "pcb-def",
+      "ctx-def",
+      "ex-pcb-1"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "program counter"
+      },
+      {
+        "l": "B",
+        "t": "CPU registers"
+      },
+      {
+        "l": "C",
+        "t": "process state"
+      },
+      {
+        "l": "D",
+        "t": "TLB entries"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-04-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On a single CPU the timeline is: P1 runs 0–3, P2 runs 3–6, P1 runs 6–9, P3 runs 9–12. How many context switches occur, not counting the very first dispatch? (Answer in integer)",
+    "answer": 3,
+    "solution": [
+      "A context switch happens at every boundary where the running process changes: at t=3 (P1→P2), t=6 (P2→P1), t=9 (P1→P3).",
+      "Total: 3."
+    ],
+    "concept": "Context switches = the number of CPU changes in the timeline.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Counted the initial dispatch, which the question excludes."
+      },
+      {
+        "answer": 2,
+        "why": "Missed the P2→P1 switch at t=6."
+      }
+    ],
+    "blocks": [
+      "ex-cscount-1",
+      "ctx-def"
+    ],
+    "source": "nexora"
   }
 ]

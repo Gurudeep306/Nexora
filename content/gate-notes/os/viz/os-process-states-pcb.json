@@ -1,0 +1,687 @@
+{
+ "version": 1,
+ "title": "The PCB: the kernel's record of one process",
+ "width": 640,
+ "height": 470,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "The process control block holds everything the kernel knows about a process. The table fills in as P is created; then watch the state field change through P's life.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 50,
+   "cellW": 150,
+   "cellH": 26,
+   "rows": [
+    [
+     "PCB field",
+     "group",
+     "example"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "cellW": 112
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 20,
+   "y": 410,
+   "text": "state: (none)",
+   "size": 13,
+   "tone": "accent"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 440,
+   "text": "",
+   "size": 12,
+   "tone": "accent"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "process id (PID) and parent PID — identification, e.g. 4021. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "program counter and CPU registers — processor state, e.g. 0x00401036. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ],
+       [
+        "program counter",
+        "processor state",
+        "0x00401036"
+       ],
+       [
+        "CPU registers",
+        "processor state",
+        "eax=7, ebx=2"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "process state and priority — processor state, e.g. running. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ],
+       [
+        "program counter",
+        "processor state",
+        "0x00401036"
+       ],
+       [
+        "CPU registers",
+        "processor state",
+        "eax=7, ebx=2"
+       ],
+       [
+        "process state",
+        "processor state",
+        "running"
+       ],
+       [
+        "priority",
+        "scheduling",
+        "120"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "queue pointers and CPU time used — scheduling, e.g. ready node 17. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ],
+       [
+        "program counter",
+        "processor state",
+        "0x00401036"
+       ],
+       [
+        "CPU registers",
+        "processor state",
+        "eax=7, ebx=2"
+       ],
+       [
+        "process state",
+        "processor state",
+        "running"
+       ],
+       [
+        "priority",
+        "scheduling",
+        "120"
+       ],
+       [
+        "queue pointers",
+        "scheduling",
+        "ready node 17"
+       ],
+       [
+        "CPU time used",
+        "scheduling",
+        "3.2 s"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "segment limits and page-table base — memory, e.g. segment bounds. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ],
+       [
+        "program counter",
+        "processor state",
+        "0x00401036"
+       ],
+       [
+        "CPU registers",
+        "processor state",
+        "eax=7, ebx=2"
+       ],
+       [
+        "process state",
+        "processor state",
+        "running"
+       ],
+       [
+        "priority",
+        "scheduling",
+        "120"
+       ],
+       [
+        "queue pointers",
+        "scheduling",
+        "ready node 17"
+       ],
+       [
+        "CPU time used",
+        "scheduling",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "memory",
+        "segment bounds"
+       ],
+       [
+        "page-table base",
+        "memory",
+        "0x5C00"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        0
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        10,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "open files/devices and user, limits — I/O status, e.g. stdin, fd 3. The kernel writes these when the process is created.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "PCB field",
+        "group",
+        "example"
+       ],
+       [
+        "process id (PID)",
+        "identification",
+        "4021"
+       ],
+       [
+        "parent PID",
+        "identification",
+        "3900"
+       ],
+       [
+        "program counter",
+        "processor state",
+        "0x00401036"
+       ],
+       [
+        "CPU registers",
+        "processor state",
+        "eax=7, ebx=2"
+       ],
+       [
+        "process state",
+        "processor state",
+        "running"
+       ],
+       [
+        "priority",
+        "scheduling",
+        "120"
+       ],
+       [
+        "queue pointers",
+        "scheduling",
+        "ready node 17"
+       ],
+       [
+        "CPU time used",
+        "scheduling",
+        "3.2 s"
+       ],
+       [
+        "segment limits",
+        "memory",
+        "segment bounds"
+       ],
+       [
+        "page-table base",
+        "memory",
+        "0x5C00"
+       ],
+       [
+        "open files/devices",
+        "I/O status",
+        "stdin, fd 3"
+       ],
+       [
+        "user, limits",
+        "accounting",
+        "owner, 1 h"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        0
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        12,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 of 12 fields"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'new' (created) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: new"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "created"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'ready' (admitted) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: ready"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "admitted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'running' (dispatched) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: running"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatched"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'waiting' (read()) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: waiting"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'ready' (I/O done) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: ready"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "I/O done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'running' (dispatched) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: running"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatched"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The state field changes to 'terminated' (exit()) — every transition updates the PCB, and on a context switch the PC and registers are saved right here.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "state: terminated"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit()"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 12 fields filled. The PCB is why a process can be stopped and resumed: PC + registers + state = everything needed to continue exactly where it left off.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "PCB complete"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "title": "Long-, short- and medium-term schedulers",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Three schedulers move processes between the job queue, the ready queue, the CPU and the swap area. Each runs at a different rate for a different reason.",
+ "elements": [
+  {
+   "id": "jobq",
+   "type": "box",
+   "x": 20,
+   "y": 60,
+   "w": 130,
+   "h": 54,
+   "label": "job queue",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "y": 50,
+    "h": 50
+   }
+  },
+  {
+   "id": "readyq",
+   "type": "box",
+   "x": 240,
+   "y": 60,
+   "w": 130,
+   "h": 54,
+   "label": "ready queue",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 190,
+    "y": 50,
+    "h": 50
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 470,
+   "y": 60,
+   "w": 150,
+   "h": 54,
+   "label": "CPU",
+   "size": 12,
+   "tone": "muted",
+   "narrow": {
+    "x": 105,
+    "y": 150,
+    "w": 130,
+    "h": 50
+   }
+  },
+  {
+   "id": "susp",
+   "type": "box",
+   "x": 240,
+   "y": 220,
+   "w": 130,
+   "h": 54,
+   "label": "suspended (swap)",
+   "size": 11,
+   "tone": "muted",
+   "dashed": true,
+   "narrow": {
+    "x": 105,
+    "y": 280,
+    "w": 150,
+    "h": 50
+   }
+  },
+  {
+   "id": "a-long",
+   "type": "arrow",
+   "from": "jobq",
+   "to": "readyq",
+   "label": "long-term",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "a-short",
+   "type": "arrow",
+   "from": "readyq",
+   "to": "cpu",
+   "label": "short-term",
+   "head": "end",
+   "hidden": true,
+   "narrow": {
+    "curve": 0.2
+   }
+  },
+  {
+   "id": "a-swapout",
+   "type": "arrow",
+   "from": "readyq",
+   "to": "susp",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.3,
+   "narrow": {
+    "from": "cpu"
+   }
+  },
+  {
+   "id": "a-swapin",
+   "type": "arrow",
+   "from": "susp",
+   "to": "readyq",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.3
+  },
+  {
+   "id": "so-t",
+   "type": "text",
+   "x": 330,
+   "y": 140,
+   "text": "swap out",
+   "anchor": "start",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "si-t",
+   "type": "text",
+   "x": 330,
+   "y": 170,
+   "text": "swap in",
+   "anchor": "start",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 320,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The LONG-TERM (job) scheduler moves jobs from the job queue on disk into the ready queue in memory. It runs rarely — seconds to minutes — and controls the DEGREE OF MULTIPROGRAMMING: how many processes are in memory at once.",
+   "patches": [
+    {
+     "id": "a-long",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "long-term: job -> ready"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The SHORT-TERM (CPU) scheduler picks which ready process runs next on the CPU. It runs every few milliseconds — every time a process blocks, exits or is preempted — because the CPU must never sit idle while work waits.",
+   "patches": [
+    {
+     "id": "a-short",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "short-term: ready -> CPU"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Between them sits the DISPATCHER: it saves the old process's state, switches the address space, loads the new PCB and jumps to it. Its whole runtime is dispatch latency — pure overhead.",
+   "patches": [
+    {
+     "id": "a-short",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatcher work"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The MEDIUM-TERM scheduler swaps whole processes out to disk (suspend) and back in (activate), to free memory or improve the mix of CPU-bound and I/O-bound processes. It runs occasionally, under memory pressure.",
+   "patches": [
+    {
+     "id": "a-swapout",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "medium-term: suspend"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Swap-in completes the picture: a suspended process returns to the ready queue, not straight to the CPU.",
+   "patches": [
+    {
+     "id": "a-swapin",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "medium-term: activate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Frequency is the tell: short-term runs every few ms (it must), long-term every few seconds or minutes (it may), medium-term only when memory is tight. In a system without swapping the medium-term scheduler does not exist.",
+   "patches": [
+    {
+     "id": "a-long",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a-short",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a-swapout",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "a-swapin",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 schedulers + dispatcher"
+     }
+    }
+   ]
+  }
+ ]
+}

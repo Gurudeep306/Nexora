@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "title": "GATE 2009: statements about the transitions",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 680,
+  "below": 560
+ },
+ "intro": "The figure labels the transitions A (start->ready), B (ready->running), C (running->ready), D (running->terminated), E (blocked->ready), F (running->blocked). Judge the four statements.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 70,
+   "cy": 90,
+   "r": 32,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 50,
+    "r": 27
+   }
+  },
+  {
+   "id": "new-t",
+   "type": "text",
+   "x": 70,
+   "y": 135,
+   "text": "new",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 245,
+   "cy": 80,
+   "r": 32,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 145,
+    "r": 27
+   }
+  },
+  {
+   "id": "ready-t",
+   "type": "text",
+   "x": 245,
+   "y": 125,
+   "text": "ready",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 425,
+   "cy": 90,
+   "r": 32,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 240,
+    "r": 27
+   }
+  },
+  {
+   "id": "run-t",
+   "type": "text",
+   "x": 425,
+   "y": 135,
+   "text": "running",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 245,
+   "cy": 245,
+   "r": 32,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 335,
+    "r": 27
+   }
+  },
+  {
+   "id": "wait-t",
+   "type": "text",
+   "x": 245,
+   "y": 290,
+   "text": "waiting",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "term",
+   "type": "node",
+   "cx": 430,
+   "cy": 245,
+   "r": 32,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 430,
+    "r": 27
+   }
+  },
+  {
+   "id": "term-t",
+   "type": "text",
+   "x": 430,
+   "y": 290,
+   "text": "terminated",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-admit",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "e-admit-l",
+   "type": "text",
+   "x": 158.4698464391547,
+   "y": 105.9723126852076,
+   "text": "A",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-disp",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.22,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-disp-l",
+   "type": "text",
+   "x": 334.0570096664171,
+   "y": 105.97382600449201,
+   "text": "B",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-pre",
+   "type": "arrow",
+   "from": "run",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.32,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-pre-l",
+   "type": "text",
+   "x": 335.9429903335829,
+   "y": 72.02617399550799,
+   "text": "C",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-io",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-io-l",
+   "type": "text",
+   "x": 346.0928933011179,
+   "y": 184.3820696400079,
+   "text": "F",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-ev",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-ev-l",
+   "type": "text",
+   "x": 262.0,
+   "y": 166.5,
+   "text": "E",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-exit",
+   "type": "arrow",
+   "from": "run",
+   "to": "term",
+   "head": "end",
+   "hidden": true,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-exit-l",
+   "type": "text",
+   "x": 410.5088380562251,
+   "y": 172.0481019981863,
+   "text": "D",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 360,
+   "cellW": 260,
+   "cellH": 24,
+   "rows": [
+    [
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "narrow": {
+    "y": 520,
+    "cellW": 165
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 328,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 488
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Reveal the labelled diagram: A: start->ready, B: ready->running, C: running->ready, D: running->terminated, E: blocked->ready, F: running->blocked.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "new-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "e-admit",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-disp",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-pre",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-io",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-ev",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-exit",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "edges A-F"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement I: if a process makes D (running->TERMINATED), the CPU becomes free and the dispatcher sends a READY process to running — that is transition B, not A. A is start->ready, which only happens at creation. So I is FALSE.",
+   "patches": [
+    {
+     "id": "e-exit",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "e-disp",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "I: D then A?",
+        "FALSE"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "I: false (B, not A)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement II: a blocked process P2 can make E (blocked->ready) at any time its event completes — while P1 keeps running. Nothing forces a switch. TRUE.",
+   "patches": [
+    {
+     "id": "e-ev",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "I: D then A?",
+        "FALSE"
+       ],
+       [
+        "II: E while run",
+        "TRUE"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "II: true"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statement III: edge C (running->ready) exists, caused by the timer — the OS preempts, so it uses PREEMPTIVE scheduling. TRUE; IV is FALSE.",
+   "patches": [
+    {
+     "id": "e-pre",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "statement",
+        "verdict"
+       ],
+       [
+        "I: D then A?",
+        "FALSE"
+       ],
+       [
+        "II: E while run",
+        "TRUE"
+       ],
+       [
+        "III: preemptive?",
+        "TRUE"
+       ],
+       [
+        "IV: non-preempt?",
+        "FALSE"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "III true, IV false"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Statements II and III are TRUE: option C. (The trap is I: after termination the next process makes B, ready->running, never A.)",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: C (II and III)"
+     }
+    }
+   ]
+  }
+ ]
+}

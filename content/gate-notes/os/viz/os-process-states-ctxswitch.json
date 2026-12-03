@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "title": "A context switch from P1 to P2",
+ "width": 640,
+ "height": 520,
+ "narrow": {
+  "width": 340,
+  "height": 570,
+  "below": 560
+ },
+ "intro": "P1 is running (PC 0x00401036) and the timer preempts it; P2 is ready (PC 0x00402A10). Follow the seven kernel steps while the two PCBs are saved and loaded.",
+ "elements": [
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 50,
+   "w": 300,
+   "lineH": 24,
+   "lines": [
+    "trap: CPU enters kernel mode",
+    "save P1 PC+regs into PCB1",
+    "PCB1.state := ready",
+    "scheduler picks P2",
+    "page-table base := P2; TLB flush",
+    "load P2 PC+regs from PCB2",
+    "PCB2.state := running; resume P2"
+   ],
+   "current": 0,
+   "numbers": true,
+   "size": 11
+  },
+  {
+   "id": "p1",
+   "type": "table",
+   "x": 350,
+   "y": 240,
+   "cellW": 120,
+   "cellH": 26,
+   "rows": [
+    [
+     "PCB of P1",
+     ""
+    ],
+    [
+     "PC",
+     "0x00401036"
+    ],
+    [
+     "regs",
+     "eax=7, ebx=2"
+    ],
+    [
+     "state",
+     "running"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 250,
+    "cellW": 145
+   }
+  },
+  {
+   "id": "p2",
+   "type": "table",
+   "x": 350,
+   "y": 380,
+   "cellW": 120,
+   "cellH": 26,
+   "rows": [
+    [
+     "PCB of P2",
+     ""
+    ],
+    [
+     "PC",
+     "0x00402A10"
+    ],
+    [
+     "regs",
+     "eax=1, ecx=9"
+    ],
+    [
+     "state",
+     "ready"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 20,
+    "y": 400,
+    "cellW": 145
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 500,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 540
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The timer interrupt traps into the kernel: the mode bit flips and the hardware pushes PC and registers. P1 stops mid-instruction.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 1 of 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel saves P1's PC and registers into PCB1 — this is the SAVE half of the switch. Without it P1 could never resume.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 2 of 7"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1's state is set to ready and it joins the ready queue; the scheduler now picks the next process, P2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 3 of 7"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ],
+      "rows": [
+       [
+        "PCB of P1",
+        ""
+       ],
+       [
+        "PC",
+        "0x00401036"
+       ],
+       [
+        "regs",
+        "eax=7, ebx=2"
+       ],
+       [
+        "state",
+        "ready"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The short-term scheduler chooses P2 from the ready queue.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 4 of 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The page-table base register is switched to P2's table and the TLB is flushed/tagged — caches are invalidated, never saved. The address space switches.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 5 of 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2's PC and registers are loaded from PCB2 — the LOAD half. P2's state becomes running.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 6 of 7"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The interrupt returns and P2 resumes at 0x00402A10, exactly where it stopped. P1 waits in ready with its state safe in PCB1.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "step 7 of 7"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ],
+      "rows": [
+       [
+        "PCB of P2",
+        ""
+       ],
+       [
+        "PC",
+        "0x00402A10"
+       ],
+       [
+        "regs",
+        "eax=1, ecx=9"
+       ],
+       [
+        "state",
+        "running"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Done. The whole switch cost 10 us in our model (save 4 + address-space switch 2 + load 4): pure overhead. A mode switch (user<->kernel) alone is cheaper — it does not save the PCB or switch address spaces.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "highlight": []
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "switch cost: 10 us"
+     }
+    }
+   ]
+  }
+ ]
+}

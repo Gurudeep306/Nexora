@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "title": "The seven-state model with suspend",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 610,
+  "below": 560
+ },
+ "intro": "Under memory pressure the medium-term scheduler swaps a process out entirely. Two more states appear: ready-suspend and waiting-suspend. Watch all eleven transitions.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 60,
+   "cy": 70,
+   "r": 30,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 45,
+    "r": 24
+   }
+  },
+  {
+   "id": "new-t",
+   "type": "text",
+   "x": 60,
+   "y": 113,
+   "text": "new",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 235,
+   "cy": 60,
+   "r": 30,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 125,
+    "r": 24
+   }
+  },
+  {
+   "id": "ready-t",
+   "type": "text",
+   "x": 235,
+   "y": 103,
+   "text": "ready",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 415,
+   "cy": 70,
+   "r": 30,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 205,
+    "r": 24
+   }
+  },
+  {
+   "id": "run-t",
+   "type": "text",
+   "x": 415,
+   "y": 113,
+   "text": "running",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 235,
+   "cy": 215,
+   "r": 30,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 285,
+    "r": 24
+   }
+  },
+  {
+   "id": "wait-t",
+   "type": "text",
+   "x": 235,
+   "y": 258,
+   "text": "waiting",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "term",
+   "type": "node",
+   "cx": 430,
+   "cy": 215,
+   "r": 30,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 365,
+    "r": 24
+   }
+  },
+  {
+   "id": "term-t",
+   "type": "text",
+   "x": 430,
+   "y": 258,
+   "text": "terminated",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "rsusp",
+   "type": "node",
+   "cx": 60,
+   "cy": 215,
+   "r": 30,
+   "label": "r-susp",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 445,
+    "r": 24
+   }
+  },
+  {
+   "id": "rsusp-t",
+   "type": "text",
+   "x": 60,
+   "y": 258,
+   "text": "ready suspend",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "wsusp",
+   "type": "node",
+   "cx": 60,
+   "cy": 340,
+   "r": 30,
+   "label": "w-susp",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 525,
+    "r": 24
+   }
+  },
+  {
+   "id": "wsusp-t",
+   "type": "text",
+   "x": 60,
+   "y": 383,
+   "text": "waiting suspend",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-admit",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "e-admit-l",
+   "type": "text",
+   "x": 148.4698464391547,
+   "y": 85.9723126852076,
+   "text": "admit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-disp",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.22,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-disp-l",
+   "type": "text",
+   "x": 324.0570096664171,
+   "y": 85.97382600449201,
+   "text": "dispatch",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-pre",
+   "type": "arrow",
+   "from": "run",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.32,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-pre-l",
+   "type": "text",
+   "x": 325.9429903335829,
+   "y": 52.02617399550799,
+   "text": "preempt",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-io",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-io-l",
+   "type": "text",
+   "x": 335.66460214383494,
+   "y": 159.7388164544158,
+   "text": "I/O wait",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-ev",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-ev-l",
+   "type": "text",
+   "x": 252.0,
+   "y": 141.5,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-exit",
+   "type": "arrow",
+   "from": "run",
+   "to": "term",
+   "head": "end",
+   "hidden": true,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-exit-l",
+   "type": "text",
+   "x": 405.5902395049486,
+   "y": 148.2492855684536,
+   "text": "exit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-s1",
+   "type": "arrow",
+   "from": "ready",
+   "to": "rsusp",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.3,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-s1-l",
+   "type": "text",
+   "x": 158.77159917003593,
+   "y": 154.22599906294377,
+   "text": "suspend",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-a1",
+   "type": "arrow",
+   "from": "rsusp",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.3,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-a1-l",
+   "type": "text",
+   "x": 136.22840082996407,
+   "y": 128.77400093705623,
+   "text": "activate",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-s2",
+   "type": "arrow",
+   "from": "wait",
+   "to": "wsusp",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.3,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-s2-l",
+   "type": "text",
+   "x": 157.38104929322463,
+   "y": 295.3334690105145,
+   "text": "suspend",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-a2",
+   "type": "arrow",
+   "from": "wsusp",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.3,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-a2-l",
+   "type": "text",
+   "x": 137.61895070677537,
+   "y": 267.6665309894855,
+   "text": "activate",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-es",
+   "type": "arrow",
+   "from": "wsusp",
+   "to": "rsusp",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.25,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-es-l",
+   "type": "text",
+   "x": 43.0,
+   "y": 281.5,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 418,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 588
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Seven states: the five basic ones plus ready-suspend and waiting-suspend. A suspended process is swapped out of memory; its PCB remains in the kernel.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "new-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "rsusp",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "rsusp-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wsusp",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wsusp-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "7 states"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "admit: the long-term scheduler loads a new job into memory; state new -> ready. It now waits in the ready queue.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "admit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "dispatch: the short-term scheduler picks this process and the dispatcher loads its PCB; state ready -> running. It is the only process on the CPU.",
+   "patches": [
+    {
+     "id": "e-disp",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "disp"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "preempt: a timer interrupt fires when the quantum ends; state running -> ready. This edge is what makes a scheduler PREEMPTIVE.",
+   "patches": [
+    {
+     "id": "e-pre",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "pre"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "I/O wait: the process itself calls read() or waits for an event; state running -> waiting. The CPU is released voluntarily.",
+   "patches": [
+    {
+     "id": "e-io",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "io"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "event done: the device finishes and an interrupt moves the process back; state waiting -> ready. It rejoins the ready queue.",
+   "patches": [
+    {
+     "id": "e-ev",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ev"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "exit: the process runs its last instruction (or is killed); state running -> terminated. The kernel frees its resources.",
+   "patches": [
+    {
+     "id": "e-exit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "suspend: the medium-term scheduler swaps a READY process out of memory (ready -> ready suspend). Its PCB stays; only the image leaves RAM.",
+   "patches": [
+    {
+     "id": "e-s1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "s1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "activate: memory frees up and the process is swapped back in (ready suspend -> ready). It rejoins the ready queue.",
+   "patches": [
+    {
+     "id": "e-a1",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "a1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "a WAITING process can also be swapped out (waiting -> waiting suspend) — it is not using the CPU anyway, so its memory is the first to go.",
+   "patches": [
+    {
+     "id": "e-s2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "s2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "swapped back in, still waiting (waiting suspend -> waiting).",
+   "patches": [
+    {
+     "id": "e-a2",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "a2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "if its I/O completes while it is on disk, it moves to ready suspend — it cannot go straight to ready, because ready means IN memory.",
+   "patches": [
+    {
+     "id": "e-es",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "es"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Eleven transitions. The suspend/activate pair exists because of memory pressure: swapping frees RAM for the processes that are actually running. GATE rarely asks the full seven-state model, but it DOES ask 'a suspended blocked process whose I/O finishes goes to ready-suspend'.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-disp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-pre",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-io",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-ev",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-exit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-s1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-a1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-s2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-a2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-es",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "11 transitions"
+     }
+    }
+   ]
+  }
+ ]
+}

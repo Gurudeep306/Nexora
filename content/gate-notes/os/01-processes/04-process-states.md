@@ -1,0 +1,660 @@
+---
+id: process-states
+subject: os
+chapter: processes
+title: "Process states, the PCB and context switching"
+order: 4
+prerequisites: []
+pyq_topics: [os/processes]
+est_minutes: 90
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and animations; every transition, count, time and percentage is computed by content/gate-notes/_checks/os/oslib_c1_04.py and re-checked in ch1_l04_process-states.py (the POSIX demo is compiled with gcc there and its output asserted)."
+  - "Silberschatz, Galvin, Gagne, Operating System Concepts, 10th ed., Ch. 3 (3.1.2 process state; 3.1.3 the PCB; 3.2 scheduling: queues, schedulers, context switch) and Ch. 5 (5.1.3 preemption and dispatch latency)."
+  - "Tanenbaum, Bos, Modern Operating Systems, 4th ed., Sec. 2.1.3 (process states — note: Tanenbaum draws only three states, running/ready/blocked, and says so), Sec. 2.1.4 (implementation of processes: the PCB, the process table and the queues)."
+  - "Stallings, Operating Systems: Internals and Design Principles, 9th ed., Ch. 3 (3.2 process states: the five-state model, the queue diagram, and the seven-state model with suspend; 3.3 process description: the PCB; 3.4 process control: process creation, process switching, mode switching)."
+  - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Ch. 4 (the process abstraction: states incl. zombie, the process list/PCB) and Ch. 6 (limited direct execution: interrupt handling, saving/restoring context on a timer interrupt)."
+  - "Hailperin, Operating Systems and Middleware (CC BY-SA), Ch. 2–3 (processes, process states, the scheduler and dispatching)."
+  - "POSIX/Linux man pages (read(2), write(2), exit(2), wait(2), _exit(2)) and xv6 (MIT): proc.h states (UNUSED, EMBRYO, SLEEPING, RUNNABLE, RUNNING, ZOMBIE), swtch.S performing the register save/restore of a context switch, the scheduler loop."
+  - "PYQs: src/gate/questions.json (cse-1996-a-18, cse-2002-b-66-a, cse-2009-cs-32, cse-2015-3-cs-1, cse-2020-cs-12, it-2006-cs-13, cse-2024-1-cs-15, cse-2024-2-cs-15, cse-2025-1-cs-19) with the verified solutions in src/gate/solutions; every key re-derived in ch1_l04_process-states.py."
+updated: "2026-12-03"
+---
+
+Picture a small railway network with one locomotive and five stations: the **yard** (a train is built but not yet cleared to leave), the **siding** (cleared, waiting for the single track), the **main line** (the locomotive is pulling it right now), the **workshop** (broken down, waiting for a part), and the **scrap heap** (journey over). At every moment each train is at exactly one station, and only certain moves are possible: the yardmaster can clear a train to the siding, the signalman can start a siding train onto the main line, the driver can send the running train to the workshop, and so on. A train waiting in the workshop can never jump straight onto the main line.
+
+An operating system is that railway. A **process** is the train; its **state** is the station it is at. This lesson covers the five stations (the five-state model), the extra two stations a memory-pressured system adds (the seven-state model), every allowed move between them and what causes it, the queues processes wait in, the three schedulers that move them, the PCB that records where each process is, and the context switch — the mechanism that lets one CPU serve many processes. GATE asks about all of it, mostly through "which transition is possible" questions and through diagrams whose edges must be read carefully: the whole answer is often in a single arrow.
+
+## Where this fits
+
+[Lesson 3](lesson:the-process) defined the process, its memory image and its PCB. This lesson is about the process's *life*: the states it passes through, the queues it waits in, and what happens when the CPU changes from one process to another. The scheduling algorithms of Chapter 2 (which process to pick from the ready queue) assume everything here. `fork`, `exec` and threads (the next lessons) only make sense once you know what state a process is in.
+
+:::table{#radar title="GATE radar: process states, PCB, context switch" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 9 (1996, 2002, 2009, 2015, 2020, 2006 IT, 2024 set 1, 2024 set 2, 2025) |
+| Marks | 1 two-mark MCQ (2009); 1 two-mark descriptive (2002); 7 one-mark: 5 MCQ, 1 MSQ, 1 NAT |
+| Pattern 1 | Read a state diagram: does it have running→ready? preemptive or not: 1996, 2006 |
+| Pattern 2 | Which transitions are valid / NOT possible: 2020, 2024-1 |
+| Pattern 3 | What a context switch does and when it happens: 2024-2 |
+| Pattern 4 | Counting: ready-queue entries of a program (NAT): 2025; max ready with n CPUs: 2015 |
+| Pattern 5 | Draw the non-preemptive five-state diagram: 2002 |
+| What examiners test | waiting→running is impossible; ready→waiting is impossible; suspend moves to the *suspended* twin; queues hold PCBs; schedulers differ in frequency and job; context switch = save PCB + switch address space + load PCB, never swap to disk |
+:::
+
+## The five states
+
+Picture a clinic with one doctor. A patient who has just filled in the form is **new**; a patient sitting in the waiting room with the form accepted is **ready**; the patient in the consulting room is **running**; a patient sent for an X-ray is **waiting** (blocked); a patient who has been treated and left is **terminated**. The doctor — the CPU — can only see one patient at a time, and patients move between rooms only for specific reasons.
+
+:::definition{#states5-def term="The five process states" depth="standard"}
+Every process is always in exactly one of five states:
+
+- **new** — the process is being created; the kernel has not finished setting it up;
+- **ready** — the process is loaded in memory and could run, but the CPU is busy with another process; it waits in the **ready queue**;
+- **running** — the process is on the CPU right now, executing instructions; on a uniprocessor exactly one process is running;
+- **waiting** (also called **blocked**) — the process cannot run until some event happens (its I/O completes, a signal arrives, a semaphore is released); it waits in a **device queue**;
+- **terminated** — the process has finished (or was killed); the kernel is reclaiming its resources.
+
+Naming differs between books: Silberschatz calls the fourth state "waiting", Stallings "blocked", Tanenbaum draws only three states (running, ready, blocked) and says the others are bookkeeping; xv6 uses SLEEPING/RUNNABLE/RUNNING. **GATE uses ready, running, blocked/waiting, terminated — follow that.**
+:::
+
+:::viz{#states5-viz spec="os-process-states-5state" mode="animate" depth="standard"}
+:::
+
+:::note{#states5-gate title="Why it matters in GATE" depth="quick"}
+Almost every "process states" PYQ is a state diagram with labelled arrows. The states' names vary (created/new, exit/terminated); the *edges* are what matter. **Common mistake:** inventing extra edges — e.g. blocked→running — that no real OS has.
+:::
+
+## The six transitions and what causes each
+
+Think of the clinic again: each move between rooms has exactly one cause. A patient does not move from the waiting room to the consulting room because the X-ray finished — that only moves them back to the waiting room. The moves are:
+
+:::table{#trans5-table title="The six transitions of the five-state model" depth="standard"}
+| From → To | Name | Caused by | Who does it |
+|:--|:--|:--|:--|
+| new → ready | admit | long-term scheduler loads the job into memory | kernel (scheduler) |
+| ready → running | dispatch | short-term scheduler picks it; dispatcher loads its PCB | kernel (dispatcher) |
+| running → ready | preempt | timer interrupt (quantum over) or higher-priority arrival | kernel (interrupt handler) |
+| running → waiting | I/O / event wait | the process itself requests I/O or waits for an event | the process (system call) |
+| waiting → ready | event done | device interrupt: I/O complete, event occurred | kernel (interrupt handler) |
+| running → terminated | exit | last instruction executed, or killed | kernel |
+:::
+
+:::viz{#life-viz spec="os-process-states-lifecycle" mode="animate" depth="standard"}
+:::
+
+The animation follows one process P through a whole life: admitted, dispatched, preempted by the timer, dispatched again, blocked on a `read()`, woken by the disk interrupt, dispatched once more, and finally terminated — eight state changes in all.
+
+## Valid and invalid transitions at a glance
+
+Picture a railway signalman's rule book: it lists every move that is physically possible between the five stations, and everything else is simply not on the list. The same is true here — the complete rule is the six-arrow list, and any other ordered pair of states is impossible, whatever the reason.
+
+:::viz{#transitions-viz spec="os-process-states-transitions" mode="animate" depth="standard"}
+:::
+
+The table lights up row by row: "yes" where a transition exists, "no" where it cannot. Two of the "no" cells are GATE favourites: **waiting → running** (a blocked process must wake to ready first — GATE 2020 statement III, GATE 2024 option B) and **ready → waiting** (only a running process can request I/O — GATE 2024 option C).
+
+::::example{#ex-notpossible-1 level="medium" title="Spot the impossible transitions" depth="standard"}
+Which of these are NOT possible in the five-state model: (a) running → ready, (b) waiting → running, (c) ready → waiting, (d) running → terminated?
+
+:::step{why="(a) is preempt and (d) is exit — both are in the six-transition list."}
+(a) and (d) are possible.
+:::
+
+:::step{why="(b) skips the ready queue; (c) would need a non-running process to request I/O — only the running process acts."}
+(b) and (c) are NOT possible.
+:::
+
+:::answer
+(b) and (c) — the same pair GATE 2024 Set 1 Q15 keys as B;C.
+:::
+::::
+
+::::example{#ex-states-1 level="easy" title="Name the state at each moment" depth="quick"}
+Process P is created by the shell. At four moments: (1) just after creation, before it is loaded; (2) loaded and waiting for the CPU while Q runs; (3) on the CPU executing; (4) waiting for the disk. Name the state at each moment.
+
+:::step{why="Being created = new; loaded and waiting for the CPU = ready; executing = running; waiting for the disk = waiting (blocked)."}
+(1) new, (2) ready, (3) running, (4) waiting.
+:::
+
+:::answer
+new, ready, running, waiting. State names are bookkeeping for the kernel — the PCB's state field holds exactly one of them at any instant.
+:::
+::::
+
+:::note{#trans-gate title="Why it matters in GATE" depth="quick"}
+GATE 2020 and GATE 2024 ask exactly "which of these transitions are true/possible". The answer is always read off this table. **Common mistake:** saying "a blocked process can go to running when its I/O completes" — it goes to *ready*; the scheduler may then dispatch it, which is a separate transition.
+:::
+
+:::trick{#trick-valid title="Shortcut: only the running process acts" depth="standard"}
+Of the six transitions, three *start* at running (preempt, I/O wait, exit) — because only the running process can do anything. The other three are kernel moves into running or out of new/waiting (admit, dispatch, event done). So a pair is a valid transition iff it is one of those six; everything else — including waiting→running and ready→waiting — is impossible. *Worked use:* GATE 2024-1 options "waiting→running" and "ready→waiting": neither starts from running in the allowed way, both are NOT possible; "running→ready" (preempt) and "running→terminated" (exit) are possible. Answer B;C in seconds.
+:::
+
+::::example{#ex-valid-1 level="medium" title="Which of these are real transitions?" depth="standard"}
+A five-state OS. Which of the following can happen: (a) ready → waiting, (b) waiting → running, (c) running → ready, (d) new → running, (e) waiting → ready?
+
+:::step{why="Apply the rule: only running acts. ready → waiting would need a ready process to request I/O — impossible, it is not on the CPU."}
+(a) is NOT a transition.
+:::
+
+:::step{why="waiting → running would skip the ready queue and the scheduler — no OS does that."}
+(b) is NOT a transition.
+:::
+
+:::step{why="running → ready is the preempt transition (timer)."}
+(c) is valid.
+:::
+
+:::step{why="new → running would skip admission; the process must be loaded and queued first."}
+(d) is NOT a transition.
+:::
+
+:::step{why="waiting → ready is the event-done transition."}
+(e) is valid.
+:::
+
+:::answer
+Only (c) and (e). This is the whole of GATE 2020 (answer: I, II, IV true) and GATE 2024 (answer: B, C not possible).
+:::
+::::
+
+::::example{#ex-life-1 level="gate" title="Counting the state changes of a life" depth="standard"}
+A process is admitted at t = 0, dispatched immediately, preempted by the timer at t = 4, dispatched again at t = 6, blocks on a read at t = 8, is woken by the disk interrupt at t = 13, dispatched at t = 15 and exits at t = 19. How many state transitions does it make, and in what order?
+
+:::step{why="Each event is exactly one transition; list them in order."}
+new→ready (0), ready→running (0), running→ready (4), ready→running (6), running→waiting (8), waiting→ready (13), ready→running (15), running→terminated (19).
+:::
+
+:::step{why="Count them."}
+8 transitions.
+:::
+
+:::answer
+8 transitions in that exact order — the same trace the animation walks through. Any question that gives a life as events wants this list, and a count of it.
+:::
+::::
+
+## Preemptive vs non-preemptive: one arrow decides
+
+Picture two clinics. In the first, once the doctor starts with a patient, nobody interrupts — the patient leaves only when treated or sent for tests (non-preemptive). In the second, a buzzer sounds every ten minutes and the doctor may switch to the next waiting patient (preemptive).
+
+:::definition{#preempt-def term="Preemptive vs non-preemptive scheduling" depth="standard"}
+An OS is **non-preemptive** if a running process keeps the CPU until it blocks or terminates — the state diagram has **no running → ready edge**. It is **preemptive** if the OS can take the CPU away from a running process — the diagram **has the running → ready edge**, caused by the timer interrupt (or a higher-priority process arriving). The five states are the same in both; the single extra arrow is the whole difference.
+:::
+
+:::viz{#preempt-viz spec="os-process-states-preempt" mode="animate" depth="standard"}
+:::
+
+:::note{#preempt-gate title="Why it matters in GATE" depth="quick"}
+GATE 1996 (key B) and IT 2006 (key B) are answered by looking for one arrow. **Common mistake:** answering from the number of states — both diagrams have five states; only the edge differs.
+:::
+
+::::example{#ex-preempt-1 level="easy" title="Read the diagram" depth="quick"}
+A state diagram shows NEW, READY, RUNNING, BLOCKED, TERMINATED with arrows NEW→READY, READY→RUNNING, RUNNING→BLOCKED, BLOCKED→READY, RUNNING→TERMINATED, and also RUNNING→READY. Is the OS preemptive?
+
+:::step{why="The running → ready arrow exists, so the scheduler can take the CPU away from a running process."}
+Yes — preemptive.
+:::
+
+:::answer
+Preemptive (GATE 1996's option B). If that arrow were absent, as in IT 2006's diagram, the OS would be non-preemptive and the statement "uses preemptive scheduling" would be FALSE.
+:::
+::::
+
+## The seven-state model: suspend and resume
+
+Picture the same clinic, but the building is being renovated and some rooms must be vacated. A patient in the waiting room can be told to go home and come back later (**ready suspend**); a patient waiting for an X-ray can also be sent home (**waiting suspend**). Going home is **swapping out**; coming back is **swapping in**. A patient sent home while waiting for the X-ray who gets the results by phone does not come straight into the consulting room — they come back to the waiting room first.
+
+:::definition{#seven-def term="The seven-state model (suspended states)" depth="standard"}
+Under memory pressure the **medium-term scheduler** swaps a process out of memory entirely. Two states are added:
+
+- **ready suspend** — the process is ready but swapped out to disk;
+- **waiting suspend** (blocked suspend) — the process is waiting for an event and swapped out.
+
+The extra transitions are: ready → ready suspend (suspend), ready suspend → ready (activate), waiting → waiting suspend (suspend), waiting suspend → waiting (activate), and **waiting suspend → ready suspend** (its event completed while it was on disk — it cannot go to ready, because ready means in memory). The PCB stays in the kernel the whole time; only the memory image moves to disk. Suspending exists for two reasons: to free memory when it is over-committed, and to improve the *process mix* — swapping out a CPU-bound process to let more I/O-bound processes in can raise CPU and device utilisation together. On modern Linux this is exactly what happens under memory pressure; xv6, being tiny, does not swap at all and instead keeps the process count small.
+:::
+
+:::viz{#seven-viz spec="os-process-states-7state" mode="animate" depth="standard"}
+:::
+
+:::viz{#suspend-io-viz spec="os-process-states-suspend-io" mode="animate" depth="standard"}
+:::
+
+The second animation is a worked case: P requests disk I/O, is swapped out while waiting, the disk finishes meanwhile, and P is later swapped back in and runs again.
+
+:::note{#seven-gate title="Why it matters in GATE" depth="quick"}
+GATE rarely draws the seven-state model, but it does test the wake-up rule: an event completing for a suspended process moves it to the *suspended* twin of the target state. **Common mistake:** saying waiting-suspend → ready; it is waiting-suspend → ready-suspend.
+:::
+
+::::example{#ex-suspend-1 level="medium" title="Where does a suspended process wake up?" depth="standard"}
+Process P is in waiting suspend (swapped out while its disk read was pending). The disk interrupt fires. Which state is P in now, and what happens when memory frees up?
+
+:::step{why="The event completed while P was on disk, so P moves to the suspended twin of ready — not to ready itself, which requires being in memory."}
+P is now in ready suspend.
+:::
+
+:::step{why="When the medium-term scheduler swaps it back in, ready suspend → ready; only then can the short-term scheduler dispatch it."}
+Then ready, then running after dispatch.
+:::
+
+:::answer
+waiting suspend → ready suspend → (swap in) → ready → (dispatch) → running. Never directly to ready or running.
+:::
+::::
+
+## The queues: job, ready and device
+
+Picture three waiting areas of a big office: the **in-tray on the director's desk** (jobs on disk waiting to be started — the **job queue**), the **seats outside the worker's cabin** (processes in memory waiting for the CPU — the **ready queue**), and the **queue at the printer** (processes waiting for one device — a **device queue**, one per device).
+
+:::definition{#queues-def term="Scheduling queues" depth="standard"}
+The kernel keeps every waiting process in a FIFO queue of **PCBs** (never of whole memory images):
+
+- the **job queue** holds all processes in the system (those on disk waiting to be admitted);
+- the **ready queue** holds processes in memory that are ready to run — it is the queue the CPU scheduler reads;
+- each **device queue** (disk, printer, ...) holds processes waiting for that device.
+
+When a process is admitted it moves job queue → ready queue; when dispatched, ready queue → running; when it requests I/O, running → the device queue; when the device interrupt fires, device queue → ready queue. On a uniprocessor the "running" slot holds at most one PCB. The queues are FIFO in the simple model — the scheduling *policy* that picks from the ready queue (FCFS, SJF, round robin, …) is Chapter 2; here we only care that the queue exists and holds PCBs in some order.
+:::
+
+:::viz{#queues-viz spec="os-process-states-queues" mode="animate" depth="standard"}
+:::
+
+:::note{#queues-gate title="Why it matters in GATE" depth="quick"}
+GATE 2015 asks how many processes can be in the ready state with n CPUs. The ready queue holds every admitted process that is not running — bounded by memory, not by the CPU count. **Common mistake:** answering n (that is the number *running*, not ready).
+:::
+
+::::example{#ex-queue-1 level="easy" title="Which queue is P in?" depth="quick"}
+P is loaded in memory, has not been given the CPU yet, and is not doing I/O. Then P calls read(). Name the queue (or slot) P is in at each moment.
+
+:::step{why="Loaded and runnable but not on the CPU: P's PCB is in the ready queue."}
+Ready queue.
+:::
+
+:::step{why="read() blocks P on the disk: P's PCB moves to the disk's device queue."}
+Disk device queue.
+:::
+
+:::answer
+Ready queue, then the disk device queue. Queues hold PCBs — P's memory image stays put the whole time (unless it is later swapped out).
+:::
+::::
+
+::::example{#ex-ncpu-1 level="easy" title="Ready with n CPUs (GATE 2015 pattern)" depth="quick"}
+A computer has n CPUs and 10 processes in memory, none blocked. What is the maximum number of processes in the Ready state, as a function of n?
+
+:::step{why="n processes can be running at once; the other 10 − n are ready. If 10 ≤ n, zero are ready — the maximum over all situations is not bounded by n at all."}
+The ready count is 10 − n when n < 10, and 0 otherwise; nothing in the question bounds it by n.
+:::
+
+:::answer
+Independent of n — GATE 2015's option D. The ready queue is limited by memory and the process table, never by the number of CPUs (that bounds the *running* count).
+:::
+::::
+
+## The three schedulers and the dispatcher
+
+Picture the office again. The **director** decides which jobs from the in-tray get started at all (rare, big decisions). The **foreman at the cabin door** decides who enters next, every minute. And a **clerk** physically escorts the chosen worker in, saving the previous worker's notes and opening the new worker's file. Three different roles, three different speeds.
+
+:::definition{#schedulers-def term="Long-, short- and medium-term schedulers" depth="standard"}
+- The **long-term scheduler** (job scheduler) selects processes from the **job queue** on disk and loads them into memory (new → ready). It runs **rarely** — seconds to minutes — and controls the **degree of multiprogramming** (how many processes are in memory).
+- The **short-term scheduler** (CPU scheduler) selects one process from the **ready queue** to run on the CPU (ready → running). It runs **very frequently** — every few milliseconds, whenever the CPU would otherwise go idle.
+- The **medium-term scheduler** swaps processes between memory and disk (suspend/activate). It runs **occasionally**, under memory pressure. A system without swapping has no medium-term scheduler.
+
+The **dispatcher** does the actual hand-over: it saves the current process's state, switches the address space, loads the next process's PCB and jumps to its PC. Its entire runtime is **dispatch latency** — pure overhead during which no useful work happens.
+:::
+
+:::viz{#schedulers-viz spec="os-process-states-schedulers" mode="animate" depth="standard"}
+:::
+
+:::note{#sched-gate title="Why it matters in GATE" depth="quick"}
+"Which scheduler controls the degree of multiprogramming?" — the long-term one. "Which runs most often?" — the short-term one. **Common mistake:** swapping the two; the long-term scheduler is *slow* because admitting a job is expensive, the short-term is *fast* because the CPU must never idle.
+:::
+
+::::example{#ex-degree-1 level="medium" title="Degree of multiprogramming" depth="standard"}
+A system's long-term scheduler admits jobs so that at most 8 processes are in memory at once. 20 jobs wait on disk. What is the degree of multiprogramming, and who enforces it?
+
+:::step{why="The degree of multiprogramming is the number of processes in memory — here capped at 8 by the admission decisions."}
+Degree of multiprogramming = 8.
+:::
+
+:::step{why="Only the long-term scheduler can change it: it decides how many of the 20 jobs get loaded."}
+The long-term (job) scheduler enforces it.
+:::
+
+:::answer
+8, enforced by the long-term scheduler. Raising it means more memory per average process; the medium-term scheduler can lower it temporarily by swapping processes out.
+:::
+::::
+
+::::example{#ex-dispatch-1 level="easy" title="What the dispatcher does" depth="quick"}
+The short-term scheduler has chosen P2 to run next; P1 is running. List what the dispatcher does, in order.
+
+:::step{why="First the running process is stopped and its CPU state is written into its PCB."}
+Save P1's PC and registers into PCB1; set P1's state to ready.
+:::
+
+:::step{why="Then the address space is switched and the new process's state is loaded."}
+Switch the page-table base register to P2's table (TLB flushed/tagged); load P2's PC and registers from PCB2; set P2's state to running; jump to P2's PC.
+:::
+
+:::answer
+Save old → switch address space → load new → jump. All of it is dispatch latency: overhead, not useful work.
+:::
+::::
+
+## The PCB: the kernel's record of a process
+
+Picture a hospital wristband plus a folder: the wristband says who the patient is and where they are in treatment; the folder holds the tests, the chart, the medicines. The **process control block** is both together — one per process, kept by the kernel.
+
+:::definition{#pcb-def term="Process control block (again, with the state field)" depth="standard"}
+The **PCB** holds everything the kernel knows about one process: PID and PPID; the **processor state** — program counter, all CPU registers, and the **process state** field (new/ready/running/waiting/terminated); scheduling information (priority, queue pointers, CPU time); memory information (segment limits, page-table base); open files and devices; accounting. Every transition in this lesson is just an update of the PCB's state field plus a move of the PCB between queues. On a context switch the CPU state is saved into / loaded from the PCB — that is the whole mechanism.
+:::
+
+:::viz{#pcb-viz spec="os-process-states-pcb" mode="animate" depth="standard"}
+:::
+
+:::note{#pcb-gate2 title="Why it matters in GATE" depth="quick"}
+Questions ask what must be saved on a context switch (PC, registers, state — the PCB) and what need not (TLB and caches — flushed, not saved; covered in Lesson 3). **Common mistake:** saying "the whole PCB including open files is saved/restored on every switch" — the switch touches the *processor state* part; the rest is already there.
+:::
+
+::::example{#ex-pcb-1 level="medium" title="What must be in the PCB for a preempted process to resume?" depth="standard"}
+P is preempted by the timer mid-instruction. What exactly must the kernel have stored so that P later continues as if nothing happened?
+
+:::step{why="The PC says which instruction is next; the registers hold the values it was using."}
+PC and all CPU registers.
+:::
+
+:::step{why="So the scheduler knows P is runnable but not running, and where P is queued."}
+The state field (running → ready) and the queue pointers.
+:::
+
+:::step{why="So the address space is the right one when P runs again."}
+The page-table base (already in the PCB; the switch just loads it into the register).
+:::
+
+:::answer
+PC, registers, state, queue pointers — the processor-state and scheduling parts of the PCB. The memory image never moves; the TLB is flushed, not saved.
+:::
+::::
+
+## The context switch: steps and cost
+
+Picture two chefs sharing one kitchen. When chef A is relieved, he writes down exactly where he stopped in the recipe (which step, what is in each pan — the PC and registers), the kitchen is switched to chef B's cookbook (the page-table base register), and chef B's own notes are opened at his bookmark. The hand-over itself takes time in which nobody cooks.
+
+:::definition{#ctx-def term="Context switch" depth="standard"}
+A **context switch** changes which process is running on a CPU. In order, the kernel: (1) traps into kernel mode (interrupt or system call); (2) **saves** the old process's PC and all registers into its PCB and sets its state (e.g. running → ready); (3) runs the short-term scheduler to pick the next process; (4) **switches the address space** — loads the new process's page-table base register and flushes/tags the TLB (caches are never saved); (5) **loads** the new process's PC and registers from its PCB and sets its state to running; (6) returns from the interrupt and the new process resumes exactly where it stopped. A context switch **never** swaps the memory image to disk — that is swapping, a separate, heavier operation done by the medium-term scheduler.
+:::
+
+:::viz{#ctx-viz spec="os-process-states-ctxswitch" mode="animate" depth="standard"}
+:::
+
+A **mode switch** (user ↔ kernel, e.g. on a system call) is cheaper than a **context switch**: it saves only a little state and does not change the process or the address space. So the time for a mode switch $t_1$ is always less than the time for a process switch $t_2$ — which is exactly GATE 2011's statement ($t_1 < t_2$, asked in the kernel lesson).
+
+In real kernels the switch is a small piece of assembly. In xv6, `swtch.S` saves the callee-saved registers onto the old process's kernel stack, switches stacks, and pops the new process's registers — the PC is saved on the stack by the call instruction itself; the scheduler loop then marks the old process RUNNABLE and the new one RUNNING. Linux does the same in `__switch_to`: it saves the registers, switches the stack pointer and the page-table base (via the CR3 register on x86), and returns into the new process. In every case the pattern is identical to the seven steps above: save, choose, switch address space, load, resume. The cost in a modern system is a few microseconds of pure overhead plus the *indirect* cost — the caches, TLB and branch predictor are now full of the other process's data, so the new process runs slowly for a short while until they warm up again.
+
+:::derivation{#ctx-cost-derivation of="ctx-def" depth="standard"}
+Let a context switch cost $s$ (in our model: save 4 µs + address-space switch 2 µs + load 4 µs = **10 µs**). If the CPU alternates quanta of length $q$ with switches of length $s$, the fraction of time spent switching is
+
+$$ \text{overhead} = \frac{s}{q + s}. $$
+
+With $s = 0.5$ ms: $q = 5$ ms gives $0.5/5.5 = 9.09\%$, $q = 10$ ms gives $4.76\%$, $q = 20$ ms gives $2.44\%$, $q = 50$ ms gives $0.99\%$, $q = 100$ ms gives $0.5\%$. The overhead shrinks as the quantum grows — but a large quantum hurts response time, so the quantum is chosen between the two (Chapter 2).
+:::
+
+:::viz{#ctx-cost-viz spec="os-process-states-ctx-cost" mode="animate" depth="standard"}
+:::
+
+:::note{#ctx-gate title="Why it matters in GATE" depth="quick"}
+GATE 2024 Set 2 asks which events *always* move the running process to a non-running state: a blocking system call (running → waiting) and a blocking page fault (page in swap space → the process waits) always do; a timer interrupt does not *always* (the scheduler may resume the same process), and a disk interrupt for another process does not touch P at all. **Common mistake:** counting the timer interrupt as "always" — preemption is a scheduler decision, not a hardware fact. Also remember the word "always": an interrupt *invokes* the kernel, but only a blocking event *forces* P out of the running state.
+:::
+
+::::example{#ex-ctx-1 level="gate" title="Order the switch from A to B" depth="standard"}
+Process A is running; the timer fires; the scheduler picks B. Write the kernel's actions in the correct order.
+
+:::step{why="Hardware first: the interrupt pushes PC/registers and enters kernel mode."}
+Trap into kernel mode.
+:::
+
+:::step{why="Save A's execution state before anything else."}
+Save A's PC + registers into PCB-A; set A's state to ready.
+:::
+
+:::step{why="Choose the next process, then switch the address space (page-table base + TLB flush)."}
+Scheduler picks B; page-table base := B's table; TLB flushed.
+:::
+
+:::step{why="Load B's state and resume."}
+Load B's PC + registers from PCB-B; state running; return from interrupt.
+:::
+
+:::answer
+Trap → save A → pick B → switch address space → load B → resume B. Any other order (e.g. loading B before saving A) destroys A's state.
+:::
+::::
+
+::::example{#ex-cost-1 level="medium" title="Overhead of switching" depth="standard"}
+A switch costs $s = 0.5$ ms. What fraction of CPU time is overhead when the quantum is (a) 10 ms, (b) 50 ms?
+
+:::step{why="Overhead = s/(q+s)."}
+(a) 0.5/10.5 = 4.76%. (b) 0.5/50.5 = 0.99%.
+:::
+
+:::answer
+4.76% and 0.99% — a five-times-longer quantum cuts the overhead roughly five-fold. (Both numbers are drawn in the cost animation's chart.)
+:::
+::::
+
+::::example{#ex-cscount-1 level="easy" title="Counting context switches" depth="quick"}
+On one CPU the timeline is: P1 0–3, P2 3–6, P1 6–9, P3 9–12. How many context switches occurred (not counting the initial dispatch)?
+
+:::step{why="A context switch happens at every boundary where the running process changes."}
+Boundaries at 3 (P1→P2), 6 (P2→P1), 9 (P1→P3).
+:::
+
+:::answer
+3 switches. Rule: count the CPU changes in the timeline, not the number of processes.
+:::
+::::
+
+::::example{#ex-modeswitch-1 level="easy" title="Mode switch vs process switch" depth="quick"}
+Let $t_1$ be the time to switch between user and kernel mode and $t_2$ the time to switch between two processes. Compare them.
+
+:::step{why="A mode switch saves only the minimal state and keeps the same process and address space; a process switch saves/loads the whole PCB state and switches the page-table base."}
+$t_1 < t_2$ always.
+:::
+
+:::answer
+$t_1 < t_2$ — the mode switch is a part of the context switch. (GATE 2011's statement, option C.)
+:::
+::::
+
+## I/O, states and counting ready-queue entries
+
+Think of a student who, at a library counter, asks the librarian for a book: the student waits at the side (I/O queue) while the librarian fetches it, then the student returns to the reading desk (ready queue) — twice per book, once to request and once to come back.
+
+Every I/O operation a process performs causes **two** context switches in the model GATE 2025 uses: the request (running → waiting, into the I/O queue) and the completion (waiting → ready, back into the ready queue). So the number of times a process *enters the ready queue* equals the number of its I/O operations — the initial entry at creation is not counted.
+
+::::example{#ex-readycount-1 level="gate" title="Ready-queue entries of a small program (GATE 2025 pattern)" depth="standard"}
+A process runs: one `scanf`, then a loop of 20 `printf` calls, then exits. Each I/O request and each return from I/O is a context switch. How many times does it enter the ready queue (excluding the initial entry)?
+
+:::step{why="Count the I/O operations: 1 scanf + 20 printf = 21."}
+21 I/O operations.
+:::
+
+:::step{why="Each return from I/O puts the process back into the ready queue once."}
+21 ready-queue entries.
+:::
+
+:::answer
+21 — exactly GATE 2025's NAT answer. The counting rule: ready-queue entries = number of I/O operations; the creation-time entry is excluded.
+:::
+::::
+
+Here is that exact program, run for real (input 7, so x starts at 7 and grows by 20 twenty times):
+
+```c
+#include <stdio.h>
+int main()
+{
+    int x=0,i=0;
+    scanf("%d",&x);
+    for(i=0; i<20; i++)
+    {
+        x = x+20;
+        printf("%d\n",x);
+    }
+    return 0;
+}
+```
+
+```text
+27
+47
+67
+87
+107
+127
+147
+167
+187
+207
+227
+247
+267
+287
+307
+327
+347
+367
+387
+407
+```
+
+## GATE questions on this lesson
+
+Each question below says what it tests and which section to revise; the animated walkthroughs re-derive every key.
+
+**Reading a state diagram for preemption** — tests the preempt-def rule; revise "Preemptive vs non-preemptive". Watch the walkthrough:
+
+:::viz{#pyq-1996-viz spec="os-process-states-pyq-1996" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-1996-a-18" tests="preempt-def,preempt-viz,ex-preempt-1" depth="standard"}
+:::
+
+**The same question with the opposite diagram** — IT 2006's figure has no running→ready edge, so "uses preemptive scheduling" must be FALSE:
+
+:::pyq{id="it-2006-cs-13" tests="preempt-def,preempt-viz,ex-preempt-1" depth="standard"}
+:::
+
+**Drawing the non-preemptive five-state diagram** — a descriptive question; revise "The six transitions". The walkthrough draws it and marks the missing edge:
+
+:::viz{#pyq-2002-viz spec="os-process-states-pyq-2002" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2002-b-66-a" tests="trans5-table,states5-def,trick-valid" depth="standard"}
+:::
+
+**Statements about labelled transitions** — tests reading edges A–F and the wake-up/dispatch distinction; revise "The six transitions". The walkthrough evaluates all four statements:
+
+:::viz{#pyq-2009-viz spec="os-process-states-pyq-2009" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2009-cs-32" tests="trans5-table,trick-valid,life-viz,ex-life-1" depth="standard"}
+:::
+
+**Which transitions are TRUE under preemption** — revise the transition table; the walkthrough checks all four statements:
+
+:::viz{#pyq-2020-viz spec="os-process-states-pyq-2020" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2020-cs-12" tests="trans5-table,trick-valid,ex-valid-1" depth="standard"}
+:::
+
+**How many processes can be Ready with n CPUs** — revise "The queues"; the walkthrough shows the ready queue unchanged as CPUs are added:
+
+:::viz{#pyq-2015-viz spec="os-process-states-pyq-2015" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2015-3-cs-1" tests="queues-def,ex-ncpu-1" depth="standard"}
+:::
+
+**Which transitions are NOT possible** — revise the "only running acts" shortcut; the walkthrough tests all four options:
+
+:::viz{#pyq-2024-viz spec="os-process-states-pyq-2024" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2024-1-cs-15" tests="trick-valid,trans5-table,ex-valid-1" depth="standard"}
+:::
+
+**Which events always force the running process out of the CPU** — tests the context-switch causes; revise "The context switch":
+
+:::pyq{id="cse-2024-2-cs-15" tests="ctx-def,trans5-table,ctx-viz" depth="standard"}
+:::
+
+**Counting ready-queue entries of a program (NAT)** — tests the I/O-counting rule; revise "I/O, states and counting ready-queue entries". The walkthrough runs the real program and lands on 21:
+
+:::viz{#pyq-2025-viz spec="os-process-states-pyq-2025" mode="animate" depth="standard"}
+:::
+
+:::pyq{id="cse-2025-1-cs-19" tests="queues-def,ex-readycount-1,trick-valid" depth="standard"}
+:::
+
+## Practice
+
+Our own questions in GATE formats: warm-ups first, then exam-level questions.
+
+:::practice{id="nx-os-01-04-q01" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q02" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q03" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q04" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q05" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q06" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q07" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q08" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q09" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q10" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q11" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q12" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q13" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-04-q14" depth="standard"}
+:::
+
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
+- A process is always in exactly one of five states: **new, ready, running, waiting (blocked), terminated**. GATE's names: ready / running / blocked / terminated; books differ (Silberschatz "waiting", Tanenbaum only three states, xv6 SLEEPING/RUNNABLE/RUNNING).
+- **Six transitions:** new→ready (admit, long-term scheduler), ready→running (dispatch), running→ready (preempt, timer — its presence means the OS is **preemptive**), running→waiting (I/O/event), waiting→ready (event done), running→terminated (exit). All other pairs are impossible — especially **waiting→running** and **ready→waiting** ("only the running process acts").
+- **Seven-state model:** add ready-suspend and waiting-suspend; swapping moves processes between memory and disk; an event completing while suspended moves the process to the *suspended* twin (waiting-suspend → ready-suspend).
+- **Queues hold PCBs:** job queue (on disk), ready queue (in memory, read by the CPU scheduler), one device queue per device. The number of ready processes is bounded by memory, **independent of the number of CPUs** (only the running count equals n).
+- **Schedulers:** long-term (job→ready, rare, sets the degree of multiprogramming), short-term (ready→running, every few ms), medium-term (swap out/in, under memory pressure); the **dispatcher** performs the hand-over and its runtime is pure dispatch latency.
+- The **PCB** holds PID/PPID, PC + registers + state, scheduling, memory (page-table base), I/O, accounting; every transition updates it.
+- A **context switch** = trap → save old PCB state → schedule → switch page-table base + flush TLB → load new PCB state → resume; it never swaps the image to disk. Cost $s$ gives overhead $s/(q+s)$; a mode switch $t_1$ is always cheaper than a process switch $t_2$.
+- **Counting rule (GATE 2025):** each I/O request and each return from I/O is a context switch, so ready-queue entries = number of I/O operations (initial entry excluded): 1 scanf + 20 printf = **21**.
+:::

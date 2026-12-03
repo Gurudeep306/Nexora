@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "title": "The five-state process model",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 510,
+  "below": 560
+ },
+ "intro": "Every process is always in exactly one of five states. Watch the six valid transitions appear one by one, each with its cause.",
+ "elements": [
+  {
+   "id": "new",
+   "type": "node",
+   "cx": 70,
+   "cy": 90,
+   "r": 32,
+   "label": "new",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 50,
+    "r": 27
+   }
+  },
+  {
+   "id": "new-t",
+   "type": "text",
+   "x": 70,
+   "y": 135,
+   "text": "new",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "ready",
+   "type": "node",
+   "cx": 245,
+   "cy": 80,
+   "r": 32,
+   "label": "ready",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 145,
+    "r": 27
+   }
+  },
+  {
+   "id": "ready-t",
+   "type": "text",
+   "x": 245,
+   "y": 125,
+   "text": "ready",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "run",
+   "type": "node",
+   "cx": 425,
+   "cy": 90,
+   "r": 32,
+   "label": "run",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 240,
+    "r": 27
+   }
+  },
+  {
+   "id": "run-t",
+   "type": "text",
+   "x": 425,
+   "y": 135,
+   "text": "running",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "wait",
+   "type": "node",
+   "cx": 245,
+   "cy": 245,
+   "r": 32,
+   "label": "wait",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 335,
+    "r": 27
+   }
+  },
+  {
+   "id": "wait-t",
+   "type": "text",
+   "x": 245,
+   "y": 290,
+   "text": "waiting",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "term",
+   "type": "node",
+   "cx": 430,
+   "cy": 245,
+   "r": 32,
+   "label": "exit",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "cx": 170,
+    "cy": 430,
+    "r": 27
+   }
+  },
+  {
+   "id": "term-t",
+   "type": "text",
+   "x": 430,
+   "y": 290,
+   "text": "terminated",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-admit",
+   "type": "arrow",
+   "from": "new",
+   "to": "ready",
+   "head": "end",
+   "hidden": true
+  },
+  {
+   "id": "e-admit-l",
+   "type": "text",
+   "x": 158.4698464391547,
+   "y": 105.9723126852076,
+   "text": "admit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-disp",
+   "type": "arrow",
+   "from": "ready",
+   "to": "run",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.22,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-disp-l",
+   "type": "text",
+   "x": 334.0570096664171,
+   "y": 105.97382600449201,
+   "text": "dispatch",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-pre",
+   "type": "arrow",
+   "from": "run",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.32,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-pre-l",
+   "type": "text",
+   "x": 335.9429903335829,
+   "y": 72.02617399550799,
+   "text": "preempt",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-io",
+   "type": "arrow",
+   "from": "run",
+   "to": "wait",
+   "head": "end",
+   "hidden": true,
+   "curve": 0.15,
+   "narrow": {
+    "curve": -0.45
+   }
+  },
+  {
+   "id": "e-io-l",
+   "type": "text",
+   "x": 346.0928933011179,
+   "y": 184.3820696400079,
+   "text": "I/O wait",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-ev",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "head": "end",
+   "hidden": true,
+   "curve": -0.2,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-ev-l",
+   "type": "text",
+   "x": 262.0,
+   "y": 166.5,
+   "text": "event done",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "e-exit",
+   "type": "arrow",
+   "from": "run",
+   "to": "term",
+   "head": "end",
+   "hidden": true,
+   "narrow": {
+    "curve": 0.45
+   }
+  },
+  {
+   "id": "e-exit-l",
+   "type": "text",
+   "x": 410.5088380562251,
+   "y": 172.0481019981863,
+   "text": "exit",
+   "anchor": "middle",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 0,
+    "y": -100
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 328,
+   "text": "",
+   "size": 12,
+   "tone": "accent",
+   "narrow": {
+    "y": 488
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Five states: a process is new before it is loaded, ready when waiting for the CPU, running while on the CPU, waiting when blocked on I/O or an event, and terminated when done. A process is always in exactly one of them.",
+   "patches": [
+    {
+     "id": "new",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "new-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ready-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "run-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "wait-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "term-t",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "the five states"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "admit: the long-term scheduler loads a new job into memory; state new -> ready. It now waits in the ready queue.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "admit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "dispatch: the short-term scheduler picks this process and the dispatcher loads its PCB; state ready -> running. It is the only process on the CPU.",
+   "patches": [
+    {
+     "id": "e-disp",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "preempt: a timer interrupt fires when the quantum ends; state running -> ready. This edge is what makes a scheduler PREEMPTIVE.",
+   "patches": [
+    {
+     "id": "e-pre",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "preempt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "I/O wait: the process itself calls read() or waits for an event; state running -> waiting. The CPU is released voluntarily.",
+   "patches": [
+    {
+     "id": "e-io",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "I/O wait"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "event done: the device finishes and an interrupt moves the process back; state waiting -> ready. It rejoins the ready queue.",
+   "patches": [
+    {
+     "id": "e-ev",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "event done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "exit: the process runs its last instruction (or is killed); state running -> terminated. The kernel frees its resources.",
+   "patches": [
+    {
+     "id": "e-exit",
+     "set": {
+      "hidden": false,
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "exit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All six transitions: admit, dispatch, preempt, I/O wait, event done, exit. Note what is missing: there is NO arrow from waiting to running — a blocked process must pass through ready first. That single fact answers GATE 2020 and GATE 2024.",
+   "patches": [
+    {
+     "id": "e-admit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-disp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-pre",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-io",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-ev",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "e-exit",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 valid transitions"
+     }
+    }
+   ]
+  }
+ ]
+}
