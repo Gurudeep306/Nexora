@@ -915,6 +915,24 @@ kernel.** Clouds nest them — VMs at the trust boundary, containers inside. **C
 are always better" or "VMs are obsolete" — they answer different questions (isolation vs density).
 :::
 
+## Common mistakes
+
+- Thinking trap-and-emulate fails because of the traps — traps are handled correctly; it fails on
+  **sensitive non-privileged** instructions that never trap (Popek-Goldberg violation).
+- Charging the trap/exit cost to every instruction; only sensitive/privileged ones pay it (overhead
+  $1 + pT$).
+- Computing the EPT cold walk as $k + m + 1$; every guest-level read is itself EPT-translated, so it is
+  $(k+1)(m+1)$.
+- Forgetting the shadow page table's write-protect traps on guest PT writes — the cost hides in PT
+  updates, not in translations.
+- Calling KVM a type 2 hypervisor (the hypervisor is the kernel module = type 1; QEMU is the user-space
+  device model).
+- Believing a container has its own kernel or is a small VM — it shares the host kernel; isolation comes
+  from namespaces, limits from cgroups.
+- Thinking namespaces limit resources — they only isolate *views*; cgroups set the limits.
+- "Containers are always better than VMs" (or the reverse): they trade isolation for density; the right
+  answer depends on the trust boundary.
+
 ## Practice
 
 Our own questions in GATE formats (this lesson is beyond the GATE syllabus, so these practise the same
@@ -962,7 +980,9 @@ reasoning the exam applies to paging and traps):
 :::practice{id="nx-os-06-04-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **VM** presents a complete hardware interface run by a **hypervisor (VMM)**; host = real machine,
   guest = the VM's OS and apps, de-privileged to ring 1.
 - **Three requirements:** fidelity, isolation/safety, performance. **Popek-Goldberg:** trap-and-emulate
@@ -989,21 +1009,3 @@ reasoning the exam applies to paging and traps):
   = shared kernel, OS-level isolation, MBs, sub-second start, hundreds per host. Clouds nest containers
   inside VMs.
 :::
-
-## Common mistakes
-
-- Thinking trap-and-emulate fails because of the traps — traps are handled correctly; it fails on
-  **sensitive non-privileged** instructions that never trap (Popek-Goldberg violation).
-- Charging the trap/exit cost to every instruction; only sensitive/privileged ones pay it (overhead
-  $1 + pT$).
-- Computing the EPT cold walk as $k + m + 1$; every guest-level read is itself EPT-translated, so it is
-  $(k+1)(m+1)$.
-- Forgetting the shadow page table's write-protect traps on guest PT writes — the cost hides in PT
-  updates, not in translations.
-- Calling KVM a type 2 hypervisor (the hypervisor is the kernel module = type 1; QEMU is the user-space
-  device model).
-- Believing a container has its own kernel or is a small VM — it shares the host kernel; isolation comes
-  from namespaces, limits from cgroups.
-- Thinking namespaces limit resources — they only isolate *views*; cgroups set the limits.
-- "Containers are always better than VMs" (or the reverse): they trade isolation for density; the right
-  answer depends on the trust boundary.

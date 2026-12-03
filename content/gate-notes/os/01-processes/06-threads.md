@@ -658,20 +658,6 @@ Memorize one line: a same-process thread switch is a process context switch **mi
 Same-process thread switch: save PC, SP, registers, flags; never the page-table base register or file tables — those belong to the shared address space. This is why thread switches are cheap and do not flush the TLB.
 :::
 
-## GATE questions on this lesson
-
-Each question below is preceded by one line on what it tests and which section/scene to revise; all nine thread PYQs of this chapter are embedded above, at the point where the reader can solve them. The two statement walkthroughs (2004, 2007, 2024) and the shared/private walkthrough (2017) have their own animated scenes; the context-switch walkthrough (2023) is the scene in the previous section.
-
-:::summary{#summary title="Summary" depth="quick"}
-- A **thread** is a unit of execution inside a process: private PC, registers, stack and id; it shares the process's whole **address space** (code, globals, heap, open files). Shortcut: address space → shared, CPU state → private.
-- **Benefits**: responsiveness, resource sharing, economy (thread create ≈ 20× cheaper than fork, same-process switch ≈ 5× cheaper in our model; no page table copied), scalability on multiprocessors.
-- **Costs**: no protection between threads, shared data needs synchronization, blocking behaviour depends on the model, harder debugging.
-- **User-level threads** (library-managed, invisible to the kernel): fast switches, but a blocking call blocks the whole process and there is no multiprocessor parallelism. **Kernel-level threads** (kernel-managed): per-thread blocking and true parallelism, slower switches.
-- **Models**: many-to-one (many user → 1 kernel), one-to-one (1→1, Linux/Windows), many-to-many (many → m LWPs, bounded parallelism, local blocking).
-- **pthreads**: `pthread_create` starts a thread concurrently, `pthread_join` waits for it, return/`pthread_exit` ends it; the argument is a pointer that must outlive the thread.
-- A same-process thread switch saves only the **CPU state** (PC, SP, registers) — never the page-table base register.
-:::
-
 ## Common mistakes
 
 - Saying threads share the stack, the registers or the program counter — they share only the address space (2017, IT 2004, 2024).
@@ -681,6 +667,11 @@ Each question below is preceded by one line on what it tests and which section/s
 - Saying a same-process thread switch saves the page-table base register — it does not (2023); only process switches do.
 - Forgetting that `main` returning kills all threads — join your threads before exiting.
 - Passing a pointer to a local that dies before the thread reads it.
+
+## GATE questions on this lesson
+
+Each question below is preceded by one line on what it tests and which section/scene to revise; all nine thread PYQs of this chapter are embedded above, at the point where the reader can solve them. The two statement walkthroughs (2004, 2007, 2024) and the shared/private walkthrough (2017) have their own animated scenes; the context-switch walkthrough (2023) is the scene in the previous section.
+
 
 ## Practice
 
@@ -724,4 +715,16 @@ Each question below is preceded by one line on what it tests and which section/s
 :::
 
 :::practice{id="nx-os-01-06-q14" depth="standard"}
+:::
+
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
+- A **thread** is a unit of execution inside a process: private PC, registers, stack and id; it shares the process's whole **address space** (code, globals, heap, open files). Shortcut: address space → shared, CPU state → private.
+- **Benefits**: responsiveness, resource sharing, economy (thread create ≈ 20× cheaper than fork, same-process switch ≈ 5× cheaper in our model; no page table copied), scalability on multiprocessors.
+- **Costs**: no protection between threads, shared data needs synchronization, blocking behaviour depends on the model, harder debugging.
+- **User-level threads** (library-managed, invisible to the kernel): fast switches, but a blocking call blocks the whole process and there is no multiprocessor parallelism. **Kernel-level threads** (kernel-managed): per-thread blocking and true parallelism, slower switches.
+- **Models**: many-to-one (many user → 1 kernel), one-to-one (1→1, Linux/Windows), many-to-many (many → m LWPs, bounded parallelism, local blocking).
+- **pthreads**: `pthread_create` starts a thread concurrently, `pthread_join` waits for it, return/`pthread_exit` ends it; the argument is a pointer that must outlive the thread.
+- A same-process thread switch saves only the **CPU state** (PC, SP, registers) — never the page-table base register.
 :::

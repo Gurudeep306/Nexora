@@ -804,7 +804,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-01-03-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **program** is a passive file on disk; a **process** is that program loaded in memory with a PCB, an address
   space and a running PC. One program, many processes.
 - The **process image** from low to high addresses: **text** (code, fixed, read-only), **data** (initialised

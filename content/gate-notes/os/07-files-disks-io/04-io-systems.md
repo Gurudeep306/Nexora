@@ -878,7 +878,9 @@ Our own questions in GATE formats: concepts first, then the numerical patterns.
 :::practice{id="nx-os-07-04-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **I/O hardware:** the CPU talks only to the device **controller's registers** (data, status, control) —
   memory-mapped I/O or port-mapped; DMA moves whole blocks through the controller's buffer.
 - **Polling:** the CPU spins on the status register — 100 % busy during the wait; fine only for very

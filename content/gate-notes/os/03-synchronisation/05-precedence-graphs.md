@@ -761,7 +761,9 @@ Our own questions in GATE formats:
 :::practice{id="nx-os-03-05-q15" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **precedence graph** is a DAG of statements; edge $S_i\to S_j$ means $S_j$ starts only after $S_i$ finishes. Legal runs = **topological orders** of the graph.
 - **parbegin/parend**: branches start together and the statement after parend waits for all of them. Conversion rules: sequence (lasts→firsts), fork (before→first of each branch), join (lasts of each branch→after). parbegin alone expresses exactly the **series-parallel** graphs (1991).
 - **fork/join**: fork L spawns a process at L; join x decrements x and **terminates the caller if the result is not 0** — of k joiners of a counter initialised to k, only the last survives (1996).
