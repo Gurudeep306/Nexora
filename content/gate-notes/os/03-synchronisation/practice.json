@@ -192,7 +192,7 @@
       },
       {
         "l": "D",
-        "t": "Bounded waiting is violated"
+        "t": "While one process waits, the other can enter the critical section an unbounded number of times (bounded waiting fails)"
       }
     ],
     "answer": [
@@ -200,9 +200,9 @@
       "C"
     ],
     "solution": [
-      "A process can be inside only when the other's flag is false, so both can never be inside: mutual exclusion holds (verified by exhaustive state-space exploration).",
-      "If both set their flags before either checks, each sees the other's flag true and both spin forever: a deadlock — progress fails.",
-      "With two processes a waiter is overtaken at most once, so bounded waiting is not the failure here."
+      "Mutual exclusion: a process enters only after it has seen the other's flag false while its own flag was already true. If both were inside, each would have seen the other's flag false after setting its own, which is impossible. So mutual exclusion holds (A is true; it is also checked by exploring every interleaving).",
+      "Progress: if both set their flags before either checks, each sees the other's flag true and both spin forever. Nobody is in the critical section, yet nobody can enter: that is a deadlock, so progress fails (C is true, B is false).",
+      "Bounded waiting is about being overtaken: once P0 has set w0 = true, P1 can finish at most the turn it is already in. Its next entry sets w1 = true and then waits on w0, so it cannot get in again ahead of P0. P0 is overtaken at most once, so D is false. A deadlock is a failure of progress, not of bounded waiting."
     ],
     "concept": "Set-then-check flags: ME holds, progress fails (GATE 2007).",
     "common_wrong": [
@@ -213,6 +213,14 @@
           "C"
         ],
         "why": "The deadlock IS a progress failure, so progress is not ensured."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Waiting forever in a deadlock is a progress failure. Bounded waiting counts how often the OTHER process gets in first, and here that is at most once."
       }
     ],
     "blocks": [
