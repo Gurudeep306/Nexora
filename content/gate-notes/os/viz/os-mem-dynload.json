@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Dynamic loading: foo() is not in memory until it is called",
  "width": 640,
- "height": 290,
+ "height": 300,
  "narrow": {
   "width": 340,
   "height": 320,
@@ -14,9 +14,9 @@
    "id": "g",
    "type": "gantt",
    "x": 20,
-   "y": 60,
+   "y": 46,
    "w": 600,
-   "h": 46,
+   "h": 44,
    "t0": 0,
    "t1": 16,
    "bars": [
@@ -26,7 +26,7 @@
      "label": "main"
     }
    ],
-   "cursor": 0,
+   "cursor": 10,
    "label": "memory (KB)",
    "narrow": {
     "x": 12,
@@ -34,32 +34,39 @@
    }
   },
   {
-   "id": "call",
-   "type": "box",
+   "id": "cd",
+   "type": "code",
    "x": 20,
-   "y": 150,
-   "w": 170,
-   "h": 40,
-   "label": "call foo()",
-   "tone": "accent",
-   "fill": "accent",
-   "size": 13,
+   "y": 120,
+   "w": 600,
+   "lineH": 24,
+   "lines": [
+    "main() {",
+    "  ...",
+    "  foo();   // first call",
+    "  foo();   // second call",
+    "}"
+   ],
+   "current": 2,
+   "numbers": true,
+   "size": 12,
    "narrow": {
     "x": 12,
-    "y": 160,
-    "w": 140
+    "y": 130,
+    "w": 316,
+    "size": 11
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 240,
+   "y": 260,
    "text": "",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 260,
+    "y": 270,
     "size": 12
    }
   }
@@ -90,26 +97,55 @@
    ]
   },
   {
-   "caption": "The program calls foo(). The call targets an address with no code behind it, so the hardware traps ('module not loaded'). The OS finds foo on disk, allocates 6 KB, loads it and patches the call.",
+   "caption": "The program reaches 'foo();' (line 3). foo's code is not in memory, so the call traps to the OS with 'module not loaded'.",
    "patches": [
     {
-     "id": "call",
+     "id": "cd",
      "set": {
-      "tone": "warning",
-      "fill": "warning",
-      "label": "call foo() -> TRAP"
+      "current": 2
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "first call to foo traps: not loaded yet"
+      "text": "call foo() -> TRAP: not loaded"
      }
     }
    ]
   },
   {
-   "caption": "After the load, memory holds main 10 KB plus foo 6 KB = 16 KB, and foo's addresses were relocated at run time to wherever it landed (here 10..16). Later calls jump straight in — no trap.",
+   "caption": "The OS finds foo on disk, allocates the next free 6 KB, and loads it there — here at 10..16 KB.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "main"
+       },
+       {
+        "from": 10,
+        "to": 16,
+        "label": "foo",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "loader places foo at 10..16 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Because foo landed at 10 KB, every address inside it is relocated at run time by adding 10 KB (its run-time relocation constant), and the call is patched. Only then does foo run.",
    "patches": [
     {
      "id": "g",
@@ -127,22 +163,63 @@
         "tone": "success",
         "fill": "success"
        }
-      ],
-      "cursor": 16
-     }
-    },
-    {
-     "id": "call",
-     "set": {
-      "tone": "success",
-      "fill": "success",
-      "label": "call foo()"
+      ]
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "foo loaded at 10..16 KB, relocated at run time; later calls are direct"
+      "text": "foo relocated at run time by +10 KB; call patched"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory now holds main 10 KB + foo 6 KB = 16 KB.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "resident: 10 + 6 = 16 KB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second call (line 4) finds foo already resident and relocated: it jumps straight in — no trap, no load, no I/O.",
+   "patches": [
+    {
+     "id": "cd",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "second call: direct, no trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A routine that is never called never occupies memory — that is the point of dynamic loading (and of overlays): memory holds only what the current execution actually needs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "never called -> never loaded"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: dynamic loading defers each routine until its first call: 10 KB at start, a trap + load + run-time relocation on the first call, 16 KB resident after it, and direct calls afterwards.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "10 KB -> trap -> 16 KB; later calls direct"
      }
     }
    ]

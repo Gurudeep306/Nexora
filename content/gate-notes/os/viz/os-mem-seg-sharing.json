@@ -5,7 +5,7 @@
  "height": 300,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 250,
   "below": 560
  },
  "intro": "Process P and process Q each have their own segment table. Their code segments are private (different bases), but both tables point segment 4 at the same base 12288 and limit 768: a shared library.",
@@ -14,14 +14,14 @@
    "id": "tp",
    "type": "table",
    "x": 20,
-   "y": 44,
-   "cellW": 62,
-   "cellH": 24,
+   "y": 40,
+   "cellW": 70,
+   "cellH": 26,
    "rows": [
     [
-     "s",
+     "P: s",
      "base",
-     "limit"
+     "lim"
     ],
     [
      "0",
@@ -38,21 +38,23 @@
    "mono": true,
    "narrow": {
     "x": 12,
-    "cellW": 52
+    "y": 36,
+    "cellW": 54,
+    "cellH": 24
    }
   },
   {
    "id": "tq",
    "type": "table",
    "x": 20,
-   "y": 150,
-   "cellW": 62,
-   "cellH": 24,
+   "y": 160,
+   "cellW": 70,
+   "cellH": 26,
    "rows": [
     [
-     "s",
+     "Q: s",
      "base",
-     "limit"
+     "lim"
     ],
     [
      "0",
@@ -68,61 +70,65 @@
    "header": true,
    "mono": true,
    "narrow": {
-    "x": 12,
-    "y": 160,
-    "cellW": 52
+    "x": 176,
+    "y": 36,
+    "cellW": 54,
+    "cellH": 24
    }
   },
   {
    "id": "mem",
    "type": "box",
-   "x": 240,
-   "y": 90,
-   "w": 150,
-   "h": 60,
+   "x": 320,
+   "y": 70,
+   "w": 220,
+   "h": 50,
    "label": "physical memory",
-   "size": 12,
+   "size": 13,
    "narrow": {
-    "x": 202,
-    "y": 100,
-    "w": 120
+    "x": 12,
+    "y": 140,
+    "w": 150,
+    "h": 42,
+    "size": 11
    }
   },
   {
    "id": "sh",
    "type": "box",
-   "x": 240,
-   "y": 170,
-   "w": 150,
-   "h": 40,
+   "x": 320,
+   "y": 140,
+   "w": 220,
+   "h": 44,
    "label": "12288: shared lib",
    "tone": "info",
    "fill": "info",
-   "size": 11,
+   "size": 12,
    "mono": true,
    "narrow": {
-    "x": 202,
-    "y": 180,
-    "w": 120
+    "x": 176,
+    "w": 152,
+    "h": 42,
+    "size": 11
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 260,
+   "y": 250,
    "text": "",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 300,
+    "y": 210,
     "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "P reads <4, 100>: its segment 4 has base 12288, limit 768. 100 < 768, so the physical address is 12288 + 100 = 12388 — inside the shared library.",
+   "caption": "P reads <4, 100>: P's segment 4 has base 12288, limit 768. The offset is legal, so P computes 12288 + 100 = 12388 — a byte inside the shared library.",
    "patches": [
     {
      "id": "tp",
@@ -155,7 +161,7 @@
    ]
   },
   {
-   "caption": "Q reads <4, 100>: Q's segment 4 has the SAME base 12288 and limit 768, so Q gets 12288 + 100 = 12388 too. Both processes see the same physical bytes — that is sharing.",
+   "caption": "Q reads <4, 100>: Q's segment 4 has the SAME base 12288 and limit 768, so Q also gets 12388. Same table entry values mean same physical bytes — that is sharing.",
    "patches": [
     {
      "id": "tq",
@@ -173,6 +179,17 @@
      }
     },
     {
+     "id": "note",
+     "set": {
+      "text": "Q: <4,100> -> 12388 as well"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both processes can therefore read the same library code through their own segment number 4, while each keeps its own private segments.",
+   "patches": [
+    {
      "id": "sh",
      "set": {
       "tone": "success",
@@ -182,13 +199,13 @@
     {
      "id": "note",
      "set": {
-      "text": "Q: <4,100> -> 12388 as well: same physical memory"
+      "text": "shared segment: same base+limit in both tables"
      }
     }
    ]
   },
   {
-   "caption": "But P's <0, 100> maps to 2048 + 100 = 2148 while Q's <0, 100> maps to 30000 + 100 = 30100: private code segments have different bases, so they stay separate. Sharing is per segment, by pointing entries at the same base.",
+   "caption": "But P's <0, 100> maps to 2048 + 100 = 2148, while Q's <0, 100> maps to 30000 + 100 = 30100: private code segments have different bases.",
    "patches": [
     {
      "id": "tp",
@@ -202,6 +219,17 @@
      }
     },
     {
+     "id": "note",
+     "set": {
+      "text": "P: <0,100> -> 2148"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the private segments stay separate — sharing is per segment, decided entry by entry, not a side effect of having the same segment number.",
+   "patches": [
+    {
      "id": "tq",
      "set": {
       "highlight": [
@@ -213,6 +241,68 @@
      }
     },
     {
+     "id": "note",
+     "set": {
+      "text": "Q: <0,100> -> 30100 (different base)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now P tries to WRITE <4, 10>: the offset is legal, but P's prot for segment 4 is rx — no write bit. The protection check traps, even though the segment is shared.",
+   "patches": [
+    {
+     "id": "tp",
+     "set": {
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "P write <4,10> -> TRAP (rx)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If Q's entry for segment 4 said rw instead, Q's write would succeed to 12288 + 10 = 12298, and P — reading the same physical bytes — would see the change. Shared + writable = shared mutable memory.",
+   "patches": [
+    {
+     "id": "sh",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Q rw: write -> 12298, visible to P"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: sharing = two segment tables pointing at the same base/limit for one segment. Each process is still policed by its OWN entry's protection bits.",
+   "patches": [
+    {
      "id": "sh",
      "set": {
       "tone": "info",
@@ -222,7 +312,7 @@
     {
      "id": "note",
      "set": {
-      "text": "private segments: P <0,100> -> 2148, Q <0,100> -> 30100"
+      "text": "share by base/limit; protect per process via prot bits"
      }
     }
    ]

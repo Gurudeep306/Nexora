@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Segmented paging: <s, p, d> walks segment table, then page table",
  "width": 640,
- "height": 290,
+ "height": 330,
  "narrow": {
   "width": 340,
-  "height": 310,
+  "height": 385,
   "below": 560
  },
  "intro": "With paging inside each segment the logical address has three parts: <s, p, d> (segment, page, offset in page; page size 512 B here). The segment table entry gives the page table's address; the page table entry gives the frame; physical = frame * 512 + d.",
@@ -14,8 +14,8 @@
    "id": "st",
    "type": "table",
    "x": 20,
-   "y": 44,
-   "cellW": 70,
+   "y": 40,
+   "cellW": 80,
    "cellH": 24,
    "rows": [
     [
@@ -41,15 +41,15 @@
    "mono": true,
    "narrow": {
     "x": 12,
-    "cellW": 56
+    "cellW": 78
    }
   },
   {
    "id": "pt",
    "type": "table",
    "x": 20,
-   "y": 130,
-   "cellW": 70,
+   "y": 160,
+   "cellW": 80,
    "cellH": 24,
    "rows": [
     [
@@ -77,16 +77,16 @@
    "mono": true,
    "narrow": {
     "x": 12,
-    "y": 140,
-    "cellW": 56
+    "y": 150,
+    "cellW": 78
    }
   },
   {
    "id": "va",
    "type": "box",
-   "x": 320,
+   "x": 420,
    "y": 60,
-   "w": 130,
+   "w": 150,
    "h": 44,
    "label": "<0, 2, 100>",
    "mono": true,
@@ -94,16 +94,17 @@
    "tone": "accent",
    "fill": "accent",
    "narrow": {
-    "x": 252,
-    "w": 90
+    "x": 12,
+    "y": 288,
+    "size": 12
    }
   },
   {
    "id": "phys",
    "type": "box",
-   "x": 320,
+   "x": 420,
    "y": 150,
-   "w": 130,
+   "w": 150,
    "h": 44,
    "label": "6244",
    "mono": true,
@@ -111,27 +112,29 @@
    "tone": "success",
    "fill": "success",
    "narrow": {
-    "x": 252,
-    "w": 90
+    "x": 190,
+    "y": 288,
+    "w": 138,
+    "size": 12
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 240,
+   "y": 300,
    "text": "",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 250,
+    "y": 352,
     "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "Translate <0, 2, 100>: segment table entry 0 (code) holds page-table base 9000. Page 2 of that table holds frame 12. Check 100 < page size 512. Physical = 12 * 512 + 100 = 6244.",
+   "caption": "Translate <0, 2, 100>. First the segment table (kept in hardware registers): entry 0 (code) holds the page-table base 9000 and the segment length 4 pages. Page 2 is within range, so we go to that page table in memory.",
    "patches": [
     {
      "id": "st",
@@ -156,6 +159,23 @@
       ]
      }
     },
+    {
+     "id": "va",
+     "set": {
+      "label": "<0, 2, 100>"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "seg 0 -> page table at 9000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second, the page table (in main memory): entry 2 of code's page table holds frame 12. Also check the offset: 100 < page size 512, legal.",
+   "patches": [
     {
      "id": "pt",
      "set": {
@@ -194,27 +214,34 @@
      }
     },
     {
-     "id": "va",
-     "set": {
-      "label": "<0, 2, 100>"
-     }
-    },
-    {
-     "id": "phys",
-     "set": {
-      "label": "6244"
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "<0,2,100> -> frame 12, phys 12*512+100 = 6244"
+      "text": "page 2 -> frame 12; 100 < 512 OK"
      }
     }
    ]
   },
   {
-   "caption": "Translate <1, 1, 511>: segment table entry 1 (data) holds page-table base 9500. Page 1 of that table holds frame 41. Check 511 < page size 512. Physical = 41 * 512 + 511 = 21503.",
+   "caption": "Finally: physical = frame * page size + offset = 12 * 512 + 100 = 6244. The segment only decides WHICH page table; the page table decides the frame — that is why a segment can be scattered across non-adjacent frames.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "6244",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<0,2,100> -> 12*512+100 = 6244"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <1, 1, 511>. First the segment table (kept in hardware registers): entry 1 (data) holds the page-table base 9500 and the segment length 2 pages. Page 1 is within range, so we go to that page table in memory.",
    "patches": [
     {
      "id": "st",
@@ -239,6 +266,23 @@
       ]
      }
     },
+    {
+     "id": "va",
+     "set": {
+      "label": "<1, 1, 511>"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "seg 1 -> page table at 9500"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second, the page table (in main memory): entry 1 of data's page table holds frame 41. Also check the offset: 511 < page size 512, legal.",
+   "patches": [
     {
      "id": "pt",
      "set": {
@@ -269,27 +313,34 @@
      }
     },
     {
-     "id": "va",
-     "set": {
-      "label": "<1, 1, 511>"
-     }
-    },
-    {
-     "id": "phys",
-     "set": {
-      "label": "21503"
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "<1,1,511> -> frame 41, phys 41*512+511 = 21503"
+      "text": "page 1 -> frame 41; 511 < 512 OK"
      }
     }
    ]
   },
   {
-   "caption": "Translate <0, 0, 0>: segment table entry 0 (code) holds page-table base 9000. Page 0 of that table holds frame 10. Check 0 < page size 512. Physical = 10 * 512 + 0 = 5120.",
+   "caption": "Finally: physical = frame * page size + offset = 41 * 512 + 511 = 21503. The segment only decides WHICH page table; the page table decides the frame — that is why a segment can be scattered across non-adjacent frames.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "21503",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<1,1,511> -> 41*512+511 = 21503"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translate <0, 0, 0>. First the segment table (kept in hardware registers): entry 0 (code) holds the page-table base 9000 and the segment length 4 pages. Page 0 is within range, so we go to that page table in memory.",
    "patches": [
     {
      "id": "st",
@@ -314,6 +365,23 @@
       ]
      }
     },
+    {
+     "id": "va",
+     "set": {
+      "label": "<0, 0, 0>"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "seg 0 -> page table at 9000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second, the page table (in main memory): entry 0 of code's page table holds frame 10. Also check the offset: 0 < page size 512, legal.",
+   "patches": [
     {
      "id": "pt",
      "set": {
@@ -352,32 +420,109 @@
      }
     },
     {
-     "id": "va",
-     "set": {
-      "label": "<0, 0, 0>"
-     }
-    },
-    {
-     "id": "phys",
-     "set": {
-      "label": "5120"
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "<0,0,0> -> frame 10, phys 10*512+0 = 5120"
+      "text": "page 0 -> frame 10; 0 < 512 OK"
      }
     }
    ]
   },
   {
-   "caption": "The walk costs extra memory accesses: the page table is in main memory, so a data access needs one access for the page table plus one for the data (the segment table itself is in hardware registers). A TLB caches page-to-frame entries and cuts that cost — that is the effective access time computed later in this lesson.",
+   "caption": "Finally: physical = frame * page size + offset = 10 * 512 + 0 = 5120. The segment only decides WHICH page table; the page table decides the frame — that is why a segment can be scattered across non-adjacent frames.",
    "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "5120",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
     {
      "id": "note",
      "set": {
-      "text": "walk: segment table (registers) -> page table (memory) -> frame -> data (memory)"
+      "text": "<0,0,0> -> 10*512+0 = 5120"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap case <0, 4, 0>: segment 0 has only 4 pages, legal 0..3, so page 4 is outside the segment. The walk traps — segmented paging has two bounds: the page count in the segment table and the page size in the address format.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "label": "<0, 4, 0>",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "TRAP",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<0,4,0> -> trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Trap case <0, 1, 512>: offsets run 0..511; 512 is a whole page, outside the page. The walk traps — segmented paging has two bounds: the page count in the segment table and the page size in the address format.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "label": "<0, 1, 512>",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "label": "TRAP",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "<0,1,512> -> trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: <s, p, d> costs TWO memory-level lookups beyond the hardware segment table — one to read the page table, one for the data itself. A TLB caches page-to-frame entries and cuts that cost; that is the effective access time computed later in this lesson.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "<s, p, d>"
+     }
+    },
+    {
+     "id": "phys",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "f*P+d"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ST (regs) -> PT (mem) -> frame -> data"
      }
     }
    ]

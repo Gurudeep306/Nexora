@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "title": "Effective access time: how a TLB cuts segmented-paging cost",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 320,
+  "below": 560
+ },
+ "intro": "One memory access takes 100 ns, a TLB lookup 10 ns, hit ratio 0.8. Segment table in hardware registers: a TLB hit needs one memory access, a miss needs two (page table, then data).",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 150,
+   "cellH": 24,
+   "rows": [
+    [
+     "path",
+     "accesses",
+     "time"
+    ],
+    [
+     "TLB hit",
+     "tlb + mem",
+     "110 ns"
+    ],
+    [
+     "TLB miss",
+     "tlb + PT + mem",
+     "210 ns"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 104
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 170,
+   "w": 600,
+   "h": 140,
+   "bars": [
+    {
+     "label": "pure seg",
+     "value": 100,
+     "tone": "info"
+    },
+    {
+     "label": "no TLB",
+     "value": 200,
+     "tone": "danger"
+    },
+    {
+     "label": "TLB 80%",
+     "value": 130,
+     "tone": "success"
+    }
+   ],
+   "max": 220,
+   "unit": " ns",
+   "label": "effective access time (ns)",
+   "narrow": {
+    "x": 12,
+    "y": 160,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 150,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 140,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "TLB hit: look up the TLB (10 ns), find the frame, then fetch the data from memory (100 ns): 10 + 100 = 110 ns, and it happens with probability h = 0.8.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "hit path = 10+100 = 110 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB miss: TLB lookup (10 ns), then walk the page table in memory (100 ns), then fetch the data (100 ns): 10 + 2*100 = 210 ns, with probability 1 - h = 0.19999999999999996.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "miss path = 10+2*100 = 210 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Weighted: hit contributes 0.8 * 110 = 88.0 ns; miss contributes 0.19999999999999996 * 210 = 42.0 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "0.8*110 + 0.19999999999999996*210"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "EMAT = 88.0 + 42.0 = 130 ns. Compare: with no TLB every access is 2 memory accesses = 200 ns; pure segmentation (table in registers, no paging) needs just 100 ns.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = 130 ns; no TLB = 200 ns; pure seg = 100 ns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The TLB saves 70 ns per access here (200 -> 130). That is the whole reason TLBs exist: paging's extra memory access is expensive, and the TLB removes it on most accesses.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "pure seg",
+        "value": 100,
+        "tone": "info"
+       },
+       {
+        "label": "no TLB",
+        "value": 200,
+        "tone": "danger"
+       },
+       {
+        "label": "TLB 80%",
+        "value": 130,
+        "tone": "success"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB saves 70 ns per access"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Sanity bound: if every access hit (h = 1), EMAT would be just t_tlb + t_m = 110 ns; if every access missed, t_tlb + 2*t_m = 210 ns. The real 130 ns lies between them, weighted by h.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "bounds: 110 ns (all hits) .. 210 ns (all misses)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Formula: EMAT = h*(t_tlb + t_m) + (1-h)*(t_tlb + 2*t_m) = 130 ns with these numbers. If the segment table were also in memory, add one more t_m on the miss path.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "EMAT = h(t_tlb+t_m) + (1-h)(t_tlb+2 t_m)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: 130 ns with the TLB, 200 ns without, 100 ns for pure segmentation. Segmentation alone is cheapest per access — its price is paid in fragmentation, not in access time.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: EMAT = 130 ns"
+     }
+    }
+   ]
+  }
+ ]
+}

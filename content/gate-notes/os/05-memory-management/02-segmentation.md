@@ -102,6 +102,8 @@ The map is $f(d) = b + d$. It is injective (if $b + d_1 = b + d_2$ then $d_1 = d
 In every GATE translation question the order is: segment number valid? offset < limit? only then base + offset. Students who add first and check later accept illegal offsets. The check is a comparison against the limit, not against the base, and not against "base + limit" as the bound on $d$ — the bound on $d$ is the limit alone.
 :::
 
+**Why it matters in GATE:** nearly every translation question is exactly this order — valid segment, then $d < \text{limit}$, then base + offset (see our practice q01–q04). **Common mistake:** comparing $d$ against base + limit, or treating the limit as the last legal offset instead of the length.
+
 ### Worked examples: translation
 
 ::::example{#ex-seg-1 level="easy" title="Two translations from the running table" depth="quick"}
@@ -186,6 +188,12 @@ s0 (32000, 900), s1 (48000, 300), s2 (1000, 500); translations 1499 and 48299. N
 
 ## Protection and sharing
 
+:::intuition{#protect-intuition title="A hotel key card that opens only your floor, and only your door" depth="standard"}
+A hotel key card carries permissions, not addresses: it may open your floor's lift but not another floor, and your room but not the safe. Segment protection bits work the same way — each segment says which operations (read, write, execute) are allowed, and the hardware checks the card on every access. Sharing is handing the same door to two guests: both key cards can point at the same room.
+:::
+
+**Why it matters in GATE:** protection questions ask which access traps (write to code, execute data) and sharing questions ask who sees a write — both are just "which bits does this entry allow". **Common mistake:** thinking a shared segment is writable by everyone; each process is policed by its own entry's bits.
+
 :::definition{#seg-protect term="Protection bits and the valid bit" depth="standard"}
 Each segment-table entry carries **protection bits**: read, write and execute permissions (some machines add more, e.g. a dirty bit). An access of a type the bits forbid traps to the OS. A **valid bit** marks whether the segment exists in this process; referencing an invalid segment traps. Together the limit and the protection bits mean a process can never read, write or jump outside what its own table allows.
 :::
@@ -244,6 +252,10 @@ Limit check: $d < \text{limit}[s]$ else trap. Protection bits police the *kind* 
 
 ## Segmentation with paging
 
+:::intuition{#segpaging-intuition title="A library with shelves and a catalogue per shelf" depth="standard"}
+Pure segmentation is like a library where every book must sit on one long shelf: a big encyclopedia (the stack) needs one contiguous run of shelf, and the library fragments. Now imagine each book is instead shelved in fixed-size boxes (pages) that can go on any shelf in any order, while a small catalogue per book (the page table) lists which shelf holds each box. The book no longer needs contiguous space — only its catalogue does.
+:::
+
 Pure segmentation has one awkward leftover: each segment must be one **contiguous** physical block, so a big stack or heap can fragment memory even though the pieces exist. The fix used by real systems: **page each segment**. The segment table entry then points to a **page table** for that segment, and the segment itself is scattered across frames.
 
 :::definition{#segpaging term="Segmentation with paging (paged segmentation)" depth="standard"}
@@ -258,6 +270,8 @@ The page tables live in main memory; the segment table may live in hardware regi
 
 :::viz{#segpaging-viz spec="os-mem-segpaging" mode="animate" depth="standard"}
 :::
+
+**Why it matters in GATE:** the $\langle s, p, d\rangle$ walk, the two trap conditions, and the cost in memory accesses are all asked (1999, IT-2006, our q14). **Common mistake:** forgetting that the offset is bounded by the page size, not by anything in the segment table.
 
 :::definition{#seg-table-paged term="Why the segment table itself gets paged" depth="standard"}
 A process can have thousands of segments, so its segment table can be far larger than one page. Keeping a huge table contiguous in memory is exactly the problem paging was invented to avoid, so in a paged segmented scheme **the segment table itself is paged**: it is stored in pages and its own page table is walked first. That is why, in a paged segmented scheme, the segment table must have a page table — because the segment table is often too large to fit in one page.
@@ -310,6 +324,11 @@ The minimum power-of-two page size is the smallest $P = 2^k$ with $P^2 \ge S B$.
 :::viz{#segpage-fit-viz spec="os-mem-segpage-fit" mode="animate" depth="standard"}
 :::
 
+:::viz{#pyq-1999a-viz spec="os-mem-pyq-1999a" mode="animate" depth="standard"}
+:::
+
+Watch the 1999(a) walkthrough: the same fit test as a short derivation with the two candidate page sizes checked. **Why it matters in GATE:** 1999(a) is exactly this computation. **Common mistake:** answering 64, whose table (256 B) spills past one 64 B page.
+
 ::::example{#ex-fit-1 level="gate" title="GATE 1999's sizing, re-derived" depth="standard"}
 A byte-addressable system has $2^{16}$-byte virtual and physical spaces split into 8 equal segments; PTEs are 2 bytes. What is the minimum page size (a power of 2) so that one segment's page table fits in at most one page?
 
@@ -330,8 +349,14 @@ $P = 128$: the segment has $8192/128 = 64$ pages, the table needs $64 \cdot 2 = 
 
 With a TLB, the page-to-frame translation is cached. GATE 1999's parts (b) and (c) are direct bit-counting exercises.
 
+:::viz{#pyq-1999b-viz spec="os-mem-pyq-1999b" mode="animate" depth="standard"}
+:::
+
 :::definition{#tlb-bits term="TLB tag bits in a direct-mapped TLB" depth="standard"}
 A virtual address splits into page number (VPN) and offset: with a $V$-bit address and page size $P = 2^k$, the VPN has $V - k$ bits. A direct-mapped TLB with $E$ entries has $E$ sets, so the VPN splits into $\log_2 E$ index bits and the remaining $\text{VPN bits} - \log_2 E$ bits are the **tag** stored with each entry.
+:::
+
+:::viz{#pyq-1999c-viz spec="os-mem-pyq-1999c" mode="animate" depth="standard"}
 :::
 
 :::definition{#pte-bits term="Bits available in a page-table entry" depth="standard"}
@@ -370,6 +395,12 @@ Spare = 4 bits.
 :::
 ::::
 
+:::trick{#trick-bit-count title="Bit counting in one line each" depth="standard"}
+Write each width as a subtraction: VPN bits $= \text{address bits} - \log_2(\text{page size})$; TLB tag $= \text{VPN bits} - \log_2(\text{TLB entries})$; frame bits $= \text{physical bits} - \log_2(\text{page size})$; spare PTE bits $= 8B - \text{frame bits} - \text{used flags}$. Worked use — 1999(b): $16 - 9 - 4 = 3$ tag bits. 1999(c): $16 - 7 - 5 = 4$ spare bits. The frame number always comes from the **physical** width, never the virtual one.
+:::
+
+**Why it matters in GATE:** 1999(b) and 1999(c) are these two subtractions. **Common mistake:** computing frame bits from the virtual address width.
+
 ### Effective access time in segmented paging
 
 :::definition{#segpage-emat term="Effective memory access time (EMAT) with a TLB" depth="standard"}
@@ -379,6 +410,11 @@ $$\text{EMAT} = h\,(t_{tlb} + t_m) + (1-h)\,(t_{tlb} + 2\,t_m).$$
 
 Without a TLB, every access is $2 t_m$ (or $3 t_m$ if the segment table is also in memory). Pure segmentation with the table in registers needs just $t_m$ — segmentation's translation is free at run time, which is why the TLB exists for paging.
 :::
+
+:::viz{#emat-viz spec="os-mem-emat" mode="animate" depth="standard"}
+:::
+
+**Why it matters in GATE:** EMAT questions ask for the weighted sum, and our practice q15 uses a 90% hit ratio. **Common mistake:** charging two memory accesses on a TLB hit, or forgetting the TLB lookup time itself.
 
 ::::example{#ex-emat-1 level="medium" title="EMAT with an 80% TLB" depth="standard"}
 $t_m = 100$ ns, $t_{tlb} = 10$ ns, hit ratio 0.8, segmented paging with a hardware segment table. Compute the EMAT, and compare with no TLB and with pure segmentation.
@@ -407,6 +443,11 @@ GATE IT-2006 asks for the *order* of the memory-management overheads. The rule: 
 :::derivation{#segpage-overhead depth="standard"}
 For processes with sizes $s_i$ KB, page size 1 KB, PTE 4 bytes (so 256 entries per page table): two-level paging needs $\sum s_i$ inner PTEs plus $\sum_i \lceil s_i / 256 \rceil$ outer entries — call the byte total $P$. Segmentation needs $\sum_i n_i$ segment-table entries of $S$ bytes — call it $S_{ovh} = S \cdot \sum n_i$ bytes. Segmented paging needs every segment's page table (at least $\sum s_i$ PTEs) **plus** the segment table, so $T \ge P + S_{ovh} - \text{(small overlap)}$, in fact $T = P_{inner} + S_{ovh}$ when segments are paged independently. Hence $S_{ovh} < P < T$ whenever entry sizes are comparable and there are more pages than segments.
 :::
+
+:::viz{#pyq-it2006-viz spec="os-mem-pyq-it2006" mode="animate" depth="standard"}
+:::
+
+**Why it matters in GATE:** IT-2006 asks for the order $S < P < T$ and is re-derived step by step in the walkthrough above. **Common mistake:** counting tables instead of entries.
 
 ::::example{#ex-overhead-1 level="gate" title="IT-2006's comparison, re-derived" depth="standard"}
 Four processes: sizes 195, 254, 45, 364 KB with 4, 5, 3, 8 segments. Page size 1 KB, PTE 4 bytes, segment-table entry S bytes. Order the overheads P (two-level paging), S (segmentation), T (segmentation + paging).
@@ -457,6 +498,8 @@ In **dynamic linking** the executable contains only a small stub/reference for e
 :::viz{#dynlink-viz spec="os-mem-dynlink" mode="animate" depth="standard"}
 :::
 
+**Why it matters in GATE:** 2002 and 2003 pick the two facts students mix up — the run-time search path is the security concern, and "faster startup" is NOT an advantage. **Common mistake:** choosing "faster startup" as an advantage of dynamic linking.
+
 The advantages of shared, dynamically linked libraries over static ones are: **smaller executables**, a **lower total page-fault rate** (one copy of the library's pages is shared by all processes instead of one private copy each), and **no re-linking** of existing programs when the library is updated. What dynamic linking does **not** give is faster startup: the linking work happens at load/run time, so starting is *slower* than a statically linked program. Its security concern is that the **search path for the libraries is not known until run time**, so a hostile library planted on that path can be loaded in place of the real one (DLL hijacking).
 
 :::trap{#trap-dynlink-startup title="Dynamic linking is slower to start, not faster" depth="standard"}
@@ -501,6 +544,10 @@ Only the statically linked one. "Existing programs need not be re-linked to take
 
 ## Loading and relocation
 
+:::intuition{#loading-intuition title="Moving into a hostel: your things are labelled relative to your own box" depth="standard"}
+When you move into a hostel room, you do not know your final bed number when you pack. So you label every item "my box + 3" instead of "bed 42 + 3". On arrival, the warden tells you your base (bed 42) and every label becomes correct by adding that one number. Relocatable loading does exactly this with a relocation constant.
+:::
+
 :::definition{#loading term="Absolute, relocatable and dynamic loading" depth="standard"}
 **Loading** is placing a load module into physical memory. In **absolute loading** the module carries final physical addresses and must be loaded exactly there (used when a program is always run at the same place). In **relocatable loading** the module carries addresses relative to its start; the loader picks a free base and adds it to every address — this is **relocation**, and the amount added is the module's **relocation constant** (its load base). In **dynamic loading** nothing is loaded until it is first needed (below).
 :::
@@ -510,6 +557,13 @@ If modules of lengths $L_1, L_2, \dots, L_n$ are loaded contiguously starting at
 :::
 
 :::viz{#relocation-viz spec="os-mem-relocation" mode="animate" depth="standard"}
+:::
+
+:::viz{#pyq-1998a28-viz spec="os-mem-pyq-1998a28" mode="animate" depth="standard"}
+:::
+
+:::trick{#trick-prefix-sum title="Relocation constants are prefix sums" depth="standard"}
+If modules of lengths $L_1, L_2, \dots$ are loaded in order from 0, the constants are $0$, $L_1$, $L_1+L_2$, … — never the individual lengths. Worked use (GATE 1998): lengths 200, 800, 600, 500 give $0, 200, 1000, 1600$ (option B), and the sanity check $1600 + 500 = 2100$ equals the total. **Common mistake:** listing $0, 200, 500, 600$, which adds each module's own length instead of the running total.
 :::
 
 There is a second kind of relocation: **run-time relocation**, where addresses are not fixed at load time at all. The hardware adds a **relocation (base) register** to every address the program generates, so the whole program can be moved in physical memory (even repeatedly, e.g. during swapping/compaction) without touching its code. This is the base/limit scheme of the previous chapter's contiguous allocation; segmentation generalises it to per-segment bases.
@@ -593,6 +647,13 @@ An **overlay** is a module loaded into a memory region that another module (its 
 :::
 
 :::viz{#overlays-viz spec="os-mem-overlays" mode="animate" depth="standard"}
+:::
+
+:::viz{#pyq-1998a51-viz spec="os-mem-pyq-1998a51" mode="animate" depth="standard"}
+:::
+
+:::trick{#trick-overlay-path title="Overlay size = max root-to-leaf path, in three moves" depth="standard"}
+Draw the tree, list every root-to-leaf path, sum each path, take the max. Worked use (GATE 1998): paths give 12, 14, 10, 14 KB, so the partition is $\max(12, 14, 10, 14) = 14$ KB (option B) — not the total 40 KB, not the largest module 8 KB.
 :::
 
 ::::example{#ex-overlay-1 level="gate" title="GATE 1998's overlay tree, re-derived" depth="standard"}
@@ -680,34 +741,54 @@ Relocation constants are prefix sums of module lengths. Overlays: partition = ma
 
 ## GATE questions on this lesson
 
+Tests why the segment table itself must be paged when it is too large for one page. Revise `seg-table-paged` and the scene `os-mem-segpaging`.
+
 :::pyq{id="cse-1995-a-7" tests="segpaging,seg-table-paged" depth="standard"}
 :::
 
-:::pyq{id="cse-1998-a-28" tests="relocation,ex-reloc-1" depth="standard"}
+Tests prefix-sum relocation constants of modules loaded in order. Revise `relocation`, `ex-reloc-1` and the walkthrough scene `pyq-1998a28-viz`.
+
+:::pyq{id="cse-1998-a-28" tests="relocation,ex-reloc-1,pyq-1998a28-viz" depth="standard"}
 :::
 
-:::pyq{id="cse-1998-a-51" tests="overlays,ex-overlay-1,trap-overlay" depth="standard"}
+Tests the max root-to-leaf overlay path. Revise `overlays`, `ex-overlay-1`, `trap-overlay` and the walkthrough scene `pyq-1998a51-viz`.
+
+:::pyq{id="cse-1998-a-51" tests="overlays,ex-overlay-1,trap-overlay,pyq-1998a51-viz" depth="standard"}
 :::
+
+Tests overlays vs virtual memory (what each can exceed). Revise `overlays`, `ex-overlay-3`, `dynamic-loading`.
 
 :::pyq{id="cse-1994-a-21" tests="overlays,ex-overlay-3,dynamic-loading" depth="standard"}
 :::
 
-:::pyq{id="cse-1999-b-67-a" tests="segpage-fit,ex-fit-1" depth="standard"}
+Tests the smallest page size that keeps one segment's page table within one page. Revise `segpage-fit`, `ex-fit-1` and the walkthrough scene `pyq-1999a-viz`.
+
+:::pyq{id="cse-1999-b-67-a" tests="segpage-fit,ex-fit-1,pyq-1999a-viz" depth="standard"}
 :::
 
-:::pyq{id="cse-1999-b-67-b" tests="tlb-bits,ex-tlb-bits" depth="standard"}
+Tests TLB tag bits as VPN bits minus index bits. Revise `tlb-bits`, `ex-tlb-bits` and the walkthrough scene `pyq-1999b-viz`.
+
+:::pyq{id="cse-1999-b-67-b" tests="tlb-bits,ex-tlb-bits,pyq-1999b-viz" depth="standard"}
 :::
 
-:::pyq{id="cse-1999-b-67-c" tests="pte-bits,ex-pte-bits" depth="standard"}
+Tests spare PTE bits after the frame number and flags. Revise `pte-bits`, `ex-pte-bits` and the walkthrough scene `pyq-1999c-viz`.
+
+:::pyq{id="cse-1999-b-67-c" tests="pte-bits,ex-pte-bits,pyq-1999c-viz" depth="standard"}
 :::
+
+Tests the security concern of dynamic linking. Revise `dynamic-linking`, `trap-dynlink-path`.
 
 :::pyq{id="cse-2002-a-45" tests="dynamic-linking,trap-dynlink-path" depth="standard"}
 :::
 
+Tests which claimed advantage of dynamic linking is NOT one. Revise `dynamic-linking`, `trap-dynlink-startup`.
+
 :::pyq{id="cse-2003-cs-76" tests="dynamic-linking,trap-dynlink-startup" depth="standard"}
 :::
 
-:::pyq{id="it-2006-cs-56" tests="segpage-overhead,ex-overhead-1,trap-overhead" depth="standard"}
+Tests the storage-overhead order S < P < T. Revise `segpage-overhead`, `ex-overhead-1`, `trap-overhead` and the walkthrough scene `pyq-it2006-viz`.
+
+:::pyq{id="it-2006-cs-56" tests="segpage-overhead,ex-overhead-1,trap-overhead,pyq-it2006-viz" depth="standard"}
 :::
 
 ## Practice

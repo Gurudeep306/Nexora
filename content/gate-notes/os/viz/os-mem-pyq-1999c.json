@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "title": "PYQ 1999(c): bits left in a PTE for aging information",
+ "width": 640,
+ "height": 215,
+ "narrow": {
+  "width": 340,
+  "height": 205,
+  "below": 560
+ },
+ "intro": "GATE 1999: physical space 2^16 bytes, page size 512 B, 2-byte PTEs that already use 1 valid bit, 3 protection bits and 1 dirty bit. How many bits remain for aging?",
+ "elements": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 20,
+   "y": 28,
+   "text": "2-byte PTE = 16 bits; page size 512 B",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "pte",
+   "type": "bits",
+   "x": 20,
+   "y": 56,
+   "bits": "0000000101100000",
+   "cell": 24,
+   "labels": [
+    "f6",
+    "f5",
+    "f4",
+    "f3",
+    "f2",
+    "f1",
+    "f0",
+    "v",
+    "p2",
+    "p1",
+    "p0",
+    "d",
+    "s3",
+    "s2",
+    "s1",
+    "s0"
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "narrow": {
+    "x": 12,
+    "cell": 16
+   }
+  },
+  {
+   "id": "lg",
+   "type": "text",
+   "x": 20,
+   "y": 118,
+   "text": "f = frame, v = valid, p = prot, d = dirty, s = spare",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 110,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 172,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 164,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A page-table entry is 2 bytes, so it holds 16 bits that the hardware and the OS must share: some pick the frame, some are fixed flags, and whatever is left is spare.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "PTE = 2 B = 16 bits to account for"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The PTE is 2 bytes = 16 bits. The frame number needs log2(physical space / page size) = log2(2^16 / 2^9) = 7 bits: 128 frames exist, so 7 bits pick one.",
+   "patches": [
+    {
+     "id": "pte",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "frame bits = 16 - 9 = 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The fixed flags take 1 valid + 3 protection + 1 dirty = 5 bits. These are the bits the hardware already uses.",
+   "patches": [
+    {
+     "id": "pte",
+     "set": {
+      "highlight": [
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "flags = 1 + 3 + 1 = 5 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Used so far: 7 + 5 = 12 bits. Everything else in the entry is free for the OS.",
+   "patches": [
+    {
+     "id": "pte",
+     "set": {
+      "highlight": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "used = 7 + 5 = 12 of 16 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Spare = 16 - 12 = 4 bits — these are what an aging/reference counter can use.",
+   "patches": [
+    {
+     "id": "pte",
+     "set": {
+      "highlight": [
+       12,
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "spare = 16 - 12 = 4 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The accounting is the whole question: PTE bits minus frame bits minus fixed flag bits. Frame bits come from PHYSICAL space and page size; flags are given in the question.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spare = 8*B - frame bits - used flags"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Those spare bits are where the OS keeps its aging/reference counter, updated on clock ticks to help page replacement.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "spare bits hold the aging counter"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 4 bits (stored key: '4'). The common mistake is using the VIRTUAL address width for the frame number — the frame lives in PHYSICAL space.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 4 bits for aging"
+     }
+    }
+   ]
+  }
+ ]
+}

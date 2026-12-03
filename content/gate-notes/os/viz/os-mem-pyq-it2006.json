@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2006: order the overheads of segmentation, paging, and both",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "GATE IT-2006: four processes of sizes 195, 254, 45, 364 KB with 4, 5, 3, 8 segments; page size 1 KB, PTE 4 bytes, segment-table entry 4 bytes. Order the storage overheads: S (segmentation), P (paging), T (segmentation + paging).",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 40,
+   "cellW": 130,
+   "cellH": 24,
+   "rows": [
+    [
+     "scheme",
+     "counted as",
+     "bytes"
+    ],
+    [
+     "paging P",
+     "858+5 entries",
+     "3452"
+    ],
+    [
+     "seg S",
+     "20 entries x4",
+     "80"
+    ],
+    [
+     "seg+page T",
+     "858 PTEs+seg",
+     "3512"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "cellW": 104
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 170,
+   "w": 600,
+   "h": 150,
+   "bars": [
+    {
+     "label": "S",
+     "value": 80,
+     "tone": "info"
+    },
+    {
+     "label": "P",
+     "value": 3452,
+     "tone": "accent"
+    },
+    {
+     "label": "T",
+     "value": 3512,
+     "tone": "warning"
+    }
+   ],
+   "max": 3712,
+   "unit": " B",
+   "label": "storage overhead of the three schemes",
+   "narrow": {
+    "x": 12,
+    "y": 178,
+    "w": 316
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 20,
+   "y": 150,
+   "text": "",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 152,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Paging pays one PTE per PAGE. Total pages = 195+254+45+364 = 858; with 4-byte PTEs the inner tables hold 858 entries. Plus one outer entry per page table (256 entries per 1 KB page): ceil of each size over 256 gives 1+1+1+2 = 5 outer entries.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "paging: 858 inner + 5 outer entries"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So P = (858 + 5) * 4 = 3452 bytes. Paging's cost grows with the number of PAGES, which is large.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "P = (858+5)*4 = 3452 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Segmentation pays one entry per SEGMENT: 4+5+3+8 = 20 entries * 4 B = 80 bytes. Segments are few, so S is small.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "segmentation: 20*4 = 80 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Segmentation + paging pays BOTH: every segment has its own page table (at least 858 PTEs = 3432 B) plus the segment table (80 B): T = 3432 + 80 = 3512 bytes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "T = 3432 + 80 = 3512 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ordering: 80 < 3452 < 3512, i.e. S < P < T. The chart makes it visible: one entry per segment is the cheapest, one PTE per page is next, and paying both is the most.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "S",
+        "value": 80,
+        "tone": "success"
+       },
+       {
+        "label": "P",
+        "value": 3452,
+        "tone": "accent"
+       },
+       {
+        "label": "T",
+        "value": 3512,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "S=80 < P=3452 < T=3512"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cross-check counting whole table PAGES instead: paging's tables occupy 2+2+2+3 = 9 KB; segmentation's table is 80 B; segmentation+paging needs those 9 KB plus the segment tables — the same order S < P < T.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "page-count cross-check: 9 KB vs 80 B vs 9 KB + seg tables"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count ENTRIES, not tables: paging has one entry per page (858 of them), segmentation one per segment (20). Comparing 'number of tables' is the classic wrong reasoning.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "count entries: pages >> segments"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: S < P < T (option B in the original paper). A process usually has far more pages than segments, so segmentation alone is the cheapest scheme.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: S < P < T (option B)"
+     }
+    }
+   ]
+  }
+ ]
+}

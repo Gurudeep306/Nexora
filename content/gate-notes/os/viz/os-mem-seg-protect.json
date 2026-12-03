@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Bounds and protection checks trap bad accesses",
  "width": 640,
- "height": 290,
+ "height": 330,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 320,
   "below": 560
  },
  "intro": "Two things can go wrong when translating <s, d>: the offset can reach past the segment's limit, or the access type (read/write/execute) can be forbidden by the segment's protection bits. Both raise a trap to the OS.",
@@ -14,8 +14,8 @@
    "id": "st",
    "type": "table",
    "x": 20,
-   "y": 44,
-   "cellW": 74,
+   "y": 40,
+   "cellW": 110,
    "cellH": 26,
    "rows": [
     [
@@ -65,15 +65,16 @@
    "mono": true,
    "narrow": {
     "x": 12,
-    "cellW": 60
+    "cellW": 62,
+    "cellH": 24
    }
   },
   {
    "id": "va",
    "type": "box",
-   "x": 430,
-   "y": 60,
-   "w": 128,
+   "x": 20,
+   "y": 240,
+   "w": 170,
    "h": 44,
    "label": "<2, 500> read",
    "mono": true,
@@ -81,32 +82,36 @@
    "tone": "accent",
    "fill": "accent",
    "narrow": {
-    "x": 328,
-    "w": 100
+    "x": 12,
+    "y": 220,
+    "w": 150,
+    "size": 11
    }
   },
   {
    "id": "phys",
    "type": "box",
-   "x": 430,
-   "y": 150,
-   "w": 128,
+   "x": 350,
+   "y": 240,
+   "w": 150,
    "h": 44,
-   "label": "15860",
+   "label": "",
    "mono": true,
    "size": 14,
    "tone": "success",
    "fill": "success",
    "narrow": {
-    "x": 328,
-    "w": 100
+    "x": 220,
+    "y": 220,
+    "w": 108,
+    "size": 12
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 250,
+   "y": 310,
    "text": "",
    "size": 13,
    "narrow": {
@@ -118,7 +123,7 @@
  ],
  "steps": [
   {
-   "caption": "A normal read: <2, 500> with op read. Segment 2 (stack) has limit 1024 and prot rw, so 500 < 1024 and r is allowed: physical = 15360 + 500 = 15860.",
+   "caption": "A normal read: <2, 500> with op read. Segment 2 (stack) has base 15360, limit 1024, prot rw. The offset is legal, so the hardware computes the address.",
    "patches": [
     {
      "id": "st",
@@ -148,6 +153,17 @@
      }
     },
     {
+     "id": "va",
+     "set": {
+      "label": "<2, 500> read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The read bit is allowed (prot rw), so physical = 15360 + 500 = 15860. A legal, permitted access costs one addition and nothing more.",
+   "patches": [
+    {
      "id": "phys",
      "set": {
       "label": "15860",
@@ -158,26 +174,18 @@
     {
      "id": "note",
      "set": {
-      "text": "read <2, 500> OK -> 15860"
+      "text": "read <2,500> OK -> 15860"
      }
     }
    ]
   },
   {
-   "caption": "Now <2, 1024>: the offset equals the limit 1024. Valid offsets are 0..1023, so this is out of bounds. The hardware raises a segmentation fault (trap) instead of computing base + 1024, which would silently read the next segment's memory.",
+   "caption": "Now <2, 1024> read: the offset equals the limit 1024. Valid offsets are 0..1023, so the bounds check fails BEFORE any address is formed.",
    "patches": [
     {
      "id": "va",
      "set": {
       "label": "<2, 1024> read",
-      "tone": "danger",
-      "fill": "danger"
-     }
-    },
-    {
-     "id": "phys",
-     "set": {
-      "label": "TRAP",
       "tone": "danger",
       "fill": "danger"
      }
@@ -192,6 +200,19 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "caption": "The hardware raises a segmentation fault (trap to the OS). Had it added first, base + 1024 = 16384 would silently read the NEXT segment's memory — the limit check is what prevents that.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "TRAP",
+      "tone": "danger",
+      "fill": "danger"
+     }
     },
     {
      "id": "note",
@@ -202,20 +223,12 @@
    ]
   },
   {
-   "caption": "Finally a write to <0, 10>: the offset is fine (10 < 512), but segment 0 (code) has prot rx — no write bit. The protection check fails and the OS is trapped: a program cannot scribble over its own code. Read and execute are allowed and would return 2058.",
+   "caption": "Now a WRITE to <0, 10>: the offset is fine (10 < 512), but segment 0 (code) has prot rx — no write bit. The bounds check passes; the protection check fails.",
    "patches": [
     {
      "id": "va",
      "set": {
       "label": "<0, 10> write",
-      "tone": "danger",
-      "fill": "danger"
-     }
-    },
-    {
-     "id": "phys",
-     "set": {
-      "label": "TRAP",
       "tone": "danger",
       "fill": "danger"
      }
@@ -230,11 +243,67 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "caption": "Trap again: a program cannot scribble over its own code. Read and execute of <0, 10> would be allowed and return 2058 — only the write is forbidden.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "TRAP",
+      "tone": "danger",
+      "fill": "danger"
+     }
     },
     {
      "id": "note",
      "set": {
-      "text": "prot of segment 0 is rx: write not allowed -> trap"
+      "text": "prot rx: write not allowed -> trap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Finally EXECUTE <1, 0>: segment 1 (data) is rw, not executable. Data cannot be run as code — the x bit is missing, so the fetch traps.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "label": "<1, 0> exec",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "highlight": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: bounds check (d < limit) and protection check (op allowed by prot) BOTH must pass; either failure traps to the OS. That is how segmentation gives memory protection in hardware.",
+   "patches": [
+    {
+     "id": "phys",
+     "set": {
+      "label": "TRAP",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "d < limit AND op in prot, else trap"
      }
     }
    ]

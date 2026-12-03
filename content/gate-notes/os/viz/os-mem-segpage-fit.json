@@ -5,7 +5,7 @@
  "height": 400,
  "narrow": {
   "width": 340,
-  "height": 420,
+  "height": 410,
   "below": 560
  },
  "intro": "A segment of 8192 bytes with 2-byte entries: for a candidate page size ps there are 8192/ps pages, so the page table needs 8192/ps * 2 bytes. The table must fit in one page of ps bytes.",
@@ -14,15 +14,21 @@
    "id": "tb",
    "type": "table",
    "x": 20,
-   "y": 44,
-   "cellW": 82,
+   "y": 40,
+   "cellW": 92,
    "cellH": 24,
    "rows": [
     [
      "page size",
-     "pages in seg",
-     "table bytes",
+     "pages",
+     "table B",
      "fits?"
+    ],
+    [
+     "32",
+     "256",
+     "512",
+     "no"
     ],
     [
      "64",
@@ -53,19 +59,13 @@
      "8",
      "16",
      "yes"
-    ],
-    [
-     "2048",
-     "4",
-     "8",
-     "yes"
     ]
    ],
    "header": true,
    "mono": true,
    "narrow": {
     "x": 12,
-    "cellW": 66
+    "cellW": 76
    }
   },
   {
@@ -81,12 +81,12 @@
      "value": 0
     }
    ],
-   "max": 300,
+   "max": 600,
    "unit": " B",
    "label": "page-table bytes per candidate page size",
    "narrow": {
     "x": 12,
-    "y": 250,
+    "y": 240,
     "w": 316
    }
   },
@@ -94,19 +94,19 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 210,
+   "y": 212,
    "text": "",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 230,
+    "y": 222,
     "size": 12
    }
   }
  ],
  "steps": [
   {
-   "caption": "Page size 64 B: the segment has 8192/64 = 128 pages, so its page table needs 128 * 2 = 256 bytes. 256 > 64, so the table spills into a second page.",
+   "caption": "Page size 32 B: the segment has 8192/32 = 256 pages, so its page table needs 256 * 2 = 512 bytes. 512 > 32, so the table spills into a second page — too big.",
    "patches": [
     {
      "id": "tb",
@@ -136,8 +136,8 @@
      "set": {
       "bars": [
        {
-        "label": "64",
-        "value": 256,
+        "label": "32",
+        "value": 512,
         "tone": "danger"
        }
       ]
@@ -146,13 +146,13 @@
     {
      "id": "note",
      "set": {
-      "text": "ps=64: table 256 B does NOT fit in one 64 B page"
+      "text": "ps=32: table 512 B does NOT fit in one 32 B page"
      }
     }
    ]
   },
   {
-   "caption": "Page size 128 B: the segment has 8192/128 = 64 pages, so its page table needs 64 * 2 = 128 bytes. It fits in one page of 128 B.",
+   "caption": "Page size 64 B: the segment has 8192/64 = 128 pages, so its page table needs 128 * 2 = 256 bytes. 256 > 64, so the table spills into a second page — too big.",
    "patches": [
     {
      "id": "tb",
@@ -181,6 +181,62 @@
      "id": "ch",
      "set": {
       "bars": [
+       {
+        "label": "32",
+        "value": 512,
+        "tone": "danger"
+       },
+       {
+        "label": "64",
+        "value": 256,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ps=64: table 256 B does NOT fit in one 64 B page"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page size 128 B: the segment has 8192/128 = 64 pages, so its page table needs 64 * 2 = 128 bytes. 128 <= 128, so the whole table fits inside ONE page of 128 B.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "32",
+        "value": 512,
+        "tone": "danger"
+       },
        {
         "label": "64",
         "value": 256,
@@ -203,26 +259,26 @@
    ]
   },
   {
-   "caption": "Page size 256 B: the segment has 8192/256 = 32 pages, so its page table needs 32 * 2 = 64 bytes. It fits in one page of 256 B.",
+   "caption": "Page size 256 B: the segment has 8192/256 = 32 pages, so its page table needs 32 * 2 = 64 bytes. 64 <= 256, so the whole table fits inside ONE page of 256 B.",
    "patches": [
     {
      "id": "tb",
      "set": {
       "highlight": [
        [
-        3,
+        4,
         0
        ],
        [
-        3,
+        4,
         1
        ],
        [
-        3,
+        4,
         2
        ],
        [
-        3,
+        4,
         3
        ]
       ]
@@ -232,6 +288,11 @@
      "id": "ch",
      "set": {
       "bars": [
+       {
+        "label": "32",
+        "value": 512,
+        "tone": "danger"
+       },
        {
         "label": "64",
         "value": 256,
@@ -259,26 +320,26 @@
    ]
   },
   {
-   "caption": "Page size 512 B: the segment has 8192/512 = 16 pages, so its page table needs 16 * 2 = 32 bytes. It fits in one page of 512 B.",
+   "caption": "Page size 512 B: the segment has 8192/512 = 16 pages, so its page table needs 16 * 2 = 32 bytes. 32 <= 512, so the whole table fits inside ONE page of 512 B.",
    "patches": [
     {
      "id": "tb",
      "set": {
       "highlight": [
        [
-        4,
+        5,
         0
        ],
        [
-        4,
+        5,
         1
        ],
        [
-        4,
+        5,
         2
        ],
        [
-        4,
+        5,
         3
        ]
       ]
@@ -288,6 +349,11 @@
      "id": "ch",
      "set": {
       "bars": [
+       {
+        "label": "32",
+        "value": 512,
+        "tone": "danger"
+       },
        {
         "label": "64",
         "value": 256,
@@ -320,26 +386,26 @@
    ]
   },
   {
-   "caption": "Page size 1024 B: the segment has 8192/1024 = 8 pages, so its page table needs 8 * 2 = 16 bytes. It fits in one page of 1024 B.",
+   "caption": "Page size 1024 B: the segment has 8192/1024 = 8 pages, so its page table needs 8 * 2 = 16 bytes. 16 <= 1024, so the whole table fits inside ONE page of 1024 B.",
    "patches": [
     {
      "id": "tb",
      "set": {
       "highlight": [
        [
-        5,
+        6,
         0
        ],
        [
-        5,
+        6,
         1
        ],
        [
-        5,
+        6,
         2
        ],
        [
-        5,
+        6,
         3
        ]
       ]
@@ -349,6 +415,11 @@
      "id": "ch",
      "set": {
       "bars": [
+       {
+        "label": "32",
+        "value": 512,
+        "tone": "danger"
+       },
        {
         "label": "64",
         "value": 256,
@@ -386,78 +457,18 @@
    ]
   },
   {
-   "caption": "Page size 2048 B: the segment has 8192/2048 = 4 pages, so its page table needs 4 * 2 = 8 bytes. It fits in one page of 2048 B.",
+   "caption": "Algebraically: pages = S/P, table bytes = (S/P)*B, and we need (S/P)*B <= P, i.e. P^2 >= S*B = 8192*2 = 16384. The smallest power of two with P^2 >= 16384 is 128.",
    "patches": [
-    {
-     "id": "tb",
-     "set": {
-      "highlight": [
-       [
-        6,
-        0
-       ],
-       [
-        6,
-        1
-       ],
-       [
-        6,
-        2
-       ],
-       [
-        6,
-        3
-       ]
-      ]
-     }
-    },
-    {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "64",
-        "value": 256,
-        "tone": "danger"
-       },
-       {
-        "label": "128",
-        "value": 128,
-        "tone": "success"
-       },
-       {
-        "label": "256",
-        "value": 64,
-        "tone": "success"
-       },
-       {
-        "label": "512",
-        "value": 32,
-        "tone": "success"
-       },
-       {
-        "label": "1024",
-        "value": 16,
-        "tone": "success"
-       },
-       {
-        "label": "2048",
-        "value": 8,
-        "tone": "success"
-       }
-      ]
-     }
-    },
     {
      "id": "note",
      "set": {
-      "text": "ps=2048: table 8 B fits in one 2048 B page"
+      "text": "need P^2 >= S*B = 16384; smallest power of 2 is 128"
      }
     }
    ]
   },
   {
-   "caption": "The first page size that works is 128 B: its table needs exactly 128 bytes = one page. So a segment of 8192 bytes with 2-byte PTEs needs pages of at least 128 bytes for the page table to occupy at most one page.",
+   "caption": "Answer: the minimum page size is 128 B — its table needs exactly 128 bytes = one page. At 64 B the table would need 128 bytes and spill to two pages. So the page cannot be smaller than 128 B.",
    "patches": [
     {
      "id": "note",
