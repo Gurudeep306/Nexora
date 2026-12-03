@@ -1,0 +1,587 @@
+{
+ "version": 1,
+ "title": "PYQ 2025-1: linked allocation internal fragmentation 65468",
+ "width": 640,
+ "height": 474,
+ "narrow": {
+  "width": 340,
+  "height": 474,
+  "below": 560
+ },
+ "intro": "GATE 2025-1 Q41: linked allocation, 64 KiB blocks with a 4-byte pointer in each, 1 MiB file. Bytes wasted by internal fragmentation?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "block size",
+     "64 KiB = 65536 B"
+    ],
+    [
+     "pointer per block",
+     "4 B"
+    ],
+    [
+     "usable per block",
+     "65532 B"
+    ],
+    [
+     "file size",
+     "1 MiB = 1048576 B"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "step",
+     "working",
+     "result"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 450,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2025-1 Q41: linked allocation on a disk with 64 KiB blocks; each data block reserves 4 bytes for the next pointer (the last block's NULL pointer also takes 4 bytes). A 1 MiB file is stored. Space wasted by internal fragmentation? (NAT, integer)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "65532 B usable per block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each block can hold 65536 - 4 = 65,532 bytes of file data; the 4-byte pointer is bookkeeping, not fragmentation.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "16 blocks: 1048512 < file"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Could 16 blocks hold the file? 16 x 65,532 = 1,048,512 < 1,048,576 — no, the file misses by just 64 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "need 17 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Blocks needed: ceil(1,048,576 / 65,532) = ceil(16.0009…) = 17 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ],
+       [
+        "space",
+        "17 x 65532",
+        "1114044 B"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "17 x 65532 = 1114044 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Data space given to the file: 17 x 65,532 = 1114044 bytes. The file itself is 1,048,576 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ],
+       [
+        "space",
+        "17 x 65532",
+        "1114044 B"
+       ],
+       [
+        "internal frag",
+        "allocated - file",
+        "65468 B"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "waste = 65468 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Wasted inside the allocated blocks: 1114044 - 1,048,576 = 65468 bytes — almost a whole extra block, because the file just missed fitting into 16.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ],
+       [
+        "space",
+        "17 x 65532",
+        "1114044 B"
+       ],
+       [
+        "internal frag",
+        "allocated - file",
+        "65468 B"
+       ],
+       [
+        "note",
+        "pointer is bookkeeping",
+        "not counted"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "pointer overhead not counted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 4-byte-per-block pointer overhead (17 x 4 = 68 bytes) is bookkeeping, not internal fragmentation, so it is not counted.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ],
+       [
+        "space",
+        "17 x 65532",
+        "1114044 B"
+       ],
+       [
+        "internal frag",
+        "allocated - file",
+        "65468 B"
+       ],
+       [
+        "note",
+        "pointer is bookkeeping",
+        "not counted"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sum: 65468"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NAT answer: 65468.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "step",
+        "working",
+        "result"
+       ],
+       [
+        "usable/block",
+        "65536 - 4",
+        "65532 B"
+       ],
+       [
+        "16 blocks",
+        "16 x 65532",
+        "1048512 < file"
+       ],
+       [
+        "blocks",
+        "ceil(1048576/65532)",
+        "17"
+       ],
+       [
+        "space",
+        "17 x 65532",
+        "1114044 B"
+       ],
+       [
+        "internal frag",
+        "allocated - file",
+        "65468 B"
+       ],
+       [
+        "note",
+        "pointer is bookkeeping",
+        "not counted"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 65468"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 65468",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

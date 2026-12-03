@@ -1,0 +1,583 @@
+{
+ "version": 1,
+ "title": "PYQ 1998: free list vs bit map — F*D < B",
+ "width": 640,
+ "height": 448,
+ "narrow": {
+  "width": 340,
+  "height": 448,
+  "below": 560
+ },
+ "intro": "GATE 1998 Q77(a): a disk with 13 blocks, addresses need D bits, F blocks are free. State the condition under which the free list uses less space than the bit map.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "blocks on disk B",
+     "13"
+    ],
+    [
+     "bits per address D",
+     "D"
+    ],
+    [
+     "free blocks F",
+     "F"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 188,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 208,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "structure",
+     "space (bits)",
+     "working"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 424,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 1998 Q77(a): free disk space can be tracked by a free list or a bit map. Disk addresses need D bits; the disk has 13 blocks, F of them free. When does the free list use LESS space than the bit map?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "bit map: 13 bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The bit map needs one bit per block: B bits = 13 bits, always, no matter how many blocks are free.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "free list: F*D bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The free list stores the ADDRESS of each free block: F addresses x D bits each = F*D bits.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "condition: F*D < B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The free list is smaller exactly when F*D < B — with B = 13: F*D < 13. In general, for a disk of B blocks, the condition is F*D < B.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ],
+       [
+        "general",
+        "F x D < B",
+        "for B blocks"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "F*D < 13 -> free list smaller"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Why the bit map's cost is fixed: it reserves a bit for EVERY block, free or not. The free list pays only for the free ones.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ],
+       [
+        "general",
+        "F x D < B",
+        "for B blocks"
+       ],
+       [
+        "F=4,D=3",
+        "12 < 13: yes",
+        "list wins"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "fixed cost: bit per block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check with numbers: F = 4 free blocks, D = 3-bit addresses gives 4x3 = 12 < 13, so the free list (12 bits) beats the bit map (13 bits).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ],
+       [
+        "general",
+        "F x D < B",
+        "for B blocks"
+       ],
+       [
+        "F=4,D=3",
+        "12 < 13: yes",
+        "list wins"
+       ],
+       [
+        "F=5,D=3",
+        "15 > 13: no",
+        "map wins"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "F=4: 12 < 13, list wins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With F = 5 free blocks, 5x3 = 15 > 13, so the bit map (13 bits) wins — on a nearly full disk the list is the worse choice.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ],
+       [
+        "general",
+        "F x D < B",
+        "for B blocks"
+       ],
+       [
+        "F=4,D=3",
+        "12 < 13: yes",
+        "list wins"
+       ],
+       [
+        "F=5,D=3",
+        "15 > 13: no",
+        "map wins"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "F=5: 15 > 13, map wins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: the free list uses less space than the bit map iff F*D < B (here F*D < 13).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "structure",
+        "space (bits)",
+        "working"
+       ],
+       [
+        "bit map",
+        "B = 13",
+        "1 bit/block"
+       ],
+       [
+        "free list",
+        "F x D",
+        "1 addr/free blk"
+       ],
+       [
+        "smaller?",
+        "F x D < 13",
+        "iff F*D < B"
+       ],
+       [
+        "general",
+        "F x D < B",
+        "for B blocks"
+       ],
+       [
+        "F=4,D=3",
+        "12 < 13: yes",
+        "list wins"
+       ],
+       [
+        "F=5,D=3",
+        "15 > 13: no",
+        "map wins"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: F*D < B"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: F*D < B",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

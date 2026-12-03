@@ -1,307 +1,1103 @@
 [
-  {
-    "id": "nx-os-07-01-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which attribute of a file uniquely identifies it across the whole file system (not just inside one directory)?",
-    "options": [
-      {"l": "A", "t": "Its name"},
-      {"l": "B", "t": "Its identifier (inode number)"},
-      {"l": "C", "t": "Its size"},
-      {"l": "D", "t": "Its path name"}
+ {
+  "id": "nx-os-07-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which attribute of a file uniquely identifies it across the whole file system (not just inside one directory)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its name"
+   },
+   {
+    "l": "B",
+    "t": "Its identifier (inode number)"
+   },
+   {
+    "l": "C",
+    "t": "Its size"
+   },
+   {
+    "l": "D",
+    "t": "Its path name"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The name is unique only inside its directory; the same name can appear in many directories.",
+   "The identifier (the inode number in Unix) is assigned by the file system and is unique system-wide; internally the system refers to the file by this number, never by name."
+  ],
+  "concept": "Name vs identifier: the inode number is the system-wide identity of a file.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A name is only unique within one directory; two users can both have a file called notes."
+   }
+  ],
+  "blocks": [
+   "file-attrs",
+   "trick-attr-id"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which access method lets the caller read record number k of a file in one step, without reading records 0..k-1?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Sequential access"
+   },
+   {
+    "l": "B",
+    "t": "Direct (relative) access"
+   },
+   {
+    "l": "C",
+    "t": "Indexed access only"
+   },
+   {
+    "l": "D",
+    "t": "None of them"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Sequential access must pass every earlier record.",
+   "Direct access computes the record's block as floor(k * record_size / block_size) and reads it in one step; indexed access also reaches one block but only after probing an index, so the one-step method keyed by the record number is direct access."
+  ],
+  "concept": "Direct access turns 'find record k' into O(1) arithmetic.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Indexed access also needs one index probe first; direct access needs no index, just the record number."
+   }
+  ],
+  "blocks": [
+   "access-methods",
+   "access-direct-formula"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Records of a file are 200 bytes each and disk blocks are 1 KB (1024 bytes). Record number 37 (0-based) is stored in which disk block? Answer in integer.",
+  "answer": [
+   7,
+   7
+  ],
+  "solution": [
+   "Record 37 starts at byte 37 * 200 = 7400 of the file.",
+   "block = floor(7400 / 1024) = 7 (block 7 covers bytes 7168..8191); offset inside = 7400 - 7168 = 232.",
+   "The block number is 7."
+  ],
+  "concept": "block = floor(n * r / b); offset = (n * r) mod b.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "36 = the record number divided by something; the formula uses bytes: floor(37*200/1024) = 7."
+   },
+   {
+    "answer": 8,
+    "why": "8 would be ceil(7400/1024); blocks are numbered from 0, so it is floor, 7."
+   }
+  ],
+  "blocks": [
+   "access-direct-formula",
+   "trick-direct",
+   "ex-access-direct"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file has 1,000,000 blocks. Its index (key -> block) is too large for memory and is stored on disk as a two-level index (level-1 block points to level-2 blocks, which point to data blocks). How many disk reads are needed to fetch the data block for a given key? Answer in integer.",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "Read the level-1 index block (1 disk read), then the level-2 index block it points to (2nd read), then the data block itself (3rd read).",
+   "Total: 3 disk reads. With the whole index in memory it would be just 1 (the data block)."
+  ],
+  "concept": "Multi-level on-disk index: one read per level plus the data block.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That counts the two index levels but forgets the final data-block read."
+   },
+   {
+    "answer": 1,
+    "why": "1 is the count only when the entire index is in memory."
+   }
+  ],
+  "blocks": [
+   "access-methods",
+   "ex-access-index"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a two-level directory structure, user u1 has a file named notes and user u2 also has a file named notes. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Not allowed: file names must be unique system-wide"
+   },
+   {
+    "l": "B",
+    "t": "Allowed, as /u1/notes and /u2/notes — names are unique only within one user file directory"
+   },
+   {
+    "l": "C",
+    "t": "Allowed only if the files have different inode numbers"
+   },
+   {
+    "l": "D",
+    "t": "Not allowed: the master directory would have a duplicate entry"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The MFD holds one entry per user (u1, u2), so no duplicate appears there.",
+   "Each UFD is a separate list; 'notes' in u1's UFD and 'notes' in u2's UFD are different entries with different inode numbers. Full paths: /u1/notes and /u2/notes."
+  ],
+  "concept": "Two-level directories give per-user namespaces; uniqueness is per UFD.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the single-level rule; two-level relaxes it per user."
+   },
+   {
+    "answer": "D",
+    "why": "The MFD contains u1 and u2, not the file names."
+   }
+  ],
+  "blocks": [
+   "dir-two-level",
+   "ex-twolevel"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a tree-structured directory, resolving the absolute path /home/u1/notes.txt requires how many directory searches (one per component)? Answer in integer.",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "Components after the root: home, u1, notes.txt — three components.",
+   "Each component is one directory search: home in /, u1 in home, notes.txt in u1. Total 3."
+  ],
+  "concept": "Path resolution cost = number of components on the path.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Counting the root itself; the root is the starting point, not a search."
+   },
+   {
+    "answer": 2,
+    "why": "Forgetting that each intermediate directory is searched too."
+   }
+  ],
+  "blocks": [
+   "dir-tree",
+   "ex-path-resolve"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A directory is implemented as a linear list of nodes (each node holds the file name and the file metadata). For which of the following operations is a FULL scan of the list NECESSARILY required for successful completion?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Creation of a new file in the directory"
+   },
+   {
+    "l": "B",
+    "t": "Deletion of an existing file"
+   },
+   {
+    "l": "C",
+    "t": "Renaming an existing file to a new name"
+   },
+   {
+    "l": "D",
+    "t": "Opening an existing file"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Create: the new name could duplicate any existing entry, so every node must be checked — necessarily a full scan.",
+   "Rename: the new name must be checked for uniqueness across the whole list — necessarily a full scan.",
+   "Delete and open stop as soon as the target node is found, so a full scan is not necessary for them."
+  ],
+  "concept": "Create and rename necessarily scan a linear-list directory fully; delete and open need not.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
     ],
+    "why": "Delete/open may find the entry before the end of the list, so they do not NECESSARILY scan everything."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "Rename needs the same uniqueness check on the new name as create."
+   }
+  ],
+  "blocks": [
+   "dir-linear-scan",
+   "trick-scan",
+   "ex-dir-scan"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A file alpha has link count 1. After 'ln alpha beta' and then 'rm alpha', which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The file's data is deleted, because alpha was removed"
+   },
+   {
+    "l": "B",
+    "t": "The data survives: beta still points to the same inode, whose link count is now 1"
+   },
+   {
+    "l": "C",
+    "t": "The link count becomes 0 but the data survives until reboot"
+   },
+   {
+    "l": "D",
+    "t": "ln copies the file, so beta is an independent copy"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "ln alpha beta adds a second directory entry for the SAME inode: link count 1 -> 2; nothing is copied.",
+   "rm alpha removes only the name alpha: count 2 -> 1. The inode and its blocks are freed only when the count reaches 0, so beta's data is intact."
+  ],
+  "concept": "rm unlinks a name; data survives while the link count is positive.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "rm removes a directory entry, not the data; the count is still 1 via beta."
+   },
+   {
+    "answer": "D",
+    "why": "A hard link copies no data; both names share one inode."
+   }
+  ],
+  "blocks": [
+   "links-hard",
+   "trap-link-delete",
+   "ex-link-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A symbolic link soft points to a file named data. Later, 'rm data' runs, but soft is not removed. What happens when a program opens soft afterwards?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It opens data's old content, because the symlink cached it"
+   },
+   {
+    "l": "B",
+    "t": "It fails with 'no such file': the symlink dangles, since it stores the name, not the inode"
+   },
+   {
+    "l": "C",
+    "t": "It opens an empty file"
+   },
+   {
+    "l": "D",
+    "t": "It opens the directory that contained data"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A symlink is a small file whose content is the path string 'data'; following it means looking up that name again.",
+   "After rm data the name no longer exists, so resolution fails — a dangling symlink. Hard links never dangle because they point at the inode directly."
+  ],
+  "concept": "Symlinks store names and can dangle; hard links store inodes and cannot.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The symlink caches nothing; it re-resolves the target name on every access."
+   }
+  ],
+  "blocks": [
+   "links-soft",
+   "trap-symlink-dangle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file x has link count 1. The commands 'ln x y', 'ln x z', 'rm x', 'rm y' run in order. After all four commands, how many directory entries still refer to the file's inode? Answer in integer.",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "ln x y: count 1 -> 2 (entries x, y). ln x z: 2 -> 3 (x, y, z).",
+   "rm x: 3 -> 2 (y, z). rm y: 2 -> 1 (z only).",
+   "One entry (z) still refers to the inode; the data is not freed."
+  ],
+  "concept": "Link count tracks entries; the inode is freed at count 0.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "That would free the data, but z still points to the inode (count 1)."
+   },
+   {
+    "answer": 3,
+    "why": "That ignores the two rm commands."
+   }
+  ],
+  "blocks": [
+   "links-hard",
+   "ex-link-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q11",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The root file system is mounted at /. A USB file system is mounted at /mnt/usb. Which file system serves the path /mnt/usb/docs/a.txt, and which serves /home/u/b.txt?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both are served by the root file system"
+   },
+   {
+    "l": "B",
+    "t": "/mnt/usb/docs/a.txt by the USB file system; /home/u/b.txt by the root file system"
+   },
+   {
+    "l": "C",
+    "t": "/mnt/usb/docs/a.txt by the root file system; /home/u/b.txt by the USB file system"
+   },
+   {
+    "l": "D",
+    "t": "Both are served by the USB file system"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Path resolution crosses mount points transparently and picks the longest matching mount point.",
+   "/mnt/usb/docs/a.txt is under the mount point /mnt/usb, so the USB file system serves it; /home/u/b.txt matches no other mount, so the root file system serves it."
+  ],
+  "concept": "The longest matching mount point wins; mounting makes many disks look like one tree.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That ignores the mount table entry at /mnt/usb."
+   }
+  ],
+  "blocks": [
+   "mounting",
+   "ex-mount-path"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A file has mode 750, i.e. rwxr-x--- (owner rwx, group r-x, others none). Which of the following accesses are ALLOWED?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The owner writes to the file"
+   },
+   {
+    "l": "B",
+    "t": "A member of the file's group writes to the file"
+   },
+   {
+    "l": "C",
+    "t": "A user in neither owner nor group reads the file"
+   },
+   {
+    "l": "D",
+    "t": "The owner executes the file"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Only the caller's class is checked: owner rwx (7), group r-x (5), others --- (0).",
+   "Owner write: w=1 allowed (A). Group write: w=0 denied (B). Others read: r=0 denied (C). Owner execute: x=1 allowed (D)."
+  ],
+  "concept": "Permission check uses exactly one class's bits; 750 = rwxr-x---.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "Group has r-x, no w; only the owner may write."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Others have no bits at all in mode 750."
+   }
+  ],
+  "blocks": [
+   "sharing-protection",
+   "perm-bits",
+   "ex-perm-check"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A one-level directory is stored in a single 8 KB disk block, with one 64-bit entry per file. What is the maximum possible number of files? Answer in integer.",
+  "answer": [
+   1024,
+   1024
+  ],
+  "solution": [
+   "8 KB = 8192 bytes; a 64-bit entry is 8 bytes.",
+   "Entries per block = 8192 / 8 = 1024, so at most 1024 files (the GATE-1996 pattern with different sizes)."
+  ],
+  "concept": "Max files in a one-level directory = directory block size / entry size.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "That is 8192 / 64, treating bits as bytes; a 64-bit entry is 8 bytes, not 64."
+   },
+   {
+    "answer": 8192,
+    "why": "That counts bytes, not entries."
+   }
+  ],
+  "blocks": [
+   "dir-single",
+   "ex-1996"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-01-q14",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A process calls open(\"f\") twice, getting fds a and b, and reads 10 bytes from fd a. Then it reads from fd b. Which bytes does fd b's read return?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Bytes 10.. of the file, because the file position is shared"
+   },
+   {
+    "l": "B",
+    "t": "Bytes 0.. of the file: each open() created its own open-file entry with its own offset"
+   },
+   {
+    "l": "C",
+    "t": "Nothing: the second open fails because the file is already open"
+   },
+   {
+    "l": "D",
+    "t": "Bytes 10.., because both fds point to the same FCB"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each open() call creates a new system-wide open-file entry with offset 0; the FCB (inode) is shared, the offset is not.",
+   "fd a's read moved only entry a's offset (0 -> 10); fd b's entry is still at 0, so its read returns the file's first bytes. Only fork()/dup() would share an offset."
+  ],
+  "concept": "Two opens = two independent offsets; fork/dup = shared offset.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the fork() behaviour, not two separate open() calls."
+   },
+   {
+    "answer": "D",
+    "why": "The fds point to the same FCB but to different open-file entries; the offset lives in the entry."
+   }
+  ],
+  "blocks": [
+   "open-tables",
+   "trap-open-offset",
+   "ex-open-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In contiguous allocation, the fragmentation that appears as scattered free runs too small to hold any waiting file is called:",
+  "options": [
+   {
+    "l": "A",
+    "t": "Internal fragmentation"
+   },
+   {
+    "l": "B",
+    "t": "External fragmentation"
+   },
+   {
+    "l": "C",
+    "t": "Compaction overhead"
+   },
+   {
+    "l": "D",
+    "t": "None of these"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Contiguous allocation needs one unbroken run per file; as files are deleted, free space splits into runs.",
+   "Free space that exists in total but not as one run of the needed length is external fragmentation."
+  ],
+  "concept": "External fragmentation is free space scattered between files; it only hurts schemes needing contiguous runs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Internal fragmentation is the waste INSIDE a file's own blocks (last block tail), not between files."
+   }
+  ],
+  "blocks": [
+   "frag-def",
+   "contiguous-def",
+   "contiguous-props"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In linked allocation, the k-th data block of a file (k = 0, 1, 2, …) can be read in how many disk accesses?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "k"
+   },
+   {
+    "l": "C",
+    "t": "k + 1"
+   },
+   {
+    "l": "D",
+    "t": "n, the file's block count"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Each block stores the pointer to the next, so to reach block k you read blocks 0..k-1 for their pointers, then block k.",
+   "That is k reads of predecessors plus 1 read of block k itself: k + 1."
+  ],
+  "concept": "Linked allocation has O(k) random access: block k costs k + 1 disk reads.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "The name is unique only inside its directory; the same name can appear in many directories.",
-      "The identifier (the inode number in Unix) is assigned by the file system and is unique system-wide; internally the system refers to the file by this number, never by name."
-    ],
-    "concept": "Name vs identifier: the inode number is the system-wide identity of a file.",
-    "common_wrong": [
-      {"answer": "A", "why": "A name is only unique within one directory; two users can both have a file called notes."}
-    ],
-    "blocks": ["file-attrs", "trick-attr-id"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q02",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which access method lets the caller read record number k of a file in one step, without reading records 0..k-1?",
-    "options": [
-      {"l": "A", "t": "Sequential access"},
-      {"l": "B", "t": "Direct (relative) access"},
-      {"l": "C", "t": "Indexed access only"},
-      {"l": "D", "t": "None of them"}
-    ],
+    "why": "Forgetting the final read of block k itself; the pointers live in the earlier blocks, and the data block must also be read."
+   }
+  ],
+  "blocks": [
+   "linked-def",
+   "trick-linked",
+   "ex-linked-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A file is stored contiguously starting at block 40 on a disk whose FCB is already in memory. How many disk accesses are needed to read its 500th block (block index 500)?",
+  "answer": [
+   1,
+   1
+  ],
+  "solution": [
+   "Block 500 of the file is at disk block 40 + 500 = 540 — one computed address.",
+   "The FCB is in memory, so reading the start block costs nothing: exactly 1 data access."
+  ],
+  "concept": "Contiguous allocation gives O(1) direct access: block k is at start + k, one disk access.",
+  "common_wrong": [
+   {
+    "answer": 501,
+    "why": "Counting the FCB read or adding the start block as an access; the FCB is already in memory and start+k is pure arithmetic."
+   }
+  ],
+  "blocks": [
+   "contiguous-def",
+   "contiguous-props",
+   "trap-contig",
+   "ex-contig-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A file is stored using linked allocation. How many disk accesses are needed to read its block with index 99?",
+  "answer": [
+   100,
+   100
+  ],
+  "solution": [
+   "Block 99 requires reading blocks 0..98 to collect the next pointers (99 reads), then block 99 itself.",
+   "Total = 99 + 1 = 100 accesses."
+  ],
+  "concept": "Linked access to block k costs k + 1 reads.",
+  "common_wrong": [
+   {
+    "answer": 99,
+    "why": "Stopping at the predecessor; the data block itself must still be read from disk."
+   }
+  ],
+  "blocks": [
+   "linked-def",
+   "trick-linked",
+   "ex-linked-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a FAT (file allocation table), an entry whose value is 0 means:",
+  "options": [
+   {
+    "l": "A",
+    "t": "End of the file's chain (EOF)"
+   },
+   {
+    "l": "B",
+    "t": "The block is free"
+   },
+   {
+    "l": "C",
+    "t": "The block is bad"
+   },
+   {
+    "l": "D",
+    "t": "The block is reserved for the FAT itself"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In a FAT, EOF is a special non-zero marker (all ones); 0 is reserved to mean 'no block assigned'.",
+   "Therefore every block whose FAT entry is 0 is free — the free list is the set of zero entries."
+  ],
+  "concept": "FAT convention: entry 0 = free block; EOF is a separate reserved value.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Confusing the free marker with EOF; EOF is a distinct reserved value, not 0."
+   }
+  ],
+  "blocks": [
+   "fat-def",
+   "ex-fat-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A FAT-based file system sits on a disk of 8×10^6 bytes with data blocks of 10^3 bytes and FAT entries of 4 bytes each. The maximum file size, in units of 10^3 bytes, is ______ (integer).",
+  "answer": [
+   7968,
+   7968
+  ],
+  "solution": [
+   "Blocks on disk = 8×10^6 / 10^3 = 8000; the FAT needs one entry per block = 8000 × 4 = 32000 bytes.",
+   "Max file = disk − FAT = 8,000,000 − 32,000 = 7,968,000 bytes = 7968 units of 10^3 bytes."
+  ],
+  "concept": "The FAT itself lives on disk, so the largest file is disk size minus the FAT's own size (GATE 2014 pattern).",
+  "common_wrong": [
+   {
+    "answer": 8000,
+    "why": "Forgetting to subtract the FAT; the table occupies 32000 bytes that no file can use."
+   }
+  ],
+  "blocks": [
+   "fat-def",
+   "ex-fat-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In indexed allocation, the maximum possible file size depends on:",
+  "options": [
+   {
+    "l": "A",
+    "t": "The block size only"
+   },
+   {
+    "l": "B",
+    "t": "The block size and the address size"
+   },
+   {
+    "l": "C",
+    "t": "The block size, the number of index blocks, and the address size"
+   },
+   {
+    "l": "D",
+    "t": "The total disk size"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One index block holds B/A addresses, so n index blocks address n × (B/A) data blocks of B bytes each.",
+   "All three of B, n and A appear in the product n × (B/A) × B — the same answer as GATE 2002."
+  ],
+  "concept": "Indexed max size = (#index blocks) × (B/A) × B: block size, index-block count and address size all matter.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "Sequential access must pass every earlier record.",
-      "Direct access computes the record's block as floor(k * record_size / block_size) and reads it in one step; indexed access also reaches one block but only after probing an index, so the one-step method keyed by the record number is direct access."
+    "why": "Forgetting that more index blocks multiply the reach; the count of index blocks is a factor too."
+   }
+  ],
+  "blocks": [
+   "indexed-def",
+   "trick-indexed",
+   "trap-indexed",
+   "ex-indexed-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file system uses indexed allocation with exactly 2 index blocks per file, block size 512 bytes and 4-byte block addresses. The maximum file size in bytes is ______.",
+  "answer": [
+   131072,
+   131072
+  ],
+  "solution": [
+   "Each block holds 512/4 = 128 addresses; two index blocks address 2 × 128 = 256 data blocks.",
+   "Max size = 256 × 512 = 131072 bytes."
+  ],
+  "concept": "Indexed max = index blocks × addresses-per-block × block size.",
+  "common_wrong": [
+   {
+    "answer": 65536,
+    "why": "Using one index block's worth (128 × 512); the file gets two index blocks."
+   }
+  ],
+  "blocks": [
+   "indexed-def",
+   "indexed-access",
+   "ex-indexed-1",
+   "ex-indexed-2"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A Unix-style inode has 8 direct pointers and one single-indirect pointer. Disk blocks are 1 KiB and block addresses are 32 bits. The maximum file size is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "256 KiB"
+   },
+   {
+    "l": "B",
+    "t": "264 KiB"
+   },
+   {
+    "l": "C",
+    "t": "8 KiB"
+   },
+   {
+    "l": "D",
+    "t": "272 KiB"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A 1 KiB block holds 1024/4 = 256 addresses; the inode reaches 8 + 256 = 264 blocks.",
+   "Max size = 264 × 1024 = 270336 bytes = 264 KiB."
+  ],
+  "concept": "Inode max = (direct + P) × B with P = B/A when only the single indirect exists.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Counting only the indirect blocks (256) and forgetting the 8 direct pointers."
+   }
+  ],
+  "blocks": [
+   "inode-def",
+   "maxsize-formula",
+   "trick-maxsize",
+   "ex-inode-2"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An inode has 10 direct, one single-indirect and one double-indirect pointer. Blocks are 1 KiB and addresses are 4 bytes. The maximum file size in bytes is ______.",
+  "answer": [
+   67381248,
+   67381248
+  ],
+  "solution": [
+   "P = 1024/4 = 256; blocks = 10 + 256 + 256^2 = 10 + 256 + 65536 = 65802.",
+   "Bytes = 65802 × 1024 = 67381248."
+  ],
+  "concept": "Max blocks = D + P + P^2 (no triple here); multiply by block size.",
+  "common_wrong": [
+   {
+    "answer": 67108864,
+    "why": "Computing 65536 × 1024 (the double-indirect part alone) and forgetting direct + single."
+   }
+  ],
+  "blocks": [
+   "inode-def",
+   "maxsize-formula",
+   "ex-inode-3"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An inode has 10 direct pointers; blocks are 1 KiB, addresses 4 bytes (256 per block), and single, double and triple indirect pointers exist. With the inode in memory, how many disk accesses reach data block index 300?",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "Direct covers 0-9, single covers 10-265; 300 > 265 so it is in the double-indirect range.",
+   "Double indirect = read double-indirect block, read single-indirect block, read data: 3 accesses."
+  ],
+  "concept": "Accesses by range: direct 1, single 2, double 3, triple 4.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Misplacing the boundary: single covers indices 10..265, so 300 is already in the double range."
+   }
+  ],
+  "blocks": [
+   "inode-def",
+   "accesses-formula",
+   "ex-inode-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q12",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of the following allocation schemes can be used if NO external fragmentation is allowed? I. Contiguous  II. Linked  III. Indexed",
+  "options": [
+   {
+    "l": "A",
+    "t": "I and II only"
+   },
+   {
+    "l": "B",
+    "t": "II only"
+   },
+   {
+    "l": "C",
+    "t": "III only"
+   },
+   {
+    "l": "D",
+    "t": "II and III only"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "solution": [
+   "External fragmentation needs contiguous runs; contiguous allocation suffers from it, so I is out.",
+   "Linked and indexed allocate block by block, so free space is never 'trapped' in runs: II and III qualify."
+  ],
+  "concept": "No external fragmentation means per-block allocation: linked and indexed (GATE 2017 pattern).",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
     ],
-    "concept": "Direct access turns 'find record k' into O(1) arithmetic.",
-    "common_wrong": [
-      {"answer": "C", "why": "Indexed access also needs one index probe first; direct access needs no index, just the record number."}
-    ],
-    "blocks": ["access-methods", "access-direct-formula"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q03",
-    "type": "NAT",
-    "marks": 2,
-    "text": "Records of a file are 200 bytes each and disk blocks are 1 KB (1024 bytes). Record number 37 (0-based) is stored in which disk block? Answer in integer.",
-    "answer": [7, 7],
-    "solution": [
-      "Record 37 starts at byte 37 * 200 = 7400 of the file.",
-      "block = floor(7400 / 1024) = 7 (block 7 covers bytes 7168..8191); offset inside = 7400 - 7168 = 232.",
-      "The block number is 7."
-    ],
-    "concept": "block = floor(n * r / b); offset = (n * r) mod b.",
-    "common_wrong": [
-      {"answer": 36, "why": "36 = the record number divided by something; the formula uses bytes: floor(37*200/1024) = 7."},
-      {"answer": 8, "why": "8 would be ceil(7400/1024); blocks are numbered from 0, so it is floor, 7."}
-    ],
-    "blocks": ["access-direct-formula", "trick-direct", "ex-access-direct"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q04",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A file has 1,000,000 blocks. Its index (key -> block) is too large for memory and is stored on disk as a two-level index (level-1 block points to level-2 blocks, which point to data blocks). How many disk reads are needed to fetch the data block for a given key? Answer in integer.",
-    "answer": [3, 3],
-    "solution": [
-      "Read the level-1 index block (1 disk read), then the level-2 index block it points to (2nd read), then the data block itself (3rd read).",
-      "Total: 3 disk reads. With the whole index in memory it would be just 1 (the data block)."
-    ],
-    "concept": "Multi-level on-disk index: one read per level plus the data block.",
-    "common_wrong": [
-      {"answer": 2, "why": "That counts the two index levels but forgets the final data-block read."},
-      {"answer": 1, "why": "1 is the count only when the entire index is in memory."}
-    ],
-    "blocks": ["access-methods", "ex-access-index"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q05",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "In a two-level directory structure, user u1 has a file named notes and user u2 also has a file named notes. Which statement is true?",
-    "options": [
-      {"l": "A", "t": "Not allowed: file names must be unique system-wide"},
-      {"l": "B", "t": "Allowed, as /u1/notes and /u2/notes — names are unique only within one user file directory"},
-      {"l": "C", "t": "Allowed only if the files have different inode numbers"},
-      {"l": "D", "t": "Not allowed: the master directory would have a duplicate entry"}
-    ],
-    "answer": "B",
-    "solution": [
-      "The MFD holds one entry per user (u1, u2), so no duplicate appears there.",
-      "Each UFD is a separate list; 'notes' in u1's UFD and 'notes' in u2's UFD are different entries with different inode numbers. Full paths: /u1/notes and /u2/notes."
-    ],
-    "concept": "Two-level directories give per-user namespaces; uniqueness is per UFD.",
-    "common_wrong": [
-      {"answer": "A", "why": "That is the single-level rule; two-level relaxes it per user."},
-      {"answer": "D", "why": "The MFD contains u1 and u2, not the file names."}
-    ],
-    "blocks": ["dir-two-level", "ex-twolevel"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q06",
-    "type": "NAT",
-    "marks": 2,
-    "text": "In a tree-structured directory, resolving the absolute path /home/u1/notes.txt requires how many directory searches (one per component)? Answer in integer.",
-    "answer": [3, 3],
-    "solution": [
-      "Components after the root: home, u1, notes.txt — three components.",
-      "Each component is one directory search: home in /, u1 in home, notes.txt in u1. Total 3."
-    ],
-    "concept": "Path resolution cost = number of components on the path.",
-    "common_wrong": [
-      {"answer": 4, "why": "Counting the root itself; the root is the starting point, not a search."},
-      {"answer": 2, "why": "Forgetting that each intermediate directory is searched too."}
-    ],
-    "blocks": ["dir-tree", "ex-path-resolve"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q07",
-    "type": "MSQ",
-    "marks": 2,
-    "text": "A directory is implemented as a linear list of nodes (each node holds the file name and the file metadata). For which of the following operations is a FULL scan of the list NECESSARILY required for successful completion?",
-    "options": [
-      {"l": "A", "t": "Creation of a new file in the directory"},
-      {"l": "B", "t": "Deletion of an existing file"},
-      {"l": "C", "t": "Renaming an existing file to a new name"},
-      {"l": "D", "t": "Opening an existing file"}
-    ],
-    "answer": ["A", "C"],
-    "solution": [
-      "Create: the new name could duplicate any existing entry, so every node must be checked — necessarily a full scan.",
-      "Rename: the new name must be checked for uniqueness across the whole list — necessarily a full scan.",
-      "Delete and open stop as soon as the target node is found, so a full scan is not necessary for them."
-    ],
-    "concept": "Create and rename necessarily scan a linear-list directory fully; delete and open need not.",
-    "common_wrong": [
-      {"answer": ["A", "B", "C", "D"], "why": "Delete/open may find the entry before the end of the list, so they do not NECESSARILY scan everything."},
-      {"answer": ["A"], "why": "Rename needs the same uniqueness check on the new name as create."}
-    ],
-    "blocks": ["dir-linear-scan", "trick-scan", "ex-dir-scan"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q08",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A file alpha has link count 1. After 'ln alpha beta' and then 'rm alpha', which statement is true?",
-    "options": [
-      {"l": "A", "t": "The file's data is deleted, because alpha was removed"},
-      {"l": "B", "t": "The data survives: beta still points to the same inode, whose link count is now 1"},
-      {"l": "C", "t": "The link count becomes 0 but the data survives until reboot"},
-      {"l": "D", "t": "ln copies the file, so beta is an independent copy"}
-    ],
-    "answer": "B",
-    "solution": [
-      "ln alpha beta adds a second directory entry for the SAME inode: link count 1 -> 2; nothing is copied.",
-      "rm alpha removes only the name alpha: count 2 -> 1. The inode and its blocks are freed only when the count reaches 0, so beta's data is intact."
-    ],
-    "concept": "rm unlinks a name; data survives while the link count is positive.",
-    "common_wrong": [
-      {"answer": "A", "why": "rm removes a directory entry, not the data; the count is still 1 via beta."},
-      {"answer": "D", "why": "A hard link copies no data; both names share one inode."}
-    ],
-    "blocks": ["links-hard", "trap-link-delete", "ex-link-count"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q09",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A symbolic link soft points to a file named data. Later, 'rm data' runs, but soft is not removed. What happens when a program opens soft afterwards?",
-    "options": [
-      {"l": "A", "t": "It opens data's old content, because the symlink cached it"},
-      {"l": "B", "t": "It fails with 'no such file': the symlink dangles, since it stores the name, not the inode"},
-      {"l": "C", "t": "It opens an empty file"},
-      {"l": "D", "t": "It opens the directory that contained data"}
-    ],
-    "answer": "B",
-    "solution": [
-      "A symlink is a small file whose content is the path string 'data'; following it means looking up that name again.",
-      "After rm data the name no longer exists, so resolution fails — a dangling symlink. Hard links never dangle because they point at the inode directly."
-    ],
-    "concept": "Symlinks store names and can dangle; hard links store inodes and cannot.",
-    "common_wrong": [
-      {"answer": "A", "why": "The symlink caches nothing; it re-resolves the target name on every access."}
-    ],
-    "blocks": ["links-soft", "trap-symlink-dangle"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q10",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A file x has link count 1. The commands 'ln x y', 'ln x z', 'rm x', 'rm y' run in order. After all four commands, how many directory entries still refer to the file's inode? Answer in integer.",
-    "answer": [1, 1],
-    "solution": [
-      "ln x y: count 1 -> 2 (entries x, y). ln x z: 2 -> 3 (x, y, z).",
-      "rm x: 3 -> 2 (y, z). rm y: 2 -> 1 (z only).",
-      "One entry (z) still refers to the inode; the data is not freed."
-    ],
-    "concept": "Link count tracks entries; the inode is freed at count 0.",
-    "common_wrong": [
-      {"answer": 0, "why": "That would free the data, but z still points to the inode (count 1)."},
-      {"answer": 3, "why": "That ignores the two rm commands."}
-    ],
-    "blocks": ["links-hard", "ex-link-count"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q11",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "The root file system is mounted at /. A USB file system is mounted at /mnt/usb. Which file system serves the path /mnt/usb/docs/a.txt, and which serves /home/u/b.txt?",
-    "options": [
-      {"l": "A", "t": "Both are served by the root file system"},
-      {"l": "B", "t": "/mnt/usb/docs/a.txt by the USB file system; /home/u/b.txt by the root file system"},
-      {"l": "C", "t": "/mnt/usb/docs/a.txt by the root file system; /home/u/b.txt by the USB file system"},
-      {"l": "D", "t": "Both are served by the USB file system"}
-    ],
-    "answer": "B",
-    "solution": [
-      "Path resolution crosses mount points transparently and picks the longest matching mount point.",
-      "/mnt/usb/docs/a.txt is under the mount point /mnt/usb, so the USB file system serves it; /home/u/b.txt matches no other mount, so the root file system serves it."
-    ],
-    "concept": "The longest matching mount point wins; mounting makes many disks look like one tree.",
-    "common_wrong": [
-      {"answer": "A", "why": "That ignores the mount table entry at /mnt/usb."}
-    ],
-    "blocks": ["mounting", "ex-mount-path"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q12",
-    "type": "MSQ",
-    "marks": 2,
-    "text": "A file has mode 750, i.e. rwxr-x--- (owner rwx, group r-x, others none). Which of the following accesses are ALLOWED?",
-    "options": [
-      {"l": "A", "t": "The owner writes to the file"},
-      {"l": "B", "t": "A member of the file's group writes to the file"},
-      {"l": "C", "t": "A user in neither owner nor group reads the file"},
-      {"l": "D", "t": "The owner executes the file"}
-    ],
-    "answer": ["A", "D"],
-    "solution": [
-      "Only the caller's class is checked: owner rwx (7), group r-x (5), others --- (0).",
-      "Owner write: w=1 allowed (A). Group write: w=0 denied (B). Others read: r=0 denied (C). Owner execute: x=1 allowed (D)."
-    ],
-    "concept": "Permission check uses exactly one class's bits; 750 = rwxr-x---.",
-    "common_wrong": [
-      {"answer": ["A", "B", "D"], "why": "Group has r-x, no w; only the owner may write."},
-      {"answer": ["A", "C", "D"], "why": "Others have no bits at all in mode 750."}
-    ],
-    "blocks": ["sharing-protection", "perm-bits", "ex-perm-check"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q13",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A one-level directory is stored in a single 8 KB disk block, with one 64-bit entry per file. What is the maximum possible number of files? Answer in integer.",
-    "answer": [1024, 1024],
-    "solution": [
-      "8 KB = 8192 bytes; a 64-bit entry is 8 bytes.",
-      "Entries per block = 8192 / 8 = 1024, so at most 1024 files (the GATE-1996 pattern with different sizes)."
-    ],
-    "concept": "Max files in a one-level directory = directory block size / entry size.",
-    "common_wrong": [
-      {"answer": 128, "why": "That is 8192 / 64, treating bits as bytes; a 64-bit entry is 8 bytes, not 64."},
-      {"answer": 8192, "why": "That counts bytes, not entries."}
-    ],
-    "blocks": ["dir-single", "ex-1996"],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-os-07-01-q14",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "A process calls open(\"f\") twice, getting fds a and b, and reads 10 bytes from fd a. Then it reads from fd b. Which bytes does fd b's read return?",
-    "options": [
-      {"l": "A", "t": "Bytes 10.. of the file, because the file position is shared"},
-      {"l": "B", "t": "Bytes 0.. of the file: each open() created its own open-file entry with its own offset"},
-      {"l": "C", "t": "Nothing: the second open fails because the file is already open"},
-      {"l": "D", "t": "Bytes 10.., because both fds point to the same FCB"}
-    ],
-    "answer": "B",
-    "solution": [
-      "Each open() call creates a new system-wide open-file entry with offset 0; the FCB (inode) is shared, the offset is not.",
-      "fd a's read moved only entry a's offset (0 -> 10); fd b's entry is still at 0, so its read returns the file's first bytes. Only fork()/dup() would share an offset."
-    ],
-    "concept": "Two opens = two independent offsets; fork/dup = shared offset.",
-    "common_wrong": [
-      {"answer": "A", "why": "That is the fork() behaviour, not two separate open() calls."},
-      {"answer": "D", "why": "The fds point to the same FCB but to different open-file entries; the offset lives in the entry."}
-    ],
-    "blocks": ["open-tables", "trap-open-offset", "ex-open-1"],
-    "source": "nexora"
-  }
+    "why": "Thinking indexed suffers external fragmentation because of its index block; the index block is allocated like any block, so no run is needed."
+   }
+  ],
+  "blocks": [
+   "frag-def",
+   "compare-table",
+   "contiguous-props",
+   "linked-def",
+   "indexed-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A contiguous file occupies 50 blocks and enough free blocks follow it. One block is inserted at position 20 (the new block becomes block index 20). The FCB is in memory. How many disk accesses does the insertion need?",
+  "answer": [
+   61,
+   61
+  ],
+  "solution": [
+   "Blocks 20..49 shift one slot up: 30 blocks, each read then written = 60 accesses.",
+   "Then write the new block: +1. Total = 2×(50−20) + 1 = 61."
+  ],
+  "concept": "Contiguous insert at position p of an n-block file costs 2(n−p) + 1 accesses.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "Forgetting the final write of the new block itself."
+   }
+  ],
+  "blocks": [
+   "contiguous-props",
+   "trick-contig",
+   "insert-viz",
+   "ex-contig-3"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk has 2000 blocks; block addresses need 16 bits; 100 blocks are free. The smaller of the bit vector and the linked free list, measured in bits, is ______.",
+  "answer": [
+   1600,
+   1600
+  ],
+  "solution": [
+   "Bit vector: 2000 bits (one per block). Free list: 100 × 16 = 1600 bits.",
+   "The smaller is 1600 bits — the free list wins because F·D = 1600 < B = 2000."
+  ],
+  "concept": "Free list beats the bit map iff F·D < B (GATE 1998 condition).",
+  "common_wrong": [
+   {
+    "answer": 2000,
+    "why": "Always costing the bit vector; the list costs only F·D = 1600 bits here and is smaller."
+   }
+  ],
+  "blocks": [
+   "free-bitmap",
+   "free-list",
+   "free-condition",
+   "trick-free",
+   "ex-free-1"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q15",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8 GiB disk is divided into 4 KiB blocks; block numbers are 64-bit (8 bytes). Free space is a linked list in which each list block uses an 8-byte pointer to the next list block. How many blocks are needed to hold all free block numbers? (1 K = 2^10, 1 G = 2^30)",
+  "answer": [
+   4105,
+   4105
+  ],
+  "solution": [
+   "Blocks on disk = 8×2^30 / 2^12 = 2^21 = 2097152.",
+   "Numbers per list block = (4096 − 8)/8 = 511; ceil(2097152 / 511) = 4105 (511×4104 = 2097144, leaving 8)."
+  ],
+  "concept": "Free-list block count = ceil(total blocks / ((block_bytes − ptr)/ptr)); remember the next pointer (GATE 2026 pattern).",
+  "common_wrong": [
+   {
+    "answer": 4104,
+    "why": "Using 512 numbers per block (forgetting the 8-byte next pointer) or truncating instead of ceiling."
+   }
+  ],
+  "blocks": [
+   "free-list",
+   "free-grouping",
+   "ex-free-3"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-07-02-q16",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Linked allocation on a disk with 512-byte blocks reserves 4 bytes per block for the next pointer. A file of 1000 bytes is stored. Bytes wasted by internal fragmentation inside the allocated blocks = ______ (the pointer bytes are bookkeeping, not fragmentation).",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "Usable per block = 512 − 4 = 508; blocks needed = ceil(1000/508) = 2.",
+   "Data space = 2 × 508 = 1016; waste = 1016 − 1000 = 16 bytes."
+  ],
+  "concept": "Linked internal fragmentation = ceil(S/(B−p)) × (B−p) − S (GATE 2025 pattern).",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "Using 512-byte blocks without subtracting the pointer: ceil(1000/512)=2, 1024−1000=24; the pointer bytes are not fragmentation."
+   }
+  ],
+  "blocks": [
+   "linked-def",
+   "frag-def",
+   "ex-linked-2"
+  ],
+  "source": "nexora"
+ }
 ]

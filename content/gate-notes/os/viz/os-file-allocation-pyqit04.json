@@ -1,0 +1,602 @@
+{
+ "version": 1,
+ "title": "PYQ IT-2004: inode maximum file size ~ 2 GB",
+ "width": 640,
+ "height": 526,
+ "narrow": {
+  "width": 340,
+  "height": 526,
+  "below": 560
+ },
+ "intro": "IT 2004 Q67: 1024-byte blocks, 10 direct + single/double/triple indirect pointers, 128 addresses per block. Approximately the maximum file size?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "block size",
+     "1024 B"
+    ],
+    [
+     "direct pointers",
+     "10"
+    ],
+    [
+     "indirect",
+     "single, double, triple"
+    ],
+    [
+     "addresses/block",
+     "128 (8 B each)"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "level",
+     "blocks",
+     "working"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 502,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "IT 2004 Q67: each data block is 1024 B; each inode has 10 direct addresses plus single, double and triple indirect; each block holds 128 addresses. Approximately the maximum file size?",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "128 addresses per block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One block holds 128 block addresses (8-byte addresses in a 1024-byte block).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "direct 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Direct: 10 blocks. Single indirect: +128 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "single 128"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Double indirect: 128 x 128 = 16,384 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "16384",
+        "128^2"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "double 128^2 = 16384"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The triple indirect adds 128^3 = 2,097,152 blocks — over 99% of the total.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "16384",
+        "128^2"
+       ],
+       [
+        "triple",
+        "2097152",
+        "128^3"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "triple 128^3 = 2097152"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total = 10 + 128 + 16,384 + 2,097,152 = 2113674 blocks; in bytes x 1024 = 2164402176 bytes = 2.016 GiB.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "16384",
+        "128^2"
+       ],
+       [
+        "triple",
+        "2097152",
+        "128^3"
+       ],
+       [
+        "total",
+        "2113674",
+        "10+128+16384+2097152"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total 2113674 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Options are 512 MB, 2 GB, 8 GB, 16 GB: 2.016 GiB is closest to 2 GB — option B. ('Approximately' makes B the answer.)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "16384",
+        "128^2"
+       ],
+       [
+        "triple",
+        "2097152",
+        "128^3"
+       ],
+       [
+        "total",
+        "2113674",
+        "10+128+16384+2097152"
+       ],
+       [
+        "bytes",
+        "2164402176",
+        "x 1024"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "2164402176 B = 2.016 GiB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: option B, 2 GB.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "128",
+        "1024/8"
+       ],
+       [
+        "direct",
+        "10",
+        "10 pointers"
+       ],
+       [
+        "single",
+        "128",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "16384",
+        "128^2"
+       ],
+       [
+        "triple",
+        "2097152",
+        "128^3"
+       ],
+       [
+        "total",
+        "2113674",
+        "10+128+16384+2097152"
+       ],
+       [
+        "bytes",
+        "2164402176",
+        "x 1024"
+       ],
+       [
+        "GB",
+        "2.016 GiB",
+        "~ 2 GB -> option B"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "closest option: 2 GB (B) -> answer B"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "closest option: 2 GB (B) -> answer B",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

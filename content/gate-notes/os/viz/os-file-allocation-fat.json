@@ -1,0 +1,454 @@
+{
+ "version": 1,
+ "title": "The FAT: one table holds every pointer",
+ "width": 640,
+ "height": 312,
+ "narrow": {
+  "width": 340,
+  "height": 312,
+  "below": 560
+ },
+ "intro": "A directory entry stores only the file's start block; the FAT (one table on disk) holds the next-pointer of every block. Watch the chain 0 -> 5 -> 9 resolve.",
+ "elements": [
+  {
+   "id": "hd",
+   "type": "text",
+   "x": 320.0,
+   "y": 40,
+   "text": "FAT: all next-pointers in one table on disk",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  },
+  {
+   "id": "dl",
+   "type": "text",
+   "x": 20,
+   "y": 68,
+   "text": "directory entry: report -> start block 0",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 20,
+   "y": 90,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "block",
+     "next"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 286,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Linked allocation keeps each next-pointer inside its data block. The FAT (file allocation table) moves ALL the pointers into one table at a fixed place on the disk.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAT holds every next-pointer; dir entry: start block only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The directory entry for a file stores just the START block (here: report -> block 0). The chain lives in the FAT: block 0's entry says the next block is 5.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "report -> block 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Block 5's entry says 9; block 9's entry is EOF. The file report is the chain 0 -> 5 -> 9: three blocks, found by 3 FAT lookups.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "chain 0 -> 5 -> 9 (EOF): 3 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While the FAT is in memory (the usual case), following the chain costs NO disk access for pointers — reading block k of the file is still just 1 data-block access after the lookup.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ],
+       [
+        "2",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAT in memory: pointer lookups cost no disk access"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The FAT also makes free-space management trivial: an entry of 0 marks a FREE block — the free list is built into the table.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ],
+       [
+        "2",
+        "4"
+       ],
+       [
+        "4",
+        "EOF"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "entry 0 = free block: free list built in"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cost of a FAT: one entry PER BLOCK of the whole disk. With e-bit entries the largest chain a file can have is 2^e blocks — the entry width caps the maximum file size.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ],
+       [
+        "2",
+        "4"
+       ],
+       [
+        "4",
+        "EOF"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "e-bit entry -> max chain 2^e blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Example: 8-bit entries allow chains of at most 2^8 = 256 blocks; 32-bit entries allow 2^32 blocks. (GATE 2014-2 turns the FAT's own size into the max file size — see its walkthrough.)",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ],
+       [
+        "2",
+        "4"
+       ],
+       [
+        "4",
+        "EOF"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8-bit entries -> max 256 blocks per file"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: FAT = linked allocation with the pointers collected in one table. Entry 0 = free block; chain follows the table; max chain = 2^(entry bits).",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "block",
+        "next"
+       ],
+       [
+        "0",
+        "5"
+       ],
+       [
+        "5",
+        "9"
+       ],
+       [
+        "9",
+        "EOF"
+       ],
+       [
+        "2",
+        "4"
+       ],
+       [
+        "4",
+        "EOF"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FAT: fast chains, free list built in, entry width caps file size",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

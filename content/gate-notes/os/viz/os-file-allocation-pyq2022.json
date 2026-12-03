@@ -1,0 +1,669 @@
+{
+ "version": 1,
+ "title": "PYQ 2022: insert in the middle — 101 + 52 = 153",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "GATE 2022 Q53: contiguous vs linked allocation, 100-block file, insert between the 50th and 51st block. Find n_A + n_B.",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "file size",
+     "100 blocks"
+    ],
+    [
+     "insert after",
+     "50th block"
+    ],
+    [
+     "free blocks at end",
+     "yes"
+    ],
+    [
+     "FCBs",
+     "already in memory"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "system",
+     "working",
+     "accesses"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 476,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2022 Q53: file systems A (contiguous) and B (linked) each store a 100-block file. Insert a new block between the 50th and 51st; free blocks exist at the end; FCBs are in memory. If n_A and n_B are the disk accesses, n_A + n_B = ? (NAT)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shift 51..100: 50 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A is contiguous: the file is one run, so blocks 51..100 (50 blocks) must each shift one slot toward the end to open a gap.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "50R + 50W = 100"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each shift is one read + one write: 50 reads + 50 writes = 100 accesses.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "100 + 1 write = 101"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then write the new block into the gap: +1 access. n_A = 100 + 1 = 101.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "read 50 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B is linked: blocks never move. Read blocks 1..50 to arrive at the 50th block (50 reads).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ],
+       [
+        "B + writes",
+        "2 writes",
+        "52"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "50 + 2 writes = 52"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rewrite the 50th block with its new pointer (1 write), and write the new block pointing at old block 51 (1 write): n_B = 50 + 2 = 52.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ],
+       [
+        "B + writes",
+        "2 writes",
+        "52"
+       ],
+       [
+        "sum",
+        "n_A + n_B",
+        "153"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "101 + 52 = 153"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "n_A + n_B = 101 + 52 = 153. The NAT answer is 153.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ],
+       [
+        "B + writes",
+        "2 writes",
+        "52"
+       ],
+       [
+        "sum",
+        "n_A + n_B",
+        "153"
+       ],
+       [
+        "check",
+        "FCB in memory",
+        "0 extra"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FCB in memory: free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The FCBs are already in memory, so reading them costs no disk access — only data-block reads and writes count.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ],
+       [
+        "B + writes",
+        "2 writes",
+        "52"
+       ],
+       [
+        "sum",
+        "n_A + n_B",
+        "153"
+       ],
+       [
+        "check",
+        "FCB in memory",
+        "0 extra"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sum = 153"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 153. The lesson: contiguous insertion rewrites the tail (2 x shifted + 1); linked insertion touches only one pointer (pos + 2).",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "system",
+        "working",
+        "accesses"
+       ],
+       [
+        "A contig",
+        "shift 51..100",
+        "50 blks"
+       ],
+       [
+        "A shifts",
+        "50R + 50W",
+        "100"
+       ],
+       [
+        "A + new",
+        "+ 1 write",
+        "101"
+       ],
+       [
+        "B linked",
+        "read 1..50",
+        "50 reads"
+       ],
+       [
+        "B + writes",
+        "2 writes",
+        "52"
+       ],
+       [
+        "sum",
+        "n_A + n_B",
+        "153"
+       ],
+       [
+        "check",
+        "FCB in memory",
+        "0 extra"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 153"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: 153",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

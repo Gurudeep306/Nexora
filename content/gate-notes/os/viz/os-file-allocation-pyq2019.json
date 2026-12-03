@@ -1,0 +1,602 @@
+{
+ "version": 1,
+ "title": "PYQ 2019: inode maximum file size 4.0 GB",
+ "width": 640,
+ "height": 526,
+ "narrow": {
+  "width": 340,
+  "height": 526,
+  "below": 560
+ },
+ "intro": "GATE 2019 Q42: 12 direct + single + double indirect pointers, 4 kB blocks, 32-bit addresses. Maximum file size in GB (1 decimal)?",
+ "elements": [
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 20,
+   "y": 46,
+   "text": "given in the question",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "gt",
+   "type": "table",
+   "x": 20,
+   "y": 66,
+   "cellW": 300,
+   "cellH": 26,
+   "rows": [
+    [
+     "quantity",
+     "value"
+    ],
+    [
+     "direct pointers",
+     "12"
+    ],
+    [
+     "indirect",
+     "1 single, 1 double"
+    ],
+    [
+     "block size",
+     "4 kB = 4096 B"
+    ],
+    [
+     "address",
+     "32 bits = 4 B -> 1024/block"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 160
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 20,
+   "y": 214,
+   "text": "working",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "wt",
+   "type": "table",
+   "x": 20,
+   "y": 234,
+   "cellW": 200,
+   "cellH": 26,
+   "rows": [
+    [
+     "level",
+     "blocks",
+     "working"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 502,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "GATE 2019 Q42: a Unix-like inode has 12 direct, one single-indirect and one double-indirect pointer. Block = 4 kB, block address = 32 bits. Maximum file size in GB, rounded to 1 decimal? (NAT)",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1024 addresses per block"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A 32-bit address is 4 bytes; a 4 kB block holds 4096/4 = 1024 addresses.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "direct 12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Direct pointers: 12 blocks. Single indirect: 1024 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "single 1024"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Double indirect: 1024 x 1024 = 1,048,576 blocks.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "1048576",
+        "1024^2"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "double 1024^2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total = 12 + 1024 + 1,048,576 = 1049612 blocks. In bytes: x 4096 = 4299210752 bytes.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "1048576",
+        "1024^2"
+       ],
+       [
+        "total",
+        "1049612",
+        "12+1024+1048576"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "total 1049612 blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In GB (GiB, 2^30): 4299210752 / 2^30 = 4.0040.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "1048576",
+        "1024^2"
+       ],
+       [
+        "total",
+        "1049612",
+        "12+1024+1048576"
+       ],
+       [
+        "bytes",
+        "4299210752",
+        "1049612 x 4096"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4299210752 bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rounded to one decimal place: 4.0 GB — the NAT answer is 4.0.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "1048576",
+        "1024^2"
+       ],
+       [
+        "total",
+        "1049612",
+        "12+1024+1048576"
+       ],
+       [
+        "bytes",
+        "4299210752",
+        "1049612 x 4096"
+       ],
+       [
+        "GB",
+        "4.0040 GiB",
+        "bytes / 2^30"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4.0040 GiB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer: 4.0.",
+   "patches": [
+    {
+     "id": "wt",
+     "set": {
+      "rows": [
+       [
+        "level",
+        "blocks",
+        "working"
+       ],
+       [
+        "addr/block",
+        "1024",
+        "4096/4"
+       ],
+       [
+        "direct",
+        "12",
+        "12 pointers"
+       ],
+       [
+        "single",
+        "1024",
+        "1 indirect block"
+       ],
+       [
+        "double",
+        "1048576",
+        "1024^2"
+       ],
+       [
+        "total",
+        "1049612",
+        "12+1024+1048576"
+       ],
+       [
+        "bytes",
+        "4299210752",
+        "1049612 x 4096"
+       ],
+       [
+        "GB",
+        "4.0040 GiB",
+        "bytes / 2^30"
+       ],
+       [
+        "rounded",
+        "4.0 GB",
+        "1 decimal place"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rounded: 4.0 -> answer 4.0"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "rounded: 4.0 -> answer 4.0",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
