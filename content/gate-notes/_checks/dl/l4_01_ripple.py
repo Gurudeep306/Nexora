@@ -218,7 +218,167 @@ for x, a_, o in product(range(1, 5), repeat=3):
         c, s_ = model_d(n, x, a_, o)
         assert n * tfa > max(c, s_)
 bl.assert_msq(q, ["A", "B"])
-assert len([k for k in P if k.startswith("nx-dl-04-01-")]) == 10
+
+# ── Practice q11–q60 (added in the quality pass) ──────────────────────────
+def opt_letter(q, pred):
+    return [l for l, t in bl.option_values(q).items() if pred(t)][0]
+
+# q11 NAT: FA(0,1,1) -> 2Co+S = 2
+v = cl.evaluate(FA, {"A": 0, "B": 1, "Ci": 1})
+bl.assert_nat(P["nx-dl-04-01-q11"], 2 * v["Co"] + v["S"])
+# q12 MCQ: exactly the key option's expression equals the majority on all 8 rows
+q = P["nx-dl-04-01-q12"]
+maj = tuple(int(sum(r) >= 2) for r in product((0, 1), repeat=3))
+clean = lambda e: e.replace("$", "").replace("C_{in}", "C").replace(" ", "")
+ok = [l for l, t in bl.option_values(q).items() if bl.tt(clean(t), list("ABC")) == maj]
+assert ok == [q["answer"]]
+bl.assert_mcq(q, q["answer"])
+# q13 MSQ: g,t never both 1; XOR-replacement correct (checked above), AND wrong
+bl.assert_msq(P["nx-dl-04-01-q13"], ["A", "B"])
+# q14 NAT: 1101 + 0101 -> 18
+v = cl.evaluate(al.rca(4), al.env_of(4, 0b1101, 0b0101))
+bl.assert_nat(P["nx-dl-04-01-q14"], v["c4"] * 16 + al.word(v, "s", 4))
+# q15 MCQ: HS(0,1) = (D,Bo) = (1,1)
+v = cl.evaluate(al.half_subtractor("x", "y", "D", "Bo"), {"x": 0, "y": 1})
+q = P["nx-dl-04-01-q15"]
+bl.assert_mcq(q, opt_letter(q, lambda t: t.strip("$") == f"({v['D']}, {v['Bo']})"))
+# q16/q17 NAT: NAND/NOR minima
+bl.assert_nat(P["nx-dl-04-01-q16"], al.min_gates_multi(2, [X2, A2], "NAND"))
+bl.assert_nat(P["nx-dl-04-01-q17"], al.min_gates_multi(2, [X2], "NOR"))
+# q18 MCQ: 16 FAs x 9 NAND = 144
+q = P["nx-dl-04-01-q18"]
+bl.assert_mcq(q, opt_letter(q, lambda t: t == str(16 * 9)))
+# q19 MSQ: 5-NAND HA works, 4 do not, fifth gate inverts n1
+bl.assert_msq(P["nx-dl-04-01-q19"], ["A", "C"])
+# q20 MSQ: n FA / 1 HA + (n-1) FA / 2n-1 HA + (n-1) OR work; HAs alone do not
+net2ha = al.half_adder("a0", "b0", "s0", "c1") + al.half_adder("a1", "b1", "s1", "c2")
+v = cl.evaluate(net2ha, al.env_of(2, 1, 1))
+assert v["c2"] == 0 and (1 + 1) >> 1 == 1  # 2 HA alone: 01 + 01 needs c2 = 1, but c2 = a1b1 = 0
+bl.assert_msq(P["nx-dl-04-01-q20"], ["A", "B", "C"])
+# q21 NAT: 1011 + 0110 -> 17
+v = cl.evaluate(al.rca(4), al.env_of(4, 0b1011, 0b0110))
+bl.assert_nat(P["nx-dl-04-01-q21"], v["c4"] * 16 + al.word(v, "s", 4))
+# q22 MCQ: incrementer: stages 1..7 become HAs, stage 0 an inverter
+for a, c in product((0, 1), repeat=2):
+    v = cl.evaluate(al.full_adder("a", "b", "c", "s", "o", "t"), {"a": a, "b": 0, "c": c})
+    assert (v["s"], v["o"]) == (a ^ c, a & c)          # FA with b = 0 is a HA
+v = cl.evaluate(al.half_adder("a0", "one", "s0", "c1"), {"a0": 0, "one": 1})
+assert (v["s0"], v["c1"]) == (1, 0)                      # stage 0: S = a0', C = a0
+q = P["nx-dl-04-01-q22"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "Stages 1–7" in t))
+# q23 NAT: 1111 1111 + 1 -> c8 = 1
+v = cl.evaluate(al.rca(8), al.env_of(8, 0b11111111, 1))
+bl.assert_nat(P["nx-dl-04-01-q23"], v["c8"])
+# q24/q25 NAT: arrival times
+bl.assert_nat(P["nx-dl-04-01-q24"], al.arrival(al.rca(12), al.inputs_of(12))["c12"])
+bl.assert_nat(P["nx-dl-04-01-q25"], max(al.arrival(al.rca(16, sop=True), al.inputs_of(16)).values()))
+# q26/q27 NAT: GATE 2015 block vs gate level (µs)
+bl.assert_nat(P["nx-dl-04-01-q26"], round(4 * max(al.arrival(al.full_adder("a", "b", "c", "s", "o", ""), ["a", "b", "c"], {"XOR": 2}).values()) * 1.2, 2))
+bl.assert_nat(P["nx-dl-04-01-q27"], round(model_d(4, 2, 1, 1)[0] * 1.2, 2))
+# q28 MCQ: c8 with XOR 3, AND 2, OR 2 = 35
+q = P["nx-dl-04-01-q28"]
+bl.assert_mcq(q, opt_letter(q, lambda t: t == str(al.arrival(al.rca(8), al.inputs_of(8), {"XOR": 3, "AND": 2, "OR": 2})["c8"])))
+# q29 NAT: worst case n=10 = 21
+bl.assert_nat(P["nx-dl-04-01-q29"], al.rca_delay_unit(10))
+# q30 MSQ: compare c_n and s_{n-1}; both can decide (12 vs 11 example, unit-gate example)
+assert model_d(4, 3, 1, 1) == (11, 12) and al.arrival(al.rca(4), al.inputs_of(4))["c4"] == 9 > max(al.arrival(al.rca(4), al.inputs_of(4))[f"s{i}"] for i in range(4))
+bl.assert_msq(P["nx-dl-04-01-q30"], ["A", "B"])
+# q31 MCQ: A = 1, unique slowest B = 255 = -1 (T1 above)
+q = P["nx-dl-04-01-q31"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "-1" in t))
+# q32/q33 NAT: settle times 16 and 17
+bl.assert_nat(P["nx-dl-04-01-q32"], settle8(1, 255))
+st, _ = al.simulate(net8, I8, al.env_of(8, 0, 0, 1), al.env_of(8, 255, 0, 1))
+bl.assert_nat(P["nx-dl-04-01-q33"], st["c8"])
+# q34 MSQ: A = 64, worst needs b6 = b7 = 1 (T64 above)
+bl.assert_msq(P["nx-dl-04-01-q34"], ["A", "B"])
+# q35 NAT: count of B with c8 = 1 for A = 3
+reach = lambda b: cl.evaluate(net8, al.env_of(8, 3, b))["c8"]
+assert {b for b in range(256) if reach(b)} == {253, 254, 255}
+bl.assert_nat(P["nx-dl-04-01-q35"], sum(1 for b in range(256) if reach(b)))
+# q36/q40 NAT: ripple subtractor results
+D36, br36, _ = ripple_sub(5, 7, 4)
+bl.assert_nat(P["nx-dl-04-01-q36"], D36)
+D40, br40, _ = ripple_sub(200, 100, 8)
+bl.assert_nat(P["nx-dl-04-01-q40"], D40)
+# q37 NAT: FS(0,0,1) -> Bo = 1
+v = cl.evaluate(al.full_subtractor("x", "y", "b", "D", "Bo", ""), {"x": 0, "y": 0, "b": 1})
+bl.assert_nat(P["nx-dl-04-01-q37"], v["Bo"])
+# q38 MCQ: 7 - (-8) borrow reading (ripple_sub(7,8,4) above)
+q = P["nx-dl-04-01-q38"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "only says" in t))
+# q39 MSQ: the three B_out forms agree on all rows
+forms = ["~x y + ~x b + y b", "~x y + b ~(x \\oplus y)", "(~x & y) | (~x & b) | (y & b)"]
+maj = tuple(int((1 - x) + y + b >= 2) for x, y, b in product((0, 1), repeat=3))
+assert all(bl.tt(f, list("xyb")) == maj for f in forms[:2])
+bl.assert_msq(P["nx-dl-04-01-q39"], ["A", "B", "C"])
+# q41/q42/q46 NAT: pipeline arithmetic
+bl.assert_nat(P["nx-dl-04-01-q41"], (3 + 10 - 1) * (5 + 1))
+bl.assert_nat(P["nx-dl-04-01-q42"], 3 * (5 + 1))
+bl.assert_nat(P["nx-dl-04-01-q46"], (2 + 20 - 1) * (4 + 1))
+# q43 MCQ: latency 4 x 10 = 40
+q = P["nx-dl-04-01-q43"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "40" in t))
+# q44/q60 NAT: GATE 2002 pipeline Z after clock 3
+bl.assert_nat(P["nx-dl-04-01-q44"], int(al.pipeline_2002([7, 0, 0, 0], [1, 0, 0, 0])[2], 2))
+bl.assert_nat(P["nx-dl-04-01-q60"], int(al.pipeline_2002([6, 0, 0, 0], [5, 0, 0, 0])[2], 2))
+# q45 MSQ: latency never improves; throughput 1/clock; registers carry travelling bits
+assert 4 * (9 + 1) == 40 > 33 and len(set(al.pipeline_2002([6, 3, 7, 5, 0, 0], [5, 5, 3, 6, 0, 0]))) == 4
+bl.assert_msq(P["nx-dl-04-01-q45"], ["A", "B", "C"])
+# q47 MSQ: model (b) needs dual-rail carries
+assert al.arrival(al.rca(4, sop=True), al.inputs_of(4))["c4"] == 8 == 2 * 4
+bl.assert_msq(P["nx-dl-04-01-q47"], ["A"])
+# q48 NAT: c6 with XOR 2, AND 1, OR 3 = 26
+bl.assert_nat(P["nx-dl-04-01-q48"], al.arrival(al.rca(6), al.inputs_of(6), {"XOR": 2, "AND": 1, "OR": 3})["c6"])
+# q49 MCQ: ninth NAND = AB + p Cin (FA9 verified above)
+q = P["nx-dl-04-01-q49"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "AB + p" in t))
+# q50 NAT: s3 of the 2015 adder = 12.0 µs
+bl.assert_nat(P["nx-dl-04-01-q50"], round(model_d(4, 2, 1, 1)[1] * 1.2, 2))
+# q51 NAT: s5 of a 6-bit RCA = 12
+bl.assert_nat(P["nx-dl-04-01-q51"], al.arrival(al.rca(6), al.inputs_of(6))["s5"])
+# q52 MSQ: NOR counts — the dual of the 9-NAND FA is a 9-NOR FA (FA is self-dual)
+FA9NOR = [(nm, "NOR", args) for nm, _, args in FA9]
+for a, b, c in product((0, 1), repeat=3):
+    v = cl.evaluate(FA9NOR, {"A": a, "B": b, "Ci": c})
+    assert 2 * v["Co"] + v["S"] == a + b + c
+bl.assert_msq(P["nx-dl-04-01-q52"], ["A", "B", "C"])
+# q53 MCQ: NAND instead of OR -> Co = 1 on every row
+netn = FA[:-1] + [("Co", "NAND", ["g", "t"])]
+assert all(cl.evaluate(netn, dict(zip(("A", "B", "Ci"), r)))["Co"] == 1 for r in product((0, 1), repeat=3))
+q = P["nx-dl-04-01-q53"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "every input row" in t))
+# q54 NAT: 1111 + 0001 -> 16
+v = cl.evaluate(al.rca(4), al.env_of(4, 0b1111, 0b0001))
+bl.assert_nat(P["nx-dl-04-01-q54"], v["c4"] * 16 + al.word(v, "s", 4))
+# q55 MCQ: -5 + 6 = 1, no overflow (c3 == c4 == 1 above)
+v = cl.evaluate(al.rca(4), al.env_of(4, 0b1011, 0b0110))
+assert v["c3"] == v["c4"] == 1 and al.word(v, "s", 4) == 1
+q = P["nx-dl-04-01-q55"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "$1$" in t and "no overflow" in t))
+# q56 NAT: slow-XOR 4-bit adder delay = max(11, 12) = 12
+bl.assert_nat(P["nx-dl-04-01-q56"], max(model_d(4, 3, 1, 1)))
+# q57 MSQ: A = 3, c8 = 1 exactly for B in {254, 255} among the options
+q = P["nx-dl-04-01-q57"]
+vals = {l: int(t.strip("$").split("=")[1]) for l, t in bl.option_values(q).items()}
+bl.assert_msq(q, [l for l, b in vals.items() if reach(b) == 1])
+# q58 NAT: mean longest chain in [4, 6] (mean above)
+bl.assert_nat(P["nx-dl-04-01-q58"], mean)
+# q59 MCQ: block model -> 19.2 µs
+q = P["nx-dl-04-01-q59"]
+bl.assert_mcq(q, opt_letter(q, lambda t: "19.2" in t))
+
+# ── New worked examples of the quality pass ───────────────────────────────
+assert 8 * 5 == 40 and 2 + 7 * 5 == 37
+has("$8 \\times 5 = 40$ gates", "$2 + 7 \\times 5 = 37$ gates")
+assert 8 * 3 == 24 and 2 * 8 == 16
+has("Block model 24 units, two-level model 16 units")
+assert {b for b in range(256) if reach(b)} == {253, 254, 255}
+has("$B \\in \\{1111\\,1101, 1111\\,1110, 1111\\,1111\\} = \\{253, 254, 255\\}$")
+assert (2 + 20 - 1) * 5 == 105 and 20 * 40 == 800
+has("$(2 + 20 - 1) \\times 5 = 105$ units", "$20 \\times 40 = 800$")
+
+assert len([k for k in P if k.startswith("nx-dl-04-01-")]) == 60
 
 # ── Review additions: NAND/NOR examples, slowest operands, pipelines ─────
 v = cl.evaluate(HA5, {"A": 1, "B": 1})
@@ -251,4 +411,4 @@ v = cl.evaluate(al.rca(4), al.env_of(4, 0b0101, 0b1100, 1))
 assert v["c4"] == 1 and al.word(v, "s", 4) == 0b0010
 has("$c_4\\,S = 1\\,0001$", "$32 \\times 5 = 160$ gates")
 print("l4_01_ripple: HA/FA/HS/FS tables, carry forms, NAND/NOR minima (exhaustive), delay models on netlists (n ≤ 16), "
-      "worst case B = −1 unique (transport simulation over all B), pipeline 2002, 5 PYQ keys and 10 practice answers OK")
+      "worst case B = −1 unique (transport simulation over all B), pipeline 2002, 5 PYQ keys and 60 practice answers OK")

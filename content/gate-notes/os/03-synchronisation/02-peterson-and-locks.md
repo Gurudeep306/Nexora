@@ -90,6 +90,76 @@ themselves. **Common mistake:** treating "no deadlock" as one of the three requi
 the *failure of progress*, and "starvation" is the failure of bounded waiting.
 :::
 
+::::example{#ex-req-1 level="easy" title="Name the broken requirement" depth="quick"}
+Two processes are both inside the critical section at the same moment. Which of the three requirements
+is violated?
+
+:::step{why="Mutual exclusion is the requirement that at most one process is in the CS at any time."}
+Two inside at once means that bound of one is broken.
+:::
+
+:::step{why="Progress and bounded waiting are about entry decisions, not about occupancy."}
+Check the definitions: progress concerns a free CS with waiting competitors; bounded waiting concerns how many entries others get after a request. Neither is about simultaneous occupancy.
+:::
+
+:::answer
+Mutual exclusion. (Progress and bounded waiting are about *who gets in next*, not about how many are
+inside right now.)
+:::
+::::
+
+::::example{#ex-req-2 level="medium" title="Free CS, blocked entry" depth="standard"}
+The CS is completely free. P0 wants to enter, but its entry guard reads a shared variable that only
+P1's *exit* statement changes, and P1 is sitting in its remainder section. Which requirement fails?
+
+:::step{why="Progress says: when the CS is free and someone wants in, the decision may only involve processes that are not in their remainder sections."}
+Here the decision needs P1, which is in its remainder — so P0 can be blocked forever although the CS is
+free.
+:::
+
+:::step{why="Bounded waiting is not the issue here — nobody has entered before P0 at all."}
+P0 has not been overtaken even once; the failure is that the *decision* needs P1, who is in its remainder, so entry can be postponed indefinitely — that is progress, not bounded waiting.
+:::
+
+:::answer
+Progress. This is exactly the strict-alternation failure animated below.
+:::
+::::
+
+::::example{#ex-req-3 level="medium" title="Overtaken again and again" depth="standard"}
+P0 has requested entry to the CS. P1 enters the CS five times in a row before P0, and there is no
+rule stopping P1 from doing it a sixth time. Which requirement fails?
+
+:::step{why="Bounded waiting demands a *bound* on how many times others may enter after a request."}
+Five is still a finite number, but with no bound at all the failure is unbounded waiting.
+:::
+
+:::step{why="Mutual exclusion still holds: P1 enters alone each time."}
+Each of P1's five entries is exclusive; the only violated requirement is the bound on P0's wait.
+:::
+
+:::answer
+Bounded waiting (the unbounded case is called starvation). Mutual exclusion may still hold perfectly.
+:::
+::::
+
+::::example{#ex-req-4 level="medium" title="Is a bound of two a violation?" depth="standard"}
+P0 requests entry to the CS and is granted it only after P1 has entered twice. Is bounded waiting
+necessarily violated?
+
+:::step{why="Bounded waiting requires that a BOUND exists on how many times others may enter after a request — the bound may be any finite number."}
+Two entries before P0 is fine if the scheme guarantees at most two.
+:::
+
+:::step{why="The requirement is violated only when the number of overtakings can grow without limit (starvation)."}
+A fixed bound of 2, or even 100, still satisfies bounded waiting.
+:::
+
+:::answer
+No — bounded waiting only demands some finite bound; starvation (no bound at all) is the violation.
+:::
+::::
+
 ## Software solution 1: strict alternation
 
 :::intuition{#alt-intuition title="Taking numbered tickets at a single window" depth="standard"}
@@ -139,9 +209,67 @@ GATE 2016-2 (key C): the solution **violates progress**.
 P1 cannot enter. Only P0's exit statement (`turn = 1`) would change that, and P0 is not running it.
 :::
 
+:::step{why="The guard `turn != 1` depends on P0's exit statement, which belongs to P0's non-competing part."}
+Even though the CS is free, the decision cannot be made without P0 — the exact wording of the progress requirement forbids this.
+:::
+
 :::answer
 No. Mutual exclusion holds, but progress fails: a non-competing process blocks entry. This is why lock 1
 is a correctness exercise, not a lock.
+:::
+::::
+
+::::example{#ex-alt-2 level="easy" title="The mirror case" depth="quick"}
+`turn = 1`. P1 is in its remainder section for a long time; P0 wants the CS. Can P0 enter?
+
+:::step{why="P0's guard is `while (turn != 0)`; turn is 1, so the guard is true and P0 spins."}
+Only P1's exit statement (`turn = 0`) would change that, and P1 is not running it.
+:::
+
+:::step{why="Same mechanism as the previous example, with the roles swapped."}
+`turn = 1` means only P1's exit (`turn = 0`) can unblock P0, and P1 is not running it.
+:::
+
+:::answer
+No — symmetric to the example above: whichever process is not competing freezes `turn`, and the other
+one spins forever. Progress fails in both directions.
+:::
+::::
+
+::::example{#ex-alt-3 level="medium" title="A full alternation round" depth="quick"}
+`turn = 0`. P0 enters the CS, exits (setting `turn = 1`), then P1 enters, exits (setting `turn = 0`).
+Who may enter next, and how many times may the other process enter before that?
+
+:::step{why="Entry is allowed only when `turn` equals your own index, and `turn` flips on every exit."}
+After P1's exit, `turn = 0`, so only P0 may enter next.
+:::
+
+:::step{why="After P1 exits it sets `turn = 0`, restoring P0's eligibility."}
+The entry order is forced P0, P1, P0, P1, … — which is why lock 1 fails progress but still satisfies bounded waiting.
+:::
+
+:::answer
+Only P0, and P1 may enter at most once before P0 again — bounded waiting actually holds here; it is
+progress that fails (see the next example).
+:::
+::::
+
+::::example{#ex-alt-4 level="gate" title="Which requirements does lock 1 satisfy?" depth="standard"}
+For strict alternation (`while (turn != i); CS; turn = j;`), decide each of the three requirements:
+mutual exclusion, progress, bounded waiting.
+
+:::step{why="ME: `turn` has a single value, so at most one guard can be false at a time."}
+Mutual exclusion holds (verified exhaustively in `oslib_c3_02.py`).
+:::
+
+:::step{why="Progress: a non-competing partner freezes `turn`, blocking the competitor forever."}
+Progress fails. Bounded waiting: after you want in, the other can enter at most once more (alternation),
+so a bound of one exists — bounded waiting holds.
+:::
+
+:::answer
+ME yes, bounded waiting yes, progress **no** — the complete opposite of what a lock needs. GATE 2016-2
+asks exactly this (key: violates progress).
 :::
 ::::
 
@@ -196,9 +324,70 @@ flag0 = flag1 = false. Give an interleaving where neither process ever enters th
 P0: flag0 = true. P1: flag1 = true. P0: while (flag1) — true, spin. P1: while (flag0) — true, spin.
 :::
 
+:::step{why="ME holds because a process enters only after seeing the other's flag down."}
+The flag is set before the check, so the both-flags-up state makes both spin rather than both enter (enumerated in `oslib_c3_02.py`).
+:::
+
 :::answer
 `flag0=true, flag1=true`, then both guards spin forever: deadlock. ME is not violated — no one is
 inside — but progress is.
+:::
+::::
+
+::::example{#ex-lock2-2 level="easy" title="Only one clerk wants in" depth="quick"}
+P0 is in its remainder section the whole time. P1 executes lock 2's entry: `flag1 = true; while
+(flag0) { }`. What happens?
+
+:::step{why="P0's flag is false (P0 is not competing and never sets it), so P1's guard is false on the first check."}
+P1 passes immediately and enters the CS.
+:::
+
+:::step{why="Deadlock needs both flags up before both checks."}
+With a single competitor there is no rival flag, so the guard passes on the first evaluation — lock 2's progress failure is specific to the both-compete race.
+:::
+
+:::answer
+P1 enters at once. Lock 2's progress fails only in the *both-compete* case (the deadlock); with a single
+competitor it works fine.
+:::
+::::
+
+::::example{#ex-lock2-3 level="medium" title="A clean run of lock 2" depth="standard"}
+flag0 = flag1 = false. Give an interleaving in which P0 enters the CS, leaves, and then P1 enters —
+no deadlock.
+
+:::step{why="Let P0 run its whole entry before P1 sets its flag."}
+P0: flag0 = true; P0 guard: flag1 is false → pass; P0 in CS; P0: flag0 = false. Then P1: flag1 = true;
+guard: flag0 false → pass; P1 in CS.
+:::
+
+:::step{why="Once P0 has entered and cleared its flag, P1's check sees flag0 = false."}
+The deadlock window is only the gap between setting your own flag and checking the other's.
+:::
+
+:::answer
+`flag0=true; (flag1 false) P0 enters; flag0=false; flag1=true; (flag0 false) P1 enters.` The flags
+only deadlock when *both* are up before either check — the race window is one statement wide.
+:::
+::::
+
+::::example{#ex-lock2-4 level="gate" title="Why ME still holds when both flags are up" depth="standard"}
+Both processes set their flags before either checks. Explain why mutual exclusion still holds — i.e.
+why the both-flags-up state deadlocks instead of letting both in.
+
+:::step{why="To enter, a process must observe the other's flag FALSE at its check."}
+Each flag is set *before* its owner's check, so once both flags are up, every later check sees the other
+flag true: both spin.
+:::
+
+:::step{why="The only way both could pass is if a check ran before the other flag was set — but then that process enters alone while the other has not passed yet, and the other's later check sees the first flag."}
+Enumerated over all interleavings: no reachable state has two processes inside (`oslib_c3_02.py`).
+:::
+
+:::answer
+ME holds because passing the guard requires seeing the rival's flag down, and the rival's flag is up
+before its own check; the both-up state produces mutual *waiting*, not mutual entry. This is GATE 2007
+(key D) and GATE 2015 (key B).
 :::
 ::::
 
@@ -266,8 +455,8 @@ If both want in, `turn` is one of them, say P0's (`turn == 0`). Then P1's guard 
 while P0's guard is false and P0 enters — progress. If only P1 wants in, `flag0` is false and P1's
 guard is false immediately. For bounded waiting: suppose P0 wants in and P1 is in the CS. P0 set
 `turn = 1`, so when P1 exits, P1 does not re-enter before P0 (P1 would need `flag0 && turn == 0`, but
-`turn == 1` until P0's entry completes... in the two-process algorithm, after P1's exit, P0's guard
-clears at once because `flag1` drops). Hence at most one CS of waiting. Exhaustively verified:
+`turn == 1`, so P1 cannot re-enter before P0: after P1's exit, P0's guard clears at once because
+`flag1` drops). Hence at most one CS of waiting. Exhaustively verified:
 no reachable state has a competitor stuck.
 :::
 
@@ -277,7 +466,7 @@ no reachable state has a competitor stuck.
 :::trick{#peterson-trick title="How to check a Peterson variant in 10 seconds" depth="standard"}
 Ask two questions. (1) *Order:* is `flag[i] = true` written before `turn = j`? If not, both processes
 can end with `turn` equal to the other, both guards go false, and **mutual exclusion breaks** (the
-animation `os-peterson-and-locks-noturn` shows the interleaving). (2) *Guard:* does the loop test
+interleaving shown in the "turn written before flag" animation above). (2) *Guard:* does the loop test
 `flag[j] && turn == j` (the *other's* flag and the *other's* turn)? Any guard using `flag[i]` or
 `turn == i` either ignores the rival or waits for yourself. GATE 2001's predicate question is solved
 exactly this way: only option B, `flag[j] = true and turn = j`, passes both tests.
@@ -293,6 +482,10 @@ mutual exclusion fails.
 :::step{why="With turn written first, the last write to turn can be overwritten before the other raises its flag."}
 Interleaving: P1: turn=0; P0: turn=1; P0: flag0=true; P0 guard: flag1 false → pass; P1: flag1=true;
 P1 guard: flag0 true but turn==0 is false (turn==1) → pass.
+:::
+
+:::step{why="With turn written first, the rival's flag is not yet visible when the first guard runs."}
+P0 checks its guard before P1 raises flag1, and P1 checks after turn was overwritten to 1 — both guards end up false.
 :::
 
 :::answer
@@ -315,8 +508,43 @@ Then P1 enters. Exactly one inside at all times.
 :::
 
 :::answer
-P0 first, P1 second — the last writer of `turn` yields. This is the interleaving animated in
-`os-peterson-and-locks-entry`.
+P0 first, P1 second — the last writer of `turn` yields. This is the interleaving animated in the entry-section scene above.
+:::
+::::
+
+::::example{#ex-peterson-2 level="easy" title="Trace the mirror interleaving" depth="quick"}
+flag0=flag1=false, turn=0. Interleaving: P1 flag1=1; P1 turn=0; P0 flag0=1; P0 turn=1; then both
+guards. Who enters first?
+
+:::step{why="The last write to `turn` was P0's (`turn = 1`), so P1's guard `flag0 && turn==0` is false."}
+P1 enters first; P0's guard `flag1 && turn==1` is true, so P0 spins.
+:::
+
+:::step{why="P0's guard `flag1 && turn==1` is now true, so P0 spins until P1 exits."}
+After P1's exit (`flag1 = false`) P0's guard clears and P0 enters — the order is P1, then P0.
+:::
+
+:::answer
+P1 first, P0 second — always the *last* writer of `turn` who yields, regardless of process numbering.
+:::
+::::
+
+::::example{#ex-peterson-3 level="medium" title="How fast does the guard clear?" depth="standard"}
+P0 is in the CS; P1 spins at `while (flag0 && turn == 0)`. P0 finishes the CS and runs the single exit
+statement `flag0 = false`. What is the earliest P1 can enter, and what does that say about bounded
+waiting?
+
+:::step{why="P1's guard needs `flag0` true; the moment `flag0` drops, the next guard check passes."}
+P1 enters on its very next check — no extra turn handover is needed in the two-process case.
+:::
+
+:::step{why="Peterson's exit section is just `flag[i] = false` — no turn handover is needed."}
+In the two-process case the turn value becomes irrelevant once the rival's flag is down.
+:::
+
+:::answer
+Immediately after P0's exit statement. So after requesting entry, a process waits at most one CS —
+bounded waiting with bound 1 (verified exhaustively in `oslib_c3_02.py`).
 :::
 ::::
 
@@ -329,6 +557,24 @@ achieves all three requirements for two processes but is longer. The animation s
 
 :::viz{#dekker-viz spec="os-peterson-and-locks-dekker" mode="animate" depth="standard"}
 :::
+
+::::example{#ex-dekker-1 level="medium" title="When it is your own turn" depth="standard"}
+In Dekker's algorithm, P0 has `flag0 = true` and sees `flag1 = true`, but `turn == 0` (its own turn).
+What does P0 do, and why is that safe?
+
+:::step{why="Dekker's deferral rule only applies when `turn` names the *other* process."}
+P0 does not lower its flag; it proceeds toward the CS. P1, seeing `turn == 0` (not its turn), defers.
+:::
+
+:::step{why="P1 is the one that must defer: it sees flag0 up and turn == 0, which is not its turn."}
+P1 lowers flag1 and waits for turn == 1; only then does it re-raise its flag and enter.
+:::
+
+:::answer
+P0 proceeds — the turn variable breaks the symmetry exactly once, so one of the two always goes.
+That is why Dekker (and Peterson, its compressed form) cannot deadlock when both compete.
+:::
+::::
 
 ### The bakery algorithm: n processes in software
 
@@ -349,10 +595,33 @@ P0 and P1 both execute `ticket = pmax(t) + 1` reading `t = (0, 0)` before either
 Each guard checks `(ticket[j], j) <= (ticket[i], i)`: for the higher index, the lower index is ahead.
 :::
 
+:::step{why="The comparison is (ticket[j], j) <= (ticket[i], i) — the index is the tie-break."}
+With equal tickets 3 and 3, P0 (lower index) is ahead; without the index term both would wait on each other forever.
+:::
+
 :::answer
 The lower-index process enters; the higher one waits. ME holds. But if the comparison had no index
 tie-break, both would wait for each other — deadlock. GATE 2016-1's key A: only "at most one process
 in the CS" is guaranteed.
+:::
+::::
+
+::::example{#ex-peterson-4 level="gate" title="Why not just add a third flag?" depth="standard"}
+Peterson's algorithm works for two processes with one `turn` variable. Explain why the same pattern
+does not directly extend to three processes, and what the bakery algorithm does instead.
+
+:::step{why="With three processes, `turn = j` can only defer to one named rival; the third process's relationship to the turn is undefined, and ME/progress break."}
+A single turn variable has only two meaningful values for a pair; generalising needs a total order on
+the competitors.
+:::
+
+:::step{why="The bakery algorithm creates that total order in software: ticket numbers, smallest first, ties broken by index."}
+It gives ME and (with the index tie-break) FIFO-ish bounded waiting for any n.
+:::
+
+:::answer
+Peterson is inherently two-process; for n processes use the bakery algorithm (or, in hardware, the
+ticket lock below). GATE tests exactly this boundary (2016-1).
 :::
 ::::
 
@@ -411,6 +680,24 @@ starvation-free no, FIFO no. **Common mistake:** claiming the TAS lock is FIFO o
 nothing orders the spinners.
 :::
 
+::::example{#ex-tas-2 level="easy" title="Three callers, one lock" depth="quick"}
+`lock = 0`. P2, P1 and P0 call `TAS(&lock)` in that order, each call atomic. How many of the three
+receive the old value 0?
+
+:::step{why="The first TAS (P2's) atomically reads 0 and sets lock = 1; every later call reads 1."}
+Only P2 gets 0.
+:::
+
+:::step{why="P1 and P0 each receive old = 1 and spin."}
+Exactly one process — the first atomic caller — ever observes 'free'.
+:::
+
+:::answer
+Exactly **1** — atomicity is what makes the read-and-set indivisible, so the "was free" observation
+can happen only once.
+:::
+::::
+
 ### Why the instruction must be atomic
 
 :::viz{#tasrace-viz spec="os-peterson-and-locks-tasrace" mode="animate" depth="standard"}
@@ -430,6 +717,10 @@ what the atomic version prevents.
 
 :::step{why="Both A1 reads happen before any A2 write."}
 P1.A1 (y=0), P2.A1 (y=0), P1.A2 (x=1), P1.A3 (ret 0), P2.A2 (x=1), P2.A3 (ret 0).
+:::
+
+:::step{why="Any A1 read that precedes the first A2 write returns 0."}
+With two processes both A1 reads precede the first write, so both return 0 (asserted in the check).
 :::
 
 :::answer
@@ -455,6 +746,39 @@ because a failed CAS tells the caller the current value, enabling retry loops wi
 :::viz{#cas-viz spec="os-peterson-and-locks-cas" mode="animate" depth="standard"}
 :::
 
+::::example{#ex-cas-1 level="easy" title="CAS on a free lock" depth="quick"}
+`lock = 0`. A process calls `CAS(&lock, 0, 1)`. What does it return, and what is `lock` afterwards?
+
+:::step{why="The compare succeeds (lock == expected 0), so the swap happens and CAS returns true."}
+Return value true; `lock` becomes 1.
+:::
+
+:::step{why="The spin condition `!CAS(...)` is false when CAS returns true."}
+The caller skips the loop and enters the CS immediately.
+:::
+
+:::answer
+`true`, and `lock = 1` — the process acquired the lock in one atomic step and skips the spin loop.
+:::
+::::
+
+::::example{#ex-cas-2 level="medium" title="CAS on a held lock" depth="quick"}
+`lock = 1`. A process calls `CAS(&lock, 0, 1)`. What does it return, and what is `lock` afterwards?
+
+:::step{why="The compare fails (lock is 1, not the expected 0), so no swap happens and CAS returns false."}
+Return value false; `lock` stays 1.
+:::
+
+:::step{why="The lock word is untouched on a failed CAS."}
+The caller retries `while (!CAS(&lock, 0, 1)) { }` until the holder's `lock = 0`.
+:::
+
+:::answer
+`false`, `lock` unchanged at 1 — the caller's `while (!CAS(...))` loop spins and retries. A failed CAS
+also tells the caller the current value, which is what lock-free retry loops exploit.
+:::
+::::
+
 ### Swap / exchange
 
 :::definition{#swap-instr term="Swap / exchange (XCHG)" depth="standard"}
@@ -477,6 +801,10 @@ does neither provide?
 Both guarantee ME and deadlock-freedom.
 :::
 
+:::step{why="Both primitives decide the winner with one atomic read-modify-write on the lock word."}
+Hence identical guarantees: ME and deadlock-freedom yes; starvation-freedom and FIFO no.
+:::
+
 :::answer
 Shared: ME, deadlock-free. Neither provides: starvation-freedom, FIFO order. (The ticket lock below
 is what adds bounded waiting.)
@@ -490,8 +818,28 @@ lock = 0, key = 1 for P1. P1 executes SWAP(key, lock) once. What is key, and doe
 key = 0 → the while loop does not spin → P1 enters the CS.
 :::
 
+:::step{why="If the lock had been held, key would come back 1 and the do-while would spin."}
+The old lock value landing in `key` is the whole acquisition test.
+:::
+
 :::answer
 key = 0, lock = 1; P1 enters. If lock had been 1, key would be 1 and P1 would spin.
+:::
+::::
+
+::::example{#ex-swap-2 level="medium" title="Swap against a held lock" depth="quick"}
+`lock = 1`, and P1 runs `key = 1; SWAP(&key, &lock);`. What is `key` after the swap, and does P1 enter?
+
+:::step{why="SWAP exchanges the values: `key` receives the old `lock` (1), `lock` receives 1 again."}
+key = 1, so the `while (key != 0)` loop spins.
+:::
+
+:::step{why="Each retry swaps key = 1 with lock = 1 — no progress until the holder releases."}
+The loop is `do { key = 1; SWAP(&key, &lock); } while (key != 0);`.
+:::
+
+:::answer
+key = 1 → P1 does not enter; it retries with `key = 1; SWAP(...)` until the holder sets `lock = 0`.
 :::
 ::::
 
@@ -539,6 +887,10 @@ first, second, third?
 P2 gets 0, P0 gets 1, P1 gets 2. now_serving starts at 0.
 :::
 
+:::step{why="now_serving only advances on release: `FAA(&now_serving, 1)`."}
+The spin `while (now_serving != my)` ends exactly when your ticket number comes up — first come, first served.
+:::
+
 :::answer
 P2 (ticket 0) first, then P0 (1), then P1 (2) — the ticket order, i.e. the order of the atomic calls.
 That is why the ticket lock has bounded waiting and the TAS lock does not.
@@ -553,6 +905,25 @@ GATE 2006 builds `P`/`V` on a binary semaphore with fetch-and-set: `P(S)` spins 
 switching disabled, a process spinning in `P` never yields the CPU, so the process holding the
 semaphore never runs `V`, and the system deadlocks. Hardware instructions do not remove the need for
 concurrency; they only make single steps indivisible.
+
+::::example{#ex-faa-1 level="gate" title="Why disabling context switching breaks P" depth="standard"}
+A binary semaphore is implemented with fetch-and-set: `P(S)` does `y = FAS(&S->value, 1); while (y != 0)
+{ y = FAS(&S->value, 1); }` and `V(S)` is `S->value = 0`. The kernel disables context switching inside
+`P`. Explain the deadlock (GATE 2006, key A).
+
+:::step{why="With switching disabled, the process spinning in `P` keeps the CPU forever and never yields."}
+The process that holds the semaphore (S->value == 1) never gets scheduled to run `V`.
+:::
+
+:::step{why="Atomicity of FAS only makes each single call indivisible; it cannot schedule anyone."}
+Hardware instructions remove races, not the need for concurrency.
+:::
+
+:::answer
+Spinner never yields → holder never runs `V` → deadlock. The implementation may not work when context
+switching is disabled inside `P` — exactly GATE 2006's statement (key A).
+:::
+::::
 
 ## Spinlocks, busy waiting, and the mutex lock
 
@@ -575,6 +946,44 @@ kernel, or on a multi-core machine where the spinner does not take the CPU away 
 
 In the animation P1 holds the lock for 10 time units and P0 burns all 10 spinning — with a mutex, P0
 would have slept and the CPU would have done other work.
+
+::::example{#ex-spin-1 level="easy" title="Count the wasted units" depth="quick"}
+P1 holds a TAS spinlock for 7 time units. P0 wants in and calls `TAS` once per time unit, spinning
+between calls. How many time units of CPU does P0 waste?
+
+:::step{why="Each of the 7 TAS calls returns old = 1 (the lock is held) and costs one full unit of spinning."}
+7 calls × 1 unit = 7 wasted units.
+:::
+
+:::step{why="A mutex would have blocked P0, costing two context switches instead of 7 burned units."}
+That is the trade-off: spinning is cheap for very short waits, expensive for long ones.
+:::
+
+:::answer
+**7** — every unit the holder is inside, the spinner burns. A mutex would have slept P0 for those 7
+units at zero CPU cost.
+:::
+::::
+
+::::example{#ex-spin-2 level="medium" title="When spinning is the right choice" depth="standard"}
+Two designs protect a kernel data structure: a TAS spinlock and a mutex that sleeps the waiter. The
+expected wait is 2 microseconds; a context switch costs 5 microseconds. Which do you pick, and when
+would you switch to the other?
+
+:::step{why="Spinning costs the waiter a full CPU for the whole wait; sleeping costs two context switches (block + wake)."}
+If the wait (2 µs) is shorter than a context switch (5 µs), spinning is cheaper — and on a multi-core
+machine the spinner does not even take the CPU away from the holder.
+:::
+
+:::step{why="On a single core a spinner steals the CPU from the very process that would release the lock."}
+So on one core with long waits, sleeping (mutex) is strictly better; spinning wins on multi-core or for tiny critical sections.
+:::
+
+:::answer
+Spinlock here. Switch to a mutex when waits can be long (e.g. user-visible I/O): then burning a whole
+time slice per wait is far more expensive than a context switch.
+:::
+::::
 
 :::definition{#mutex-lock term="Mutex lock (blocking lock)" depth="standard"}
 A **mutex lock** has two states (locked/unlocked) and a queue of waiters. `lock()`: if unlocked, take
@@ -632,9 +1041,32 @@ of possible final values, and what does the mutex change?
 Any value from 100000 (every update lost except one thread's) up to 200000 is possible.
 :::
 
+:::step{why="The mutex serialises the read-modify-write, so no increment is lost."}
+The C program compiled in the check prints exactly counter=200000.
+:::
+
 :::answer
 Without a lock the result is nondeterministic and ≤ 200000; with the mutex it is exactly 200000
 (asserted by running the C program in the check).
+:::
+::::
+
+::::example{#ex-mutex-2 level="medium" title="Who does unlock wake?" depth="standard"}
+Three threads are blocked on a pthread mutex. The holder calls `pthread_mutex_unlock`. How many waiters
+are woken, and is the choice FIFO?
+
+:::step{why="A mutex unlock releases the lock and wakes exactly one waiter from the wait queue."}
+One waiter. POSIX does not guarantee which one or FIFO order — that is a fairness property the ticket
+lock (above) provides and a plain mutex does not.
+:::
+
+:::step{why="pthread_mutex_lock blocks the caller and enqueues it while the mutex is held."}
+The wait queue plus the wake-one rule is what removes busy waiting while keeping ME.
+:::
+
+:::answer
+Exactly one waiter, chosen arbitrarily (not necessarily FIFO) — mutexes give mutual exclusion and no
+busy waiting, but no fairness guarantee.
 :::
 ::::
 
@@ -669,10 +1101,67 @@ delay? When would H start with priority inheritance?
 H starts at t=7, delayed 5 units: 4 by M and 1 by the rest of L's critical section.
 :::
 
+:::step{why="M needs no lock, so once H blocks, M is simply the highest READY process."}
+H's effective priority is capped by the lock holder's priority — that is the inversion.
+:::
+
 :::answer
 H starts at t=7; the delay beyond L's critical section is caused by M (2–6). With priority
 inheritance, L would run at H's priority while holding the lock, M would never preempt it, L would
 release at t=3 and H would start at t=3.
+:::
+::::
+
+::::example{#ex-prio-2 level="medium" title="A second inversion schedule" depth="standard"}
+One core, priority scheduler. L (low) takes the lock at t = 0 and needs 4 units of CPU in its CS. H
+(high) arrives at t = 1, needs the lock, and would run 3 units once it gets it. M (medium, needs no
+lock) arrives at t = 1 and needs 3 units. When does H start running, without priority inheritance?
+
+:::step{why="L runs 0–1; at t = 1 H preempts but immediately blocks on the lock, so the highest READY process is M."}
+M runs 1–4; then L (still holding the lock) resumes and finishes its CS at t = 7.
+:::
+
+:::step{why="Only at t = 7 does L release the lock; H, now the highest ready process, starts then."}
+H starts at t = 7, although it arrived at t = 1.
+:::
+
+:::answer
+H starts at **t = 7** — delayed 6 units, of which 3 were M's run (pure inversion).
+:::
+::::
+
+::::example{#ex-prio-3 level="medium" title="The same schedule with inheritance" depth="standard"}
+Same scenario as the previous example, but with priority inheritance: while L holds the lock, L runs at
+H's priority. When does H start now?
+
+:::step{why="At t = 1, L inherits H's high priority, so M (medium) can no longer preempt it."}
+L runs 1–4 uninterrupted, finishes its CS and releases the lock at t = 4.
+:::
+
+:::step{why="No-inheritance schedule: L 0–1, M 1–4, L 4–7, H from 7."}
+With inheritance, L is never preempted by M after t = 1, so L finishes at t = 4 and H starts at t = 4.
+:::
+
+:::answer
+H starts at **t = 4** — it waits only for the rest of L's critical section, never for M.
+:::
+::::
+
+::::example{#ex-prio-4 level="easy" title="How much of the delay was M's fault?" depth="quick"}
+In the lesson's animation, H arrives at t = 2 and starts at t = 7. L's critical section needed 3 units
+in total. How many of H's 5 delayed units were caused by M rather than by L's own critical section?
+
+:::step{why="H waited 5 units (t = 2 → 7). Of those, M ran 2–6, i.e. 4 units; the remaining 1 unit (6–7) was the tail of L's critical section."}
+The delay splits as 4 units of M plus 1 unit of L's CS tail.
+:::
+
+:::step{why="L's CS consumed CPU 0–2 and 6–7 (3 units); it was preempted 2–6 by M."}
+Of H's 5-unit wait, 4 units are attributable to M and 1 to the tail of L's CS.
+:::
+
+:::answer
+**4 units** (M ran 2–6 while H, the highest-priority process, waited). The remaining 1 unit was the
+tail of L's critical section (6–7).
 :::
 ::::
 
@@ -735,6 +1224,10 @@ Both processes pass both checks (each resource still free at each check), then b
 then both use both resources at S5/Q5.
 :::
 
+:::step{why="A deadlock interleaving also exists: S1, Q1, S2, Q2 leaves each process spinning on a resource the other holds."}
+Both facts (ME violated, deadlock possible) come from the same check-then-set gap; the exchanged version removes the deadlock but not the race.
+:::
+
 :::answer
 No — the interleaving above has both using R1 and R2 simultaneously. The full enumeration (all
 C(14,7) = 3432 interleavings, in `oslib_c3_02.py`) finds ME violations and also deadlock
@@ -782,6 +1275,43 @@ A non-competing rival can block entry forever.
 
 :::answer
 Mutual exclusion but not progress — key A of GATE 2010.
+:::
+::::
+
+::::example{#ex-code-1 level="medium" title="S1 == S2 with a single competitor" depth="standard"}
+P1 runs `while (S1 == S2); CS; S1 = S2;` and P2 runs `while (S1 != S2); CS; S2 = not S1;`. Initially
+S1 = S2 = 1, and P2 is in its remainder section the whole time. What happens to P1?
+
+:::step{why="P1's guard `S1 == S2` is true (1 == 1), so P1 spins; the only statement that flips S2 is P2's exit, which never runs."}
+P1 spins forever although nobody is in the CS — progress fails (GATE 2010's construct, key A).
+:::
+
+:::step{why="ME still holds: whenever one process is inside, it has flipped the S1/S2 relation, so the other's guard blocks."}
+Verified by enumerating all 4 initial assignments and all interleavings in `oslib_c3_02.py`.
+:::
+
+:::answer
+P1 is stuck at its guard: mutual exclusion holds, progress does not.
+:::
+::::
+
+::::example{#ex-code-2 level="gate" title="Starvation at a TAS lock" depth="standard"}
+P0 and P1 use the TAS spinlock. P0 enters the CS twice in a row while P1 is spinning, because each
+time P0 releases, P0's next TAS happens to run before P1's. Which requirement fails, and why can't the
+TAS lock prevent it?
+
+:::step{why="Bounded waiting requires a bound on how many times others enter after your request; here P0 can re-acquire arbitrarily often."}
+P1's waiting is unbounded — starvation.
+:::
+
+:::step{why="Nothing in `while (TAS(&lock));` orders the spinners; whoever's TAS runs first after a release wins."}
+The lock guarantees ME and deadlock-freedom only (GATE 2002 b66(ii), 2009). The ticket lock below is
+the hardware fix.
+:::
+
+:::answer
+Bounded waiting fails (starvation is possible). TAS has no queue, so no fairness — only the ticket lock
+gives FIFO bounded waiting.
 :::
 ::::
 
@@ -923,44 +1453,123 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 
 :::practice{id="nx-os-03-02-q01" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q02" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q03" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q04" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q05" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q06" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q07" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q08" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q09" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q10" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q11" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q12" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q13" depth="standard"}
 :::
-
 :::practice{id="nx-os-03-02-q14" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q15" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q16" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q17" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q18" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q19" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q20" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q21" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q22" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q23" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q24" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q25" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q26" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q27" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q28" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q29" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q30" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q31" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q32" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q33" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q34" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q35" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q36" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q37" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q38" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q39" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q40" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q41" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q42" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q43" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q44" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q45" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q46" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q47" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q48" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q49" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q50" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q51" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q52" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q53" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q54" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q55" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q56" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q57" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q58" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q59" depth="standard"}
+:::
+:::practice{id="nx-os-03-02-q60" depth="standard"}
 :::
 
 ## Summary

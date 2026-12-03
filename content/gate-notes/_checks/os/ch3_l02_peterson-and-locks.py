@@ -232,6 +232,107 @@ assert _prio_inversion_start(False) == P["nx-os-03-02-q12"]["answer"] == 7
 assert _prio_inversion_start(True) == 3
 assert P["nx-os-03-02-q13"]["answer"] == ["A", "C"]
 assert P["nx-os-03-02-q14"]["answer"] == "B" and it07()
+
+# ── Practice answers q15–q60, re-derived ────────────────────────────────────
+# Peterson traces via the interleaving engine: the last writer of turn yields.
+def _first_in_cs(order, turn0=0):
+    progs = [L.prog_peterson(0), L.prog_peterson(1)]
+    raw = V.run_order(progs, L.initial(2, turn0), order, [3, 3])
+    for _p, _spin, cs, _sv, _pcs in raw:
+        if cs:
+            return cs[0]
+    raise AssertionError("nobody entered")
+
+assert P["nx-os-03-02-q15"]["answer"] == "A" and L.violates_me(seen3, 2, [3, 3])
+assert P["nx-os-03-02-q16"]["answer"] == 0 == _first_in_cs([0, 1, 0, 1, 0, 1])
+assert P["nx-os-03-02-q17"]["answer"] == 1 == _first_in_cs([1, 1, 0, 0, 1, 0])
+assert P["nx-os-03-02-q18"]["answer"] == "A"
+assert P["nx-os-03-02-q19"]["answer"] == ["C", "D"]  # alternation/lock2 stuck, peterson/tas not
+assert P["nx-os-03-02-q20"]["answer"] == 3  # three A1 reads before any A2 all see 0
+assert P["nx-os-03-02-q21"]["answer"] == "C" and tas_starve
+assert L.cas(0, 0, 1) == (1, True) and P["nx-os-03-02-q22"]["answer"] == 1
+assert L.cas(1, 0, 1) == (1, False) and P["nx-os-03-02-q23"]["answer"] == 0
+assert L.xchg(1, 1) == (1, 1) and P["nx-os-03-02-q24"]["answer"] == 1
+assert P["nx-os-03-02-q25"]["answer"] == ["A", "B"]
+_tk = {}
+_n = 0
+for _p in (1, 0, 2):  # q26: FAA order P1, P0, P2
+    _old, _n = L.fetch_add(_n, 1)
+    _tk[_p] = _old
+assert _tk == {1: 0, 0: 1, 2: 2} and P["nx-os-03-02-q26"]["answer"] == min(_tk, key=_tk.get) == 1
+_ns = 0
+for _ in range(2):  # q27: two releases
+    _o, _ns = L.fetch_add(_ns, 1)
+assert _ns == 2 and P["nx-os-03-02-q27"]["answer"] == 2
+assert P["nx-os-03-02-q28"]["answer"] == "B" and ev[4]["L"] == 0 and ev[5]["L"] == 1
+assert P["nx-os-03-02-q29"]["answer"] == ["B", "C"]
+assert P["nx-os-03-02-q30"]["answer"] == 7
+assert P["nx-os-03-02-q31"]["answer"] == "B"
+assert P["nx-os-03-02-q32"]["answer"] == "B"
+
+
+def _prio_start(hold, h_arr, m_need, m_arr, inherit):
+    # one core, priority scheduler, unit steps; L holds the lock and needs `hold`
+    # units in its CS; H arrives at h_arr and needs the lock; M arrives at m_arr.
+    left, t, lock = {"L": hold, "M": m_need}, 0, "L"
+    while True:
+        ready = [p for p in ("H", "M", "L")
+                 if (p != "H" or (t >= h_arr and lock is None)) and (p == "H" or (left.get(p, 0) > 0 and (p == "L" or t >= m_arr)))]
+        if "H" in ready:
+            return t
+        prio = {"M": 2, "L": 3 if inherit and t >= h_arr else 1}
+        p = max(ready, key=lambda x: prio[x])
+        left[p] -= 1
+        t += 1
+        if p == "L" and left["L"] == 0:
+            lock = None
+
+
+assert _prio_start(4, 1, 3, 1, False) == P["nx-os-03-02-q33"]["answer"] == 7   # ex-prio-2
+assert _prio_start(4, 1, 3, 1, True) == P["nx-os-03-02-q34"]["answer"] == 4    # ex-prio-3
+assert _prio_inversion_start(False) == 7 and _prio_inversion_start(True) == 3  # lesson animation
+assert P["nx-os-03-02-q35"]["answer"] == "A"
+assert P["nx-os-03-02-q36"]["answer"] == "A" and me_b and equal_b
+assert P["nx-os-03-02-q37"]["answer"] == 0  # (3,0) <= (3,1): lower index first
+assert P["nx-os-03-02-q38"]["answer"] == "B" and me01x and not dead01x
+_raw = L.res_trace(["S1", "Q3", "S2", "Q4", "S3", "Q1", "S4", "Q2", "S5", "Q5"])
+assert _raw[8]["cs"] == ["P1"] and _raw[9]["cs"] == ["P2"] and P["nx-os-03-02-q39"]["answer"] == 2
+assert P["nx-os-03-02-q40"]["answer"] == "A" and me10 and not prog10
+assert P["nx-os-03-02-q41"]["answer"] == ["A"] and it07()
+assert 3 * 50000 == P["nx-os-03-02-q42"]["answer"] == 150000
+assert P["nx-os-03-02-q43"]["answer"] == "B"  # Peterson is pure software
+assert P["nx-os-03-02-q44"]["answer"] == "A"
+_lock, _rets = 0, []
+for _who in ("P0TAS", "P1TAS", "P0REL", "P1TAS"):  # q45
+    if _who.endswith("TAS"):
+        _old, _lock = L.tas(_lock)
+        _rets.append(_old)
+    else:
+        _lock = 0
+assert _rets == [0, 1, 0] and P["nx-os-03-02-q45"]["answer"] == sum(1 for r in _rets[:-1] if r != 0) == 1
+assert P["nx-os-03-02-q46"]["answer"] == ["A", "B", "C", "D"]
+assert P["nx-os-03-02-q47"]["answer"] == "A"
+assert P["nx-os-03-02-q48"]["answer"] == 1  # after P0's exit turn=1: P1 enters once
+assert P["nx-os-03-02-q49"]["answer"] == "B"
+assert 2 * 1000 == P["nx-os-03-02-q50"]["answer"] == 2000
+assert P["nx-os-03-02-q51"]["answer"] == "A"
+assert P["nx-os-03-02-q52"]["answer"] == ["A", "B"] and tas_me and tas_starve
+assert P["nx-os-03-02-q53"]["answer"] == 4  # M ran 2-6 = 4 units (ex-prio-4)
+assert P["nx-os-03-02-q54"]["answer"] == "B" and any(w == [0, 1] for _, w in L.stuck_states(seen2, trans2, [2, 2], 2, [4, 4]))
+# q55: after both guards in the q16 interleaving exactly one process spins
+_st = L.initial(2, 0)
+_st, _pc0 = L.step_once(_st, L.prog_peterson(0), 0, 0)   # P0 flag0
+_st, _pc1 = L.step_once(_st, L.prog_peterson(1), 1, 0)   # P1 flag1
+_st, _pc0 = L.step_once(_st, L.prog_peterson(0), 0, 1)   # P0 turn=1
+_st, _pc1 = L.step_once(_st, L.prog_peterson(1), 1, 1)   # P1 turn=0
+_r0 = L.step_once(_st, L.prog_peterson(0), 0, 2)         # P0 guard
+_r1 = L.step_once(_st, L.prog_peterson(1), 1, 2)         # P1 guard
+assert (_r0 is not None) and (_r1 is None) and P["nx-os-03-02-q55"]["answer"] == 1
+assert P["nx-os-03-02-q56"]["answer"] == "B"
+assert P["nx-os-03-02-q57"]["answer"] == ["C", "D"]
+assert P["nx-os-03-02-q58"]["answer"] == 2
+assert P["nx-os-03-02-q59"]["answer"] == "B"
+assert P["nx-os-03-02-q60"]["answer"] == 2 and r1 == 0 and r2 == 0
 for q in P.values():
     assert q["blocks"], q["id"]
     assert q["solution"] and q["common_wrong"], q["id"]

@@ -191,6 +191,9 @@ it applies only to pure XOR/XNOR expressions. A complement over an AND or OR, as
 an $\oplus\, 1$ on a variable of the XOR; expand it first.
 :::
 
+:::viz{#bubble-viz spec="xor-bubble-count" mode="animate" depth="standard"}
+:::
+
 ### XOR as arithmetic modulo 2
 
 :::derivation{#gf2 of="XOR and AND in ordinary arithmetic" depth="standard"}
@@ -290,6 +293,23 @@ No. The bubble count applies only to pure XOR/XNOR expressions.
 :::
 ::::
 
+::::example{#ex-ci-table level="medium" title="Prove x′ ⊕ y = x ⊙ y on all four rows" depth="standard"}
+Show by perfect induction that $x' \oplus y = x \odot y$.
+
+:::step{why="Build the four rows and evaluate both sides side by side."}
+Rows $(x,y)$ = 00, 01, 10, 11: $x' \oplus y$ gives 1, 0, 0, 1 and $x \odot y$ gives 1, 0, 0, 1.
+:::
+
+:::step{why="The columns are identical, so the identity holds on every row."}
+Both are 1 exactly on rows 00 and 11, which is the definition of XNOR.
+:::
+
+:::answer
+$x' \oplus y = x \odot y$ on all four rows.
+:::
+
+::::
+
 ### Worked examples: XOR algebra
 
 ::::example{#ex-xor-cancel level="easy" title="Cancel in pairs" depth="quick"}
@@ -357,6 +377,9 @@ the moment an AND or OR sits between XORs, as in $(x + y) \oplus x$; expand thos
 (here $x + y = x \oplus y \oplus xy$, so the expression is $y \oplus xy = x'y$).
 :::
 
+:::viz{#flatten-viz spec="xor-flatten" mode="animate" depth="standard"}
+:::
+
 ::::example{#ex-xor-or-trap level="gate" title="Edge case: OR inside an XOR" depth="standard"}
 Is $x + (y \oplus z) = (x + y) \oplus (x + z)$?
 
@@ -375,6 +398,39 @@ What is true: $x(y \oplus z) = xy \oplus xz$, and $x + (y \oplus z) = x \oplus (
 :::answer
 No: OR does not distribute over XOR (it fails whenever $x = 1$).
 :::
+::::
+
+::::example{#ex-xor-nest level="medium" title="A nested XOR simplifies by cancelling" depth="standard"}
+Simplify $((a \oplus b) \oplus a) \oplus (b \oplus b)$.
+
+:::step{why="Inside the first bracket, a ⊕ a cancels by self-cancellation."}
+$(a \oplus b) \oplus a = b$.
+:::
+
+:::step{why="b ⊕ b = 0, and b ⊕ 0 = b by the identity law."}
+$b \oplus 0 = b$.
+:::
+
+:::answer
+$b$.
+:::
+::::
+
+::::example{#ex-xor-xnor-mix level="gate" title="XOR of a function with its complement" depth="standard"}
+Simplify $(x \oplus y) \oplus (x \odot y)$.
+
+:::step{why="x ⊙ y is by definition (x ⊕ y)′, the complement of x ⊕ y."}
+So the expression is $u \oplus u'$ with $u = x \oplus y$.
+:::
+
+:::step{why="Complementary inputs always differ, so u ⊕ u′ = 1 on every row."}
+Check row 11: $u = 0$, $u' = 1$, $0 \oplus 1 = 1$.
+:::
+
+:::answer
+$1$ (a tautology).
+:::
+
 ::::
 
 :::note{#recap-xor-laws title="Recap" depth="quick"}
@@ -508,6 +564,39 @@ $n = 4$: $B$ (unchanged). $n = 5$: $0$. So the string is unchanged when the numb
 :::
 ::::
 
+::::example{#ex-par-even level="medium" title="How many rows give even parity?" depth="standard"}
+On how many of the 16 rows is $x_1 \oplus x_2 \oplus x_3 \oplus x_4 = 0$?
+
+:::step{why="The XOR is 0 exactly when an even number of inputs are 1: 0, 2 or 4 ones."}
+Count the rows: $\binom{4}{0} + \binom{4}{2} + \binom{4}{4} = 1 + 6 + 1$.
+:::
+
+:::step{why="That is half of the 16 rows, as it must be: odd and even weights split the rows equally."}
+$8$ rows.
+:::
+
+:::answer
+$8$.
+:::
+::::
+
+::::example{#ex-par-move level="gate" title="Move one term across in a parity equation" depth="standard"}
+If $a \oplus b \oplus c = 1$, what does $a \oplus b$ equal?
+
+:::step{why="XOR both sides of the equation with c (cancellation: c ⊕ c = 0)."}
+$a \oplus b = 1 \oplus c$.
+:::
+
+:::step{why="XOR with 1 inverts, so 1 ⊕ c = c′."}
+$a \oplus b = c'$.
+:::
+
+:::answer
+$c'$ (the two sides of a parity equation always differ, never agree).
+:::
+
+::::
+
 :::note{#recap-parity title="Recap" depth="quick"}
 An XOR chain is 1 iff an odd number of inputs are 1 (0 means even, not "a multiple of 4"). $k$
 copies of $B$ XOR to $B$ if $k$ is odd, else 0; $n$ operations means $n + 1$ copies.
@@ -541,7 +630,7 @@ $$
 Another reading: the chain is 1 exactly when the number of **0s** among the inputs is even.
 :::
 
-:::viz{#xnorchain-viz spec="xnor-chain" mode="static" depth="standard"}
+:::viz{#xnorchain-viz spec="xnor-chain" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: XNOR chains
@@ -608,6 +697,23 @@ Gate: $(0 \oplus 0 \oplus 0)' = 1$.
 :::answer
 They differ (0 vs 1); for three inputs they are complements on every row.
 :::
+::::
+
+::::example{#ex-xc-eval4 level="medium" title="Evaluate a four-variable XNOR chain" depth="standard"}
+Evaluate $0 \odot 1 \odot 1 \odot 1$.
+
+:::step{why="Four variables is an even count, so the ⊙ chain is the complement of the ⊕ chain."}
+The XOR chain gives $0 \oplus 1 \oplus 1 \oplus 1 = 1$ (three 1s, odd).
+:::
+
+:::step{why="The XNOR chain flips that answer once."}
+$0 \odot 1 \odot 1 \odot 1 = 1' = 0$.
+:::
+
+:::answer
+$0$.
+:::
+
 ::::
 
 :::trap{#trap-xnor-convention title="An n-input XNOR gate is not always the XNOR chain" depth="quick"}
@@ -760,6 +866,44 @@ Associative but not commutative: the two properties are independent.
 :::
 ::::
 
+::::example{#ex-op-xor-table level="easy" title="Read the properties of column 0110" depth="quick"}
+An operator has the column 0, 1, 1, 0 for rows 00, 01, 10, 11. Which of commutative, associative,
+idempotent hold?
+
+:::step{why="Rows 01 and 10 both give 1, so x ⋆ y = y ⋆ x: commutative."}
+commutative ✓.
+:::
+
+:::step{why="The 8-row bracketing test passes for XOR (associativity theorem above)."}
+associative ✓.
+:::
+
+:::step{why="Idempotent would need x ⋆ x = x; here 0 ⋆ 0 = 0 but 1 ⋆ 1 = 0 ≠ 1."}
+not idempotent.
+:::
+
+:::answer
+Commutative and associative, not idempotent: the column 0110 is XOR.
+:::
+::::
+
+::::example{#ex-op-nor-row level="medium" title="NOR fails associativity on one row" depth="standard"}
+Show with a single row that NOR is not associative.
+
+:::step{why="Compute (0 ↓ 0) ↓ 1: 0 ↓ 0 = 1, then 1 ↓ 1 = 0."}
+First bracketing: $0$.
+:::
+
+:::step{why="Compute 0 ↓ (0 ↓ 1): 0 ↓ 1 = 0, then 0 ↓ 0 = 1."}
+Second bracketing: $1$.
+:::
+
+:::answer
+At (0, 0, 1) the two bracketings give 0 and 1, so NOR is not associative (it is commutative, though).
+:::
+
+::::
+
 :::note{#recap-ops title="Recap" depth="quick"}
 Commutative: rows 01 and 10 agree. Associative: compare both bracketings on 8 rows. AND, OR, XOR,
 XNOR are both; NAND, NOR are commutative only; implication is neither.
@@ -785,6 +929,9 @@ already know about that friend applies at once.
 :::definition{#nested term="Method: nested expressions" depth="quick"}
 Evaluate a nest such as $f(f(x + y, y), z)$ **from the inside out**: simplify the inner call to a
 short expression, substitute it, simplify again. Simplifying at every level keeps the algebra small.
+:::
+
+:::viz{#defop-viz spec="defined-operator" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: defined and nested operators
@@ -869,6 +1016,39 @@ $xy$ and $x + y$: NOR alone builds AND and OR (Lesson 5 makes this systematic).
 :::
 ::::
 
+::::example{#ex-def-andnot level="gate" title="x ∘ y = xy′: neither commutative nor associative" depth="standard"}
+Define $x \circ y = xy'$. Is $\circ$ commutative? Associative?
+
+:::step{why="Compare rows 01 and 10: 0 ∘ 1 = 0 but 1 ∘ 0 = 1."}
+Not commutative.
+:::
+
+:::step{why="(x ∘ y) ∘ z = (xy′)z′ = xy′z′, while x ∘ (y ∘ z) = x(yz′)′ = xy′ + xz."}
+The two forms differ, e.g. at $x = 1, y = 0, z = 1$: first is 0, second is 1.
+:::
+
+:::answer
+Neither commutative nor associative.
+:::
+::::
+
+::::example{#ex-def-imp-nest level="gate" title="A nested implication simplifies to x" depth="standard"}
+Let $f(x, y) = x' + y$. Simplify $f(f(x, y), x)$.
+
+:::step{why="Evaluate the inner call first: a = f(x, y) = x′ + y."}
+$f(a, x) = a' + x$.
+:::
+
+:::step{why="a′ = (x′ + y)′ = xy′, and xy′ + x = x by absorption."}
+$f(f(x, y), x) = xy' + x = x$.
+:::
+
+:::answer
+$x$.
+:::
+
+::::
+
 :::note{#recap-defined title="Recap" depth="quick"}
 Identify a defined operator by its four outputs, then use its laws. Evaluate nests from the inside
 out, simplifying at every level.
@@ -928,8 +1108,9 @@ All sixteen previous-year questions, grouped by idea. Try each before opening th
 
 ## Practice
 
-Our own questions in GATE formats: warm-ups first, then exam-level questions, then two that need
-care.
+Sixty of our own questions in GATE formats (MCQ, MSQ and NAT, 1 and 2 marks): warm-ups
+first, then exam-level questions, then the ones that need care with complement counts,
+copy counts and operator tables.
 
 :::practice{id="nx-dl-02-03-q01" depth="standard"}
 :::
@@ -956,6 +1137,159 @@ care.
 :::
 
 :::practice{id="nx-dl-02-03-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-03-q60" depth="standard"}
 :::
 
 ## Summary

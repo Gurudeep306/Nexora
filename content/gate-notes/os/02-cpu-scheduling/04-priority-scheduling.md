@@ -175,6 +175,41 @@ arrived earlier goes first (that is FCFS among equals, the usual default).
 :::
 ::::
 
+::::example{#ex-np-late level="easy" title="A more important process arrives too late" depth="quick"}
+A arrives at 0 (burst 6, priority 2), B at 2 (burst 3, priority 1); smaller is higher. Non-preemptive
+priority scheduling. When does B run?
+
+:::step{why="At 0 only A has arrived, and without preemption the running burst always finishes first."}
+A runs 0–6, even though B (priority 1, more important) arrives at 2.
+:::
+
+:::step{why="At 6 A's burst ends; B is the only ready process."}
+B runs 6–9.
+:::
+
+:::answer
+B runs 6–9. Waiting times A 0, B 4, average 2. In the non-preemptive form, an arrival can never interrupt
+a running burst, however important it is.
+:::
+::::
+
+::::example{#ex-np-tie level="easy" title="Equal priorities go by arrival order" depth="quick"}
+P1 arrives at 0 (burst 4, priority 2), P2 at 1 (3, 2), P3 at 2 (2, 2). Non-preemptive priority. Draw the
+schedule and the average waiting time.
+
+:::step{why="P1 is alone at 0 and runs to 4."}
+P1 0–4.
+:::
+
+:::step{why="At 4, P2 and P3 tie at priority 2; the earlier arrival goes first."}
+P2 4–7, then P3 7–9.
+:::
+
+:::answer
+Waiting times 0, 3, 5; average $8/3 \approx 2.67$. Ties are broken FCFS unless the question says otherwise.
+:::
+::::
+
 ## Preemptive priority scheduling
 
 Now picture the same emergency room as before, but with a rule posted on the wall: the moment a more
@@ -195,8 +230,8 @@ is not done. The same rule appears in SRTF, where an arrival preempts only if it
 shorter than the running process's remaining time.
 
 **Why it matters in GATE:** GATE 2017 is exactly this — five processes, preemptive priority, and the
-average waiting time comes out to 29; watch it worked step by step in the scenes `os-prio-pyq-2017` and
-`os-prio-pyq-2017b` at the end of the lesson. **Common mistake:** preempting on an equal priority; only
+average waiting time comes out to 29; watch it worked step by step in the two animated walkthroughs at
+the end of the lesson. **Common mistake:** preempting on an equal priority; only
 a strictly higher priority preempts.
 
 The whole decision fits in nine lines of code. The animation runs the running example through them,
@@ -387,6 +422,25 @@ low-priority one.
 :::
 ::::
 
+::::example{#ex-pp-tail level="medium" title="After the last arrival, finish in priority order" depth="standard"}
+A arrives at 0 (burst 5, priority 3), B at 1 (2, 2), C at 2 (4, 1); smaller is higher. Preemptive
+priority. Draw the schedule and the average waiting time.
+
+:::step{why="At 1, B (2) is strictly better than A (3)."}
+A 0–1, B 1–2. At 2, C (1) is strictly better than B (2): C runs 2–6 and finishes.
+:::
+
+:::step{why="At 6 the ready processes are B (2, 1 left) and A (3, 4 left). No more arrivals exist."}
+B 6–7, then A 7–11.
+:::
+
+:::answer
+Gantt chart A 0–1, B 1–2, C 2–6, B 6–7, A 7–11. Waiting times: A $11 - 0 - 5 = 6$, B $7 - 1 - 2 = 4$,
+C 0; average $10/3 \approx 3.33$. After the last arrival the tail is plain priority order, like the
+non-preemptive form.
+:::
+::::
+
 ## Priority with I/O
 
 Think of a doctor on ward rounds. While the doctor walks the ward, a nurse's pager can interrupt: the
@@ -431,6 +485,28 @@ A runs 7–9 and finishes at 9. B runs 9–11, does I/O 11–13 (the CPU idles),
 A 9, B 15, C 7. The two returns at 5 are the key moments; forgetting that an I/O return can preempt gives
 B the CPU until 7 and wrong finish times. Check: CPU work $4 + 6 + 3 = 13$ plus idle time 2 (11 to 13)
 gives 15. ✓
+:::
+::::
+
+::::example{#ex-prio-io2 level="medium" title="A high-priority process returns from I/O mid-run" depth="standard"}
+A arrives at 0 with bursts CPU 3, I/O 2, CPU 2 and priority 2; B arrives at 1 with CPU 2, I/O 3, CPU 3
+and priority 1 (highest). Each has its own I/O device. Preemptive priority. Find the finish times.
+
+:::step{why="A runs 0–1 (1 of its 3 units); B (1) arrives at 1 and preempts A."}
+B runs 1–3 and starts its I/O until 6.
+:::
+
+:::step{why="A is the only ready process: it finishes its first burst 3–5 and does I/O 5–7."}
+The CPU idles 5–6.
+:::
+
+:::step{why="At 6 B returns from I/O with priority 1, strictly better than anything ready."}
+B runs 6–9 and finishes. At 7 A returns but B is running and better: A runs 9–11 and finishes.
+:::
+
+:::answer
+A finishes at 11, B at 9. Waiting time in the ready queue: A 4 (1–3 and 7–9), B 0. B's I/O return at 6
+is the decision point that puts it ahead of A.
 :::
 ::::
 
@@ -544,6 +620,25 @@ which L did not even need.
 :::
 ::::
 
+::::example{#ex-aging-stream level="medium" title="Beating a priority stream by aging" depth="standard"}
+Priority numbers run from 0 (best) upwards. A process P enters the ready queue with number 60 while a
+steady stream of processes at number 10 keeps the CPU busy. Aging drops a waiting process's number by 1
+every 5 ms. (a) After how long is P strictly better than the stream? (b) After how long does it reach 0?
+
+:::step{why="Strictly better than 10 means number 9 or less: $60 - 9 = 51$ drops."}
+$51 \times 5 = 255$ ms. (At 250 ms P merely ties at 10.)
+:::
+
+:::step{why="Reaching 0 needs 60 drops."}
+$60 \times 5 = 300$ ms.
+:::
+
+:::answer
+(a) 255 ms — the formula $(p - s + 1) \cdot k$ with $p = 60$, $s = 10$, $k = 5$. (b) 300 ms — the
+theorem's bound $p \cdot k$. Usually beating the stream (a) is all that matters.
+:::
+::::
+
 ::::example{#ex-wait-prio level="gate" title="Priority equal to waiting time (GATE 2013 style)" depth="standard"}
 A scheduler sets every process's priority to the time it has waited so far (larger is higher), starting
 at 0 for everybody, and re-evaluates every $T = 2$ time units (or when the running process ends). P1, P2,
@@ -615,6 +710,42 @@ things fair *within* a level.
 :::
 ::::
 
+::::example{#ex-prio-rr-q1 level="medium" title="Quantum 1 among equals" depth="standard"}
+A (0, 4, priority 1), B (0, 3, 1) and C (1, 3, 2) are scheduled with preemptive priority and round robin
+with quantum 1 among equal priorities; 1 is higher. Find the schedule and the average waiting time.
+
+:::step{why="Priority 1 first, alternating every unit: A, B, A, B, A, B, A."}
+A 0–1, B 1–2, A 2–3, B 3–4, A 4–5, B 5–6, A 6–7 (A done at 7, B done at 6).
+:::
+
+:::step{why="Only then does the priority-2 queue run: C 7–10."}
+:::
+
+:::answer
+Completion times A 7, B 6, C 10. Waiting times A $7 - 0 - 4 = 3$, B $6 - 0 - 3 = 3$, C $10 - 1 - 3 = 6$;
+average $12/3 = 4$. A small quantum among equals means more context switches but the same total waiting
+here.
+:::
+::::
+
+::::example{#ex-rr-levels level="easy" title="The lower level waits out the whole upper level" depth="quick"}
+H1 arrives at 0 (burst 2, priority 1), L at 1 (burst 3, priority 2), H2 at 2 (burst 2, priority 1).
+Preemptive priority with round robin (quantum 4) among equals. When does L run?
+
+:::step{why="While any priority-1 process is ready, the priority-2 process L cannot run at all."}
+H1 0–2, H2 2–4.
+:::
+
+:::step{why="At 4 the priority-1 queue is empty."}
+L runs 4–7.
+:::
+
+:::answer
+L runs 4–7 and finishes at 7; its waiting time is 3. Round robin inside a level does not protect a level
+from a busy higher level.
+:::
+::::
+
 ## Priority inversion: when priorities backfire
 
 Picture the key of the VIP room hanging on the intern's desk. The intern (low priority) has it and is
@@ -660,6 +791,25 @@ L runs 1–3 and releases the lock at 3; H takes it at once.
 :::answer
 Without inheritance H gets the lock at 13; with inheritance at 3. The 10 extra units are exactly M's
 burst: a process less important than H decided how long H waited.
+:::
+::::
+
+::::example{#ex-inversion2 level="medium" title="Inversion arithmetic with different numbers" depth="standard"}
+L (lowest priority) takes a lock at time 0 and needs 4 units of CPU in total before releasing it. At
+time 2, H (highest, burst 2) arrives and blocks on the lock; M (middle, burst 8, needs no lock) also
+arrives at 2. Preemptive priority. How long does H wait for the lock, without and with priority
+inheritance?
+
+:::step{why="By time 2, L has run 2 of its 4 units, so 2 remain. Without inheritance, M (middle) beats L (lowest) among the ready processes."}
+M runs 2–10. Only then L runs 10–12 and releases the lock; H gets it at 12, having waited $12 - 2 = 10$.
+:::
+
+:::step{why="With inheritance, L runs at H's priority from t = 2, beating M."}
+L runs 2–4 and releases the lock at 4; H waits $4 - 2 = 2$.
+:::
+
+:::answer
+H waits 10 units without inheritance and 2 with it; the difference, 8, is exactly M's burst.
 :::
 ::::
 
@@ -741,6 +891,27 @@ The job never finishes: it starves.
 :::answer
 150 ms with time slicing; never with fixed priority. A time share turns "maybe never" into a guaranteed
 rate of progress, at the cost of slowing the foreground queue by the same 20 %.
+:::
+::::
+
+::::example{#ex-mlq-three level="medium" title="Three queues, fixed priority" depth="standard"}
+Q0 (round robin, quantum 2) holds S (arrival 0, burst 4); Q1 (quantum 4) holds B (1, 6); Q2 (FCFS) holds
+C (2, 5). Fixed priority: a queue runs only when all higher queues are empty. Find the completion times.
+
+:::step{why="Q0 has work from t = 0, so Q1 and Q2 wait. S takes two quanta."}
+S 0–2, S 2–4 (finishes at 4).
+:::
+
+:::step{why="Now Q1: B runs its quantum of 4, then 2 more (Q1 has no higher-priority competitor)."}
+B 4–10.
+:::
+
+:::step{why="Then Q2: C 10–15."}
+:::
+
+:::answer
+Completion times S 4, B 10, C 15. Waiting times S 0, B $10 - 1 - 6 = 3$, C $15 - 2 - 5 = 8$; average
+$11/3 \approx 3.67$. Each lower queue paid for all the work above it.
 :::
 ::::
 
@@ -957,6 +1128,23 @@ stopping, which is starvation.
 :::
 ::::
 
+::::example{#ex-mlfq-edge level="easy" title="Finishing exactly at the quantum's end" depth="quick"}
+An MLFQ has quanta 4 and 8, then FCFS. A single job needs 12 units of CPU and runs alone. In which
+queue does it finish, and is it ever demoted to Q2?
+
+:::step{why="It uses 4 in Q0 and 8 in Q1: cumulative $Q(2) = 12$, exactly its need."}
+It finishes at the end of its Q1 quantum, at $t = 12$.
+:::
+
+:::step{why="It has nothing left to run, so it is not demoted."}
+:::
+
+:::answer
+It finishes in Q1 at 12 and is never demoted: using up the quantum on the very last unit counts as
+finishing, not as demotion. (A 13-unit job would reach Q2 with 1 unit left.)
+:::
+::::
+
 :::note{#recap-mlfq title="Recap" depth="quick"}
 Multilevel queue: fixed queues by type, fixed priority or time slices between them. MLFQ: new jobs start
 at the top; using up the allotment demotes; a periodic boost (or aging) promotes. It approximates SJF by
@@ -1019,6 +1207,29 @@ queue.
 :::answer
 (a) and (c) can starve; (b) and (d) cannot. The general test: is there a mechanism (aging, boost, time
 share, joining at the tail) that bounds the wait?
+:::
+::::
+
+::::example{#ex-hrrn level="medium" title="HRRN does not starve the long job" depth="standard"}
+S0 arrives at 0 (burst 2), L at 0 (burst 8), S1 at 1 (2), S2 at 3 (2). Schedule them by highest response
+ratio next, where the response ratio of a waiting process is $(w + b)/b$ with $w$ its waiting time and $b$
+its burst. Find the schedule and the average waiting time.
+
+:::step{why="At 0, S0 and L both have ratio 1; the tie goes to the earlier-listed process, S0."}
+S0 0–2.
+:::
+
+:::step{why="At 2: L's ratio is $(2 + 8)/8 = 1.25$; S1's is $(1 + 2)/2 = 1.5$, so S1 runs."}
+S1 2–4.
+:::
+
+:::step{why="At 4: L's ratio is $(4 + 8)/8 = 1.5$; S2's is $(1 + 2)/2 = 1.5$. Tie: L has waited longer, so L runs."}
+L 4–12, then S2 12–14.
+:::
+
+:::answer
+Schedule S0 0–2, S1 2–4, L 4–12, S2 12–14. Waiting times 0, 1, 4, 9; average $14/4 = 3.5$. L waited
+only 4 units: its ratio grows without limit while it waits, so HRRN cannot starve it.
 :::
 ::::
 
@@ -1110,6 +1321,27 @@ M1: D 7–12. M2: C 7–10.
 Waiting times A 0, B 0, C $7 - 2 = 5$, D $7 - 3 = 4$, E 0; average $9/5 = 1.8$. D waited 4 even though
 it is the second most important process: with no preemption, both processors were busy with less
 important work when it arrived.
+:::
+::::
+
+::::example{#ex-two-cpu-arr level="gate" title="Two processors with staggered arrivals" depth="standard"}
+Two processors share one priority order (smaller is higher): C 1, B 2, D 3, A 4, E 5. Non-preemptive;
+when both are free, the higher-priority waiting process goes to M1. A (0, 5), B (1, 4), C (2, 6), D (4, 3),
+E (6, 2). Find the average waiting time.
+
+:::step{why="t = 0: only A has arrived; M1 takes A 0–5. t = 1: B arrives, M2 is free: M2 takes B 1–5."}
+:::
+
+:::step{why="t = 2: C arrives (waits). t = 4: D arrives. t = 5: both free. Waiting: C (1), D (3); C goes to M1, D to M2."}
+M1: C 5–11. M2: D 5–8. t = 6: E arrives.
+:::
+
+:::step{why="t = 8: M2 free, only E waits: M2 takes E 8–10."}
+:::
+
+:::answer
+Waiting times A 0, B 0, C $5 - 2 = 3$, D $5 - 4 = 1$, E $8 - 6 = 2$; average $6/5 = 1.2$. With arrivals
+spread out, waiting time is still start − arrival, per processor, on one clock.
 :::
 ::::
 
@@ -1255,6 +1487,150 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::
 
 :::practice{id="nx-os-02-04-q12" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q13" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q14" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-02-04-q60" depth="standard"}
 :::
 
 ## Summary

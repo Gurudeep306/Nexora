@@ -1,0 +1,587 @@
+{
+ "version": 1,
+ "title": "Each complement in an XOR/XNOR expression flips the result",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 360,
+  "height": 250
+ },
+ "intro": "The five two-input XOR/XNOR forms of x and y, evaluated row by row, with their bubble (complement) counts.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Count the bubbles: each complement flips XOR ↔ XNOR",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Count the bubbles",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "t",
+   "type": "table",
+   "x": 8,
+   "y": 56,
+   "cellW": 64,
+   "cellH": 30,
+   "rows": [
+    [
+     "x",
+     "y",
+     "x⊕y",
+     "x′⊕y",
+     "x⊕y′",
+     "(x⊕y)′",
+     "x′⊕y′"
+    ],
+    [
+     "0",
+     "0",
+     " ",
+     " ",
+     " ",
+     " ",
+     " "
+    ],
+    [
+     "0",
+     "1",
+     " ",
+     " ",
+     " ",
+     " ",
+     " "
+    ],
+    [
+     "1",
+     "0",
+     " ",
+     " ",
+     " ",
+     " ",
+     " "
+    ],
+    [
+     "1",
+     "1",
+     " ",
+     " ",
+     " ",
+     " ",
+     " "
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 4,
+    "y": 50,
+    "cellW": 56,
+    "cellH": 26
+   }
+  },
+  {
+   "id": "n",
+   "type": "text",
+   "x": 320.0,
+   "y": 236,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "y": 226,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "x⊕y has 0 complements (bubbles). Even count → the column is XOR: 0110.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x⊕y",
+        "x′⊕y",
+        "x⊕y′",
+        "(x⊕y)′",
+        "x′⊕y′"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        " ",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        " ",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        " ",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        " ",
+        " ",
+        " ",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "0 bubbles → XOR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x′⊕y has 1 complement (bubbles). Odd count → the column is XNOR: 1001.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x⊕y",
+        "x′⊕y",
+        "x⊕y′",
+        "(x⊕y)′",
+        "x′⊕y′"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        " ",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1",
+        " ",
+        " ",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "1 bubble → XNOR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x⊕y′ has 1 complement (bubbles). Odd count → the column is XNOR: 1001.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x⊕y",
+        "x′⊕y",
+        "x⊕y′",
+        "(x⊕y)′",
+        "x′⊕y′"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        " ",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        " ",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        " ",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "1 bubble → XNOR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "(x⊕y)′ has 1 complement (bubbles). Odd count → the column is XNOR: 1001.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x⊕y",
+        "x′⊕y",
+        "x⊕y′",
+        "(x⊕y)′",
+        "x′⊕y′"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        " "
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        " "
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        " "
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "1 bubble → XNOR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x′⊕y′ has 2 complements (bubbles). Even count → the column is XOR: 0110.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "rows": [
+       [
+        "x",
+        "y",
+        "x⊕y",
+        "x′⊕y",
+        "x⊕y′",
+        "(x⊕y)′",
+        "x′⊕y′"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "2 bubbles → XOR"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So x′⊕y, x⊕y′ and (x⊕y)′ all equal x⊙y, while x′⊕y′ is back to x⊕y: two bubbles cancel. In any pure XOR/XNOR expression, count the complements — odd gives XNOR, even gives XOR.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "text": "odd bubbles → XNOR",
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}

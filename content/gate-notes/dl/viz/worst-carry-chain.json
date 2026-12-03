@@ -1,0 +1,4586 @@
+{
+ "version": 1,
+ "title": "The longest carry chain of an 8-bit ripple-carry adder",
+ "width": 700,
+ "height": 280,
+ "narrow": {
+  "width": 360,
+  "height": 560
+ },
+ "intro": "Eight full adders FA0 (least significant, right) to FA7. The clock counts gate delays. A = 00000001, B = 11111111: stage 0 generates, every stage above propagates.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 350.0,
+   "y": 22,
+   "text": "Slowest operands: 1 + 255 ripples all 8 stages",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Slowest: 1 + 255 in 8 bits",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "fa0",
+   "type": "box",
+   "x": 616,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA0 11",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa0-n",
+   "type": "box",
+   "x": 150,
+   "y": 50,
+   "w": 110,
+   "h": 44,
+   "label": "FA0",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa1",
+   "type": "box",
+   "x": 534,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA1 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa1-n",
+   "type": "box",
+   "x": 150,
+   "y": 110,
+   "w": 110,
+   "h": 44,
+   "label": "FA1",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa2",
+   "type": "box",
+   "x": 452,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA2 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa2-n",
+   "type": "box",
+   "x": 150,
+   "y": 170,
+   "w": 110,
+   "h": 44,
+   "label": "FA2",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa3",
+   "type": "box",
+   "x": 370,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA3 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa3-n",
+   "type": "box",
+   "x": 150,
+   "y": 230,
+   "w": 110,
+   "h": 44,
+   "label": "FA3",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa4",
+   "type": "box",
+   "x": 288,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA4 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa4-n",
+   "type": "box",
+   "x": 150,
+   "y": 290,
+   "w": 110,
+   "h": 44,
+   "label": "FA4",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa5",
+   "type": "box",
+   "x": 206,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA5 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa5-n",
+   "type": "box",
+   "x": 150,
+   "y": 350,
+   "w": 110,
+   "h": 44,
+   "label": "FA5",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa6",
+   "type": "box",
+   "x": 124,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA6 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa6-n",
+   "type": "box",
+   "x": 150,
+   "y": 410,
+   "w": 110,
+   "h": 44,
+   "label": "FA6",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "fa7",
+   "type": "box",
+   "x": 42,
+   "y": 140,
+   "w": 76,
+   "h": 62,
+   "label": "FA7 01",
+   "size": 17,
+   "only": "wide"
+  },
+  {
+   "id": "fa7-n",
+   "type": "box",
+   "x": 150,
+   "y": 470,
+   "w": 110,
+   "h": 44,
+   "label": "FA7",
+   "size": 14,
+   "only": "narrow"
+  },
+  {
+   "id": "clk",
+   "type": "text",
+   "x": 680,
+   "y": 266,
+   "text": "t = 0",
+   "size": 19,
+   "anchor": "end",
+   "weight": "bold",
+   "mono": true,
+   "tone": "accent",
+   "narrow": {
+    "x": 346,
+    "y": 44,
+    "size": 15
+   }
+  },
+  {
+   "id": "in0",
+   "type": "text",
+   "x": 138,
+   "y": 72.0,
+   "text": "a0=1 b0=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so0",
+   "type": "line",
+   "points": [
+    [
+     654.0,
+     202
+    ],
+    [
+     654.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      72.0
+     ],
+     [
+      280,
+      72.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s0",
+   "type": "text",
+   "x": 654.0,
+   "y": 244,
+   "text": "s0=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 72.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in1",
+   "type": "text",
+   "x": 138,
+   "y": 132.0,
+   "text": "a1=0 b1=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so1",
+   "type": "line",
+   "points": [
+    [
+     572.0,
+     202
+    ],
+    [
+     572.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      132.0
+     ],
+     [
+      280,
+      132.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 572.0,
+   "y": 244,
+   "text": "s1=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 132.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in2",
+   "type": "text",
+   "x": 138,
+   "y": 192.0,
+   "text": "a2=0 b2=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so2",
+   "type": "line",
+   "points": [
+    [
+     490.0,
+     202
+    ],
+    [
+     490.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      192.0
+     ],
+     [
+      280,
+      192.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 490.0,
+   "y": 244,
+   "text": "s2=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 192.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in3",
+   "type": "text",
+   "x": 138,
+   "y": 252.0,
+   "text": "a3=0 b3=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so3",
+   "type": "line",
+   "points": [
+    [
+     408.0,
+     202
+    ],
+    [
+     408.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      252.0
+     ],
+     [
+      280,
+      252.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "x": 408.0,
+   "y": 244,
+   "text": "s3=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 252.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in4",
+   "type": "text",
+   "x": 138,
+   "y": 312.0,
+   "text": "a4=0 b4=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so4",
+   "type": "line",
+   "points": [
+    [
+     326.0,
+     202
+    ],
+    [
+     326.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      312.0
+     ],
+     [
+      280,
+      312.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "type": "text",
+   "x": 326.0,
+   "y": 244,
+   "text": "s4=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 312.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in5",
+   "type": "text",
+   "x": 138,
+   "y": 372.0,
+   "text": "a5=0 b5=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so5",
+   "type": "line",
+   "points": [
+    [
+     244.0,
+     202
+    ],
+    [
+     244.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      372.0
+     ],
+     [
+      280,
+      372.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "type": "text",
+   "x": 244.0,
+   "y": 244,
+   "text": "s5=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 372.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in6",
+   "type": "text",
+   "x": 138,
+   "y": 432.0,
+   "text": "a6=0 b6=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so6",
+   "type": "line",
+   "points": [
+    [
+     162.0,
+     202
+    ],
+    [
+     162.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      432.0
+     ],
+     [
+      280,
+      432.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "type": "text",
+   "x": 162.0,
+   "y": 244,
+   "text": "s6=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 432.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "in7",
+   "type": "text",
+   "x": 138,
+   "y": 492.0,
+   "text": "a7=0 b7=1",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "only": "narrow"
+  },
+  {
+   "id": "so7",
+   "type": "line",
+   "points": [
+    [
+     80.0,
+     202
+    ],
+    [
+     80.0,
+     226
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      260,
+      492.0
+     ],
+     [
+      280,
+      492.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "type": "text",
+   "x": 80.0,
+   "y": 244,
+   "text": "s7=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 286,
+    "y": 492.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "inh",
+   "type": "text",
+   "x": 14,
+   "y": 266,
+   "text": "box label: FAi aᵢbᵢ",
+   "size": 18,
+   "anchor": "start",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "c0",
+   "type": "line",
+   "points": [
+    [
+     698,
+     171
+    ],
+    [
+     692,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      30
+     ],
+     [
+      202,
+      50
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl0",
+   "type": "text",
+   "x": 692,
+   "y": 124,
+   "text": "c0=0",
+   "size": 18,
+   "anchor": "end",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 40.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c1",
+   "type": "line",
+   "points": [
+    [
+     616,
+     171
+    ],
+    [
+     610,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      94
+     ],
+     [
+      202,
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl1",
+   "type": "text",
+   "x": 613.0,
+   "y": 124,
+   "text": "c1=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 102.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "line",
+   "points": [
+    [
+     534,
+     171
+    ],
+    [
+     528,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      154
+     ],
+     [
+      202,
+      170
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl2",
+   "type": "text",
+   "x": 531.0,
+   "y": 124,
+   "text": "c2=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 162.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c3",
+   "type": "line",
+   "points": [
+    [
+     452,
+     171
+    ],
+    [
+     446,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      214
+     ],
+     [
+      202,
+      230
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl3",
+   "type": "text",
+   "x": 449.0,
+   "y": 124,
+   "text": "c3=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 222.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c4",
+   "type": "line",
+   "points": [
+    [
+     370,
+     171
+    ],
+    [
+     364,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      274
+     ],
+     [
+      202,
+      290
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl4",
+   "type": "text",
+   "x": 367.0,
+   "y": 124,
+   "text": "c4=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 282.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c5",
+   "type": "line",
+   "points": [
+    [
+     288,
+     171
+    ],
+    [
+     282,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      334
+     ],
+     [
+      202,
+      350
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl5",
+   "type": "text",
+   "x": 285.0,
+   "y": 124,
+   "text": "c5=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 342.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c6",
+   "type": "line",
+   "points": [
+    [
+     206,
+     171
+    ],
+    [
+     200,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      394
+     ],
+     [
+      202,
+      410
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl6",
+   "type": "text",
+   "x": 203.0,
+   "y": 124,
+   "text": "c6=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 402.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c7",
+   "type": "line",
+   "points": [
+    [
+     124,
+     171
+    ],
+    [
+     118,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      454
+     ],
+     [
+      202,
+      470
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl7",
+   "type": "text",
+   "x": 121.0,
+   "y": 124,
+   "text": "c7=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 462.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "c8",
+   "type": "line",
+   "points": [
+    [
+     42,
+     171
+    ],
+    [
+     14,
+     171
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      202,
+      514
+     ],
+     [
+      202,
+      550
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cl8",
+   "type": "text",
+   "x": 28.0,
+   "y": 124,
+   "text": "c8=0",
+   "size": 18,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 212,
+    "y": 532.0,
+    "size": 13,
+    "anchor": "start"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: A = 00000001 (1), B = 11111111 (255), c0 = 0. Bit 0 generates (a0 = b0 = 1); all higher bits propagate (a_i ≠ b_i).",
+   "patches": [
+    {
+     "id": "fa0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fa7",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "in7",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: c1 becomes 1; s1…s7 become 1. c1 left stage 0 via g0 (no XOR wait); the sums first show a_i ⊕ b_i = 1.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 2"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: s1 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 3"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 4: c2 becomes 1. Stage 1 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 4"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: s2 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 5"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: c3 becomes 1. Stage 2 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 6"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 7: s3 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 7"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: c4 becomes 1. Stage 3 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 8"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 9: s4 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 9"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: c5 becomes 1. Stage 4 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 10"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: s5 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 11"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: c6 becomes 1. Stage 5 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 12"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 13: s6 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 13"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 14: c7 becomes 1. Stage 6 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 14"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 15: s7 becomes 0.",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 15"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: c8 becomes 1. Stage 7 only propagated, so the carry crossed it in 2 units (AND + OR).",
+   "patches": [
+    {
+     "id": "clk",
+     "set": {
+      "text": "t = 16"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "text": "c1=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "text": "c2=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "text": "c3=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "text": "c4=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "text": "c5=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "text": "c6=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "text": "c7=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "text": "c8=1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so4",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so5",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so6",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "so7",
+     "set": {
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Settled at t = 16 = 2n: sum 00000000 = 0, c8 = 1 (1 + 255 = 256). With c0 = 1 and all stages propagating, the worst case is 17 = 2n + 1.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl5",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl6",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl7",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cl8",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "text": "s0=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "text": "s1=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "text": "s2=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "text": "s3=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "text": "s4=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "text": "s5=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "text": "s6=0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "text": "s7=0",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

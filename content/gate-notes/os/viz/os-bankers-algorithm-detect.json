@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Deadlock detection: who can still finish?",
  "width": 640,
- "height": 426,
+ "height": 612.25,
  "narrow": {
   "width": 340,
-  "height": 568,
+  "height": 1050.0,
   "below": 560
  },
  "intro": "Detection does not know Max — it uses each process's current outstanding request. 4 processes, resources A, B, C (4, 3, 3 total); Available is (0,1,1). A process can finish if its request fits in Work; finishing releases what it holds.",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "Deadlock detection: who can still finish?",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (0, 1, 1)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (0, 1, 1)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 242,
+   "y": 478.25,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 394,
-    "size": 12
+    "y": 924.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 90,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 5,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "A",
@@ -122,34 +126,35 @@
      "0"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 327.0,
-   "y": 90,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 244
+    "y": 512.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 327.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 5,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "A",
@@ -181,41 +186,41 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 250,
-    "cellW": 78.0
+    "y": 520.0,
+    "cell": 78.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 276,
+   "y": 508.25,
+   "rows": 1,
+   "cols": 4,
    "cell": 56,
-   "items": [],
-   "cap": 4,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 428,
-    "cell": 48
+    "y": 954.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 364,
+   "y": 570.25,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 510
+    "y": 1010.0,
+    "size": 14
    }
   }
  ],
@@ -257,7 +262,7 @@
     {
      "id": "status",
      "set": {
-      "text": "only P3's request fits Work (0,1,1)",
+      "text": "only P3 fits Work (0,1,1)",
       "tone": "accent"
      }
     }
@@ -277,8 +282,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P3"
+      "values": [
+       [
+        "P3"
+       ]
       ]
      }
     },
@@ -416,7 +423,7 @@
     {
      "id": "note",
      "set": {
-      "text": "detection uses current requests, not Max — unlike safety"
+      "text": "detection uses requests, not Max"
      }
     }
    ]

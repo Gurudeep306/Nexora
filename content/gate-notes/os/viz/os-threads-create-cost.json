@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Why threads are cheap: create and switch costs",
  "width": 640,
- "height": 330,
+ "height": 300,
  "narrow": {
   "width": 340,
-  "height": 350,
+  "height": 300,
   "below": 560
  },
  "intro": "Illustrative typical costs: fork 1000 µs vs pthread_create 50 µs; switching processes 10 µs vs threads 2 µs. Watch the ratios.",
@@ -13,10 +13,10 @@
   {
    "id": "ch",
    "type": "chart",
-   "x": 20,
-   "y": 40,
-   "w": 600,
-   "h": 180,
+   "x": 12,
+   "y": 44,
+   "w": 430,
+   "h": 190,
    "bars": [
     {
      "label": "fork",
@@ -43,36 +43,38 @@
    "unit": " µs",
    "label": "cost (µs)",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "y": 40,
+    "w": 320,
+    "h": 180
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320,
-   "y": 268,
+   "x": 12,
+   "y": 252,
    "text": "",
-   "anchor": "middle",
-   "size": 13,
+   "anchor": "start",
+   "size": 16,
    "weight": "bold",
    "narrow": {
-    "x": 170,
-    "y": 290,
-    "size": 12
+    "x": 10,
+    "y": 244,
+    "size": 11
    }
   },
   {
    "id": "mem",
    "type": "text",
-   "x": 320,
-   "y": 300,
+   "x": 12,
+   "y": 284,
    "text": "",
-   "anchor": "middle",
-   "size": 12,
+   "anchor": "start",
+   "size": 16,
    "narrow": {
-    "x": 170,
-    "y": 330,
+    "x": 10,
+    "y": 276,
     "size": 11
    }
   }
@@ -255,7 +257,7 @@
     {
      "id": "mem",
      "set": {
-      "text": "fork copies 8192 B of page table; threads copy 0"
+      "text": "fork copies 8192 B page table; threads 0"
      }
     }
    ]

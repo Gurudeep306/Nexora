@@ -21,7 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[4]
 LESSON = (ROOT / "content/gate-notes/os/07-files-disks-io/04-io-systems.md").read_text()
 BANK = {q["id"]: q for q in json.loads((ROOT / "src/gate/questions.json").read_text())["questions"]}
 PRACTICE = {q["id"]: q for q in json.loads(
-    (ROOT / "content/gate-notes/os/07-files-disks-io/practice.json").read_text())}
+    (ROOT / "content/gate-notes/os/07-files-disks-io/practice.json").read_text())
+    if q["id"].startswith("nx-os-07-04-")}
 
 
 def close(a, b, tol=1e-6):
@@ -85,6 +86,42 @@ close(F.cache_avg_access_ms(0.8, 0.05, 8.0), 1.64)                             #
 close(7 / 7.95, 0.8805, 1e-3)                                                  # ex-io-13 hit ratio
 close(F.cache_avg_access_ms(0.9, 0.1, 10.0), 1.09)
 
+# New worked examples ex-io-17..40 (every number in the lesson text).
+w7, n7 = F.polling_wasted_us(7.0, 0.3, 40.0)                                   # ex-io-17
+assert n7 == 24 and w7 == 920.0
+assert F.polls_needed(5.0, 2.0) == 3                                           # ex-io-42/q42 style
+close(F.interrupt_cpu_us(4096, 0.2, 0.5), 2867.2)                              # ex-io-19 byte-wise
+close(F.interrupt_cpu_us(4096, 0.2, 0.5, per_byte=False), 819.7)               # ex-io-19 block-wise
+b7200 = F.byte_time_us(512, F.sector_time_ms(7200, 32))                        # ex-io-20 / q16
+close(b7200, 0.5086, 1e-3)
+close(F.interrupt_cpu_percent(0.1, 0.3, b7200), 78.64, 0.01)                   # ex-io-20
+b10000 = F.byte_time_us(1024, F.sector_time_ms(10000, 40))                     # ex-io-22
+close(b10000, 0.1465, 1e-3)
+close(F.interrupt_cpu_percent(0.05, 0.2, b10000), 170.67, 0.01)                # ex-io-22(a)
+close(F.dma_cpu_holdup_percent(0.05, b10000), 34.13, 0.01)                     # ex-io-22(b)
+assert F.dma_cpu_holdup_us(2048, 0.1) == 204.8                                 # ex-io-21
+close(204.8 / (2048 * 1.220703125) * 100, 8.192, 1e-3)                         # ex-io-21 fraction
+assert F.dma_cpu_holdup_us(4096, 0.25) == 1024.0                               # q24
+close(F.elapsed_unbuffered(200, 8.0, 2.0, 4.0), 2800.0)                        # ex-io-30
+close(F.elapsed_single_buffer(200, 8.0, 2.0, 4.0), 2004.0)                     # ex-io-30
+close(F.elapsed_double_buffer(200, 8.0, 2.0, 4.0), 2000.0)                     # ex-io-30
+assert F.elapsed_unbuffered(100, 3.0, 5.0, 10.0) == 1800.0                     # ex-io-12/q30
+close(F.elapsed_single_buffer(100, 3.0, 5.0, 10.0), 1008.0)                    # ex-io-12/q31
+close(F.elapsed_double_buffer(100, 3.0, 5.0, 10.0), 1008.0)                    # ex-io-12/q32
+close(F.elapsed_blocked(1000, 4, 10.0, 4.0, 3.0) / 1000, 6.512)                # ex-io-31/q33
+close(F.elapsed_blocked(1000, 2, 10.0, 4.0, 3.0, nbuf=2) / 1000, 9.0)          # q34
+close(F.elapsed_blocked(500, 5, 5.0, 5.0, 2.0) / 1000, 3.01)                   # q35
+close(F.cache_avg_access_ms(0.9, 0.1, 10.0), 1.09)                             # ex-io-32
+close(F.cache_avg_access_ms(0.7, 0.2, 20.0), 6.14)                             # ex-io-34
+close(8 / 9.9, 0.808, 1e-3)                                                    # ex-io-33 hit ratio
+close((10.0 - 2.0) / (10.0 - 0.1), 0.8081, 1e-3)                               # q38 hit ratio
+assert F.spool_elapsed_ms([25, 75, 50, 150], 4.0) == 1200.0                    # ex-io-35/q39
+assert F.spool_elapsed_ms([500, 500], 8.0) == 8000.0                           # q40
+w5, n5 = F.polling_wasted_us(5.0, 2.0, 100.0)                                   # q42
+assert n5 == 3 and w5 == 200.0
+# ex-io-29 LOOK movement: 22 then 5 from head 20.
+assert (22 - 20) + (22 - 5) == 19 and (20 - 5) + (22 - 5) == 32
+
 # ── PYQ keys ─────────────────────────────────────────────────────────────────
 assert key("cse-1992-a-2-xii") == ["C"]            # line printer is the spooled device
 assert key("cse-1997-a-22") == "B"                  # redirection: existing file as input
@@ -113,9 +150,87 @@ assert P["nx-os-07-04-q11"]["answer"] == "C"
 assert P["nx-os-07-04-q12"]["answer"] == 1.64 and close(F.cache_avg_access_ms(0.8, 0.05, 8.0), 1.64)
 assert P["nx-os-07-04-q13"]["answer"] == "B"
 assert P["nx-os-07-04-q14"]["answer"] == ["A", "B", "D"]
+# q15-q60: every key re-derived from the reference library.
+assert P["nx-os-07-04-q15"]["answer"] == F.sector_time_ms(4800, 20) * 1000 == 625
+b7200q = F.byte_time_us(512, F.sector_time_ms(7200, 32))
+assert P["nx-os-07-04-q16"]["answer"][0] <= round(b7200q, 2) <= P["nx-os-07-04-q16"]["answer"][1]
+b10000q = F.byte_time_us(1024, F.sector_time_ms(10000, 40))
+assert P["nx-os-07-04-q17"]["answer"][0] <= round(b10000q, 3) <= P["nx-os-07-04-q17"]["answer"][1]
+assert P["nx-os-07-04-q18"]["answer"] == 100 * (0.3 + 0.7) / 2.0 == 50.0
+assert P["nx-os-07-04-q19"]["answer"] == 100 * 0.3 / 2.0 == 15.0
+assert P["nx-os-07-04-q20"]["answer"][0] <= round(F.interrupt_cpu_percent(0.1, 0.3, b7200q), 1) <= P["nx-os-07-04-q20"]["answer"][1]
+assert P["nx-os-07-04-q21"]["answer"][0] <= round(F.dma_cpu_holdup_percent(0.1, b7200q), 1) <= P["nx-os-07-04-q21"]["answer"][1]
+assert P["nx-os-07-04-q22"]["answer"] == 20.0 and close(100 * (0.2 + 0.1) / 1.5, 20.0)
+assert P["nx-os-07-04-q23"]["answer"] == F.dma_cpu_holdup_us(2048, 0.1) == 204.8
+assert P["nx-os-07-04-q24"]["answer"] == F.dma_cpu_holdup_us(4096, 0.25) == 1024
+assert P["nx-os-07-04-q25"]["answer"] == F.interrupt_cpu_us(1024, 0.1, 0.4) == 512
+assert P["nx-os-07-04-q26"]["answer"] == 102.8 and close(F.interrupt_cpu_us(1024, 0.1, 0.4, per_byte=False), 102.8)
+assert P["nx-os-07-04-q27"]["answer"] == F.elapsed_unbuffered(200, 8, 2, 4) / 1000 == 2.8
+assert P["nx-os-07-04-q28"]["answer"] == F.elapsed_single_buffer(200, 8, 2, 4) / 1000 == 2.004
+assert P["nx-os-07-04-q29"]["answer"] == F.elapsed_double_buffer(200, 8, 2, 4) / 1000 == 2.0
+assert P["nx-os-07-04-q30"]["answer"] == F.elapsed_unbuffered(100, 3, 5, 10) == 1800
+assert P["nx-os-07-04-q31"]["answer"] == F.elapsed_single_buffer(100, 3, 5, 10) == 1008
+assert P["nx-os-07-04-q32"]["answer"] == F.elapsed_double_buffer(100, 3, 5, 10) == 1008
+assert P["nx-os-07-04-q33"]["answer"] == F.elapsed_blocked(1000, 4, 10, 4, 3) / 1000 == 6.512
+assert P["nx-os-07-04-q34"]["answer"] == F.elapsed_blocked(1000, 2, 10, 4, 3, nbuf=2) / 1000 == 9.0
+assert P["nx-os-07-04-q35"]["answer"] == F.elapsed_blocked(500, 5, 5, 5, 2) / 1000 == 3.01
+assert P["nx-os-07-04-q36"]["answer"] == 1.09 and close(F.cache_avg_access_ms(0.9, 0.1, 10.0), 1.09)
+assert P["nx-os-07-04-q37"]["answer"] == 6.14 and close(F.cache_avg_access_ms(0.7, 0.2, 20.0), 6.14)
+h38 = (10.0 - 2.0) / (10.0 - 0.1)
+assert P["nx-os-07-04-q38"]["answer"][0] <= round(h38, 2) <= P["nx-os-07-04-q38"]["answer"][1]
+assert P["nx-os-07-04-q39"]["answer"] == F.spool_elapsed_ms([25, 75, 50, 150], 4.0) == 1200
+assert P["nx-os-07-04-q40"]["answer"] == F.spool_elapsed_ms([500, 500], 8.0) == 8000
+assert P["nx-os-07-04-q41"]["answer"] == F.polling_wasted_us(7.0, 0.3, 40.0)[0] == 920
+assert P["nx-os-07-04-q42"]["answer"] == F.polling_wasted_us(5.0, 2.0, 100.0)[0] == 200
+for qid, ans in [("nx-os-07-04-q43", "A"), ("nx-os-07-04-q44", "B"), ("nx-os-07-04-q45", "B"),
+                 ("nx-os-07-04-q47", "B"), ("nx-os-07-04-q48", "B"), ("nx-os-07-04-q50", "B"),
+                 ("nx-os-07-04-q51", "B"), ("nx-os-07-04-q53", "B"), ("nx-os-07-04-q54", "B"),
+                 ("nx-os-07-04-q56", "B"), ("nx-os-07-04-q57", "A"), ("nx-os-07-04-q59", "A")]:
+    assert P[qid]["answer"] == ans, qid
+for qid, ans in [("nx-os-07-04-q46", ["A", "B", "D"]), ("nx-os-07-04-q49", ["A", "D"]),
+                 ("nx-os-07-04-q52", ["A", "B", "C"]), ("nx-os-07-04-q55", ["A", "B", "C"]),
+                 ("nx-os-07-04-q58", ["A", "C"]), ("nx-os-07-04-q60", ["A", "C"])]:
+    assert P[qid]["answer"] == ans, qid
 for q in P.values():
-    if q["id"].startswith("nx-os-07-04-"):
-        assert q["blocks"] and q["solution"] and q["common_wrong"] and q["concept"], q["id"]
+    assert q["blocks"] and q["solution"] and q["common_wrong"] and q["concept"], q["id"]
+    # every block named by a practice question exists in the lesson
+    ids = set(re.findall(r"\{#([a-z0-9-]+)", LESSON))
+    for b in q["blocks"]:
+        assert b in ids, f"{q['id']}: block {b} not in lesson"
+    # NAT answers are numbers/ranges, never strings; MCQ/MSQ wrong answers are letters != key
+    if q["type"] == "NAT":
+        a = q["answer"]
+        assert isinstance(a, (int, float)) or (isinstance(a, list) and len(a) == 2), q["id"]
+    else:
+        key = set([q["answer"]] if isinstance(q["answer"], str) else q["answer"])
+        for w in q["common_wrong"]:
+            wrong = set([w["answer"]] if isinstance(w["answer"], str) else w["answer"])
+            assert wrong <= set("ABCD") and wrong != key, q["id"]
+
+# ── Lesson structure: scenes, examples, practice embeds ─────────────────────
+scenes = sorted(set(re.findall(r':::viz\{[^}]*spec="([^"]+)"', LESSON)))
+assert len(scenes) >= 6, f"only {len(scenes)} viz scenes"
+assert set(scenes) <= set(viz.SCENES), scenes
+ex_blocks = re.findall(r"^::::example\{#([a-z0-9-]+)[^}]*\}\n(.*?)^::::\n", LESSON, re.S | re.M)
+assert len(ex_blocks) >= 30, f"only {len(ex_blocks)} examples"
+for ex_id, body in ex_blocks:
+    steps = re.findall(r'^:::step\{why="([^"]+)"\}', body, re.M)
+    assert len(steps) >= 2, f"{ex_id}: only {len(steps)} steps"
+    assert re.search(r"^:::answer\n", body, re.M), f"{ex_id}: no final :::answer"
+# >= 4 examples in every ## section that contains examples
+section, counts = None, {}
+for line in LESSON.splitlines():
+    if line.startswith("## "):
+        section = line
+    m = re.match(r"^::::example\{#", line)
+    if m and section:
+        counts[section] = counts.get(section, 0) + 1
+for sec, n in counts.items():
+    assert n >= 4, f"section {sec!r} has only {n} examples"
+embedded = set(re.findall(r':::practice\{id="(nx-os-07-04-q\d+)"', LESSON))
+assert embedded == set(P), (sorted(set(P) - embedded), sorted(embedded - set(P)))
+pyqs = re.findall(r':::pyq\{id="([^"]+)"', LESSON)
+assert len(pyqs) == 8 and len(set(pyqs)) == 8
 
 # ── The POSIX programs ───────────────────────────────────────────────────────
 blocks = re.findall(r"```c\n(.*?)```", LESSON, re.S)

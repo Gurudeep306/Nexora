@@ -287,7 +287,7 @@
    ]
   },
   {
-   "caption": "Summary: buffer cache turns repeated disk accesses into memory accesses; average = hit*mem + miss*disk = 1.09 ms here. Buffering (next scene) and caching overlap: buffers smooth one transfer, the cache removes whole transfers.",
+   "caption": "Summary: buffer cache turns repeated disk accesses into memory accesses; average = hit*mem + miss*disk = 1.09 ms here. Buffering (previous scenes) and caching overlap: buffers smooth one transfer, the cache removes whole transfers.",
    "patches": [
     {
      "id": "note",

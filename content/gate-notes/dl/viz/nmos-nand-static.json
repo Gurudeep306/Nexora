@@ -1,0 +1,1025 @@
+{
+ "version": 1,
+ "title": "nMOS NAND2: output low exactly when static current flows",
+ "width": 640,
+ "height": 550,
+ "narrow": {
+  "width": 360,
+  "height": 530
+ },
+ "intro": "A depletion load from VDD to Y (always on) and two series nMOS A, B from Y to GND. The steps try all four input pairs and mark Y and whether a VDD-to-GND path exists.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "nMOS NAND2: static current",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "nMOS NAND2",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "vdd",
+   "type": "text",
+   "x": 140,
+   "y": 40,
+   "text": "VDD",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 100,
+    "size": 12
+   }
+  },
+  {
+   "id": "rail",
+   "type": "line",
+   "points": [
+    [
+     140,
+     52
+    ],
+    [
+     140,
+     80
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      52
+     ],
+     [
+      100,
+      80
+     ]
+    ]
+   }
+  },
+  {
+   "id": "load",
+   "type": "box",
+   "x": 100,
+   "y": 80,
+   "w": 80,
+   "h": 44,
+   "label": "load",
+   "size": 14,
+   "narrow": {
+    "x": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "mid",
+   "type": "line",
+   "points": [
+    [
+     140,
+     124
+    ],
+    [
+     140,
+     150
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      124
+     ],
+     [
+      100,
+      150
+     ]
+    ]
+   }
+  },
+  {
+   "id": "na",
+   "type": "box",
+   "x": 100,
+   "y": 150,
+   "w": 80,
+   "h": 44,
+   "label": "nMOS A",
+   "size": 14,
+   "narrow": {
+    "x": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "mid2",
+   "type": "line",
+   "points": [
+    [
+     140,
+     194
+    ],
+    [
+     140,
+     220
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      194
+     ],
+     [
+      100,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nb",
+   "type": "box",
+   "x": 100,
+   "y": 220,
+   "w": 80,
+   "h": 44,
+   "label": "nMOS B",
+   "size": 14,
+   "narrow": {
+    "x": 60,
+    "size": 12
+   }
+  },
+  {
+   "id": "gnd",
+   "type": "line",
+   "points": [
+    [
+     140,
+     264
+    ],
+    [
+     140,
+     290
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      264
+     ],
+     [
+      100,
+      290
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 140,
+   "y": 306,
+   "text": "GND",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 100,
+    "size": 12
+   }
+  },
+  {
+   "id": "out",
+   "type": "line",
+   "points": [
+    [
+     140,
+     137
+    ],
+    [
+     320,
+     137
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      137
+     ],
+     [
+      280,
+      137
+     ]
+    ]
+   }
+  },
+  {
+   "id": "yv",
+   "type": "text",
+   "x": 328,
+   "y": 137,
+   "text": "Y",
+   "size": 14,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 288,
+    "size": 12
+   }
+  },
+  {
+   "id": "yl",
+   "type": "text",
+   "x": 320,
+   "y": 160,
+   "text": "",
+   "size": 13,
+   "anchor": "end",
+   "narrow": {
+    "x": 280,
+    "size": 12
+   }
+  },
+  {
+   "id": "ga",
+   "type": "line",
+   "points": [
+    [
+     40,
+     172
+    ],
+    [
+     100,
+     172
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      30,
+      172
+     ],
+     [
+      60,
+      172
+     ]
+    ]
+   }
+  },
+  {
+   "id": "av",
+   "type": "text",
+   "x": 32,
+   "y": 172,
+   "text": "A=0",
+   "size": 14,
+   "anchor": "end",
+   "mono": true,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "av-n",
+   "type": "text",
+   "x": 22,
+   "y": 172,
+   "text": "A0",
+   "size": 12,
+   "anchor": "end",
+   "mono": true,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "gb",
+   "type": "line",
+   "points": [
+    [
+     40,
+     242
+    ],
+    [
+     100,
+     242
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      30,
+      242
+     ],
+     [
+      60,
+      242
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bv",
+   "type": "text",
+   "x": 32,
+   "y": 242,
+   "text": "B=0",
+   "size": 14,
+   "anchor": "end",
+   "mono": true,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "bv-n",
+   "type": "text",
+   "x": 22,
+   "y": 242,
+   "text": "B0",
+   "size": 12,
+   "anchor": "end",
+   "mono": true,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "tt",
+   "type": "table",
+   "x": 180,
+   "y": 330,
+   "cellW": 88,
+   "cellH": 30,
+   "rows": [
+    [
+     "AB",
+     "Y",
+     "static I"
+    ],
+    [
+     "00",
+     "",
+     ""
+    ],
+    [
+     "01",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     ""
+    ],
+    [
+     "11",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 15,
+    "cellW": 110,
+    "cellH": 26
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 320.0,
+   "y": 520,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "y": 500,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "AB = 00: the pull-down is open; Y = 1, no static current.",
+   "patches": [
+    {
+     "id": "av",
+     "set": {
+      "text": "A=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bv",
+     "set": {
+      "text": "B=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "load",
+     "set": {
+      "tone": "info",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rail",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "gnd",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "mid",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mid2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "Y=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "1 V (weak)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tt",
+     "set": {
+      "rows": [
+       [
+        "AB",
+        "Y",
+        "static I"
+       ],
+       [
+        "00",
+        "1",
+        "no"
+       ],
+       [
+        "01",
+        "",
+        ""
+       ],
+       [
+        "10",
+        "",
+        ""
+       ],
+       [
+        "11",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "static current: no",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "av-n",
+     "set": {
+      "text": "A0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bv-n",
+     "set": {
+      "text": "B0",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "AB = 01: the pull-down is open; Y = 1, no static current.",
+   "patches": [
+    {
+     "id": "av",
+     "set": {
+      "text": "A=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bv",
+     "set": {
+      "text": "B=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "tone": "muted",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "load",
+     "set": {
+      "tone": "info",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rail",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "gnd",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "mid",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mid2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "Y=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "1 V (weak)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tt",
+     "set": {
+      "rows": [
+       [
+        "AB",
+        "Y",
+        "static I"
+       ],
+       [
+        "00",
+        "1",
+        "no"
+       ],
+       [
+        "01",
+        "1",
+        "no"
+       ],
+       [
+        "10",
+        "",
+        ""
+       ],
+       [
+        "11",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "static current: no",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "av-n",
+     "set": {
+      "text": "A0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "bv-n",
+     "set": {
+      "text": "B1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "AB = 10: the pull-down is open; Y = 1, no static current.",
+   "patches": [
+    {
+     "id": "av",
+     "set": {
+      "text": "A=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bv",
+     "set": {
+      "text": "B=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "tone": "muted",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "load",
+     "set": {
+      "tone": "info",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rail",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "gnd",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "mid",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mid2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "Y=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "1 V (weak)",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tt",
+     "set": {
+      "rows": [
+       [
+        "AB",
+        "Y",
+        "static I"
+       ],
+       [
+        "00",
+        "1",
+        "no"
+       ],
+       [
+        "01",
+        "1",
+        "no"
+       ],
+       [
+        "10",
+        "1",
+        "no"
+       ],
+       [
+        "11",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "static current: no",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "av-n",
+     "set": {
+      "text": "A1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bv-n",
+     "set": {
+      "text": "B0",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "AB = 11: the pull-down conducts (both nMOS on); Y = 0, a static current flows VDD to GND through the load!",
+   "patches": [
+    {
+     "id": "av",
+     "set": {
+      "text": "A=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bv",
+     "set": {
+      "text": "B=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "load",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "rail",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "gnd",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "mid",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "mid2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "Y=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "0 V",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "tt",
+     "set": {
+      "rows": [
+       [
+        "AB",
+        "Y",
+        "static I"
+       ],
+       [
+        "00",
+        "1",
+        "no"
+       ],
+       [
+        "01",
+        "1",
+        "no"
+       ],
+       [
+        "10",
+        "1",
+        "no"
+       ],
+       [
+        "11",
+        "0",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "static current: YES",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "av-n",
+     "set": {
+      "text": "A1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bv-n",
+     "set": {
+      "text": "B1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The load is always on: static current flows exactly when the pull-down conducts (Y = 0). CMOS: never.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "nMOS: static I iff Y = 0 · CMOS: never",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "tt",
+     "set": {
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

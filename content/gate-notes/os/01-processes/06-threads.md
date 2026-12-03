@@ -97,6 +97,38 @@ $4\\,\\text{MB} / 4\\,\\text{KB} = 1024$ entries; $1024 \\times 8\\ \\text{B} = 
 :::
 ::::
 
+::::example{#ex-page-table-16mb level="easy" title="A bigger address space: 16 MB" depth="standard"}
+A process has a 16 MB address space with 4 KB pages and 8-byte page-table entries. How many page-table bytes does each `fork()` copy, and what do 100 forks copy in total? What do 100 threads copy?
+
+:::step{why="Entries = address space ÷ page size; bytes = entries × entry size."}
+$16\\,\\text{MB} / 4\\,\\text{KB} = 4096$ entries; $4096 \\times 8\\ \\text{B} = 32768$ B per fork.
+:::
+
+:::step{why="100 forks each duplicate the table; threads share the single table, so they copy nothing."}
+100 forks: $100 \\times 32768 = 3{,}276{,}800\\ \\text{B} \\approx 3.2$ MB. 100 threads: 0 B.
+:::
+
+:::answer
+32768 B per fork, 3,276,800 B for 100 forks, 0 B for 100 threads — the page table scales with the process, not the thread.
+:::
+::::
+
+::::example{#ex-switch-budget level="medium" title="The switching budget of a busy server" depth="standard"}
+A server performs 2000 context switches per second. Using process switch = 10 µs and same-process thread switch = 2 µs, what is the total switching time per second with each kind of worker?
+
+:::step{why="Total = count × per-switch cost."}
+Processes: $2000 \\times 10\\ \\mu s = 20000\\ \\mu s = 20$ ms per second. Threads: $2000 \\times 2\\ \\mu s = 4000\\ \\mu s = 4$ ms.
+:::
+
+:::step{why="The difference is pure address-space work: a thread switch keeps the same page table and TLB."}
+Saving: $20 - 4 = 16$ ms per second — 1.6 % of the CPU reclaimed just on switching.
+:::
+
+:::answer
+20 ms vs 4 ms per second — a 5× saving, worth 16 ms of CPU every second in this model.
+:::
+::::
+
 :::note{#recap-why title="Recap" depth="quick"}
 A thread is the execution unit inside a process's resource container. Creating and switching threads is far cheaper than processes because nothing about the address space is duplicated. GATE's shared/private questions reduce to: address space → shared, CPU state → private.
 :::
@@ -165,7 +197,11 @@ GATE 2024 ties it together: threads are not protected from each other by default
 ::::example{#ex-shared-classify level="easy" title="Classify five items" depth="quick"}
 For each of these, say shared or private for the threads of one process: (a) a global array `int a[100]`; (b) a local variable inside a function; (c) an open file descriptor; (d) the return address of a function call; (e) a `static` variable inside a function.
 
-:::step{why="Globals and statics live in the data segment; locals and return addresses live on the stack; fds are process resources."}
+:::step{why="Ask where each item lives: address space → shared, CPU state/stack → private."}
+Globals and statics live in the data segment; locals and return addresses live on the stack; fds are process resources.
+:::
+
+:::step{why="Apply the rule item by item."}
 (a) shared, (b) private, (c) shared, (d) private, (e) shared.
 :::
 
@@ -187,6 +223,38 @@ T1 runs `shared += 100; printf(...)` then returns; main joins T1, then T2 runs t
 
 :::answer
 The three lines are `thread 1: shared = 100`, `thread 2: shared = 200`, `main: shared = 200` — the exact output of the pthread program below, re-run with gcc in this lesson's check.
+:::
+::::
+
+::::example{#ex-classify-2 level="medium" title="Classify five more items" depth="standard"}
+For threads of one process, say shared or private: (a) a buffer returned by `malloc`; (b) a function parameter; (c) a `FILE *` opened by `main`; (d) a loop counter inside a function; (e) a `static` local variable.
+
+:::step{why="malloc allocates from the one shared heap; parameters and loop counters are locals on the thread's own stack; the FILE* lives in the shared fd table."}
+(a) shared, (b) private, (c) shared, (d) private.
+:::
+
+:::step{why="A static local keeps its value across calls, so it must live in the data segment — one shared copy."}
+(e) shared.
+:::
+
+:::answer
+(a), (c), (e) shared; (b), (d) private. Two traps in one: malloc memory is shared even though the pointer variable itself is private, and static is shared even though it is declared inside a function.
+:::
+::::
+
+::::example{#ex-stack-memory level="easy" title="What 50 stacks cost" depth="quick"}
+Each thread is created with a 1 MB stack. A process runs 50 threads. How much stack memory do they use in total, and how large is the page table they all share (4 MB address space, 4 KB pages, 8-byte entries)?
+
+:::step{why="Stacks are per thread: total stack memory = count × per-thread stack."}
+$50 \\times 1\\ \\text{MB} = 50$ MB of stacks.
+:::
+
+:::step{why="The page table is per process: one table, shared by all 50 threads."}
+$4\\ \\text{MB} / 4\\ \\text{KB} = 1024$ entries; $1024 \\times 8\\ \\text{B} = 8192$ B — a single 8 KB page table for all 50 threads.
+:::
+
+:::answer
+50 MB of stacks but only one 8192-byte page table — the per-thread cost is the stack, not the address space.
 :::
 ::::
 
@@ -248,6 +316,38 @@ Single-threaded: 40 s — the other 3 CPUs are useless to it.
 
 **Why it matters in GATE:** statements like "kernel threads can be scheduled on different processors" (2007) and "related kernel threads can run in parallel" are these benefits rephrased. **Common mistake:** claiming user-level threads give multiprocessor parallelism — with one kernel thread behind them, they cannot.
 
+::::example{#ex-economy-day level="medium" title="One day of a web server" depth="standard"}
+A web server handles 10000 requests a day, creating one worker per request. With `fork()` at 1000 µs per worker the creation cost alone is one value; with `pthread_create` at 50 µs it is another. What are the two totals, and what is saved?
+
+:::step{why="Total = requests × per-create cost."}
+Processes: $10000 \\times 1000\\ \\mu s = 10^{7}\\ \\mu s = 10$ s. Threads: $10000 \\times 50\\ \\mu s = 5 \\times 10^{5}\\ \\mu s = 0.5$ s.
+:::
+
+:::step{why="The saving is the difference of the two totals — the 20× create ratio applied to the whole day."}
+Saved: $10 - 0.5 = 9.5$ s per day, before counting the memory saved (0 page tables copied).
+:::
+
+:::answer
+10 s vs 0.5 s — 9.5 s of pure setup saved every day by threading the server.
+:::
+::::
+
+::::example{#ex-responsiveness level="easy" title="The browser that stays alive" depth="quick"}
+A browser runs its UI on one thread and a file download on another. The download blocks for 3 s waiting for the network. For how long is the UI unable to respond to clicks, in each design?
+
+:::step{why="With two threads, the download thread blocks alone; the UI thread keeps running on the CPU."}
+Threaded: the UI never stops — 0 s unresponsive.
+:::
+
+:::step{why="With a single thread, the one thread is inside the blocking read for the whole 3 s, so the UI freezes too."}
+Single-threaded: 3 s unresponsive.
+:::
+
+:::answer
+0 s vs 3 s — this is benefit 1 (responsiveness), and the reason every interactive program is multithreaded.
+:::
+::::
+
 :::note{#recap-benefits title="Recap" depth="quick"}
 Four benefits: responsiveness, resource sharing, economy (create 20×, switch 5× cheaper in our model), scalability (real parallelism on multiprocessors — only with kernel threads).
 :::
@@ -287,7 +387,11 @@ Final value 1, one lost update. Run the same increments with each thread finishi
 True or false: the threads of one process are, by default, protected from each other the way processes are.
 
 :::step{why="Protection between processes comes from separate address spaces; threads share one address space, so there is nothing to protect them with."}
-False — any thread can write any shared variable; GATE 2024's correct statement says exactly this.
+False — any thread can write any shared variable.
+:::
+
+:::step{why="GATE 2024's only true statement is exactly this: no protection between threads by default."}
+The correct choice says "not protected from each other by default".
 :::
 
 :::answer
@@ -298,6 +402,38 @@ False. Memory protection exists between processes, not between the threads of on
 :::trap{#trap-race title="A join is not a lock" depth="standard"}
 Joining a thread (waiting for it to finish) makes output deterministic, but it does **not** make shared access safe — the lost update above happens even with joins if both threads run *concurrently*. Only synchronization (mutexes, semaphores — next chapter) fixes it.
 :::
+
+::::example{#ex-lost-update-3 level="gate" title="Three threads, all stale loads" depth="standard"}
+`shared = 0`. Three threads T1, T2, T3 each perform one increment (load/add/store). The interleaving is: T1 load, T2 load, T3 load, T3 add, T3 store, T2 add, T2 store, T1 add, T1 store. What is the final value, and how many updates are lost?
+
+:::step{why="All three loads read 0 before any store happens, so every register holds 0 when the adds run."}
+After the loads: r1 = r2 = r3 = 0. Each add makes its register 1; each store writes 1.
+:::
+
+:::step{why="The last store wins: shared = 1. Three increments ran, so lost = 3 − 1 = 2."}
+Final: shared = 1; lost updates = 2.
+:::
+
+:::answer
+1, with 2 lost updates — the check script runs this exact schedule through the same simulator as the two-thread scene and asserts (1, 2).
+:::
+::::
+
+::::example{#ex-exit-process level="easy" title="One thread calls exit()" depth="quick"}
+A process has three threads. T2 calls `exit(0)` while T1 and T3 are mid-computation. What happens to T1 and T3?
+
+:::step{why="exit() terminates the whole process, not just the calling thread — unlike a return or pthread_exit."}
+T1 and T3 are killed immediately, mid-work; their partial results are lost.
+:::
+
+:::step{why="This is one of the costs of sharing: one thread's fatal call takes down everyone."}
+The process ends with status 0.
+:::
+
+:::answer
+The whole process exits; T1 and T3 die with it. (A thread that wants to end only itself uses return or pthread_exit.)
+:::
+::::
 
 :::note{#recap-costs title="Recap" depth="quick"}
 Threads cost you protection and determinism; in exchange you get cheap communication and parallelism. Every shared variable is a promise to synchronize — that promise is the next chapter.
@@ -375,6 +511,10 @@ A process runs 3 user-level threads (many-to-one). U2 calls `read()` on a slow s
 None — U1, U2 and U3 are all blocked; the whole process waits.
 :::
 
+:::step{why="The library cannot help: it runs in user space and the kernel has already parked the only kernel thread, so the same result holds whichever thread made the call."}
+All three user threads are blocked, whoever called read().
+:::
+
 :::answer
 None. This is GATE 2004 statement 2 and the key weakness of user-level threads.
 :::
@@ -385,6 +525,10 @@ Same situation, but the 3 threads are kernel-level (one-to-one). U2 blocks on `r
 
 :::step{why="The kernel blocks only K2; K1 and K3 stay ready and keep the CPU busy."}
 U1 and U3.
+:::
+
+:::step{why="Exactly one kernel thread is blocked — the one that made the call — and the other two keep running; blocking is private to the caller."}
+K2 is the only blocked thread.
 :::
 
 :::answer
@@ -405,6 +549,38 @@ Q can use up to 4 CPUs at once.
 
 :::answer
 P: 1; Q: 4. Parallelism of user-level threads is bounded by their single kernel thread.
+:::
+::::
+
+::::example{#ex-ult-switch-count level="easy" title="How many ULT switches per KLT switch?" depth="quick"}
+A user-level thread switch costs 0.5 µs (pure library code); a kernel-level thread switch costs 2 µs (mode change). How many user-level switches fit into one kernel-level switch?
+
+:::step{why="Divide the kernel-switch cost by the user-switch cost."}
+$2 / 0.5 = 4$.
+:::
+
+:::step{why="So the kernel switch is 4× slower here — the opposite of the common wrong claim (GATE 2004 statement 1)."}
+One KLT switch = 4 ULT switches.
+:::
+
+:::answer
+4 — user-level switches are faster because they never enter the kernel.
+:::
+::::
+
+::::example{#ex-klt-create-bulk level="medium" title="Creating 200 threads in each model" depth="standard"}
+A program creates 200 threads. In one-to-one each creation is a kernel operation at 50 µs; in many-to-one each is a library operation at 1 µs. Compare the creation totals — then name the price many-to-one pays.
+
+:::step{why="Total = count × per-create cost."}
+One-to-one: $200 \\times 50\\ \\mu s = 10000\\ \\mu s = 10$ ms. Many-to-one: $200 \\times 1\\ \\mu s = 200\\ \\mu s = 0.2$ ms.
+:::
+
+:::step{why="Many-to-one is 50× cheaper to create here, but its single kernel thread means any blocking system call stops all 200 threads."}
+The price is blocking behaviour, not creation cost.
+:::
+
+:::answer
+10 ms vs 0.2 ms — but many-to-one pays with whole-process blocking and no parallelism.
 :::
 ::::
 
@@ -454,6 +630,10 @@ A process has 5 user threads. Under many-to-one, one-to-one, and many-to-many wi
 many-to-one: 1; one-to-one: 5; many-to-many: min(5, 2) = 2.
 :::
 
+:::step{why="The same mapping formula gives all three: 1, n, and min(n, m) — and the lesson's check script recomputes exactly these three numbers for 5 user threads."}
+Kernel-level entities: 1, 5, 2.
+:::
+
 :::answer
 1, 5, and 2 respectively — the check script computes the same mapping for these numbers.
 :::
@@ -478,6 +658,38 @@ Only LWP1 blocks; the library reschedules U2 onto LWP2, so the other three threa
 :::trick{#trick-models title="Shortcut: parallelism = number of kernel threads" depth="standard"}
 Whatever the model, the number of CPUs a process can use at once equals the number of **kernel-level** entities it has (1 for many-to-one, n for one-to-one, m for many-to-many). *Worked use:* "8 user threads, many-to-one, 4 CPUs" → 1 CPU used; "8 user threads, one-to-one" → min(8, 4) = 4.
 :::
+
+::::example{#ex-m2m-cpus level="medium" title="CPUs usable in many-to-many" depth="standard"}
+A process has 10 user threads multiplexed onto 3 LWPs, on an 8-CPU machine. At most how many CPUs can it use at the same instant?
+
+:::step{why="Parallelism is bounded by the kernel-level entities: min(#LWPs, #CPUs)."}
+$\\min(3, 8) = 3$ CPUs.
+:::
+
+:::step{why="The 10 user threads are library-scheduled onto the 3 LWPs; the kernel places only those 3."}
+7 user threads would still wait — the LWPs are the bottleneck.
+:::
+
+:::answer
+3 CPUs — many-to-many parallelism never exceeds the number of kernel threads.
+:::
+::::
+
+::::example{#ex-two-level level="gate" title="The two-level model" depth="standard"}
+A process uses the two-level model: 6 user threads, of which 2 are bound permanently to their own LWPs and the remaining 4 are multiplexed onto 2 more LWPs. How many kernel threads exist, and how many CPUs can the process use at once on a 4-CPU machine?
+
+:::step{why="Two-level = some 1-to-1 bindings plus a many-to-many pool: kernel threads = 2 bound + 2 pool = 4."}
+Kernel threads = 4.
+:::
+
+:::step{why="Usable CPUs = min(kernel threads, CPUs) = min(4, 4)."}
+CPUs usable = 4.
+:::
+
+:::answer
+4 kernel threads, up to 4 CPUs — the bound threads keep their LWP even if they block, and the pool gives bounded extra parallelism.
+:::
+::::
 
 :::note{#recap-models title="Recap" depth="quick"}
 Many-to-one: cheap, blocks all, no parallelism. One-to-one: kernel-managed, per-thread blocking, real parallelism, pricier. Many-to-many: pool of LWPs, bounded parallelism, local blocking, more complex. GATE's model questions reduce to the mapping and the blocking behaviour.
@@ -595,6 +807,10 @@ A program calls `pthread_create` twice in `main` and each created thread calls `
 Peak thread count = 5.
 :::
 
+:::step{why="Without joins, every created thread gets to run its own create before the peak is measured."}
+The tree is main → 2 children → 2 grandchildren.
+:::
+
 :::answer
 5 threads (main + 2 first-level + 2 second-level). Without joins the peak is reached when all creates have run.
 :::
@@ -607,10 +823,50 @@ Why does the worker do `int id = *(int *)arg;` instead of `int id = arg;`?
 `arg` is the address `&a`; `*(int *)arg` is the value `a`.
 :::
 
+:::step{why="The cast is needed because void* carries no type; passing several values means passing a pointer to a struct instead."}
+One pointer, one cast — that is the whole protocol.
+:::
+
 :::answer
 Because the API passes one generic `void *`; to pass an int you pass its address and cast back. Passing several values needs a struct.
 :::
 ::::
+
+::::example{#ex-pthread-nojoin level="medium" title="No join: what can be printed?" depth="standard"}
+main creates two threads that each print one distinct line, then returns immediately without joining either. Which outputs are possible?
+
+:::step{why="main returning runs exit(), which kills the process — possibly before either thread prints."}
+Any prefix of the two lines is possible: nothing, line A, line B, or both.
+:::
+
+:::step{why="If both print, either order is possible because there is no join fixing the sequence."}
+So the possible outputs are: empty, A only, B only, A then B, B then A.
+:::
+
+:::answer
+Any of those five — that is why exam questions join before predicting output, and why real programs join before main returns.
+:::
+::::
+
+::::example{#ex-pthread-ret level="medium" title="Collecting a return value with join" depth="standard"}
+A worker thread ends with `return (void *)(long)42;`. main calls `pthread_join(t, &ret)` with `void *ret` and prints the collected value as an integer. What is printed?
+
+:::step{why="Returning from the start routine passes the value to join, exactly like pthread_exit(ret)."}
+join stores the pointer at &ret.
+:::
+
+:::step{why="Casting back: (long)ret = 42."}
+main prints 42.
+:::
+
+:::answer
+42 — join's second argument is how a thread hands a result back to its joiner.
+:::
+::::
+
+### Beyond the core API: pools, cancellation, TLS, scheduler activations
+
+Real programs rarely create one thread per task by hand. A **thread pool** creates a fixed set of workers once and hands them tasks from a queue — this avoids the per-task create cost and bounds the number of threads (the one-to-one model does not scale to thousands of kernel threads). **Cancellation** lets one thread ask another to terminate (`pthread_cancel`); the target can defer it until a cancellation point, which matters for cleaning up locks and memory. **Thread-local storage** (`__thread`, `pthread_key_create`) gives each thread its own copy of a variable — POSIX `errno` is per-thread for exactly this reason. And **scheduler activations** (historically Solaris) let the kernel tell the user-space library about events (a thread blocked, an extra CPU available) so the many-to-many mapping can be adjusted without a system call per event.
 
 :::note{#recap-pthreads title="Recap" depth="quick"}
 `pthread_create(&t, NULL, fn, &arg)` starts fn concurrently; `pthread_join(t, NULL)` waits for it; return or `pthread_exit` ends it; the argument is a pointer and must outlive the thread. Joins make output deterministic.
@@ -654,6 +910,54 @@ Save the CPU state (a, c, d); do not save the address-space state (b, e). Same l
 Memorize one line: a same-process thread switch is a process context switch **minus everything about the address space**. The page-table base register is the canonical example — it is exactly what GATE 2023 lists as NOT saved. *Worked use:* any "which register is saved?" list — keep only the CPU registers.
 :::
 
+::::example{#ex-switch-flags level="easy" title="Are the condition flags saved?" depth="quick"}
+On a T1→T2 switch within one process, is the CPU's condition-flags register saved?
+
+:::step{why="Flags are part of the CPU state, and CPU state is per thread."}
+Yes — the flags are saved together with the PC, the SP and the general registers.
+:::
+
+:::step{why="Only address-space state (page-table base register, file tables) is left untouched."}
+Nothing about the address space is saved.
+:::
+
+:::answer
+Yes, the flags are saved — they are CPU state, not memory state.
+:::
+::::
+
+::::example{#ex-switch-not-saved-2 level="medium" title="Four process-level items" depth="standard"}
+On a T1→T2 switch within one process, classify: (a) page-table base register, (b) open-file table, (c) signal handlers, (d) the address space. Saved or not?
+
+:::step{why="All four describe the process's address space / OS resources, which T1 and T2 share identically."}
+None of them is saved — they are per-process, not per-thread.
+:::
+
+:::step{why="A switch between two PROCESSES would save all of them (plus the kernel stack), because each process has its own address space."}
+That is the whole difference between the two kinds of switch.
+:::
+
+:::answer
+(a), (b), (c), (d): not saved on a same-process thread switch; saved on a process switch.
+:::
+::::
+
+::::example{#ex-switch-saved-ms level="gate" title="What the saving is worth" depth="standard"}
+A process context switch costs 10 µs, of which 6 µs is TLB refill; a same-process thread switch costs 2 µs. A server performs 5000 switches. How many milliseconds does it save by switching threads instead of processes?
+
+:::step{why="Saving per switch = 10 − 2 = 8 µs."}
+Per switch: 8 µs saved.
+:::
+
+:::step{why="Total = 5000 × 8 µs = 40000 µs = 40 ms."}
+5000 switches: $5000 \\times 8\\ \\mu s = 40000\\ \\mu s = 40$ ms.
+:::
+
+:::answer
+40 ms saved — and none of it required changing the page table, because the address space never changed.
+:::
+::::
+
 :::note{#recap-ctx title="Recap" depth="quick"}
 Same-process thread switch: save PC, SP, registers, flags; never the page-table base register or file tables — those belong to the shared address space. This is why thread switches are cheap and do not flush the TLB.
 :::
@@ -674,6 +978,8 @@ Each question below is preceded by one line on what it tests and which section/s
 
 
 ## Practice
+
+Our own questions in GATE formats: warm-ups first, then exam-level questions.
 
 :::practice{id="nx-os-01-06-q01" depth="standard"}
 :::
@@ -715,6 +1021,144 @@ Each question below is preceded by one line on what it tests and which section/s
 :::
 
 :::practice{id="nx-os-01-06-q14" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-01-06-q60" depth="standard"}
 :::
 
 ## Summary

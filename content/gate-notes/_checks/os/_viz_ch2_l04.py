@@ -14,7 +14,17 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from schedlib import make, run, save_viz, fmt  # noqa: E402
 from mlfqlib import mlq, aging as aging_sim, wait_priority, multi_cpu  # noqa: E402
-from _vizkit import responsive, num, bars  # noqa: E402
+from _vizkit import responsive, num, bars as _bars  # noqa: E402
+
+# The audit renders the wide canvas at 487 px, so the wide canvas is 500 units
+# (scale ≈ 0.97): every drawn text then measures ≥ 12 px. "idle" bars are dashed
+# and explained in the captions; their short labels are blanked so no bar label
+# can fall under the text floor on a narrow bar.
+WIDE = 500
+
+
+def bars(gantt, tones=None):
+    return [{**b, "label": ""} if b["label"] == "idle" else b for b in _bars(gantt, tones)]
 
 # The lesson's running example: (name, arrival, burst, priority); smaller = higher.
 JOBS = [("P1", 0, 5, 3), ("P2", 1, 3, 2), ("P3", 2, 4, 4), ("P4", 3, 2, 1), ("P5", 6, 3, 2)]
@@ -130,16 +140,16 @@ def prio_preemptive():
         wide = W > 400
         pad = 20 if wide else 12
         els = [
-            {"id": "cpu", "type": "box", "x": pad, "y": 34, "w": 110 if wide else 96, "h": 48, "label": "CPU idle", "tone": "muted", "size": 14},
+            {"id": "cpu", "type": "box", "x": pad, "y": 34, "w": 110 if wide else 96, "h": 48, "label": "CPU idle", "tone": "muted", "size": 16},
             {"id": "rq", "type": "queue", "x": pad + 150 if wide else pad, "y": 46 if wide else 124, "cell": 54 if wide else 50, "items": [], "cap": 5 if wide else 6, "label": "ready queue, best priority first", "mono": True},
             {"id": "g", "type": "gantt", "x": pad, "y": 150 if wide else 214, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "Gantt chart (name·priority, 1 = best)"},
-            {"id": "tb", "type": "table", "x": pad if wide else 10, "y": 240 if wide else 300, "cellW": 92 if wide else 53, "cellH": 26, "rows": rows, "header": True, "mono": True},
+            {"id": "tb", "type": "table", "x": pad if wide else 10, "y": 240 if wide else 300, "cellW": 76 if wide else 50, "cellH": 26, "rows": rows, "header": True, "mono": True},
         ]
         return {"title": "Preemptive priority: the best ready process always runs", "height": 420 if wide else 470,
                 "intro": "Five processes with priorities (a smaller number is a higher priority). The ready queue is kept in priority order. Whenever a process arrives, the scheduler compares it with the running one and preempts only if the newcomer is strictly better.",
                 "elements": els, "steps": prio_steps(r, rows, pr, arr, names, label)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def prio_steps(r, rows, pr, arr, names, label):
@@ -222,7 +232,7 @@ def prio_modes():
                 ],
                 "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 # ── 3. Preemptive priority with I/O ─────────────────────────────────────────
@@ -262,19 +272,19 @@ def prio_io():
         rows = [("cpu", "CPU", 50), ("ioA", "A I/O", 116), ("ioB", "B I/O", 172), ("ioC", "C I/O", 228)]
         els = []
         for i, l, y in rows:
-            els.append({"id": "l" + i, "type": "text", "x": pad, "y": y + 15, "text": l, "anchor": "start", "weight": "bold", "size": 13 if wide else 12})
-            e = {"id": i, "type": "gantt", "x": x0, "y": y, "w": w, "h": 30, "t0": 0, "t1": T, "bars": [], "size": 12}
+            els.append({"id": "l" + i, "type": "text", "x": pad, "y": y + 15, "text": l, "anchor": "start", "weight": "bold", "size": 15 if wide else 13})
+            e = {"id": i, "type": "gantt", "x": x0, "y": y, "w": w, "h": 30, "t0": 0, "t1": T, "bars": [], "size": 15}
             if i != "cpu":
                 e["tone"], e["fill"] = "info", "info"
             else:
                 e["cursor"] = 0
             els.append(e)
-        els.append({"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "priorities: C = 1 (best), A = 2, B = 3", "size": 13 if wide else 12})
+        els.append({"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "priorities: C = 1 (best), A = 2, B = 3", "size": 15 if wide else 13})
         return {"title": "Preemptive priority with I/O: a return from I/O can preempt", "height": 330,
                 "intro": "Each process computes, does I/O on its own device, and computes again: A (2, 3, 2) arrives at 0, B (4, 2, 2) at 1, C (1, 2, 2) at 2. C has the best priority, B the worst.",
                 "elements": els, "steps": io_steps(r, g, io)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def io_steps(r, g, io):
@@ -324,14 +334,14 @@ def aging():
         return {"title": "Starvation, and how aging ends it", "height": 400 if wide else 430,
                 "intro": f"A low-priority job L (priority 5) arrives at 0. High-priority jobs (priority 1, 2 units each) arrive at 0, 2, 4, … so a better job is always ready. Top: plain priority. Bottom: aging, where a waiting job's priority number drops by 1 every {AGING_EVERY} units it waits.",
                 "elements": [
-                    {"id": "gn", "type": "gantt", "x": pad, "y": 40, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "no aging", "size": 11},
-                    {"id": "ga", "type": "gantt", "x": pad, "y": 140, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": f"aging: −1 per {AGING_EVERY} units waited", "size": 11},
-                    {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 236, "cellW": 66 if wide else 36, "cellH": 28, "rows": rows, "header": True, "mono": True},
+                    {"id": "gn", "type": "gantt", "x": pad, "y": 40, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "no aging", "size": 15},
+                    {"id": "ga", "type": "gantt", "x": pad, "y": 140, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": f"aging: −1 per {AGING_EVERY} units waited", "size": 15},
+                    {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 236, "cellW": 52 if wide else 34, "cellH": 28, "rows": rows, "header": True, "mono": True},
                     {"id": "note", "type": "text", "x": W / 2, "y": 340, "anchor": "middle", "text": "L's priority number under aging", "size": 13 if wide else 12},
                 ],
                 "steps": aging_steps(no, yes, times, start)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def aging_steps(no, yes, times, start):
@@ -389,7 +399,7 @@ def mlq_scene(title, intro, s, qlabels, T, caps, final):
     def build(W):
         wide = W > 400
         pad = 20 if wide else 12
-        els = [{"id": "cpu", "type": "box", "x": pad, "y": 30, "w": 104 if wide else 96, "h": 44, "label": "CPU idle", "tone": "muted", "size": 14}]
+        els = [{"id": "cpu", "type": "box", "x": pad, "y": 30, "w": 104 if wide else 96, "h": 44, "label": "CPU idle", "tone": "muted", "size": 16}]
         for k, lab in enumerate(qlabels):
             if wide:
                 x, y = pad + 150, 40 + k * 70
@@ -400,7 +410,7 @@ def mlq_scene(title, intro, s, qlabels, T, caps, final):
         els.append({"id": "g", "type": "gantt", "x": pad, "y": gy, "w": W - 2 * pad, "h": 38, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "Gantt chart"})
         return {"title": title, "height": gy + 90, "intro": intro, "elements": els, "steps": mlq_steps(s, times, caps, final, len(qlabels))}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def mlq_steps(s, times, caps, final, nq):
@@ -444,10 +454,10 @@ def mlq_fixed_slice():
         pad = 20 if wide else 12
         qx = pad + 130 if wide else pad
         els = [
-            {"id": "q0", "type": "box", "x": qx, "y": 30, "w": W - qx - pad, "h": 40, "label": "Q0 interactive: I1, I2 (RR, q = 2)", "tone": "accent", "size": 13 if wide else 11},
-            {"id": "q1", "type": "box", "x": qx, "y": 84, "w": W - qx - pad, "h": 40, "label": "Q1 batch: B1, B2 (FCFS)", "tone": "muted", "size": 13 if wide else 11},
-            {"id": "ga", "type": "gantt", "x": pad, "y": 170, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "fixed priority: Q0 always first", "size": 11},
-            {"id": "gb", "type": "gantt", "x": pad, "y": 262, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "time slicing: every 4th unit to Q1", "size": 11},
+            {"id": "q0", "type": "box", "x": qx, "y": 30, "w": W - qx - pad, "h": 40, "label": "Q0 interactive: I1, I2 (RR, q = 2)", "tone": "accent", "size": 15 if wide else 13},
+            {"id": "q1", "type": "box", "x": qx, "y": 84, "w": W - qx - pad, "h": 40, "label": "Q1 batch: B1, B2 (FCFS)", "tone": "muted", "size": 15 if wide else 13},
+            {"id": "ga", "type": "gantt", "x": pad, "y": 170, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "fixed priority: Q0 always first", "size": 15},
+            {"id": "gb", "type": "gantt", "x": pad, "y": 262, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "label": "time slicing: every 4th unit to Q1", "size": 15},
             {"id": "ch", "type": "chart", "x": pad + (90 if wide else 0), "y": 356, "w": W - 2 * pad - (180 if wide else 0), "h": 150, "bars": [{"label": "I1 fix", "value": 0}, {"label": "I1 slice", "value": 0}, {"label": "B1 fix", "value": 0}, {"label": "B1 slice", "value": 0}], "max": 16, "label": "completion time"},
         ]
         steps = []
@@ -465,7 +475,7 @@ def mlq_fixed_slice():
                 "intro": "Two permanent queues. Interactive jobs I1 (arrives 2, burst 3) and I2 (3, 2) live in Q0; batch jobs B1 (0, 6) and B2 (1, 4) live in Q1. A job never changes queue. Top row: fixed priority. Bottom row: time slicing (every 4th unit to Q1).",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 # ── 7. Multilevel feedback queue ────────────────────────────────────────────
@@ -527,13 +537,13 @@ def boost():
         return {"title": "Priority boost: no job is left at the bottom for ever", "height": 320 if wide else 350,
                 "intro": f"A long job A (burst 12) and a stream of short jobs S1…SB (2 units each, one every 2 units from t = 2). Queues: q = 2, q = 4, FCFS. Bottom row: every {BOOST_S} units all jobs are moved back to the top queue.",
                 "elements": [
-                    {"id": "ga", "type": "gantt", "x": pad, "y": 40, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "label": "no boost", "size": 11},
-                    {"id": "gb", "type": "gantt", "x": pad, "y": 150, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": f"boost every {BOOST_S}", "ticks": [BOOST_S * k for k in range(1, int(T // BOOST_S) + 1)], "size": 11},
-                    {"id": "note", "type": "text", "x": W / 2, "y": 250, "anchor": "middle", "text": "", "size": 13 if wide else 11},
+                    {"id": "ga", "type": "gantt", "x": pad, "y": 40, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "label": "no boost", "size": 15},
+                    {"id": "gb", "type": "gantt", "x": pad, "y": 150, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": f"boost every {BOOST_S}", "ticks": [BOOST_S * k for k in range(1, int(T // BOOST_S) + 1)], "size": 15},
+                    {"id": "note", "type": "text", "x": W / 2, "y": 250, "anchor": "middle", "text": "", "size": 15 if wide else 13},
                 ],
                 "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 # ── 9. Two processors, each with its own priority order ─────────────────────
@@ -552,19 +562,19 @@ def two_cpu():
         x0 = pad + (44 if wide else 36)
         w = W - x0 - pad
         els = [
-            {"id": "o1", "type": "text", "x": pad, "y": 24, "text": f"M1: {order1}", "anchor": "start", "mono": True, "size": 13 if wide else 11},
-            {"id": "o2", "type": "text", "x": pad, "y": 46, "text": f"M2: {order2}", "anchor": "start", "mono": True, "size": 13 if wide else 11},
+            {"id": "o1", "type": "text", "x": pad, "y": 24, "text": f"M1: {order1}", "anchor": "start", "mono": True, "size": 15 if wide else 13},
+            {"id": "o2", "type": "text", "x": pad, "y": 46, "text": f"M2: {order2}", "anchor": "start", "mono": True, "size": 15 if wide else 13},
             {"id": "wq", "type": "queue", "x": pad, "y": 90, "cell": 50 if wide else 46, "items": list(names), "cap": 5, "label": "waiting", "mono": True},
-            {"id": "l1", "type": "text", "x": pad, "y": 185, "text": "M1", "anchor": "start", "weight": "bold", "size": 14},
+            {"id": "l1", "type": "text", "x": pad, "y": 185, "text": "M1", "anchor": "start", "weight": "bold", "size": 16},
             {"id": "m1", "type": "gantt", "x": x0, "y": 168, "w": w, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0},
-            {"id": "l2", "type": "text", "x": pad, "y": 265, "text": "M2", "anchor": "start", "weight": "bold", "size": 14},
+            {"id": "l2", "type": "text", "x": pad, "y": 265, "text": "M2", "anchor": "start", "weight": "bold", "size": 16},
             {"id": "m2", "type": "gantt", "x": x0, "y": 248, "w": w, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0},
         ]
         return {"title": "Two processors, two priority orders", "height": 330,
                 "intro": f"Five processes arrive at 0 with bursts {', '.join(f'{n} {burst[n]}' for n in names)}. Scheduling is non-preemptive. Each processor, when free, takes the waiting process that is highest in its own order.",
                 "elements": els, "steps": two_steps(m, names)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def two_steps(m, names):
@@ -596,14 +606,15 @@ def two_steps(m, names):
 
 # ── 10. The decision procedure as code ──────────────────────────────────────
 PROC_LINES = [
-    "on arrival of X at time t:",
-    "  if X.prio < running.prio: # strictly higher",
-    "    preempt running      # keeps remainder",
+    "on arrival of X at t:",
+    "  if X.prio < run.prio:",
+    "    # strictly higher",
+    "    preempt run",
     "    run X",
     "  else:",
     "    ready.push(X)",
     "on burst end:",
-    "  run best of ready # ties: earliest arrival",
+    "  run best ready # first",
 ]
 
 
@@ -615,30 +626,30 @@ def prio_code():
     g = r.gantt()
     T = num(r.makespan)
     plan = [
-        (0, 7, "t = 0: P1 arrives into an empty system. There is no running process, so the 'on burst end' rule applies: run the best of the ready queue, which is P1 alone."),
+        (0, 8, "t = 0: P1 arrives into an empty system. There is no running process, so the 'on burst end' rule applies: run the best of the ready queue, which is P1 alone."),
         (1, 1, "t = 1: P2 arrives while P1 runs. Line 2 compares priorities: P2 (2) < P1 (3), strictly higher — the condition is true."),
-        (1, 2, "t = 1: P1 is preempted and goes back to the ready queue with its remaining 4 units; P2 runs (line 3)."),
-        (2, 5, "t = 2: P3 (4) arrives. P3 (4) < P2 (2) is false, so P3 just joins the ready queue (line 6). No preemption on equal-or-worse priority."),
+        (1, 3, "t = 1: P1 is preempted and goes back to the ready queue with its remaining 4 units; P2 runs (line 4)."),
+        (2, 6, "t = 2: P3 (4) arrives. P3 (4) < P2 (2) is false, so P3 just joins the ready queue (line 7). No preemption on equal-or-worse priority."),
         (3, 1, "t = 3: P4 (1) arrives. P4 (1) < P2 (2): true again, P2 is preempted with 1 unit left."),
-        (3, 3, "t = 3: P4 runs 3–5 and finishes. A finish is also a burst end, so line 8 picks the best of the ready queue: P2 (2), 1 unit left."),
-        (6, 7, "t = 5–6: P2 finishes at 6, exactly when P5 (2) arrives. The CPU is free, so the best ready process runs: P5 (2) beats P1 (3) and P3 (4), and runs 6–9."),
-        (9, 7, "t = 9: P5 finishes. No more arrivals, so the tail is just 'run best of ready' repeatedly: P1 (3) 9–13, then P3 (4) 13–17."),
-        (17, 7, "t = 17: everything finished. The same nine lines produced the whole schedule: compare on arrival (strictly better only), pick the best ready on burst end."),
+        (3, 4, "t = 3: P4 runs 3–5 and finishes. A finish is also a burst end, so line 9 picks the best of the ready queue: P2 (2), 1 unit left."),
+        (6, 8, "t = 5–6: P2 finishes at 6, exactly when P5 (2) arrives. The CPU is free, so the best ready process runs: P5 (2) beats P1 (3) and P3 (4), and runs 6–9."),
+        (9, 8, "t = 9: P5 finishes. No more arrivals, so the tail is just 'run best of ready' repeatedly: P1 (3) 9–13, then P3 (4) 13–17."),
+        (17, 8, "t = 17: everything finished. The same nine lines produced the whole schedule: compare on arrival (strictly better only), pick the best ready on burst end."),
     ]
 
     def build(W):
         wide = W > 400
         pad = 20 if wide else 12
         els = [
-            {"id": "code", "type": "code", "x": pad, "y": 40, "w": 340 if wide else W - 2 * pad, "lineH": 26 if wide else 24, "lines": PROC_LINES, "current": 0, "size": 13 if wide else 11},
-            {"id": "rq", "type": "queue", "x": pad + 370 if wide else pad, "y": 60 if wide else 276, "cell": 52 if wide else 48, "items": [], "cap": 4, "label": "ready queue", "mono": True},
-            {"id": "g", "type": "gantt", "x": pad, "y": 292 if wide else 366, "w": W - 2 * pad, "h": 38, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "running example"},
+            {"id": "code", "type": "code", "x": pad, "y": 40, "w": 260 if wide else W - 2 * pad, "lineH": 28 if wide else 26, "lines": PROC_LINES, "current": 0, "size": 15 if wide else 13},
+            {"id": "rq", "type": "queue", "x": pad + 280 if wide else pad, "y": 60 if wide else 300, "cell": 48, "items": [], "cap": 4, "label": "ready queue", "mono": True},
+            {"id": "g", "type": "gantt", "x": pad, "y": 316 if wide else 396, "w": W - 2 * pad, "h": 38, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "running example", "size": 15},
         ]
-        return {"title": "The preemptive-priority decision procedure", "height": 380 if wide else 450,
+        return {"title": "The preemptive-priority decision procedure", "height": 410 if wide else 480,
                 "intro": "Every preemptive-priority schedule is produced by these nine lines: on an arrival, preempt only if the newcomer's priority is strictly higher; on a burst end, run the best process in the ready queue. The current line is highlighted as the running example unfolds.",
                 "elements": els, "steps": code_steps(r, plan, pr, arr, names, g)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def code_steps(r, plan, pr, arr, names, g):
@@ -665,14 +676,14 @@ def inversion():
         pad = 20 if wide else 12
         ny = 96
         els = [
-            {"id": "nh", "type": "node", "cx": pad + 60 if wide else pad + 40, "cy": ny, "r": 22, "label": "H", "size": 14},
-            {"id": "nm", "type": "node", "cx": pad + 190 if wide else pad + 130, "cy": ny, "r": 22, "label": "M", "size": 14},
-            {"id": "nl", "type": "node", "cx": pad + 320 if wide else pad + 220, "cy": ny, "r": 22, "label": "L", "size": 14},
-            {"id": "lock", "type": "box", "x": (pad + 300 if wide else pad + 200), "y": 16, "w": 80, "h": 34, "label": "lock", "tone": "warning", "size": 13},
+            {"id": "nh", "type": "node", "cx": pad + 60 if wide else pad + 40, "cy": ny, "r": 22, "label": "H", "size": 16},
+            {"id": "nm", "type": "node", "cx": pad + 190 if wide else pad + 130, "cy": ny, "r": 22, "label": "M", "size": 16},
+            {"id": "nl", "type": "node", "cx": pad + 320 if wide else pad + 220, "cy": ny, "r": 22, "label": "L", "size": 16},
+            {"id": "lock", "type": "box", "x": (pad + 300 if wide else pad + 200), "y": 16, "w": 80, "h": 34, "label": "lock", "tone": "warning", "size": 15},
             {"id": "a1", "type": "arrow", "from": "nh", "to": "lock", "label": "H wants lock", "curve": -0.25, "tone": "danger", "hidden": True},
             {"id": "a2", "type": "arrow", "from": "nl", "to": "lock", "label": "L holds lock", "curve": -0.3, "tone": "info"},
-            {"id": "gno", "type": "gantt", "x": pad, "y": 150, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "no priority inheritance", "size": 11},
-            {"id": "gyes", "type": "gantt", "x": pad, "y": 244, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "with priority inheritance", "size": 11},
+            {"id": "gno", "type": "gantt", "x": pad, "y": 150, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "no priority inheritance", "size": 15},
+            {"id": "gyes", "type": "gantt", "x": pad, "y": 244, "w": W - 2 * pad, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "with priority inheritance", "size": 15},
             {"id": "ch", "type": "chart", "x": pad + (110 if wide else 0), "y": 330 if wide else 330, "w": W - 2 * pad - (220 if wide else 0), "h": 120, "bars": [{"label": "no inherit", "value": 0}, {"label": "inherit", "value": 0}], "max": 14, "unit": "", "label": "H waits for the lock (units)"},
             {"id": "note", "type": "text", "x": W / 2, "y": 490, "anchor": "middle", "text": "", "size": 13 if wide else 12},
         ]
@@ -680,7 +691,7 @@ def inversion():
                 "intro": "L (lowest priority) takes a lock at 0 and needs 3 units of CPU to release it. At 1, H (highest, burst 2) arrives and asks for the lock, and M (middle, burst 10) also arrives at 1. Preemptive priority. Top timeline: no inheritance. Bottom: L inherits H's priority while holding the lock.",
                 "elements": els, "steps": inv_steps()}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def inv_steps():
@@ -736,11 +747,11 @@ def starve_2023():
                 "intro": "L (burst 8) and a stream of short jobs (burst 2 each, one every 2 units) compete. The chart shows how long L waits in total under each policy. A policy can starve L if such a stream can make its wait unbounded.",
                 "elements": [
                     {"id": "ch", "type": "chart", "x": pad, "y": 50, "w": W - 2 * pad, "h": 200, "bars": [{"label": k, "value": 0} for k in order], "max": num(mx + 2), "unit": "", "label": "L's total waiting time (units)"},
-                    {"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "", "size": 14 if wide else 12},
+                    {"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "", "size": 16 if wide else 13},
                 ],
                 "steps": starve_steps(order, vals, notes)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def starve_steps(order, vals, notes):
@@ -781,7 +792,7 @@ def pyq_2013():
                 "intro": "All three processes arrive at 0. Priority = waiting time so far (larger is higher), re-evaluated every T = 2 units. The table shows each process's waited time as it grows; the schedule follows the table.",
                 "elements": els, "steps": wp_steps(segs, names, times)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def wp_steps(segs, names, times):
@@ -825,19 +836,19 @@ def pyq_2006():
         rows = [("cpu", "CPU", 50), ("ioP1", "P1 I/O", 116), ("ioP2", "P2 I/O", 172), ("ioP3", "P3 I/O", 228)]
         els = []
         for i, l, y in rows:
-            els.append({"id": "l" + i, "type": "text", "x": pad, "y": y + 15, "text": l, "anchor": "start", "weight": "bold", "size": 13 if wide else 12})
-            e = {"id": i, "type": "gantt", "x": x0, "y": y, "w": w, "h": 30, "t0": 0, "t1": T, "bars": [], "size": 12}
+            els.append({"id": "l" + i, "type": "text", "x": pad, "y": y + 15, "text": l, "anchor": "start", "weight": "bold", "size": 15 if wide else 13})
+            e = {"id": i, "type": "gantt", "x": x0, "y": y, "w": w, "h": 30, "t0": 0, "t1": T, "bars": [], "size": 15}
             if i != "cpu":
                 e["tone"], e["fill"] = "info", "info"
             else:
                 e["cursor"] = 0
             els.append(e)
-        els.append({"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "priorities: P3 = 1 (best), P1 = 2, P2 = 3", "size": 13 if wide else 12})
+        els.append({"id": "note", "type": "text", "x": W / 2, "y": 300, "anchor": "middle", "text": "priorities: P3 = 1 (best), P1 = 2, P2 = 3", "size": 15 if wide else 13})
         return {"title": "IT 2006 walkthrough: finish times with CPU and I/O bursts", "height": 330,
                 "intro": "P1 (0; CPU 1, I/O 5, CPU 3; priority 2), P2 (2; 3, 3, 1; priority 3), P3 (3; 2, 3, 1; priority 1). Preemptive priority, smaller is higher. Arrivals and I/O returns are the decision points.",
                 "elements": els, "steps": pyq06_steps(r, g, io)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def pyq06_steps(r, g, io):
@@ -884,12 +895,12 @@ def pyq_2025():
         w = W - x0 - pad
         rows = [["", "burst", "start", "wait"]] + [[n, str(b), "", ""] for n, _, b in PYQ25]
         els = [
-            {"id": "o1", "type": "text", "x": pad, "y": 24, "text": f"M1: {order1}", "anchor": "start", "mono": True, "size": 13 if wide else 11},
-            {"id": "o2", "type": "text", "x": pad, "y": 46, "text": f"M2: {order2}", "anchor": "start", "mono": True, "size": 13 if wide else 11},
+            {"id": "o1", "type": "text", "x": pad, "y": 24, "text": f"M1: {order1}", "anchor": "start", "mono": True, "size": 15 if wide else 13},
+            {"id": "o2", "type": "text", "x": pad, "y": 46, "text": f"M2: {order2}", "anchor": "start", "mono": True, "size": 15 if wide else 13},
             {"id": "wq", "type": "queue", "x": pad, "y": 90, "cell": 50 if wide else 46, "items": list(names), "cap": 4, "label": "waiting", "mono": True},
-            {"id": "l1", "type": "text", "x": pad, "y": 185, "text": "M1", "anchor": "start", "weight": "bold", "size": 14},
+            {"id": "l1", "type": "text", "x": pad, "y": 185, "text": "M1", "anchor": "start", "weight": "bold", "size": 16},
             {"id": "m1", "type": "gantt", "x": x0, "y": 168, "w": w, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0},
-            {"id": "l2", "type": "text", "x": pad, "y": 265, "text": "M2", "anchor": "start", "weight": "bold", "size": 14},
+            {"id": "l2", "type": "text", "x": pad, "y": 265, "text": "M2", "anchor": "start", "weight": "bold", "size": 16},
             {"id": "m2", "type": "gantt", "x": x0, "y": 248, "w": w, "h": 34, "t0": 0, "t1": T, "bars": [], "cursor": 0},
             {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 330 if wide else 340, "cellW": 80 if wide else 70, "cellH": 26, "rows": rows, "header": True, "mono": True},
         ]
@@ -897,7 +908,7 @@ def pyq_2025():
                 "intro": "P1 (20), P2 (16), P3 (25), P4 (10) all arrive at 0, non-preemptive. M1's order and M2's order are printed above; each free processor takes the waiting process highest in its own order.",
                 "elements": els, "steps": pyq25_steps(m, names, rows)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def pyq25_steps(m, names, rows):
@@ -977,12 +988,12 @@ def pyq_2017_part(t0, t1, part):
         els = [
             {"id": "rq", "type": "queue", "x": pad, "y": 34, "cell": 54 if wide else 50, "items": [], "cap": 5, "label": "ready queue, best priority first", "mono": True},
             {"id": "g", "type": "gantt", "x": pad, "y": 124 if wide else 134, "w": W - 2 * pad, "h": 40, "t0": t0, "t1": t1, "bars": [], "cursor": t0, "label": "Gantt chart (name·priority)"},
-            {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 224 if wide else 234, "cellW": 92 if wide else 53, "cellH": 26, "rows": rows, "header": True, "mono": True},
+            {"id": "tb", "type": "table", "x": pad if wide else 8, "y": 224 if wide else 234, "cellW": 76 if wide else 50, "cellH": 26, "rows": rows, "header": True, "mono": True},
         ]
         return {"title": title, "height": 434 if wide else 464, "intro": intro, "elements": els,
                 "steps": pyq17_steps(r, g, rows, pr, arr, names, label, times, caps, t0, t1)}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 def pyq17_steps(r, g, rows, pr, arr, names, label, times, caps, t0, t1):
@@ -1067,7 +1078,7 @@ def pyq_2005_part(t0, t1, part):
                       "patches": [{"id": "ch", "set": {"bars": [{"label": "preemptive", "value": num(a.turnaround["P2"]), "tone": "success"}, {"label": "non-preempt.", "value": num(b.turnaround["P2"]), "tone": "warning"}]}}]})
         return {"title": title, "height": 410 if wide else 440, "intro": intro, "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=WIDE)
 
 
 SCENES = {

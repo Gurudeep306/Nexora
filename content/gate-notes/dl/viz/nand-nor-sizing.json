@@ -1,0 +1,344 @@
+{
+ "version": 1,
+ "title": "Sized area: NAND2 8, NOR2 10, NAND3 15, NOR3 21 units",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
+ "intro": "Four bars of the total transistor width of n-input CMOS NAND and NOR gates sized to match a unit inverter (nMOS width 1, pMOS width 2), for n = 2 and n = 3.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Sized transistor area: NAND beats NOR",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "NAND vs NOR area",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 320.0,
+   "y": 48,
+   "text": "total width vs unit inverter (nMOS 1, pMOS 2)",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "sub-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 48,
+   "text": "width vs unit inverter",
+   "size": 12,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     40,
+     280
+    ],
+    [
+     540,
+     280
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      10,
+      280
+     ],
+     [
+      350,
+      280
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 70,
+   "y": 211.42857142857144,
+   "w": 80,
+   "h": 68.57142857142857,
+   "fill": "success",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 30,
+    "w": 64
+   }
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 110.0,
+   "y": 201.42857142857144,
+   "text": "8",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 62.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 110.0,
+   "y": 300,
+   "text": "NAND2",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 62.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 190,
+   "y": 194.28571428571428,
+   "w": 80,
+   "h": 85.71428571428571,
+   "fill": "warning",
+   "tone": "warning",
+   "hidden": true,
+   "narrow": {
+    "x": 112,
+    "w": 64
+   }
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 230.0,
+   "y": 184.28571428571428,
+   "text": "10",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 144.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 230.0,
+   "y": 300,
+   "text": "NOR2",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 144.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 310,
+   "y": 151.42857142857142,
+   "w": 80,
+   "h": 128.57142857142858,
+   "fill": "success",
+   "tone": "success",
+   "hidden": true,
+   "narrow": {
+    "x": 194,
+    "w": 64
+   }
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 350.0,
+   "y": 141.42857142857142,
+   "text": "15",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 226.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 350.0,
+   "y": 300,
+   "text": "NAND3",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 226.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 430,
+   "y": 100.0,
+   "w": 80,
+   "h": 180.0,
+   "fill": "warning",
+   "tone": "warning",
+   "hidden": true,
+   "narrow": {
+    "x": 276,
+    "w": 64
+   }
+  },
+  {
+   "id": "v3",
+   "type": "text",
+   "x": 470.0,
+   "y": 90.0,
+   "text": "21",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "hidden": true,
+   "narrow": {
+    "x": 308.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 470.0,
+   "y": 300,
+   "text": "NOR3",
+   "size": 14,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 308.0,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "NAND2 sized to a unit inverter: series nMOS width 2 each, parallel pMOS width 2 each: 2·2 + 2·2 = 8.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NOR2: parallel nMOS width 1 each, series pMOS width 4 each: 2 + 2·4 = 10. The series stack is on the slow pMOS side.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NAND3: 3·3 + 3·2 = 15.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NOR3: 3 + 3·6 = 21, 40% larger than NAND3; the gap n²−n grows with fan-in. That is why CMOS designers reach for NAND first.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sub",
+     "set": {
+      "text": "gap = n² − n: NOR is bigger and slower",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "sub-n",
+     "set": {
+      "text": "gap n²−n",
+      "tone": "accent"
+     }
+    }
+   ]
+  }
+ ]
+}

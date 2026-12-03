@@ -20,9 +20,10 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
-    "cx": 75.0
+    "cx": 75.0,
+    "size": 12
    }
   },
   {
@@ -35,9 +36,10 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
-    "cx": 265.0
+    "cx": 265.0,
+    "size": 12
    }
   },
   {
@@ -50,10 +52,11 @@
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "cx": 170.0,
-    "cy": 190
+    "cy": 190,
+    "size": 12
    }
   },
   {
@@ -66,10 +69,11 @@
    "tone": "warning",
    "fill": "none",
    "mono": false,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "cx": 170.0,
-    "cy": 300
+    "cy": 300,
+    "size": 12
    }
   },
   {
@@ -77,16 +81,14 @@
    "type": "arrow",
    "from": "run",
    "to": "blk",
-   "head": "end",
-   "label": "blocking read"
+   "head": "end"
   },
   {
    "id": "a2",
    "type": "arrow",
    "from": "blk",
    "to": "rdy",
-   "head": "end",
-   "label": "data arrived"
+   "head": "end"
   },
   {
    "id": "a3",
@@ -94,7 +96,6 @@
    "from": "rdy",
    "to": "run",
    "head": "end",
-   "label": "dispatched",
    "curve": -0.25
   },
   {
@@ -103,7 +104,6 @@
    "from": "run",
    "to": "eag",
    "head": "end",
-   "label": "O_NONBLOCK",
    "tone": "warning",
    "curve": 0.3
   },
@@ -113,14 +113,14 @@
    "x": 320.0,
    "y": 400,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
     "y": 390,
-    "size": 11
+    "size": 12
    }
   }
  ],

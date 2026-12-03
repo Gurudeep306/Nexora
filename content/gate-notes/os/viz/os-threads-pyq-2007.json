@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2007 walkthrough: the FALSE statement",
  "width": 640,
- "height": 322,
+ "height": 326,
  "narrow": {
   "width": 340,
-  "height": 360,
+  "height": 362,
   "below": 560
  },
  "intro": "GATE 2007 CSE Q17: which statement about user-level and kernel-level threads is FALSE?",
@@ -15,8 +15,8 @@
    "type": "table",
    "x": 20,
    "y": 32,
-   "cellW": 230,
-   "cellH": 44,
+   "cellW": 250,
+   "cellH": 46,
    "rows": [
     [
      "statement",
@@ -42,23 +42,23 @@
    "header": true,
    "narrow": {
     "x": 10,
-    "cellW": 150,
-    "cellH": 52
+    "cellW": 163,
+    "cellH": 54
    }
   },
   {
    "id": "ans",
    "type": "text",
    "x": 320,
-   "y": 282,
+   "y": 292,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 312,
-    "size": 12
+    "y": 322,
+    "size": 11
    }
   }
  ],
@@ -68,7 +68,7 @@
    "patches": []
   },
   {
-   "caption": "Statement 1 — 'A. Kernel-thread context switch is LONGER than user-thread's' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 1 — 'A KLT switch longer than ULT' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "caption": "Statement 2 — 'B. User threads need no hardware support' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 2 — 'B ULT need no hw support' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -144,7 +144,7 @@
    ]
   },
   {
-   "caption": "Statement 3 — 'C. Kernel threads can run on different CPUs of a multiprocessor' — is TRUE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 3 — 'C KLT on several CPUs' — is TRUE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",
@@ -182,7 +182,7 @@
    ]
   },
   {
-   "caption": "Statement 4 — 'D. Blocking one kernel thread blocks all related threads' — is FALSE. The reason is worked out in the lesson text beside this question.",
+   "caption": "Statement 4 — 'D blocking one KLT blocks all' — is FALSE. The reason is worked out in the lesson text beside this question.",
    "patches": [
     {
      "id": "tbl",

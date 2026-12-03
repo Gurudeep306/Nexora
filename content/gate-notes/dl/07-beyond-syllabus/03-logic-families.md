@@ -6,7 +6,7 @@ title: "Logic families and switch-level circuits"
 order: 3
 prerequisites: [logic-gates]
 pyq_topics: [dl/gates]
-est_minutes: 30
+est_minutes: 45
 difficulty: basic
 status: published
 needs_review: false
@@ -165,6 +165,9 @@ no floating case, using 4 transistors (plus an inverter for $\overline{s}$).
 :::viz{#pass-viz spec="pass-transistor-paths" mode="animate" depth="standard"}
 :::
 
+:::viz{#tg-viz spec="transmission-gate-levels" mode="animate" depth="standard"}
+:::
+
 ### Worked examples: switch networks
 
 ::::example{#ex-sw-easy level="easy" title="What one NMOS passes" depth="quick"}
@@ -257,6 +260,75 @@ $x = 0$ through the NMOS is strong, $y = 0$ through the PMOS is $0.7$ V.
 :::answer
 $f = sx + \overline{s}y$, never floating, but with degraded levels on two of the four cases. Replacing each
 transistor by a transmission gate gives full levels everywhere, at 4 transistors.
+:::
+::::
+
+::::example{#ex-sw-cont level="medium" title="When both paths conduct: contention (X)" depth="standard"}
+Input $x$ reaches $f$ through an NMOS gated by $s$, and input $y$ reaches $f$ through another NMOS gated by the
+same $s$. Take $s = 1$, $x = 1$, $y = 0$. What is $f$?
+
+:::step{why="With s = 1 both NMOS transistors are on, so f is connected to x and to y at the same time."}
+Both paths conduct.
+:::
+
+:::step{why="One path tries to drive f to 1 and the other to 0; neither can win, and a direct current path exists between them."}
+The node is in contention: $f = X$, not 0 or 1.
+:::
+
+:::answer
+$f = X$ (contention). The fix in real designs is to make the conduction conditions mutually exclusive, as the 1991
+network does.
+:::
+::::
+
+::::example{#ex-sw-tg level="easy" title="A transmission gate passing both levels" depth="quick"}
+A transmission gate connects $x$ to $y$: an NMOS gated by $c$ in parallel with a PMOS gated by $\overline{c}$, with
+$V_{DD} = 5$ V and thresholds of 0.7 V. Give $y$ for $c = 0$, and for $c = 1$ with $x = 1$ and with $x = 0$.
+
+:::step{why="c = 0 turns both transistors off, so y has no path to x."}
+$c = 0$: $y$ floats (Z).
+:::
+
+:::step{why="With c = 1 both transistors are on; the PMOS passes a 1 at full strength and the NMOS a 0 at full strength."}
+$c = 1$, $x = 1$: $y = 1$ at 5 V (strong). $c = 1$, $x = 0$: $y = 0$ at 0 V (strong).
+:::
+
+:::answer
+Z; then 5 V (strong 1); then 0 V (strong 0) — neither level is degraded.
+:::
+::::
+
+::::example{#ex-sw-count level="medium" title="How many rows drive the output?" depth="standard"}
+Input $x$ reaches $f$ through three NMOS in series, gated by $a$, $b$, $c$, and a fourth NMOS gated by $d$ connects
+$x$ to $f$ directly. For how many of the 16 input rows is $f$ driven (not floating)?
+
+:::step{why="Series is AND, parallel is OR: the network conducts when $abc + d = 1$."}
+$G = abc + d$.
+:::
+
+:::step{why="Count the rows of G = abc + d: all 8 rows with d = 1 conduct, and abc = 1 with d = 0 adds exactly one more (abcd = 1110)."}
+$8 + 1 = 9$ of the 16 rows.
+:::
+
+:::answer
+9 of the 16 rows drive $f$ (all rows with $d = 1$, plus $abcd = 1110$); the other 7 leave $f$ floating.
+:::
+::::
+
+::::example{#ex-sw-pmos level="gate" title="A PMOS-only path: strong 1, degraded 0" depth="standard"}
+Input $y$ reaches $f$ through two PMOS transistors in series, gated by $a$ and $b$ ($V_{DD} = 5$ V, thresholds
+0.7 V). When does $y$ reach $f$, and at what level for $y = 1$ and $y = 0$?
+
+:::step{why="A PMOS conducts on gate 0, and series means both: the path conducts exactly when $a = b = 0$."}
+Conducts for $ab = 00$ only, so $f = y$ there and floats otherwise.
+:::
+
+:::step{why="A PMOS passes a 1 at full strength but stops a 0 one threshold above ground."}
+$y = 1$ arrives as 5 V (strong); $y = 0$ arrives as 0.7 V (degraded).
+:::
+
+:::answer
+$f = \overline{a}\,\overline{b}\,y$, floating otherwise; a 1 arrives strong at 5 V, a 0 degraded at 0.7 V.
 :::
 ::::
 
@@ -375,6 +447,9 @@ that NAND is the preferred universal gate; the claim about speed is the slip. (A
 concerns NAND flash, a different matter.)
 :::
 
+:::viz{#size-viz spec="nand-nor-sizing" mode="animate" depth="standard"}
+:::
+
 ### Worked examples: CMOS gates
 
 ::::example{#ex-cmos-easy level="easy" title="The CMOS NAND2, switch by switch" depth="quick"}
@@ -465,6 +540,96 @@ bigger for the same drive, which is the quantitative reason NAND is preferred.
 :::
 ::::
 
+::::example{#ex-cmos-nor2 level="easy" title="The CMOS NOR2, row by row" depth="quick"}
+A CMOS NOR2 has NMOS gated by $A$ and $B$ in parallel to ground and PMOS gated by $A$ and $B$ in series to
+$V_{DD}$. Find $Y$ for all four inputs.
+
+:::step{why="The parallel NMOS conduct when either gate is 1, so the PDN conducts for A + B = 1."}
+PDN on for $AB = 01, 10, 11$.
+:::
+
+:::step{why="The series PMOS conduct only when both gates are 0: the PUN is on exactly for AB = 00."}
+PUN on for $AB = 00$ only, and the two never overlap.
+:::
+
+:::answer
+$Y = 1, 0, 0, 0$ for $AB = 00, 01, 10, 11$, i.e. $Y = \overline{A + B}$; 4 transistors, always full strength.
+:::
+::::
+
+::::example{#ex-cmos-pdn level="medium" title="Design Y = NOT(A + BC)" depth="standard"}
+Give the pull-down and pull-up networks of a single static CMOS stage for $Y = \overline{A + BC}$ and count its
+transistors.
+
+:::step{why="The PDN must conduct exactly when A + BC = 1: OR becomes parallel, the AND becomes series."}
+PDN: NMOS $A$ in parallel with the series pair NMOS $B$–NMOS $C$.
+:::
+
+:::step{why="The PUN is the dual: parallel becomes series, series becomes parallel."}
+PUN: PMOS $A$ in series with the parallel pair PMOS $B$, PMOS $C$.
+:::
+
+:::step{why="Three literals, one NMOS and one PMOS each."}
+$2 \times 3 = 6$ transistors; the simulation confirms exactly one network on for all 8 inputs.
+:::
+
+:::answer
+PDN $(A \parallel (B - C))$, PUN $(A - (B \parallel C))$, 6 transistors, $Y = \overline{A + BC}$.
+:::
+::::
+
+::::example{#ex-cmos-stack level="medium" title="Series-stack depth of Y = NOT((A + B)(C + D))" depth="standard"}
+For the single-stage CMOS gate $Y = \overline{(A + B)(C + D)}$, give the transistor count and the worst-case
+series-stack depth on each side.
+
+:::step{why="PDN: the product is a series connection of two parallel pairs."}
+PDN: $(A \parallel B)$ in series with $(C \parallel D)$ — worst stack 2 NMOS.
+:::
+
+:::step{why="PUN: the dual, two series pairs in parallel."}
+PUN: $(A - B)$ in parallel with $(C - D)$ — worst stack 2 PMOS.
+:::
+
+:::answer
+8 transistors (4 literals × 2); series stacks of depth 2 on both sides, so the gate is slower than a NAND2/NOR2.
+:::
+::::
+
+::::example{#ex-cmos-or level="gate" title="Can one stage compute A + B?" depth="standard"}
+Can a single static CMOS stage with true-form inputs compute $Y = A + B$? If not, give the cheapest two-stage
+realisation and its transistor count.
+
+:::step{why="By the inverting-stage theorem one stage is monotone decreasing: raising B from 0 to 1 with A = 0 changes A + B from 0 to 1, a rise — impossible in one stage."}
+No single stage.
+:::
+
+:::step{why="NOR2 computes NOT(A + B) in one stage (4 transistors); an inverter adds 2 more."}
+OR2 = NOR2 + inverter = $4 + 2 = 6$ transistors, two gate delays.
+:::
+
+:::answer
+No; $Y = A + B$ needs 6 transistors in two stages (or one stage if $\overline{A}$ and $\overline{B}$ are available).
+:::
+::::
+
+::::example{#ex-cmos-verify level="gate" title="Verify duality on two rows of an OAI gate" depth="standard"}
+For $Y = \overline{(A + B)(C + D)}$, check the rows $ABCD = 1100$ and $ABCD = 0111$ by hand: which network
+conducts, and what is $Y$?
+
+:::step{why="Row 1100: e = (1+1)(0+0) = 0, so the PDN is open; the PUN = (A series B) ∥ (C series D) has its first pair on because A = B = 1."}
+$ABCD = 1100$: PUN conducts, PDN open, so $Y = 1$, full strength.
+:::
+
+:::step{why="Row 0111: e = (0+1)(1+1) = 1, so the PDN conducts ((A parallel B) has B on, (C parallel D) has C and D on) and the PUN is open."}
+$ABCD = 0111$: PDN conducts, PUN open, so $Y = 0$, full strength.
+:::
+
+:::answer
+Row 1100 gives $Y = 1$ via the PUN; row 0111 gives $Y = 0$ via the PDN; exactly one network conducts in each row,
+as the duality theorem promises (the check simulates all 16 rows).
+:::
+::::
+
 :::note{#recap-cmos title="Recap" depth="quick"}
 CMOS gate $= \overline{e}$: NMOS PDN of $e$ (AND series, OR parallel), dual PMOS PUN. Exactly one network
 conducts, so outputs are full-strength and static current is zero. One stage (true-form inputs) is always inverting. NAND
@@ -530,6 +695,9 @@ So the accepted key is D, chosen because it is the only option whose every volta
 fails only because it has no upper end. Treat D as the best-supported reading of a loosely worded question,
 not as an official TTL figure: 2.8 V is in no data sheet, and the key could not be checked against an
 official answer. Keep the numbers: input 1 from **2.0 V**, input 0 up to **0.8 V**, outputs 2.4 V and 0.4 V.
+:::
+
+:::viz{#ttl-viz spec="ttl-levels-map" mode="animate" depth="standard"}
 :::
 
 :::intuition{#fanout-intuition title="How many listeners one speaker can serve" depth="standard"}
@@ -685,6 +853,92 @@ TTL output or a CMOS input family with TTL-compatible thresholds ($V_{IH} = 2.0$
 :::
 ::::
 
+::::example{#ex-el-classify level="easy" title="Reading four voltages at a TTL input" depth="quick"}
+How does a standard TTL input ($V_{IL} = 0.8$ V, $V_{IH} = 2.0$ V) read 0.5 V, 1.5 V, 2.0 V and 4.9 V?
+
+:::step{why="0.5 V is at or below V_IL, so it is a guaranteed 0; 4.9 V is at or above V_IH, so a guaranteed 1."}
+0.5 V → 0; 4.9 V → 1.
+:::
+
+:::step{why="1.5 V lies between V_IL and V_IH, the undefined band; 2.0 V equals V_IH, and the guarantee is inclusive."}
+1.5 V → undefined; 2.0 V → 1.
+:::
+
+:::answer
+0.5 V → 0, 1.5 V → undefined, 2.0 V → 1, 4.9 V → 1.
+:::
+::::
+
+::::example{#ex-el-1998 level="gate" title="GATE 1998 again: which ranges are all logic 1?" depth="standard"}
+Re-derive the 1998 classification: for each option range (A: above 2.5 V; B: 0.8–5.0 V; C: below 5.0 V; D: below
+$V_{CC}$ but above 2.8 V), say what a TTL input reads across it.
+
+:::step{why="A has no upper end, so it includes voltages above V_CC, outside the operating range."}
+A: unbounded above the supply — not a valid input range.
+:::
+
+:::step{why="B includes 0.8–2.0 V (undefined, and 0.8 V itself is a 0); C includes 0 V, a logic 0."}
+B: includes undefined and 0; C: includes 0 — neither describes logic 1.
+:::
+
+:::step{why="D lies wholly inside 2.0 V to V_CC: every voltage in it reads as 1."}
+Only D is all logic 1, so D is the key.
+:::
+
+:::answer
+A unbounded above $V_{CC}$; B includes undefined; C includes 0; D all logic 1 — key D.
+:::
+::::
+
+::::example{#ex-el-fanout-std level="medium" title="Fan-out of standard TTL into standard TTL" depth="standard"}
+Standard TTL: $I_{OL} = 16$ mA, $I_{IL} = 1.6$ mA, $I_{OH} = 0.4$ mA, $I_{IH} = 40\ \mu$A. Find the fan-out.
+
+:::step{why="Low state: 16 / 1.6 = 10 inputs. High state: 0.4 mA / 40 µA = 10 inputs."}
+Both ratios are 10.
+:::
+
+:::step{why="The fan-out is the smaller of the two ratios."}
+Fan-out $= \min(10, 10) = 10$.
+:::
+
+:::answer
+10 standard inputs.
+:::
+::::
+
+::::example{#ex-el-power-half level="medium" title="Quartering the power by halving V_DD" depth="standard"}
+A CMOS output drives 10 pF and toggles at 10 MHz. Compare the dynamic power at $V_{DD} = 5$ V and at 2.5 V.
+
+:::step{why="P = C·V²·f: at 5 V, 10 pF × 25 × 10⁷ = 2.5 mW."}
+At 5 V: 2.5 mW.
+:::
+
+:::step{why="Halving V divides V² by 4, so the power falls to a quarter."}
+At 2.5 V: 10 pF × 6.25 × 10⁷ = 0.625 mW = 2.5 mW / 4.
+:::
+
+:::answer
+2.5 mW at 5 V versus 0.625 mW at 2.5 V — a 4× saving from a 2× lower supply, because P ∝ V².
+:::
+::::
+
+::::example{#ex-el-pdp level="medium" title="Power-delay product of the three bipolar families" depth="standard"}
+Compute $PDP = P \cdot t_{pd}$ for standard TTL (10 mW, 10 ns), 74LS (2 mW, 9.5 ns) and ECL (25 mW, 1 ns), and
+say which is the best energy per switching event.
+
+:::step{why="Multiply each family's typical power by its delay."}
+TTL: $10\ \text{mW} \times 10\ \text{ns} = 100$ pJ; 74LS: $2 \times 9.5 = 19$ pJ; ECL: $25 \times 1 = 25$ pJ.
+:::
+
+:::step{why="The smallest PDP wastes the least energy per switch."}
+74LS at 19 pJ is the best of the three; ECL wins only on raw speed.
+:::
+
+:::answer
+TTL 100 pJ, 74LS 19 pJ, ECL 25 pJ — best energy per switch: 74LS.
+:::
+::::
+
 :::note{#recap-levels title="Recap" depth="quick"}
 $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$; TTL 2.4/0.4/2.0/0.8 gives 0.4 V each; mixed families use the
 sender's outputs and the receiver's inputs. Fan-out $= \min(I_{OL}/I_{IL}, I_{OH}/I_{IH})$; fan-in = number of inputs.
@@ -701,6 +955,9 @@ inexpensive, of moderate speed. CMOS is the electric city car: it uses almost no
 pack millions onto one chip, which is why it took over. GaAs is a specialist vehicle built from a different
 material: very fast and radiation-hard, but hard and expensive to make. Every comparison question is a
 question about these trade-offs.
+:::
+
+:::viz{#fam-viz spec="families-pdp" mode="animate" depth="standard"}
 :::
 
 :::definition{#families term="The classic logic families" depth="standard"}
@@ -759,6 +1016,9 @@ current flows. For CMOS, the duality theorem says the PUN and PDN never conduct 
 creates a rail-to-rail path. The check simulates the nMOS NAND2 and confirms the fight on the row 11 only.
 :::
 
+:::viz{#nmos-viz spec="nmos-nand-static" mode="animate" depth="standard"}
+:::
+
 :::trap{#trap-cmos-speed title="Ticking 'faster' and 'smaller' for CMOS" depth="standard"}
 In GATE 1991 the expected wrong answers were B (greater speed) and C (smaller chip size), because "CMOS is
 the modern technology" sounds as if it must be better at everything. It is better at **power**. Per gate it
@@ -799,6 +1059,78 @@ static power when low), CMOS (near-zero static power, densest integration), GaAs
 radiation-hard, hard to make). PDP $= P \cdot t_{pd}$. CMOS's advantage over nMOS is power, not speed, size or masks.
 :::
 
+### Worked examples: families
+
+::::example{#ex-fam-device level="easy" title="Which families are bipolar?" depth="quick"}
+Among TTL, ECL, nMOS, CMOS and GaAs, which are bipolar (BJT) families and which are unipolar (FET)?
+
+:::step{why="Bipolar means both carrier types in the same device: the BJT families are TTL and ECL."}
+Bipolar: TTL, ECL.
+:::
+
+:::step{why="MOS and MESFET devices carry one carrier type per device: nMOS, CMOS and GaAs are unipolar."}
+Unipolar: nMOS, CMOS, GaAs.
+:::
+
+:::answer
+Bipolar: TTL and ECL. Unipolar: nMOS, CMOS, GaAs.
+:::
+::::
+
+::::example{#ex-fam-nmos-count level="medium" title="nMOS NAND3 versus CMOS NAND3" depth="standard"}
+Compare the transistor count of an nMOS and a CMOS NAND3, and count on how many input rows the nMOS gate draws
+static current.
+
+:::step{why="nMOS: one transistor per input plus the always-on load = 3 + 1 = 4. CMOS: 2 per input = 6."}
+4 transistors (nMOS) against 6 (CMOS).
+:::
+
+:::step{why="The load is always on, so a rail-to-rail path exists exactly when the pull-down conducts, i.e. when A = B = C = 1."}
+Static current on exactly 1 of the 8 rows (ABC = 111); the CMOS gate has none on any row.
+:::
+
+:::answer
+nMOS 4 transistors with static current on the single row 111; CMOS 6 transistors, never any static current.
+:::
+::::
+
+::::example{#ex-fam-speed level="gate" title="The fastest silicon family, and its price" depth="standard"}
+Which of TTL, ECL, CMOS, nMOS, GaAs is the fastest silicon family, why, and what does it cost per gate?
+
+:::step{why="ECL never lets its BJTs saturate, so it switches in about 1 ns — the fastest silicon family (GaAs is faster but is not silicon)."}
+ECL, about 1 ns.
+:::
+
+:::step{why="Avoiding saturation costs a continuous current: about 25 mW per gate, static, and low packing density (negative supply, small swing)."}
+The price: about 25 mW per gate even at rest, low density.
+:::
+
+:::answer
+ECL (≈1 ns, non-saturating), at ≈25 mW per gate static power and low density.
+:::
+::::
+
+::::example{#ex-fam-cmos-adv level="gate" title="The one advantage of CMOS over nMOS (GATE 1991 pattern)" depth="standard"}
+Compared with nMOS, which of these is a real advantage of CMOS: (a) greater speed, (b) smaller chip size,
+(c) fewer fabrication masks, (d) lower power dissipation?
+
+:::step{why="CMOS has 2n transistors against n + 1 plus wells, and more masks — it is larger and costlier to make."}
+Not smaller, not fewer masks.
+:::
+
+:::step{why="Each input drives two gates (twice the capacitance) and cells are larger; nMOS has its own slow weak pull-up — neither wins on speed."}
+Not speed either.
+:::
+
+:::step{why="Exactly one network conducts in CMOS, so there is no static current; nMOS draws current whenever its output is low."}
+Only lower power dissipation holds.
+:::
+
+:::answer
+(d) lower power dissipation only.
+:::
+::::
+
 ## GATE questions on this lesson
 
 :::pyq{id="cse-1991-a-1-i" tests="pass-transistor,mos-switch,series-parallel-theorem,trap-float" depth="standard"}
@@ -815,7 +1147,7 @@ radiation-hard, hard to make). PDP $= P \cdot t_{pd}$. CMOS's advantage over nMO
 
 ## Practice
 
-Our own questions in GATE formats: two warm-ups, four exam-level questions, then two that need care.
+Sixty-four of our own questions in GATE formats — MCQ, MSQ and NAT, from warm-ups to GATE-hard — covering every pattern of the lesson: pass-transistor networks and floating outputs, CMOS gate design and duality, NAND vs NOR sizing, voltage levels and noise margins, fan-out, power and the family comparison.
 
 :::practice{id="nx-dl-07-03-q01" depth="standard"}
 :::
@@ -839,6 +1171,174 @@ Our own questions in GATE formats: two warm-ups, four exam-level questions, then
 :::
 
 :::practice{id="nx-dl-07-03-q08" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q60" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q61" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q62" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q63" depth="standard"}
+:::
+
+:::practice{id="nx-dl-07-03-q64" depth="standard"}
 :::
 
 ## Summary

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "The four tables of a Banker's state",
  "width": 640,
- "height": 342,
+ "height": 486.0,
  "narrow": {
   "width": 340,
-  "height": 702,
+  "height": 1662.0,
   "below": 560
  },
  "intro": "A system with 5 processes P0–P4 and 3 resource types A, B, C (10, 6 and 8 instances in total). The kernel keeps Allocation (what each process holds) and Max (what each declared it may ever need); Available = Total − all allocations, and Need = Max − Allocation is computed on the fly, never stored.",
@@ -14,82 +14,86 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "The Banker's tables: Allocation, Max, Available, Need",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 170,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Total (10, 6, 8)",
    "tone": "muted",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 152
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "avail2",
    "type": "box",
-   "x": 202,
-   "y": 42,
-   "w": 170,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Available (4, 1, 3)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 178,
-    "w": 152
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 272,
+   "y": 410.0,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 632,
-    "size": 12
+    "y": 1586.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 94,
+   "y": 100,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 100,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 108,
+   "rows": 6,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "A",
@@ -127,34 +131,35 @@
      "2"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_max",
    "type": "text",
    "x": 224.66666666666666,
-   "y": 94,
+   "y": 100,
    "text": "Max",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 276
+    "y": 598.0,
+    "size": 15
    }
   },
   {
    "id": "t_max",
-   "type": "table",
+   "type": "grid",
    "x": 224.66666666666666,
-   "y": 100,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 108,
+   "rows": 6,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "A",
@@ -192,35 +197,36 @@
      "5"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 282,
-    "cellW": 78.0
+    "y": 606.0,
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 429.3333333333333,
-   "y": 94,
+   "y": 100,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 458
+    "y": 1096.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 429.3333333333333,
-   "y": 100,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 108,
+   "rows": 6,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "A",
@@ -258,25 +264,25 @@
      "?"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 464,
-    "cellW": 78.0
+    "y": 1104.0,
+    "cell": 78.0
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 302,
+   "y": 442.0,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 662
+    "y": 1618.0,
+    "size": 14
    }
   }
  ],
@@ -366,7 +372,7 @@
     {
      "id": "status",
      "set": {
-      "text": "Available = Total − all allocations = (4, 1, 3)",
+      "text": "Available = Total − allocations = (4,1,3)",
       "tone": "info"
      }
     }
@@ -378,7 +384,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -451,7 +457,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -524,7 +530,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -597,7 +603,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -670,7 +676,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -743,7 +749,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -793,7 +799,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Need: P0 (4,2,2), P1 (2,2,2), P2 (1,2,2), P3 (3,1,2), P4 (2,3,3)"
+      "text": "Need: P0 (4,2,2) P1 (2,2,2) P2 (1,2,2) P3 (3,1,2) P4 (2,3,3)"
      }
     }
    ]

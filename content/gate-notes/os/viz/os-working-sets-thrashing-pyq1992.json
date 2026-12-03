@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ walkthrough: GATE 1992 — working set with Δ = 4",
  "width": 640,
- "height": 410,
+ "height": 448,
  "narrow": {
   "width": 340,
-  "height": 450,
+  "height": 448,
   "below": 560
  },
  "intro": "Reference string c c d b c e c e a d, window Δ = 4, initial working set {a, d, e}. Compute the working set at each reference: count the faults and the average number of frames.",
@@ -14,70 +14,995 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "GATE 1992: refs c c d b c e c e a d, Δ = 4",
-   "size": 13,
+   "y": 30,
+   "text": "GATE 1992: Δ = 4, init WS {a,d,e}",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "tb",
-   "type": "table",
+   "id": "refs",
+   "type": "text",
    "x": 20,
-   "y": 62,
-   "cellW": 120,
-   "cellH": 22,
-   "rows": [
-    [
-     "t",
-     "page",
-     "W before",
-     "result",
-     "|W|"
-    ]
-   ],
-   "header": true,
+   "y": 60,
+   "text": "refs: c c d b c e c e a d",
+   "size": 16,
+   "anchor": "start",
    "mono": true,
+   "weight": "normal",
    "narrow": {
-    "x": 10,
-    "cellW": 64
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb0-0",
+   "type": "box",
+   "x": 20,
+   "y": 92,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb0-1",
+   "type": "box",
+   "x": 48,
+   "y": 92,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb0-2",
+   "type": "box",
+   "x": 90,
+   "y": 92,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb0-3",
+   "type": "box",
+   "x": 208,
+   "y": 92,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb0-4",
+   "type": "box",
+   "x": 270,
+   "y": 92,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb1-0",
+   "type": "box",
+   "x": 20,
+   "y": 116,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb1-1",
+   "type": "box",
+   "x": 48,
+   "y": 116,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb1-2",
+   "type": "box",
+   "x": 90,
+   "y": 116,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb1-3",
+   "type": "box",
+   "x": 208,
+   "y": 116,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb1-4",
+   "type": "box",
+   "x": 270,
+   "y": 116,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb2-0",
+   "type": "box",
+   "x": 20,
+   "y": 140,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb2-1",
+   "type": "box",
+   "x": 48,
+   "y": 140,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb2-2",
+   "type": "box",
+   "x": 90,
+   "y": 140,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb2-3",
+   "type": "box",
+   "x": 208,
+   "y": 140,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb2-4",
+   "type": "box",
+   "x": 270,
+   "y": 140,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb3-0",
+   "type": "box",
+   "x": 20,
+   "y": 164,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb3-1",
+   "type": "box",
+   "x": 48,
+   "y": 164,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb3-2",
+   "type": "box",
+   "x": 90,
+   "y": 164,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb3-3",
+   "type": "box",
+   "x": 208,
+   "y": 164,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb3-4",
+   "type": "box",
+   "x": 270,
+   "y": 164,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb4-0",
+   "type": "box",
+   "x": 20,
+   "y": 188,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb4-1",
+   "type": "box",
+   "x": 48,
+   "y": 188,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb4-2",
+   "type": "box",
+   "x": 90,
+   "y": 188,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb4-3",
+   "type": "box",
+   "x": 208,
+   "y": 188,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb4-4",
+   "type": "box",
+   "x": 270,
+   "y": 188,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb5-0",
+   "type": "box",
+   "x": 20,
+   "y": 212,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb5-1",
+   "type": "box",
+   "x": 48,
+   "y": 212,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb5-2",
+   "type": "box",
+   "x": 90,
+   "y": 212,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb5-3",
+   "type": "box",
+   "x": 208,
+   "y": 212,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb5-4",
+   "type": "box",
+   "x": 270,
+   "y": 212,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb6-0",
+   "type": "box",
+   "x": 20,
+   "y": 236,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb6-1",
+   "type": "box",
+   "x": 48,
+   "y": 236,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb6-2",
+   "type": "box",
+   "x": 90,
+   "y": 236,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb6-3",
+   "type": "box",
+   "x": 208,
+   "y": 236,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb6-4",
+   "type": "box",
+   "x": 270,
+   "y": 236,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb7-0",
+   "type": "box",
+   "x": 20,
+   "y": 260,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb7-1",
+   "type": "box",
+   "x": 48,
+   "y": 260,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb7-2",
+   "type": "box",
+   "x": 90,
+   "y": 260,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb7-3",
+   "type": "box",
+   "x": 208,
+   "y": 260,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb7-4",
+   "type": "box",
+   "x": 270,
+   "y": 260,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb8-0",
+   "type": "box",
+   "x": 20,
+   "y": 284,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb8-1",
+   "type": "box",
+   "x": 48,
+   "y": 284,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb8-2",
+   "type": "box",
+   "x": 90,
+   "y": 284,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb8-3",
+   "type": "box",
+   "x": 208,
+   "y": 284,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb8-4",
+   "type": "box",
+   "x": 270,
+   "y": 284,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb9-0",
+   "type": "box",
+   "x": 20,
+   "y": 308,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb9-1",
+   "type": "box",
+   "x": 48,
+   "y": 308,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb9-2",
+   "type": "box",
+   "x": 90,
+   "y": 308,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb9-3",
+   "type": "box",
+   "x": 208,
+   "y": 308,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb9-4",
+   "type": "box",
+   "x": 270,
+   "y": 308,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb10-0",
+   "type": "box",
+   "x": 20,
+   "y": 332,
+   "w": 25,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb10-1",
+   "type": "box",
+   "x": 48,
+   "y": 332,
+   "w": 39,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 40,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb10-2",
+   "type": "box",
+   "x": 90,
+   "y": 332,
+   "w": 115,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 82,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb10-3",
+   "type": "box",
+   "x": 208,
+   "y": 332,
+   "w": 59,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 200,
+    "size": 14
+   }
+  },
+  {
+   "id": "tb10-4",
+   "type": "box",
+   "x": 270,
+   "y": 332,
+   "w": 41,
+   "h": 21,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 262,
+    "size": 14
    }
   },
   {
    "id": "fr",
    "type": "text",
    "x": 20,
-   "y": 330,
+   "y": 380,
    "text": "",
-   "size": 12,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 350,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 370,
+   "x": 20,
+   "y": 408,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 400,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -88,7 +1013,7 @@
     {
      "id": "note",
      "set": {
-      "text": "initial W(0,4) = {a, d, e}; fault iff page ∉ W(t−1, 4)"
+      "text": "fault iff page ∉ W(t−1, 4)"
      }
     }
    ]
@@ -97,43 +1022,82 @@
    "caption": "t = 1: reference c. W(t−1, 4) = {a, d, e}. c ∉ W -> PAGE FAULT (1 so far). After it, W(t,4) needs 4 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ]
-      ],
-      "highlight": [
-       [
-        2,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 1   Σ|W| = 4   avg frames so far 4",
+      "text": "faults 1  Σ|W| 4  avg 4",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=1 c: FAULT, frames 4"
+      "text": "t=1 c: FAULT"
      }
     }
    ]
@@ -142,50 +1106,113 @@
    "caption": "t = 2: reference c. W(t−1, 4) = {a, c, d, e}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        3,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 1   Σ|W| = 7   avg frames so far 3.5",
+      "text": "faults 1  Σ|W| 7  avg 3.5",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=2 c: hit, frames 3"
+      "text": "t=2 c: hit"
      }
     }
    ]
@@ -194,57 +1221,144 @@
    "caption": "t = 3: reference d. W(t−1, 4) = {a, c, d}. d ∈ W -> hit. After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        4,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 1   Σ|W| = 10   avg frames so far 3.333",
+      "text": "faults 1  Σ|W| 10  avg 3.333",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=3 d: hit, frames 3"
+      "text": "t=3 d: hit"
      }
     }
    ]
@@ -253,64 +1367,175 @@
    "caption": "t = 4: reference b. W(t−1, 4) = {a, c, d}. b ∉ W -> PAGE FAULT (2 so far). After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        5,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 2   Σ|W| = 13   avg frames so far 3.25",
+      "text": "faults 2  Σ|W| 13  avg 3.25",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=4 b: FAULT, frames 3"
+      "text": "t=4 b: FAULT"
      }
     }
    ]
@@ -319,71 +1544,206 @@
    "caption": "t = 5: reference c. W(t−1, 4) = {b, c, d}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        6,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 2   Σ|W| = 16   avg frames so far 3.2",
+      "text": "faults 2  Σ|W| 16  avg 3.2",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=5 c: hit, frames 3"
+      "text": "t=5 c: hit"
      }
     }
    ]
@@ -392,78 +1752,237 @@
    "caption": "t = 6: reference e. W(t−1, 4) = {b, c, d}. e ∉ W -> PAGE FAULT (3 so far). After it, W(t,4) needs 4 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "6",
-        "e",
-        "b,c,d",
-        "FAULT",
-        "4"
-       ]
-      ],
-      "highlight": [
-       [
-        7,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb6-0",
+     "set": {
+      "label": "6"
+     }
+    },
+    {
+     "id": "tb6-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb6-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb6-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb6-4",
+     "set": {
+      "label": "4"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 3   Σ|W| = 20   avg frames so far 3.333",
+      "text": "faults 3  Σ|W| 20  avg 3.333",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=6 e: FAULT, frames 4"
+      "text": "t=6 e: FAULT"
      }
     }
    ]
@@ -472,85 +1991,268 @@
    "caption": "t = 7: reference c. W(t−1, 4) = {b, c, d, e}. c ∈ W -> hit. After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "6",
-        "e",
-        "b,c,d",
-        "FAULT",
-        "4"
-       ],
-       [
-        "7",
-        "c",
-        "b,c,d,e",
-        "hit",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        8,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb6-0",
+     "set": {
+      "label": "6"
+     }
+    },
+    {
+     "id": "tb6-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb6-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb6-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb6-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb7-0",
+     "set": {
+      "label": "7"
+     }
+    },
+    {
+     "id": "tb7-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb7-2",
+     "set": {
+      "label": "b,c,d,e"
+     }
+    },
+    {
+     "id": "tb7-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb7-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 3   Σ|W| = 23   avg frames so far 3.286",
+      "text": "faults 3  Σ|W| 23  avg 3.286",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=7 c: hit, frames 3"
+      "text": "t=7 c: hit"
      }
     }
    ]
@@ -559,92 +2261,299 @@
    "caption": "t = 8: reference e. W(t−1, 4) = {b, c, e}. e ∈ W -> hit. After it, W(t,4) needs 2 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "6",
-        "e",
-        "b,c,d",
-        "FAULT",
-        "4"
-       ],
-       [
-        "7",
-        "c",
-        "b,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "8",
-        "e",
-        "b,c,e",
-        "hit",
-        "2"
-       ]
-      ],
-      "highlight": [
-       [
-        9,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb6-0",
+     "set": {
+      "label": "6"
+     }
+    },
+    {
+     "id": "tb6-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb6-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb6-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb6-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb7-0",
+     "set": {
+      "label": "7"
+     }
+    },
+    {
+     "id": "tb7-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb7-2",
+     "set": {
+      "label": "b,c,d,e"
+     }
+    },
+    {
+     "id": "tb7-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb7-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb8-0",
+     "set": {
+      "label": "8"
+     }
+    },
+    {
+     "id": "tb8-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb8-2",
+     "set": {
+      "label": "b,c,e"
+     }
+    },
+    {
+     "id": "tb8-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb8-4",
+     "set": {
+      "label": "2"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 3   Σ|W| = 25   avg frames so far 3.125",
+      "text": "faults 3  Σ|W| 25  avg 3.125",
       "tone": "success"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=8 e: hit, frames 2"
+      "text": "t=8 e: hit"
      }
     }
    ]
@@ -653,99 +2562,330 @@
    "caption": "t = 9: reference a. W(t−1, 4) = {c, e}. a ∉ W -> PAGE FAULT (4 so far). After it, W(t,4) needs 3 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "6",
-        "e",
-        "b,c,d",
-        "FAULT",
-        "4"
-       ],
-       [
-        "7",
-        "c",
-        "b,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "8",
-        "e",
-        "b,c,e",
-        "hit",
-        "2"
-       ],
-       [
-        "9",
-        "a",
-        "c,e",
-        "FAULT",
-        "3"
-       ]
-      ],
-      "highlight": [
-       [
-        10,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb6-0",
+     "set": {
+      "label": "6"
+     }
+    },
+    {
+     "id": "tb6-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb6-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb6-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb6-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb7-0",
+     "set": {
+      "label": "7"
+     }
+    },
+    {
+     "id": "tb7-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb7-2",
+     "set": {
+      "label": "b,c,d,e"
+     }
+    },
+    {
+     "id": "tb7-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb7-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb8-0",
+     "set": {
+      "label": "8"
+     }
+    },
+    {
+     "id": "tb8-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb8-2",
+     "set": {
+      "label": "b,c,e"
+     }
+    },
+    {
+     "id": "tb8-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb8-4",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb9-0",
+     "set": {
+      "label": "9"
+     }
+    },
+    {
+     "id": "tb9-1",
+     "set": {
+      "label": "a"
+     }
+    },
+    {
+     "id": "tb9-2",
+     "set": {
+      "label": "c,e"
+     }
+    },
+    {
+     "id": "tb9-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb9-4",
+     "set": {
+      "label": "3"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 4   Σ|W| = 28   avg frames so far 3.111",
+      "text": "faults 4  Σ|W| 28  avg 3.111",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=9 a: FAULT, frames 3"
+      "text": "t=9 a: FAULT"
      }
     }
    ]
@@ -754,106 +2894,361 @@
    "caption": "t = 10: reference d. W(t−1, 4) = {a, c, e}. d ∉ W -> PAGE FAULT (5 so far). After it, W(t,4) needs 4 frames.",
    "patches": [
     {
-     "id": "tb",
+     "id": "tb0-0",
      "set": {
-      "rows": [
-       [
-        "t",
-        "page",
-        "W before",
-        "result",
-        "|W|"
-       ],
-       [
-        "1",
-        "c",
-        "a,d,e",
-        "FAULT",
-        "4"
-       ],
-       [
-        "2",
-        "c",
-        "a,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "3",
-        "d",
-        "a,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "4",
-        "b",
-        "a,c,d",
-        "FAULT",
-        "3"
-       ],
-       [
-        "5",
-        "c",
-        "b,c,d",
-        "hit",
-        "3"
-       ],
-       [
-        "6",
-        "e",
-        "b,c,d",
-        "FAULT",
-        "4"
-       ],
-       [
-        "7",
-        "c",
-        "b,c,d,e",
-        "hit",
-        "3"
-       ],
-       [
-        "8",
-        "e",
-        "b,c,e",
-        "hit",
-        "2"
-       ],
-       [
-        "9",
-        "a",
-        "c,e",
-        "FAULT",
-        "3"
-       ],
-       [
-        "10",
-        "d",
-        "a,c,e",
-        "FAULT",
-        "4"
-       ]
-      ],
-      "highlight": [
-       [
-        11,
-        3
-       ]
-      ]
+      "label": "t",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-1",
+     "set": {
+      "label": "page",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-2",
+     "set": {
+      "label": "W before",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-3",
+     "set": {
+      "label": "result",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb0-4",
+     "set": {
+      "label": "|W|",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "tb1-0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "tb1-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb1-2",
+     "set": {
+      "label": "a,d,e"
+     }
+    },
+    {
+     "id": "tb1-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb1-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb2-0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb2-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb2-2",
+     "set": {
+      "label": "a,c,d,e"
+     }
+    },
+    {
+     "id": "tb2-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb2-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-0",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb3-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb3-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb3-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb3-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb4-0",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb4-1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "tb4-2",
+     "set": {
+      "label": "a,c,d"
+     }
+    },
+    {
+     "id": "tb4-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb4-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb5-0",
+     "set": {
+      "label": "5"
+     }
+    },
+    {
+     "id": "tb5-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb5-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb5-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb5-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb6-0",
+     "set": {
+      "label": "6"
+     }
+    },
+    {
+     "id": "tb6-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb6-2",
+     "set": {
+      "label": "b,c,d"
+     }
+    },
+    {
+     "id": "tb6-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb6-4",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "tb7-0",
+     "set": {
+      "label": "7"
+     }
+    },
+    {
+     "id": "tb7-1",
+     "set": {
+      "label": "c"
+     }
+    },
+    {
+     "id": "tb7-2",
+     "set": {
+      "label": "b,c,d,e"
+     }
+    },
+    {
+     "id": "tb7-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb7-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb8-0",
+     "set": {
+      "label": "8"
+     }
+    },
+    {
+     "id": "tb8-1",
+     "set": {
+      "label": "e"
+     }
+    },
+    {
+     "id": "tb8-2",
+     "set": {
+      "label": "b,c,e"
+     }
+    },
+    {
+     "id": "tb8-3",
+     "set": {
+      "label": "hit",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tb8-4",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "tb9-0",
+     "set": {
+      "label": "9"
+     }
+    },
+    {
+     "id": "tb9-1",
+     "set": {
+      "label": "a"
+     }
+    },
+    {
+     "id": "tb9-2",
+     "set": {
+      "label": "c,e"
+     }
+    },
+    {
+     "id": "tb9-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb9-4",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "tb10-0",
+     "set": {
+      "label": "10"
+     }
+    },
+    {
+     "id": "tb10-1",
+     "set": {
+      "label": "d"
+     }
+    },
+    {
+     "id": "tb10-2",
+     "set": {
+      "label": "a,c,e"
+     }
+    },
+    {
+     "id": "tb10-3",
+     "set": {
+      "label": "FAULT",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "tb10-4",
+     "set": {
+      "label": "4"
      }
     },
     {
      "id": "fr",
      "set": {
-      "text": "faults 5   Σ|W| = 32   avg frames so far 3.2",
+      "text": "faults 5  Σ|W| 32  avg 3.2",
       "tone": "danger"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "t=10 d: FAULT, frames 4"
+      "text": "t=10 d: FAULT"
      }
     }
    ]
@@ -864,7 +3259,7 @@
     {
      "id": "note",
      "set": {
-      "text": "answer: 5 faults, average 3.2 frames",
+      "text": "answer: 5 faults, avg 3.2 fr",
       "weight": "bold",
       "tone": "success"
      }

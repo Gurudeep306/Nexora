@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "IT 2006 walkthrough: finish times with CPU and I/O bursts",
- "width": 640,
+ "width": 500,
  "height": 330,
  "narrow": {
   "width": 340,
@@ -18,10 +18,10 @@
    "text": "CPU",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -29,12 +29,12 @@
    "type": "gantt",
    "x": 86,
    "y": 50,
-   "w": 534,
+   "w": 394,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "cursor": 0,
    "narrow": {
     "x": 54,
@@ -49,10 +49,10 @@
    "text": "P1 I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -60,12 +60,12 @@
    "type": "gantt",
    "x": 86,
    "y": 116,
-   "w": 534,
+   "w": 394,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -81,10 +81,10 @@
    "text": "P2 I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -92,12 +92,12 @@
    "type": "gantt",
    "x": 86,
    "y": 172,
-   "w": 534,
+   "w": 394,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -113,10 +113,10 @@
    "text": "P3 I/O",
    "anchor": "start",
    "weight": "bold",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
-    "size": 12
+    "size": 13
    }
   },
   {
@@ -124,12 +124,12 @@
    "type": "gantt",
    "x": 86,
    "y": 228,
-   "w": 534,
+   "w": 394,
    "h": 30,
    "t0": 0,
    "t1": 15,
    "bars": [],
-   "size": 12,
+   "size": 15,
    "tone": "info",
    "fill": "info",
    "narrow": {
@@ -140,14 +140,14 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 250.0,
    "y": 300,
    "anchor": "middle",
    "text": "priorities: P3 = 1 (best), P1 = 2, P2 = 3",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 170.0,
-    "size": 12
+    "size": 13
    }
   }
  ],
@@ -203,7 +203,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        }
       ],
       "cursor": 2
@@ -250,7 +250,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -302,7 +302,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -359,7 +359,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -427,7 +427,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -500,7 +500,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -578,7 +578,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -661,7 +661,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -701,7 +701,7 @@
        {
         "from": 11,
         "to": 14,
-        "label": "idle"
+        "label": ""
        }
       ],
       "cursor": 14
@@ -760,7 +760,7 @@
        {
         "from": 1,
         "to": 2,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 2,
@@ -800,7 +800,7 @@
        {
         "from": 11,
         "to": 14,
-        "label": "idle"
+        "label": ""
        },
        {
         "from": 14,

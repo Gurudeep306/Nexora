@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "IT 2005 walkthrough, part 2: the tails and P2's turnaround (25–45)",
- "width": 640,
+ "width": 500,
  "height": 410,
  "narrow": {
   "width": 340,
@@ -15,7 +15,7 @@
    "type": "gantt",
    "x": 20,
    "y": 40,
-   "w": 600,
+   "w": 460,
    "h": 36,
    "t0": 25,
    "t1": 45,
@@ -32,7 +32,7 @@
    "type": "gantt",
    "x": 20,
    "y": 130,
-   "w": 600,
+   "w": 460,
    "h": 36,
    "t0": 25,
    "t1": 45,
@@ -49,7 +49,7 @@
    "type": "chart",
    "x": 110,
    "y": 220,
-   "w": 420,
+   "w": 280,
    "h": 150,
    "bars": [
     {

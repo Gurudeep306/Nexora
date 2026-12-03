@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Two threads, one shared variable, two separate stacks",
  "width": 640,
- "height": 350,
+ "height": 356,
  "narrow": {
   "width": 340,
-  "height": 330,
+  "height": 324,
   "below": 560
  },
  "intro": "Thread T1 and thread T2 both run worker(). Watch the shared variable change and notice that each thread pushes frames on its OWN stack — the two stacks never mix.",
@@ -13,25 +13,25 @@
   {
    "id": "code",
    "type": "code",
-   "x": 20,
+   "x": 10,
    "y": 36,
-   "w": 300,
+   "w": 280,
    "lineH": 24,
    "lines": [
     "int shared = 0;",
-    "void *worker(void *arg) {",
-    "  int id = *(int *)arg;",
+    "void *worker(void *a) {",
+    "  int id = *(int *)a;",
     "  shared += 100;",
     "  printf(...);",
     "  return NULL;",
     "}",
-    "main: create, join, create, join"
+    "main: create+join ×2"
    ],
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "x": 10,
-    "y": 28,
-    "w": 190,
+    "x": 8,
+    "y": 26,
+    "w": 184,
     "lineH": 20,
     "size": 11
    }
@@ -39,19 +39,19 @@
   {
    "id": "shr",
    "type": "box",
-   "x": 350,
+   "x": 310,
    "y": 44,
-   "w": 130,
-   "h": 48,
+   "w": 132,
+   "h": 44,
    "label": "shared = 0",
    "mono": true,
    "tone": "accent",
-   "size": 13,
+   "size": 16,
    "narrow": {
-    "x": 210,
-    "y": 36,
-    "w": 120,
-    "h": 44,
+    "x": 200,
+    "y": 34,
+    "w": 128,
+    "h": 40,
     "size": 12
    }
   },
@@ -66,87 +66,87 @@
   {
    "id": "s1",
    "type": "stack",
-   "x": 360,
-   "y": 130,
+   "x": 310,
+   "y": 122,
    "w": 60,
-   "cellH": 22,
+   "cellH": 30,
    "items": [],
    "cap": 3,
    "label": "T1 stack",
    "narrow": {
-    "x": 210,
-    "y": 120,
-    "w": 55,
-    "cellH": 20
+    "x": 200,
+    "y": 108,
+    "w": 52,
+    "cellH": 22
    }
   },
   {
    "id": "s2",
    "type": "stack",
-   "x": 450,
-   "y": 130,
+   "x": 382,
+   "y": 122,
    "w": 60,
-   "cellH": 22,
+   "cellH": 30,
    "items": [],
    "cap": 3,
    "label": "T2 stack",
    "narrow": {
-    "x": 275,
-    "y": 120,
-    "w": 55,
-    "cellH": 20
+    "x": 260,
+    "y": 108,
+    "w": 52,
+    "cellH": 22
    }
   },
   {
    "id": "out1",
    "type": "text",
-   "x": 350,
-   "y": 240,
+   "x": 310,
+   "y": 252,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 210,
-    "y": 232,
+    "x": 200,
+    "y": 224,
     "size": 11
    }
   },
   {
    "id": "out2",
    "type": "text",
-   "x": 350,
-   "y": 260,
+   "x": 310,
+   "y": 276,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 210,
-    "y": 250,
+    "x": 200,
+    "y": 244,
     "size": 11
    }
   },
   {
    "id": "out3",
    "type": "text",
-   "x": 350,
-   "y": 280,
+   "x": 310,
+   "y": 300,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 210,
-    "y": 268,
+    "x": 200,
+    "y": 264,
     "size": 11
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320,
-   "y": 322,
+   "x": 226,
+   "y": 336,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
@@ -188,7 +188,7 @@
    ]
   },
   {
-   "caption": "Line 'int id = *(int *)arg;' copies the argument into a local. The local lives in a stack frame of T1 only — T2 cannot see it.",
+   "caption": "Line 'int id = *(int *)a;' copies the argument into a local. The local lives in a stack frame of T1 only — T2 cannot see it.",
    "patches": [
     {
      "id": "code",

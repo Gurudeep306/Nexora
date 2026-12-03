@@ -6,6 +6,12 @@ generated from oslib_c4_02.
 
 Every scene name starts with "os-bankers-algorithm-" (parallel writers use other
 prefixes). All scenes are built twice (wide 640 / narrow 340) with _vizkit.responsive.
+
+Layout notes (viz-audit rules): on the wide canvas every text is >= 16 units
+(titles 18), so on-screen px >= 15; tables are drawn as `grid` (cell 36+ gives
+16-unit cell text), the safe-sequence strip is a one-row grid, and charts are
+plain labelled boxes — `table`/`queue`/`chart` hard-code 12-14 unit labels that
+the audit rejects.
 """
 import sys
 import pathlib
@@ -47,42 +53,45 @@ def matrix_rows(st, mat):
 
 
 def std_frame(W, st, title, intro, with_max=False):
-    """Common elements for a Banker's table scene (alloc [+ max] + need tables,
-    Available/Work boxes, status line, safe-sequence queue, note line)."""
+    """Common elements for a Banker's table scene (alloc [+ max] + need grids,
+    Available/Work boxes, status line, safe-sequence grid, note line)."""
     wide = W > 400
     pad = 20 if wide else 14
     nres = len(st["res"])
     nproc = len(st["procs"])
     n_tab = 3 if with_max else 2
     rowsn = nproc + 1
+    ncols = nres + 1
+    TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)   # title / label / status sizes
     if wide:
         tw = (W - 2 * pad - (n_tab - 1) * 14) / n_tab
-        cw = tw / (nres + 1)
-        xs = [pad + i * (tw + 14) for i in range(n_tab)]
-        tys = [96] * n_tab
-        status_y = 96 + rowsn * 26 + 16
+        cell = min(tw / ncols, 84)
+        xs = [pad + i * (tw + 14) + (tw - ncols * cell) / 2 for i in range(n_tab)]
+        tys = [100] * n_tab
+        status_y = 100 + rowsn * cell + 12
     else:
-        cw = (W - 2 * pad) / (nres + 1)
+        cell = (W - 2 * pad) / ncols
         xs = [pad] * n_tab
-        tys = [96 + k * (rowsn * 26 + 24) for k in range(n_tab)]
-        status_y = tys[-1] + rowsn * 26 + 14
+        tys = [100 + k * (rowsn * cell + 30) for k in range(n_tab)]
+        status_y = tys[-1] + rowsn * cell + 14
     els = [
-        {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": title, "size": 15 if wide else 13, "weight": "bold"},
-        {"id": "avail", "type": "box", "x": pad, "y": 42, "w": 158 if wide else 146, "h": 34, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": 13, "mono": True},
-        {"id": "work", "type": "box", "x": pad + (170 if wide else 158), "y": 42, "w": 158 if wide else 146, "h": 34, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": 13, "mono": True},
-        {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": 13 if wide else 12},
+        {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": title, "size": TS, "weight": "bold"},
+        {"id": "avail", "type": "box", "x": pad, "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True},
+        {"id": "work", "type": "box", "x": pad + (192 if wide else 170), "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Work " + vec(st["available"]), "tone": "muted", "fill": "none", "size": LS, "mono": True},
+        {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
     ]
     tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_need", need(st), "Need")]
     if with_max:
         tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_max", st["maxd"], "Max"), ("t_need", need(st), "Need")]
     for k, (eid, mat, lab) in enumerate(tabs):
-        els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 6, "text": lab, "size": 12, "tone": "muted"})
-        els.append({"id": eid, "type": "table", "x": xs[k], "y": tys[k], "cellW": cw, "cellH": 26,
-                    "rows": matrix_rows(st, mat), "header": True, "mono": True})
-    qy = status_y + 34
-    els.append({"id": "seq", "type": "queue", "x": pad, "y": qy, "cell": 56 if wide else 48, "items": [], "cap": nproc, "label": "safe sequence", "mono": True})
-    els.append({"id": "note", "type": "text", "x": pad, "y": qy + 88 if wide else qy + 82, "text": "", "size": 12, "tone": "muted"})
-    return {"title": title, "intro": intro, "height": qy + (150 if wide else 140), "elements": els, "steps": []}
+        els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 8, "text": lab, "size": LS, "tone": "muted"})
+        els.append({"id": eid, "type": "grid", "x": xs[k], "y": tys[k], "rows": rowsn, "cols": ncols,
+                    "cell": cell, "values": matrix_rows(st, mat), "mono": True})
+    qy = status_y + 30
+    els.append({"id": "seq", "type": "grid", "x": pad, "y": qy, "rows": 1, "cols": nproc,
+                "cell": 56 if wide else 46, "values": [], "mono": True})
+    els.append({"id": "note", "type": "text", "x": pad, "y": qy + (62 if wide else 56), "text": "", "size": SS, "tone": "muted"})
+    return {"title": title, "intro": intro, "height": qy + (104 if wide else 96), "elements": els, "steps": []}
 
 
 def need_hl(st, work, exclude=()):
@@ -107,7 +116,7 @@ def safety_steps(st, tr):
                 for q in stuck:
                     out.append({"caption": q + " cannot run: its Need " + vec(nd[q]) + " does not fit in Work " + vec(t["work"]) + " (some resource is exhausted).",
                                 "patches": [{"id": "t_need", "set": {"highlight": [[st["procs"].index(q) + 1, j + 1] for j in range(len(st["res"]))]}},
-                                            {"id": "status", "set": {"text": q + " blocked: needs " + vec(nd[q]) + " > Work " + vec(t["work"]), "tone": "danger"}}]})
+                                            {"id": "status", "set": {"text": q + " blocked: needs " + vec(nd[q]) + " > Work", "tone": "danger"}}]})
                 out.append({"caption": "No unfinished process has Need ≤ Work " + vec(t["work"]) + ". The scan fails, so no safe sequence exists: the state is UNSAFE.",
                             "patches": [{"id": "status", "set": {"text": "UNSAFE: no process can run", "tone": "danger"}},
                                         {"id": "work", "set": {"tone": "danger", "fill": "danger"}}]})
@@ -115,7 +124,7 @@ def safety_steps(st, tr):
                 out.append({"caption": "Every process can now finish in the order " + " → ".join(seq) + ". Work has grown to " + vec(t["work"]) + " (all resources), so the state is SAFE: this is a safe sequence.",
                             "patches": [{"id": "status", "set": {"text": "SAFE: " + " → ".join(seq), "tone": "success"}},
                                         {"id": "work", "set": {"tone": "success", "fill": "success"}},
-                                        {"id": "seq", "set": {"items": list(seq)}}]})
+                                        {"id": "seq", "set": {"values": [list(seq)]}}]})
             continue
         p = t["picked"]
         cands = t["candidates"]
@@ -129,7 +138,7 @@ def safety_steps(st, tr):
         out.append({"caption": p + "'s Need " + vec(nd[p]) + " ≤ Work " + vec(t["work"]) + ", so " + p + " can run to completion and release its allocation " + vec(rel) + ". Work becomes " + vec(newwork) + ".",
                     "patches": [{"id": "t_need", "set": {"highlight": [[st["procs"].index(p) + 1, j + 1] for j in range(len(st["res"]))]}},
                                 {"id": "work", "set": {"label": "Work " + vec(newwork), "tone": "accent", "fill": "accent"}},
-                                {"id": "seq", "set": {"items": list(seq)}},
+                                {"id": "seq", "set": {"values": [list(seq)]}},
                                 {"id": "status", "set": {"text": p + " picked, releases " + vec(rel), "tone": "accent"}}]})
     return out
 
@@ -150,31 +159,33 @@ def scene_tables():
         pad = 20 if wide else 14
         n_tab = 3
         rowsn = len(st["procs"]) + 1
+        ncols = 4
+        TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
         if wide:
             tw = (W - 2 * pad - 2 * 14) / 3
-            cw = tw / 4
+            cell = tw / ncols
             xs = [pad + i * (tw + 14) for i in range(3)]
-            tys = [100] * 3
-            status_y = 100 + rowsn * 26 + 16
+            tys = [108] * 3
+            status_y = 108 + rowsn * cell + 16
         else:
-            cw = (W - 2 * pad) / 4
+            cell = (W - 2 * pad) / ncols
             xs = [pad] * 3
-            tys = [100 + k * (rowsn * 26 + 26) for k in range(3)]
-            status_y = tys[-1] + rowsn * 26 + 12
+            tys = [108 + k * (rowsn * cell + 30) for k in range(3)]
+            status_y = tys[-1] + rowsn * cell + 14
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "The Banker's tables: Allocation, Max, Available, Need", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "avail", "type": "box", "x": pad, "y": 42, "w": 170 if wide else 152, "h": 34, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": 13, "mono": True},
-            {"id": "avail2", "type": "box", "x": pad + (182 if wide else 164), "y": 42, "w": 170 if wide else 152, "h": 34, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": 13, "mono": True},
-            {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": 13 if wide else 12},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "The Banker's tables: Allocation, Max, Available, Need", "size": TS, "weight": "bold"},
+            {"id": "avail", "type": "box", "x": pad, "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Total " + vec(RE_TOTAL), "tone": "muted", "size": LS, "mono": True},
+            {"id": "avail2", "type": "box", "x": pad + (192 if wide else 170), "y": 46, "w": 180 if wide else 158, "h": 40, "label": "Available " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True},
+            {"id": "status", "type": "text", "x": pad, "y": status_y, "text": "", "size": SS},
         ]
         tabs = [("t_alloc", st["alloc"], "Allocation"), ("t_max", st["maxd"], "Max"),
                 ("t_need", {p: ["?"] * 3 for p in st["procs"]}, "Need")]
         for k, (eid, mat, lab) in enumerate(tabs):
-            els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 6, "text": lab, "size": 12, "tone": "muted"})
-            els.append({"id": eid, "type": "table", "x": xs[k], "y": tys[k], "cellW": cw, "cellH": 26,
-                        "rows": matrix_rows(st, mat), "header": True, "mono": True})
-        els.append({"id": "note", "type": "text", "x": pad, "y": status_y + 30, "text": "", "size": 12, "tone": "muted"})
-        return {"title": "The four tables of a Banker's state", "height": status_y + 70,
+            els.append({"id": "lab_" + eid, "type": "text", "x": xs[k], "y": tys[k] - 8, "text": lab, "size": LS, "tone": "muted"})
+            els.append({"id": eid, "type": "grid", "x": xs[k], "y": tys[k], "rows": rowsn, "cols": ncols,
+                        "cell": cell, "values": matrix_rows(st, mat), "mono": True})
+        els.append({"id": "note", "type": "text", "x": pad, "y": status_y + 32, "text": "", "size": SS, "tone": "muted"})
+        return {"title": "The four tables of a Banker's state", "height": status_y + 76,
                 "intro": "A system with 5 processes P0–P4 and 3 resource types A, B, C (10, 6 and 8 instances in total). The kernel keeps Allocation (what each process holds) and Max (what each declared it may ever need); Available = Total − all allocations, and Need = Max − Allocation is computed on the fly, never stored.",
                 "elements": els, "steps": []}
 
@@ -185,7 +196,7 @@ def scene_tables():
                         {"id": "status", "set": {"text": "Σ Allocation = (6, 5, 5)", "tone": "muted"}}],
         }, {
             "caption": "Available = Total − Σ Allocation = (10,6,8) − (6,5,5) = (4,1,3). These are the only free instances; every request must be paid from them.",
-            "patches": [{"id": "status", "set": {"text": "Available = Total − all allocations = " + vec(RE["available"]), "tone": "info"}}],
+            "patches": [{"id": "status", "set": {"text": "Available = Total − allocations = (4,1,3)", "tone": "info"}}],
         }]
         for i, p in enumerate(RE["procs"]):
             rows = [["Proc"] + RE_RES]
@@ -193,14 +204,14 @@ def scene_tables():
                 rows.append([q] + ([str(v) for v in nd[q]] if k <= i else ["?"] * 3))
             out.append({
                 "caption": "Need[" + p + "] = Max − Allocation = " + vec(RE_MAX[p]) + " − " + vec(RE_ALLOC[p]) + " = " + vec(nd[p]) + ". This is all " + p + " can still ask for — a request beyond it is an error, not a wait.",
-                "patches": [{"id": "t_need", "set": {"rows": rows, "highlight": [[i + 1, j + 1] for j in range(4)]}},
+                "patches": [{"id": "t_need", "set": {"values": rows, "highlight": [[i + 1, j + 1] for j in range(4)]}},
                             {"id": "status", "set": {"text": "Need[" + p + "] = " + vec(nd[p]), "tone": "accent"}}],
             })
         out.append({
             "caption": "All four tables are now known: Allocation (held), Max (declared), Available (4,1,3) (free) and Need (still askable). The safety question is answered from Need and Available alone — Max is already baked into Need.",
-            "patches": [{"id": "t_need", "set": {"rows": matrix_rows(RE, nd)}},
+            "patches": [{"id": "t_need", "set": {"values": matrix_rows(RE, nd)}},
                         {"id": "status", "set": {"text": "Need = Max − Allocation, row by row", "tone": "success"}},
-                        {"id": "note", "set": {"text": "Need: P0 (4,2,2), P1 (2,2,2), P2 (1,2,2), P3 (3,1,2), P4 (2,3,3)"}}],
+                        {"id": "note", "set": {"text": "Need: P0 (4,2,2) P1 (2,2,2) P2 (1,2,2) P3 (3,1,2) P4 (2,3,3)"}}],
         })
         return out
 
@@ -259,24 +270,24 @@ def scene_request():
     def steps():
         out = [{
             "caption": "P1 sends Request = (1, 0, 1). Check 1: is Request ≤ Need[P1] = " + vec(nd["P1"]) + "? Yes, (1,0,1) ≤ (2,2,2). A process may never ask for more than its declared maximum — that is a programming error and is rejected immediately.",
-            "patches": [{"id": "status", "set": {"text": "check 1: (1,0,1) ≤ Need (2,2,2) OK", "tone": "success"}}],
+            "patches": [{"id": "status", "set": {"text": "check 1: (1,0,1) ≤ Need OK", "tone": "success"}}],
         }, {
             "caption": "Check 2: is Request ≤ Available = " + vec(st["available"]) + "? Yes. If it were not, P1 would simply wait — those instances do not exist yet.",
-            "patches": [{"id": "status", "set": {"text": "check 2: (1,0,1) ≤ Available (4,1,3) OK", "tone": "success"}}],
+            "patches": [{"id": "status", "set": {"text": "check 2: (1,0,1) ≤ Available OK", "tone": "success"}}],
         }, {
             "caption": "Pretend to grant: Allocation[P1] += (1,0,1), Available −= (1,0,1) → (3,1,2). Now the real test — is the trial state safe?",
-            "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(trial, trial["alloc"]), "highlight": [[2, 1], [2, 3]]}},
-                        {"id": "t_need", "set": {"rows": matrix_rows(trial, need(trial))}},
+            "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(trial, trial["alloc"]), "highlight": [[2, 1], [2, 3]]}},
+                        {"id": "t_need", "set": {"values": matrix_rows(trial, need(trial))}},
                         {"id": "avail", "set": {"label": "Avail " + vec(trial["available"]), "tone": "warning", "fill": "warning"}},
                         {"id": "work", "set": {"label": "Work " + vec(trial["available"]), "tone": "muted"}},
-                        {"id": "status", "set": {"text": "trial state: pretending P1 got (1,0,1)", "tone": "warning"}}],
+                        {"id": "status", "set": {"text": "trial state: pretending P1 got it", "tone": "warning"}}],
         }]
         out += safety_steps(trial, r["trace"])
         out.append({
             "caption": "The trial state is safe (sequence P3 → P0 → P1 → P2 → P4), so the request is GRANTED for real: Available becomes (3,1,2) and P1 holds (3,1,1). Granting never risks deadlock, because a safe sequence still exists afterwards.",
             "patches": [{"id": "status", "set": {"text": "GRANTED — trial state safe", "tone": "success"}},
                         {"id": "avail", "set": {"tone": "success", "fill": "success"}},
-                        {"id": "note", "set": {"text": "New state: Avail (3,1,2), Alloc P1 (3,1,1), Need P1 (1,2,1)"}}],
+                        {"id": "note", "set": {"text": "New: Avail (3,1,2), Alloc P1 (3,1,1), Need P1 (1,2,1)"}}],
         })
         return out
 
@@ -298,11 +309,11 @@ def scene_deny():
     def steps():
         out = [{
             "caption": "P4 sends Request = (1, 0, 2). Check 1: (1,0,2) ≤ Need[P4] = " + vec(nd["P4"]) + " — yes. Check 2: (1,0,2) ≤ Available = " + vec(st["available"]) + " — yes. Both cheap checks pass, so the kernel must look deeper.",
-            "patches": [{"id": "status", "set": {"text": "checks 1 and 2 pass for P4's (1,0,2)", "tone": "success"}}],
+            "patches": [{"id": "status", "set": {"text": "checks 1 and 2 pass for (1,0,2)", "tone": "success"}}],
         }, {
             "caption": "Pretend to grant: Available would become (3,1,1), Allocation[P4] = (1,1,4), Need[P4] = (1,3,1). Now run the safety algorithm on this trial state.",
-            "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(trial, trial["alloc"])}},
-                        {"id": "t_need", "set": {"rows": matrix_rows(trial, need(trial))}},
+            "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(trial, trial["alloc"])}},
+                        {"id": "t_need", "set": {"values": matrix_rows(trial, need(trial))}},
                         {"id": "avail", "set": {"label": "Avail " + vec(trial["available"]), "tone": "warning", "fill": "warning"}},
                         {"id": "work", "set": {"label": "Work " + vec(trial["available"]), "tone": "warning", "fill": "warning"}},
                         {"id": "status", "set": {"text": "trial state after pretend-grant", "tone": "warning"}}],
@@ -310,12 +321,12 @@ def scene_deny():
         out += safety_steps(trial, r["trace"])
         out.append({
             "caption": "With Work = (3,1,1) no process's Need fits: P3 needs (3,1,2) — C is short; every other process needs more B than the 1 left. The trial state is UNSAFE, so the request is DENIED and P4 waits; the real tables are rolled back unchanged. An unsafe state is not deadlock, but it could lead to one — Banker's never enters it.",
-            "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(st, st["alloc"])}},
-                        {"id": "t_need", "set": {"rows": matrix_rows(st, nd)}},
+            "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(st, st["alloc"])}},
+                        {"id": "t_need", "set": {"values": matrix_rows(st, nd)}},
                         {"id": "avail", "set": {"label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info"}},
                         {"id": "work", "set": {"label": "Work " + vec(st["available"]), "tone": "muted"}},
                         {"id": "status", "set": {"text": "DENIED — trial unsafe; rolled back", "tone": "danger"}},
-                        {"id": "note", "set": {"text": "P4 must wait even though the resources are free right now"}}],
+                        {"id": "note", "set": {"text": "P4 waits though the resources are free now"}}],
         })
         return out
 
@@ -341,11 +352,11 @@ def scene_detect():
         }, {
             "caption": "Work = (0,1,1). Scan the requests: P3 asks only for (0,1,1) — it fits. P0 needs (2,0,1) (A is short), P1 needs (1,2,0) (B is short), P2 needs (3,1,1) (A is short). Only P3 can run.",
             "patches": [{"id": "t_need", "set": {"highlight": [[4, 1], [4, 2], [4, 3]]}},
-                        {"id": "status", "set": {"text": "only P3's request fits Work (0,1,1)", "tone": "accent"}}],
+                        {"id": "status", "set": {"text": "only P3 fits Work (0,1,1)", "tone": "accent"}}],
         }, {
             "caption": "P3 finishes and releases its allocation (1,0,0). Work becomes (1,1,1).",
             "patches": [{"id": "work", "set": {"label": "Work (1, 1, 1)", "tone": "accent", "fill": "accent"}},
-                        {"id": "seq", "set": {"items": ["P3"]}},
+                        {"id": "seq", "set": {"values": [["P3"]]}},
                         {"id": "status", "set": {"text": "P3 finished, released (1,0,0)", "tone": "accent"}}],
         }, {
             "caption": "Scan again with Work = (1,1,1): does any unfinished process's request fit? Compare each Need against (1,1,1) one by one.",
@@ -361,7 +372,7 @@ def scene_detect():
             "caption": "No unfinished process can proceed: P0, P1 and P2 are DEADLOCKED (P3 already finished). Detection runs whenever the system suspects deadlock — e.g. after a request has waited too long — and costs one scan of the tables. On the running example RE the same scan finds everyone can finish: no deadlock.",
             "patches": [{"id": "status", "set": {"text": "DEADLOCKED: P0, P1, P2", "tone": "danger"}},
                         {"id": "work", "set": {"tone": "danger", "fill": "danger"}},
-                        {"id": "note", "set": {"text": "detection uses current requests, not Max — unlike safety"}}],
+                        {"id": "note", "set": {"text": "detection uses requests, not Max"}}],
         })
         return out
 
@@ -385,29 +396,30 @@ def scene_rag():
         pad = 20 if wide else 14
         res = list(rag["res"])
         procs = ["p0", "p1", "p2", "p3"]
-        rw = 92 if wide else 100
+        TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
+        rw = 150 if wide else 100
         gap = (W - 2 * pad - 3 * rw) / 2
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "GATE 1994: the resource-allocation graph, reduced", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 52, "text": "", "size": 13 if wide else 12},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "GATE 1994: the resource-allocation graph, reduced", "size": TS, "weight": "bold"},
+            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
         ]
         for i, r in enumerate(res):
-            els.append({"id": "r_" + r, "type": "box", "x": pad + i * (rw + gap), "y": 76, "w": rw, "h": 44,
-                        "label": r + ": " + str(rag["res"][r]) + " inst.", "tone": "muted", "size": 12, "mono": True})
-        py = 250 if wide else 264
+            els.append({"id": "r_" + r, "type": "box", "x": pad + i * (rw + gap), "y": 80, "w": rw, "h": 46,
+                        "label": r + " (" + str(rag["res"][r]) + ")", "tone": "muted", "size": LS, "mono": True})
+        py = 280 if wide else 300
         step = (W - 2 * pad - 60) / 3
         for i, p in enumerate(procs):
-            els.append({"id": "p_" + p, "type": "circle", "cx": pad + 30 + i * step, "cy": py, "r": 17, "label": p, "tone": "muted", "size": 12})
+            els.append({"id": "p_" + p, "type": "circle", "cx": pad + 30 + i * step, "cy": py, "r": 20, "label": p, "tone": "muted", "size": LS})
         for r, p in rag["assign"]:
             els.append({"id": "a_" + r + "_" + p, "type": "arrow", "from": "r_" + r, "to": "p_" + p, "tone": "muted", "hidden": True, "head": "end"})
         for k, (p, r, n) in enumerate(rag["claim"]):
             els.append({"id": "c_%d" % k, "type": "arrow", "from": "p_" + p, "to": "r_" + r, "tone": "warning", "hidden": True, "head": "end",
                         "curve": 0.12 if k % 2 else -0.12})
-        els.append({"id": "free", "type": "box", "x": pad, "y": py + 44, "w": 220 if wide else 200, "h": 34, "label": "free: T1 0, T2 0, T3 1", "tone": "info", "fill": "info", "size": 12, "mono": True})
-        els.append({"id": "note", "type": "text", "x": pad, "y": py + 100, "text": "", "size": 12, "tone": "muted"})
+        els.append({"id": "free", "type": "box", "x": pad, "y": py + 50, "w": 250 if wide else 220, "h": 40, "label": "free: T1 0, T2 0, T3 1", "tone": "info", "fill": "info", "size": LS, "mono": True})
+        els.append({"id": "note", "type": "text", "x": pad, "y": py + 116, "text": "", "size": SS, "tone": "muted"})
         return {"title": "GATE 1994's RAG: not deadlocked, safe sequence p2 → p0 → p1 → p3",
-                "height": py + 140,
-                "intro": "Resources T1, T2, T3 with 2, 3, 2 instances. Assignment edges (resource → process) show who holds an instance; claim edges (process → resource) show who is waiting. Free instances right now: T1 0, T2 0, T3 1.",
+                "height": py + 160,
+                "intro": "Resources T1, T2, T3 with 2, 3, 2 instances (shown in brackets). Assignment edges (resource → process) show who holds an instance; claim edges (process → resource) show who is waiting. Free instances right now: T1 0, T2 0, T3 1.",
                 "elements": els, "steps": []}
 
     def steps():
@@ -416,9 +428,9 @@ def scene_rag():
                            [{"id": "status", "set": {"text": "assignments in; free T1 0, T2 0, T3 1", "tone": "info"}}]},
                {"caption": "Claim (request) edges: p1→T1, p3→T1, p0→T2, p3→T2 (two units), p0→T3, p2→T3. A claim is blocking only when the resource has no free instance — p2's claim on T3 can be met right now, because T3 has 1 free.",
                 "patches": [{"id": "c_%d" % k, "set": {"hidden": False}} for k in range(len(RAG94["claim"]))] +
-                           [{"id": "status", "set": {"text": "claims in; p2 is NOT blocked (T3 has 1 free)", "tone": "accent"}}]},
+                           [{"id": "status", "set": {"text": "claims in; p2 NOT blocked (T3 free)", "tone": "accent"}}]},
                {"caption": "Reduction rule for multiple instances: repeatedly let any process whose claims can ALL be met from the free instances run to completion; it releases its held instances. This is the detection algorithm drawn as a graph.",
-                "patches": [{"id": "status", "set": {"text": "reduce: run whoever's claims fit the free instances", "tone": "info"}}]}]
+                "patches": [{"id": "status", "set": {"text": "reduce: run whoever's claims fit", "tone": "info"}}]}]
         free = {"T1": 0, "T2": 0, "T3": 1}
         for p in ["p2", "p0", "p1", "p3"]:
             held = [r for r, q in RAG94["assign"] if q == p]
@@ -429,8 +441,8 @@ def scene_rag():
                         "patches": [{"id": "p_" + p, "set": {"tone": "success", "fill": "success"}},
                                     {"id": "free", "set": {"label": "free: " + fl}},
                                     {"id": "status", "set": {"text": p + " finishes, releases " + ", ".join(held), "tone": "success"}}]})
-        out.append({"caption": "All four processes can finish in the order p2 → p0 → p1 → p3 (GATE Overflow's P2 → P0 → P1 → P3). The graph has cycles, but with multiple instances a cycle is not proof of deadlock — the reduction above is the proof: the system is NOT deadlocked, and the sequence is a safe sequence.",
-                    "patches": [{"id": "status", "set": {"text": "NOT deadlocked — safe sequence p2→p0→p1→p3", "tone": "success"}},
+        out.append({"caption": "All four processes can finish in the order p2 → p0 → p1 → p3. The graph has cycles, but with multiple instances a cycle is not proof of deadlock — the reduction above is the proof: the system is NOT deadlocked, and the sequence is a safe sequence.",
+                    "patches": [{"id": "status", "set": {"text": "NOT deadlocked — safe seq p2→p0→p1→p3", "tone": "success"}},
                                 {"id": "note", "set": {"text": "answers 1994 (a) No and (b) p2 → p0 → p1 → p3"}}]})
         return out
 
@@ -447,42 +459,46 @@ def scene_recovery():
     def build(W):
         wide = W > 400
         pad = 20 if wide else 14
+        TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
+        bw = 130 if wide else 96
+        gap = (W - 2 * pad - 3 * bw) / 2
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "Recovery: abort the cheapest victim, or roll one back", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 52, "text": "", "size": 13 if wide else 12},
-            {"id": "chart", "type": "chart", "x": pad, "y": 76, "w": W - 2 * pad, "h": 150, "bars": [{"label": p, "value": costs[p], "tone": "muted"} for p in ["P0", "P1", "P2"]], "max": 5, "unit": " cost", "label": "abort cost of each deadlocked process"},
-            {"id": "avail", "type": "box", "x": pad, "y": 246, "w": 190 if wide else 170, "h": 34, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": 13, "mono": True},
-            {"id": "note", "type": "text", "x": pad, "y": 300 if wide else 296, "text": "", "size": 12, "tone": "muted"},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "Recovery: abort the cheapest victim, or roll one back", "size": TS, "weight": "bold"},
+            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
+            {"id": "lab", "type": "text", "x": pad, "y": 84, "text": "abort cost of each deadlocked process", "size": LS, "tone": "muted"},
         ]
+        for i, p in enumerate(["P0", "P1", "P2"]):
+            els.append({"id": "cost_" + p, "type": "box", "x": pad + i * (bw + gap), "y": 96, "w": bw, "h": 46,
+                        "label": p + ": cost " + str(costs[p]), "tone": "muted", "size": LS, "mono": True})
+        els.append({"id": "avail", "type": "box", "x": pad, "y": 176, "w": 200 if wide else 176, "h": 40, "label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info", "size": LS, "mono": True})
+        els.append({"id": "note", "type": "text", "x": pad, "y": 236 if wide else 232, "text": "", "size": SS, "tone": "muted"})
         return {"title": "Recovery from deadlock on the detection example",
-                "height": 360 if wide else 380,
+                "height": 300 if wide else 320,
                 "intro": "Detection found P0, P1, P2 deadlocked (P3 finished). Recovery by termination aborts one or more victims and takes back their resources. The victim is chosen by cost: aborting P2 costs 1, P1 costs 2, P0 costs 4.",
                 "elements": els, "steps": []}
 
     def steps():
-        bars = [{"label": "P0", "value": 4, "tone": "muted"}, {"label": "P1", "value": 2, "tone": "muted"}, {"label": "P2", "value": 1, "tone": "accent"}]
         return [
             {"caption": "Recap of detection: P0, P1, P2 are deadlocked (P3 finished earlier and released (1,0,0)). The kernel must now recover.",
              "patches": [{"id": "status", "set": {"text": "deadlocked: P0, P1, P2", "tone": "danger"}}]},
             {"caption": "Recovery by termination compares the abort cost of each victim: P0 costs 4, P1 costs 2, P2 costs 1.",
-             "patches": [{"id": "chart", "set": {"bars": [{"label": "P0", "value": 4, "tone": "muted"}, {"label": "P1", "value": 2, "tone": "muted"}, {"label": "P2", "value": 1, "tone": "muted"}]}},
-                         {"id": "status", "set": {"text": "victim costs: P0 4, P1 2, P2 1", "tone": "info"}}]},
+             "patches": [{"id": "status", "set": {"text": "victim costs: P0 4, P1 2, P2 1", "tone": "info"}}]},
             {"caption": "Pick the cheapest victim: P2 (cost 1). Aborting P2 kills it and releases everything it held: (0,1,1).",
-             "patches": [{"id": "chart", "set": {"bars": bars}},
+             "patches": [{"id": "cost_P2", "set": {"tone": "accent", "fill": "accent"}},
                          {"id": "status", "set": {"text": "victim = P2 (cheapest, cost 1)", "tone": "warning"}}]},
             {"caption": "Available becomes (0,1,1) + (0,1,1) = (0,2,2). Re-run detection: P3's request (0,1,1) fits — P3 finishes and releases (1,0,0), Work = (1,2,2).",
              "patches": [{"id": "avail", "set": {"label": "Avail (0, 2, 2)", "tone": "warning", "fill": "warning"}},
-                         {"id": "status", "set": {"text": "after abort: P3 can finish (Work (1,2,2))", "tone": "accent"}}]},
+                         {"id": "status", "set": {"text": "after abort: P3 can finish", "tone": "accent"}}]},
             {"caption": "P1's request (1,2,0) now fits Work (1,2,2): P1 finishes and releases (2,0,1), Work = (3,2,3).",
              "patches": [{"id": "status", "set": {"text": "P1 can finish (Work (3,2,3))", "tone": "accent"}}]},
             {"caption": "P0's request (2,0,1) fits Work (3,2,3): P0 finishes. Everyone can run — the deadlock is cleared by one cheap abort.",
              "patches": [{"id": "avail", "set": {"label": "Avail (0, 2, 2)", "tone": "success", "fill": "success"}},
-                         {"id": "status", "set": {"text": "after aborting P2: no deadlock remains", "tone": "success"}}]},
+                         {"id": "status", "set": {"text": "after aborting P2: no deadlock", "tone": "success"}}]},
             {"caption": "Rollback alternative: instead of killing a process, roll one back to a checkpoint. P1's checkpoint holds (1,0,1), so rolling P1 back releases (1,0,0): Available would become (1,1,1), which lets P3, then P0, then P1 finish. Rollback is gentler but needs checkpoints to exist.",
              "patches": [{"id": "avail", "set": {"label": "Avail (1, 1, 1)", "tone": "info", "fill": "info"}},
-                         {"id": "status", "set": {"text": "rollback of P1 to its checkpoint also frees the system", "tone": "info"}}]},
+                         {"id": "status", "set": {"text": "rollback of P1 also frees system", "tone": "info"}}]},
             {"caption": "Both recovery routes work: abort the cheapest victim (termination, cost 1 here) or roll a process back to a checkpoint (rollback). Preemption — snatching a resource from a lower-priority holder — is the third route; it can starve, so victims must sometimes be chosen by priority, not only cost.",
-             "patches": [{"id": "note", "set": {"text": "recovery: termination (abort), preemption (snatch), rollback (checkpoint)"}}]},
+             "patches": [{"id": "note", "set": {"text": "recovery: abort, preempt, or roll back"}}]},
         ]
 
     return responsive(lambda W: _mk(build, steps, W))
@@ -502,26 +518,26 @@ def pyq1996():
     nd = need(st)
 
     def build(W):
-        return std_frame(W, st, "GATE 1996: is this state safe, and what about P0's request?",
+        return std_frame(W, st, "GATE 1996: safe? and P0's request (0,1,0)?",
                          "Given Maximum, Allocation and Available (2,2,0). Part (a): run the safety algorithm. Part (b): P0 requests one more unit of R1 — grant or refuse?", with_max=True)
 
     def steps():
         out = [{"caption": "Need = Max − Allocation: P0 (3,1,0), P1 (1,2,0), P2 (0,2,1). Available is (2,2,0) as given.",
-                "patches": [{"id": "status", "set": {"text": "Need: P0 (3,1,0), P1 (1,2,0), P2 (0,2,1)", "tone": "info"}}]}]
+                "patches": [{"id": "status", "set": {"text": "Needs: P0 (3,1,0), P1 (1,2,0), P2 (0,2,1)", "tone": "info"}}]}]
         out += safety_steps(st, tr)
         out.append({"caption": "Part (a): the state IS safe — sequence P1 → P2 → P0. Part (b): P0 requests (0,1,0). Check 1: (0,1,0) ≤ Need[P0] (3,1,0), yes. Check 2: (0,1,0) ≤ Available (2,2,0), yes.",
-                    "patches": [{"id": "status", "set": {"text": "(a) SAFE: P1→P2→P0. (b) checks 1,2 pass for (0,1,0)", "tone": "accent"}}]})
+                    "patches": [{"id": "status", "set": {"text": "(a) SAFE: P1→P2→P0; (b) checks pass", "tone": "accent"}}]})
         trial = r["trial"]
         out.append({"caption": "Pretend to grant: Available would be (2,1,0), Need[P0] = (3,0,0). Safety on the trial state: P0 needs 3 of R0 but only 2 are free; P1 needs 2 of R1 but only 1; P2 needs 2 of R1 but only 1 — nobody can run.",
-                    "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(trial, trial["alloc"])}},
-                                {"id": "t_need", "set": {"rows": matrix_rows(trial, need(trial))}},
+                    "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(trial, trial["alloc"])}},
+                                {"id": "t_need", "set": {"values": matrix_rows(trial, need(trial))}},
                                 {"id": "avail", "set": {"label": "Avail (2, 1, 0)", "tone": "warning", "fill": "warning"}},
                                 {"id": "work", "set": {"label": "Work (2, 1, 0)", "tone": "warning", "fill": "warning"}},
-                                {"id": "status", "set": {"text": "trial state: Work (2,1,0) — nobody fits", "tone": "danger"}}]})
+                                {"id": "status", "set": {"text": "trial Work (2,1,0): nobody fits", "tone": "danger"}}]})
         out += safety_steps(trial, r["trace"])
         out.append({"caption": "The trial state is unsafe, so the request is NOT granted — P0 must wait (answer (b)). The system stays in the safe state it was in; Banker's never trades safety for a faster answer.",
-                    "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(st, st["alloc"])}},
-                                {"id": "t_need", "set": {"rows": matrix_rows(st, nd)}},
+                    "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(st, st["alloc"])}},
+                                {"id": "t_need", "set": {"values": matrix_rows(st, nd)}},
                                 {"id": "avail", "set": {"label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info"}},
                                 {"id": "work", "set": {"label": "Work " + vec(st["available"]), "tone": "muted"}},
                                 {"id": "status", "set": {"text": "(b) DENIED — P0 waits", "tone": "danger"}}]})
@@ -546,7 +562,7 @@ def pyq2007():
 
     def steps():
         out = [{"caption": "Available = (5,5,5) − (5,4,3) = (0,1,2). Needs (the 'request' column): P0 (1,0,3), P1 (0,1,2), P2 (1,2,0).",
-                "patches": [{"id": "status", "set": {"text": "Avail (0,1,2); needs P0 (1,0,3), P1 (0,1,2), P2 (1,2,0)", "tone": "info"}}]}]
+                "patches": [{"id": "status", "set": {"text": "Avail (0,1,2); needs P0,P1,P2 known", "tone": "info"}}]}]
         out += safety_steps(st, tr)
         out.append({"caption": "The only possible order is P1 → P0 → P2, so P2 finishes LAST — option C (option D's claim of deadlock is false: a safe sequence exists). Note X has 0 free, so nobody needing X can go first; P1 needs no X.",
                     "patches": [{"id": "status", "set": {"text": "P2 finishes last (option C)", "tone": "success"}},
@@ -570,7 +586,7 @@ def pyq2014():
     assert r2["ok"]
 
     def build(W):
-        return std_frame(W, st, "GATE 2014-1: REQ1 and REQ2 — only one may be permitted",
+        return std_frame(W, st, "GATE 2014-1: REQ1 and REQ2 — only one may pass",
                          "Allocation and Max are given; Available is (3,2,2) and the state is safe. REQ1: P0 asks (0,0,2). REQ2: P1 asks (2,0,0). Test each with the request algorithm.", with_max=True)
 
     def steps():
@@ -578,8 +594,8 @@ def pyq2014():
                 "patches": [{"id": "status", "set": {"text": "base state safe: P1→P2→P0", "tone": "success"}}]}]
         t1 = r1["trial"]
         out.append({"caption": "REQ1: P0 requests (0,0,2). ≤ Need (8,4,2), yes; ≤ Available (3,2,2), yes. Pretend-grant: Available (3,2,0), Need[P0] (8,4,0). Safety: P1 (3,0,0) fits → Work (6,4,0); but then P2 needs 2 of Z and P0 needs 8 of X — with Work (6,4,0) neither fits.",
-                    "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(t1, t1["alloc"])}},
-                                {"id": "t_need", "set": {"rows": matrix_rows(t1, need(t1))}},
+                    "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(t1, t1["alloc"])}},
+                                {"id": "t_need", "set": {"values": matrix_rows(t1, need(t1))}},
                                 {"id": "avail", "set": {"label": "Avail (3, 2, 0)", "tone": "warning", "fill": "warning"}},
                                 {"id": "work", "set": {"label": "Work (3, 2, 0)", "tone": "warning", "fill": "warning"}},
                                 {"id": "status", "set": {"text": "REQ1 trial: Work (3,2,0)", "tone": "warning"}}]})
@@ -588,15 +604,15 @@ def pyq2014():
                     "patches": [{"id": "status", "set": {"text": "REQ1 denied (trial unsafe)", "tone": "danger"}}]})
         t2 = r2["trial"]
         out.append({"caption": "REQ2: P1 requests (2,0,0). ≤ Need (3,0,0), yes; ≤ Available (3,2,2), yes. Pretend-grant: Available (1,2,2), Need[P1] (1,0,0). Safety: P2 (1,2,2) fits → Work (3,3,3); P1 (1,0,0) fits → Work (8,5,3); P0 (8,4,2) fits — safe!",
-                    "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(t2, t2["alloc"])}},
-                                {"id": "t_need", "set": {"rows": matrix_rows(t2, need(t2))}},
+                    "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(t2, t2["alloc"])}},
+                                {"id": "t_need", "set": {"values": matrix_rows(t2, need(t2))}},
                                 {"id": "avail", "set": {"label": "Avail (1, 2, 2)", "tone": "warning", "fill": "warning"}},
                                 {"id": "work", "set": {"label": "Work (1, 2, 2)", "tone": "warning", "fill": "warning"}},
                                 {"id": "status", "set": {"text": "REQ2 trial: Work (1,2,2)", "tone": "warning"}}]})
         out += safety_steps(t2, r2["trace"])
         out.append({"caption": "REQ2 leaves the state SAFE (P2 → P1 → P0) → REQ2 is granted. Only REQ2 may be permitted: option B. The difference between the two requests is not their size but whether a safe sequence survives.",
-                    "patches": [{"id": "t_alloc", "set": {"rows": matrix_rows(st, st["alloc"])}},
-                                {"id": "t_need", "set": {"rows": matrix_rows(st, need(st))}},
+                    "patches": [{"id": "t_alloc", "set": {"values": matrix_rows(st, st["alloc"])}},
+                                {"id": "t_need", "set": {"values": matrix_rows(st, need(st))}},
                                 {"id": "avail", "set": {"label": "Avail " + vec(st["available"]), "tone": "info", "fill": "info"}},
                                 {"id": "work", "set": {"label": "Work " + vec(st["available"]), "tone": "muted"}},
                                 {"id": "status", "set": {"text": "Only REQ2 permitted (option B)", "tone": "success"}}]})
@@ -617,19 +633,21 @@ def pyq2017():
     def build(W):
         wide = W > 400
         pad = 20 if wide else 14
+        TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "GATE 2017-2: 9 tape drives, three processes", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 52, "text": "", "size": 13 if wide else 12},
-            {"id": "lab1", "type": "text", "x": pad, "y": 74, "text": "Allocation", "size": 12, "tone": "muted"},
-            {"id": "t_alloc", "type": "table", "x": pad, "y": 80, "cellW": 100 if wide else 88, "cellH": 26, "rows": [["Proc", "alloc"], ["P1", "3"], ["P2", "1"], ["P3", "3"]], "header": True, "mono": True},
-            {"id": "lab2", "type": "text", "x": pad + (226 if wide else 0), "y": 74 if wide else 190, "text": "Max and Need", "size": 12, "tone": "muted"},
-            {"id": "t_need", "type": "table", "x": pad + (226 if wide else 0), "y": 80 if wide else 196, "cellW": 76 if wide else 88, "cellH": 26, "rows": [["Proc", "max", "need"], ["P1", "7", "4"], ["P2", "6", "5"], ["P3", "5", "2"]], "header": True, "mono": True},
-            {"id": "avail", "type": "box", "x": pad, "y": 204 if wide else 320, "w": 170 if wide else 150, "h": 34, "label": "Available 2", "tone": "info", "fill": "info", "size": 13, "mono": True},
-            {"id": "chart", "type": "chart", "x": pad + (184 if wide else 0), "y": 200 if wide else 368, "w": W - pad - (184 if wide else 0), "h": 120, "bars": [{"label": "P1 4", "value": 4}, {"label": "P2 5", "value": 5}, {"label": "P3 2", "value": 2}, {"label": "avail 2", "value": 2, "tone": "info"}], "max": 5, "label": "need vs available"},
-            {"id": "seq", "type": "queue", "x": pad, "y": 268 if wide else 508, "cell": 52 if wide else 46, "items": [], "cap": 3, "label": "safe sequence", "mono": True},
-            {"id": "note", "type": "text", "x": pad, "y": 356 if wide else 594, "text": "", "size": 12, "tone": "muted"},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "GATE 2017-2: 9 tape drives, three processes", "size": TS, "weight": "bold"},
+            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
+            {"id": "lab1", "type": "text", "x": pad, "y": 84, "text": "Allocation", "size": LS, "tone": "muted"},
+            {"id": "t_alloc", "type": "grid", "x": pad, "y": 92, "rows": 4, "cols": 2, "cell": 52 if wide else 46, "values": [["Proc", "alloc"], ["P1", "3"], ["P2", "1"], ["P3", "3"]], "mono": True},
+            {"id": "lab2", "type": "text", "x": pad + (250 if wide else 0), "y": 84 if wide else 300, "text": "Max and Need", "size": LS, "tone": "muted"},
+            {"id": "t_need", "type": "grid", "x": pad + (250 if wide else 0), "y": 92 if wide else 308, "rows": 4, "cols": 3, "cell": 52 if wide else 46, "values": [["Proc", "max", "need"], ["P1", "7", "4"], ["P2", "6", "5"], ["P3", "5", "2"]], "mono": True},
+            {"id": "avail", "type": "box", "x": pad, "y": 330 if wide else 540, "w": 180 if wide else 160, "h": 40, "label": "Available 2", "tone": "info", "fill": "info", "size": LS, "mono": True},
+            {"id": "lab3", "type": "text", "x": pad + (200 if wide else 0), "y": 330 if wide else 596, "text": "need vs available", "size": LS, "tone": "muted"},
+            {"id": "cmp", "type": "grid", "x": pad + (200 if wide else 0), "y": 338 if wide else 604, "rows": 1, "cols": 4, "cell": 66 if wide else 56, "values": [["P1 4", "P2 5", "P3 2", "avail 2"]], "mono": True},
+            {"id": "seq", "type": "grid", "x": pad, "y": 396 if wide else 700, "rows": 1, "cols": 3, "cell": 56 if wide else 48, "values": [], "mono": True},
+            {"id": "note", "type": "text", "x": pad, "y": 470 if wide else 770, "text": "", "size": SS, "tone": "muted"},
         ]
-        return {"title": "GATE 2017-2: safe, not deadlocked", "height": 420 if wide else 640,
+        return {"title": "GATE 2017-2: safe, not deadlocked", "height": 510 if wide else 820,
                 "intro": "9 tape drives shared by P1, P2, P3 with current allocation 3, 1, 3 and maximum requirements 7, 6, 5. Available = 9 − 7 = 2. Is the state safe, and is the system deadlocked?",
                 "elements": els, "steps": []}
 
@@ -637,18 +655,18 @@ def pyq2017():
         return [
             {"caption": "Σ Allocation = 3+1+3 = 7, so Available = 9 − 7 = 2 tape drives.",
              "patches": [{"id": "t_alloc", "set": {"highlight": [[1, 1], [2, 1], [3, 1]]}}, {"id": "status", "set": {"text": "Available = 9 − 7 = 2", "tone": "info"}}]},
-            {"caption": "Need = Max − Alloc: P1 7−3 = 4, P2 6−1 = 5, P3 5−3 = 2. The chart compares each need with the 2 available.",
+            {"caption": "Need = Max − Alloc: P1 7−3 = 4, P2 6−1 = 5, P3 5−3 = 2. The comparison row lists each need next to the 2 available.",
              "patches": [{"id": "t_need", "set": {"highlight": [[1, 2], [2, 2], [3, 2]]}}, {"id": "status", "set": {"text": "needs: P1 4, P2 5, P3 2", "tone": "info"}}]},
             {"caption": "Scan with Work = 2: only P3's need (2) fits. P1 needs 4, P2 needs 5 — both blocked for now.",
              "patches": [{"id": "t_need", "set": {"highlight": [[3, 2]]}}, {"id": "status", "set": {"text": "only P3 fits: need 2 ≤ avail 2", "tone": "accent"}}]},
             {"caption": "P3 finishes and releases its 3 tapes: Work = 2 + 3 = 5.",
-             "patches": [{"id": "seq", "set": {"items": ["P3"]}}, {"id": "status", "set": {"text": "P3 done, Work = 5", "tone": "accent"}}]},
+             "patches": [{"id": "seq", "set": {"values": [["P3"]]}}, {"id": "status", "set": {"text": "P3 done, Work = 5", "tone": "accent"}}]},
             {"caption": "Scan again with Work = 5: P1's need 4 fits (P2's 5 also fits, but P1 comes first).",
              "patches": [{"id": "t_need", "set": {"highlight": [[1, 2]]}}, {"id": "status", "set": {"text": "P1 fits: 4 ≤ 5", "tone": "accent"}}]},
             {"caption": "P1 finishes and releases 3 more: Work = 5 + 3 = 8.",
-             "patches": [{"id": "seq", "set": {"items": ["P3", "P1"]}}, {"id": "status", "set": {"text": "P1 done, Work = 8", "tone": "accent"}}]},
+             "patches": [{"id": "seq", "set": {"values": [["P3", "P1"]]}}, {"id": "status", "set": {"text": "P1 done, Work = 8", "tone": "accent"}}]},
             {"caption": "P2's need 5 ≤ 8, so P2 finishes too. All three can complete in the order P3 → P1 → P2.",
-             "patches": [{"id": "seq", "set": {"items": ["P3", "P1", "P2"]}}, {"id": "status", "set": {"text": "P2 done — all can finish", "tone": "accent"}}]},
+             "patches": [{"id": "seq", "set": {"values": [["P3", "P1", "P2"]]}}, {"id": "status", "set": {"text": "P2 done — all can finish", "tone": "accent"}}]},
             {"caption": "Safe sequence P3 → P1 → P2 exists, so the state is SAFE; and since a process can always run, the system is NOT deadlocked. Answer: 'Safe, Not Deadlocked' (option B). Trap: 'safe' and 'deadlocked' are different questions — unsafe ≠ deadlocked.",
              "patches": [{"id": "status", "set": {"text": "SAFE, NOT DEADLOCKED (option B)", "tone": "success"}},
                          {"id": "note", "set": {"text": "safe sequence P3 → P1 → P2"}}]},
@@ -694,20 +712,21 @@ def pyq2025():
     def build(W):
         wide = W > 400
         pad = 20 if wide else 14
+        TS, LS, SS = (18, 16, 16) if wide else (16, 15, 14)
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "GATE 2025-2: which aborts free the system?", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "status", "type": "text", "x": pad, "y": 52, "text": "", "size": 13 if wide else 12},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "GATE 2025-2: which aborts free the system?", "size": TS, "weight": "bold"},
+            {"id": "status", "type": "text", "x": pad, "y": 56, "text": "", "size": SS},
         ]
         pos = {"P1": (0.5, 0.0), "P2": (1.0, 0.5), "P3": (0.5, 1.0), "P4": (0.0, 0.5)}
-        span = (W - 2 * pad - 120) if wide else (W - 2 * pad - 100)
+        span = (W - 2 * pad - 140) if wide else (W - 2 * pad - 110)
         for p, (fx, fy) in pos.items():
-            els.append({"id": "n_" + p, "type": "circle", "cx": pad + 60 + fx * span, "cy": 92 + fy * 148, "r": 18, "label": p, "tone": "muted", "size": 12})
+            els.append({"id": "n_" + p, "type": "circle", "cx": pad + 70 + fx * span, "cy": 100 + fy * 160, "r": 20, "label": p, "tone": "muted", "size": LS})
         edges = [("P1", "P2"), ("P2", "P3"), ("P3", "P1"), ("P2", "P4"), ("P4", "P2")]
         for i, (a, b) in enumerate(edges):
             els.append({"id": "e%d" % i, "type": "arrow", "from": "n_" + a, "to": "n_" + b, "tone": "muted", "hidden": True, "head": "end", "curve": 0.15 if i % 2 else -0.15})
-        els.append({"id": "note", "type": "text", "x": pad, "y": 288 if wide else 300, "text": "", "size": 12, "tone": "muted"})
+        els.append({"id": "note", "type": "text", "x": pad, "y": 312 if wide else 330, "text": "", "size": SS, "tone": "muted"})
         return {"title": "GATE 2025-2: wait-for graph and aborts",
-                "height": 350 if wide else 360,
+                "height": 380 if wide else 390,
                 "intro": "Four single-instance resources R1–R4, each assigned to one process; the claims form the wait-for graph. Every process is on a cycle, so all four are deadlocked. Which aborts (terminations) make the system deadlock free?",
                 "elements": els, "steps": []}
 
@@ -721,14 +740,14 @@ def pyq2025():
                {"caption": "Cycle 2: P2→P4→P2 (P2 also waits for R4 held by P4, and P4 waits for R2 held by P2). With single-instance resources a wait-for cycle IS a deadlock: P1, P2, P3, P4 are all deadlocked.",
                 "patches": [{"id": "e%d" % i, "set": {"tone": "danger"}} for i in [3, 4]] +
                            [{"id": "n_" + p, "set": {"tone": "danger", "fill": "danger"}} for p in ["P1", "P2", "P3", "P4"]] +
-                           [{"id": "status", "set": {"text": "cycle 2: P2→P4→P2 — all four deadlocked", "tone": "danger"}}]}]
-        tests = [(["P1"], False, "A: abort P1 — the cycle P2→P4→P2 survives, still deadlocked"),
-                 (["P3"], False, "B: abort P3 — the cycle P2→P4→P2 survives, still deadlocked"),
-                 (["P2"], True, "C: abort P2 — P1, P3, P4 no longer wait on anyone; deadlock free"),
-                 (["P1", "P4"], True, "D: abort P1 and P4 — only P2→P3 remains, no cycle; deadlock free")]
+                           [{"id": "status", "set": {"text": "cycle 2: P2→P4→P2; all deadlocked", "tone": "danger"}}]}]
+        tests = [(["P1"], False, "A: abort P1 — P2↔P4 survives"),
+                 (["P3"], False, "B: abort P3 — P2↔P4 survives"),
+                 (["P2"], True, "C: abort P2 — nobody waits on anyone"),
+                 (["P1", "P4"], True, "D: abort P1 and P4 — no cycle left")]
         for ab, frees, msg in tests:
             assert rag_abort_frees(rag, ab) == frees
-            out.append({"caption": msg + ".",
+            out.append({"caption": msg + (" — the system becomes deadlock free." if frees else " — the cycle P2→P4→P2 survives, still deadlocked."),
                         "patches": [{"id": "status", "set": {"text": msg, "tone": "success" if frees else "danger"}}]})
         out.append({"caption": "Answer: C and D — aborting P2 alone, or P1 together with P4, breaks every cycle. Aborting P1 or P3 alone leaves P2↔P4 deadlocked.",
                     "patches": [{"id": "note", "set": {"text": "correct choices: C, D"}},
@@ -742,7 +761,7 @@ def pyq2025():
 C_LINES = [
     '#include <stdio.h>',
     '#include <stdbool.h>',
-    "/* Banker's safety check, small */",
+    "/* Banker's safety check */",
     'int main(void) {',
     '    int alloc[3][2] = {{0,1},{2,0},{3,0}};',
     '    int maxd[3][2] = {{7,5},{3,2},{6,4}};',
@@ -751,7 +770,7 @@ C_LINES = [
     '    bool finish[3] = {false};',
     '    for j: avail[j] = total[j]-sum alloc;',
     '    for i,j: need[i][j] = maxd-alloc;',
-    '    work = avail;              /* copy */',
+    '    work = avail;',
     '    for (k = 0; k < 3; k++) {',
     '        pick i: !finish[i] && need[i]<=work;',
     '        if none: print "UNSAFE"; return;',
@@ -767,15 +786,16 @@ def scene_code():
     def build(W):
         wide = W > 400
         pad = 20 if wide else 14
+        TS, SS = (18, 16) if wide else (16, 14)
         els = [
-            {"id": "title", "type": "text", "x": pad, "y": 24 if wide else 22, "text": "The kernel's safety check in C", "size": 15 if wide else 13, "weight": "bold"},
-            {"id": "code", "type": "code", "x": pad, "y": 44, "w": W - 2 * pad, "lineH": 21, "lines": C_LINES, "current": 0, "numbers": True, "size": 11},
+            {"id": "title", "type": "text", "x": pad, "y": 26 if wide else 24, "text": "The kernel's safety check in C", "size": TS, "weight": "bold"},
+            {"id": "code", "type": "code", "x": pad, "y": 48, "w": W - 2 * pad, "lineH": 25, "lines": C_LINES, "current": 0, "numbers": True, "size": 19},
         ]
-        oy = 44 + 19 * 21 + 20
+        oy = 48 + 19 * 25 + 20
         for i, line in enumerate(C_OUT):
-            els.append({"id": "out%d" % i, "type": "text", "x": pad, "y": oy + i * 20, "text": line, "size": 12, "mono": True, "tone": "success", "hidden": True})
+            els.append({"id": "out%d" % i, "type": "text", "x": pad, "y": oy + i * 23, "text": line, "size": 18 if wide else 15, "mono": True, "tone": "success", "hidden": True})
         return {"title": "The safety algorithm as the kernel runs it",
-                "height": oy + 5 * 20 + 16,
+                "height": oy + 5 * 23 + 14,
                 "intro": "The same algorithm as a small C program: compute Available and Need, then repeatedly pick an unfinished process whose Need fits in Work, add its Allocation back, until all finish (SAFE) or none can be picked (UNSAFE). The program is compiled and run for real; its output appears line by line.",
                 "elements": els, "steps": []}
 

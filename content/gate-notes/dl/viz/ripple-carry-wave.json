@@ -14,8 +14,8 @@
    "type": "text",
    "x": 350.0,
    "y": 22,
-   "text": "A 4-bit ripple-carry adder: the carry travels one stage at a time",
-   "size": 17,
+   "text": "4-bit ripple-carry adder: the carry wave",
+   "size": 20,
    "anchor": "middle",
    "weight": "bold",
    "only": "wide"
@@ -26,7 +26,7 @@
    "x": 180.0,
    "y": 22,
    "text": "Ripple carry: 0111 + 0001",
-   "size": 15,
+   "size": 16,
    "anchor": "middle",
    "weight": "bold",
    "only": "narrow"
@@ -34,69 +34,69 @@
   {
    "id": "fa0",
    "type": "box",
-   "x": 560,
+   "x": 550,
    "y": 120,
    "w": 96,
    "h": 70,
    "label": "FA0",
-   "size": 15,
+   "size": 19,
    "narrow": {
     "x": 130,
     "y": 70,
     "w": 100,
     "h": 56,
-    "size": 13
+    "size": 14
    }
   },
   {
    "id": "fa1",
    "type": "box",
-   "x": 400,
+   "x": 390,
    "y": 120,
    "w": 96,
    "h": 70,
    "label": "FA1",
-   "size": 15,
+   "size": 19,
    "narrow": {
     "x": 130,
     "y": 174,
     "w": 100,
     "h": 56,
-    "size": 13
+    "size": 14
    }
   },
   {
    "id": "fa2",
    "type": "box",
-   "x": 240,
+   "x": 230,
    "y": 120,
    "w": 96,
    "h": 70,
    "label": "FA2",
-   "size": 15,
+   "size": 19,
    "narrow": {
     "x": 130,
     "y": 278,
     "w": 100,
     "h": 56,
-    "size": 13
+    "size": 14
    }
   },
   {
    "id": "fa3",
    "type": "box",
-   "x": 80,
+   "x": 70,
    "y": 120,
    "w": 96,
    "h": 70,
    "label": "FA3",
-   "size": 15,
+   "size": 19,
    "narrow": {
     "x": 130,
     "y": 382,
     "w": 100,
     "h": 56,
-    "size": 13
+    "size": 14
    }
   },
   {
@@ -105,7 +105,7 @@
    "x": 680,
    "y": 60,
    "text": "t = 0",
-   "size": 16,
+   "size": 19,
    "anchor": "end",
    "weight": "bold",
    "mono": true,
@@ -113,16 +113,16 @@
    "narrow": {
     "x": 346,
     "y": 44,
-    "size": 14
+    "size": 15
    }
   },
   {
    "id": "in0",
    "type": "text",
-   "x": 608.0,
-   "y": 84,
+   "x": 598.0,
+   "y": 80,
    "text": "a0=1 b0=1",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -137,11 +137,11 @@
    "type": "line",
    "points": [
     [
-     608.0,
-     96
+     598.0,
+     92
     ],
     [
-     608.0,
+     598.0,
      120
     ]
    ],
@@ -152,11 +152,11 @@
    "type": "line",
    "points": [
     [
-     608.0,
+     598.0,
      190
     ],
     [
-     608.0,
+     598.0,
      216
     ]
    ],
@@ -176,10 +176,10 @@
   {
    "id": "s0",
    "type": "text",
-   "x": 608.0,
-   "y": 230,
+   "x": 598.0,
+   "y": 234,
    "text": "s0=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -192,10 +192,10 @@
   {
    "id": "in1",
    "type": "text",
-   "x": 448.0,
-   "y": 84,
+   "x": 438.0,
+   "y": 80,
    "text": "a1=1 b1=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -210,11 +210,11 @@
    "type": "line",
    "points": [
     [
-     448.0,
-     96
+     438.0,
+     92
     ],
     [
-     448.0,
+     438.0,
      120
     ]
    ],
@@ -225,11 +225,11 @@
    "type": "line",
    "points": [
     [
-     448.0,
+     438.0,
      190
     ],
     [
-     448.0,
+     438.0,
      216
     ]
    ],
@@ -249,10 +249,10 @@
   {
    "id": "s1",
    "type": "text",
-   "x": 448.0,
-   "y": 230,
+   "x": 438.0,
+   "y": 234,
    "text": "s1=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -265,10 +265,10 @@
   {
    "id": "in2",
    "type": "text",
-   "x": 288.0,
-   "y": 84,
+   "x": 278.0,
+   "y": 80,
    "text": "a2=1 b2=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -283,11 +283,11 @@
    "type": "line",
    "points": [
     [
-     288.0,
-     96
+     278.0,
+     92
     ],
     [
-     288.0,
+     278.0,
      120
     ]
    ],
@@ -298,11 +298,11 @@
    "type": "line",
    "points": [
     [
-     288.0,
+     278.0,
      190
     ],
     [
-     288.0,
+     278.0,
      216
     ]
    ],
@@ -322,10 +322,10 @@
   {
    "id": "s2",
    "type": "text",
-   "x": 288.0,
-   "y": 230,
+   "x": 278.0,
+   "y": 234,
    "text": "s2=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -338,14 +338,13 @@
   {
    "id": "in3",
    "type": "text",
-   "x": 128.0,
-   "y": 84,
+   "x": 118.0,
+   "y": 80,
    "text": "a3=0 b3=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
-    "x": 118,
     "y": 410.0,
     "size": 13,
     "anchor": "end"
@@ -356,11 +355,11 @@
    "type": "line",
    "points": [
     [
-     128.0,
-     96
+     118.0,
+     92
     ],
     [
-     128.0,
+     118.0,
      120
     ]
    ],
@@ -371,11 +370,11 @@
    "type": "line",
    "points": [
     [
-     128.0,
+     118.0,
      190
     ],
     [
-     128.0,
+     118.0,
      216
     ]
    ],
@@ -395,10 +394,10 @@
   {
    "id": "s3",
    "type": "text",
-   "x": 128.0,
-   "y": 230,
+   "x": 118.0,
+   "y": 234,
    "text": "s3=0",
-   "size": 14,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
@@ -417,7 +416,7 @@
      155
     ],
     [
-     656,
+     646,
      155
     ]
    ],
@@ -437,15 +436,16 @@
   {
    "id": "cl0",
    "type": "text",
-   "x": 680.5,
-   "y": 141,
+   "x": 693,
+   "y": 139,
    "text": "c0=0",
-   "size": 13,
-   "anchor": "middle",
+   "size": 18,
+   "anchor": "end",
    "mono": true,
    "narrow": {
     "x": 190,
     "y": 55.0,
+    "size": 13,
     "anchor": "start"
    }
   },
@@ -454,11 +454,11 @@
    "type": "line",
    "points": [
     [
-     560,
+     550,
      155
     ],
     [
-     496,
+     486,
      155
     ]
    ],
@@ -478,15 +478,16 @@
   {
    "id": "cl1",
    "type": "text",
-   "x": 528.0,
-   "y": 141,
+   "x": 518.0,
+   "y": 139,
    "text": "c1=0",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
     "x": 190,
     "y": 150.0,
+    "size": 13,
     "anchor": "start"
    }
   },
@@ -495,11 +496,11 @@
    "type": "line",
    "points": [
     [
-     400,
+     390,
      155
     ],
     [
-     336,
+     326,
      155
     ]
    ],
@@ -519,15 +520,16 @@
   {
    "id": "cl2",
    "type": "text",
-   "x": 368.0,
-   "y": 141,
+   "x": 358.0,
+   "y": 139,
    "text": "c2=0",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
     "x": 190,
     "y": 254.0,
+    "size": 13,
     "anchor": "start"
    }
   },
@@ -536,11 +538,11 @@
    "type": "line",
    "points": [
     [
-     240,
+     230,
      155
     ],
     [
-     176,
+     166,
      155
     ]
    ],
@@ -560,15 +562,16 @@
   {
    "id": "cl3",
    "type": "text",
-   "x": 208.0,
-   "y": 141,
+   "x": 198.0,
+   "y": 139,
    "text": "c3=0",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
     "x": 190,
     "y": 358.0,
+    "size": 13,
     "anchor": "start"
    }
   },
@@ -577,7 +580,7 @@
    "type": "line",
    "points": [
     [
-     80,
+     70,
      155
     ],
     [
@@ -601,15 +604,16 @@
   {
    "id": "cl4",
    "type": "text",
-   "x": 50.0,
-   "y": 141,
+   "x": 45.0,
+   "y": 139,
    "text": "c4=0",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "narrow": {
     "x": 190,
     "y": 458.0,
+    "size": 13,
     "anchor": "start"
    }
   }

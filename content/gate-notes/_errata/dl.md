@@ -253,6 +253,17 @@ PYQ pipeline, not a set error).
   - `cse-2006-cs-8`: the 2006 scan (pp. 1–2) matches the option drawings; C delays f by one clock period, 180° of
     the fastest f (period 2T). `cse-2025-1-cs-50`: a 4-bit Johnson counter's cycle has 8 states counting the
     start (7 others), matching the key range 7 to 8.
+- **Chapter 7 key audit (2026-10-22, quality pass):** the 4 Chapter 7 keys (`cse-1991-a-1-i`, `cse-1991-a-3-i`,
+  `cse-1994-a-3-10`, `cse-1998-a-15`) are re-derived in `_checks/dl/l7_03_families.py` with `beyondlib.py`
+  (switch-level simulation of the 1991 pass-transistor network on all 16 rows, the nMOS and CMOS NAND2, the family
+  data, the TTL levels and the 1998 option intervals). Findings:
+  - `cse-1998-a-15` (**key D kept, doubtful — could not be checked against an official answer key**): the real TTL
+    input logic-1 threshold is $V_{IH} = 2.0$ V, which no option states; 2.8 V (option D) is in no data sheet. D is
+    the best-supported reading — the only option whose every voltage is a valid logic 1 within the supply (A's
+    2.5 V-up range is also all-valid up to $V_{CC}$ but unbounded above it; B and C include undefined / logic-0
+    voltages). The lesson's trap and the v2 solution both state this reading; the scan of GATE 1998 (p. 2, Q15)
+    matches the bank. Recorded here because the key rests on interpretation, not on an official figure.
+  - `cse-1991-a-1-i`, `cse-1991-a-3-i`, `cse-1994-a-3-10`: keys confirmed by simulation / family data; no changes.
 
 ## 4. Set C, sequential, memory and converters (pp. 326–398)
 - **C 371 (important, a lesson-worthy trap):** the 0 → 3 → 5 → 6 JK counter (J_A = K_A = Q_B,

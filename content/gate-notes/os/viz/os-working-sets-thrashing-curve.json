@@ -2,10 +2,10 @@
  "version": 1,
  "title": "The thrashing curve: CPU utilisation against degree of multiprogramming",
  "width": 640,
- "height": 370,
+ "height": 420,
  "narrow": {
   "width": 340,
-  "height": 380,
+  "height": 420,
   "below": 560
  },
  "intro": "Model: 100 frames, each process needs 10 pages, a well-fed process uses the CPU 50% of the time, a faulting access is 1000x slower. The knee is at DMP = 10.",
@@ -14,78 +14,619 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "CPU utilisation vs degree of multiprogramming",
-   "size": 13,
+   "y": 30,
+   "text": "CPU utilisation vs DMP",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
+   "id": "b0-lab",
+   "type": "text",
    "x": 20,
-   "y": 70,
-   "w": 600,
-   "h": 200,
-   "bars": [
-    {
-     "label": "DMP",
-     "value": 0
-    }
-   ],
-   "max": 1.0,
-   "unit": "",
-   "label": "CPU utilisation",
+   "y": 64,
+   "text": "d=1",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
    "narrow": {
-    "x": 10,
-    "w": 320
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-bar",
+   "type": "box",
+   "x": 54,
+   "y": 55.0,
+   "w": 257.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 115.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-val",
+   "type": "text",
+   "x": 620,
+   "y": 64,
+   "text": "0.5%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-lab",
+   "type": "text",
+   "x": 20,
+   "y": 90,
+   "text": "d=2",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-bar",
+   "type": "box",
+   "x": 54,
+   "y": 81.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-val",
+   "type": "text",
+   "x": 620,
+   "y": 90,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-lab",
+   "type": "text",
+   "x": 20,
+   "y": 116,
+   "text": "d=3",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-bar",
+   "type": "box",
+   "x": 54,
+   "y": 107.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-val",
+   "type": "text",
+   "x": 620,
+   "y": 116,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-lab",
+   "type": "text",
+   "x": 20,
+   "y": 142,
+   "text": "d=4",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-bar",
+   "type": "box",
+   "x": 54,
+   "y": 133.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-val",
+   "type": "text",
+   "x": 620,
+   "y": 142,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b4-lab",
+   "type": "text",
+   "x": 20,
+   "y": 168,
+   "text": "d=5",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b4-bar",
+   "type": "box",
+   "x": 54,
+   "y": 159.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b4-val",
+   "type": "text",
+   "x": 620,
+   "y": 168,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b5-lab",
+   "type": "text",
+   "x": 20,
+   "y": 194,
+   "text": "d=6",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b5-bar",
+   "type": "box",
+   "x": 54,
+   "y": 185.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b5-val",
+   "type": "text",
+   "x": 620,
+   "y": 194,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b6-lab",
+   "type": "text",
+   "x": 20,
+   "y": 220,
+   "text": "d=7",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b6-bar",
+   "type": "box",
+   "x": 54,
+   "y": 211.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b6-val",
+   "type": "text",
+   "x": 620,
+   "y": 220,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b7-lab",
+   "type": "text",
+   "x": 20,
+   "y": 246,
+   "text": "d=8",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b7-bar",
+   "type": "box",
+   "x": 54,
+   "y": 237.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b7-val",
+   "type": "text",
+   "x": 620,
+   "y": 246,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b8-lab",
+   "type": "text",
+   "x": 20,
+   "y": 272,
+   "text": "d=9",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b8-bar",
+   "type": "box",
+   "x": 54,
+   "y": 263.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b8-val",
+   "type": "text",
+   "x": 620,
+   "y": 272,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b9-lab",
+   "type": "text",
+   "x": 20,
+   "y": 298,
+   "text": "d=10",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b9-bar",
+   "type": "box",
+   "x": 54,
+   "y": 289.0,
+   "w": 514.0,
+   "h": 18,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 230.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b9-val",
+   "type": "text",
+   "x": 620,
+   "y": 298,
+   "text": "1%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b10-lab",
+   "type": "text",
+   "x": 20,
+   "y": 324,
+   "text": "d=11",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b10-bar",
+   "type": "box",
+   "x": 54,
+   "y": 315.0,
+   "w": 2.827,
+   "h": 18,
+   "label": "",
+   "tone": "danger",
+   "fill": "danger",
+   "size": 16,
+   "mono": false,
+   "hidden": true,
+   "narrow": {
+    "x": 46,
+    "w": 2,
+    "size": 14
+   }
+  },
+  {
+   "id": "b10-val",
+   "type": "text",
+   "x": 620,
+   "y": 324,
+   "text": "0.0055%",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "hidden": true,
+   "narrow": {
+    "x": 328,
+    "size": 14
    }
   },
   {
    "id": "axis",
-   "type": "text",
-   "x": 20,
-   "y": 292,
-   "text": "DMP →",
-   "size": 12,
-   "anchor": "start",
-   "mono": true,
-   "weight": "normal",
+   "type": "line",
+   "points": [
+    [
+     20,
+     356
+    ],
+    [
+     620,
+     356
+    ]
+   ],
+   "tone": "muted",
+   "dashed": false,
    "narrow": {
-    "x": 10,
-    "size": 11
+    "points": [
+     [
+      12,
+      356
+     ],
+     [
+      328,
+      356
+     ]
+    ]
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 330,
+   "x": 20,
+   "y": 382,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 340,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
  "steps": [
   {
-   "caption": "The classic thrashing figure: x-axis = degree of multiprogramming (processes running), y-axis = CPU utilisation (fraction of time doing useful work). Model: each well-fed process keeps the CPU busy half the time (rest is I/O); a thrashing process is 1000x slower because nearly every access faults.",
+   "caption": "The classic thrashing figure: x-axis = degree of multiprogramming (processes running), y-axis = CPU utilisation (fraction of time doing useful work). Model: each well-fed process keeps the CPU busy half the time (the rest is I/O waits); a thrashing process is 1000x slower because nearly every access faults.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "watch the curve rise, peak, then collapse"
+      "text": "watch the bars rise, peak, collapse"
      }
     }
    ]
@@ -94,21 +635,21 @@
    "caption": "DMP = 1: frames per process = 100. ≥ 10: all 1 processes fit their working sets; utilisation rises to 50%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 1: 100 frames each, util 50%",
+      "text": "DMP 1: util 50%",
       "tone": "success"
      }
     }
@@ -118,26 +659,33 @@
    "caption": "DMP = 2: frames per process = 50. ≥ 10: all 2 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 2: 50 frames each, util 100%",
+      "text": "DMP 2: util 100%",
       "tone": "success"
      }
     }
@@ -147,31 +695,45 @@
    "caption": "DMP = 3: frames per process = 33. ≥ 10: all 3 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 3: 33 frames each, util 100%",
+      "text": "DMP 3: util 100%",
       "tone": "success"
      }
     }
@@ -181,36 +743,57 @@
    "caption": "DMP = 4: frames per process = 25. ≥ 10: all 4 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 4: 25 frames each, util 100%",
+      "text": "DMP 4: util 100%",
       "tone": "success"
      }
     }
@@ -220,41 +803,69 @@
    "caption": "DMP = 5: frames per process = 20. ≥ 10: all 5 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 5: 20 frames each, util 100%",
+      "text": "DMP 5: util 100%",
       "tone": "success"
      }
     }
@@ -264,46 +875,81 @@
    "caption": "DMP = 6: frames per process = 16. ≥ 10: all 6 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 6: 16 frames each, util 100%",
+      "text": "DMP 6: util 100%",
       "tone": "success"
      }
     }
@@ -313,51 +959,93 @@
    "caption": "DMP = 7: frames per process = 14. ≥ 10: all 7 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "7",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 7: 14 frames each, util 100%",
+      "text": "DMP 7: util 100%",
       "tone": "success"
      }
     }
@@ -367,56 +1055,105 @@
    "caption": "DMP = 8: frames per process = 12. ≥ 10: all 8 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "7",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "8",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 8: 12 frames each, util 100%",
+      "text": "DMP 8: util 100%",
       "tone": "success"
      }
     }
@@ -426,61 +1163,117 @@
    "caption": "DMP = 9: frames per process = 11. ≥ 10: all 9 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "7",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "8",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "9",
-        "value": 1.0,
-        "tone": "success"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 9: 11 frames each, util 100%",
+      "text": "DMP 9: util 100%",
       "tone": "success"
      }
     }
@@ -490,66 +1283,129 @@
    "caption": "DMP = 10: frames per process = 10. ≥ 10: all 10 processes fit their working sets; utilisation rises to 100%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "7",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "8",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "9",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "10",
-        "value": 1.0,
-        "tone": "accent"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b9-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b9-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 10: 10 frames each, util 100%  <- knee: thrashing starts",
+      "text": "DMP 10: util 100%  <- knee",
       "tone": "accent"
      }
     }
@@ -559,71 +1415,141 @@
    "caption": "DMP = 11: frames per process = 9. < 10: working sets do not fit — every process faults constantly; utilisation collapses to 0.55%.",
    "patches": [
     {
-     "id": "ch",
+     "id": "b0-bar",
      "set": {
-      "bars": [
-       {
-        "label": "1",
-        "value": 0.5,
-        "tone": "success"
-       },
-       {
-        "label": "2",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "3",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "4",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "5",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "6",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "7",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "8",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "9",
-        "value": 1.0,
-        "tone": "success"
-       },
-       {
-        "label": "10",
-        "value": 1.0,
-        "tone": "accent"
-       },
-       {
-        "label": "11",
-        "value": 0.0055,
-        "tone": "danger"
-       }
-      ]
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b8-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b9-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b9-val",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b10-bar",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b10-val",
+     "set": {
+      "hidden": false
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "DMP 11: 9 frames each, util 0.55%",
+      "text": "DMP 11: util 0.55%",
       "tone": "danger"
      }
     }
@@ -635,7 +1561,7 @@
     {
      "id": "note",
      "set": {
-      "text": "peak at DMP 10, then collapse — thrashing = excessive page I/O",
+      "text": "peak d=10, then collapse: thrashing",
       "weight": "bold",
       "tone": "danger"
      }

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Why thrashing happens: working set bigger than the frames given",
  "width": 640,
- "height": 382,
+ "height": 226,
  "narrow": {
   "width": 340,
-  "height": 388,
+  "height": 226,
   "below": 560
  },
  "intro": "A process cycles through 8 pages but has only 3 frames. Every reference faults — the machine thrashes.",
@@ -14,82 +14,129 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
-   "text": "one process, working set = 8 pages, only 3 frames",
-   "size": 13,
+   "y": 30,
+   "text": "WS = 8 pages, only 3 frames",
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 10
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "fr",
-   "type": "queue",
+   "id": "fl",
+   "type": "text",
    "x": 20,
-   "y": 80,
-   "cell": 60,
-   "items": [],
-   "label": "frames (FIFO)",
+   "y": 78,
+   "text": "frames:",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
    "narrow": {
-    "x": 10,
-    "cell": 52
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "f0",
+   "type": "box",
+   "x": 94,
+   "y": 64,
+   "w": 60,
+   "h": 28,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 86,
+    "w": 52,
+    "size": 14
+   }
+  },
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 160,
+   "y": 64,
+   "w": 60,
+   "h": 28,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 144,
+    "w": 52,
+    "size": 14
+   }
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 226,
+   "y": 64,
+   "w": 60,
+   "h": 28,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 16,
+   "mono": true,
+   "narrow": {
+    "x": 202,
+    "w": 52,
+    "size": 14
    }
   },
   {
    "id": "cur",
    "type": "text",
    "x": 20,
-   "y": 152,
+   "y": 128,
    "text": "",
-   "size": 13,
+   "size": 16,
    "anchor": "start",
    "mono": true,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "y": 158,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
+   "id": "tally",
+   "type": "text",
    "x": 20,
-   "y": 192,
-   "w": 600,
-   "h": 110,
-   "bars": [
-    {
-     "label": "faults",
-     "value": 0
-    }
-   ],
-   "max": 12,
-   "unit": "",
-   "label": "page faults so far",
+   "y": 156,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
    "narrow": {
-    "x": 10,
-    "y": 198,
-    "w": 320
+    "x": 12,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 342,
+   "x": 20,
+   "y": 192,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 348,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -100,7 +147,7 @@
     {
      "id": "note",
      "set": {
-      "text": "8-page working set in 3 frames: nothing stays resident"
+      "text": "8-page WS in 3 frames: nothing stays"
      }
     }
    ]
@@ -109,36 +156,43 @@
    "caption": "Reference 1: page 0. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page (free slot).",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "0"
-      ]
+      "label": "0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "",
+      "tone": "muted"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 1: page 0 -> FAULT",
+      "text": "ref 1: page 0 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 1,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 1/1"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 0: FAULT — 1/1 faults"
+      "text": "page 0: FAULT"
      }
     }
    ]
@@ -147,37 +201,43 @@
    "caption": "Reference 2: page 1. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page (free slot).",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "0",
-       "1"
-      ]
+      "label": "0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "",
+      "tone": "muted"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 2: page 1 -> FAULT",
+      "text": "ref 2: page 1 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 2,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 2/2"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 1: FAULT — 2/2 faults"
+      "text": "page 1: FAULT"
      }
     }
    ]
@@ -186,398 +246,448 @@
    "caption": "Reference 3: page 2. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "0",
-       "1",
-       "2"
-      ]
+      "label": "0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "2",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 3: page 2 -> FAULT",
+      "text": "ref 3: page 2 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 3,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 3/3"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 2: FAULT — 3/3 faults"
+      "text": "page 2: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 4: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 1.",
+   "caption": "Reference 4: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "1",
-       "2",
-       "3"
-      ]
+      "label": "1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "3",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 4: page 3 -> FAULT",
+      "text": "ref 4: page 3 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 4,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 4/4"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 3: FAULT — 4/4 faults"
+      "text": "page 3: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 5: page 4. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 2.",
+   "caption": "Reference 5: page 4. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 1.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "2",
-       "3",
-       "4"
-      ]
+      "label": "2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "3",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "4",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 5: page 4 -> FAULT",
+      "text": "ref 5: page 4 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 5,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 5/5"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 4: FAULT — 5/5 faults"
+      "text": "page 4: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 6: page 5. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 3.",
+   "caption": "Reference 6: page 5. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 2.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "3",
-       "4",
-       "5"
-      ]
+      "label": "3",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "4",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "5",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 6: page 5 -> FAULT",
+      "text": "ref 6: page 5 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 6,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 6/6"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 5: FAULT — 6/6 faults"
+      "text": "page 5: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 7: page 6. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 4.",
+   "caption": "Reference 7: page 6. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 3.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "4",
-       "5",
-       "6"
-      ]
+      "label": "4",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "5",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "6",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 7: page 6 -> FAULT",
+      "text": "ref 7: page 6 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 7,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 7/7"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 6: FAULT — 7/7 faults"
+      "text": "page 6: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 8: page 7. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 5.",
+   "caption": "Reference 8: page 7. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 4.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "5",
-       "6",
-       "7"
-      ]
+      "label": "5",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "6",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "7",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 8: page 7 -> FAULT",
+      "text": "ref 8: page 7 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 8,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 8/8"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 7: FAULT — 8/8 faults"
+      "text": "page 7: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 9: page 0. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 6.",
+   "caption": "Reference 9: page 0. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 5.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "6",
-       "7",
-       "0"
-      ]
+      "label": "6",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "7",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "0",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 9: page 0 -> FAULT",
+      "text": "ref 9: page 0 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 9,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 9/9"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 0: FAULT — 9/9 faults"
+      "text": "page 0: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 10: page 1. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 7.",
+   "caption": "Reference 10: page 1. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 6.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "7",
-       "0",
-       "1"
-      ]
+      "label": "7",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "1",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 10: page 1 -> FAULT",
+      "text": "ref 10: page 1 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 10,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 10/10"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 1: FAULT — 10/10 faults"
+      "text": "page 1: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 11: page 2. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
+   "caption": "Reference 11: page 2. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 7.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "0",
-       "1",
-       "2"
-      ]
+      "label": "0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "2",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 11: page 2 -> FAULT",
+      "text": "ref 11: page 2 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 11,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 11/11"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 2: FAULT — 11/11 faults"
+      "text": "page 2: FAULT"
      }
     }
    ]
   },
   {
-   "caption": "Reference 12: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 1.",
+   "caption": "Reference 12: page 3. Not in any of the 3 frames -> PAGE FAULT; it is loaded, evicting page 0.",
    "patches": [
     {
-     "id": "fr",
+     "id": "f0",
      "set": {
-      "items": [
-       "1",
-       "2",
-       "3"
-      ]
+      "label": "1",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "2",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "3",
+      "tone": "accent"
      }
     },
     {
      "id": "cur",
      "set": {
-      "text": "ref 12: page 3 -> FAULT",
+      "text": "ref 12: page 3 FAULT",
       "tone": "danger"
      }
     },
     {
-     "id": "ch",
+     "id": "tally",
      "set": {
-      "bars": [
-       {
-        "label": "faults",
-        "value": 12,
-        "tone": "danger"
-       }
-      ]
+      "text": "faults 12/12"
      }
     },
     {
      "id": "note",
      "set": {
-      "text": "page 3: FAULT — 12/12 faults"
+      "text": "page 3: FAULT"
      }
     }
    ]
@@ -588,7 +698,7 @@
     {
      "id": "note",
      "set": {
-      "text": "12/12 fault — CPU busy with page I/O, not work: THRASHING",
+      "text": "12/12 faults: THRASHING",
       "weight": "bold",
       "tone": "danger"
      }

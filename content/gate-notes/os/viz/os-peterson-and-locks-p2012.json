@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "GATE 2012: the fetch-and-add lock fails",
- "width": 640,
- "height": 398,
+ "width": 430,
+ "height": 456,
  "narrow": {
   "width": 340,
-  "height": 428,
+  "height": 486,
   "below": 560
  },
  "intro": "AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } ReleaseLock(L){ L = 0; }. The waiter's loop body can land AFTER the holder's release, leaving L non-zero while the lock is actually free — no one can ever acquire again. That is option B of GATE 2012.",
@@ -19,7 +19,7 @@
    "h": 50,
    "label": "L = 1",
    "mono": true,
-   "size": 15,
+   "size": 16,
    "narrow": {
     "x": 10,
     "w": 155.0
@@ -29,21 +29,21 @@
    "id": "b_note",
    "type": "text",
    "x": 232,
-   "y": 82,
+   "y": 84,
    "text": "",
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 175.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "log",
    "type": "stack",
    "x": 16,
-   "y": 130,
-   "w": 608,
-   "cellH": 24,
+   "y": 126,
+   "w": 398,
+   "cellH": 30,
    "items": [],
    "cap": 8,
    "label": "event log",
@@ -55,14 +55,15 @@
   {
    "id": "know",
    "type": "text",
-   "x": 320.0,
-   "y": 366,
+   "x": 215.0,
+   "y": 420,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "narrow": {
-    "x": 170.0
+    "x": 170.0,
+    "size": 12
    }
   }
  ],

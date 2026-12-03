@@ -1137,5 +1137,2087 @@
    "transmission-gate"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q09",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A PMOS transistor has its gate at 0 V and one terminal is held at 0 V; the other terminal drives an otherwise unconnected node. With $\\lvert V_{tp} \\rvert = 0.7$ V, what does the node settle to?",
+  "answer": [
+   0.69,
+   0.71
+  ],
+  "solution": [
+   "Gate 0 turns the PMOS on, so the node connects to the 0 V terminal.",
+   "While passing a 0, the node is the PMOS's higher terminal; it conducts only while the gate is more than $\\lvert V_{tp} \\rvert$ below it.",
+   "Discharge stops at 0.7 V: a degraded 0. (An NMOS would pass the full 0 V.)"
+  ],
+  "concept": "PMOS passes a strong 1 but only a degraded 0 ($\\lvert V_{tp} \\rvert$); NMOS the reverse.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "0 V is what an NMOS passes for a 0; a PMOS turns itself off one threshold above ground."
+   },
+   {
+    "answer": 5,
+    "why": "5 V would be a strong 1, but the input here is 0 V."
+   }
+  ],
+  "blocks": [
+   "mos-switch",
+   "threshold-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An NMOS with threshold $V_{tn} = 1.0$ V has its gate at $V_{DD} = 5$ V and passes a logic 1 from a 5 V source to an unconnected node. What voltage does the node reach?",
+  "answer": 4,
+  "solution": [
+   "The NMOS is on and starts charging the node.",
+   "The node is the source; conduction stops when $V_{GS} = 5 - V_{node}$ falls to $V_{tn} = 1.0$ V.",
+   "So $V_{node} = 5 - 1.0 = 4.0$ V: a degraded 1."
+  ],
+  "concept": "A 1 through an NMOS stops at $V_{DD} - V_{tn}$.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "A full 5 V needs a PMOS (or a transmission gate)."
+   },
+   {
+    "answer": 1,
+    "why": "Confuses the threshold with the output voltage."
+   }
+  ],
+  "blocks": [
+   "mos-switch",
+   "threshold-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q11",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A single PMOS has its gate at logic 1 and one terminal driven. What is the other terminal?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Floating (Z): the PMOS is off"
+   },
+   {
+    "l": "B",
+    "t": "0 V, a strong 0"
+   },
+   {
+    "l": "C",
+    "t": "$V_{DD}$, a strong 1"
+   },
+   {
+    "l": "D",
+    "t": "In contention (X)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A PMOS conducts only when its gate is 0.",
+   "Gate 1 leaves it open, so the node has no conducting path: it floats (Z)."
+  ],
+  "concept": "PMOS on at gate 0, off at gate 1; an off transistor leaves the node floating.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "0 V would require the PMOS to be on."
+   },
+   {
+    "answer": "C",
+    "why": "Contention needs paths to both rails; there is none."
+   }
+  ],
+  "blocks": [
+   "mos-switch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q12",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Input $x$ reaches node $f$ through two series NMOS gated by $a$ and $b$, and through a third NMOS gated by $c$ in parallel. For how many of the 8 combinations of $(a, b, c)$ is $f$ driven (not floating)?",
+  "answer": 5,
+  "solution": [
+   "The network conducts when $ab + c = 1$.",
+   "Rows with $c = 1$: 4; plus $abc = 110$: 1 more. Total 5."
+  ],
+  "concept": "Series = AND, parallel = OR; no conducting path means a floating output.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Counts only the rows with c = 1."
+   },
+   {
+    "answer": 8,
+    "why": "Assumes every row drives the output."
+   }
+  ],
+  "blocks": [
+   "series-parallel-theorem",
+   "pass-transistor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q13",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the GATE 1991 network (x through PMOS(a) then NMOS(b) to f; y through NMOS(a) then PMOS(b) to f), when does the bottom path (y to f) conduct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{a}\\,b = 1$"
+   },
+   {
+    "l": "B",
+    "t": "$a\\,\\overline{b} = 1$"
+   },
+   {
+    "l": "C",
+    "t": "$ab = 1$"
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{a}\\,\\overline{b} = 1$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The bottom path has NMOS(a) in series with PMOS(b).",
+   "NMOS(a) is on for a = 1, PMOS(b) for b = 0: the path conducts for $a\\overline{b} = 1$."
+  ],
+  "concept": "NMOS on at gate 1, PMOS on at gate 0; series = AND.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the top path's condition."
+   },
+   {
+    "answer": "C",
+    "why": "That would need both gates low."
+   }
+  ],
+  "blocks": [
+   "pass-transistor",
+   "series-parallel-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the GATE 1991 network with $a = 0$, $b = 1$ and $x = 1$ ($V_{DD} = 5$ V, thresholds 0.7 V), what voltage appears at $f$?",
+  "answer": [
+   4.29,
+   4.31
+  ],
+  "solution": [
+   "The top path (PMOS(a), NMOS(b)) conducts, so $f = x = 1$.",
+   "The 1 crosses the PMOS fully but stops one threshold below the supply at the NMOS: $5 - 0.7 = 4.3$ V."
+  ],
+  "concept": "A value passing one transistor of each type arrives degraded.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "A full 5 V needs no NMOS in the path."
+   },
+   {
+    "answer": 0.7,
+    "why": "0.7 V is what a 0 arrives as through a PMOS."
+   }
+  ],
+  "blocks": [
+   "pass-transistor",
+   "mos-switch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q15",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "About the GATE 1991 pass-transistor network, which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f = \\overline{a}bx + a\\overline{b}y$"
+   },
+   {
+    "l": "B",
+    "t": "For $a = b$ the output $f$ floats (Z)"
+   },
+   {
+    "l": "C",
+    "t": "Whenever $f$ is driven, the level is degraded (one transistor of each type in the path)"
+   },
+   {
+    "l": "D",
+    "t": "$f$ is driven for every $(a, b)$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Each path's condition is one product; the OR of the two gives $f = \\overline{a}bx + a\\overline{b}y$ (A).",
+   "For $a = b$ neither path conducts, so $f$ floats (B).",
+   "Each conducting path contains one PMOS and one NMOS, so both levels arrive degraded (C). D is false: $a = b$ leaves $f$ undriven."
+  ],
+  "concept": "Pass-transistor network: conduction products, the floating case, degraded levels.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "D is false: for a = b the output floats."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "C also holds: every conducting path has one transistor of each type."
+   }
+  ],
+  "blocks": [
+   "pass-transistor",
+   "trap-float"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q16",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Input $x = 1$ reaches $f$ through an NMOS gated by $s$, and input $y = 0$ reaches $f$ through another NMOS gated by the same $s$. With $s = 1$, what is $f$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0 (the stronger pull wins)"
+   },
+   {
+    "l": "B",
+    "t": "1"
+   },
+   {
+    "l": "C",
+    "t": "X (contention: paths to both 0 and 1)"
+   },
+   {
+    "l": "D",
+    "t": "Z (floats)"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "With s = 1 both NMOS are on, connecting f to x = 1 and y = 0 at once.",
+   "Both values reach the node through strong paths, so it is in contention: $f = X$, not 0 or 1."
+  ],
+  "concept": "Contention (X): conducting paths to both a 0 and a 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "There is no 'stronger pull': both paths are NMOS with equal strength."
+   },
+   {
+    "answer": "D",
+    "why": "The paths exist, so the node is not floating."
+   }
+  ],
+  "blocks": [
+   "pass-transistor",
+   "network-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q17",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does a 2:1 multiplexer built from two transmission gates use (excluding the inverter that produces $\\overline{s}$)?",
+  "answer": 4,
+  "solution": [
+   "Each transmission gate is one NMOS plus one PMOS in parallel.",
+   "Two TGs: $2 \\times 2 = 4$ transistors."
+  ],
+  "concept": "A transmission gate is an NMOS and a PMOS in parallel.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Counts only one transistor per TG."
+   },
+   {
+    "answer": 6,
+    "why": "Adds the inverter for s-bar, which the question excludes."
+   }
+  ],
+  "blocks": [
+   "transmission-gate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q18",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A transmission gate has $c = 1$ and $x = 1$ ($V_{DD} = 5$ V). What does $y$ reach?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4.3 V, a degraded 1"
+   },
+   {
+    "l": "B",
+    "t": "0.7 V"
+   },
+   {
+    "l": "C",
+    "t": "Z (floats)"
+   },
+   {
+    "l": "D",
+    "t": "5 V, a strong logic 1"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "With c = 1 both transistors are on.",
+   "The PMOS passes the 1 at full strength, so $y = 5$ V — no threshold drop."
+  ],
+  "concept": "A transmission gate passes both levels at full strength (the good transistor carries each).",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "4.3 V is a lone NMOS passing a 1; here the PMOS is also on and wins."
+   },
+   {
+    "answer": "A",
+    "why": "c = 1 turns both transistors on, so y is driven."
+   }
+  ],
+  "blocks": [
+   "transmission-gate",
+   "tg-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q19",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Input $x$ reaches $f$ through one NMOS gated by $s$; input $y$ reaches $f$ through one PMOS gated by $s$ ($V_{DD} = 5$ V, thresholds 0.7 V). Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f = sx + \\overline{s}y$"
+   },
+   {
+    "l": "B",
+    "t": "$f$ is never floating"
+   },
+   {
+    "l": "C",
+    "t": "With $s = 1$, $x = 1$ arrives at $f$ as 4.3 V (degraded)"
+   },
+   {
+    "l": "D",
+    "t": "With $s = 0$, $y = 0$ arrives at $f$ as 0 V (strong)"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Exactly one transistor conducts for each s, so $f = sx + \\overline{s}y$ and never floats (A, B).",
+   "s = 1: the 1 on x crosses the NMOS and stops at 4.3 V (C). s = 0: the 0 on y crosses the PMOS and stops at 0.7 V, so D is false."
+  ],
+  "concept": "NMOS passes a strong 0 / degraded 1; PMOS the reverse; one path is always on here.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "A PMOS cannot pass a full 0 V: it stops at $\\lvert V_{tp} \\rvert$."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "C also holds: 5 − 0.7 = 4.3 V."
+   }
+  ],
+  "blocks": [
+   "pass-transistor",
+   "mos-switch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q20",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A logic 1 passes through an NMOS and then a PMOS, both on ($V_{DD} = 5$ V, thresholds 0.7 V). What voltage arrives at the end of the chain?",
+  "answer": [
+   4.29,
+   4.31
+  ],
+  "solution": [
+   "The 1 stops at the first NMOS: $5 - 0.7 = 4.3$ V.",
+   "The PMOS would pass 4.3 V fully (it is below $V_{DD}$), so the output is 4.3 V: degraded."
+  ],
+  "concept": "A 1 through any NMOS stops at $V_{DD} - V_{tn}$; later good devices cannot restore it.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Once degraded by an NMOS, a 1 cannot be restored to 5 V by a later PMOS."
+   },
+   {
+    "answer": 0.7,
+    "why": "0.7 V is the degraded level of a 0 through a PMOS."
+   }
+  ],
+  "blocks": [
+   "threshold-theorem",
+   "proof-threshold"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q21",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does a single static CMOS stage for a 3-input NOR use?",
+  "answer": 6,
+  "solution": [
+   "Each input literal drives one NMOS (pull-down) and one PMOS (pull-up).",
+   "3 literals × 2 = 6 transistors."
+  ],
+  "concept": "A static CMOS stage has 2 transistors per input literal.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Counts only the pull-down network."
+   },
+   {
+    "answer": 4,
+    "why": "That is the nMOS count (3 pull-down + 1 load)."
+   }
+  ],
+  "blocks": [
+   "cmos-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q22",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does a single static CMOS stage for $Y = \\overline{A + BC}$ use?",
+  "answer": 6,
+  "solution": [
+   "PDN: NMOS A in parallel with the series pair B–C. PUN: PMOS A in series with the parallel pair B, C.",
+   "3 literals × 2 = 6 transistors."
+  ],
+  "concept": "2 transistors per literal; AND = series, OR = parallel in the PDN, dual in the PUN.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Counts only one network."
+   },
+   {
+    "answer": 8,
+    "why": "Adds an output inverter the inverting function does not need."
+   }
+  ],
+  "blocks": [
+   "cmos-gates",
+   "cmos-duality-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q23",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which NMOS pull-down network gives a single static CMOS stage with output $Y = \\overline{A + BC}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "NMOS $A$ in parallel with the series pair NMOS $B$–NMOS $C$"
+   },
+   {
+    "l": "B",
+    "t": "NMOS $A$, $B$, $C$ all in series"
+   },
+   {
+    "l": "C",
+    "t": "NMOS $A$, $B$, $C$ all in parallel"
+   },
+   {
+    "l": "D",
+    "t": "NMOS $B$ and $C$ in parallel, that pair in series with NMOS $A$ — wrong pairing of AND/OR"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The PDN must conduct exactly when $A + BC = 1$.",
+   "OR is parallel, the AND is series: $A \\parallel (B - C)$."
+  ],
+  "concept": "CMOS pull-down: AND = series, OR = parallel.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "All in series conducts only for ABC = 1 (a NAND3)."
+   },
+   {
+    "answer": "B",
+    "why": "All in parallel conducts for A + B + C (a NOR3)."
+   }
+  ],
+  "blocks": [
+   "cmos-gates",
+   "series-parallel-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q24",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The dual PMOS pull-up of that gate is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "PMOS $A$, $B$, $C$ all in parallel"
+   },
+   {
+    "l": "B",
+    "t": "PMOS $A$ in series with the parallel pair PMOS $B$, PMOS $C$"
+   },
+   {
+    "l": "C",
+    "t": "PMOS $A$, $B$, $C$ all in series"
+   },
+   {
+    "l": "D",
+    "t": "PMOS $A$ in parallel with the series pair PMOS $B$–PMOS $C$ (the PDN again)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The PUN is the dual of the PDN: series ↔ parallel.",
+   "PDN $A \\parallel (B - C)$ dualises to $A - (B \\parallel C)$."
+  ],
+  "concept": "The PMOS pull-up is the dual network of the pull-down.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would make the PUN conduct when A + B + C, not the complement."
+   },
+   {
+    "answer": "C",
+    "why": "The PUN must be the dual, not a copy, of the PDN."
+   }
+  ],
+  "blocks": [
+   "cmos-gates",
+   "cmos-duality-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q25",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In the pull-down network of $Y = \\overline{(A + B)(C + D)}$, what is the worst-case number of NMOS transistors in series (the stack depth)?",
+  "answer": 2,
+  "solution": [
+   "PDN: (A ∥ B) in series with (C ∥ D).",
+   "The worst path goes through one parallel pair and then the other: 2 series transistors."
+  ],
+  "concept": "Stack depth = the AND-depth of the PDN expression.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That would be four in series (all of A, B, C, D)."
+   },
+   {
+    "answer": 1,
+    "why": "The pairs are in series with each other, so depth 2."
+   }
+  ],
+  "blocks": [
+   "cmos-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q26",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For a static CMOS gate $Y = \\overline{e}$ (NMOS pull-down of e, dual PMOS pull-up), which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Exactly one of the two networks conducts for every input"
+   },
+   {
+    "l": "B",
+    "t": "$Y$ is always driven at full strength (never floating)"
+   },
+   {
+    "l": "C",
+    "t": "There is no static current once inputs stop changing"
+   },
+   {
+    "l": "D",
+    "t": "The pull-down conducts when $e = 0$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The PUN is the dual of the PDN, so it conducts exactly when e = 0 (A).",
+   "Hence Y is always driven through the good transistor type (B) and no rail-to-rail path exists at rest (C). D has it backwards."
+  ],
+  "concept": "CMOS duality theorem.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "D is false: the PDN conducts when e = 1."
+   },
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "A also holds, by De Morgan duality."
+   }
+  ],
+  "blocks": [
+   "cmos-duality-theorem",
+   "proof-cmos-duality"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q27",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Can a single static CMOS stage with true-form inputs compute $Y = A + B$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Yes, one stage of 4 transistors"
+   },
+   {
+    "l": "B",
+    "t": "Yes, if the PMOS network is used as the output"
+   },
+   {
+    "l": "C",
+    "t": "No — it needs a NOR2 plus an inverter (6 transistors)"
+   },
+   {
+    "l": "D",
+    "t": "No, OR is not computable in CMOS at all"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One stage is monotone decreasing: raising B with A = 0 would raise Y from 0 to 1 — impossible.",
+   "NOR2 gives $\\overline{A+B}$ in 4 transistors; an inverter adds 2: 6 total."
+  ],
+  "concept": "The inverting-stage theorem: one CMOS stage is always inverting.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A single stage cannot compute a non-inverting function of true-form inputs."
+   },
+   {
+    "answer": "A",
+    "why": "OR is computable in two stages."
+   }
+  ],
+  "blocks": [
+   "inverting-theorem",
+   "cmos-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q28",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does a CMOS AND2 need (NAND2 followed by an inverter)?",
+  "answer": 6,
+  "solution": [
+   "NAND2: 4 transistors. Inverter: 2.",
+   "Total 4 + 2 = 6."
+  ],
+  "concept": "AND = NAND + inverter in CMOS.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 is the NAND2 alone; the inverter adds 2 more."
+   },
+   {
+    "answer": 8,
+    "why": "That would be two stages of 4."
+   }
+  ],
+  "blocks": [
+   "inverting-theorem",
+   "cmos-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q29",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which function CAN a single static CMOS stage compute with true-form inputs?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$Y = AB$"
+   },
+   {
+    "l": "B",
+    "t": "$Y = A + B$"
+   },
+   {
+    "l": "C",
+    "t": "$Y = A$"
+   },
+   {
+    "l": "D",
+    "t": "$Y = \\overline{A\\,B}$ (NAND2)"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A single stage computes $\\overline{e}$ for a series-parallel e: NAND2 = NOT(AB) qualifies.",
+   "AB, A+B and A itself all rise when an input rises, so none is a single stage."
+  ],
+  "concept": "One CMOS stage computes the complement of a series-parallel expression.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "AB rises with an input — not one stage."
+   },
+   {
+    "answer": "C",
+    "why": "A + B is non-inverting."
+   }
+  ],
+  "blocks": [
+   "inverting-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q30",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does a single static CMOS stage for a 4-input NAND use?",
+  "answer": 8,
+  "solution": [
+   "4 literals × 2 transistors each = 8."
+  ],
+  "concept": "2n transistors for an n-input static CMOS gate.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That counts only the pull-down."
+   },
+   {
+    "answer": 5,
+    "why": "That is the nMOS count (4 + 1 load)."
+   }
+  ],
+  "blocks": [
+   "cmos-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q31",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For the single-stage CMOS gate $Y = \\overline{(A + B)(C + D)}$, which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It uses 8 transistors"
+   },
+   {
+    "l": "B",
+    "t": "The worst-case series stack is 2 on each side"
+   },
+   {
+    "l": "C",
+    "t": "Simulation over all 16 inputs gives exactly one network conducting each time"
+   },
+   {
+    "l": "D",
+    "t": "$Y$ floats for some input combination"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "4 literals × 2 = 8 (A). PDN (A∥B)–(C∥D) and PUN (A–B)∥(C–D): stacks of 2 (B). Duality gives exactly one network on per row (C). D is false."
+  ],
+  "concept": "OAI22 structure, transistor count, duality.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "CMOS outputs never float: exactly one network always conducts."
+   },
+   {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "why": "B also holds: each side has a series stack of two."
+   }
+  ],
+  "blocks": [
+   "cmos-gates",
+   "cmos-duality-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q32",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Unsized static CMOS NAND2 and NOR2 (unit width, PMOS resistance 2R). Which statement is correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The NOR2's worst-case pull-up resistance is $4R$, twice the NAND2's worst-case pull-down $2R$"
+   },
+   {
+    "l": "B",
+    "t": "The NAND2's worst-case pull-down is $4R$"
+   },
+   {
+    "l": "C",
+    "t": "Both gates have the same worst-case resistance"
+   },
+   {
+    "l": "D",
+    "t": "The NOR2's worst-case pull-down is $4R$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "NAND2 pull-down: two NMOS in series = 2R. NOR2 pull-up: two PMOS in series = 2 × 2R = 4R."
+  ],
+  "concept": "NOR puts its series stack on the slow PMOS side.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The NAND2 pull-down is two NMOS in series: 2R, not 4R."
+   },
+   {
+    "answer": "C",
+    "why": "The NOR2 pull-down is a single NMOS: R."
+   }
+  ],
+  "blocks": [
+   "nand-vs-nor",
+   "sizing-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q33",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Sized to match a unit inverter (NMOS width 1, PMOS width 2), what is the total transistor width of a 4-input CMOS NAND?",
+  "answer": 24,
+  "solution": [
+   "Series NMOS sized 4 each: 4 × 4 = 16. Parallel PMOS sized 2 each: 4 × 2 = 8.",
+   "Total 16 + 8 = 24."
+  ],
+  "concept": "Sized NAND area = n² + 2n.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is n + 2n with n = 4, the NOR formula."
+   },
+   {
+    "answer": 16,
+    "why": "Counts only the series NMOS stack."
+   }
+  ],
+  "blocks": [
+   "sizing-derivation",
+   "size-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q34",
+  "type": "NAT",
+  "marks": 1,
+  "text": "For n = 4, by how many width units is a sized CMOS NOR4 larger than a sized CMOS NAND4?",
+  "answer": 12,
+  "solution": [
+   "NOR4: 4 + 2 × 16 = 36. NAND4: 16 + 8 = 24.",
+   "Gap = 36 − 24 = 12 = n² − n."
+  ],
+  "concept": "The NAND–NOR area gap is n² − n.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is n, not n² − n."
+   },
+   {
+    "answer": 20,
+    "why": "That would be the NOR4 total for the wrong formula."
+   }
+  ],
+  "blocks": [
+   "sizing-derivation",
+   "size-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q35",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A family guarantees $V_{OH} = 3.0$ V and $V_{IH} = 2.2$ V. What is its high noise margin $NM_H$?",
+  "answer": [
+   0.79,
+   0.81
+  ],
+  "solution": [
+   "$NM_H = V_{OH} - V_{IH} = 3.0 - 2.2 = 0.8$ V."
+  ],
+  "concept": "$NM_H = V_{OH} - V_{IH}$.",
+  "common_wrong": [
+   {
+    "answer": 0.5,
+    "why": "That would be $V_{IH} - V_{OL}$-style mixing."
+   },
+   {
+    "answer": 5.2,
+    "why": "Adds instead of subtracts."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "nm-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q36",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A family guarantees $V_{OL} = 0.3$ V and $V_{IL} = 0.9$ V. What is its low noise margin $NM_L$?",
+  "answer": [
+   0.59,
+   0.61
+  ],
+  "solution": [
+   "$NM_L = V_{IL} - V_{OL} = 0.9 - 0.3 = 0.6$ V."
+  ],
+  "concept": "$NM_L = V_{IL} - V_{OL}$.",
+  "common_wrong": [
+   {
+    "answer": 0.3,
+    "why": "That is $V_{OL}$ itself."
+   },
+   {
+    "answer": 1.2,
+    "why": "Adds instead of subtracts."
+   }
+  ],
+  "blocks": [
+   "noise-margins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q37",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does a standard TTL input ($V_{IL} = 0.8$ V, $V_{IH} = 2.0$ V) read at 1.5 V?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Logic 0"
+   },
+   {
+    "l": "B",
+    "t": "Undefined (between $V_{IL}$ and $V_{IH}$)"
+   },
+   {
+    "l": "C",
+    "t": "Logic 1"
+   },
+   {
+    "l": "D",
+    "t": "It depends on the output driving it"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "1.5 V is above $V_{IL} = 0.8$ V and below $V_{IH} = 2.0$ V: the no-man's land."
+  ],
+  "concept": "The undefined band between $V_{IL}$ and $V_{IH}$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only voltages at or below 0.8 V are guaranteed 0."
+   },
+   {
+    "answer": "A",
+    "why": "Only voltages at or above 2.0 V are guaranteed 1."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "ttl-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q38",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does a standard TTL input read at exactly 2.0 V?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Undefined"
+   },
+   {
+    "l": "B",
+    "t": "Logic 0"
+   },
+   {
+    "l": "C",
+    "t": "Logic 1 (the $V_{IH}$ guarantee is inclusive)"
+   },
+   {
+    "l": "D",
+    "t": "Depends on noise"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$V_{IH} = 2.0$ V is the lowest voltage guaranteed to read as 1, so 2.0 V reads 1."
+  ],
+  "concept": "$V_{IH}$ is inclusive: 2.0 V is a valid logic 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The guarantee at $V_{IH}$ is inclusive, not strict."
+   },
+   {
+    "answer": "A",
+    "why": "2.0 V is a guaranteed 1, so it does not depend on noise."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "trap-ttl-threshold"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q39",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "GATE 1998 asked which range a TTL input treats as logic 1. Checking each option against the TTL levels ($V_{IH} = 2.0$ V, $V_{IL} = 0.8$ V, $V_{CC} = 5$ V), which readings are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A (above 2.5 V) is unbounded above the supply"
+   },
+   {
+    "l": "B",
+    "t": "B (0.8–5.0 V) includes the undefined band 0.8–2.0 V"
+   },
+   {
+    "l": "C",
+    "t": "C (below 5.0 V) includes 0 V, a logic 0"
+   },
+   {
+    "l": "D",
+    "t": "D (below $V_{CC}$, above 2.8 V) is all logic 1"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A has no upper end, so it includes voltages above $V_{CC}$. B covers 0.8–2.0 V (undefined). C covers 0 V. Only D lies wholly inside 2.0 V–$V_{CC}$."
+  ],
+  "concept": "Classify each option's interval against the TTL input bands.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "A is also a correct reading (unbounded above the supply) — all four are correct descriptions."
+   }
+  ],
+  "blocks": [
+   "trap-ttl-threshold",
+   "noise-margins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q40",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A standard TTL output ($V_{OH} = 2.4$ V) drives a 5 V CMOS input ($V_{IH} = 3.5$ V). What is the high noise margin of this connection?",
+  "answer": [
+   -1.11,
+   -1.09
+  ],
+  "solution": [
+   "Mixed families: sender's output levels, receiver's input levels.",
+   "$NM_H = 2.4 - 3.5 = -1.1$ V — negative, so a TTL 1 can land in the CMOS undefined region."
+  ],
+  "concept": "Mixed-family margins use $V_{OH}$ of the driver and $V_{IH}$ of the receiver.",
+  "common_wrong": [
+   {
+    "answer": 1.1,
+    "why": "Sign error: 2.4 − 3.5 is negative."
+   },
+   {
+    "answer": 0.4,
+    "why": "0.4 V is the TTL-to-TTL margin."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "nm-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q41",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the high noise margin of a 5 V CMOS family with $V_{OH} = 4.9$ V, $V_{IH} = 3.5$ V?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0.4 V"
+   },
+   {
+    "l": "B",
+    "t": "3.5 V"
+   },
+   {
+    "l": "C",
+    "t": "4.9 V"
+   },
+   {
+    "l": "D",
+    "t": "1.4 V"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$NM_H = 4.9 - 3.5 = 1.4$ V."
+  ],
+  "concept": "CMOS levels give much larger margins than TTL.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "0.4 V is standard TTL's margin."
+   },
+   {
+    "answer": "C",
+    "why": "That is $V_{OH}$ itself, not the margin."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "ttl-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q42",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "About unused inputs, which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A TTL input left open behaves as logic 1"
+   },
+   {
+    "l": "B",
+    "t": "An ECL input left open behaves as logic 0 (it has a pull-down)"
+   },
+   {
+    "l": "C",
+    "t": "A CMOS input must never be left open"
+   },
+   {
+    "l": "D",
+    "t": "A TTL open input is reliable in a noisy environment"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "TTL open input: no current flows out, so it reads 1 (A). ECL has a pull-down, so open reads 0 (B). CMOS open floats into the undefined band and can draw current or oscillate (C). D is false: an open TTL input picks up noise."
+  ],
+  "concept": "Unused-input behaviour per family.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "An open TTL input is exactly the unreliable case."
+   },
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "A also holds for TTL."
+   }
+  ],
+  "blocks": [
+   "unused-inputs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q43",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Counting voltages in steps of 0.1 V from 0.0 V to 5.0 V, how many read as undefined at a standard TTL input ($V_{IL} = 0.8$ V, $V_{IH} = 2.0$ V)?",
+  "answer": 11,
+  "solution": [
+   "Undefined means strictly above 0.8 V and strictly below 2.0 V: 0.9 V through 1.9 V.",
+   "That is 11 values of 0.1 V steps."
+  ],
+  "concept": "The undefined band (0.8, 2.0) exclusive.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "Includes 0.8 or 2.0, which are guaranteed readings, not undefined."
+   },
+   {
+    "answer": 13,
+    "why": "Counts 0.8–2.0 inclusive."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "ttl-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q44",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A standard TTL output drives a 5 V CMOS input and the high state is unreliable ($NM_H = -1.1$ V). What is the usual fix?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A pull-up resistor on the TTL output (or a TTL-compatible CMOS input with $V_{IH} = 2.0$ V)"
+   },
+   {
+    "l": "B",
+    "t": "Raise the CMOS supply to 12 V"
+   },
+   {
+    "l": "C",
+    "t": "Add a capacitor from the CMOS input to ground"
+   },
+   {
+    "l": "D",
+    "t": "Nothing — the noise margin is fine"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The TTL high (≥ 2.4 V) must reach the CMOS $V_{IH}$ (3.5 V); a pull-up lifts the high level toward 5 V."
+  ],
+  "concept": "Interfacing mismatched logic levels.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Raising the CMOS supply widens the mismatch, not fixes it."
+   },
+   {
+    "answer": "C",
+    "why": "$NM_H = -1.1$ V is negative: the high state is not guaranteed."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "trap-ttl-threshold"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q45",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A family has $V_{OH} = 4.5$ V, $V_{OL} = 0.2$ V, $V_{IH} = 3.0$ V, $V_{IL} = 1.0$ V. What is its smaller noise margin (the one that limits it)?",
+  "answer": [
+   0.79,
+   0.81
+  ],
+  "solution": [
+   "$NM_H = 4.5 - 3.0 = 1.5$ V; $NM_L = 1.0 - 0.2 = 0.8$ V.",
+   "The smaller is $NM_L = 0.8$ V."
+  ],
+  "concept": "The family is limited by min($NM_H$, $NM_L$).",
+  "common_wrong": [
+   {
+    "answer": 1.5,
+    "why": "That is the high margin; the low margin 0.8 V is smaller."
+   },
+   {
+    "answer": 0.2,
+    "why": "That is $V_{OL}$, not a margin."
+   }
+  ],
+  "blocks": [
+   "nm-derivation",
+   "noise-margins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q46",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which formulas give the noise margins?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$NM_H = V_{IH} - V_{OH}$ and $NM_L = V_{OL} - V_{IL}$"
+   },
+   {
+    "l": "B",
+    "t": "$NM_H = V_{OH} - V_{IH}$ and $NM_L = V_{IL} - V_{OL}$"
+   },
+   {
+    "l": "C",
+    "t": "$NM_H = V_{OH} - V_{OL}$ and $NM_L = V_{IH} - V_{IL}$"
+   },
+   {
+    "l": "D",
+    "t": "$NM_H = V_{CC} - V_{IH}$ and $NM_L = V_{IL}$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The sender's worst 1 ($V_{OH}$) must clear the receiver's worst 1 threshold ($V_{IH}$): $NM_H = V_{OH} - V_{IH}$.",
+   "The receiver's 0 threshold minus the sender's worst 0: $NM_L = V_{IL} - V_{OL}$."
+  ],
+  "concept": "Noise margin definitions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That gives negative margins."
+   },
+   {
+    "answer": "C",
+    "why": "Mixes output and input levels incorrectly."
+   }
+  ],
+  "blocks": [
+   "noise-margins",
+   "nm-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q47",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Standard TTL: $I_{OL} = 16$ mA, $I_{IL} = 1.6$ mA, $I_{OH} = 0.4$ mA, $I_{IH} = 40\\ \\mu$A. What is the fan-out of one standard TTL output driving standard TTL inputs?",
+  "answer": 10,
+  "solution": [
+   "Low: 16 / 1.6 = 10. High: 0.4 mA / 40 µA = 10.",
+   "Fan-out = min(10, 10) = 10."
+  ],
+  "concept": "Fan-out = min(I_OL/I_IL, I_OH/I_IH).",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That is the fan-out into 74LS inputs."
+   },
+   {
+    "answer": 40,
+    "why": "Divides by the high-state input current only, wrong state."
+   }
+  ],
+  "blocks": [
+   "fan-out",
+   "fanout-intuition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q48",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 74LS output ($I_{OL} = 8$ mA, $I_{OH} = 0.4$ mA) drives 74LS inputs ($I_{IL} = 0.4$ mA, $I_{IH} = 20\\ \\mu$A). What is the fan-out?",
+  "answer": 20,
+  "solution": [
+   "Low: 8 / 0.4 = 20. High: 0.4 mA / 20 µA = 20.",
+   "Fan-out = min(20, 20) = 20."
+  ],
+  "concept": "Fan-out within the 74LS series.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is the standard-TTL fan-out."
+   },
+   {
+    "answer": 40,
+    "why": "Doubles one ratio incorrectly."
+   }
+  ],
+  "blocks": [
+   "fan-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q49",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The same 74LS output driving standard TTL inputs ($I_{IL} = 1.6$ mA, $I_{IH} = 40\\ \\mu$A): what is the fan-out now?",
+  "options": [
+   {
+    "l": "A",
+    "t": "20"
+   },
+   {
+    "l": "B",
+    "t": "10"
+   },
+   {
+    "l": "C",
+    "t": "5"
+   },
+   {
+    "l": "D",
+    "t": "50"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Low: 8 / 1.6 = 5. High: 0.4 mA / 40 µA = 10.",
+   "Fan-out = min(5, 10) = 5, limited by the low state."
+  ],
+  "concept": "Fan-out is limited by the worse state.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "20 is the fan-out into 74LS inputs, which draw a quarter of the current."
+   },
+   {
+    "answer": "A",
+    "why": "That is the high-state ratio alone."
+   }
+  ],
+  "blocks": [
+   "fan-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q50",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An output can sink 12 mA and source 0.3 mA; each input draws 0.6 mA low and 30 µA high. What is the fan-out?",
+  "answer": 10,
+  "solution": [
+   "Low: 12 / 0.6 = 20. High: 0.3 mA / 30 µA = 10.",
+   "Fan-out = min(20, 10) = 10."
+  ],
+  "concept": "Fan-out = min of the two state ratios.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "The high state limits it to 10."
+   },
+   {
+    "answer": 15,
+    "why": "Averages the two ratios."
+   }
+  ],
+  "blocks": [
+   "fan-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q51",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A CMOS output drives 5 pF, makes a full cycle 20 million times per second, at $V_{DD} = 5$ V. What is its dynamic power in mW?",
+  "answer": 2.5,
+  "solution": [
+   "Each cycle draws $C V^2 = 5\\ \\text{pF} \\times 25 = 125$ pJ.",
+   "$P = 125\\ \\text{pJ} \\times 2 \\times 10^7 = 2.5$ mW."
+  ],
+  "concept": "$P_{dyn} = C V^2 f$.",
+  "common_wrong": [
+   {
+    "answer": 1.25,
+    "why": "½CV²f counts only the energy stored in the load, not drawn per cycle."
+   },
+   {
+    "answer": 5,
+    "why": "Uses V once instead of V²."
+   }
+  ],
+  "blocks": [
+   "power-speed",
+   "power-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q52",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What energy in pJ does the supply deliver for one full 0→1→0 cycle of a 10 pF load at $V_{DD} = 3.3$ V? (Two decimal places.)",
+  "answer": [
+   108.85,
+   108.95
+  ],
+  "solution": [
+   "One full cycle draws $C V^2 = 10\\ \\text{pF} \\times 10.89 = 108.9$ pJ from the supply (half stored, half dissipated each way)."
+  ],
+  "concept": "Energy per cycle = C·V².",
+  "common_wrong": [
+   {
+    "answer": 54.45,
+    "why": "That is ½CV², the energy stored in the capacitor, not drawn per cycle."
+   }
+  ],
+  "blocks": [
+   "power-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q53",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "If $V_{DD}$ is halved (everything else fixed), the dynamic power $P = \\alpha C V^2 f$:",
+  "options": [
+   {
+    "l": "A",
+    "t": "falls to one half"
+   },
+   {
+    "l": "B",
+    "t": "is unchanged"
+   },
+   {
+    "l": "C",
+    "t": "falls to one eighth"
+   },
+   {
+    "l": "D",
+    "t": "falls to one quarter"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "P ∝ V², so halving V divides P by 4."
+  ],
+  "concept": "Dynamic power scales with V².",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would be P ∝ V, but the formula has V²."
+   },
+   {
+    "answer": "C",
+    "why": "V³ would be needed for one eighth."
+   }
+  ],
+  "blocks": [
+   "power-speed",
+   "power-derivation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q54",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the power-delay product of a 74LS gate (2 mW, 9.5 ns) in pJ?",
+  "answer": 19,
+  "solution": [
+   "PDP = 2 mW × 9.5 ns = 19 pJ."
+  ],
+  "concept": "PDP = P · t_pd is the energy per switching event.",
+  "common_wrong": [
+   {
+    "answer": 19.5,
+    "why": "Rounding 9.5 ns to 10 ns first."
+   },
+   {
+    "answer": 0.19,
+    "why": "Unit slip: mW × ns = pJ directly."
+   }
+  ],
+  "blocks": [
+   "families",
+   "fam-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q55",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Among TTL, ECL, CMOS, nMOS and GaAs, the fastest silicon family is:",
+  "options": [
+   {
+    "l": "A",
+    "t": "ECL (about 1 ns, because its transistors never saturate)"
+   },
+   {
+    "l": "B",
+    "t": "TTL"
+   },
+   {
+    "l": "C",
+    "t": "74HC CMOS"
+   },
+   {
+    "l": "D",
+    "t": "GaAs (it is not silicon)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "ECL keeps its BJTs out of saturation, switching in about 1 ns — the fastest silicon family. GaAs is faster still but is not silicon."
+  ],
+  "concept": "ECL's non-saturating operation.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "TTL is about 10 ns."
+   },
+   {
+    "answer": "C",
+    "why": "GaAs is a compound semiconductor, not silicon."
+   }
+  ],
+  "blocks": [
+   "families"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q56",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the power-delay product of a standard TTL gate (10 mW, 10 ns) in pJ?",
+  "answer": 100,
+  "solution": [
+   "PDP = 10 mW × 10 ns = 100 pJ."
+  ],
+  "concept": "PDP = P · t_pd.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is P × t in mW·ns without the unit conversion to pJ."
+   },
+   {
+    "answer": 1000,
+    "why": "mW × ns = 1000 pJ only if mis-scaled."
+   }
+  ],
+  "blocks": [
+   "families",
+   "fam-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q57",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "About static (standby) power, which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Ideal CMOS has none (apart from leakage)"
+   },
+   {
+    "l": "B",
+    "t": "nMOS draws static current whenever its output is low"
+   },
+   {
+    "l": "C",
+    "t": "TTL draws static power"
+   },
+   {
+    "l": "D",
+    "t": "ECL draws static power (non-saturating, always conducting)"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "CMOS: exactly one network conducts, no rail-to-rail path (A). nMOS: the load is always on, so Y = 0 means current flows (B). Bipolar TTL and ECL are biased on (C, D)."
+  ],
+  "concept": "Static power per family.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "ECL also draws static power — it never saturates, so current always flows."
+   }
+  ],
+  "blocks": [
+   "power-speed",
+   "nmos-static-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q58",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A CMOS output drives 10 pF at $V_{DD} = 5$ V, 10 MHz, with activity factor $\\alpha = 0.5$. What is its dynamic power in mW?",
+  "answer": 1.25,
+  "solution": [
+   "$P = \\alpha C V^2 f = 0.5 \\times 10\\ \\text{pF} \\times 25 \\times 10^7 = 1.25$ mW."
+  ],
+  "concept": "The activity factor scales the switching power.",
+  "common_wrong": [
+   {
+    "answer": 2.5,
+    "why": "That is α = 1."
+   },
+   {
+    "answer": 0.625,
+    "why": "Uses ½CV²f and α = 0.5 together."
+   }
+  ],
+  "blocks": [
+   "power-speed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q59",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Compared with nMOS, which of these is a genuine advantage of CMOS? (GATE 1991 pattern)",
+  "options": [
+   {
+    "l": "A",
+    "t": "Greater speed"
+   },
+   {
+    "l": "B",
+    "t": "Lower power dissipation"
+   },
+   {
+    "l": "C",
+    "t": "Smaller chip size"
+   },
+   {
+    "l": "D",
+    "t": "Fewer fabrication masks"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "CMOS has near-zero static power; nMOS draws current whenever its output is low.",
+   "CMOS is larger (2n vs n+1 transistors, plus wells), needs more masks, and was not faster."
+  ],
+  "concept": "CMOS vs nMOS: the decisive advantage is power.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Per gate CMOS is larger than nMOS."
+   },
+   {
+    "answer": "C",
+    "why": "CMOS needs more masks (wells, extra implants)."
+   }
+  ],
+  "blocks": [
+   "cmos-vs-nmos",
+   "trap-cmos-speed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q60",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many transistors does an nMOS NAND2 use (pull-down network plus the always-on depletion load)?",
+  "answer": 3,
+  "solution": [
+   "2 NMOS for the inputs plus 1 load = 3."
+  ],
+  "concept": "nMOS gate: n + 1 transistors.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Forgets the load transistor."
+   },
+   {
+    "answer": 4,
+    "why": "That is the CMOS NAND2 count."
+   }
+  ],
+  "blocks": [
+   "cmos-vs-nmos",
+   "nmos-static-theorem"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q61",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For the nMOS NAND2, which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It draws static current on exactly one input row (AB = 11)"
+   },
+   {
+    "l": "B",
+    "t": "$Y = \\overline{AB}$ on all four rows"
+   },
+   {
+    "l": "C",
+    "t": "It uses 3 transistors"
+   },
+   {
+    "l": "D",
+    "t": "It draws static current on every row"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The load is always on; the pull-down conducts only for AB = 11, so current flows on exactly that row (A). The logic is NAND (B) with 3 transistors (C). D is false."
+  ],
+  "concept": "nMOS static-current theorem.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "The load and pull-down conduct together only when the output is low (AB = 11)."
+   },
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "A also holds."
+   }
+  ],
+  "blocks": [
+   "nmos-static-theorem",
+   "nmos-viz"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q62",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which family is unipolar, very fast, radiation-hard and costly to fabricate?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ECL"
+   },
+   {
+    "l": "B",
+    "t": "CMOS"
+   },
+   {
+    "l": "C",
+    "t": "GaAs (MESFET)"
+   },
+   {
+    "l": "D",
+    "t": "nMOS"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "GaAs MESFETs are unipolar, very fast, radiation-hard, and hard/expensive to make. ECL is bipolar silicon; CMOS is unipolar but not radiation-hard."
+  ],
+  "concept": "The GaAs signature.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "ECL is bipolar silicon."
+   },
+   {
+    "answer": "B",
+    "why": "CMOS is low-power, not radiation-hard."
+   }
+  ],
+  "blocks": [
+   "families"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q63",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "ECL is which kind of family by device?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Unipolar (FET)"
+   },
+   {
+    "l": "B",
+    "t": "Mixed bipolar and FET"
+   },
+   {
+    "l": "C",
+    "t": "Optical"
+   },
+   {
+    "l": "D",
+    "t": "Bipolar (BJT, non-saturating)"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "ECL uses bipolar junction transistors kept out of saturation."
+  ],
+  "concept": "Family device types.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "FET families are CMOS, nMOS, GaAs."
+   },
+   {
+    "answer": "C",
+    "why": "No optical logic family is in the list."
+   }
+  ],
+  "blocks": [
+   "families"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-03-q64",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Among TTL, ECL, nMOS, CMOS and GaAs, how many are bipolar families?",
+  "answer": 2,
+  "solution": [
+   "TTL and ECL use BJTs; nMOS, CMOS and GaAs are FET (unipolar).",
+   "Count: 2."
+  ],
+  "concept": "Bipolar vs unipolar split.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Only TTL and ECL are bipolar."
+   },
+   {
+    "answer": 0,
+    "why": "TTL and ECL are bipolar."
+   }
+  ],
+  "blocks": [
+   "families"
+  ],
+  "source": "nexora"
  }
 ]

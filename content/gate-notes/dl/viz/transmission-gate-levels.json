@@ -1,0 +1,742 @@
+{
+ "version": 1,
+ "title": "Transmission gate: c = 0 floats, c = 1 passes 1 and 0 at full strength",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 360,
+  "height": 290
+ },
+ "intro": "An nMOS gated by c and a pMOS gated by c-bar in parallel between x and y. The steps switch c and x and read y's value and level from the switch-level simulation.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Transmission gate: full levels",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Transmission gate",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "xv",
+   "type": "text",
+   "x": 32,
+   "y": 150.0,
+   "text": "x=1",
+   "size": 14,
+   "anchor": "end",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "size": 12
+   }
+  },
+  {
+   "id": "lnode",
+   "type": "line",
+   "points": [
+    [
+     40,
+     110.0
+    ],
+    [
+     40,
+     190.0
+    ]
+   ]
+  },
+  {
+   "id": "w0a",
+   "type": "line",
+   "points": [
+    [
+     40,
+     110.0
+    ],
+    [
+     60,
+     110.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      40,
+      110.0
+     ],
+     [
+      66,
+      110.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t00",
+   "type": "box",
+   "x": 60,
+   "y": 90,
+   "w": 90,
+   "h": 40,
+   "label": "nMOS c",
+   "size": 14,
+   "narrow": {
+    "x": 66,
+    "size": 12
+   }
+  },
+  {
+   "id": "w0b",
+   "type": "line",
+   "points": [
+    [
+     150,
+     110.0
+    ],
+    [
+     170,
+     110.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      156,
+      110.0
+     ],
+     [
+      162,
+      110.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t01",
+   "type": "box",
+   "x": 170,
+   "y": 90,
+   "w": 90,
+   "h": 40,
+   "label": "pMOS ̄c",
+   "size": 14,
+   "narrow": {
+    "x": 162,
+    "size": 12
+   }
+  },
+  {
+   "id": "w0c",
+   "type": "line",
+   "points": [
+    [
+     260,
+     110.0
+    ],
+    [
+     370,
+     110.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      252,
+      110.0
+     ],
+     [
+      280,
+      110.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "w1a",
+   "type": "line",
+   "points": [
+    [
+     40,
+     190.0
+    ],
+    [
+     60,
+     190.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      40,
+      190.0
+     ],
+     [
+      66,
+      190.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "type": "box",
+   "x": 60,
+   "y": 170,
+   "w": 90,
+   "h": 40,
+   "label": "nMOS c",
+   "size": 14,
+   "narrow": {
+    "x": 66,
+    "size": 12
+   }
+  },
+  {
+   "id": "w1b",
+   "type": "line",
+   "points": [
+    [
+     150,
+     190.0
+    ],
+    [
+     170,
+     190.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      156,
+      190.0
+     ],
+     [
+      162,
+      190.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "type": "box",
+   "x": 170,
+   "y": 170,
+   "w": 90,
+   "h": 40,
+   "label": "pMOS ̄c",
+   "size": 14,
+   "narrow": {
+    "x": 162,
+    "size": 12
+   }
+  },
+  {
+   "id": "w1c",
+   "type": "line",
+   "points": [
+    [
+     260,
+     190.0
+    ],
+    [
+     370,
+     190.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      252,
+      190.0
+     ],
+     [
+      280,
+      190.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rnode",
+   "type": "line",
+   "points": [
+    [
+     370,
+     110.0
+    ],
+    [
+     370,
+     190.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      280,
+      110.0
+     ],
+     [
+      280,
+      190.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fo",
+   "type": "line",
+   "points": [
+    [
+     370,
+     150.0
+    ],
+    [
+     420,
+     150.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      280,
+      150.0
+     ],
+     [
+      318,
+      150.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "yv",
+   "type": "text",
+   "x": 426,
+   "y": 146.0,
+   "text": "y=1",
+   "size": 14,
+   "anchor": "start",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 324,
+    "size": 12
+   }
+  },
+  {
+   "id": "yl",
+   "type": "text",
+   "x": 426,
+   "y": 168.0,
+   "text": "5 V strong",
+   "size": 14,
+   "anchor": "start",
+   "only": "wide"
+  },
+  {
+   "id": "yl-n",
+   "type": "text",
+   "x": 324,
+   "y": 168.0,
+   "text": "5V",
+   "size": 12,
+   "anchor": "start",
+   "only": "narrow"
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 320.0,
+   "y": 260,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "c = 0: both transistors of the pair are off, so y has no conducting path to x: it floats (Z).",
+   "patches": [
+    {
+     "id": "xv",
+     "set": {
+      "text": "x=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "y=Z",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "float",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "lnode",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "rnode",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "w0a",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w0b",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w0c",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w1a",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w1b",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w1c",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "t00",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t01",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t10",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t11",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "yl-n",
+     "set": {
+      "text": "float",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "c = 1, x = 1: both are on and the 1 crosses the pMOS at full strength: y = 5 V, a strong 1.",
+   "patches": [
+    {
+     "id": "xv",
+     "set": {
+      "text": "x=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "y=1",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "5 V strong",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "lnode",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "rnode",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w0a",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w0b",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w0c",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1a",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1b",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1c",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "t00",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "yl-n",
+     "set": {
+      "text": "5V",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "c = 1, x = 0: the 0 crosses the nMOS fully: y = 0 V, a strong 0. Neither level is degraded.",
+   "patches": [
+    {
+     "id": "xv",
+     "set": {
+      "text": "x=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yv",
+     "set": {
+      "text": "y=0",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yl",
+     "set": {
+      "text": "0 V strong",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lnode",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "rnode",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w0a",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w0b",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w0c",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1a",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1b",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "w1c",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "t00",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "TG: both levels strong",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "yl-n",
+     "set": {
+      "text": "0V",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two TGs make a 2:1 multiplexer passing full levels with 4 transistors (plus one inverter for s-bar).",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "2 TGs = full mux, 4 transistors",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

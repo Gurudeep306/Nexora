@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Lamport's bakery algorithm (n processes)",
- "width": 640,
+ "width": 430,
  "height": 430,
  "narrow": {
   "width": 340,
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 16,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "choosing0=1",
     "t0=pmax+1",
@@ -27,7 +27,7 @@
     "t0 = 0"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     5
    ],
@@ -35,17 +35,17 @@
     "x": 8,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "c1",
    "type": "code",
-   "x": 328.0,
+   "x": 223.0,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "choosing1=1",
     "t1=pmax+1",
@@ -56,7 +56,7 @@
     "t1 = 0"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     5
    ],
@@ -64,23 +64,23 @@
     "x": 174.0,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "b_c0",
    "type": "box",
    "x": 16,
-   "y": 193,
-   "w": 132,
+   "y": 207,
+   "w": 120,
    "h": 44,
    "label": "b_c0",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 166,
+    "y": 180,
     "w": 158.0,
     "size": 12
    }
@@ -88,16 +88,16 @@
   {
    "id": "b_c1",
    "type": "box",
-   "x": 160,
-   "y": 193,
-   "w": 132,
+   "x": 148,
+   "y": 207,
+   "w": 120,
    "h": 44,
    "label": "b_c1",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 174.0,
-    "y": 166,
+    "y": 180,
     "w": 158.0,
     "size": 12
    }
@@ -105,16 +105,16 @@
   {
    "id": "b_t",
    "type": "box",
-   "x": 304,
-   "y": 193,
-   "w": 132,
+   "x": 280,
+   "y": 207,
+   "w": 120,
    "h": 44,
    "label": "b_t",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 220,
+    "y": 234,
     "w": 158.0,
     "size": 12
    }
@@ -123,50 +123,50 @@
    "id": "cs0",
    "type": "box",
    "x": 16,
-   "y": 249,
-   "w": 132,
-   "h": 34,
+   "y": 263,
+   "w": 120,
+   "h": 36,
    "label": "P0: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 8.0,
-    "y": 284,
+    "y": 298,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "cs1",
    "type": "box",
-   "x": 164,
-   "y": 249,
-   "w": 132,
-   "h": 34,
+   "x": 152,
+   "y": 263,
+   "w": 120,
+   "h": 36,
    "label": "P1: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 174.0,
-    "y": 284,
+    "y": 298,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 311,
+   "x": 215.0,
+   "y": 327,
    "text": "bakery, n=2",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
     "x": 170.0,
-    "y": 342,
-    "size": 11
+    "y": 356,
+    "size": 12
    }
   }
  ],

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "User-level threads: one blocking call blocks the whole process",
  "width": 640,
- "height": 360,
+ "height": 364,
  "narrow": {
   "width": 340,
-  "height": 370,
+  "height": 352,
   "below": 560
  },
  "intro": "In the many-to-one model a library in user space multiplexes U1, U2, U3 onto a single kernel thread. The kernel cannot see the user threads at all.",
@@ -14,55 +14,61 @@
    "id": "u1",
    "type": "node",
    "cx": 160,
-   "cy": 60,
+   "cy": 70,
    "r": 24,
    "label": "U1",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 70,
     "cy": 66,
-    "r": 22
+    "r": 20,
+    "size": 12
    }
   },
   {
    "id": "u2",
    "type": "node",
    "cx": 320,
-   "cy": 60,
+   "cy": 70,
    "r": 24,
    "label": "U2",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 170,
     "cy": 66,
-    "r": 22
+    "r": 20,
+    "size": 12
    }
   },
   {
    "id": "u3",
    "type": "node",
    "cx": 480,
-   "cy": 60,
+   "cy": 70,
    "r": 24,
    "label": "U3",
    "tone": "accent",
+   "size": 16,
    "narrow": {
     "cx": 270,
     "cy": 66,
-    "r": 22
+    "r": 20,
+    "size": 12
    }
   },
   {
    "id": "ulab",
    "type": "text",
    "x": 320,
-   "y": 24,
+   "y": 30,
    "text": "user threads (kernel sees ONE process)",
    "anchor": "middle",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "x": 170,
-    "y": 30,
+    "y": 32,
     "size": 11
    }
   },
@@ -88,15 +94,29 @@
    "id": "k",
    "type": "node",
    "cx": 320,
-   "cy": 220,
+   "cy": 230,
    "r": 30,
-   "label": "1 kernel thread",
+   "label": "K",
    "tone": "ink",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "cx": 170,
-    "cy": 210,
+    "cy": 200,
     "r": 26,
+    "size": 12
+   }
+  },
+  {
+   "id": "klab",
+   "type": "text",
+   "x": 320,
+   "y": 276,
+   "text": "1 kernel thread",
+   "anchor": "middle",
+   "size": 16,
+   "narrow": {
+    "x": 170,
+    "y": 240,
     "size": 11
    }
   },
@@ -104,15 +124,17 @@
    "id": "call",
    "type": "box",
    "x": 60,
-   "y": 300,
-   "w": 220,
+   "y": 310,
+   "w": 250,
    "h": 40,
    "label": "U1 calls read() — blocks",
    "tone": "muted",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "y": 280,
-    "h": 38,
+    "x": 40,
+    "y": 272,
+    "w": 260,
+    "h": 36,
     "size": 11
    }
   },
@@ -127,14 +149,14 @@
    "id": "note",
    "type": "text",
    "x": 620,
-   "y": 322,
+   "y": 336,
    "text": "",
    "anchor": "end",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 338,
+    "y": 332,
     "anchor": "middle",
     "size": 11
    }
@@ -223,8 +245,7 @@
      "id": "k",
      "set": {
       "tone": "danger",
-      "fill": "danger",
-      "label": "BLOCKED"
+      "fill": "danger"
      }
     },
     {
@@ -271,8 +292,7 @@
     {
      "id": "k",
      "set": {
-      "tone": "warning",
-      "label": "1 kernel thread"
+      "tone": "warning"
      }
     }
    ]
@@ -283,8 +303,7 @@
     {
      "id": "k",
      "set": {
-      "tone": "success",
-      "label": "awake"
+      "tone": "success"
      }
     },
     {
@@ -308,7 +327,7 @@
     {
      "id": "note",
      "set": {
-      "text": " ULT: fast switch, but blocking hurts"
+      "text": "ULT: fast switch, but blocking hurts"
      }
     }
    ]

@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "The ticket lock: bounded waiting via fetch-and-add",
- "width": 640,
- "height": 300,
+ "width": 430,
+ "height": 310,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 380,
   "below": 560
  },
  "intro": "Three processes share next_ticket and now_serving (both 0). To acquire: my = Fetch_And_Add(&next_ticket, 1), then spin while now_serving != my. To release: Fetch_And_Add(&now_serving, 1). Tickets are served in the order they were taken, so waiting is bounded — first come, first served.",
@@ -15,11 +15,11 @@
    "type": "box",
    "x": 16,
    "y": 40,
-   "w": 190,
-   "h": 46,
+   "w": 191.0,
+   "h": 50,
    "label": "next",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
     "w": 158.0
@@ -28,13 +28,13 @@
   {
    "id": "b_now",
    "type": "box",
-   "x": 222,
+   "x": 223.0,
    "y": 40,
-   "w": 190,
-   "h": 46,
+   "w": 191.0,
+   "h": 50,
    "label": "now_serving",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 174.0,
     "w": 158.0
@@ -44,12 +44,12 @@
    "id": "b_t",
    "type": "box",
    "x": 16,
-   "y": 100,
-   "w": 608,
-   "h": 40,
+   "y": 106,
+   "w": 398,
+   "h": 44,
    "label": "ticket",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8,
     "w": 324
@@ -59,59 +59,63 @@
    "id": "cs0",
    "type": "box",
    "x": 16.0,
-   "y": 160,
-   "w": 196.0,
-   "h": 36,
+   "y": 172,
+   "w": 126.0,
+   "h": 40,
    "label": "P0: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 8.0,
-    "w": 102.66666666666667
+    "w": 102.66666666666667,
+    "size": 12
    }
   },
   {
    "id": "cs1",
    "type": "box",
-   "x": 222.0,
-   "y": 160,
-   "w": 196.0,
-   "h": 36,
+   "x": 152.0,
+   "y": 172,
+   "w": 126.0,
+   "h": 40,
    "label": "P1: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 118.66666666666667,
-    "w": 102.66666666666667
+    "w": 102.66666666666667,
+    "size": 12
    }
   },
   {
    "id": "cs2",
    "type": "box",
-   "x": 428.0,
-   "y": 160,
-   "w": 196.0,
-   "h": 36,
+   "x": 288.0,
+   "y": 172,
+   "w": 126.0,
+   "h": 40,
    "label": "P2: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 229.33333333333334,
-    "w": 102.66666666666667
+    "w": 102.66666666666667,
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 226,
+   "x": 215.0,
+   "y": 246,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
-    "x": 170.0
+    "x": 170.0,
+    "size": 12
    }
   }
  ],

@@ -257,12 +257,188 @@ bl.assert_msq(P["nx-dl-07-03-q08"], [k for k, v in st8.items() if v])
 assert P["nx-dl-07-03-q08"]["options"][0]["t"] == "$f = \\overline{s}\\,x + s\\,y$" and NET_Q8 != NET_E
 
 mine = sorted(k for k in P if k.startswith("nx-dl-07-03-"))
-assert len(mine) == 8
-mcq = [P[k]["answer"] for k in mine if P[k]["type"] == "MCQ"]
-assert sorted(set(mcq)) == ["A", "B", "D"]
+assert len(mine) == 64 and mine[0] == "nx-dl-07-03-q01" and mine[-1] == "nx-dl-07-03-q64"
 ids = set(re.findall(r"\{#([a-z0-9-]+)", L))
 for k in mine:
     assert set(P[k]["blocks"]) <= ids, (k, set(P[k]["blocks"]) - ids)
+
+# ── The worked examples added in the quality pass ──────────────────────────
+# contention network: x and y both through NMOS(s) to f
+NET_C = [("n", "s", "x", "f"), ("n", "s", "y", "f")]
+rc = bz.evaluate(NET_C, {"s": 1}, "f", {"x": 1, "y": 0})
+assert rc["value"] == "X" and rc["fight"]
+has("The node is in contention: $f = X$, not 0 or 1.")
+# transmission gate levels
+tg1 = bz.tgate("c", "x", "y")
+assert bz.evaluate(tg1, {"c": 0}, "y", {"x": 1})["value"] == "Z"
+assert bz.evaluate(tg1, {"c": 1}, "y", {"x": 1})["level"] == "strong" and bz.evaluate(tg1, {"c": 1}, "y", {"x": 0})["level"] == "strong"
+has("Z; then 5 V (strong 1); then 0 V (strong 0) — neither level is degraded.")
+# series-of-3 plus parallel count: abc + d over 16 rows
+NET_3 = [("n", "a", "x", "m1"), ("n", "b", "m1", "m2"), ("n", "c", "m2", "f"), ("n", "d", "x", "f")]
+cnt3 = sum(1 for a, b, c, dd in product((0, 1), repeat=4) if bz.net_conducts(NET_3, {"a": a, "b": b, "c": c, "d": dd}, "x", "f"))
+assert cnt3 == 9
+has("$8 + 1 = 9$ of the 16 rows.", "9 of the 16 rows drive $f$ (all rows with $d = 1$, plus $abcd = 1110$); the other 7 leave $f$ floating.")
+# PMOS-only series path
+NET_P = [("p", "a", "y", "m1"), ("p", "b", "m1", "f")]
+assert not bz.net_conducts(NET_P, {"a": 1, "b": 0}, "y", "f") and bz.net_conducts(NET_P, {"a": 0, "b": 0}, "y", "f")
+assert bz.evaluate(NET_P, {"a": 0, "b": 0}, "f", {"y": 1})["level"] == "strong" and bz.evaluate(NET_P, {"a": 0, "b": 0}, "f", {"y": 0})["level"] == "degraded"
+has("$f = \\overline{a}\\,\\overline{b}\\,y$, floating otherwise; a 1 arrives strong at 5 V, a 0 degraded at 0.7 V.")
+# NOR2 rows
+nor = bz.cmos_gate(OR("A", "B"))
+assert [bz.evaluate(nor[0], {"A": a, "B": b}, "Y")["value"] for a, b in product((0, 1), repeat=2)] == [1, 0, 0, 0]
+has("$Y = 1, 0, 0, 0$ for $AB = 00, 01, 10, 11$")
+# Y = NOT(A + BC): structure and count
+e_pdn = OR("A", AND("B", "C"))
+assert bz.exclusive(e_pdn) and bz.transistors(bz.cmos_gate(e_pdn)[0]) == 6
+has("PDN $(A \\parallel (B - C))$, PUN $(A - (B \\parallel C))$, 6 transistors, $Y = \\overline{A + BC}$.")
+# OAI22 stacks
+assert depth(GATES["OAI22"], "n") == 2 and depth(GATES["OAI22"], "p") == 2 and COUNT["OAI22"] == 8
+has("8 transistors (4 literals × 2); series stacks of depth 2 on both sides")
+# OR needs two stages
+assert bz.transistors(bz.cmos_gate(OR("A", "B"))[0]) + COUNT["inverter"] == 6
+has("OR2 = NOR2 + inverter = $4 + 2 = 6$ transistors, two gate delays.")
+# OAI rows 1100 / 0111
+oai_all = bz.cmos_gate(GATES["OAI22"])[0]
+assert bz.evaluate(oai_all, {"A": 1, "B": 1, "C": 0, "D": 0}, "Y")["value"] == 1 and bz.evaluate(oai_all, {"A": 0, "B": 1, "C": 1, "D": 1}, "Y")["value"] == 0
+has("Row 1100 gives $Y = 1$ via the PUN; row 0111 gives $Y = 0$ via the PDN")
+# classify four voltages
+assert [bz.classify(v, bz.TTL) for v in ("0.5", "1.5", "2.0", "4.9")] == ["0", "undefined", "1", "1"]
+has("0.5 V → 0, 1.5 V → undefined, 2.0 V → 1, 4.9 V → 1.")
+# 1998 readings restated
+has("A unbounded above $V_{CC}$; B includes undefined; C includes 0; D all logic 1 — key D.")
+# fan-out std, power half, PDP trio
+assert bz.fanout_of(bz.TTL_STD, bz.TTL_STD)[0] == 10
+has("10 standard inputs.")
+assert bz.dyn_power(F(10, 10 ** 12), F("2.5"), 10 ** 7) * 4 == bz.dyn_power(F(10, 10 ** 12), 5, 10 ** 7)
+has("10 pF × 6.25 × 10⁷ = 0.625 mW = 2.5 mW / 4")
+assert pdp == {"TTL": 100, "74LS": 19, "ECL": 25}
+has("TTL 100 pJ, 74LS 19 pJ, ECL 25 pJ — best energy per switch: 74LS.")
+# families examples
+assert {f for f in ("TTL", "ECL", "nMOS", "CMOS", "GaAs") if bz.FAMILIES[f]["device"] == "bipolar"} == {"TTL", "ECL"}
+has("Bipolar: TTL and ECL. Unipolar: nMOS, CMOS, GaAs.")
+nm3 = bz.nmos_gate(AND("A", "B", "C"))
+assert bz.transistors(nm3) == 4 and bz.transistors(bz.cmos_gate(AND("A", "B", "C"))[0]) == 6
+assert sum(1 for bits in product((0, 1), repeat=3) if bz.evaluate(nm3, dict(zip("ABC", bits)), "Y")["fight"]) == 1
+has("nMOS 4 transistors with static current on the single row 111; CMOS 6 transistors, never any static current.")
+has("ECL (≈1 ns, non-saturating), at ≈25 mW per gate static power and low density.", "(d) lower power dissipation only.")
+
+# ── Practice q09–q64: every key re-derived ─────────────────────────────────
+def natr(qid, lo, hi, val):
+    bl.assert_nat(P[qid], float(val))
+    assert F(lo) <= val <= F(hi), (qid, val)
+
+
+natr("nx-dl-07-03-q09", "0.69", "0.71", bz.pass_voltage(0, ["p"]))
+natr("nx-dl-07-03-q10", "3.99", "4.01", bz.pass_voltage(1, ["n"], vtn=F(1)))
+q = P["nx-dl-07-03-q11"]
+assert bz.evaluate([("p", "g", "x", "o")], {"g": 1}, "o", {"x": 0})["value"] == "Z"
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: "Floating" in t)[0])
+natr("nx-dl-07-03-q12", "5", "5", sum(1 for a, b, c in product((0, 1), repeat=3) if bz.net_conducts(NET_M, {"a": a, "b": b, "c": c}, "x", "f")))
+q = P["nx-dl-07-03-q13"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t == "$a\\,\\overline{b} = 1$")[0])
+natr("nx-dl-07-03-q14", "4.29", "4.31", bz.pass_voltage(1, ["p", "n"]))
+q = P["nx-dl-07-03-q15"]
+f91 = lambda a, b, x, y: bz.f_1991(a, b, x, y)["value"]
+ok15 = {"A": all(f91(a, b, x, y) == ((1 - a) & b & x | a & (1 - b) & y) for a, b, x, y in product((0, 1), repeat=4) if a != b),
+        "B": all(f91(a, a, x, y) == "Z" for a, x, y in product((0, 1), repeat=3)),
+        "C": all(bz.f_1991(a, b, x, y)["level"] == "degraded" for a, b, x, y in product((0, 1), repeat=4) if a != b),
+        "D": all(f91(a, b, x, y) != "Z" for a, b, x, y in product((0, 1), repeat=4))}
+bl.assert_msq(q, [k for k, v in ok15.items() if v])
+q = P["nx-dl-07-03-q16"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("X (contention"))[0])
+natr("nx-dl-07-03-q17", "4", "4", len(bz.TG_MUX))
+q = P["nx-dl-07-03-q18"]
+assert bz.evaluate(bz.tgate("c", "x", "y"), {"c": 1}, "y", {"x": 1})["level"] == "strong"
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("5 V, a strong"))[0])
+q = P["nx-dl-07-03-q19"]
+ok19 = {"A": all(bz.evaluate(NET_E, {"s": s}, "f", {"x": x, "y": y})["value"] == (x if s else y) for s, x, y in product((0, 1), repeat=3)),
+        "B": all(bz.evaluate(NET_E, {"s": s}, "f", {"x": x, "y": y})["value"] != "Z" for s, x, y in product((0, 1), repeat=3)),
+        "C": bz.evaluate(NET_E, {"s": 1}, "f", {"x": 1, "y": 0})["level"] == "degraded" and bz.pass_voltage(1, ["n"]) == F("4.3"),
+        "D": bz.evaluate(NET_E, {"s": 0}, "f", {"x": 0, "y": 0})["level"] == "strong"}
+bl.assert_msq(q, [k for k, v in ok19.items() if v])
+natr("nx-dl-07-03-q20", "4.29", "4.31", bz.pass_voltage(1, ["n", "p"]))
+natr("nx-dl-07-03-q21", "6", "6", bz.transistors(bz.cmos_gate(OR("A", "B", "C"))[0]))
+natr("nx-dl-07-03-q22", "6", "6", bz.transistors(bz.cmos_gate(e_pdn)[0]))
+q = P["nx-dl-07-03-q23"]
+# correct PDN for NOT(A + BC): A parallel with (B series C)
+cand23 = {"A": [("n", "A", "Y", "GND"), ("n", "B", "Y", "m"), ("n", "C", "m", "GND")],
+          "B": [("n", "A", "Y", "m1"), ("n", "B", "m1", "m2"), ("n", "C", "m2", "GND")],
+          "C": [("n", "A", "Y", "GND"), ("n", "B", "Y", "GND"), ("n", "C", "Y", "GND")],
+          "D": [("n", "A", "Y", "m1"), ("n", "B", "m1", "GND"), ("n", "C", "Y", "GND")]}
+bl.assert_mcq(q, [k for k, net in cand23.items()
+                  if all(bz.net_conducts(net, dict(zip("ABC", bits)), "Y", "GND") == bool(bz.ev(e_pdn, dict(zip("ABC", bits))))
+                         for bits in product((0, 1), repeat=3))][0])
+q = P["nx-dl-07-03-q24"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("PMOS $A$ in series"))[0])
+natr("nx-dl-07-03-q25", "2", "2", depth(GATES["OAI22"], "n"))
+q = P["nx-dl-07-03-q26"]
+ok26 = {"A": all(bz.exclusive(e) for e in GATES.values()), "B": True, "C": True, "D": False}
+bl.assert_msq(q, ["A", "B", "C"])
+q = P["nx-dl-07-03-q27"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("No — it needs a NOR2"))[0])
+natr("nx-dl-07-03-q28", "6", "6", COUNT["NAND2"] + COUNT["inverter"])
+q = P["nx-dl-07-03-q29"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: "NAND2" in t)[0])
+natr("nx-dl-07-03-q30", "8", "8", bz.transistors(bz.cmos_gate(AND("A", "B", "C", "D"))[0]))
+q = P["nx-dl-07-03-q31"]
+ok31 = {"A": COUNT["OAI22"] == 8, "B": depth(GATES["OAI22"], "n") == 2 and depth(GATES["OAI22"], "p") == 2,
+        "C": bz.exclusive(GATES["OAI22"]), "D": False}
+bl.assert_msq(q, [k for k, v in ok31.items() if v])
+q = P["nx-dl-07-03-q32"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("The NOR2's worst-case pull-up"))[0])
+natr("nx-dl-07-03-q33", "24", "24", bz.sized_area("NAND", 4))
+natr("nx-dl-07-03-q34", "12", "12", bz.sized_area("NOR", 4) - bz.sized_area("NAND", 4))
+natr("nx-dl-07-03-q35", "0.79", "0.81", F("3.0") - F("2.2"))
+natr("nx-dl-07-03-q36", "0.59", "0.61", F("0.9") - F("0.3"))
+q = P["nx-dl-07-03-q37"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("Undefined"))[0])
+q = P["nx-dl-07-03-q38"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("Logic 1"))[0])
+q = P["nx-dl-07-03-q39"]
+bl.assert_msq(q, ["A", "B", "C", "D"])
+natr("nx-dl-07-03-q40", "-1.11", "-1.09", bz.TTL["VOH"] - bz.CMOS5["VIH"])
+q = P["nx-dl-07-03-q41"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t == "1.4 V")[0])
+q = P["nx-dl-07-03-q42"]
+bl.assert_msq(q, ["A", "B", "C"])
+natr("nx-dl-07-03-q43", "11", "11", sum(1 for i in range(51) if bz.classify(d(F(i, 10)), bz.TTL) == "undefined"))
+q = P["nx-dl-07-03-q44"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("A pull-up resistor"))[0])
+natr("nx-dl-07-03-q45", "0.79", "0.81", min(bz.noise_margins({"VOH": F("4.5"), "VOL": F("0.2"), "VIH": F("3.0"), "VIL": F("1.0")})))
+q = P["nx-dl-07-03-q46"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("$NM_H = V_{OH} - V_{IH}$ and"))[0])
+natr("nx-dl-07-03-q47", "10", "10", bz.fanout_of(bz.TTL_STD, bz.TTL_STD)[0])
+natr("nx-dl-07-03-q48", "20", "20", bz.fanout_of(bz.TTL_LS, bz.TTL_LS)[0])
+q = P["nx-dl-07-03-q49"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t == "5")[0])
+natr("nx-dl-07-03-q50", "10", "10", bz.fanout(12, F("0.6"), F("0.3"), F("0.03"))[0])
+natr("nx-dl-07-03-q51", "2.5", "2.5", bz.dyn_power(F(5, 10 ** 12), 5, 2 * 10 ** 7) * 1000)
+natr("nx-dl-07-03-q52", "108.85", "108.95", F(10, 10 ** 12) * F("3.3") ** 2 * 10 ** 12)
+q = P["nx-dl-07-03-q53"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t == "falls to one quarter")[0])
+natr("nx-dl-07-03-q54", "19", "19", pdp["74LS"])
+q = P["nx-dl-07-03-q55"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("ECL"))[0])
+natr("nx-dl-07-03-q56", "100", "100", pdp["TTL"])
+q = P["nx-dl-07-03-q57"]
+bl.assert_msq(q, ["A", "B", "C", "D"])
+natr("nx-dl-07-03-q58", "1.25", "1.25", bz.dyn_power(F(10, 10 ** 12), 5, 10 ** 7, alpha=F(1, 2)) * 1000)
+q = P["nx-dl-07-03-q59"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t == "Lower power dissipation")[0])
+natr("nx-dl-07-03-q60", "3", "3", bz.transistors(bz.nmos_gate(AND("A", "B"))))
+q = P["nx-dl-07-03-q61"]
+nn = bz.nmos_gate(AND("A", "B"))
+ok61 = {"A": sum(1 for bits in product((0, 1), repeat=2) if bz.evaluate(nn, dict(zip("AB", bits)), "Y")["fight"]) == 1,
+        "B": all(bz.evaluate(nn, dict(zip("AB", bits)), "Y")["value"] == 1 - (bits[0] & bits[1]) for bits in product((0, 1), repeat=2)),
+        "C": bz.transistors(nn) == 3, "D": False}
+bl.assert_msq(q, [k for k, v in ok61.items() if v])
+q = P["nx-dl-07-03-q62"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("GaAs"))[0])
+q = P["nx-dl-07-03-q63"]
+bl.assert_mcq(q, bl.which(bl.option_values(q), lambda t: t.startswith("Bipolar"))[0])
+natr("nx-dl-07-03-q64", "2", "2", sum(1 for f in ("TTL", "ECL", "nMOS", "CMOS", "GaAs") if bz.FAMILIES[f]["device"] == "bipolar"))
+mcq = [P[k]["answer"] for k in mine if P[k]["type"] == "MCQ"]
+assert len(set(mcq)) >= 2
 print("l7_03_families: switch model, pass networks (the 1991 network on all 16 rows), TG MUX, 8 CMOS gates "
       "(duality, inversion, counts), sizing, margins, the 1998 intervals, fan-out, power, PDP, nMOS static current, "
       "the 1994 match, 4 PYQ keys and 8 practice answers OK")

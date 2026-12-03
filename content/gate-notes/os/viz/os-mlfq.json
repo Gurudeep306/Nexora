@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Multilevel feedback queue: a long job sinks",
- "width": 640,
+ "width": 500,
  "height": 360,
  "narrow": {
   "width": 340,
@@ -19,7 +19,7 @@
    "h": 44,
    "label": "CPU idle",
    "tone": "muted",
-   "size": 14,
+   "size": 16,
    "narrow": {
     "x": 12,
     "w": 96
@@ -78,7 +78,7 @@
    "type": "gantt",
    "x": 20,
    "y": 270,
-   "w": 600,
+   "w": 460,
    "h": 38,
    "t0": 0,
    "t1": 15,
