@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "title": "Comparing the six algorithms",
+ "width": 640,
+ "height": 386,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "One request queue, six algorithms: bars grow one algorithm at a time with its total head movement.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Total head movement: all six algorithms, same queue",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 320.0,
+   "y": 42,
+   "text": "head at 65, queue 98 12 41 130 76 22 165 53, cylinders 0–199",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 170.0,
+    "y": 36,
+    "size": 10
+   }
+  },
+  {
+   "id": "c",
+   "type": "chart",
+   "x": 20,
+   "y": 76,
+   "w": 600,
+   "h": 240,
+   "bars": [
+    {
+     "label": "FCFS",
+     "value": 0
+    },
+    {
+     "label": "SSTF",
+     "value": 0
+    },
+    {
+     "label": "SCAN",
+     "value": 0
+    },
+    {
+     "label": "C-SCAN",
+     "value": 0
+    },
+    {
+     "label": "LOOK",
+     "value": 0
+    },
+    {
+     "label": "C-LOOK",
+     "value": 0
+    }
+   ],
+   "max": 690.0,
+   "unit": " cyl",
+   "label": "total head movement (cylinders)",
+   "narrow": {
+    "x": 12,
+    "y": 64,
+    "w": 316,
+    "h": 200
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 360,
+   "text": "",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 304,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The same queue and head position are run under all six algorithms; each bar is one algorithm's total head movement in cylinders.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "six algorithms, one queue"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS: order 98 → 12 → 41 → 130 → 76 → 22 → 165 → 53; total head movement = 600 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "FCFS: 600 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF: order 76 → 98 → 130 → 165 → 53 → 41 → 22 → 12; total head movement = 253 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       },
+       {
+        "label": "SSTF",
+        "value": 253,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF: 253 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCAN: order 76 → 98 → 130 → 165 → 53 → 41 → 22 → 12; total head movement = 321 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       },
+       {
+        "label": "SSTF",
+        "value": 253,
+        "tone": "accent"
+       },
+       {
+        "label": "SCAN",
+        "value": 321,
+        "tone": "ink"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SCAN: 321 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C-SCAN: order 76 → 98 → 130 → 165 → 12 → 22 → 41 → 53; total head movement = 386 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       },
+       {
+        "label": "SSTF",
+        "value": 253,
+        "tone": "accent"
+       },
+       {
+        "label": "SCAN",
+        "value": 321,
+        "tone": "ink"
+       },
+       {
+        "label": "C-SCAN",
+        "value": 386,
+        "tone": "ink"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C-SCAN: 386 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LOOK: order 76 → 98 → 130 → 165 → 53 → 41 → 22 → 12; total head movement = 253 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       },
+       {
+        "label": "SSTF",
+        "value": 253,
+        "tone": "accent"
+       },
+       {
+        "label": "SCAN",
+        "value": 321,
+        "tone": "ink"
+       },
+       {
+        "label": "C-SCAN",
+        "value": 386,
+        "tone": "ink"
+       },
+       {
+        "label": "LOOK",
+        "value": 253,
+        "tone": "accent"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LOOK: 253 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C-LOOK: order 76 → 98 → 130 → 165 → 12 → 22 → 41 → 53; total head movement = 294 cylinders.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 600,
+        "tone": "ink"
+       },
+       {
+        "label": "SSTF",
+        "value": 253,
+        "tone": "accent"
+       },
+       {
+        "label": "SCAN",
+        "value": 321,
+        "tone": "ink"
+       },
+       {
+        "label": "C-SCAN",
+        "value": 386,
+        "tone": "ink"
+       },
+       {
+        "label": "LOOK",
+        "value": 253,
+        "tone": "accent"
+       },
+       {
+        "label": "C-LOOK",
+        "value": 294,
+        "tone": "ink"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C-LOOK: 294 cylinders"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On this queue LOOK is shortest (253), then SSTF (253); FCFS is worst (600). SSTF is not always optimal — but it is never far off, and LOOK/C-LOOK avoid the empty end sweeps.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "LOOK and SSTF win here; FCFS zigzags worst",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

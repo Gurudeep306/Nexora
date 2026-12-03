@@ -1,0 +1,808 @@
+{
+ "version": 1,
+ "title": "PYQ 2001-b-68: elevator seek time",
+ "width": 640,
+ "height": 392,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "100 tracks, 3000 rpm, 0.2 ms per track step. Requests 32, 7, 45, 5, 10; head at 25 moving up. Elevator (SCAN) seek time?",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "PYQ 2001-b-68: elevator seek time",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 25",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total head movement = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "cursor": 25,
+   "ticks": [
+    5,
+    7,
+    10,
+    32,
+    45
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n25",
+   "type": "node",
+   "cx": 173.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 92.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n32",
+   "type": "node",
+   "cx": 214.16,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 113.84,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n45",
+   "type": "node",
+   "cx": 290.6,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 154.4,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n10",
+   "type": "node",
+   "cx": 84.80000000000001,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 45.2,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n7",
+   "type": "node",
+   "cx": 67.16,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 35.84,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "cx": 55.400000000000006,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 29.6,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "32",
+    "7",
+    "45",
+    "5",
+    "10"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 368,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 356,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Move 1: the arm swings from 25 to 32 — |32 − 25| = 7 cylinders — and services the request at 32 (green). Running total: 7.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 32
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 32"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 7"
+     }
+    },
+    {
+     "id": "n32",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n32",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "7",
+       "45",
+       "5",
+       "10"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "25",
+        "32",
+        "7"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 2: the arm swings from 32 to 45 — |45 − 32| = 13 cylinders — and services the request at 45 (green). Running total: 20.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 45
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 45"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 20"
+     }
+    },
+    {
+     "id": "n45",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n45",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "7",
+       "5",
+       "10"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "25",
+        "32",
+        "7"
+       ],
+       [
+        "2",
+        "32",
+        "45",
+        "13"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 3: the arm swings from 45 to 10 — |10 − 45| = 35 cylinders — and services the request at 10 (green). Running total: 55.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 10
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 10"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 55"
+     }
+    },
+    {
+     "id": "n10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "7",
+       "5"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "25",
+        "32",
+        "7"
+       ],
+       [
+        "2",
+        "32",
+        "45",
+        "13"
+       ],
+       [
+        "3",
+        "45",
+        "10",
+        "35"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 4: the arm swings from 10 to 7 — |7 − 10| = 3 cylinders — and services the request at 7 (green). Running total: 58.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 7
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 7"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 58"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "5"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "25",
+        "32",
+        "7"
+       ],
+       [
+        "2",
+        "32",
+        "45",
+        "13"
+       ],
+       [
+        "3",
+        "45",
+        "10",
+        "35"
+       ],
+       [
+        "4",
+        "10",
+        "7",
+        "3"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move 5: the arm swings from 7 to 5 — |5 − 7| = 2 cylinders — and services the request at 5 (green). Running total: 60.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 5
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 5"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 60"
+     }
+    },
+    {
+     "id": "n5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "25",
+        "32",
+        "7"
+       ],
+       [
+        "2",
+        "32",
+        "45",
+        "13"
+       ],
+       [
+        "3",
+        "45",
+        "10",
+        "35"
+       ],
+       [
+        "4",
+        "10",
+        "7",
+        "3"
+       ],
+       [
+        "5",
+        "7",
+        "5",
+        "2"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The stored key reads 'elevator' as reversing at the last request (LOOK behaviour): 60 tracks × 0.2 ms = 12 ms. A strict SCAN to track 99 would give (99−25)+(99−5) = 168 tracks = 33.6 ms.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "key reading: LOOK-style reversal → 12 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part (b) of the same question asks the worst case for 100 requests from track 0: all at 99 → 99 × 0.2 ms seek + 100 × (20 ms rotation + 0.2 ms transfer) = 2039.8 ms.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "worst case (b): 19.8 + 100 × 20.2 = 2039.8 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Path 25→32→45→10→7→5 = 60 tracks × 0.2 ms = 12 ms — the stored key's 12 ms (LOOK reading; strict SCAN to 99 gives 33.6 ms).",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 60 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

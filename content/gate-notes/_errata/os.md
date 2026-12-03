@@ -123,3 +123,18 @@ is never edited here; disagreements go through `src/gate/fixes` separately.
   Note for readers: some books phrase join as a countdown latch ("block until 0"); under
   that reading the same program would let every joiner continue, which does not match the
   official key — GATE's convention is the terminate-if-nonzero reading used here.
+
+## Chapter 7 (files, disks and I/O)
+
+- **cse-2001-b-68-a** (stored key "12 ms (60 tracks: 25→45→5)"): the question calls the
+  algorithm "elevator" (SCAN) with the head at 25 moving up over requests 32, 7, 45, 5, 10 on
+  tracks 0–99. A strict SCAN sweeps to the physical end 99 and back, giving
+  (99−25) + (99−5) = 168 tracks = 33.6 ms; the stored key reverses at the last request in the
+  direction (45) — the LOOK reading — giving 60 tracks = 12 ms. Re-derived both ways in
+  `content/gate-notes/_checks/os/ch7_l03_disk-scheduling.py` (`oslib_c7_03.pyq2001_68`);
+  the stored key is kept (it is the official one), and the lesson `disk-scheduling`
+  (example `ex-scan-1`, scene `os-disk-scheduling-pyq2001`, note `look-naming`) states the
+  convention explicitly. Related: **cse-2015-1-cs-30** (stored key 10) is consistent only
+  with the sweep ending at cylinder 100 as the question words it ("moves towards 100"):
+  SCAN = (100−50) + (100−10) = 140 vs SSTF 130, difference 10; a sweep stopping at the last
+  track 99 would give 138 − 130 = 8, so the question's named end must be used.

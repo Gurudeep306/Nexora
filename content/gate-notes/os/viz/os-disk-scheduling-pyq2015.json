@@ -1,0 +1,1043 @@
+{
+ "version": 1,
+ "title": "PYQ 2015-1-cs-30: SSTF vs SCAN",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 246,
+  "below": 560
+ },
+ "intro": "Same queue (45, 20, 90, 10, 50, 60, 80, 25, 70), head at 50: SSTF on top, SCAN sweeping towards 100 below. The extra distance is the answer.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "PYQ 2015: SSTF vs SCAN, extra distance",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "la",
+   "type": "text",
+   "x": 26,
+   "y": 56,
+   "text": "SSTF",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 14,
+    "y": 48,
+    "size": 11
+   }
+  },
+  {
+   "id": "lb",
+   "type": "text",
+   "x": 26,
+   "y": 156,
+   "text": "SCAN (towards 100)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 138,
+    "size": 11
+   }
+  },
+  {
+   "id": "na",
+   "type": "text",
+   "x": 614,
+   "y": 56,
+   "text": "total = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 48
+   }
+  },
+  {
+   "id": "nb",
+   "type": "text",
+   "x": 614,
+   "y": 156,
+   "text": "total = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 138
+   }
+  },
+  {
+   "id": "axa",
+   "type": "gantt",
+   "x": 26,
+   "y": 66,
+   "w": 588,
+   "h": 24,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "cursor": 50,
+   "ticks": [
+    10,
+    20,
+    25,
+    45,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "na50",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "r": 6
+   }
+  },
+  {
+   "id": "na45",
+   "type": "node",
+   "cx": 290.6,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 154.4,
+    "r": 6
+   }
+  },
+  {
+   "id": "na60",
+   "type": "node",
+   "cx": 378.8,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 201.2,
+    "r": 6
+   }
+  },
+  {
+   "id": "na70",
+   "type": "node",
+   "cx": 437.59999999999997,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 232.39999999999998,
+    "r": 6
+   }
+  },
+  {
+   "id": "na80",
+   "type": "node",
+   "cx": 496.40000000000003,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 263.6,
+    "r": 6
+   }
+  },
+  {
+   "id": "na90",
+   "type": "node",
+   "cx": 555.2,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 294.8,
+    "r": 6
+   }
+  },
+  {
+   "id": "na25",
+   "type": "node",
+   "cx": 173.0,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 92.0,
+    "r": 6
+   }
+  },
+  {
+   "id": "na20",
+   "type": "node",
+   "cx": 143.60000000000002,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 76.4,
+    "r": 6
+   }
+  },
+  {
+   "id": "na10",
+   "type": "node",
+   "cx": 84.80000000000001,
+   "cy": 78,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 45.2,
+    "r": 6
+   }
+  },
+  {
+   "id": "axb",
+   "type": "gantt",
+   "x": 26,
+   "y": 166,
+   "w": 588,
+   "h": 24,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "cursor": 50,
+   "ticks": [
+    10,
+    20,
+    25,
+    45,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "id": "nb50",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb60",
+   "type": "node",
+   "cx": 378.8,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 201.2,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb70",
+   "type": "node",
+   "cx": 437.59999999999997,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 232.39999999999998,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb80",
+   "type": "node",
+   "cx": 496.40000000000003,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 263.6,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb90",
+   "type": "node",
+   "cx": 555.2,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 294.8,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb100",
+   "type": "node",
+   "cx": 614.0,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 326.0,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb45",
+   "type": "node",
+   "cx": 290.6,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 154.4,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb25",
+   "type": "node",
+   "cx": 173.0,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 92.0,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb20",
+   "type": "node",
+   "cx": 143.60000000000002,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 76.4,
+    "r": 6
+   }
+  },
+  {
+   "id": "nb10",
+   "type": "node",
+   "cx": 84.80000000000001,
+   "cy": 178,
+   "r": 7,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 45.2,
+    "r": 6
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 226,
+   "text": "",
+   "size": 12,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 218,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Step 1: SSTF 50 and SCAN 50. SSTF running total 0, SCAN running total 0.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 50
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 0"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na50",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 50
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 0"
+     }
+    },
+    {
+     "id": "nb50",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 0 · SCAN 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: SSTF 50 and SCAN 50. SSTF running total 0, SCAN running total 0.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 50
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 0"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na50",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 50
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 0"
+     }
+    },
+    {
+     "id": "nb50",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 0 · SCAN 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: SSTF 45 and SCAN 60. SSTF running total 5, SCAN running total 10.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 45
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 5"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na45",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 60
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 10"
+     }
+    },
+    {
+     "id": "nb60",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 5 · SCAN 10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4: SSTF 60 and SCAN 70. SSTF running total 20, SCAN running total 20.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 60
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 20"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na60",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 70
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 20"
+     }
+    },
+    {
+     "id": "nb70",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 20 · SCAN 20"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 5: SSTF 70 and SCAN 80. SSTF running total 30, SCAN running total 30.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 70
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 30"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na70",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 80
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 30"
+     }
+    },
+    {
+     "id": "nb80",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 30 · SCAN 30"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 6: SSTF 80 and SCAN 90. SSTF running total 40, SCAN running total 40.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 80
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 40"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na80",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 90
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 40"
+     }
+    },
+    {
+     "id": "nb90",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 40 · SCAN 40"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 7: SSTF 90 and SCAN 100. SSTF running total 50, SCAN running total 50.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 90
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 50"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na90",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 100
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 50"
+     }
+    },
+    {
+     "id": "nb100",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 50 · SCAN 50"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 8: SSTF 25 and SCAN 45. SSTF running total 115, SCAN running total 105.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 25
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 115"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na25",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 45
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 105"
+     }
+    },
+    {
+     "id": "nb45",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 115 · SCAN 105"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 9: SSTF 20 and SCAN 25. SSTF running total 120, SCAN running total 125.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 20
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 120"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na20",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 25
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 125"
+     }
+    },
+    {
+     "id": "nb25",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 120 · SCAN 125"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 10: SSTF 10 and SCAN 20. SSTF running total 130, SCAN running total 130.",
+   "patches": [
+    {
+     "id": "axa",
+     "set": {
+      "cursor": 10
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "text": "total = 130"
+     }
+    },
+    {
+     "id": "na",
+     "set": {}
+    },
+    {
+     "id": "na10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 20
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 130"
+     }
+    },
+    {
+     "id": "nb20",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 130 · SCAN 130"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 11: SCAN 10. SSTF running total 130, SCAN running total 140.",
+   "patches": [
+    {
+     "id": "axb",
+     "set": {
+      "cursor": 10
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "text": "total = 140"
+     }
+    },
+    {
+     "id": "nb10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SSTF 130 · SCAN 140"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF total = 130 (order 50 → 45 → 60 → 70 → 80 → 90 → 25 → 20 → 10); SCAN sweeps 50 → 100 → 10 = 140. Extra distance = 140 − 130 = 10 tracks — the answer.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "SCAN − SSTF = 140 − 130 = 10 tracks",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

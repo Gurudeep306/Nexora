@@ -1,0 +1,720 @@
+{
+ "version": 1,
+ "title": "Anatomy of a moving-head disk",
+ "width": 640,
+ "height": 328,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "A platter with three tracks drawn; the arm's head rides one track. Watch the parts appear, then the capacity formula.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Anatomy of a moving-head disk",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "c1",
+   "type": "circle",
+   "cx": 130,
+   "cy": 190,
+   "r": 92,
+   "tone": "ink",
+   "narrow": {
+    "cx": 105,
+    "cy": 168,
+    "r": 74
+   }
+  },
+  {
+   "id": "c2",
+   "type": "circle",
+   "cx": 130,
+   "cy": 190,
+   "r": 60.720000000000006,
+   "tone": "muted",
+   "narrow": {
+    "cx": 105,
+    "cy": 168,
+    "r": 48.84
+   }
+  },
+  {
+   "id": "c3",
+   "type": "circle",
+   "cx": 130,
+   "cy": 190,
+   "r": 30.360000000000003,
+   "tone": "muted",
+   "narrow": {
+    "cx": 105,
+    "cy": 168,
+    "r": 24.42
+   }
+  },
+  {
+   "id": "hub",
+   "type": "node",
+   "cx": 130,
+   "cy": 190,
+   "r": 7,
+   "label": "",
+   "tone": "muted",
+   "fill": "muted",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 105,
+    "cy": 168
+   }
+  },
+  {
+   "id": "hd",
+   "type": "node",
+   "cx": 190.72,
+   "cy": 190,
+   "r": 6,
+   "label": "head",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 9,
+   "narrow": {
+    "cx": 153.84,
+    "cy": 168
+   }
+  },
+  {
+   "id": "s0",
+   "type": "line",
+   "points": [
+    [
+     138,
+     190
+    ],
+    [
+     222,
+     190
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      113,
+      168
+     ],
+     [
+      179,
+      168
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "type": "line",
+   "points": [
+    [
+     136.9282,
+     194
+    ],
+    [
+     209.6743,
+     236
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      111.9282,
+      172
+     ],
+     [
+      169.0859,
+      205
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "type": "line",
+   "points": [
+    [
+     134,
+     196.9282
+    ],
+    [
+     176,
+     269.6743
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      109,
+      174.9282
+     ],
+     [
+      142,
+      232.0859
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "line",
+   "points": [
+    [
+     130,
+     198
+    ],
+    [
+     130,
+     282
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      105,
+      176
+     ],
+     [
+      105,
+      242
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "type": "line",
+   "points": [
+    [
+     126,
+     196.9282
+    ],
+    [
+     84.0,
+     269.6743
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      101,
+      174.9282
+     ],
+     [
+      68.0,
+      232.0859
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "type": "line",
+   "points": [
+    [
+     123.0718,
+     194
+    ],
+    [
+     50.3257,
+     236
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      98.0718,
+      172
+     ],
+     [
+      40.9141,
+      205
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "type": "line",
+   "points": [
+    [
+     122,
+     190
+    ],
+    [
+     38,
+     190
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      97,
+      168
+     ],
+     [
+      31,
+      168
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "type": "line",
+   "points": [
+    [
+     123.0718,
+     186
+    ],
+    [
+     50.3257,
+     144.0
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      98.0718,
+      164
+     ],
+     [
+      40.9141,
+      131.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "type": "line",
+   "points": [
+    [
+     126,
+     183.0718
+    ],
+    [
+     84.0,
+     110.3257
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      101,
+      161.0718
+     ],
+     [
+      68.0,
+      103.9141
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "type": "line",
+   "points": [
+    [
+     130,
+     182
+    ],
+    [
+     130.0,
+     98
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      105,
+      160
+     ],
+     [
+      105.0,
+      94
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "type": "line",
+   "points": [
+    [
+     134,
+     183.0718
+    ],
+    [
+     176,
+     110.3257
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      109,
+      161.0718
+     ],
+     [
+      142,
+      103.9141
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "type": "line",
+   "points": [
+    [
+     136.9282,
+     186
+    ],
+    [
+     209.6743,
+     144.0
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      111.9282,
+      164
+     ],
+     [
+      169.0859,
+      131.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 252,
+   "y": 60,
+   "text": "platters: several disks stacked on one spindle",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 300,
+    "size": 10
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 252,
+   "y": 94,
+   "text": "each surface has one read-write head (the arm)",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 324,
+    "size": 10
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 252,
+   "y": 128,
+   "text": "tracks: concentric circles on each surface",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 348,
+    "size": 10
+   }
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "x": 252,
+   "y": 162,
+   "text": "cylinder: the same-numbered track on every surface",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 372,
+    "size": 10
+   }
+  },
+  {
+   "id": "l5",
+   "type": "text",
+   "x": 252,
+   "y": 196,
+   "text": "sectors: the pie slices of a track",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 396,
+    "size": 10
+   }
+  },
+  {
+   "id": "l6",
+   "type": "text",
+   "x": 252,
+   "y": 230,
+   "text": "capacity = surfaces × tracks/surface × sectors/track × bytes/sector",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 420,
+    "size": 10
+   }
+  },
+  {
+   "id": "sum",
+   "type": "text",
+   "x": 252,
+   "y": 278,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "success",
+   "narrow": {
+    "x": 15,
+    "y": 454,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A hard disk is a stack of platters spinning on one spindle. Each platter is a metal or glass disc coated with magnetic material.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every surface carries its own read-write head, mounted on a shared arm: all heads move together, so they always sit on the same-numbered track.",
+   "patches": [
+    {
+     "id": "hd",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each surface is divided into concentric circles called tracks — the data is written along these circles, not in a spiral.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The set of tracks at the same radius on all surfaces is one cylinder. Moving the arm changes cylinder; the disk is addressed by (cylinder, head/surface, sector).",
+   "patches": [
+    {
+     "id": "l4",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each track is split into sectors (the pie slices shown) — the smallest unit the disk can read or write.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The remaining sector boundaries complete the track: a track holds a fixed number of sectors of fixed size (e.g. 512 bytes each).",
+   "patches": [
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l5",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the raw capacity is surfaces × tracks per surface × sectors per track × bytes per sector — formatting overhead (headers, gaps) reduces the usable part.",
+   "patches": [
+    {
+     "id": "l6",
+     "set": {
+      "tone": "info",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Example: 8 surfaces, 400 tracks per surface, 20 sectors of 4000 B with 96 B overhead gives 8 × 400 × 20 × 3904 = 249,856,000 usable bytes.",
+   "patches": [
+    {
+     "id": "sum",
+     "set": {
+      "text": "8 × 400 × 20 × 3904 = 249,856,000 bytes"
+     }
+    }
+   ]
+  }
+ ]
+}

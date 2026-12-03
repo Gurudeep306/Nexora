@@ -1,0 +1,680 @@
+{
+ "version": 1,
+ "title": "SSTF starvation: new close requests keep winning",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 358,
+  "below": 560
+ },
+ "intro": "Head at 50 with requests 60, 90, 100. After 60 is served a new request at 55 arrives — watch SSTF turn back and leave 90 and 100 waiting.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "SSTF starvation: new close requests keep winning",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "hcur",
+   "type": "text",
+   "x": 614,
+   "y": 42,
+   "text": "head at 50",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "tone": "accent",
+   "narrow": {
+    "x": 326,
+    "y": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 614,
+   "y": 60,
+   "text": "total head movement = 0",
+   "size": 12,
+   "anchor": "end",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 326,
+    "y": 52,
+    "size": 11
+   }
+  },
+  {
+   "id": "axl",
+   "type": "text",
+   "x": 26,
+   "y": 80,
+   "text": "cylinders",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 68
+   }
+  },
+  {
+   "id": "ax",
+   "type": "gantt",
+   "x": 26,
+   "y": 92,
+   "w": 588,
+   "h": 26,
+   "t0": 0,
+   "t1": 100,
+   "bars": [],
+   "cursor": 50,
+   "ticks": [
+    55,
+    60,
+    90,
+    100
+   ],
+   "narrow": {
+    "x": 14,
+    "y": 80,
+    "w": 312
+   }
+  },
+  {
+   "id": "n50",
+   "type": "node",
+   "cx": 320.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "accent",
+   "fill": "accent",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 170.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n60",
+   "type": "node",
+   "cx": 378.8,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 201.2,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n55",
+   "type": "node",
+   "cx": 349.40000000000003,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 185.60000000000002,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n90",
+   "type": "node",
+   "cx": 555.2,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 294.8,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "n100",
+   "type": "node",
+   "cx": 614.0,
+   "cy": 105.0,
+   "r": 8,
+   "label": "",
+   "tone": "info",
+   "fill": "none",
+   "mono": false,
+   "size": 13,
+   "narrow": {
+    "cx": 326.0,
+    "cy": 93.0,
+    "r": 7
+   }
+  },
+  {
+   "id": "ql",
+   "type": "text",
+   "x": 26,
+   "y": 144,
+   "text": "pending queue (front → back)",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 132
+   }
+  },
+  {
+   "id": "q",
+   "type": "queue",
+   "x": 26,
+   "y": 154,
+   "cell": 34,
+   "items": [
+    "60",
+    "90",
+    "100"
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 142,
+    "cell": 29
+   }
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 26,
+   "y": 198,
+   "text": "arm moves",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "y": 186
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 26,
+   "y": 208,
+   "cellW": 147,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "from",
+     "to",
+     "dist"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "cellW": 78
+   }
+  },
+  {
+   "id": "pw",
+   "type": "text",
+   "x": 26,
+   "y": 346,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 14,
+    "y": 334,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Head at 50; pending 60, 90, 100. SSTF picks the nearest: 60 (10 cylinders).",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 60
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 60"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 10"
+     }
+    },
+    {
+     "id": "n60",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n60",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "90",
+       "100"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "60",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Just after 60 is serviced, a NEW request arrives at 55 — only 5 cylinders away, nearer than 90. SSTF must turn back.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 55
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 55"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 15"
+     }
+    },
+    {
+     "id": "n55",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "60",
+        "10"
+       ],
+       [
+        "2",
+        "60",
+        "55",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "n55",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "90 and 100 keep waiting while close requests arrive: from 55 the nearest pending is 90 (35).",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 90
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 90"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 50"
+     }
+    },
+    {
+     "id": "n90",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n90",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": [
+       "100"
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "60",
+        "10"
+       ],
+       [
+        "2",
+        "60",
+        "55",
+        "5"
+       ],
+       [
+        "3",
+        "55",
+        "90",
+        "35"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then 100 (10). Total movement is small, but the wait for far requests is unbounded in principle.",
+   "patches": [
+    {
+     "id": "ax",
+     "set": {
+      "cursor": 100
+     }
+    },
+    {
+     "id": "hcur",
+     "set": {
+      "text": "head at 100"
+     }
+    },
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 60"
+     }
+    },
+    {
+     "id": "n100",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n100",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "from",
+        "to",
+        "dist"
+       ],
+       [
+        "1",
+        "50",
+        "60",
+        "10"
+       ],
+       [
+        "2",
+        "60",
+        "55",
+        "5"
+       ],
+       [
+        "3",
+        "55",
+        "90",
+        "35"
+       ],
+       [
+        "4",
+        "90",
+        "100",
+        "10"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This is SSTF starvation: a steady stream of requests near the head can keep 90 and 100 waiting indefinitely. Total here is only 110 cylinders.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "starvation: far requests wait unboundedly"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SCAN and LOOK fix the wait: every request is served within one sweep of the arm, so the maximum wait is bounded.",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "SCAN/LOOK bound the wait to one sweep",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS would have served 60, 90, 100 in order (no starvation, but 50→60→90→100 = 100 cylinders of zigzag-free travel — the trade-off is fairness vs movement).",
+   "patches": [
+    {
+     "id": "pw",
+     "set": {
+      "text": "trade-off: SSTF saves movement, risks starvation"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SSTF total = 60 cylinders — shortest, but a steady stream of nearby requests can starve the far ones forever. SCAN/LOOK bound the wait.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total head movement = 60 cylinders",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "title": "Disk access time",
+ "width": 640,
+ "height": 244,
+ "narrow": {
+  "width": 340,
+  "height": 244,
+  "below": 560
+ },
+ "intro": "One sector read broken into its three time parts: seek (4 ms), average rotation (3 ms), transfer (0.01 ms).",
+ "elements": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Disk access time = seek + rotation + transfer",
+   "size": 14,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 170.0,
+    "y": 18,
+    "size": 12
+   }
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 20,
+   "y": 52,
+   "text": "access time = seek time + rotational latency + transfer time",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 12,
+    "y": 44,
+    "size": 10
+   }
+  },
+  {
+   "id": "sk_l",
+   "type": "text",
+   "x": 20,
+   "y": 98,
+   "text": "seek",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "sk",
+   "type": "box",
+   "x": 84,
+   "y": 84,
+   "w": 6,
+   "h": 20,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "narrow": {
+    "x": 76
+   }
+  },
+  {
+   "id": "skv",
+   "type": "text",
+   "x": 242,
+   "y": 98,
+   "text": "4 ms",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "warning",
+   "narrow": {
+    "x": 234
+   }
+  },
+  {
+   "id": "rt_l",
+   "type": "text",
+   "x": 20,
+   "y": 128,
+   "text": "rotation",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "rt",
+   "type": "box",
+   "x": 84,
+   "y": 114,
+   "w": 6,
+   "h": 20,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "narrow": {
+    "x": 76
+   }
+  },
+  {
+   "id": "rtv",
+   "type": "text",
+   "x": 204,
+   "y": 128,
+   "text": "3 ms",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 196
+   }
+  },
+  {
+   "id": "tr_l",
+   "type": "text",
+   "x": 20,
+   "y": 158,
+   "text": "transfer",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "tr",
+   "type": "box",
+   "x": 84,
+   "y": 144,
+   "w": 6,
+   "h": 20,
+   "label": "",
+   "tone": "muted",
+   "fill": "none",
+   "size": 13,
+   "narrow": {
+    "x": 76
+   }
+  },
+  {
+   "id": "trv",
+   "type": "text",
+   "x": 100,
+   "y": 158,
+   "text": "0.01 ms",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "success",
+   "narrow": {
+    "x": 92
+   }
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 20,
+   "y": 188,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 20,
+   "y": 216,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "To read one 512-byte sector: first the arm must move to the right track — the seek time, here 4 ms. This is the only part the scheduling algorithms can reduce.",
+   "patches": [
+    {
+     "id": "sk",
+     "set": {
+      "w": 150,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 10,000 rpm one revolution takes 6 ms, so on average the wanted sector is half a turn away: average rotational latency = 3 ms.",
+   "patches": [
+    {
+     "id": "rt",
+     "set": {
+      "w": 112,
+      "tone": "info",
+      "fill": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Once the head is over the sector, the bits stream past: 600 sectors per 6 ms means one 512-byte sector passes in 0.01 ms — the transfer time.",
+   "patches": [
+    {
+     "id": "tr",
+     "set": {
+      "w": 8,
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One sector access therefore costs 4 + 3 + 0.01 = 7.01 ms, dominated by seek and rotation — which is why the arm's path matters far more than raw streaming speed.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "one sector: 4 + 3 + 0.01 = 7.01 ms",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2015-1-cs-48 scales this up: 2000 sectors, each needing its own seek (4 ms) and average latency (3 ms).",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "text": "2000 × (4 ms seek + 3 ms latency) + transfer of 2000 × 512 B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The seek part is 2000 × 4 = 8000 ms and the latency part 2000 × 3 = 6000 ms.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "text": "seek total 8000 ms; latency total 6000 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The disk streams 600 × 512 B per 6 ms = 51,200 B/ms, so 2000 sectors = 1,024,000 B take only 20 ms to transfer.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "text": "transfer = 1,024,000 B / 51,200 B/ms = 20 ms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Total = 8000 + 6000 + 20 = 14,020 ms — seek and rotation are 99.9% of the time; transfer is almost free. That is the GATE 2015 answer.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "total = 8000 + 6000 + 20 = 14020 ms",
+      "tone": "success",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "answer: 14020 ms",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
