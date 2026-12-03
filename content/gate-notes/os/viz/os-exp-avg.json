@@ -1,0 +1,1014 @@
+{
+ "version": 1,
+ "title": "Predicting the next burst: exponential averaging",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 330,
+  "below": 560
+ },
+ "intro": "A burst's length is unknown until it has run, so the scheduler predicts it: τ(n+1) = α·t(n) + (1 − α)·τ(n), here with α = 0.5 and a first guess τ(0) = 8. Blue rings are the bursts that really happened; the orange line is the prediction.",
+ "elements": [
+  {
+   "id": "ax",
+   "type": "line",
+   "points": [
+    [
+     46,
+     30
+    ],
+    [
+     46,
+     200
+    ],
+    [
+     620,
+     200
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      38,
+      30
+     ],
+     [
+      38,
+      200
+     ],
+     [
+      328,
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "id": "y0",
+   "type": "text",
+   "x": 40,
+   "y": 204.0,
+   "text": "0",
+   "anchor": "end",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 32
+   }
+  },
+  {
+   "id": "y4",
+   "type": "text",
+   "x": 40,
+   "y": 150.7,
+   "text": "4",
+   "anchor": "end",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 32
+   }
+  },
+  {
+   "id": "y8",
+   "type": "text",
+   "x": 40,
+   "y": 97.3,
+   "text": "8",
+   "anchor": "end",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 32
+   }
+  },
+  {
+   "id": "y12",
+   "type": "text",
+   "x": 40,
+   "y": 44.0,
+   "text": "12",
+   "anchor": "end",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 32
+   }
+  },
+  {
+   "id": "x0",
+   "type": "text",
+   "x": 64.0,
+   "y": 216,
+   "text": "0",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 56.0
+   }
+  },
+  {
+   "id": "x1",
+   "type": "text",
+   "x": 153.7,
+   "y": 216,
+   "text": "1",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 98.3
+   }
+  },
+  {
+   "id": "x2",
+   "type": "text",
+   "x": 243.3,
+   "y": 216,
+   "text": "2",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 140.7
+   }
+  },
+  {
+   "id": "x3",
+   "type": "text",
+   "x": 333.0,
+   "y": 216,
+   "text": "3",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 183.0
+   }
+  },
+  {
+   "id": "x4",
+   "type": "text",
+   "x": 422.7,
+   "y": 216,
+   "text": "4",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 225.3
+   }
+  },
+  {
+   "id": "x5",
+   "type": "text",
+   "x": 512.3,
+   "y": 216,
+   "text": "5",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 267.7
+   }
+  },
+  {
+   "id": "x6",
+   "type": "text",
+   "x": 602.0,
+   "y": 216,
+   "text": "6",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 310.0
+   }
+  },
+  {
+   "id": "sp0",
+   "type": "line",
+   "points": [
+    [
+     64.0,
+     93.3
+    ],
+    [
+     153.7,
+     120.0
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      56.0,
+      93.3
+     ],
+     [
+      98.3,
+      120.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sp1",
+   "type": "line",
+   "points": [
+    [
+     153.7,
+     120.0
+    ],
+    [
+     243.3,
+     120.0
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      98.3,
+      120.0
+     ],
+     [
+      140.7,
+      120.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sp2",
+   "type": "line",
+   "points": [
+    [
+     243.3,
+     120.0
+    ],
+    [
+     333.0,
+     93.3
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      140.7,
+      120.0
+     ],
+     [
+      183.0,
+      93.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sp3",
+   "type": "line",
+   "points": [
+    [
+     333.0,
+     93.3
+    ],
+    [
+     422.7,
+     80.0
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      183.0,
+      93.3
+     ],
+     [
+      225.3,
+      80.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sp4",
+   "type": "line",
+   "points": [
+    [
+     422.7,
+     80.0
+    ],
+    [
+     512.3,
+     120.0
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      225.3,
+      80.0
+     ],
+     [
+      267.7,
+      120.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sp5",
+   "type": "line",
+   "points": [
+    [
+     512.3,
+     120.0
+    ],
+    [
+     602.0,
+     126.7
+    ]
+   ],
+   "tone": "accent",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      267.7,
+      120.0
+     ],
+     [
+      310.0,
+      126.7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "p0",
+   "type": "circle",
+   "cx": 64.0,
+   "cy": 93.3,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": false,
+   "narrow": {
+    "cx": 56.0
+   }
+  },
+  {
+   "id": "p1",
+   "type": "circle",
+   "cx": 153.7,
+   "cy": 120.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 98.3
+   }
+  },
+  {
+   "id": "p2",
+   "type": "circle",
+   "cx": 243.3,
+   "cy": 120.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 140.7
+   }
+  },
+  {
+   "id": "p3",
+   "type": "circle",
+   "cx": 333.0,
+   "cy": 93.3,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 183.0
+   }
+  },
+  {
+   "id": "p4",
+   "type": "circle",
+   "cx": 422.7,
+   "cy": 80.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 225.3
+   }
+  },
+  {
+   "id": "p5",
+   "type": "circle",
+   "cx": 512.3,
+   "cy": 120.0,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 267.7
+   }
+  },
+  {
+   "id": "p6",
+   "type": "circle",
+   "cx": 602.0,
+   "cy": 126.7,
+   "r": 5,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "narrow": {
+    "cx": 310.0
+   }
+  },
+  {
+   "id": "a0",
+   "type": "circle",
+   "cx": 64.0,
+   "cy": 146.7,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 56.0
+   }
+  },
+  {
+   "id": "a1",
+   "type": "circle",
+   "cx": 153.7,
+   "cy": 120.0,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 98.3
+   }
+  },
+  {
+   "id": "a2",
+   "type": "circle",
+   "cx": 243.3,
+   "cy": 66.7,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 140.7
+   }
+  },
+  {
+   "id": "a3",
+   "type": "circle",
+   "cx": 333.0,
+   "cy": 66.7,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 183.0
+   }
+  },
+  {
+   "id": "a4",
+   "type": "circle",
+   "cx": 422.7,
+   "cy": 160.0,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 225.3
+   }
+  },
+  {
+   "id": "a5",
+   "type": "circle",
+   "cx": 512.3,
+   "cy": 133.3,
+   "r": 5,
+   "tone": "info",
+   "fill": "none",
+   "hidden": true,
+   "narrow": {
+    "cx": 267.7
+   }
+  },
+  {
+   "id": "kt",
+   "type": "text",
+   "x": 620,
+   "y": 18,
+   "text": "orange: predicted τ · blue rings: actual t",
+   "anchor": "end",
+   "size": 11,
+   "tone": "muted",
+   "narrow": {
+    "x": 328
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 236,
+   "cellW": 70,
+   "cellH": 26,
+   "rows": [
+    [
+     "n",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    [
+     "t",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "τ",
+     "8",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 6,
+    "cellW": 40
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Burst 0 really takes t = 4 (the prediction was 8). New prediction τ(1) = 0.5 × 4 + 0.5 × 8 = 6. The prediction moves halfway towards what just happened.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Burst 1 really takes t = 6 (the prediction was 6). New prediction τ(2) = 0.5 × 6 + 0.5 × 6 = 6.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "6",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "6",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Burst 2 really takes t = 10 (the prediction was 6). New prediction τ(3) = 0.5 × 10 + 0.5 × 6 = 8.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "6",
+        "10",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "6",
+        "8",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Burst 3 really takes t = 10 (the prediction was 8). New prediction τ(4) = 0.5 × 10 + 0.5 × 8 = 9.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "6",
+        "10",
+        "10",
+        "",
+        "",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "6",
+        "8",
+        "9",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Burst 4 really takes t = 3 (the prediction was 9). New prediction τ(5) = 0.5 × 3 + 0.5 × 9 = 6. A sudden short burst pulls the prediction down, but only halfway: one odd burst does not erase the history.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "6",
+        "10",
+        "10",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "6",
+        "8",
+        "9",
+        "6",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Burst 5 really takes t = 5 (the prediction was 6). New prediction τ(6) = 0.5 × 5 + 0.5 × 6 = 5.5.",
+   "patches": [
+    {
+     "id": "a5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sp5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       [
+        "t",
+        "4",
+        "6",
+        "10",
+        "10",
+        "3",
+        "5",
+        ""
+       ],
+       [
+        "τ",
+        "8",
+        "6",
+        "6",
+        "8",
+        "9",
+        "6",
+        "5.5"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Unrolled, τ(n+1) = α·t(n) + α(1−α)·t(n−1) + α(1−α)²·t(n−2) + … : with α = 0.5 the last burst counts 1/2, the one before 1/4, then 1/8. Old history fades geometrically, which is why it is called an exponential average.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": []
+     }
+    }
+   ]
+  }
+ ]
+}

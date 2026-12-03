@@ -327,6 +327,600 @@
   "source": "nexora"
  },
  {
+  "id": "nx-os-02-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which one of the following CPU scheduling policies is **non-preemptive** by its definition?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Shortest remaining time first"
+   },
+   {
+    "l": "B",
+    "t": "Longest remaining time first"
+   },
+   {
+    "l": "C",
+    "t": "Highest response ratio next"
+   },
+   {
+    "l": "D",
+    "t": "Round robin"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "SRTF re-decides at every arrival and takes the CPU from the running process when a newcomer is strictly shorter: preemptive.",
+   "LRTF moves the CPU whenever another process has more remaining time: preemptive.",
+   "HRRN computes response ratios only when the running process finishes its burst and never interrupts it: non-preemptive.",
+   "Round robin ends every time quantum with a timer interrupt: preemptive."
+  ],
+  "concept": "HRRN, SJF, LJF and FCFS decide only when the CPU is free.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "LRTF is the preemptive form of LJF; it re-decides as remaining times change."
+   }
+  ],
+  "blocks": [
+   "hrrn",
+   "preempt-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Non-preemptive SJF can starve a long job"
+   },
+   {
+    "l": "B",
+    "t": "HRRN can starve a long job"
+   },
+   {
+    "l": "C",
+    "t": "FCFS can starve a process"
+   },
+   {
+    "l": "D",
+    "t": "SRTF can starve a long job"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: non-preemptive SJF always picks the shortest waiting burst, so a long job can be passed over again and again while short jobs keep arriving. True.",
+   "B: under HRRN a waiting job's ratio 1 + W/S grows without limit, and a job can overtake it only by having waited a fixed fraction as long itself, so nothing starves. False.",
+   "C: FCFS serves in arrival order; every job eventually reaches the head of the queue. False.",
+   "D: SRTF starves a long job behind a stream of short arrivals. True."
+  ],
+  "concept": "Starvation comes from a policy's preferences (shortest first, priority), not from preemption as such.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "HRRN was designed to stop starvation: waiting raises every job's ratio."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "Non-preemptive SJF has the same preference for short jobs and starves long ones too."
+   }
+  ],
+  "blocks": [
+   "starvation",
+   "trap-starvation-statements",
+   "hrrn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five processes arrive at the given times (ms) with the given CPU bursts (ms): P1 (0, 9), P2 (2, 4), P3 (3, 7), P4 (5, 2), P5 (9, 3). Using shortest remaining time first, the average turnaround time is ______ ms.",
+  "answer": [
+   10,
+   10
+  ],
+  "solution": [
+   "t = 2: P2 (4) < P1's 7 left: preempt. t = 3: P3 (7) is not < P2's 3. t = 5: P4 (2) is not < P2's 1. P2 ends at 6.",
+   "t = 6: P1 7, P3 7, P4 2 → P4 runs 6–8. t = 8: P1 7 and P3 7 tie; P1 arrived first → P1 runs.",
+   "t = 9: P5 (3) < P1's 6 left: preempt. P5 runs 9–12, then P1 12–18, then P3 18–25.",
+   "CT = 18, 6, 25, 8, 12; TAT = 18, 4, 22, 3, 3; average = 50/5 = 10."
+  ],
+  "concept": "SRTF: compare each newcomer with the running process's remaining time; TAT = CT − AT.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "5 is the average waiting time (TAT − BT), not turnaround."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "srtf-procedure",
+   "srtf-tie-rule"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes P1, P2, P3, P4 arrive at 0, 1, 4, 6 ms with bursts 10, 3, 6, 1 ms. With preemptive shortest remaining time first, the average waiting time is ______ ms (to two decimal places).",
+  "answer": [
+   2.75,
+   2.75
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 9: P2 1–4.",
+   "t = 4: P1 9, P3 6 → P3 4–6. t = 6: P4 (1) < P3's 4: P4 6–7. Then P3 7–11, P1 11–20.",
+   "WT = CT − AT − BT: P1 20 − 0 − 10 = 10, P2 4 − 1 − 3 = 0, P3 11 − 4 − 6 = 1, P4 7 − 6 − 1 = 0.",
+   "Average = 11/4 = 2.75."
+  ],
+  "concept": "Under SRTF use WT = CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "Using start − arrival gives P1 0 and P3 0, missing the waits after preemption."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "trap-srtf-waiting"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A (0, 9), B (1, 5), C (3, 2) and D (5, 4) are given as (arrival, burst). Which option gives the average waiting times under preemptive SRTF and under non-preemptive SJF?",
+  "options": [
+   {
+    "l": "A",
+    "t": "SRTF = 4.5, NP-SJF = 6.5"
+   },
+   {
+    "l": "B",
+    "t": "SRTF = 4, NP-SJF = 6"
+   },
+   {
+    "l": "C",
+    "t": "SRTF = 4, NP-SJF = 6.5"
+   },
+   {
+    "l": "D",
+    "t": "SRTF = 5, NP-SJF = 7.5"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "SRTF: A 0–1; B (5) < A's 8: B 1–3; C (2) < B's 3: C 3–5; at 5: A 8, B 3, D 4 → B 5–8, D 8–12, A 12–20.",
+   "SRTF waits: A 20 − 0 − 9 = 11, B 8 − 1 − 5 = 2, C 0, D 12 − 5 − 4 = 3 → 16/4 = 4.",
+   "NP-SJF: A runs 0–9 untouched; then C 9–11, D 11–15, B 15–20. Waits 0, 14, 6, 6 → 26/4 = 6.5."
+  ],
+  "concept": "The same jobs under both forms; preemption lets B and C in early.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "6 comes from letting C start before A finishes, which non-preemptive SJF does not do."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "sjf",
+   "ex-srtf-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Under shortest remaining time first, P1 (arrival 0, burst 15), P2 (5, 20), P3 (18, 6) and P4 (30, 12) are scheduled (times in ms). The total waiting time of P2 is ______ ms.",
+  "answer": [
+   16,
+   16
+  ],
+  "solution": [
+   "t = 5: P2 (20) is not < P1's 10. P1 finishes at 15; P2 runs 15–18.",
+   "t = 18: P3 (6) < P2's 17: preempt. P3 runs 18–24.",
+   "P2 resumes at 24 with 17; at 30, P4 (12) is not < P2's 11. P2 finishes at 41.",
+   "WT(P2) = 41 − 5 − 20 = 16 (10 behind P1, 6 behind P3)."
+  ],
+  "concept": "Waiting time of one process under SRTF: CT − AT − BT.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "Counts only the wait before P2's first run, not the 6 units after P3 preempts it."
+   }
+  ],
+  "blocks": [
+   "srtf",
+   "trap-srtf-waiting"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four CPU-bound processes arrive at 0, 1, 2, 3 with bursts 8, 3, 6, 1. Under shortest remaining time first (a newcomer preempts only if strictly shorter), how many context switches occur, not counting the one at time 0 and the one at the end?",
+  "answer": [
+   4,
+   4
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 7: P2 1–4. At 2, P3 (6) is not < 2; at 3, P4 (1) is not < P2's 1.",
+   "At 4: P1 7, P3 6, P4 1 → P4 4–5, then P3 5–11, then P1 11–18.",
+   "Bars: P1, P2, P4, P3, P1 → 4 changes of process."
+  ],
+  "concept": "Count changes of process on the Gantt chart.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Preempting P2 at 3 on a tie (1 = 1) is not allowed under the strict rule."
+   }
+  ],
+  "blocks": [
+   "cs-count",
+   "srtf-tie-rule",
+   "trap-cs-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes 0, 1, 2 arrive at time 0 with CPU bursts 4, 5 and 7. The scheduler uses longest remaining time first and breaks ties in favour of the lowest process id. The average turnaround time is ______.",
+  "answer": [
+   15,
+   15
+  ],
+  "solution": [
+   "P2 runs until its remaining time ties with P1 (5 at t = 2); then they alternate one unit at a time, the tie going to the lower id.",
+   "When all three reach 4 left, they take turns P0, P1, P2 one unit each until the end.",
+   "LRTF evens out the remaining times, so the jobs finish one unit apart at the very end: total work 16, completions 14, 15, 16.",
+   "All arrived at 0, so TAT = CT: (14 + 15 + 16)/3 = 15."
+  ],
+  "concept": "LRTF re-decides every unit; jobs finish together at the end.",
+  "common_wrong": [
+   {
+    "answer": 11.67,
+    "why": "Deciding only at arrivals runs each job to the end, longest first (that is LJF): completions 7, 12, 16."
+   }
+  ],
+  "blocks": [
+   "lrtf",
+   "ex-lrtf",
+   "trap-lrtf-ties"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three processes arrive at time 0 with total execution times 10, 20 and 40 ms. Each spends the first 10% of its time on I/O, the next 80% computing and the last 10% on I/O. The scheduler runs the ready process with the shortest remaining compute time, and switches only when the running process blocks or finishes its compute burst. I/O overlaps fully. The percentage of time the CPU is idle is ______ (to one decimal place).",
+  "answer": [
+   8.1,
+   8.3
+  ],
+  "solution": [
+   "I/O first: P1 ready at 1, P2 at 2, P3 at 4 (compute bursts 8, 16, 32).",
+   "CPU idle 0–1. P1 1–9 (P1's last I/O 9–10). P2 9–25 (last I/O 25–27). P3 25–57 (last I/O 57–61).",
+   "Everything ends at 61. Idle 1 + 4 = 5 units.",
+   "5/61 ≈ 8.2%."
+  ],
+  "concept": "SRTF-style scheduling with I/O: idle at the start and during the last final I/O.",
+  "common_wrong": [
+   {
+    "answer": 1.6,
+    "why": "Forgets the idle time during P3's final I/O (57–61)."
+   }
+  ],
+  "blocks": [
+   "srtf-io",
+   "ex-srtf-io-idle",
+   "idle-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Under preemptive SRTF, P1 arrives at 0 (burst 6), P2 at 1 (burst 3), P3 at 2 (burst 5) and P4 at 4 (burst x), all in ms, x a positive integer. If the average waiting time is 4 ms, then x = ______.",
+  "answer": [
+   3,
+   3
+  ],
+  "solution": [
+   "P1 0–1; P2 (3) < P1's 5: P2 1–4 (at 2, P3's 5 is not < 2). So P2 waits 0.",
+   "At 4: P1 5, P3 5, P4 x. If x < 5, P4 runs 4 to 4 + x, then P1 to 9 + x, then P3 to 14 + x.",
+   "Waits: P1 3 + x, P2 0, P3 7 + x, P4 0 → total 10 + 2x = 4 × 4 = 16 → x = 3 (< 5, consistent).",
+   "If x ≥ 5, P4 runs last and the total is 20 (average 5) for every such x, so x = 3 is the only answer."
+  ],
+  "concept": "Solve for an unknown burst by splitting on where it falls in the order.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Arithmetic slip: 10 + 2x = 14 uses the wrong total."
+   }
+  ],
+  "blocks": [
+   "ex-srtf-unknown",
+   "srtf-procedure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Three processes arrive at time 0 with CPU bursts 12, 7 and 20 ms. Knowing the bursts in advance, the minimum achievable average waiting time with a non-preemptive scheduler is ______ ms (to two decimal places).",
+  "answer": [
+   8.66,
+   8.67
+  ],
+  "solution": [
+   "All present at 0: shortest first is optimal. Order 7, 12, 20.",
+   "Waits 0, 7, 19 → 26/3 ≈ 8.67."
+  ],
+  "concept": "SJF is optimal when all jobs are present together.",
+  "common_wrong": [
+   {
+    "answer": 10.67,
+    "why": "Order 12, 7, 20 (as listed) gives waits 0, 12, 19."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "ex-sjf-all-zero"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q12",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Jobs J1 (arrival 0, burst 6), J2 (arrival 0.5, burst 4) and J3 (arrival 1, burst 1) are to be scheduled **non-preemptively** so that the average turnaround time is as small as possible. Which sequence is optimal, and for how long does it leave the CPU idle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "J1, J3, J2 with 0 idle"
+   },
+   {
+    "l": "B",
+    "t": "J3, J2, J1 with 1 unit idle"
+   },
+   {
+    "l": "C",
+    "t": "J2, J3, J1 with 0.5 unit idle"
+   },
+   {
+    "l": "D",
+    "t": "J3, J1, J2 with 1 unit idle"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Start J1 at once: J1 0–6, J3 6–7, J2 7–11: total turnaround 6 + 10.5 + 6 = 22.5.",
+   "Idle until 1, then J3 1–2, J2 2–6, J1 6–12: total 1 + 5.5 + 12 = 18.5.",
+   "J2 first (idle 0.5): J2 0.5–4.5, J3 4.5–5.5, J1 5.5–11.5: total 4 + 4.5 + 11.5 = 20. J3, J1, J2 gives 20.5.",
+   "Best: J3, J2, J1 with 1 unit of idle time (average ≈ 6.17)."
+  ],
+  "concept": "An optimal non-preemptive schedule may insert idle time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Starting the only ready job is what SJF does, but it blocks the short jobs arriving just after."
+   }
+  ],
+  "blocks": [
+   "inserted-idle",
+   "idle-time",
+   "ex-inserted-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q13",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Processes A (0, 4), B (1, 7), C (3, 3) and D (5, 1) are given as (arrival, burst). Which policy gives the lowest average turnaround time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "FCFS"
+   },
+   {
+    "l": "B",
+    "t": "Non-preemptive SJF"
+   },
+   {
+    "l": "C",
+    "t": "SRTF"
+   },
+   {
+    "l": "D",
+    "t": "Round robin with quantum 2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "FCFS: A 0–4, B 4–11, C 11–14, D 14–15: TAT 4, 10, 11, 10 → 8.75.",
+   "NP-SJF: A 0–4, C 4–7, D 7–8, B 8–15: TAT 4, 14, 4, 3 → 6.25.",
+   "SRTF: A 0–4 (B and C not shorter than A's remaining), C 4–5, D (1) < C's 2: D 5–6, C 6–8, B 8–15: TAT 4, 14, 5, 1 → 6.",
+   "RR, q = 2: A 0–2, B 2–4, A 4–6, C 6–8, B 8–10, D 10–11, C 11–12, B 12–15: TAT 6, 14, 9, 6 → 8.75."
+  ],
+  "concept": "SRTF minimises average turnaround among all policies.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Non-preemptive SJF cannot let D in at time 5 and ends at 6.25."
+   }
+  ],
+  "blocks": [
+   "compare-table",
+   "srtf-optimal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A scheduler predicts CPU bursts by exponential averaging with α = 0.25 and initial guess τ0 = 12 ms. A process's first three bursts are 8, 16 and 4 ms. The prediction for its fourth burst, τ3, is ______ ms (to two decimal places).",
+  "answer": [
+   10.18,
+   10.19
+  ],
+  "solution": [
+   "τ1 = 0.25·8 + 0.75·12 = 11.",
+   "τ2 = 0.25·16 + 0.75·11 = 12.25.",
+   "τ3 = 0.25·4 + 0.75·12.25 = 10.1875 ≈ 10.19."
+  ],
+  "concept": "τ(n+1) = α t(n) + (1 − α) τ(n).",
+  "common_wrong": [
+   {
+    "answer": 6.56,
+    "why": "Swaps α and 1 − α, giving the last burst weight 0.75: τ1 = 9, τ2 = 14.25, τ3 ≈ 6.56."
+   }
+  ],
+  "blocks": [
+   "exp-avg",
+   "ex-exp-avg"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "n jobs with known, unequal run times are all submitted at the same time to one CPU. Which order of running them minimises the average turnaround time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Increasing order of run time"
+   },
+   {
+    "l": "B",
+    "t": "Decreasing order of run time"
+   },
+   {
+    "l": "C",
+    "t": "Order of submission"
+   },
+   {
+    "l": "D",
+    "t": "Every order gives the same average"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Total waiting = Σ (n − k)·c_k, where c_k is the run time in position k.",
+   "Swapping a longer job with the shorter one right after it lowers the total by their difference, so the optimum is increasing order of run time.",
+   "TAT = WT + run time, and the run times are fixed, so the same order minimises average turnaround."
+  ],
+  "concept": "Shortest-first is optimal when all jobs are present together.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The finishing time of the last job is the same for every order, but the average is not."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "sjf-tat-throughput"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Processes A (0, 5), B (1, 7), C (2, 2) and D (3, 4) are given as (arrival, burst) and scheduled by highest response ratio next. The average waiting time is ______.",
+  "answer": [
+   4.25,
+   4.25
+  ],
+  "solution": [
+   "A runs 0–5 (alone at 0, non-preemptive).",
+   "t = 5: ratios B (4 + 7)/7 ≈ 1.57, C (3 + 2)/2 = 2.5, D (2 + 4)/4 = 1.5 → C 5–7.",
+   "t = 7: B (6 + 7)/7 ≈ 1.86, D (4 + 4)/4 = 2 → D 7–11, then B 11–18.",
+   "Waits: A 0, B 10, C 3, D 4 → 17/4 = 4.25."
+  ],
+  "concept": "HRRN ratio (W + S)/S at every completion.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Running B before D at 7 because B has waited longer ignores the burst in the ratio: waits 0, 6, 3, 11."
+   }
+  ],
+  "blocks": [
+   "hrrn",
+   "ex-hrrn-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-os-02-02-q17",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Three jobs with run times 4, 7 and x are waiting at the same time. The order 4, x, 7 minimises the average waiting time exactly when",
+  "options": [
+   {
+    "l": "A",
+    "t": "x < 4"
+   },
+   {
+    "l": "B",
+    "t": "4 ≤ x ≤ 7"
+   },
+   {
+    "l": "C",
+    "t": "x > 7"
+   },
+   {
+    "l": "D",
+    "t": "x ≤ 7"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Shortest-first is optimal, so 4, x, 7 is optimal when x sits between 4 and 7 in sorted order.",
+   "If x = 4 or x = 7 there is a tie, and either order of equal jobs gives the same average, so the end points are included.",
+   "So 4 ≤ x ≤ 7."
+  ],
+  "concept": "Place an unknown job by its size in shortest-first order.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "For x < 4 the order x, 4, 7 is strictly better."
+   }
+  ],
+  "blocks": [
+   "sjf-optimal",
+   "ex-sjf-unknown"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-os-02-06-q01",
   "type": "MCQ",
   "marks": 1,

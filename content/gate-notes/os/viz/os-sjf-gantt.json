@@ -1,0 +1,808 @@
+{
+ "version": 1,
+ "title": "SJF: the shortest waiting burst goes next",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "Five processes arrive at times 0, 1, 2, 4 and 6 with bursts 6, 8, 3, 2 and 5. Each queue cell shows a process and its burst. SJF is non-preemptive: whoever is on the CPU finishes its burst first.",
+ "elements": [
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 34,
+   "w": 96,
+   "h": 48,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 14,
+   "narrow": {
+    "x": 12,
+    "w": 84
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 160,
+   "y": 46,
+   "cell": 58,
+   "items": [],
+   "cap": 5,
+   "label": "ready queue, shortest burst first",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 120,
+    "cell": 52
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 150,
+   "w": 600,
+   "h": 40,
+   "t0": 0,
+   "t1": 24,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "narrow": {
+    "x": 12,
+    "y": 214,
+    "w": 316
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 240,
+   "cellW": 92,
+   "cellH": 26,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "start",
+     "end",
+     "wait"
+    ],
+    [
+     "P1",
+     "0",
+     "6",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P2",
+     "1",
+     "8",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P3",
+     "2",
+     "3",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P4",
+     "4",
+     "2",
+     "",
+     "",
+     ""
+    ],
+    [
+     "P5",
+     "6",
+     "5",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 300,
+    "cellW": 53
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: the CPU is free. P1 is the only process waiting. It runs to the end of its burst, 0 to 6, and nobody can take the CPU from it. It waited 0.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1:6"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "6",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "3",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "4",
+        "2",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P5",
+        "6",
+        "5",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: the CPU is free. Waiting: P4 (2), P3 (3), P5 (5), P2 (8). The shortest is P4. It runs to the end of its burst, 6 to 8, and nobody can take the CPU from it. It waited 2.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4:2",
+       "P3:3",
+       "P5:5",
+       "P2:8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "6",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "3",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "4",
+        "2",
+        "6",
+        "8",
+        "2"
+       ],
+       [
+        "P5",
+        "6",
+        "5",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dispatch: P4 leaves the queue. While it runs, new arrivals join the queue in burst order, not arrival order.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3:3",
+       "P5:5",
+       "P2:8"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: the CPU is free. Waiting: P3 (3), P5 (5), P2 (8). The shortest is P3. It runs to the end of its burst, 8 to 11, and nobody can take the CPU from it. It waited 6.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3:3",
+       "P5:5",
+       "P2:8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "6",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "3",
+        "8",
+        "11",
+        "6"
+       ],
+       [
+        "P4",
+        "4",
+        "2",
+        "6",
+        "8",
+        "2"
+       ],
+       [
+        "P5",
+        "6",
+        "5",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dispatch: P3 leaves the queue. While it runs, new arrivals join the queue in burst order, not arrival order.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P5:5",
+       "P2:8"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 11: the CPU is free. Waiting: P5 (5), P2 (8). The shortest is P5. It runs to the end of its burst, 11 to 16, and nobody can take the CPU from it. It waited 5.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P5:5",
+       "P2:8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "6",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "8",
+        "",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "2",
+        "3",
+        "8",
+        "11",
+        "6"
+       ],
+       [
+        "P4",
+        "4",
+        "2",
+        "6",
+        "8",
+        "2"
+       ],
+       [
+        "P5",
+        "6",
+        "5",
+        "11",
+        "16",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dispatch: P5 leaves the queue. While it runs, new arrivals join the queue in burst order, not arrival order.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2:8"
+      ],
+      "highlight": []
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 16: the CPU is free. P2 is the only process waiting. It runs to the end of its burst, 16 to 24, and nobody can take the CPU from it. It waited 15.",
+   "patches": [
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2:8"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 16,
+        "label": "P5"
+       },
+       {
+        "from": 16,
+        "to": 24,
+        "label": "P2"
+       }
+      ],
+      "cursor": 24
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "start",
+        "end",
+        "wait"
+       ],
+       [
+        "P1",
+        "0",
+        "6",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P2",
+        "1",
+        "8",
+        "16",
+        "24",
+        "15"
+       ],
+       [
+        "P3",
+        "2",
+        "3",
+        "8",
+        "11",
+        "6"
+       ],
+       [
+        "P4",
+        "4",
+        "2",
+        "6",
+        "8",
+        "2"
+       ],
+       [
+        "P5",
+        "6",
+        "5",
+        "11",
+        "16",
+        "5"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All done at 24. Average waiting time = (0 + 15 + 6 + 2 + 5) / 5 = 5.6. FCFS on the same jobs gives 8.6.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
