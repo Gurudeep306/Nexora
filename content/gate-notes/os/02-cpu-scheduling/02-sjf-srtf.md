@@ -1387,7 +1387,9 @@ Our own questions in GATE formats, one or more for every pattern above.
 :::practice{id="nx-os-02-02-q17" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **SJF** gives the free CPU to the shortest next burst and never preempts; **SRTF** re-decides at every
   arrival and completion and lets a newcomer in only if it is **strictly** shorter than what the running
   process has left.

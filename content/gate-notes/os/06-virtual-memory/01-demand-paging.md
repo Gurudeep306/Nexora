@@ -823,7 +823,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-06-01-q16" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **Virtual memory**: each process gets a private address space larger than RAM; pages not in memory
   live in the **swap space** on disk. VA space is limited by the **MAR/address lines and swap space**
   (larger than RAM, smaller than disk).

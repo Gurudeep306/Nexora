@@ -1074,7 +1074,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-06-02-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **reference string** plus $n$ empty frames determines everything. The first $n$ distinct pages always
   fault. **Fault rate** = faults / references.
 - **FIFO** evicts the oldest-loaded page; hits never refresh the queue. It can show **Belady's anomaly**

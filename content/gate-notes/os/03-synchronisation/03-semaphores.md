@@ -874,7 +874,9 @@ Our own questions in GATE formats:
 :::practice{id="nx-os-03-03-q16" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **semaphore** is an integer plus a FIFO wait queue, touched only by atomic **P (wait)** and **V (signal)**: P does `s−−` and blocks if the result is negative; V does `s++` and wakes the queue head if the result is ≤ 0.
 - While $s \ge 0$ it counts free resource units; while $s < 0$, $|s|$ is the number of blocked processes. **Final value = initial − #P + #V**, any order.
 - **Binary semaphore** (values 0/1): initialised to 1 it is a **mutex** (`P(m); CS; V(m)`); initialised to 0 it is an **event flag** for ordering (`V(s)` after the event, `P(s)` before waiting for it).

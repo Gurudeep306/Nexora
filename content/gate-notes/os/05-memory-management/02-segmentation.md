@@ -840,7 +840,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-05-02-q15" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - Segmentation gives the process a **logical address** $\langle s, d\rangle$: segment number + offset. The **segment table** entry holds **base** and **limit** (+ protection bits, valid bit).
 - Translation: valid segment? $d < \text{limit}$? then physical $= \text{base} + d$; otherwise **trap**. The limit is a length: legal offsets are $0..\text{limit}-1$. Protection bits police read/write/execute per segment; **sharing** = two tables pointing at the same base/limit.
 - **Segmentation with paging**: address $\langle s, p, d\rangle$ → segment table (hardware) gives the page-table base → page table (memory) gives frame $f$ → physical $= f\cdot P + d$. The segment table itself is paged when it is too large for one page.

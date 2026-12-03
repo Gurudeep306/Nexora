@@ -785,7 +785,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-04-01-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **Deadlock** = a set of processes each holding a resource and waiting for one held by another, in a closed circle. Waiting alone is never deadlock.
 - **Coffman conditions** (each necessary, together sufficient): mutual exclusion, hold and wait, no preemption, circular wait.
 - **Resource-allocation graph**: process circles, resource boxes ×k; assignment edges R→P (solid), request edges P→R (dashed). Free count = k − assignment edges out.

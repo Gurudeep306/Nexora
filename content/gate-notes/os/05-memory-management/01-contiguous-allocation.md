@@ -1083,7 +1083,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-05-01-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A program uses **logical addresses**; the **MMU** maps them to **physical addresses**. Binding can
   happen at **compile time** (fixed forever), **load time** (relocated once) or **run time** (base
   register added on every access — enables swapping and compaction).

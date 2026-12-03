@@ -1063,7 +1063,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-05-03-q13" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - Paging cuts physical memory into **frames** and virtual memory into **pages** of one fixed,
   power-of-two size. Any free frame can hold any page: **no external fragmentation**.
 - A virtual address splits at bit $p = \log_2(\text{page size})$: high bits = **page number**

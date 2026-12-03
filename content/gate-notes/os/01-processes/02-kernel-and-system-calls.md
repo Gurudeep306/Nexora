@@ -810,7 +810,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-01-02-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - The **kernel** runs in **kernel mode** (mode bit 0 in our convention) and may execute every instruction
   and touch all memory and devices; **user programs** run in **user mode** (bit 1) with only non-privileged
   instructions.

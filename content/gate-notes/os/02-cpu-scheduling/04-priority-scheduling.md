@@ -1257,7 +1257,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-02-04-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - **Priority scheduling** runs the ready process with the highest priority. Check whether a **small or a
   large** number is high: questions use both.
 - **Non-preemptive**: priorities are used only when the CPU frees. **Preemptive**: an arrival or an I/O

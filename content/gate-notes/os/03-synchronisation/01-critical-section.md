@@ -693,7 +693,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-03-01-q14" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - A **shared variable** is accessed by more than one process with at least one write; on one CPU the processes' instructions are **interleaved**, each instruction atomic.
 - A **race condition**: the final result depends on the interleaving. `counter++` is load/add/store — three instructions — so two racing increments can lose an update (18 of 20 interleavings end wrong in the running example).
 - A **critical section** is the code segment that accesses the shared resource; every process loops remainder → entry → CS → exit. A solution writes only the entry and exit sections.

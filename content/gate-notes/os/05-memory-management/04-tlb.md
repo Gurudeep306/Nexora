@@ -1079,7 +1079,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-05-04-q12" depth="standard"}
 :::
 
-:::summary{#summary title="Summary" depth="quick"}
+## Summary
+
+:::summary{#summary-card title="Summary" depth="quick"}
 - With paging, every virtual address = **VPN + offset**; without caching, a reference costs a
   **page-table walk** ($k$ memory accesses for $k$ levels) plus the data access.
 - The **TLB** is a small associative-memory cache of VPN→frame pairs, searched **in parallel in one
