@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "How long until a process runs again?",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 300,
+  "below": 560
+ },
+ "intro": "Four CPU-bound processes, each needing 6, all ready at 0. Quantum q = 3, and every switch between processes costs s = 1 (orange).",
+ "elements": [
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 36,
+   "t0": 0,
+   "t1": 31,
+   "bars": [],
+   "cursor": 0,
+   "label": "CPU",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "gap",
+   "type": "gantt",
+   "x": 20,
+   "y": 130,
+   "w": 600,
+   "h": 28,
+   "t0": 0,
+   "t1": 31,
+   "bars": [],
+   "label": "P1 is away from the CPU",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "f1",
+   "type": "text",
+   "x": 320.0,
+   "y": 222,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  },
+  {
+   "id": "f2",
+   "type": "text",
+   "x": 320.0,
+   "y": 252,
+   "text": "",
+   "anchor": "middle",
+   "size": 14,
+   "narrow": {
+    "x": 170.0,
+    "size": 12
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "P1 runs its first quantum, 0 to 3, and goes to the back of the queue.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       }
+      ],
+      "cursor": 3
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now each of the other 3 processes gets one quantum, and every change of process costs a switch. P1 gets the CPU again at 16.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 12,
+        "to": 15,
+        "label": "P4"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 16
+     }
+    },
+    {
+     "id": "gap",
+     "set": {
+      "bars": [
+       {
+        "from": 3,
+        "to": 16,
+        "label": "away 13",
+        "tone": "warning",
+        "fill": "none"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count what fits in the gap: (n − 1) quanta of the others and n switches (into each of them, and back into P1): (n − 1)q + ns = 3·3 + 4·1 = 13. With s = 0 this is the textbook bound (n − 1)q.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "text": "gap = (n−1)q + ns = 3·3 + 4·1 = 13"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Measured from start to start instead, the cycle is n(q + s) = 4·4 = 16. GATE 1998 counts the gap after a turn ends, giving (n − 1)q + ns ≤ t.",
+   "patches": [
+    {
+     "id": "f2",
+     "set": {
+      "text": "start to start = n(q + s) = 16"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The rest of the schedule repeats the pattern. Everything ends at 31: 24 units of work and 7 of switching, so useful utilisation is 77.4 %.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "P2"
+       },
+       {
+        "from": 7,
+        "to": 8,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "P3"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 12,
+        "to": 15,
+        "label": "P4"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 16,
+        "to": 19,
+        "label": "P1"
+       },
+       {
+        "from": 19,
+        "to": 20,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 20,
+        "to": 23,
+        "label": "P2"
+       },
+       {
+        "from": 23,
+        "to": 24,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 24,
+        "to": 27,
+        "label": "P3"
+       },
+       {
+        "from": 27,
+        "to": 28,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 28,
+        "to": 31,
+        "label": "P4"
+       }
+      ],
+      "cursor": 31
+     }
+    }
+   ]
+  }
+ ]
+}

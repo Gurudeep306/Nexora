@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "title": "A small quantum spends the CPU on switching",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Three jobs of 4 units each, all ready at 0. Every switch between processes costs 1 unit (orange). Top: q = 2. Bottom: q = 4.",
+ "elements": [
+  {
+   "id": "g2",
+   "type": "gantt",
+   "x": 20,
+   "y": 40,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "label": "q = 2",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "g4",
+   "type": "gantt",
+   "x": 20,
+   "y": 124,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "label": "q = 4",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 80,
+   "y": 200,
+   "w": 480,
+   "h": 215,
+   "bars": [
+    {
+     "label": "q=1",
+     "value": 0
+    },
+    {
+     "label": "q=2",
+     "value": 0
+    },
+    {
+     "label": "q=4",
+     "value": 0
+    },
+    {
+     "label": "q=8",
+     "value": 0
+    },
+    {
+     "label": "q=16",
+     "value": 0
+    }
+   ],
+   "max": 100,
+   "unit": "%",
+   "label": "useful share q/(q+s), s = 1",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "q = 2: each job needs two slices, so the CPU changes process 5 times. Work 12, switching 5: everything ends at 17, useful utilisation 70.6 %.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "B"
+       },
+       {
+        "from": 5,
+        "to": 6,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "A"
+       },
+       {
+        "from": 11,
+        "to": 12,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 12,
+        "to": 14,
+        "label": "B"
+       },
+       {
+        "from": 14,
+        "to": 15,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 15,
+        "to": 17,
+        "label": "C"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "q = 4: each job finishes in one slice. Only 2 switches; everything ends at 14, utilisation 85.7 %. With q at least the longest burst, round robin is just FCFS.",
+   "patches": [
+    {
+     "id": "g4",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 4,
+        "label": "A"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 5,
+        "to": 9,
+        "label": "B"
+       },
+       {
+        "from": 9,
+        "to": 10,
+        "label": "cs",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 10,
+        "to": 14,
+        "label": "C"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the long run, when every quantum is used in full, each q units of work cost one switch: the useful share is q/(q + s). Small quanta first: q = 1: 50 %, q = 2: 66.7 %.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "danger"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "danger"
+       },
+       {
+        "label": "q=4",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "q=8",
+        "value": 0,
+        "tone": "danger"
+       },
+       {
+        "label": "q=16",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then larger ones: q = 4: 80 %, q = 8: 88.9 %, q = 16: 94.1 %. Doubling q roughly halves the waste, but every extra unit of q also delays everyone else's next turn.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "q=1",
+        "value": 50,
+        "tone": "danger"
+       },
+       {
+        "label": "q=2",
+        "value": 66.7,
+        "tone": "danger"
+       },
+       {
+        "label": "q=4",
+        "value": 80,
+        "tone": "warning"
+       },
+       {
+        "label": "q=8",
+        "value": 88.9,
+        "tone": "success"
+       },
+       {
+        "label": "q=16",
+        "value": 94.1,
+        "tone": "success"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
