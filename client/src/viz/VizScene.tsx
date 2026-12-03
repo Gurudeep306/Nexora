@@ -461,9 +461,9 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           {el.items.length > 0 &&
             (isQ ? (
               frontSpot === 'below' ? (
-                <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={12} color="var(--color-text-muted)" />
+                <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={13} color="var(--color-text-muted)" />
               ) : frontSpot === 'left' ? (
-                <Label x={el.x - 6} y={el.y + ch / 2} text="front" size={12} color="var(--color-text-muted)" anchor="end" />
+                <Label x={el.x - 6} y={el.y + ch / 2} text="front" size={13} color="var(--color-text-muted)" anchor="end" />
               ) : (
                 // No room for the word: a short bar on the first slot's outer edge marks the front.
                 <rect x={el.x - 4} y={el.y + 6} width={2.5} height={ch - 12} rx={1.25} fill="var(--color-text-muted)" />
@@ -502,7 +502,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             return (
               <g key={i}>
                 {el.numbers !== false && (
-                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" fontSize={fs - 2} fill="var(--color-text-muted)">
+                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" fontSize={Math.max(13, fs - 2)} fill="var(--color-text-muted)">
                     {i + 1}
                   </text>
                 )}
@@ -541,7 +541,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
                     {vText}
                   </text>
                 </g>
-                <Label x={cx} y={base + 16} text={b.label} size={12} color="var(--color-text-secondary)" />
+                <Label x={cx} y={base + 17} text={b.label} size={13} color="var(--color-text-secondary)" />
               </g>
             )
           })}

@@ -77,12 +77,12 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 280,
+   "y": 282,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 262
+    "y": 264
    }
   }
  ],

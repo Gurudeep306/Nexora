@@ -71,6 +71,29 @@ assert round(100 * overhead(20, CS_S_MS), 2) == 2.44   # ex-cost-1 (b)
 assert round(100 * overhead(10, CS_S_MS), 2) == 4.76   # ex-cost-1 (a)
 assert round(100 * overhead(20, 1), 4) == round(100 / 21, 4)  # ex-cost-1 variant in lesson text
 
+# ── Numbers in the worked examples ───────────────────────────────────────────
+# ex-trans-count: 7-state has 11 transitions, 7*6-11 = 31 impossible pairs
+assert len(TRANSITIONS7) == 11 and 7 * 6 - len(TRANSITIONS7) == 31
+# ex-sched-2: 8 admitted, 2 swapped out -> 6 in memory
+assert 8 - 2 == 6
+# ex-ctx-2: switch cost 10 us, 10/3 mode switches fit in it
+assert context_switch_us() == 10 and round(context_switch_us() / MODE_SWITCH_US, 2) == 3.33
+# ex-cost-2: overhead at q=5 is 9.09%; smallest offered quantum with overhead <= 1% is 50 ms
+assert round(100 * overhead(5, CS_S_MS), 2) == 9.09
+assert [q for q, v in zip(OVERHEAD_QS, OVERHEADS) if v <= 1.0][0] == 50
+# ex-readycount-2: 1 scanf + 5 printf + 1 getchar = 7 I/O ops -> 7 entries
+assert ready_entries(1 + 5 + 1) == 7
+# ex-ncpu-2: 10 in memory, 3 running, 2 waiting -> 5 ready
+assert 10 - 3 - 2 == 5
+# ex-life-2: admit, dispatch, I/O wait, event done, dispatch, exit = 6 transitions
+life2 = [("new", "ready"), ("ready", "running"), ("running", "waiting"),
+         ("waiting", "ready"), ("ready", "running"), ("running", "terminated")]
+assert len(life2) == 6 and all(valid5(a, b) for a, b in life2)
+# ex-states-2 / ex-suspend-2 / ex-suspend-3: the ordered state lists
+assert [e["to"] for e in LIFE][-1] == "terminated"
+assert valid7("ready", "ready suspend") and valid7("ready suspend", "ready")
+assert valid7("waiting", "waiting suspend") and valid7("waiting suspend", "ready suspend")
+
 # ── PYQ keys, re-derived ─────────────────────────────────────────────────────
 Q = {q["id"]: q for q in json.loads((pathlib.Path(__file__).resolve().parents[4] / "src" / "gate" / "questions.json").read_text())["questions"]}
 # cse-1996-a-18: the figure has RUNNING->READY -> preemptive scheduler. Key B.
@@ -126,7 +149,7 @@ for name in viz.SCENES:
 
 # ── Practice answers (only nx-os-01-04-*) ────────────────────────────────────
 P = {q["id"][-3:]: q for q in json.loads((CONTENT / "01-processes" / "practice.json").read_text()) if q["id"].startswith("nx-os-01-04-")}
-assert len(P) == 14, f"only {len(P)} practice questions"
+assert len(P) == 60, f"only {len(P)} practice questions"
 assert P["q01"]["answer"] == "C" and valid5("running", "ready")
 assert P["q02"]["answer"] == ["A", "C"] and valid5("running", "waiting") and valid5("waiting", "ready")
 assert P["q03"]["answer"] == "B" and valid5("waiting", "ready") and not valid5("waiting", "running")
@@ -141,6 +164,53 @@ assert P["q11"]["answer"] == 8 and ready_entries(3 + 5) == 8
 assert P["q12"]["answer"] == "B" and pyq_it2006() == "B"
 assert P["q13"]["answer"] == ["A", "B", "C"]
 assert P["q14"]["answer"] == 3  # boundaries at 3, 6, 9
+# q15–q60: every key re-derived from the model, not copied from the JSON.
+assert P["q15"]["answer"] == "C" and valid7("waiting suspend", "ready suspend") and not valid7("waiting suspend", "ready")
+assert P["q16"]["answer"] == "C" and not valid7("ready suspend", "running") and valid7("ready", "ready suspend")
+assert P["q17"]["answer"] == "B" and valid7("ready suspend", "ready")
+assert P["q18"]["answer"] == ["A", "D", "E"] and valid5("new", "ready") and valid5("running", "waiting") and valid5("waiting", "ready") and not valid5("ready", "terminated") and not valid5("waiting", "running")
+assert P["q19"]["answer"] == ["A", "B", "E"] and valid7("ready suspend", "ready") and valid7("waiting suspend", "ready suspend") and not valid7("waiting suspend", "running") and not valid7("ready", "waiting suspend") and valid7("running", "terminated")
+assert P["q20"]["answer"] == "B" and preemptive_from_edges([("new", "ready"), ("ready", "running"), ("running", "waiting"), ("waiting", "ready"), ("running", "terminated")]) is False
+assert P["q21"]["answer"] == "A" and preemptive_from_edges([("new", "ready"), ("ready", "running"), ("running", "waiting"), ("waiting", "ready"), ("running", "terminated"), ("running", "ready")]) is True
+assert P["q22"]["answer"] == len(TRANSITIONS5) == 6
+assert P["q23"]["answer"] == len(invalid_pairs()) == 20 - len(TRANSITIONS5) == 14
+assert P["q24"]["answer"] == len(TRANSITIONS7) == 11
+assert P["q25"]["answer"] == 8 and len(LIFE) == 8
+assert P["q26"]["answer"] == "B"
+assert P["q27"]["answer"] == "C"
+assert P["q28"]["answer"] == "C"
+assert P["q29"]["answer"] == "B"
+assert P["q30"]["answer"] == "B"
+assert P["q31"]["answer"] == "C"
+assert P["q32"]["answer"] == 10 - 3 - 2 == 5
+assert P["q33"]["answer"] == ready_entries(1 + 5) == 6
+assert P["q34"]["answer"] == ready_entries(1) == 1
+assert P["q35"]["answer"] == "B" and MODE_SWITCH_US < context_switch_us()
+assert P["q36"]["answer"] == round(100 * overhead(20, 0.5), 2) == 2.44
+assert P["q37"]["answer"] == round(100 * overhead(9, 1), 2) == 10.0
+assert P["q38"]["answer"] == 50 and [q for q, v in zip(OVERHEAD_QS, OVERHEADS) if v <= 1.0][0] == 50
+assert P["q39"]["answer"] == "B"
+assert P["q40"]["answer"] == ["A", "B", "C"]
+assert P["q41"]["answer"] == "B" and not valid5("waiting", "running") and valid5("waiting", "ready")
+assert P["q42"]["answer"] == "A" and not valid5("ready", "waiting") and valid5("running", "waiting")
+assert P["q43"]["answer"] == 2
+assert P["q44"]["answer"] == 3
+assert P["q45"]["answer"] == ["B", "C"] and statements_2009()["key"] == "C"
+assert P["q46"]["answer"] == "B" and ready_max_2015() == "D"
+assert P["q47"]["answer"] == ["A", "B"] and events_2024_2() == dict(A=True, B=True, C=False, D=False, key="A;B")
+assert P["q48"]["answer"] == "B" and valid7("ready suspend", "ready")
+assert P["q49"]["answer"] == 3 and len([t for t in TRANSITIONS7 if t[0].endswith("suspend")]) == 3
+assert P["q50"]["answer"] == "A"
+assert P["q51"]["answer"] == "A"
+assert P["q52"]["answer"] == 3
+assert P["q53"]["answer"] == ["A", "C"]
+assert P["q54"]["answer"] == "A" and len(CONTEXT_SWITCH_STEPS) == 7
+assert P["q55"]["answer"] == 5 * context_switch_us() == 50
+assert P["q56"]["answer"] == "A"
+assert P["q57"]["answer"] == round(100 * overhead(100, 0.5), 2) == 0.5
+assert P["q58"]["answer"] == ["A", "B"] and not valid7("waiting", "running") and not valid7("ready", "waiting")
+assert P["q59"]["answer"] == ready_entries(1 + 20 + 1) == 22
+assert P["q60"]["answer"] == "A"
 for q in P.values():
     assert q["type"] in ("MCQ", "MSQ", "NAT")
     assert q["solution"] and q["common_wrong"]

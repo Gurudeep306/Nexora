@@ -63,7 +63,7 @@
    "w": 190,
    "h": 64,
    "label": "CPU: idle",
-   "size": 12,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 225,
@@ -113,7 +113,7 @@
    "x": 20,
    "y": 310,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
     "y": 412
