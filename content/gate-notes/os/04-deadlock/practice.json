@@ -1124,10 +1124,12 @@
     "id": "nx-os-04-02-q17",
     "type": "MCQ",
     "marks": 1,
-    "text": "In the state of the previous question, what is the Need row of P2?",
+    "text": "Four processes share resource types A, B, C with totals (8, 6, 9). P2 currently holds (0, 2, 1) and has declared a maximum claim of (1, 3, 2). What is the Need row of P2?",
     "answer": "A",
     "solution": [
-      "Need[P2] = Max[P2] − Allocation[P2] = (1,3,2) − (0,2,1) = (1,1,1)."
+      "Need is what a process may still ask for: its declared maximum minus what it already holds.",
+      "Need[P2] = Max[P2] − Allocation[P2] = (1,3,2) − (0,2,1) = (1, 1, 1).",
+      "The totals (8, 6, 9) do not enter Need at all; they only matter for Available."
     ],
     "concept": "Need = Max − Allocation, row by row.",
     "common_wrong": [
@@ -1138,6 +1140,10 @@
       {
         "answer": "C",
         "why": "(1,3,2) is P2's Max row; Need is Max minus Allocation."
+      },
+      {
+        "answer": "D",
+        "why": "(2,4,3) adds Max and Allocation; Need subtracts what is already held."
       }
     ],
     "blocks": [
@@ -1569,7 +1575,7 @@
     "id": "nx-os-04-02-q28",
     "type": "MCQ",
     "marks": 2,
-    "text": "In the state of the previous question, P2 requests (1,2,2) instead. What does the kernel do?",
+    "text": "Three processes, resources X, Y, Z with totals (6, 5, 4). Allocation: P0 (0,1,0), P1 (0,2,0), P2 (0,0,1). Max: P0 (3,2,1), P1 (2,3,1), P2 (2,3,3). Available is (6,2,3). P2 requests (1,2,2). What does the kernel do under the Banker's algorithm?",
     "answer": "B",
     "solution": [
       "Check 1: (1,2,2) ≤ Need[P2] (2,3,2) — ok. Check 2: (1,2,2) ≤ Available (6,2,3) — ok.",
@@ -2701,7 +2707,7 @@
     "id": "nx-os-04-02-q56",
     "type": "NAT",
     "marks": 2,
-    "text": "In the state of the previous question, P0's request (1,0,0) is granted. After granting, what is the Available count of resource X?",
+    "text": "Resources X, Y, Z with totals (7, 4, 3). Allocation: P0 (0,0,1), P1 (0,0,1), P2 (2,0,1). Max: P0 (5,2,1), P1 (2,1,2), P2 (4,1,3). Available is (5,4,0). P0's request (1,0,0) is granted. After granting, what is the Available count of resource X?",
     "answer": 4,
     "solution": [
       "Available X = 5 − 1 = 4 after the grant."
@@ -3132,7 +3138,7 @@
     "id": "nx-os-04-03-q07",
     "type": "NAT",
     "marks": 2,
-    "text": "Same resources as the previous question, but P2's declared claim is only {R2}. P1 now requests R2. Under the claim-edge rule (grant iff converting the request to an assignment edge creates no cycle), is the request granted? Answer 1 for yes, 0 for no.",
+    "text": "Single-instance resources R1, R2. Assignments: R1→P1, R2→P2. Declared claims: P1 claims {R1,R2}, P2 claims only {R2}. P1 now requests R2. Under the claim-edge rule (grant iff converting the request to an assignment edge creates no cycle), is the request granted? Answer 1 for yes, 0 for no.",
     "answer": 1,
     "solution": [
       "After conversion the edges are R1→P1, R2→P1 and the claim P2→R2 (P2's declared claim still includes R2, now held by P1); P1 has no outgoing edge because its whole claim is held by itself.",

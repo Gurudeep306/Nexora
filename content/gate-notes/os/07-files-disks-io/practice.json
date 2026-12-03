@@ -1706,7 +1706,7 @@
     "id": "nx-os-07-04-q05",
     "type": "NAT",
     "marks": 2,
-    "text": "The same device (one byte every 2 microseconds) is now transferred by cycle-stealing DMA, memory time 0.25 us per byte, and DMA requests are always granted. What is the maximum percentage of time the CPU is held up? (Answer in percent, one decimal.)",
+    "text": "A device that delivers one byte every 2 microseconds is transferred by cycle-stealing DMA, memory time 0.25 us per byte, and DMA requests are always granted. What is the maximum percentage of time the CPU is held up? (Answer in percent, one decimal.)",
     "answer": 12.5,
     "solution": [
       "Cycle stealing holds the CPU up only for the stolen memory cycles: 0.25 us per byte.",
@@ -1754,7 +1754,7 @@
     "id": "nx-os-07-04-q07",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and records as q06, but the program uses one buffer and always reads ahead. What is the elapsed time in seconds? (Three decimals.)",
+    "text": "A program reads and processes 500 consecutive records of 1000 bytes each from a device with access time 5 ms and transfer rate 200000 bytes/s; processing each record takes the CPU 2 ms. The program uses one buffer and always reads ahead. What is the elapsed time in seconds? (Three decimals.)",
     "answer": 5.002,
     "solution": [
       "Each read takes a + t = 10 ms; processing is 2 ms, so reads dominate the overlap.",
@@ -1777,7 +1777,7 @@
     "id": "nx-os-07-04-q08",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 500 records as q06, but records are packed 4 per block on the device and one buffer reads ahead. What is the elapsed time in seconds? (Three decimals.)",
+    "text": "A program reads and processes 500 consecutive records of 1000 bytes each from a device with access time 5 ms and transfer rate 200000 bytes/s; processing each record takes the CPU 2 ms. Records are packed 4 per block on the device, and one buffer reads ahead. What is the elapsed time in seconds? (Three decimals.)",
     "answer": 3.133,
     "solution": [
       "One block = 4000 B, transfer = 20 ms; one access+block read = 5 + 20 = 25 ms; 125 blocks, each serving 4 records (8 ms processing).",
@@ -2147,7 +2147,7 @@
     "id": "nx-os-07-04-q19",
     "type": "NAT",
     "marks": 2,
-    "text": "The same device (one byte every 2 microseconds) is transferred by cycle-stealing DMA with memory time 0.3 us per byte and DMA requests always granted. What is the maximum percentage of time the CPU is held up? (One decimal.)",
+    "text": "A device that delivers one byte every 2 microseconds is transferred by cycle-stealing DMA with memory time 0.3 us per byte and DMA requests always granted. What is the maximum percentage of time the CPU is held up? (One decimal.)",
     "answer": 15.0,
     "solution": [
       "Cycle stealing holds the CPU up only for the stolen memory cycles: 0.3 us per byte.",
@@ -2360,7 +2360,7 @@
     "id": "nx-os-07-04-q28",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 200 records as q27, but one buffer always reads ahead. Elapsed time in seconds? (Three decimals.)",
+    "text": "A program reads and processes 200 records from a device with access time 8 ms, transfer time 2 ms per record, and CPU processing 4 ms per record. One buffer always reads ahead. Elapsed time in seconds? (Three decimals.)",
     "answer": 2.004,
     "solution": [
       "Each read = 10 ms > 4 ms processing, so reads dominate: T1 = 10 + 199 x 10 + 4 = 2004 ms = 2.004 s."
@@ -2435,7 +2435,7 @@
     "id": "nx-os-07-04-q31",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 100 records as q30 (a=3, t=5, p=10 ms), one read-ahead buffer. Elapsed time in ms? (Integer.)",
+    "text": "A device has access 3 ms and transfer 5 ms per record; the CPU needs 10 ms per record; 100 records are read and processed with one read-ahead buffer. Elapsed time in ms? (Integer.)",
     "answer": 1008,
     "solution": [
       "Read = 8 ms < 10 ms processing, so processing dominates: T1 = 8 + 99 x 10 + 10 = 1008 ms."
@@ -2457,7 +2457,7 @@
     "id": "nx-os-07-04-q32",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 100 records as q30 (a=3, t=5, p=10 ms), two buffers. Elapsed time in ms? (Integer.)",
+    "text": "A device has access 3 ms and transfer 5 ms per record; the CPU needs 10 ms per record; 100 records are read and processed with two buffers. Elapsed time in ms? (Integer.)",
     "answer": 1008,
     "solution": [
       "T2 = max(100 x 8, 8 + 100 x 10) = max(800, 1008) = 1008 ms — same as one buffer because the CPU is the bottleneck."

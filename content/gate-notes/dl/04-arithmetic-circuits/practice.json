@@ -1012,7 +1012,7 @@
   "id": "nx-dl-04-01-q27",
   "type": "NAT",
   "marks": 2,
-  "text": "Same adder as the previous question (XOR 2.4 µs, AND/OR 1.2 µs, FA = 2 HA + OR, 4-bit ripple). At gate level, when is the carry $c_4$ ready, in µs?",
+  "text": "XOR gates take 2.4 µs, AND and OR take 1.2 µs. A full adder is built from two half adders and an OR gate, and four of them form a 4-bit ripple-carry adder. At gate level, when is the carry $c_4$ ready, in µs?",
   "answer": 12.0,
   "solution": [
    "Stage 0: $c_1$ needs XOR + AND + OR = 4.8 µs (it waits for $p_0$).",
@@ -1216,7 +1216,7 @@
   "id": "nx-dl-04-01-q32",
   "type": "NAT",
   "marks": 2,
-  "text": "In the 8-bit ripple-carry adder of the previous question (unit gates, inputs changing from all-zero), at what time does the pair $A = 1$, $B = 255$ fully settle?",
+  "text": "An 8-bit ripple-carry adder is built from unit-delay gates, with $c_0 = 0$. Its inputs change from all-zero to the two's-complement pair $A = 1$, $B = 255$. At what time does the sum fully settle?",
   "answer": 16,
   "solution": [
    "Bit 0 generates, so $c_1$ leaves stage 0 through $g_0$ at $t = 2$; each propagating stage adds 2: $c_8$ at $16$.",

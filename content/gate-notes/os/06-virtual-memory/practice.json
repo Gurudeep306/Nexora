@@ -1459,7 +1459,7 @@
   "id": "nx-os-06-03-q11",
   "type": "NAT",
   "marks": 1,
-  "text": "Same array as q10: int A[8][8] row-major, one row per page, 6 frames, LRU, but traversed row-major: for (i=0;i<8;i++) for (j=0;j<8;j++) A[i][j] *= 10. How many page faults occur?",
+  "text": "int A[8][8] stored row-major; one row (8 elements) is one page; 6 frames; LRU replacement. The code loops row-wise: for (i=0;i<8;i++) for (j=0;j<8;j++) A[i][j] *= 10. How many page faults occur?",
   "answer": 8,
   "solution": [
    "Row access A[i][j] is element i*8+j; page = i. The loop touches pages 0..7 in order, 8 accesses each.",
@@ -2591,7 +2591,7 @@
   "id": "nx-os-06-03-q27",
   "type": "NAT",
   "marks": 1,
-  "text": "Same situation as q26 (working sets 7, 2, 4; 12 frames): after the strategy suspends the largest working set, what is the sum of the working sets of the processes still running?",
+  "text": "Running processes have working sets of 7, 2 and 4 pages; the machine has 12 frames. The working-set strategy suspends the process with the largest working set. What is the sum of the working sets of the processes still running?",
   "answer": 6,
   "solution": [
    "Suspend the 7-page process; remaining sum = 2 + 4 = 6.",
@@ -2971,7 +2971,7 @@
   "id": "nx-os-06-03-q38",
   "type": "NAT",
   "marks": 1,
-  "text": "Same array as q37 (A[16][16], 4 elements per frame, 12 frames, LRU) but traversed row-major: for (i=0;i<16;i++) for (j=0;j<16;j++) A[i][j] *= 10. How many page faults occur?",
+  "text": "int A[16][16] row-major; each frame holds 4 elements; the process has 12 frames and uses LRU. The code runs for (i=0;i<16;i++) for (j=0;j<16;j++) A[i][j] *= 10 (row traversal). How many page faults occur?",
   "answer": 64,
   "solution": [
    "Row access A[i][j] is element 16i+j; page = (16i+j)//4. Pages are walked 0…63 in order, 4 accesses each.",

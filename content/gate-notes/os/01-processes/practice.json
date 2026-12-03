@@ -1268,7 +1268,7 @@
     "id": "nx-os-01-03-q06",
     "type": "NAT",
     "marks": 1,
-    "text": "Same machine as the previous question: the stack has 0x100 bytes in use and the stack grows down from 0x10000. What is the stack pointer (sp), in decimal? (Answer in integer)",
+    "text": "A 16-bit machine has its stack top at 0x10000, and the stack grows down. The stack has 0x100 bytes in use. What is the stack pointer (sp), in decimal? (Answer in integer)",
     "answer": 65280,
     "solution": [
       "sp = stack top - stack used = 0x10000 - 0x100 = 0xFF00 = 65280."

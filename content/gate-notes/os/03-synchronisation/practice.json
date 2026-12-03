@@ -1697,7 +1697,7 @@
     "id": "nx-os-03-02-q34",
     "type": "NAT",
     "marks": 2,
-    "text": "Same scenario as the previous question (L takes the lock at t = 0 needing 4 units; H arrives at t = 1 needing the lock; M arrives at t = 1 needing 3 units), but WITH priority inheritance: while L holds the lock it runs at H's priority. At what time does H start running?",
+    "text": "One core, priority scheduler, WITH priority inheritance (while a process holds a lock that a higher-priority process waits for, it runs at that process's priority). Low-priority L takes a lock at t = 0 and needs 4 units of CPU to finish its critical section. High-priority H arrives at t = 1 and needs the lock. Medium-priority M (needs no lock) also arrives at t = 1 and needs 3 units. At what time does H start running?",
     "answer": 4,
     "solution": [
       "At t = 1 L inherits H's high priority, so M cannot preempt it; L runs 1-4 uninterrupted, releases the lock at t = 4, and H starts at 4.",
