@@ -310,49 +310,47 @@ def ieee_layout():
     assert (fp.hexs(n), s, e, f[:4]) == ("C0D80000", "1", "10000001", "1011") and int(e, 2) - 127 == 2
     d = fp.encode(v, *fp.DOUBLE)
     assert fp.hexs(d, 64) == "C01B000000000000" and fp.split_fields(d, *fp.DOUBLE)[1] == "10000000001"
-    c, x0, y0 = 22, 28, 96
-    els = [*heads("IEEE-754 layouts: −6.75 in single, then in double", "IEEE-754: −6.75", 760),
-           text("sgl", x0, 52, "single precision: 32 bits", {"x": 24, "y": 50}, size=15, tone="muted"),
-           bits("sgn", x0, y0, s, c, "wide", fill="danger", labels=["31"]),
-           bits("exp", x0 + c, y0, e, c, "wide", fill="info", labels=idx_labels(8, 30, {30, 23})),
-           bits("frc", x0 + 9 * c, y0, f, c, "wide", fill="success", labels=idx_labels(23, 22, {22, 0})),
-           text("tsg", x0 + c / 2, y0 + c + 20, "s", "wide", anchor="middle", size=14, tone="danger"),
-           text("tex", x0 + 6.5 * c, y0 + c + 20, "exponent e: 8 bits, bias 127", "wide", anchor="middle", size=14, tone="info"),
-           text("tfr", x0 + 20.5 * c, y0 + c + 20, "fraction f: 23 bits (hidden 1 not stored)", "wide", anchor="middle", size=14, tone="success"),
-           # narrow: sign + exponent on one row, the fraction on two rows
-           bits("nsgn", 30, 84, s, 30, "narrow", fill="danger", labels=["31"]),
-           bits("nexp", 60, 84, e, 30, "narrow", fill="info", labels=idx_labels(8, 30, {30, 23})),
-           text("ntex", 24, 134, "s | exponent e (8 bits, bias 127)", "narrow", size=13, tone="info"),
-           bits("nfr1", 24, 172, f[:12], 26, "narrow", fill="success", labels=idx_labels(12, 22, {22, 11})),
-           bits("nfr2", 24, 214, f[12:], 26, "narrow", fill="success", labels=[""] * 11),
-           text("ntfr", 24, 258, "fraction f (23 bits)", "narrow", size=13, tone="success"),
-           text("val", 380, 174, "value = −1.1011₂ × 2^(129 − 127) = −1.6875 × 4 = −6.75", "wide", anchor="middle", size=16, mono=True, hidden=True),
-           # narrow: the same value on two lines, so it fits the 360 px canvas
-           text("va1", 180, 284, "value = −1.1011₂ × 2^(129 − 127)", "narrow", anchor="middle", size=13, mono=True, hidden=True),
-           text("va2", 180, 304, "= −1.6875 × 4 = −6.75", "narrow", anchor="middle", size=13, mono=True, hidden=True),
-           text("dbl", x0, 218, "double precision: 64 bits", {"x": 24, "y": 330}, size=15, tone="muted", hidden=True),
-           box("dsg", x0, 234, 11, 36, None, {"x": 24, "y": 346, "w": 24, "h": 36}, fill="danger", hidden=True),
-           box("dex", x0 + 11, 234, 121, 36, "e: 11 bits", {"x": 48, "y": 346, "w": 80, "h": 36, "size": 13}, fill="info", size=14, hidden=True),
-           box("dfr", x0 + 132, 234, 572, 36, "f: 52 bits", {"x": 128, "y": 346, "w": 208, "h": 36, "size": 13}, fill="success", size=14, hidden=True),
-           text("dv1", 380, 298, "bias 1023: e = 2 + 1023 = 1025 = 100 0000 0001", {"x": 180, "y": 410, "size": 13}, anchor="middle", size=15, mono=True, hidden=True),
-           text("dv2", 380, 324, "−6.75 = 0xC01B000000000000", {"x": 180, "y": 436, "size": 14}, anchor="middle", size=16, mono=True, hidden=True, tone="success"),
-           ]
+    allbits = s + e + f
+    c, x0 = 50, 20
+    els = [*heads("IEEE-754 layouts: −6.75 in single, then in double", "IEEE-754: −6.75", 560),
+           text("sgl", x0, 48, "single precision: 32 bits", {"x": 12, "y": 44, "size": 15}, size=20, tone="muted")]
+    for r in range(4):
+        row = allbits[r * 8:(r + 1) * 8]
+        for i, b in enumerate(row):
+            tone = "danger" if r == 0 and i == 0 else ("info" if r == 0 else "success")
+            els.append(box(f"c{r}_{i}", x0 + i * c, 84 + r * 62, c - 4, 50, b, mono=True, size=24, tone=tone))
+    els += [text("i31", x0 + c / 2, 74, "31", anchor="middle", size=22, mono=True, tone="muted"),
+            text("i30", x0 + c + c / 2, 74, "30", anchor="middle", size=22, mono=True, tone="muted"),
+            text("i23", x0 + 8 * c + c / 2 - 25, 74, "23", anchor="middle", size=22, mono=True, tone="muted"),
+            text("i22", x0 + 9 * c - 25, 136, "22", anchor="middle", size=22, mono=True, tone="muted"),
+            text("i0", x0 + 8 * c - 25, 74 + 3 * 62, "0", anchor="middle", size=22, mono=True, tone="muted"),
+            text("tsg", x0 + c / 2, 352, "s", anchor="middle", size=20, tone="danger"),
+            text("tex", x0 + 6 * c, 352, "e: 8 bits, bias 127", anchor="middle", size=20, tone="info"),
+            text("tfr", 280, 384, "fraction f: 23 bits (hidden 1 not stored)", {"x": 180, "y": 380, "size": 14}, anchor="middle", size=20, tone="success"),
+            text("val", 280, 420, "value = −1.1011₂ × 2^(129 − 127) = −6.75", {"x": 180, "y": 416, "size": 14}, anchor="middle", size=21, mono=True, hidden=True),
+            text("dbl", x0, 456, "double precision: 64 bits", {"x": 12, "y": 452, "size": 15}, size=20, tone="muted", hidden=True),
+            box("dsg", x0, 474, 26, 44, None, {"x": 12, "y": 470, "w": 20, "h": 40}, fill="danger", hidden=True),
+            box("dex", x0 + 30, 474, 190, 44, "e: 11 bits", {"x": 36, "y": 470, "w": 150, "h": 40, "size": 15}, fill="info", size=20, hidden=True),
+            box("dfr", x0 + 224, 474, 316, 44, "f: 52 bits", {"x": 190, "y": 470, "w": 158, "h": 40, "size": 15}, fill="success", size=20, hidden=True),
+            text("dv1", 280, 542, "bias 1023: e = 2 + 1023 = 1025", {"x": 180, "y": 538, "size": 14}, anchor="middle", size=20, mono=True, hidden=True),
+            text("dv2", 280, 574, "−6.75 = 0xC01B000000000000", {"x": 180, "y": 568, "size": 15}, anchor="middle", size=22, mono=True, hidden=True, tone="success"),
+            ]
     steps = [
         step("The sign bit (bit 31) comes first. It is 1, so the number is negative. The significand is stored as a magnitude: sign-magnitude, not 2's complement.",
-             ("sgn", {"highlight": [0]}), ("nsgn", {"highlight": [0]})),
+             ("c0_0", {"fill": "danger"})),
         step(f"Bits 30–23 hold the biased exponent e = {e} = {int(e, 2)}. Subtracting the bias 127 gives the true exponent E = 2.",
-             ("sgn", {"highlight": []}), ("nsgn", {"highlight": []}), ("exp", {"highlight": list(range(8))}), ("nexp", {"highlight": list(range(8))})),
+             ("c0_0", {"fill": "none"}), *[(f"c0_{i}", {"fill": "info"}) for i in range(1, 8)]),
         step("Bits 22–0 hold the fraction f = 1011 followed by zeros. The leading 1 of the significand is hidden, so the significand is 1.1011₂ = 1.6875.",
-             ("exp", {"highlight": []}), ("nexp", {"highlight": []}), ("frc", {"highlight": [0, 1, 2, 3]}), ("nfr1", {"highlight": [0, 1, 2, 3]})),
+             *[(f"c0_{i}", {"fill": "none"}) for i in range(1, 8)], ("c1_0", {"fill": "success"}), ("c1_1", {"fill": "success"}), ("c1_2", {"fill": "success"}), ("c1_3", {"fill": "success"})),
         step("Put it together: (−1)¹ × 1.1011₂ × 2² = −110.11₂ = −6.75. In hex the word is 0xC0D80000.",
-             ("val", {"hidden": False}), ("va1", {"hidden": False}), ("va2", {"hidden": False})),
+             ("val", {"hidden": False})),
         step("Double precision keeps the same three fields, only wider: 1 sign bit, an 11-bit exponent with bias 1023, and a 52-bit fraction.",
              ("dbl", {"hidden": False}), ("dsg", {"hidden": False}), ("dex", {"hidden": False}), ("dfr", {"hidden": False})),
         step("The same −6.75 as a double: the true exponent is still 2, so e = 1025; the fraction 1011 is padded with 48 zeros. The word is 0xC01B000000000000.",
              ("dv1", {"hidden": False}), ("dv2", {"hidden": False})),
     ]
-    return spec("IEEE-754 single and double layouts", (760, 344), (360, 460),
-                "The 32 bits of −6.75 in single precision, split into a 1-bit sign (red), an 8-bit exponent (blue) and a 23-bit fraction (green).",
+    return spec("IEEE-754 single and double layouts", (560, 600), (360, 610),
+                "The 32 bits of −6.75 in single precision in four rows of eight cells, coloured by field.",
                 els, steps)
 
 
@@ -371,19 +369,18 @@ def ieee_encode():
         ("l5", "e = 3 + 127 = 130 = 1000 0010₂"),
         ("l6", "f = 101101, then 17 zeros"),
     ]
-    els = [*heads("Encoding 13.625 in single precision", "Encode 13.625 (single)", 640)]
+    els = [*heads("Encoding 13.625 in single precision", "Encode 13.625 (single)", 560)]
     for i, (id, t) in enumerate(lines):
-        els.append(text(id, 30, 62 + 30 * i, t, {"x": 16, "y": 56 + 28 * i, "size": 14}, size=16, mono=True, hidden=True))
-    c, x0, y0 = 18, 32, 268
-    els += [bits("ws", x0, y0, s, c, "wide", fill="danger", hidden=True),
-            bits("we", x0 + c, y0, e, c, "wide", fill="info", hidden=True),
-            bits("wf", x0 + 9 * c, y0, f, c, "wide", fill="success", hidden=True),
-            bits("ns", 30, 252, s, 30, "narrow", fill="danger", hidden=True),
-            bits("ne", 60, 252, e, 30, "narrow", fill="info", hidden=True),
-            bits("nf1", 24, 296, f[:12], 26, "narrow", fill="success", hidden=True),
-            bits("nf2", 24, 330, f[12:], 26, "narrow", fill="success", hidden=True),
-            text("hex", 320, 330, "0100 0001 0101 1010 0000 … 0000 = 0x415A0000", {"x": 180, "y": 384, "size": 13}, anchor="middle", size=16, mono=True, hidden=True, tone="success"),
-            text("chk", 320, 360, "check: +1.703125 × 2³ = 13.625", {"x": 180, "y": 410, "size": 13}, anchor="middle", size=15, tone="muted", hidden=True)]
+        els.append(text(id, 20, 56 + 30 * i, t, {"x": 12, "y": 52 + 28 * i, "size": 14}, size=20, mono=True, hidden=True))
+    allbits = s + e + f
+    c, x0 = 50, 20
+    els.append(text("framet", x0, 258, "the 32-bit word:  sign | exponent | fraction", size=20, tone="muted"))
+    for r in range(4):
+        row = allbits[r * 8:(r + 1) * 8]
+        for i, b in enumerate(row):
+            els.append(box(f"w{r}_{i}", x0 + i * c, 276 + r * 62, c - 4, 50, b, mono=True, size=24, hidden=True))
+    els += [text("hex", 280, 540, "0100 0001 0101 1010 0000 … 0000 = 0x415A0000", {"x": 180, "y": 536, "size": 14}, anchor="middle", size=20, mono=True, hidden=True, tone="success"),
+            text("chk", 280, 572, "check: +1.703125 × 2³ = 13.625", {"x": 180, "y": 566, "size": 14}, anchor="middle", size=20, tone="muted", hidden=True)]
     steps = [
         step("Step 1, the sign: 13.625 is positive, so the sign bit is 0.", ("l1", {"hidden": False})),
         step("Step 2, the integer part in binary: 13 = 8 + 4 + 1 = 1101₂.", ("l2", {"hidden": False})),
@@ -392,43 +389,138 @@ def ieee_encode():
         step("Step 4, normalise: move the point 3 places left so exactly one 1 is before it. 1101.101₂ = 1.101101₂ × 2³.", ("l4", {"hidden": False})),
         step("Step 5, bias the exponent: e = 3 + 127 = 130 = 10000010₂.", ("l5", {"hidden": False})),
         step("Step 6, the fraction field holds the bits after the point (the leading 1 is hidden): 101101, padded with 17 zeros to 23 bits.", ("l6", {"hidden": False})),
-        step("Step 7, assemble sign | exponent | fraction into 32 bits.",
-             *[(i, {"hidden": False}) for i in ("ws", "we", "wf", "ns", "ne", "nf1", "nf2")]),
+        step("Step 7, assemble sign | exponent | fraction into the 32 bits (four rows of eight).",
+             *[(f"w{r}_{i}", {"hidden": False}) for r in range(4) for i in range(8)]),
         step("Step 8, regroup the 32 bits in fours to get hex: 0x415A0000. Decoding it gives 1.703125 × 8 = 13.625 exactly, because 13.625 = 109/8 has a power-of-two denominator.",
              ("hex", {"hidden": False}), ("chk", {"hidden": False})),
     ]
-    return spec("Decimal to IEEE-754: encoding 13.625", (640, 380), (360, 430),
+    return spec("Decimal to IEEE-754: encoding 13.625", (560, 590), (360, 600),
                 "We will turn 13.625 into a 32-bit single-precision word, one decision at a time.", els, steps)
 
 
 @scene
 def ieee_special_values():
-    rows = [["exponent e", "fraction f", "meaning", "value"],
-            ["0000 0000", "0", "zero", "±0"],
-            ["0000 0000", "≠ 0", "denormal", "±0.f × 2⁻¹²⁶"],
-            ["1 … 254", "any", "normal", "±1.f × 2^(e−127)"],
-            ["1111 1111", "0", "infinity", "±∞"],
-            ["1111 1111", "≠ 0", "NaN", "not a number"]]
-    nrows = [["e", "f", "value"], ["0", "0", "±0"], ["0", "≠ 0", "±0.f × 2⁻¹²⁶"], ["1–254", "any", "±1.f × 2^(e−127)"],
-             ["255", "0", "±∞"], ["255", "≠ 0", "NaN"]]
     assert fp.classify(0) == "+0" and fp.classify(0x80000000) == "-0" and fp.classify(1) == "denormal"
     assert fp.classify(0x3F800000) == "normal" and fp.classify(0x7F800000) == "+inf" and fp.classify(0x7FC00000) == "nan"
     assert fp.decode(0x00400000) == F(2) ** -127 and fp.decode(0xFF800000) == fp.NINF
-    els = [*heads("How IEEE-754 single precision reads the exponent field", "Special values (single)", 640),
-           el("tab", "table", "wide", x=20, y=50, cellW=150, cellH=34, rows=rows, header=True, mono=True),
-           el("ntab", "table", "narrow", x=12, y=50, cellW=112, cellH=34, rows=nrows, header=True, mono=True)]
+    rows = [("0000 0000", "0", "zero", "±0"),
+            ("0000 0000", "≠ 0", "denormal", "±0.f × 2⁻¹²⁶"),
+            ("1 … 254", "any", "normal", "±1.f × 2^(e−127)"),
+            ("1111 1111", "0", "infinity", "±∞"),
+            ("1111 1111", "≠ 0", "NaN", "not a number")]
+    els = [*heads("How IEEE-754 single precision reads the exponent field", "Special values (single)", 560)]
+    els.append(text("hh", 20, 52, "exponent e      fraction f    meaning     value", size=20, mono=True, tone="muted"))
+    for r, (e, f, m, val) in enumerate(rows):
+        y = 84 + r * 40
+        els.append(text(f"r{r}", 20, y, f"{e}   {f}   {m}   {val}", size=20, mono=True, hidden=True))
     ex = ["0x00000000 is +0 and 0x80000000 is −0. They compare equal, but 1/(+0) = +∞ and 1/(−0) = −∞.",
           "0x00400000 has e = 0 and f = 100…0: a denormal, 0.1₂ × 2⁻¹²⁶ = 2⁻¹²⁷. No hidden 1, and the exponent is fixed at −126.",
           "Every field from 1 to 254 is an ordinary number with a hidden 1: 0x3F800000 has e = 127, so it is 1.0.",
           "0x7F800000 is +∞ and 0xFF800000 is −∞: the results of overflow or of dividing a non-zero number by zero.",
           "0x7FC00000 has e = 255 and a non-zero fraction: NaN, from 0/0, ∞ − ∞ or √−1. NaN is unequal even to itself."]
-    steps = [step(c, ("tab", {"highlight": [[r, k] for k in range(4)]}), ("ntab", {"highlight": [[r, k] for k in range(3)]}))
-             for r, c in enumerate(ex, start=1)]
-    steps.append(step("Only the two end fields are special. The 254 fields in between hold every normal number, from 2⁻¹²⁶ up to about 3.4 × 10³⁸.",
-                      ("tab", {"highlight": []}), ("ntab", {"highlight": []})))
-    return spec("IEEE-754 special values", (640, 270), (360, 270),
-                "The five ways IEEE-754 single precision reads a word, chosen by the exponent field and whether the fraction is zero.",
+    steps = [step(c, (f"r{r}", {"hidden": False}), (f"r{r}", {"tone": "subject"})) for r, c in enumerate(ex)]
+    steps.append(step("Only the two end rows are special. The 254 fields in between hold every normal number, from 2⁻¹²⁶ up to about 3.4 × 10³⁸.",
+                      *[(f"r{r}", {"tone": "ink"}) for r in range(5)]))
+    return spec("IEEE-754 special values", (560, 300), (360, 300),
+                "The five ways IEEE-754 single precision reads a word, one row each, chosen by the exponent field and whether the fraction is zero.",
                 els, steps)
+
+
+
+@scene
+def ieee_hex_fields():
+    n = 0x3F800000
+    hx = fp.hexs(n)
+    b = fp.binstr(n)
+    s, e, f = fp.split_fields(n)
+    val = fp.decode(n)
+    assert hx == "3F800000" and s == "0" and int(e, 2) == 127 and val == 1
+    cw, x0, y0 = 60, 30, 96
+    els = [*heads("Reading a hex word field by field: 0x3F800000", "Read 0x3F800000", 560)]
+    for i, ch in enumerate(hx):
+        els.append(box(f"h{i}", x0 + i * cw, y0, cw - 8, 48, ch, mono=True, size=26, tone="subject"))
+    for i in range(8):
+        for j in range(4):
+            els.append(box(f"b{i}_{j}", x0 + i * cw + j * (cw / 4), y0 + 76, cw / 4 - 2, 44, b[i * 4 + j], mono=True, size=18, hidden=True))
+    els.append(text("cap", 280, y0 + 152, "", anchor="middle", size=21, mono=True, tone="success", weight="bold"))
+    els.append(text("note", 280, y0 + 186, "", anchor="middle", size=20, tone="muted"))
+    steps = [
+        step("Write the 8 hex digits of 0x3F800000. Each hex digit is exactly 4 bits, so the 32 bits appear by lookup: 3 = 0011, F = 1111, 8 = 1000, 0 = 0000.",
+             *[(f"b{i}_{j}", {"hidden": False}) for i in range(8) for j in range(4)]),
+        step("Field 1, the sign: the first bit of the first hex digit. Here it is 0, so the number is positive.",
+             ("b0_0", {"tone": "danger", "fill": "danger"})),
+        step("Field 2, the exponent: the remaining 3 bits of the first digit plus all 4 bits of the second minus its last: 0111111₂ = 127. True exponent 127 − 127 = 0.",
+             *[("b0_1", {"tone": "info"}), ("b0_2", {"tone": "info"}), ("b0_3", {"tone": "info"}),
+               ("b1_0", {"tone": "info"}), ("b1_1", {"tone": "info"}), ("b1_2", {"tone": "info"})]),
+        step("Field 3, the fraction: the last 23 bits, all zero here. The hidden leading 1 makes the significand 1.0.",
+             *[(f"b{i}_{j}", {"tone": "success"}) for i in range(1, 8) for j in range(4) if not (i == 1 and j == 3)]),
+        step("So 0x3F800000 = (+1) × 1.0₂ × 2⁰ = 1.0 exactly.", ("cap", {"text": "0x3F800000 = +1.0 × 2⁰ = 1.0"})),
+        step("The same word with the top bit set, 0xBF800000, is −1.0: only the sign bit changed.", ("note", {"text": "0xBF800000 = −1.0 (only bit 31 flipped)"})),
+    ]
+    assert fp.decode(0xBF800000) == -1
+    return spec("Hex word to value: 0x3F800000 is 1.0", (560, 320), (360, 330),
+                "The eight hex digits of 0x3F800000; under them their 32 bits will appear, then the three fields.", els, steps)
+
+
+@scene
+def ieee_range():
+    lo_d = F(2) ** -149
+    lo_n = fp.smallest_normal()
+    mx = fp.largest()
+    assert lo_n == F(2) ** -126 and mx == (2 - F(2) ** -23) * F(2) ** 127
+    marks = [(lo_d, "2⁻¹⁴⁹ smallest denormal"), (lo_n, "2⁻¹²⁶ smallest normal"), (F(1), "1"), (mx, "max ≈ 3.4 × 10³⁸")]
+    x0, S, Y = 30, 500, 120
+
+    def px(v):
+        return x0 + (fp.floor_log2(v) + 149) / 277 * S
+
+    els = [*heads("The range of IEEE-754 single precision (log scale)", "Single range (log scale)", 560, size=24, nsize=16),
+           line("axis", [[x0 - 6, Y], [x0 + S + 6, Y]], {"points": [[20, Y], [340, Y]]}, tone="muted")]
+    for k, (v, lab) in enumerate(marks):
+        els.append(line(f"t{k}", [[px(v), Y - 14], [px(v), Y + 14]], {"points": [[20 + (px(v) - x0) * 0.64, Y - 12], [20 + (px(v) - x0) * 0.64, Y + 12]]}, tone="info", hidden=True))
+        els.append(text(f"l{k}", px(v), Y + 36 + (k % 2) * 30, lab, {"x": 20 + (px(v) - x0) * 0.64, "size": 13}, anchor="middle", size=20, mono=True, tone="muted", hidden=True))
+    els.append(box("den", px(lo_d) + 4, Y - 34, max(px(lo_n) - px(lo_d) - 8, 20), 68, None, {"x": 22, "y": Y - 30, "w": 24, "h": 60}, fill="warning", tone="warning", dashed=True, hidden=True))
+    els.append(text("cap", 280, Y + 110, "", anchor="middle", size=20, weight="bold", tone="success"))
+    steps = [
+        step("Smallest positive denormal: e = 0, f = 00…01, value 2⁻¹⁴⁹ ≈ 1.4 × 10⁻⁴⁵.", ("t0", {"hidden": False}), ("l0", {"hidden": False}), ("den", {"hidden": False})),
+        step("Smallest normal: e = 1, f = 0, value 2⁻¹²⁶ ≈ 1.2 × 10⁻³⁸. Denormals fill the band between 0 and here.", ("t1", {"hidden": False}), ("l1", {"hidden": False})),
+        step("The middle of the range is 1: exponent field 127 means true exponent 0.", ("t2", {"hidden": False}), ("l2", {"hidden": False})),
+        step("Largest normal: e = 254, f = all 1s, value (2 − 2⁻²³) × 2¹²⁷ ≈ 3.4 × 10³⁸. One step past it overflows to infinity.", ("t3", {"hidden": False}), ("l3", {"hidden": False})),
+        step("So single precision spans 2⁻¹⁴⁹ to about 3.4 × 10³⁸ — 87 orders of magnitude on each side of 1.", ("cap", {"text": "2⁻¹⁴⁹ … 3.4 × 10³⁸, and ±∞ beyond"})),
+    ]
+    return spec("The range of single precision on a log scale", (560, 260), (360, 260),
+                "A logarithmic number line for single precision, from the smallest denormal 2⁻¹⁴⁹ to the largest normal ≈ 3.4 × 10³⁸.", els, steps)
+
+
+def ieee_range():
+    lo_d = F(2) ** -149
+    lo_n = fp.smallest_normal()
+    mx = fp.largest()
+    assert lo_n == F(2) ** -126 and mx == (2 - F(2) ** -23) * F(2) ** 127
+    marks = [(lo_d, "2⁻¹⁴⁹", "smallest denormal"), (lo_n, "2⁻¹²⁶", "smallest normal"), (F(1, 2), "2⁻¹", ""),
+             (F(1), "1", ""), (F(2), "2", ""), (F(2) ** 127, "2¹²⁷", ""), (mx, "max ≈ 3.4 × 10³⁸", "largest")]
+    x0, S, Y = 30, 500, 120
+
+    def px(v):
+        return x0 + (fp.floor_log2(v) + 149) / (127 + 149 + 1) * S
+
+    els = [*heads("The range of IEEE-754 single precision (log scale)", "Single range (log scale)", 560, size=24, nsize=16),
+           line("axis", [[x0 - 6, Y], [x0 + S + 6, Y]], {"points": [[20, Y], [340, Y]]}, tone="muted")]
+    for v, lab, _ in marks:
+        els.append(line(f"t{lab}", [[px(v), Y - 12], [px(v), Y + 12]], {"points": [[px(v) * 340 / 560 + 20 - (px(v) - x0) * 0 + 20, Y - 10], [20, Y + 10]]}, tone="info", hidden=True))
+    for v, lab, _ in marks:
+        els.append(text(f"l{lab}", px(v), Y + 34, lab, {"x": 20 + (px(v) - x0) * 340 / 500, "size": 12}, anchor="middle", size=15, mono=True, tone="muted", hidden=True))
+    els.append(box("den", px(lo_d), Y - 30, px(lo_n) - px(lo_d), 60, "denormals", {"x": 20, "y": Y - 26, "w": 30, "h": 52, "size": 12}, fill="warning", tone="warning", hidden=True))
+    els.append(text("cap", 280, Y + 76, "", anchor="middle", size=16, weight="bold", tone="success"))
+    steps = [
+        step("Smallest positive denormal: e = 0, f = 00…01, value 2⁻¹⁴⁹ ≈ 1.4 × 10⁻⁴⁵.", ("t2⁻¹⁴⁹", {"hidden": False}), ("l2⁻¹⁴⁹", {"hidden": False}), ("den", {"hidden": False})),
+        step("Smallest normal: e = 1, f = 0, value 2⁻¹²⁶ ≈ 1.2 × 10⁻³⁸. Denormals fill the band between 0 and here.", ("t2⁻¹²⁶", {"hidden": False}), ("l2⁻¹²⁶", {"hidden": False})),
+        step("Powers of two 2⁻¹, 1 and 2 sit in the middle of the range; the exponent field 127 means E = 0 at 1.", *[("t" + l, {"hidden": False}) for l in ("2⁻¹", "1", "2")], *[("l" + l, {"hidden": False}) for l in ("2⁻¹", "1", "2")]),
+        step("Largest normal: e = 254, f = all 1s, value (2 − 2⁻²³) × 2¹²⁷ ≈ 3.4 × 10³⁸. One step past it overflows to infinity.", ("t2¹²⁷", {"hidden": False}), ("l2¹²⁷", {"hidden": False}), ("tmax ≈ 3.4 × 10³⁸", {"hidden": False}), ("lmax ≈ 3.4 × 10³⁸", {"hidden": False})),
+        step("So single precision spans 2⁻¹⁴⁹ to about 3.4 × 10³⁸ — 87 orders of magnitude on each side of 1.", ("cap", {"text": "2⁻¹⁴⁹ … 3.4 × 10³⁸, and ±∞ beyond"})),
+    ]
+    return spec("The range of single precision on a log scale", (560, 230), (360, 230),
+                "A logarithmic number line for single precision, from the smallest denormal 2⁻¹⁴⁹ to the largest normal ≈ 3.4 × 10³⁸.", els, steps)
 
 
 @scene
@@ -450,7 +542,7 @@ def gradual_underflow():
         els.append(line(f"t{i}", [[px(v), Y - 14], [px(v), Y + 14]], {"points": [[px(v, True), Y - 12], [px(v, True), Y + 12]]},
                         tone="warning" if den else "info", hidden=den))
     for v, lab in ((0, "0"), (F(1, 4), "1/4"), (F(1, 2), "1/2"), (F(1), "1")):
-        els.append(text(f"l{lab.replace('/', '_')}", px(v), Y + 34, lab, {"x": px(v, True), "size": 13}, anchor="middle", size=14, mono=True, tone="muted"))
+        els.append(text(f"l{lab.replace('/', '_')}", px(v), Y + 36, lab, {"x": px(v, True), "size": 15}, anchor="middle", size=19, mono=True, tone="muted"))
     els += [box("hole", px(0) + 3, Y - 30, px(F(1, 4)) - px(0) - 6, 60, None, {"x": px(0, True) + 2, "w": px(F(1, 4), True) - px(0, True) - 4}, fill="danger", tone="danger", dashed=True, hidden=True),
             text("xl", px(x), Y - 36, "x", {"x": px(x, True)}, anchor="middle", size=15, tone="subject", hidden=True),
             text("yl", px(y), Y - 36, "y", {"x": px(y, True)}, anchor="middle", size=15, tone="subject", hidden=True),

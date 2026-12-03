@@ -1,0 +1,367 @@
+{
+ "version": 1,
+ "title": "Grouping binary fractions: pad on the right",
+ "width": 560,
+ "height": 380,
+ "intro": "Two binary fractions, 0.11 and 0.1011, bits in cells just right of the point. A dashed cell is the padding zero.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 26,
+   "text": "Grouping fractions: pad on the right",
+   "anchor": "middle",
+   "size": 24,
+   "weight": "bold"
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 16,
+   "y": 112,
+   "text": "(0.11)₂",
+   "size": 24,
+   "mono": true
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 152,
+   "y": 114,
+   "text": "0.",
+   "size": 26,
+   "mono": true,
+   "weight": "bold"
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 200,
+   "y": 80,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 248,
+   "y": 80,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 296,
+   "y": 80,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "dashed": true,
+   "tone": "muted",
+   "label": "0"
+  },
+  {
+   "id": "g1",
+   "type": "line",
+   "points": [
+    [
+     204,
+     138
+    ],
+    [
+     204,
+     148
+    ],
+    [
+     336,
+     148
+    ],
+    [
+     336,
+     138
+    ]
+   ],
+   "tone": "subject",
+   "hidden": true
+  },
+  {
+   "id": "g1t",
+   "type": "text",
+   "x": 270.0,
+   "y": 178,
+   "text": "110 → 6",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "weight": "bold",
+   "tone": "subject",
+   "hidden": true
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 552,
+   "y": 114,
+   "text": "",
+   "anchor": "end",
+   "size": 22,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 16,
+   "y": 262,
+   "text": "(0.1011)₂",
+   "size": 24,
+   "mono": true
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 152,
+   "y": 264,
+   "text": "0.",
+   "size": 26,
+   "mono": true,
+   "weight": "bold"
+  },
+  {
+   "id": "h0",
+   "type": "box",
+   "x": 200,
+   "y": 230,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "h1",
+   "type": "box",
+   "x": 248,
+   "y": 230,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "h2",
+   "type": "box",
+   "x": 296,
+   "y": 230,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "h3",
+   "type": "box",
+   "x": 344,
+   "y": 230,
+   "w": 44,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "g2",
+   "type": "line",
+   "points": [
+    [
+     204,
+     288
+    ],
+    [
+     204,
+     298
+    ],
+    [
+     384,
+     298
+    ],
+    [
+     384,
+     288
+    ]
+   ],
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "g2t",
+   "type": "text",
+   "x": 296,
+   "y": 328,
+   "text": "1011 → B",
+   "anchor": "middle",
+   "size": 22,
+   "mono": true,
+   "weight": "bold",
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "a2",
+   "type": "text",
+   "x": 552,
+   "y": 264,
+   "text": "",
+   "anchor": "end",
+   "size": 22,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 280,
+   "y": 356,
+   "text": "",
+   "anchor": "middle",
+   "size": 20,
+   "tone": "danger"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Fraction groups start at the radix point and run right. (0.11)₂ has two fraction bits — one short of an octal group of three.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Pad on the RIGHT, away from the point: .110. The added 0·2⁻³ term changes nothing, so the value stays 3/4.",
+   "patches": [
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g1t",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The full group 110 reads as the octal digit 6: (0.11)₂ = (0.6)₈ = 6/8 = 0.75.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "text": "= (0.6)₈ = 0.75"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hex groups are fours from the point: (0.1011)₂ already has one full group, 1011.",
+   "patches": [
+    {
+     "id": "h0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "1011 = B, so (0.1011)₂ = (0.B)₁₆ = 11/16 = 0.6875.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g2t",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "text": "= (0.B)₁₆"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Never pad toward the point: (0.011)₂ = 0.375 = (0.3)₈, not 0.75. Left-padding a fraction moves every bit one place right and shrinks the value.",
+   "patches": [
+    {
+     "id": "trap",
+     "set": {
+      "text": "Left-padding .11 → .011 gives (0.3)₈ = 0.375, half the value. Pad away from the point."
+     }
+    }
+   ]
+  }
+ ]
+}

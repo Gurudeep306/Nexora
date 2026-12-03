@@ -1,18 +1,18 @@
 {
  "version": 1,
  "title": "Decimal to IEEE-754: encoding 13.625",
- "width": 640,
- "height": 380,
+ "width": 560,
+ "height": 590,
  "narrow": {
   "width": 360,
-  "height": 430
+  "height": 600
  },
  "intro": "We will turn 13.625 into a 32-bit single-precision word, one decision at a time.",
  "elements": [
   {
    "id": "head",
    "type": "text",
-   "x": 320.0,
+   "x": 280.0,
    "y": 24,
    "text": "Encoding 13.625 in single precision",
    "anchor": "middle",
@@ -34,201 +34,517 @@
   {
    "id": "l1",
    "type": "text",
-   "x": 30,
-   "y": 62,
+   "x": 20,
+   "y": 56,
    "text": "sign: + so s = 0",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 56,
+    "x": 12,
+    "y": 52,
     "size": 14
    }
   },
   {
    "id": "l2",
    "type": "text",
-   "x": 30,
-   "y": 92,
+   "x": 20,
+   "y": 86,
    "text": "13 = 1101₂ (repeated division by 2)",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 84,
+    "x": 12,
+    "y": 80,
     "size": 14
    }
   },
   {
    "id": "l3",
    "type": "text",
-   "x": 30,
-   "y": 122,
+   "x": 20,
+   "y": 116,
    "text": "0.625 = 0.101₂ (doubling: 1.25, 0.5, 1.0)",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 112,
+    "x": 12,
+    "y": 108,
     "size": 14
    }
   },
   {
    "id": "l4",
    "type": "text",
-   "x": 30,
-   "y": 152,
+   "x": 20,
+   "y": 146,
    "text": "13.625 = 1101.101₂ = 1.101101₂ × 2³",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 140,
+    "x": 12,
+    "y": 136,
     "size": 14
    }
   },
   {
    "id": "l5",
    "type": "text",
-   "x": 30,
-   "y": 182,
+   "x": 20,
+   "y": 176,
    "text": "e = 3 + 127 = 130 = 1000 0010₂",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 168,
+    "x": 12,
+    "y": 164,
     "size": 14
    }
   },
   {
    "id": "l6",
    "type": "text",
-   "x": 30,
-   "y": 212,
+   "x": 20,
+   "y": 206,
    "text": "f = 101101, then 17 zeros",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "narrow": {
-    "x": 16,
-    "y": 196,
+    "x": 12,
+    "y": 192,
     "size": 14
    }
   },
   {
-   "id": "ws",
-   "type": "bits",
-   "x": 32,
-   "y": 268,
-   "bits": "0",
-   "cell": 18,
-   "fill": "danger",
-   "hidden": true,
-   "only": "wide"
+   "id": "framet",
+   "type": "text",
+   "x": 20,
+   "y": 258,
+   "text": "the 32-bit word:  sign | exponent | fraction",
+   "size": 20,
+   "tone": "muted"
   },
   {
-   "id": "we",
-   "type": "bits",
-   "x": 50,
-   "y": 268,
-   "bits": "10000010",
-   "cell": 18,
-   "fill": "info",
+   "id": "w0_0",
+   "type": "box",
+   "x": 20,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "wide"
+   "label": "0"
   },
   {
-   "id": "wf",
-   "type": "bits",
-   "x": 194,
-   "y": 268,
-   "bits": "10110100000000000000000",
-   "cell": 18,
-   "fill": "success",
+   "id": "w0_1",
+   "type": "box",
+   "x": 70,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "wide"
+   "label": "1"
   },
   {
-   "id": "ns",
-   "type": "bits",
-   "x": 30,
-   "y": 252,
-   "bits": "0",
-   "cell": 30,
-   "fill": "danger",
+   "id": "w0_2",
+   "type": "box",
+   "x": 120,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "narrow"
+   "label": "0"
   },
   {
-   "id": "ne",
-   "type": "bits",
-   "x": 60,
-   "y": 252,
-   "bits": "10000010",
-   "cell": 30,
-   "fill": "info",
+   "id": "w0_3",
+   "type": "box",
+   "x": 170,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "narrow"
+   "label": "0"
   },
   {
-   "id": "nf1",
-   "type": "bits",
-   "x": 24,
-   "y": 296,
-   "bits": "101101000000",
-   "cell": 26,
-   "fill": "success",
+   "id": "w0_4",
+   "type": "box",
+   "x": 220,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "narrow"
+   "label": "0"
   },
   {
-   "id": "nf2",
-   "type": "bits",
-   "x": 24,
-   "y": 330,
-   "bits": "00000000000",
-   "cell": 26,
-   "fill": "success",
+   "id": "w0_5",
+   "type": "box",
+   "x": 270,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
    "hidden": true,
-   "only": "narrow"
+   "label": "0"
+  },
+  {
+   "id": "w0_6",
+   "type": "box",
+   "x": 320,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w0_7",
+   "type": "box",
+   "x": 370,
+   "y": 276,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "w1_0",
+   "type": "box",
+   "x": 20,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w1_1",
+   "type": "box",
+   "x": 70,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "w1_2",
+   "type": "box",
+   "x": 120,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w1_3",
+   "type": "box",
+   "x": 170,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "w1_4",
+   "type": "box",
+   "x": 220,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "w1_5",
+   "type": "box",
+   "x": 270,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w1_6",
+   "type": "box",
+   "x": 320,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "w1_7",
+   "type": "box",
+   "x": 370,
+   "y": 338,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_0",
+   "type": "box",
+   "x": 20,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_1",
+   "type": "box",
+   "x": 70,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_2",
+   "type": "box",
+   "x": 120,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_3",
+   "type": "box",
+   "x": 170,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_4",
+   "type": "box",
+   "x": 220,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_5",
+   "type": "box",
+   "x": 270,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_6",
+   "type": "box",
+   "x": 320,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w2_7",
+   "type": "box",
+   "x": 370,
+   "y": 400,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_0",
+   "type": "box",
+   "x": 20,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_1",
+   "type": "box",
+   "x": 70,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_2",
+   "type": "box",
+   "x": 120,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_3",
+   "type": "box",
+   "x": 170,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_4",
+   "type": "box",
+   "x": 220,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_5",
+   "type": "box",
+   "x": 270,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_6",
+   "type": "box",
+   "x": 320,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "w3_7",
+   "type": "box",
+   "x": 370,
+   "y": 462,
+   "w": 46,
+   "h": 50,
+   "mono": true,
+   "size": 24,
+   "hidden": true,
+   "label": "0"
   },
   {
    "id": "hex",
    "type": "text",
-   "x": 320,
-   "y": 330,
+   "x": 280,
+   "y": 540,
    "text": "0100 0001 0101 1010 0000 … 0000 = 0x415A0000",
    "anchor": "middle",
-   "size": 16,
+   "size": 20,
    "mono": true,
    "hidden": true,
    "tone": "success",
    "narrow": {
     "x": 180,
-    "y": 384,
-    "size": 13
+    "y": 536,
+    "size": 14
    }
   },
   {
    "id": "chk",
    "type": "text",
-   "x": 320,
-   "y": 360,
+   "x": 280,
+   "y": 572,
    "text": "check: +1.703125 × 2³ = 13.625",
    "anchor": "middle",
-   "size": 15,
+   "size": 20,
    "tone": "muted",
    "hidden": true,
    "narrow": {
     "x": 180,
-    "y": 410,
-    "size": 13
+    "y": 566,
+    "size": 14
    }
   }
  ],
@@ -300,46 +616,196 @@
    ]
   },
   {
-   "caption": "Step 7, assemble sign | exponent | fraction into 32 bits.",
+   "caption": "Step 7, assemble sign | exponent | fraction into the 32 bits (four rows of eight).",
    "patches": [
     {
-     "id": "ws",
+     "id": "w0_0",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "we",
+     "id": "w0_1",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "wf",
+     "id": "w0_2",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "ns",
+     "id": "w0_3",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "ne",
+     "id": "w0_4",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "nf1",
+     "id": "w0_5",
      "set": {
       "hidden": false
      }
     },
     {
-     "id": "nf2",
+     "id": "w0_6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w0_7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w1_7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w2_7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_6",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "w3_7",
      "set": {
       "hidden": false
      }

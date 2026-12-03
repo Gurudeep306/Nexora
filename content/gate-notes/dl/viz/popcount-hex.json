@@ -1,0 +1,499 @@
+{
+ "version": 1,
+ "title": "Popcount: counting 1s hex digit by hex digit",
+ "width": 560,
+ "height": 250,
+ "intro": "The sixteen bits of (50C7)₁₆ in four groups of four cells; above each group its hex digit, below its count of 1s.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280,
+   "y": 22,
+   "text": "Counting the 1s of (50C7)₁₆ one hex digit at a time",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold"
+  },
+  {
+   "id": "d0",
+   "type": "text",
+   "x": 116,
+   "y": 62,
+   "text": "5",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "weight": "bold",
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "b0_0",
+   "type": "box",
+   "x": 56,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b0_1",
+   "type": "box",
+   "x": 86,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b0_2",
+   "type": "box",
+   "x": 116,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b0_3",
+   "type": "box",
+   "x": 146,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 116,
+   "y": 166,
+   "text": "",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "tone": "subject",
+   "weight": "bold"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 252,
+   "y": 62,
+   "text": "0",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "weight": "bold",
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "b1_0",
+   "type": "box",
+   "x": 192,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b1_1",
+   "type": "box",
+   "x": 222,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b1_2",
+   "type": "box",
+   "x": 252,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b1_3",
+   "type": "box",
+   "x": 282,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 252,
+   "y": 166,
+   "text": "",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "tone": "subject",
+   "weight": "bold"
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 388,
+   "y": 62,
+   "text": "C",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "weight": "bold",
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "b2_0",
+   "type": "box",
+   "x": 328,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b2_1",
+   "type": "box",
+   "x": 358,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b2_2",
+   "type": "box",
+   "x": 388,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b2_3",
+   "type": "box",
+   "x": 418,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 388,
+   "y": 166,
+   "text": "",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "tone": "subject",
+   "weight": "bold"
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 524,
+   "y": 62,
+   "text": "7",
+   "anchor": "middle",
+   "size": 20,
+   "mono": true,
+   "weight": "bold",
+   "tone": "info",
+   "hidden": true
+  },
+  {
+   "id": "b3_0",
+   "type": "box",
+   "x": 464,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b3_1",
+   "type": "box",
+   "x": 494,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b3_2",
+   "type": "box",
+   "x": 524,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b3_3",
+   "type": "box",
+   "x": 554,
+   "y": 90,
+   "w": 26,
+   "h": 44,
+   "mono": true,
+   "size": 20,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 524,
+   "y": 166,
+   "text": "",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "tone": "subject",
+   "weight": "bold"
+  },
+  {
+   "id": "tot",
+   "type": "text",
+   "x": 280,
+   "y": 208,
+   "text": "",
+   "anchor": "middle",
+   "size": 18,
+   "weight": "bold",
+   "tone": "success"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each hex digit is its own 4-bit group. First digit 5 = 0101, which has two 1s.",
+   "patches": [
+    {
+     "id": "b0_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "5 → 2 ones"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second digit 0 = 0000: zero 1s.",
+   "patches": [
+    {
+     "id": "b1_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "0 → 0 ones"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Third digit C = 1100: two 1s.",
+   "patches": [
+    {
+     "id": "b2_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "C → 2 ones"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Fourth digit 7 = 0111: three 1s.",
+   "patches": [
+    {
+     "id": "b3_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "text": "7 → 3 ones"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add the per-digit counts: 2 + 0 + 2 + 3 = 7. So (50C7)₁₆ = 0101000011000111 in binary has 7 ones.",
+   "patches": [
+    {
+     "id": "tot",
+     "set": {
+      "text": "2 + 0 + 2 + 3 = 7 ones  (0101000011000111)"
+     }
+    }
+   ]
+  }
+ ]
+}

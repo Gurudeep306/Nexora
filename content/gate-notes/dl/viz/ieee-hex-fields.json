@@ -1,0 +1,978 @@
+{
+ "version": 1,
+ "title": "Hex word to value: 0x3F800000 is 1.0",
+ "width": 560,
+ "height": 320,
+ "narrow": {
+  "width": 360,
+  "height": 330
+ },
+ "intro": "The eight hex digits of 0x3F800000; under them their 32 bits will appear, then the three fields.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 280.0,
+   "y": 24,
+   "text": "Reading a hex word field by field: 0x3F800000",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Read 0x3F800000",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "box",
+   "x": 30,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "3"
+  },
+  {
+   "id": "h1",
+   "type": "box",
+   "x": 90,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "F"
+  },
+  {
+   "id": "h2",
+   "type": "box",
+   "x": 150,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "8"
+  },
+  {
+   "id": "h3",
+   "type": "box",
+   "x": 210,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "0"
+  },
+  {
+   "id": "h4",
+   "type": "box",
+   "x": 270,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "0"
+  },
+  {
+   "id": "h5",
+   "type": "box",
+   "x": 330,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "0"
+  },
+  {
+   "id": "h6",
+   "type": "box",
+   "x": 390,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "0"
+  },
+  {
+   "id": "h7",
+   "type": "box",
+   "x": 450,
+   "y": 96,
+   "w": 52,
+   "h": 48,
+   "mono": true,
+   "size": 26,
+   "tone": "subject",
+   "label": "0"
+  },
+  {
+   "id": "b0_0",
+   "type": "box",
+   "x": 30.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b0_1",
+   "type": "box",
+   "x": 45.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b0_2",
+   "type": "box",
+   "x": 60.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b0_3",
+   "type": "box",
+   "x": 75.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b1_0",
+   "type": "box",
+   "x": 90.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b1_1",
+   "type": "box",
+   "x": 105.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b1_2",
+   "type": "box",
+   "x": 120.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b1_3",
+   "type": "box",
+   "x": 135.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b2_0",
+   "type": "box",
+   "x": 150.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "1"
+  },
+  {
+   "id": "b2_1",
+   "type": "box",
+   "x": 165.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b2_2",
+   "type": "box",
+   "x": 180.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b2_3",
+   "type": "box",
+   "x": 195.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b3_0",
+   "type": "box",
+   "x": 210.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b3_1",
+   "type": "box",
+   "x": 225.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b3_2",
+   "type": "box",
+   "x": 240.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b3_3",
+   "type": "box",
+   "x": 255.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b4_0",
+   "type": "box",
+   "x": 270.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b4_1",
+   "type": "box",
+   "x": 285.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b4_2",
+   "type": "box",
+   "x": 300.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b4_3",
+   "type": "box",
+   "x": 315.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b5_0",
+   "type": "box",
+   "x": 330.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b5_1",
+   "type": "box",
+   "x": 345.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b5_2",
+   "type": "box",
+   "x": 360.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b5_3",
+   "type": "box",
+   "x": 375.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b6_0",
+   "type": "box",
+   "x": 390.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b6_1",
+   "type": "box",
+   "x": 405.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b6_2",
+   "type": "box",
+   "x": 420.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b6_3",
+   "type": "box",
+   "x": 435.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b7_0",
+   "type": "box",
+   "x": 450.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b7_1",
+   "type": "box",
+   "x": 465.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b7_2",
+   "type": "box",
+   "x": 480.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "b7_3",
+   "type": "box",
+   "x": 495.0,
+   "y": 172,
+   "w": 13.0,
+   "h": 44,
+   "mono": true,
+   "size": 18,
+   "hidden": true,
+   "label": "0"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 280,
+   "y": 248,
+   "text": "",
+   "anchor": "middle",
+   "size": 21,
+   "mono": true,
+   "tone": "success",
+   "weight": "bold"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 280,
+   "y": 282,
+   "text": "",
+   "anchor": "middle",
+   "size": 20,
+   "tone": "muted"
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Write the 8 hex digits of 0x3F800000. Each hex digit is exactly 4 bits, so the 32 bits appear by lookup: 3 = 0011, F = 1111, 8 = 1000, 0 = 0000.",
+   "patches": [
+    {
+     "id": "b0_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b1_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b4_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b5_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b6_3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7_0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7_1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7_2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b7_3",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Field 1, the sign: the first bit of the first hex digit. Here it is 0, so the number is positive.",
+   "patches": [
+    {
+     "id": "b0_0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Field 2, the exponent: the remaining 3 bits of the first digit plus all 4 bits of the second minus its last: 0111111₂ = 127. True exponent 127 − 127 = 0.",
+   "patches": [
+    {
+     "id": "b0_1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "b0_2",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "b0_3",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "b1_0",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "b1_1",
+     "set": {
+      "tone": "info"
+     }
+    },
+    {
+     "id": "b1_2",
+     "set": {
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Field 3, the fraction: the last 23 bits, all zero here. The hidden leading 1 makes the significand 1.0.",
+   "patches": [
+    {
+     "id": "b1_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2_3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3_3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b4_3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b5_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b5_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b5_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b5_3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b6_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b6_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b6_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b6_3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b7_0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b7_1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b7_2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b7_3",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So 0x3F800000 = (+1) × 1.0₂ × 2⁰ = 1.0 exactly.",
+   "patches": [
+    {
+     "id": "cap",
+     "set": {
+      "text": "0x3F800000 = +1.0 × 2⁰ = 1.0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same word with the top bit set, 0xBF800000, is −1.0: only the sign bit changed.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "0xBF800000 = −1.0 (only bit 31 flipped)"
+     }
+    }
+   ]
+  }
+ ]
+}
