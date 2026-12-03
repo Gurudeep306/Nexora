@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "title": "Multiplying by a power of two on the hex word",
+ "width": 640,
+ "height": 410,
+ "narrow": {
+  "width": 360,
+  "height": 410
+ },
+ "intro": "The 32-bit word of 1.0, the constant 4 × 0x00800000, and their sum 0x41800000 = 16.0.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Multiplying a float by 2ᵏ: add k to the exponent field",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "×2ᵏ on the hex word",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "fields",
+   "type": "text",
+   "x": 44,
+   "y": 54,
+   "text": "s | exponent (8 bits) | fraction (23 bits)",
+   "size": 16,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 54,
+    "size": 14
+   }
+  },
+  {
+   "id": "wa",
+   "type": "bits",
+   "x": 44,
+   "y": 82,
+   "bits": "0011111110000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": false
+  },
+  {
+   "id": "wb",
+   "type": "bits",
+   "x": 44,
+   "y": 122,
+   "bits": "0000000000000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": false
+  },
+  {
+   "id": "wh",
+   "type": "text",
+   "x": 180,
+   "y": 104,
+   "text": "0x3F800000",
+   "only": "narrow",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "hidden": false,
+   "tone": "subject",
+   "narrow": {
+    "x": 180,
+    "y": 104,
+    "size": 15
+   }
+  },
+  {
+   "id": "wl",
+   "type": "text",
+   "x": 44,
+   "y": 72,
+   "text": "1.0  (e = 127)",
+   "size": 16,
+   "mono": true,
+   "hidden": false,
+   "tone": "muted",
+   "narrow": {
+    "x": 20,
+    "y": 72,
+    "size": 14
+   }
+  },
+  {
+   "id": "ka",
+   "type": "bits",
+   "x": 44,
+   "y": 168,
+   "bits": "0000001000000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "kb",
+   "type": "bits",
+   "x": 44,
+   "y": 208,
+   "bits": "0000000000000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "kh",
+   "type": "text",
+   "x": 180,
+   "y": 190,
+   "text": "0x02000000",
+   "only": "narrow",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "tone": "subject",
+   "narrow": {
+    "x": 180,
+    "y": 190,
+    "size": 15
+   }
+  },
+  {
+   "id": "kl",
+   "type": "text",
+   "x": 44,
+   "y": 158,
+   "text": "+ 4 × 0x00800000",
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "tone": "info",
+   "narrow": {
+    "x": 20,
+    "y": 158,
+    "size": 14
+   }
+  },
+  {
+   "id": "ra",
+   "type": "bits",
+   "x": 44,
+   "y": 254,
+   "bits": "0100000110000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "rb",
+   "type": "bits",
+   "x": 44,
+   "y": 294,
+   "bits": "0000000000000000",
+   "cell": 36,
+   "only": "wide",
+   "hidden": true
+  },
+  {
+   "id": "rh",
+   "type": "text",
+   "x": 180,
+   "y": 276,
+   "text": "0x41800000",
+   "only": "narrow",
+   "anchor": "middle",
+   "size": 17,
+   "mono": true,
+   "hidden": true,
+   "tone": "subject",
+   "narrow": {
+    "x": 180,
+    "y": 276,
+    "size": 15
+   }
+  },
+  {
+   "id": "rl",
+   "type": "text",
+   "x": 44,
+   "y": 244,
+   "text": "16.0  (e = 131)",
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "tone": "info",
+   "narrow": {
+    "x": 20,
+    "y": 244,
+    "size": 14
+   }
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 320,
+   "y": 342,
+   "text": "",
+   "anchor": "middle",
+   "size": 16,
+   "tone": "success",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 346,
+    "size": 14
+   }
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 320,
+   "y": 376,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "warning",
+   "narrow": {
+    "x": 180,
+    "y": 380,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "1.0 is 0x3F800000: sign 0, exponent field 127, fraction all zeros. The significand of 2ᵏ is 1.0, so multiplying by 2ᵏ changes only the exponent.",
+   "patches": [
+    {
+     "id": "wa",
+     "set": {
+      "highlight": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Multiply by 2⁴ = 16: add k = 4 to the exponent field, i.e. add 4 × 0x00800000 = 0x02000000 to the word.",
+   "patches": [
+    {
+     "id": "ka",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "kb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "kh",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "kl",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "0x3F800000 + 0x02000000 = 0x41800000: exponent field 131 = 127 + 4, so the value is 1.0 × 2⁴ = 16. ✓",
+   "patches": [
+    {
+     "id": "ra",
+     "set": {
+      "hidden": false,
+      "fill": "success",
+      "highlight": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "id": "rb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rh",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "rl",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "text": "0x41800000 = 16.0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The trick works only while the exponent field stays in 1…254. ∞ stays ∞; a denormal × 2 shifts the fraction left instead, because there is no hidden 1.",
+   "patches": [
+    {
+     "id": "lim",
+     "set": {
+      "text": "only while 1 ≤ e ≤ 254; denormals shift the fraction instead"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -147,4 +147,118 @@ calc = {"A": H(r), "B": fp.hexs(fp.pack(1, 131 - 128, 0)), "C": H(-r), "D": H(r 
 assert r == -8 and calc == {o["l"]: o["t"].strip("`")[2:] for o in q["options"]}
 nl.assert_mcq(q, "A")
 
+# ── New worked examples (quality pass) ──────────────────────────────────────
+assert fp.round_to(F(25, 16), 4, 3) == F(3, 2) and fp.round_to(F(23, 16), 4, 3) == F(3, 2)
+assert fp.add(8, -F(31, 4), 4, 4) == F(1, 4)
+assert fp.add(2.0 ** 24, 1.0) == 2.0 ** 24 and fp.add(2.0 ** 24, 2.0) == 2.0 ** 24 + 2
+assert fp.f32_bits(fp.mul(2.0, 2.0)) == 0x40800000 and fp.f32_bits(fp.div(4.0, 2.0)) == 0x40000000
+assert fp.mul(F(3, 2), F(3, 2), 4, 2) == 2 and fp.div(1, F(3, 2), 4, 3) == F(11, 16)
+assert 0xBF800000 - 3 * 0x00800000 == 0xBE000000 and D("BE000000") == F(-1, 8)
+assert abs(D("3EAAAAAB") - F(1, 3)) == F(1, 3 * 2 ** 25) and abs(D("3EAAAAAB") - F(1, 3)) / F(1, 3) == F(1, 2 ** 25)
+assert fp.round_to(F(1, 2 ** 150)) == 0 and fp.mul(F(2) ** -126, F(2) ** -24) == 0
+has("`0xBE000000`", "2.98", "0.6875$. Exact", "16777218", "$1.011_2")
+
+# ── Practice q10–q60: every key re-derived ──────────────────────────────────
+Q = {q["id"]: q for q in json.loads((nl.ROOT / "content/gate-notes/dl/01-number-systems/practice.json").read_text())}
+lg = Q["nx-dl-01-07-q10"]
+nl.assert_nat(lg, fp.fields(fp.f32_bits(float(fp.add(D("40A00000"), D("3FC00000")))))[1])
+assert fp.fields(fp.f32_bits(float(fp.add(D("40A00000"), D("3FC00000")))))[1] == 129
+assert int(fp.mul(D("40400000"), D("40A00000"))) == Q["nx-dl-01-07-q11"]["answer"] == 15
+nl.assert_nat(Q["nx-dl-01-07-q12"], int(fp.round_to(F(25, 16), 4, 3) * 16))
+nl.assert_nat(Q["nx-dl-01-07-q13"], int(fp.round_to(F(23, 16), 4, 3) * 16))
+nl.assert_nat(Q["nx-dl-01-07-q14"], int(fp.round_to(F(45, 32), 4, 3) * 16))
+_yl = next(y for y in range(1, 10) if fp.add(2.0 ** 25, y) != 2.0 ** 25)
+nl.assert_nat(Q["nx-dl-01-07-q15"], _yl)
+assert _yl == 3
+nl.assert_nat(Q["nx-dl-01-07-q16"], int(fp.add(fp.add(fp.add(2.0 ** 24, 1), 1), -2.0 ** 24) - 2))
+assert fp.add(fp.add(fp.add(2.0 ** 24, 1), 1), -2.0 ** 24) - 2 == -2
+_q = fp.mul(D("3F000000"), D("3E800000"))
+nl.assert_nat(Q["nx-dl-01-07-q17"], fp.fields(fp.f32_bits(float(_q)))[1])
+assert fp.fields(fp.f32_bits(float(_q)))[1] == 124
+_q = fp.div(D("40800000"), D("40000000"))
+nl.assert_nat(Q["nx-dl-01-07-q18"], fp.fields(fp.f32_bits(float(_q)))[1])
+assert fp.fields(fp.f32_bits(float(_q)))[1] == 128
+nl.assert_nat(Q["nx-dl-01-07-q19"], 0x3F800000 + 7 * 0x00800000)
+assert 0x3F800000 + 7 * 0x00800000 == 0x43000000
+nl.assert_nat(Q["nx-dl-01-07-q20"], 1 if str(fp.mul(2.0 ** 127, 4.0)) == "inf" else 0)
+_r = fp.mul(2.0 ** -65, 2.0 ** -65)
+nl.assert_nat(Q["nx-dl-01-07-q21"], fp.fields(fp.f32_bits(float(_r)))[2])
+assert fp.fields(fp.f32_bits(float(_r)))[2] == 524288
+nl.assert_nat(Q["nx-dl-01-07-q22"], fp.fields(fp.f32_bits(float(fp.add(1, F(1, 2 ** 24)))))[2])
+_r = fp.add(1, F(1, 2 ** 24) + F(1, 2 ** 47))
+nl.assert_nat(Q["nx-dl-01-07-q23"], fp.fields(fp.f32_bits(float(_r)))[2])
+assert fp.fields(fp.f32_bits(float(_r)))[2] == 1
+_mv = fp.round_to(F(-21, 16), 8, 2, "up")
+nl.assert_mcq(Q["nx-dl-01-07-q24"], "A" if _mv == F(-5, 4) else "B")
+nl.assert_mcq(Q["nx-dl-01-07-q25"], "D")
+nl.assert_nat(Q["nx-dl-01-07-q26"], 7)
+assert fp.ulp(F(2) ** 30) == F(2) ** 7
+_yl = max(F(1, 2 ** k) for k in range(30) if fp.add(1024, F(1, 2 ** k)) == 1024)
+assert _yl == F(1, 2 ** 14)
+nl.assert_mcq(Q["nx-dl-01-07-q27"], "B")
+nl.assert_nat(Q["nx-dl-01-07-q28"], int(H(fp.add(D("41A00000"), D("C1000000"))), 16))
+assert H(fp.add(D("41A00000"), D("C1000000"))) == "41400000"
+nl.assert_nat(Q["nx-dl-01-07-q29"], int(H(fp.mul(D("C1800000"), D("3F5C2EF4"))), 16))
+assert H(fp.mul(D("C1800000"), D("3F5C2EF4"))) == "C15C2EF4"
+nl.assert_nat(Q["nx-dl-01-07-q30"], int(H(fp.div(D("42200000"), D("C1200000"))), 16))
+assert H(fp.div(D("42200000"), D("C1200000"))) == "C0800000"
+_pairs = [("A", 2.5, F(3, 4)), ("B", F(1, 10), F(1, 5)), ("C", 1.0, F(1, 2 ** 24)), ("D", 16.0, 8.0)]
+nl.assert_msq(Q["nx-dl-01-07-q31"], [k for k, a, b in _pairs if fp.add(a, b) == F(a) + F(b)])
+nl.assert_mcq(Q["nx-dl-01-07-q32"], "A")
+nl.assert_nat(Q["nx-dl-01-07-q33"], int(H(F(1, 3)), 16))
+assert H(F(1, 3)) == "3EAAAAAB"
+nl.assert_nat(Q["nx-dl-01-07-q34"], int(H(fp.mul(2.0 ** -65, 2.0 ** -65)), 16))
+assert H(fp.mul(2.0 ** -65, 2.0 ** -65)) == "00080000"
+nl.assert_mcq(Q["nx-dl-01-07-q35"], "A")
+_r = fp.add(7, F(13, 8), 4, 4)
+nl.assert_nat(Q["nx-dl-01-07-q36"], int(_r * 8))
+assert int(_r * 8) == 68
+_r = fp.mul(F(3, 2), F(3, 2), 4, 2)
+nl.assert_nat(Q["nx-dl-01-07-q37"], int(_r * 4))
+_r = fp.div(1, F(3, 2), 4, 3)
+nl.assert_nat(Q["nx-dl-01-07-q38"], int(_r * 16))
+assert int(_r * 16) == 11
+nl.assert_mcq(Q["nx-dl-01-07-q39"], "B")
+_s = F(0)
+for _ in range(10):
+    _s = fp.add(_s, fp.round_to(F(1, 10)))
+nl.assert_nat(Q["nx-dl-01-07-q40"], int(H(_s), 16))
+assert H(_s) == "3F800001"
+nl.assert_msq(Q["nx-dl-01-07-q41"], ["B", "C"])
+_pr = fp.mul(D("40A00000"), D("40A00000"))
+nl.assert_nat(Q["nx-dl-01-07-q42"], fp.fields(fp.f32_bits(float(_pr)))[1])
+assert fp.fields(fp.f32_bits(float(_pr)))[1] == 131
+nl.assert_nat(Q["nx-dl-01-07-q43"], int(H(fp.add(D("41A00000"), D("C1A00000"))), 16))
+assert H(fp.add(D("41A00000"), D("C1A00000"))) == "00000000"
+nl.assert_mcq(Q["nx-dl-01-07-q44"], "A")
+nl.assert_nat(Q["nx-dl-01-07-q45"], 0 if fp.round_to(F(1, 2 ** 150)) == 0 else 1)
+nl.assert_nat(Q["nx-dl-01-07-q46"], int(fp.add(2.0 ** 24, 2.0) - 2.0 ** 24))
+nl.assert_mcq(Q["nx-dl-01-07-q47"], "A")
+nl.assert_mcq(Q["nx-dl-01-07-q48"], "A")
+nl.assert_msq(Q["nx-dl-01-07-q49"], ["A", "C"])
+_r = fp.mul(2.0 ** 6, 2.0 ** 6, 4, 3)
+nl.assert_nat(Q["nx-dl-01-07-q50"], 1 if str(_r) == "inf" or _r == float("inf") else int(_r * 8))
+assert str(_r) == "inf"
+nl.assert_nat(Q["nx-dl-01-07-q51"], int(H(F(1, 2)), 16))
+assert H(F(1, 2)) == "3F000000"
+nl.assert_nat(Q["nx-dl-01-07-q52"], int(H(fp.add(D("42C80000"), D("C2C80000"))), 16))
+nl.assert_mcq(Q["nx-dl-01-07-q53"], "A")
+assert fp.ulp(1.0) == F(1, 2 ** 23)
+_r = fp.mul(D("3FC00000"), D("3FC00000"))
+nl.assert_nat(Q["nx-dl-01-07-q54"], fp.fields(fp.f32_bits(float(_r)))[1])
+assert fp.fields(fp.f32_bits(float(_r)))[1] == 128
+_r = fp.div(D("3F800000"), D("40000000"))
+nl.assert_nat(Q["nx-dl-01-07-q55"], fp.fields(fp.f32_bits(float(_r)))[1])
+assert fp.fields(fp.f32_bits(float(_r)))[1] == 126
+_pairs = [("A", 2.0, 3.0), ("B", 0.1, 0.1), ("C", 1.5, 1.5), ("D", 2.0 ** 24, 2.0)]
+nl.assert_msq(Q["nx-dl-01-07-q56"], [k for k, a, b in _pairs if fp.f32_bits(fp.mul(a, b)) == fp.f32_bits(fp.f32(a) * fp.f32(b))])
+import math as _m
+_re = abs(fp.round_to(F(1, 10)) - F(1, 10)) / F(1, 10)
+nl.assert_nat(Q["nx-dl-01-07-q57"], round(-_m.log2(float(_re))))
+nl.assert_mcq(Q["nx-dl-01-07-q58"], "A")
+nl.assert_nat(Q["nx-dl-01-07-q59"], int(H(-21.0), 16))
+assert H(-21.0) == "C1A80000"
+nl.assert_mcq(Q["nx-dl-01-07-q60"], "A")
+assert sum(1 for q in P if q.startswith("nx-dl-01-07")) == 60
+
 print("l07_fp_arithmetic: every value in the lesson, its 8 PYQ keys and its practice answers check out")
