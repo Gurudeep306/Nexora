@@ -658,8 +658,8 @@ def five_var_map():
     k0 = KMap("a", 4, list("BCDE"), 70, 100, 46, 92, 92, 44, ones=sub[0])
     k1 = KMap("b", 4, list("BCDE"), 390, 100, 46, 92, 352, 44, ones=sub[1])
     els = [*heads("Five variables: two 4-variable maps, A = 0 and A = 1", "Five variables: two maps", W_)]
-    els.append(text("ta", 70 + 92, 50, "A = 0", {"x": 92 + 88, "y": 50}, anchor="middle", size=15, weight="bold", tone="accent"))
-    els.append(text("tb", 390 + 92, 50, "A = 1", {"x": 92 + 88, "y": 310}, anchor="middle", size=15, weight="bold", tone="accent"))
+    els.append(text("ta", 70 + 92, 50, "A = 0", {"x": 92 + 88, "y": 43}, anchor="middle", size=15, weight="bold", tone="accent"))
+    els.append(text("tb", 390 + 92, 50, "A = 1", {"x": 92 + 88, "y": 302}, anchor="middle", size=15, weight="bold", tone="accent"))
     els += k0.elements() + k1.elements()
     cubes = [ml.parse_term(t, V5) for t in ("C'E'", "BD", "A'CDE")]
     for k, c in enumerate(cubes):
@@ -843,8 +843,8 @@ def multi_output_sharing():
     k1 = KMap("a", 3, V3, 60, 110, 52, 92, 92, 48, ones=f1)
     k2 = KMap("b", 3, V3, 380, 110, 52, 92, 300, 48, ones=f2)
     els = [*heads("Two outputs, one shared product term", "Two outputs sharing a term", W_)]
-    els.append(text("ta", 60 + 104, 54, "f₁ = Σm(1, 3, 7)", {"x": 180, "y": 54}, anchor="middle", size=15, weight="bold", tone="accent"))
-    els.append(text("tb", 380 + 104, 54, "f₂ = Σm(3, 6, 7)", {"x": 180, "y": 258}, anchor="middle", size=15, weight="bold", tone="accent"))
+    els.append(text("ta", 60 + 104, 54, "f₁ = Σm(1, 3, 7)", {"x": 180, "y": 44}, anchor="middle", size=15, weight="bold", tone="accent"))
+    els.append(text("tb", 380 + 104, 54, "f₂ = Σm(3, 6, 7)", {"x": 180, "y": 248}, anchor="middle", size=15, weight="bold", tone="accent"))
     els += k1.elements() + k2.elements()
     a1, bc, ab = (ml.parse_term(t, V3) for t in ("A'C", "BC", "AB"))
     els += k1.loops("P", a1, 0) + k1.loops("S", bc, 1, tone="warning") + k2.loops("Q", ab, 0, tone="info") + k2.loops("T", bc, 1, tone="warning")

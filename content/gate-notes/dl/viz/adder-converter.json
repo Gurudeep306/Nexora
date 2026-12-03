@@ -109,14 +109,14 @@
    "id": "l3",
    "type": "text",
    "x": 72.0,
-   "y": 154.0,
+   "y": 146.0,
    "text": "b3",
    "size": 14,
    "anchor": "end",
    "mono": true,
    "narrow": {
     "x": 34.0,
-    "y": 92.0,
+    "y": 85.0,
     "size": 12
    }
   },
@@ -124,14 +124,14 @@
    "id": "l2",
    "type": "text",
    "x": 72.0,
-   "y": 168.0,
+   "y": 176.0,
    "text": "b2",
    "size": 14,
    "anchor": "end",
    "mono": true,
    "narrow": {
     "x": 34.0,
-    "y": 104.0,
+    "y": 111.0,
     "size": 12
    }
   },
