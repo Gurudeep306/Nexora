@@ -86,6 +86,29 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
   }
 }
 
+/** Roughly where an element's ink sits, labels and axis ticks included (for placing small tags). */
+function footprint(el: VizElement): Box | null {
+  if (el.type === 'text') {
+    const size = el.size ?? 15
+    const w = el.text.length * size * 0.55
+    const x = el.anchor === 'middle' ? el.x - w / 2 : el.anchor === 'end' ? el.x - w : el.x
+    return { x, y: el.y - size * 0.7, w, h: size * 1.4 }
+  }
+  const b = bounds(el)
+  if (!b || !('x' in b)) return b && 'r' in b ? { x: b.cx - b.r, y: b.cy - b.r, w: 2 * b.r, h: 2 * b.r } : null
+  const label = 'label' in el && typeof el.label === 'string' && el.label ? el.label : ''
+  let { x, y, w, h } = b
+  if (label && (el.type === 'gantt' || el.type === 'queue' || el.type === 'chart')) {
+    y -= 24
+    h += 24
+    w = Math.max(w, label.length * 7.5)
+  }
+  if (el.type === 'gantt') h += 22
+  return { x, y, w, h }
+}
+
+const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
 const CODE_PAD = 8
 const codeHeight = (el: VizCode) => el.lines.length * el.lineH + CODE_PAD * 2
 
@@ -390,8 +413,8 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           ))}
           {el.cursor !== undefined && el.cursor >= el.t0 && el.cursor <= el.t1 && (
             <g>
-              <line x1={X(el.cursor)} y1={el.y - 8} x2={X(el.cursor)} y2={base + 6} stroke={TONE.accent} strokeWidth={2} />
-              <polygon points={`${X(el.cursor) - 5},${el.y - 14} ${X(el.cursor) + 5},${el.y - 14} ${X(el.cursor)},${el.y - 7}`} fill={TONE.accent} />
+              <line x1={X(el.cursor)} y1={el.y - 1} x2={X(el.cursor)} y2={base + 6} stroke={TONE.accent} strokeWidth={2} />
+              <polygon points={`${X(el.cursor) - 5},${el.y - 6} ${X(el.cursor) + 5},${el.y - 6} ${X(el.cursor)},${el.y + 1}`} fill={TONE.accent} />
             </g>
           )}
         </>
@@ -411,6 +434,13 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
         slots.push(<rect key={`s${i}`} x={sx} y={sy} width={cw} height={ch} rx={4} fill="none" stroke="var(--color-text-muted)" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="3 4" />)
       }
       const fsz = el.mono ? Math.min(15, ch * 0.42) : Math.min(15, ch * 0.45)
+      // "front" goes under the first slot, else to its left, else a quiet bar: never over another label.
+      let frontSpot: 'below' | 'left' | 'bar' = 'below'
+      if (isQ) {
+        const others = [...byId.values()].filter((o) => o.id !== el.id && o.type !== 'arrow' && o.type !== 'loop').map(footprint).filter((b): b is Box => !!b)
+        const free = (z: Box) => !others.some((b) => overlaps(z, b))
+        if (!free({ x: el.x + cw / 2 - 18, y: el.y + ch + 5, w: 36, h: 17 })) frontSpot = el.x >= 44 && free({ x: el.x - 44, y: el.y + ch / 2 - 8, w: 40, h: 16 }) ? 'left' : 'bar'
+      }
       return (
         <>
           {slots}
@@ -430,7 +460,14 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           })}
           {el.items.length > 0 &&
             (isQ ? (
-              <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={12} color="var(--color-text-muted)" />
+              frontSpot === 'below' ? (
+                <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={12} color="var(--color-text-muted)" />
+              ) : frontSpot === 'left' ? (
+                <Label x={el.x - 6} y={el.y + ch / 2} text="front" size={12} color="var(--color-text-muted)" anchor="end" />
+              ) : (
+                // No room for the word: a short bar on the first slot's outer edge marks the front.
+                <rect x={el.x - 4} y={el.y + 6} width={2.5} height={ch - 12} rx={1.25} fill="var(--color-text-muted)" />
+              )
             ) : (
               <g className="nxv-move" style={{ transform: `translate(${el.x + el.w + 8}px, ${el.y + (cap - el.items.length) * ch + ch / 2}px)` }}>
                 <text x={0} y={0} dominantBaseline="central" className="nxv-hand" fontSize={12} fill="var(--color-text-muted)">
@@ -567,7 +604,7 @@ export function VizScene({
           style={{ opacity: el.hidden ? 0 : (el.opacity ?? 1) }}
           aria-hidden="true"
         >
-          <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' ? byId : NO_ELEMENTS} sketch={sketch} />
+          <Element el={el} byId={el.type === 'arrow' || el.type === 'loop' || el.type === 'queue' ? byId : NO_ELEMENTS} sketch={sketch} />
         </g>
       ))}
     </svg>

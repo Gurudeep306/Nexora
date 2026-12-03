@@ -1,0 +1,602 @@
+{
+ "version": 1,
+ "title": "The vector table dispatches every trap and interrupt",
+ "width": 640,
+ "height": 430,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "Six events, six vector numbers. Hardware saves PC+PSW, sets kernel mode, jumps via the table; the handler runs in kernel mode; IRET returns.",
+ "elements": [
+  {
+   "id": "vt",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "vector",
+     "source",
+     "kind"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "ev",
+   "type": "node",
+   "cx": 80,
+   "cy": 300,
+   "r": 30,
+   "label": "event",
+   "tone": "warning",
+   "fill": "warning",
+   "size": 11,
+   "narrow": {
+    "cx": 60,
+    "cy": 270,
+    "r": 26,
+    "size": 10
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "node",
+   "cx": 220,
+   "cy": 300,
+   "r": 32,
+   "label": "CPU",
+   "tone": "ink",
+   "fill": "none",
+   "size": 12,
+   "narrow": {
+    "cx": 170,
+    "cy": 270,
+    "r": 28,
+    "size": 11
+   }
+  },
+  {
+   "id": "hdl",
+   "type": "box",
+   "x": 380,
+   "y": 270,
+   "w": 200,
+   "h": 60,
+   "label": "interrupt handler",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 12,
+   "narrow": {
+    "x": 200,
+    "y": 240,
+    "w": 130,
+    "h": 56,
+    "size": 10
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "ev",
+   "to": "cpu",
+   "label": "IRQ / trap"
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "cpu",
+   "to": "vt",
+   "label": "vector"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "vt",
+   "to": "hdl",
+   "label": "jump",
+   "tone": "accent"
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "hdl",
+   "to": "cpu",
+   "label": "iret",
+   "tone": "success"
+  },
+  {
+   "id": "stk",
+   "type": "stack",
+   "x": 530,
+   "y": 240,
+   "w": 90,
+   "cellH": 22,
+   "items": [],
+   "cap": 4,
+   "label": "kernel stack",
+   "narrow": {
+    "x": 10,
+    "y": 340,
+    "w": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 400,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 472,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Vector 0: divide error — a exception. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 0: divide error (exception)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Vector 14: page fault — a exception. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ],
+       [
+        "14",
+        "page fault",
+        "exception"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 14: page fault (exception)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Vector 32: timer (IRQ0) — a hardware interrupt. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ],
+       [
+        "14",
+        "page fault",
+        "exception"
+       ],
+       [
+        "32",
+        "timer (IRQ0)",
+        "hw irq"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 32: timer (IRQ0) (hardware interrupt)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Vector 33: keyboard (IRQ1) — a hardware interrupt. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ],
+       [
+        "14",
+        "page fault",
+        "exception"
+       ],
+       [
+        "32",
+        "timer (IRQ0)",
+        "hw irq"
+       ],
+       [
+        "33",
+        "keyboard (IRQ1)",
+        "hw irq"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 33: keyboard (IRQ1) (hardware interrupt)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Vector 34: disk (IRQ2) — a hardware interrupt. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ],
+       [
+        "14",
+        "page fault",
+        "exception"
+       ],
+       [
+        "32",
+        "timer (IRQ0)",
+        "hw irq"
+       ],
+       [
+        "33",
+        "keyboard (IRQ1)",
+        "hw irq"
+       ],
+       [
+        "34",
+        "disk (IRQ2)",
+        "hw irq"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 34: disk (IRQ2) (hardware interrupt)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Vector 128: system call (trap) — a software interrupt. Whether it comes from a device (IRQ line), the MMU (page fault) or the CPU itself (system-call trap), the hardware does the same thing: read the vector number.",
+   "patches": [
+    {
+     "id": "vt",
+     "set": {
+      "rows": [
+       [
+        "vector",
+        "source",
+        "kind"
+       ],
+       [
+        "0",
+        "divide error",
+        "exception"
+       ],
+       [
+        "14",
+        "page fault",
+        "exception"
+       ],
+       [
+        "32",
+        "timer (IRQ0)",
+        "hw irq"
+       ],
+       [
+        "33",
+        "keyboard (IRQ1)",
+        "hw irq"
+       ],
+       [
+        "34",
+        "disk (IRQ2)",
+        "hw irq"
+       ],
+       [
+        "128",
+        "system call (trap)",
+        "sw int"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "vector 128: system call (trap) (software interrupt)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the event fires, the hardware saves the interrupted PC and PSW on the kernel stack and sets the mode bit to 0 — the kernel takes over before the next user instruction runs.",
+   "patches": [
+    {
+     "id": "stk",
+     "set": {
+      "items": [
+       "PSW",
+       "PC"
+      ]
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PC+PSW saved, mode bit -> 0 (kernel)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU reads the vector number and jumps to the handler address stored in the vector table (the dispatch). This is why the table is also called the interrupt descriptor table.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "hdl",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "interrupt handler"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "dispatch via vector table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The handler runs in KERNEL mode — it may touch devices, memory management and other processes' state. Every event kind here (interrupt, exception, system call) flips the mode bit exactly twice: in on the event, out on IRET.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "every event: 2 mode flips (in + out)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the handler finishes it executes IRET (privileged): the hardware pops PC and PSW from the kernel stack, restores the mode bit to 1, and the interrupted user program resumes exactly where it stopped.",
+   "patches": [
+    {
+     "id": "stk",
+     "set": {
+      "items": []
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "hdl",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "interrupt handler"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "resumed"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IRET: PC/PSW restored, back to user mode",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE 2001 asks exactly this: a device, the timer and power failure all interrupt a running process (hardware IRQ lines); the scheduler process does NOT — it is just kernel code that runs after some interrupt, not an interrupt source itself.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "device/timer/power = interrupts; scheduler = not one",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

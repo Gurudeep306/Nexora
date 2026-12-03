@@ -1,0 +1,1185 @@
+{
+ "version": 1,
+ "title": "Program structure: row-major vs column-major traversal of the same array",
+ "width": 640,
+ "height": 560,
+ "narrow": {
+  "width": 340,
+  "height": 560,
+  "below": 560
+ },
+ "intro": "int A[8][8] stored row-major, one row per page, 6 frames with LRU. Row traversal vs column traversal: count the faults of each.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "int A[8][8], row-major; 1 row = 1 page; 6 frames, LRU",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "grid",
+   "type": "grid",
+   "x": 20,
+   "y": 80,
+   "rows": 8,
+   "cols": 8,
+   "cell": 34,
+   "mono": true,
+   "values": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "2",
+     "2",
+     "2",
+     "2",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "3",
+     "3",
+     "3",
+     "3",
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4"
+    ],
+    [
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5",
+     "5"
+    ],
+    [
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "7",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7"
+    ]
+   ],
+   "narrow": {
+    "x": 10,
+    "y": 76,
+    "cell": 30
+   }
+  },
+  {
+   "id": "path",
+   "type": "text",
+   "x": 20,
+   "y": 382,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 346,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 412,
+   "w": 600,
+   "h": 110,
+   "bars": [
+    {
+     "label": "row-major",
+     "value": 0,
+     "tone": "success"
+    },
+    {
+     "label": "col-major",
+     "value": 0,
+     "tone": "danger"
+    }
+   ],
+   "max": 64,
+   "unit": " faults",
+   "label": "page faults",
+   "narrow": {
+    "x": 10,
+    "y": 372,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 552,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 512,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The array A[8][8] is stored ROW-major: element A[r][c] sits at offset r*8 + c. With one row (8 ints) per page, row r IS page r — the grid shows each cell's page number. Same data, same frames: only the traversal order will change.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "cell (r,c) lives on page r — number in cell = page"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 0. Accesses A[0][0..7] all live on page 0. First touch of page 0 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 0: page 0 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 0 = page 0: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 1. Accesses A[1][0..7] all live on page 1. First touch of page 1 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 1: page 1 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 1 = page 1: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 2. Accesses A[2][0..7] all live on page 2. First touch of page 2 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 2: page 2 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 2 = page 2: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 3. Accesses A[3][0..7] all live on page 3. First touch of page 3 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 3: page 3 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 3 = page 3: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 4. Accesses A[4][0..7] all live on page 4. First touch of page 4 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 4: page 4 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 4 = page 4: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 5. Accesses A[5][0..7] all live on page 5. First touch of page 5 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 5: page 5 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 5 = page 5: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 6. Accesses A[6][0..7] all live on page 6. First touch of page 6 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 6: page 6 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 6 = page 6: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major step: row 7. Accesses A[7][0..7] all live on page 7. First touch of page 7 -> one fault; the other 7 accesses of the row hit.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        7,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "row 7: page 7 ×8 accesses (1 fault + 7 hits)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "traversing row 7 = page 7: reused while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Row-major total: pages 0…7 touched in order, 8 accesses each -> 8 faults (one per page, with 6 frames the early pages may be evicted late but each page is finished before moving on).",
+   "patches": [
+    {
+     "id": "path",
+     "set": {
+      "text": "row order pages: 0×8, 1×8, …, 7×8  ->  8 faults"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "row-major",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "col-major",
+        "value": 0,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "row-major: 8 faults — each page reused 8 times while resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 0. Accesses A[0..7][0] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 0: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 0 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 1. Accesses A[0..7][1] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 1: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 1 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 2. Accesses A[0..7][2] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 2: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 2 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 3. Accesses A[0..7][3] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 3: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 3 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 4. Accesses A[0..7][4] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 4: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 4 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 5. Accesses A[0..7][5] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 5: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 5 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 6. Accesses A[0..7][6] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        7,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 6: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 6 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major step: column 7. Accesses A[0..7][7] jump 8 elements each — pages 0,1,2,…,7 in one column. With only 6 frames, page 0 was already evicted by the time the next column starts.",
+   "patches": [
+    {
+     "id": "grid",
+     "set": {
+      "highlight": [
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        7,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "path",
+     "set": {
+      "text": "col 7: pages 0,1,…,7 (8 faults)",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "column 7 touches all 8 pages; 6 frames -> every one faults"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Column-major total: every column touches all 8 pages and 6 < 8 frames, so every access faults: 64 faults.",
+   "patches": [
+    {
+     "id": "path",
+     "set": {
+      "text": "col order pages: 0,1,…,7,0,1,…  ->  64 faults",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "row-major",
+        "value": 8,
+        "tone": "success"
+       },
+       {
+        "label": "col-major",
+        "value": 64,
+        "tone": "danger"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "col-major: 64 faults — stride = page size, nothing stays resident"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same array, same 6 frames, same LRU: 8 faults vs 64 faults — an 8x difference made purely by program structure. This is why 'program structure affects page faults' is a real GATE topic: traverse arrays in their storage order, keep data structures compact, and the working set shrinks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "8 vs 64 faults — structure alone changes faults 8x",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

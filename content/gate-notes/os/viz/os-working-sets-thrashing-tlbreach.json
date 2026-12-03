@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "title": "TLB reach vs the working set: resident pages can still miss the TLB",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "TLB with 128 entries, 4096 B pages: reach = 524288 B. A working set of 200 pages needs 819200 B. Compare.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "TLB reach vs working set",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "h": 170,
+   "bars": [
+    {
+     "label": "TLB reach",
+     "value": 0,
+     "tone": "accent"
+    },
+    {
+     "label": "working set",
+     "value": 0,
+     "tone": "warning"
+    }
+   ],
+   "max": 819200,
+   "unit": " B",
+   "label": "bytes covered",
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 290,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 300,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The TLB is a cache of translations, not of pages. Its size decides how much of memory it can vouch for at once. Here: 128 entries, page size 4096 B = 4 KB.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "TLB: 128 entries × 4 KB pages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "TLB reach = entries × page size = 128 × 4096 = 524288 B = 0.5 MB. That is the total memory whose translations can be cached: exactly 128 pages.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "TLB reach",
+        "value": 524288,
+        "tone": "accent"
+       },
+       {
+        "label": "working set",
+        "value": 0,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "reach = 128 × 4096 B = 0.5 MB = 128 pages"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The process's working set is 200 pages, i.e. 200 × 4096 B = 819200 B = 0.7812 MB of address space.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "TLB reach",
+        "value": 524288,
+        "tone": "accent"
+       },
+       {
+        "label": "working set",
+        "value": 819200,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "WS = 200 pages = 0.7812 MB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare: reach 0.5 MB vs working set 0.7812 MB. The bar sticks out past the reach — the working set is bigger than what the TLB can cache (200 pages > 128 entries).",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "WS 0.7812 MB > reach 0.5 MB: TLB cannot cover the WS"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The pages themselves ARE all in memory — zero page faults. But references to the 72 pages outside the reach MISS the TLB every time and pay a page-table walk in memory.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "72 pages resident but never TLB-cached: miss + walk, NO fault"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Locality keeps the FAULT rate low, but the TLB HIT rate is capped by reach = entries × page size. These are two different caches with two different sizes — do not confuse them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "fault rate capped by frames; TLB hit rate capped by reach"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What if the TLB had 256 entries instead? Reach = 256 × 4096 = 1048576 B = 1 MB ≥ the working set 0.7812 MB — now tlb_covers_ws(256, 4096, 200) = True and every working-set page can stay cached: full hit rate, still zero faults.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "TLB reach",
+        "value": 1048576,
+        "tone": "success"
+       },
+       {
+        "label": "working set",
+        "value": 819200,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "256 entries: reach 1 MB >= WS -> full TLB coverage"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Rules: a TLB hit implies the page is in memory (a hit can never fault); a page in memory does NOT imply a TLB hit. tlb_covers_ws(128, 4096, 200) = False here. Fixes: more entries, bigger pages, or per-process TLBs with ASIDs.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "hit => present; present =/> hit. reach 0.5 MB < WS 0.7812 MB",
+      "weight": "bold",
+      "tone": "warning"
+     }
+    }
+   ]
+  }
+ ]
+}

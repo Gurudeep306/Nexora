@@ -1,0 +1,222 @@
+{
+ "version": 1,
+ "title": "The minimum number of frames a process needs",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 290,
+  "below": 560
+ },
+ "intro": "An instruction whose operand can straddle a page boundary needs two frames. With one frame it faults forever.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "minimum frames: an instruction that straddles pages",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 10
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 70,
+   "w": 600,
+   "lineH": 24,
+   "lines": [
+    "mov rax,[2050]  ; page 2 off 2",
+    "add rax,[4098]  ; page 4 off 2",
+    "; needs 2 frames minimum"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "fr",
+   "type": "text",
+   "x": 20,
+   "y": 170,
+   "text": "",
+   "size": 12,
+   "anchor": "start",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 10,
+    "y": 180,
+    "size": 11
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 220,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 240,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every process needs a MINIMUM number of frames. What sets it? The instruction set architecture — how many different pages a single instruction can touch.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "minimum frames per process: decided by the ISA"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Example with 1 KB pages: address 2050 = page 2, offset 2 (2×1024 + 2 = 2050). So `mov rax, [2050]` touches page 2.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "2050 = 2×1024 + 2 -> page 2, offset 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "split: page = addr // 1024, offset = addr % 1024"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Address 4098 = 4×1024 + 2 = page 4, offset 2. The `add` touches page 4. One instruction now needs pages 2 AND 4 resident at once — at least 2 frames.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "text": "4098 = 4×1024 + 2 -> page 4, offset 2; need pages 2 and 4"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "one instruction, two pages -> minimum 2 frames"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 2 frames: page 2 faults into frame 0, page 4 faults into frame 1, the instruction completes. 2 faults, then hits.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "text": "2 frames: page2 F -> frame0, page4 F -> frame1, done",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "enough frames -> instruction completes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With only 1 frame: page 2 faults in (frame 0), the retry faults on page 4 — evicting page 2 — the retry faults on page 2 again — evicting page 4 — forever.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "text": "1 frame: page2 F, page4 F (evicts 2), page2 F (evicts 4), ...",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "round-robin eviction between the two pages: 100% fault rate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The instruction can NEVER complete with 1 frame — the process thrashes on a single instruction, swapping the same two pages in and out forever while the CPU waits on disk.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "below the minimum -> infinite fault loop (thrashing of one instruction)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the OS must guarantee every process at least the minimum number of frames before letting it run — otherwise the process can only thrash. Frame-allocation schemes (equal / proportional) are always clamped at this minimum.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "text": "allocation schemes are clamped at the ISA minimum"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "every process gets >= min frames, or it cannot run at all"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the minimum frames per process is decided by the ISA (how many pages one instruction can touch), NOT by RAM size, page size or process count — GATE 2004's answer. The OS must give every process at least this many frames before it can run.",
+   "patches": [
+    {
+     "id": "fr",
+     "set": {
+      "text": "min frames: from the ISA, not RAM/page size",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "min frames from the ISA; below it: permanent thrashing",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

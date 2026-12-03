@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "title": "PYQ 1999: what hardware must a multi-user OS have?",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 340,
+  "height": 274,
+  "below": 560
+ },
+ "intro": "GATE 1999 (MSQ): a multi-user, multi-processing OS cannot be implemented on hardware without which of these? The test: protection vs performance.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 244,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "evaluate every option against the mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Address translation (MMU): REQUIRED. Without it, two users' processes could read and overwrite each other's memory — protection is impossible.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: required (memory protection)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "DMA for disk transfer: not required for multi-user operation. DMA is a performance feature; programmed I/O works too, just slower.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ],
+       [
+        "B",
+        "DMA for disk transfer",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: not required (performance only)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dual mode: REQUIRED. Without a privileged/non-privileged split, any user program could execute I/O, halt the CPU or clear memory — no isolation between users.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ],
+       [
+        "B",
+        "DMA for disk transfer",
+        "no"
+       ],
+       [
+        "C",
+        "two CPU modes (priv + non-priv)",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: required (mode protection)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Demand paging: NOT required. A multi-user OS can run with swapping or even no virtual memory; paging on demand is a memory-management policy, not a protection primitive. GATE 1999 answer: A and C.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ],
+       [
+        "B",
+        "DMA for disk transfer",
+        "no"
+       ],
+       [
+        "C",
+        "two CPU modes (priv + non-priv)",
+        "yes"
+       ],
+       [
+        "D",
+        "Demand paging",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: not required (policy, not protection)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crossing out: the false options fail for the reason just given — usually an 'always/never' that the mechanism does not support. Only the options whose mechanism is unconditional survive.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ],
+       [
+        "B",
+        "DMA for disk transfer",
+        "no"
+       ],
+       [
+        "C",
+        "two CPU modes (priv + non-priv)",
+        "yes"
+       ],
+       [
+        "D",
+        "Demand paging",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "false options crossed out (verdict column)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer A, C. Multi-user protection needs address translation (isolation of memory) and dual mode (isolation of privileged instructions). DMA and demand paging are conveniences, not requirements.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "Address translation",
+        "yes"
+       ],
+       [
+        "B",
+        "DMA for disk transfer",
+        "no"
+       ],
+       [
+        "C",
+        "two CPU modes (priv + non-priv)",
+        "yes"
+       ],
+       [
+        "D",
+        "Demand paging",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: A, C",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tip: for mode/kernel questions, always ask two things — does the event transfer control to the kernel (a trap/interrupt), and does it change WHICH process runs (a context switch)? Most wrong options confuse the two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap vs context switch — keep them apart"
+     }
+    }
+   ]
+  }
+ ]
+}

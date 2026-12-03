@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "title": "PYQ 2021: which C library calls ALWAYS invoke a system call?",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 340,
+  "height": 274,
+  "below": 560
+ },
+ "intro": "GATE 2021 (MSQ), single-threaded UNIX/Linux process: exit, malloc, sleep, strlen. Test each: can it be done entirely in user mode?",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 200,
+   "cellH": 24,
+   "rows": [
+    [
+     "opt",
+     "statement",
+     "verdict"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 244,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the question carefully, then watch each option get a verdict one by one. The trap in most of these is an absolute word ('always', 'never', 'only') — check it against the mechanism.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "evaluate every option against the mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "exit() must end the process — only the kernel can do that, so it always traps (exit_group).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A: always (exit_group)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "malloc() usually just carves a block out of the existing heap in user memory; it calls brk/mmap only when the heap must grow. Not always a system call.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ],
+       [
+        "B",
+        "malloc",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B: only if heap grows",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "sleep() must wait on the kernel's timer — no user-mode code can park the process, so it always traps (nanosleep).",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ],
+       [
+        "B",
+        "malloc",
+        "no"
+       ],
+       [
+        "C",
+        "sleep",
+        "yes"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "C: always (nanosleep)",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "strlen() is a pure user-mode loop over memory. It never traps. GATE 2021 answer: A and C.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ],
+       [
+        "B",
+        "malloc",
+        "no"
+       ],
+       [
+        "C",
+        "sleep",
+        "yes"
+       ],
+       [
+        "D",
+        "strlen",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D: never — pure loop",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Crossing out: the false options fail for the reason just given — usually an 'always/never' that the mechanism does not support. Only the options whose mechanism is unconditional survive.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ],
+       [
+        "B",
+        "malloc",
+        "no"
+       ],
+       [
+        "C",
+        "sleep",
+        "yes"
+       ],
+       [
+        "D",
+        "strlen",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "false options crossed out (verdict column)",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Answer A, C: exit and sleep cannot be done in user mode, so they always trap. malloc (warm heap) and strlen (pure loop) do not.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "opt",
+        "statement",
+        "verdict"
+       ],
+       [
+        "A",
+        "exit",
+        "yes"
+       ],
+       [
+        "B",
+        "malloc",
+        "no"
+       ],
+       [
+        "C",
+        "sleep",
+        "yes"
+       ],
+       [
+        "D",
+        "strlen",
+        "no"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "answer: A, C",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE tip: for mode/kernel questions, always ask two things — does the event transfer control to the kernel (a trap/interrupt), and does it change WHICH process runs (a context switch)? Most wrong options confuse the two.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "trap vs context switch — keep them apart"
+     }
+    }
+   ]
+  }
+ ]
+}

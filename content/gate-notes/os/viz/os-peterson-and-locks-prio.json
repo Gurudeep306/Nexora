@@ -18,7 +18,7 @@
    "w": 608,
    "h": 40,
    "t0": 0,
-   "t1": 8,
+   "t1": 9,
    "bars": [],
    "cursor": 0,
    "label": "CPU (one core)",
@@ -91,7 +91,7 @@
  ],
  "steps": [
   {
-   "caption": "L (low priority) acquires the lock at t=0 and starts its critical section.",
+   "caption": "L (low priority) acquires the lock at t=0 and starts its critical section, which needs 3 units of CPU.",
    "patches": [
     {
      "id": "g",
@@ -127,43 +127,7 @@
    ]
   },
   {
-   "caption": "L keeps running its CS (0–2 shown as the first bar). Nobody else needs the CPU yet.",
-   "patches": [
-    {
-     "id": "g",
-     "set": {
-      "bars": [],
-      "cursor": 1
-     }
-    },
-    {
-     "id": "rq",
-     "set": {
-      "items": []
-     }
-    },
-    {
-     "id": "blk",
-     "set": {
-      "hidden": true
-     }
-    },
-    {
-     "id": "cs",
-     "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "know",
-     "set": {
-      "text": "L in CS"
-     }
-    }
-   ]
-  },
-  {
-   "caption": "H (high priority) arrives at t=2 and preempts L — but H's next step needs the lock, which L holds. H blocks on the lock.",
+   "caption": "H (high priority) arrives at t=2 and preempts L, but H's next step needs the lock, which L holds. H blocks. M (medium, needs no lock) also becomes ready at t=2.",
    "patches": [
     {
      "id": "g",
@@ -185,6 +149,7 @@
      "set": {
       "items": [
        "M",
+       "L",
        "H*"
       ]
      }
@@ -210,7 +175,7 @@
    ]
   },
   {
-   "caption": "H is blocked, so the scheduler picks the highest READY process: M (medium), which needs no lock. M runs from t=2.",
+   "caption": "H is blocked, so the scheduler runs the highest READY process: M. L, which could finish its critical section and free the lock, has lower priority than M and waits.",
    "patches": [
     {
      "id": "g",
@@ -222,6 +187,13 @@
         "label": "L",
         "tone": "accent",
         "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "label": "M",
+        "tone": "warning",
+        "fill": "warning"
        }
       ],
       "cursor": 3
@@ -231,7 +203,7 @@
      "id": "rq",
      "set": {
       "items": [
-       "M",
+       "L",
        "H*"
       ]
      }
@@ -251,13 +223,13 @@
     {
      "id": "know",
      "set": {
-      "text": "M runs 2–6"
+      "text": "M runs, L waits"
      }
     }
    ]
   },
   {
-   "caption": "M continues (2–6). H — the most important process — cannot run because it waits for the lock.",
+   "caption": "Halfway through M's run. L still holds the lock but never gets the CPU, so the lock cannot be freed while M runs.",
    "patches": [
     {
      "id": "g",
@@ -269,6 +241,13 @@
         "label": "L",
         "tone": "accent",
         "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "M",
+        "tone": "warning",
+        "fill": "warning"
        }
       ],
       "cursor": 4
@@ -278,7 +257,61 @@
      "id": "rq",
      "set": {
       "items": [
-       "M",
+       "L",
+       "H*"
+      ]
+     }
+    },
+    {
+     "id": "blk",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "lock stuck with L"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "M is still running at t=5. H, the most important process, waits behind a medium-priority process that has nothing to do with the lock: that is priority inversion.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 5,
+        "label": "M",
+        "tone": "warning",
+        "fill": "warning"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "L",
        "H*"
       ]
      }
@@ -304,54 +337,7 @@
    ]
   },
   {
-   "caption": "M is still running at t=5. H waits behind a medium-priority process: that is priority inversion.",
-   "patches": [
-    {
-     "id": "g",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 2,
-        "label": "L",
-        "tone": "accent",
-        "fill": "accent"
-       }
-      ],
-      "cursor": 5
-     }
-    },
-    {
-     "id": "rq",
-     "set": {
-      "items": [
-       "M",
-       "H*"
-      ]
-     }
-    },
-    {
-     "id": "blk",
-     "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "cs",
-     "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "know",
-     "set": {
-      "text": "H still waiting"
-     }
-    }
-   ]
-  },
-  {
-   "caption": "L resumes, finishes its CS and releases the lock at t=6. (L holds the lock from t=0 to t=6; the first bar shows L running 0–2, then M 2–6 while H is blocked.)",
+   "caption": "M finishes at t=6. Now L is the highest ready process; it resumes its critical section.",
    "patches": [
     {
      "id": "g",
@@ -379,7 +365,7 @@
      "id": "rq",
      "set": {
       "items": [
-       "H"
+       "H*"
       ]
      }
     },
@@ -392,72 +378,19 @@
     {
      "id": "cs",
      "set": {
-      "hidden": true
-     }
-    },
-    {
-     "id": "know",
-     "set": {
-      "text": "L releases at 6"
-     }
-    }
-   ]
-  },
-  {
-   "caption": "With the lock free at t=6, H finally becomes ready and preempts M.",
-   "patches": [
-    {
-     "id": "g",
-     "set": {
-      "bars": [
-       {
-        "from": 0,
-        "to": 2,
-        "label": "L",
-        "tone": "accent",
-        "fill": "accent"
-       },
-       {
-        "from": 2,
-        "to": 6,
-        "label": "M",
-        "tone": "warning",
-        "fill": "warning"
-       }
-      ],
-      "cursor": 7
-     }
-    },
-    {
-     "id": "rq",
-     "set": {
-      "items": [
-       "H"
-      ]
-     }
-    },
-    {
-     "id": "blk",
-     "set": {
       "hidden": false
      }
     },
     {
-     "id": "cs",
-     "set": {
-      "hidden": true
-     }
-    },
-    {
      "id": "know",
      "set": {
-      "text": "H ready"
+      "text": "L resumes"
      }
     }
    ]
   },
   {
-   "caption": "H runs 6–8 and finishes. H was delayed from t=2 to t=6 by M. Fix: priority inheritance — while L holds the lock, L runs at H's priority, so M never preempts it.",
+   "caption": "L finishes its critical section and releases the lock at t=7. H becomes ready and preempts L at once.",
    "patches": [
     {
      "id": "g",
@@ -479,25 +412,27 @@
        },
        {
         "from": 6,
-        "to": 8,
-        "label": "H",
-        "tone": "danger",
-        "fill": "danger"
+        "to": 7,
+        "label": "L",
+        "tone": "accent",
+        "fill": "accent"
        }
       ],
-      "cursor": 8
+      "cursor": 7
      }
     },
     {
      "id": "rq",
      "set": {
-      "items": []
+      "items": [
+       "L"
+      ]
      }
     },
     {
      "id": "blk",
      "set": {
-      "hidden": false
+      "hidden": true
      }
     },
     {
@@ -509,7 +444,74 @@
     {
      "id": "know",
      "set": {
-      "text": "H runs 6–8"
+      "text": "L releases at 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "H runs 7–9 and finishes. H arrived at 2 but started at 7: 4 of those 5 units were M's. Fix: priority inheritance. While L holds the lock it runs at H's priority, so M cannot preempt it; L would finish at 3 and H would start at 3.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "L",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 2,
+        "to": 6,
+        "label": "M",
+        "tone": "warning",
+        "fill": "warning"
+       },
+       {
+        "from": 6,
+        "to": 7,
+        "label": "L",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "H",
+        "tone": "danger",
+        "fill": "danger"
+       }
+      ],
+      "cursor": 9
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "L"
+      ]
+     }
+    },
+    {
+     "id": "blk",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cs",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "know",
+     "set": {
+      "text": "H runs 7–9"
      }
     }
    ]

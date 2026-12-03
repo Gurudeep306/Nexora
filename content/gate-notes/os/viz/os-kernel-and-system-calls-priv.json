@@ -1,0 +1,1449 @@
+{
+ "version": 1,
+ "title": "Which instructions are privileged?",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 500,
+  "below": 560
+ },
+ "intro": "14 real instruction classes, classified. Privileged instructions change machine-wide state (I/O, halt, interrupts, timer, memory, mode); they trap in user mode.",
+ "elements": [
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 60,
+   "cellW": 150,
+   "cellH": 24,
+   "rows": [
+    [
+     "instr",
+     "does",
+     "privileged?",
+     "user mode"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 460,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "ADD (arithmetic / logic): not privileged. ordinary: runs in user mode like any other instruction.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: ok in user mode",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "MOV (data transfer (user memory)): not privileged. ordinary: runs in user mode like any other instruction.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: ok in user mode",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "JMP (jump / branch / call): not privileged. ordinary: runs in user mode like any other instruction.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "JMP: ok in user mode",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RDTSC (read clock / counter): not privileged. ordinary: runs in user mode like any other instruction.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "RDTSC: ok in user mode",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "IN (I/O port read): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IN: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "OUT (I/O port write): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "OUT: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "HLT (halt the CPU): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HLT: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CLI (disable interrupts): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CLI: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "STI (enable interrupts): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        0
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        9,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "STI: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LIDT (load interrupt descriptor table): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        10,
+        2
+       ],
+       [
+        10,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LIDT: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SET_TIMER (set the interval timer): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ],
+       [
+        "SET_TIMER",
+        "timer",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        11,
+        0
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        11,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SET_TIMER: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CLR_MEM (clear all of memory): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ],
+       [
+        "SET_TIMER",
+        "timer",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLR_MEM",
+        "clrmem",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        12,
+        0
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        12,
+        2
+       ],
+       [
+        12,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "CLR_MEM: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "IRET (return from interrupt (restores PSW)): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ],
+       [
+        "SET_TIMER",
+        "timer",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLR_MEM",
+        "clrmem",
+        "yes",
+        "trap"
+       ],
+       [
+        "IRET",
+        "iret",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        13,
+        0
+       ],
+       [
+        13,
+        1
+       ],
+       [
+        13,
+        2
+       ],
+       [
+        13,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "IRET: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LOAD_PSW (load the PSW (can change the mode bit)): privileged. PRIVILEGED: in user mode the hardware refuses it and raises a trap — the instruction never executes.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ],
+       [
+        "SET_TIMER",
+        "timer",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLR_MEM",
+        "clrmem",
+        "yes",
+        "trap"
+       ],
+       [
+        "IRET",
+        "iret",
+        "yes",
+        "trap"
+       ],
+       [
+        "LOAD_PSW",
+        "psw",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        14,
+        0
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        14,
+        2
+       ],
+       [
+        14,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LOAD_PSW: trap in user mode",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All 14 rows in: 10 of 14 are privileged. The rule is not 'dangerous-looking' but 'changes machine-wide state': I/O, halt, interrupt mask, timer, memory clear, PSW/mode changes. Clock reads and arithmetic touch only the running program, so they are not privileged.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "instr",
+        "does",
+        "privileged?",
+        "user mode"
+       ],
+       [
+        "ADD",
+        "arith",
+        "no",
+        "runs"
+       ],
+       [
+        "MOV",
+        "mov",
+        "no",
+        "runs"
+       ],
+       [
+        "JMP",
+        "jump",
+        "no",
+        "runs"
+       ],
+       [
+        "RDTSC",
+        "clock",
+        "no",
+        "runs"
+       ],
+       [
+        "IN",
+        "io-in",
+        "yes",
+        "trap"
+       ],
+       [
+        "OUT",
+        "io-out",
+        "yes",
+        "trap"
+       ],
+       [
+        "HLT",
+        "halt",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLI",
+        "cli",
+        "yes",
+        "trap"
+       ],
+       [
+        "STI",
+        "sti",
+        "yes",
+        "trap"
+       ],
+       [
+        "LIDT",
+        "lidt",
+        "yes",
+        "trap"
+       ],
+       [
+        "SET_TIMER",
+        "timer",
+        "yes",
+        "trap"
+       ],
+       [
+        "CLR_MEM",
+        "clrmem",
+        "yes",
+        "trap"
+       ],
+       [
+        "IRET",
+        "iret",
+        "yes",
+        "trap"
+       ],
+       [
+        "LOAD_PSW",
+        "psw",
+        "yes",
+        "trap"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        10,
+        2
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        12,
+        2
+       ],
+       [
+        13,
+        2
+       ],
+       [
+        14,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "privileged = changes machine-wide state",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "GATE pattern (1999, 2001): 'a user program tries a privileged instruction' — answer: it causes a trap to the kernel, it is not executed. And a system call exists precisely so user code can ask the kernel to do these things safely.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "user-mode privileged attempt = trap; system calls are the safe door",
+      "weight": "bold",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
