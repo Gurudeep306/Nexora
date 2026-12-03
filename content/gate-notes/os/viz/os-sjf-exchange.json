@@ -103,7 +103,43 @@
    ]
   },
   {
-   "caption": "Swap A (7) and B (3). Only these two change: B no longer waits for A, and A now waits for B. The total drops by 7 − 3 = 4, to 28.",
+   "caption": "Positions 1 and 2 hold A (7) then B (3): a longer job before a shorter one. Swap them.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 7,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 7,
+        "to": 10,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "C"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the swap: B no longer waits for A, and A now waits for B. Only these two change; the total drops by 7 − 3 = 4, to 28.",
    "patches": [
     {
      "id": "g",
@@ -151,7 +187,43 @@
    ]
   },
   {
-   "caption": "Swap A (7) and C (5). Only these two change: C no longer waits for A, and A now waits for C. The total drops by 7 − 5 = 2, to 26.",
+   "caption": "Positions 2 and 3 hold A (7) then C (5): a longer job before a shorter one. Swap them.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 10,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the swap: C no longer waits for A, and A now waits for C. Only these two change; the total drops by 7 − 5 = 2, to 26.",
    "patches": [
     {
      "id": "g",
@@ -199,7 +271,43 @@
    ]
   },
   {
-   "caption": "Swap A (7) and D (1). Only these two change: D no longer waits for A, and A now waits for D. The total drops by 7 − 1 = 6, to 20.",
+   "caption": "Positions 3 and 4 hold A (7) then D (1): a longer job before a shorter one. Swap them.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 15,
+        "label": "A",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 15,
+        "to": 16,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the swap: D no longer waits for A, and A now waits for D. Only these two change; the total drops by 7 − 1 = 6, to 20.",
    "patches": [
     {
      "id": "g",
@@ -247,7 +355,43 @@
    ]
   },
   {
-   "caption": "Swap C (5) and D (1). Only these two change: D no longer waits for C, and C now waits for D. The total drops by 5 − 1 = 4, to 16.",
+   "caption": "Positions 2 and 3 hold C (5) then D (1): a longer job before a shorter one. Swap them.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B"
+       },
+       {
+        "from": 3,
+        "to": 8,
+        "label": "C",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 8,
+        "to": 9,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the swap: D no longer waits for C, and C now waits for D. Only these two change; the total drops by 5 − 1 = 4, to 16.",
    "patches": [
     {
      "id": "g",
@@ -295,7 +439,43 @@
    ]
   },
   {
-   "caption": "Swap B (3) and D (1). Only these two change: D no longer waits for B, and B now waits for D. The total drops by 3 − 1 = 2, to 14.",
+   "caption": "Positions 1 and 2 hold B (3) then D (1): a longer job before a shorter one. Swap them.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "B",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "D",
+        "tone": "accent",
+        "fill": "accent"
+       },
+       {
+        "from": 4,
+        "to": 9,
+        "label": "C"
+       },
+       {
+        "from": 9,
+        "to": 16,
+        "label": "A"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After the swap: D no longer waits for B, and B now waits for D. Only these two change; the total drops by 3 − 1 = 2, to 14.",
    "patches": [
     {
      "id": "g",

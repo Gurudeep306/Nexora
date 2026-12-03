@@ -1,0 +1,681 @@
+{
+ "version": 1,
+ "title": "GATE 2006: how many context switches? 2",
+ "width": 640,
+ "height": 332,
+ "narrow": {
+  "width": 340,
+  "height": 304,
+  "below": 560
+ },
+ "intro": "P1 0/10, P2 2/20, P3 6/30 under SRTF. Count the boundaries where the name on the Gantt bar changes; the first dispatch at t = 0 is not counted.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 16,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 13,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 32,
+   "w": 104,
+   "h": 40,
+   "label": "CPU: P1",
+   "tone": "accent",
+   "fill": "accent",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 26,
+    "w": 88,
+    "h": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 84,
+   "w": 600,
+   "h": 32,
+   "t0": 0,
+   "t1": 60,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "size": 11,
+   "narrow": {
+    "x": 12,
+    "y": 78,
+    "w": 316,
+    "h": 26,
+    "size": 9
+   }
+  },
+  {
+   "id": "sw",
+   "type": "box",
+   "x": 140,
+   "y": 142,
+   "w": 170,
+   "h": 38,
+   "label": "switches: 0",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 130,
+    "w": 150,
+    "size": 11
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 196,
+   "cellW": 120,
+   "cellH": 24,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "left",
+     "CT"
+    ],
+    [
+     "P1",
+     "0",
+     "10",
+     "–",
+     ""
+    ],
+    [
+     "P2",
+     "2",
+     "20",
+     "–",
+     ""
+    ],
+    [
+     "P3",
+     "6",
+     "30",
+     "–",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 184,
+    "cellW": 63,
+    "cellH": 20
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: only P1 has arrived, so it starts. The dispatch at t = 0 is not counted as a switch.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [],
+      "cursor": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "10",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "–",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "–",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 2: P2 arrives needing 20. P1 has 8 left; 20 < 8 is false, so no preemption and no switch.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "P1"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "8",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "20",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "–",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=2: no switch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P3 arrives needing 30. P1 has 4 left; 30 < 4 is false, so again nothing.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 6,
+        "label": "P1"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "4",
+        ""
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "20",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "30",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=6: no switch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs to 10 and finishes.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P1"
+       }
+      ],
+      "cursor": 10
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "0",
+        "10"
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "20",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "30",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 10: P1 just finished. Ready: P1 0, P3 30, P2 20. Least: P2.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "0",
+        "10"
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "20",
+        ""
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "30",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=10: pick P2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs 10–30; the bar changes P1 → P2: that is 1 context switch (now 1).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 30,
+        "label": "P2"
+       }
+      ],
+      "cursor": 30
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "label": "switches: 1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "0",
+        "10"
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "0",
+        "30"
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "30",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "switch 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 30: P2 just finished. Ready: P1 0, P2 0, P3 30. Least: P3.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "0",
+        "10"
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "0",
+        "30"
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "30",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "t=30: pick P3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 runs 30–60; the bar changes P2 → P3: that is 1 context switch (now 2).",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "P1"
+       },
+       {
+        "from": 10,
+        "to": 30,
+        "label": "P2"
+       },
+       {
+        "from": 30,
+        "to": 60,
+        "label": "P3"
+       }
+      ],
+      "cursor": 60
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "label": "switches: 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT"
+       ],
+       [
+        "P1",
+        "0",
+        "10",
+        "0",
+        "10"
+       ],
+       [
+        "P2",
+        "2",
+        "20",
+        "0",
+        "30"
+       ],
+       [
+        "P3",
+        "6",
+        "30",
+        "0",
+        "60"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "switch 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two name changes on the bars, so 2 context switches (option B). Counting one per arrival would wrongly give 4.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "answer: 2",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

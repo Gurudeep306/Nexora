@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "GATE 2015: which policy minimises average turnaround?",
+ "width": 640,
+ "height": 436,
+ "narrow": {
+  "width": 340,
+  "height": 436,
+  "below": 560
+ },
+ "intro": "A 0/3, B 1/6, C 4/4, D 6/2 (arrival/burst). Run all four policies on the same jobs and compare the average turnaround time.",
+ "elements": [
+  {
+   "id": "lfcfs",
+   "type": "text",
+   "x": 20,
+   "y": 50,
+   "text": "FCFS",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gfcfs",
+   "type": "gantt",
+   "x": 74,
+   "y": 34,
+   "w": 546,
+   "h": 28,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 58,
+    "w": 270,
+    "size": 10
+   }
+  },
+  {
+   "id": "lsjf",
+   "type": "text",
+   "x": 20,
+   "y": 106,
+   "text": "SJF",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gsjf",
+   "type": "gantt",
+   "x": 74,
+   "y": 90,
+   "w": 546,
+   "h": 28,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 58,
+    "w": 270,
+    "size": 10
+   }
+  },
+  {
+   "id": "lsrtf",
+   "type": "text",
+   "x": 20,
+   "y": 162,
+   "text": "SRTF",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "gsrtf",
+   "type": "gantt",
+   "x": 74,
+   "y": 146,
+   "w": 546,
+   "h": 28,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 58,
+    "w": 270,
+    "size": 10
+   }
+  },
+  {
+   "id": "lrr",
+   "type": "text",
+   "x": 20,
+   "y": 218,
+   "text": "RR q=2",
+   "anchor": "start",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "size": 11
+   }
+  },
+  {
+   "id": "grr",
+   "type": "gantt",
+   "x": 74,
+   "y": 202,
+   "w": 546,
+   "h": 28,
+   "t0": 0,
+   "t1": 15,
+   "bars": [],
+   "size": 12,
+   "narrow": {
+    "x": 58,
+    "w": 270,
+    "size": 10
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 80,
+   "y": 266,
+   "w": 480,
+   "h": 150,
+   "bars": [
+    {
+     "label": "FCFS",
+     "value": 0
+    },
+    {
+     "label": "SJF",
+     "value": 0
+    },
+    {
+     "label": "SRTF",
+     "value": 0
+    },
+    {
+     "label": "RR q=2",
+     "value": 0
+    }
+   ],
+   "max": 10,
+   "label": "average turnaround",
+   "narrow": {
+    "x": 12,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "FCFS on the same jobs: in arrival order A, B, C, D.",
+   "patches": [
+    {
+     "id": "gfcfs",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 9,
+        "label": "B"
+       },
+       {
+        "from": 9,
+        "to": 13,
+        "label": "C"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "D"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lfcfs",
+     "set": {
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "FCFS: average turnaround 7.25 — the bar on the chart.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 7.25,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 0
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       },
+       {
+        "label": "RR q=2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF on the same jobs: shortest waiting burst each time the CPU frees.",
+   "patches": [
+    {
+     "id": "gsjf",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 9,
+        "label": "B"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "D"
+       },
+       {
+        "from": 11,
+        "to": 15,
+        "label": "C"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsjf",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lfcfs",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SJF: average turnaround 6.75 — the bar on the chart.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 7.25,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 6.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 0
+       },
+       {
+        "label": "RR q=2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF on the same jobs: preempts B at t = 4 for the shorter C.",
+   "patches": [
+    {
+     "id": "gsrtf",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "A"
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 8,
+        "label": "C"
+       },
+       {
+        "from": 8,
+        "to": 10,
+        "label": "D"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lsrtf",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lsjf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: average turnaround 6.25 — the bar on the chart.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 7.25,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 6.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 6.25,
+        "tone": "success"
+       },
+       {
+        "label": "RR q=2",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q=2 on the same jobs: round robin with quantum 2.",
+   "patches": [
+    {
+     "id": "grr",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 5,
+        "label": "A"
+       },
+       {
+        "from": 5,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 9,
+        "label": "B"
+       },
+       {
+        "from": 9,
+        "to": 11,
+        "label": "D"
+       },
+       {
+        "from": 11,
+        "to": 13,
+        "label": "C"
+       },
+       {
+        "from": 13,
+        "to": 15,
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lrr",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "lsrtf",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "RR q=2: average turnaround 8.25 — the bar on the chart.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "FCFS",
+        "value": 7.25,
+        "tone": "danger"
+       },
+       {
+        "label": "SJF",
+        "value": 6.75,
+        "tone": "info"
+       },
+       {
+        "label": "SRTF",
+        "value": 6.25,
+        "tone": "success"
+       },
+       {
+        "label": "RR q=2",
+        "value": 8.25,
+        "tone": "info"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average turnaround: FCFS 7.25, SJF 6.75, SRTF 6.25, RR 8.25. SRTF is the smallest: with these arrivals only the preemptive shortest-remaining policy wins (GATE 2015, option C).",
+   "patches": [
+    {
+     "id": "lrr",
+     "set": {
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

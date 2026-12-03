@@ -1,0 +1,1329 @@
+{
+ "version": 1,
+ "title": "GATE 2017: SRTF average waiting 3",
+ "width": 640,
+ "height": 336,
+ "narrow": {
+  "width": 340,
+  "height": 342,
+  "below": 560
+ },
+ "intro": "P1 0/7, P2 3/3, P3 5/5, P4 6/2 under SRTF. At t = 6, P4 (2) is not strictly less than P2's remaining 1, so no preemption there.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 16,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 13,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "cpu",
+   "type": "box",
+   "x": 20,
+   "y": 34,
+   "w": 104,
+   "h": 42,
+   "label": "CPU idle",
+   "tone": "muted",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 26,
+    "w": 88,
+    "h": 34,
+    "size": 11
+   }
+  },
+  {
+   "id": "rq",
+   "type": "queue",
+   "x": 140,
+   "y": 40,
+   "cell": 50,
+   "cap": 5,
+   "items": [],
+   "label": "ready queue",
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 140,
+    "cell": 56
+   }
+  },
+  {
+   "id": "g",
+   "type": "gantt",
+   "x": 20,
+   "y": 128,
+   "w": 600,
+   "h": 38,
+   "t0": 0,
+   "t1": 17,
+   "bars": [],
+   "cursor": 0,
+   "label": "Gantt chart",
+   "size": 12,
+   "narrow": {
+    "x": 12,
+    "y": 76,
+    "w": 316,
+    "h": 28,
+    "size": 10
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 200,
+   "cellW": 100,
+   "cellH": 24,
+   "rows": [
+    [
+     "",
+     "AT",
+     "BT",
+     "left",
+     "CT",
+     "WT"
+    ],
+    [
+     "P1",
+     "0",
+     "7",
+     "7",
+     "",
+     ""
+    ],
+    [
+     "P2",
+     "3",
+     "3",
+     "–",
+     "",
+     ""
+    ],
+    [
+     "P3",
+     "5",
+     "5",
+     "–",
+     "",
+     ""
+    ],
+    [
+     "P4",
+     "6",
+     "2",
+     "–",
+     "",
+     ""
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 12,
+    "y": 226,
+    "cellW": 52,
+    "cellH": 20
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "t = 0: only P1 has arrived, so it starts on the CPU.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=0: pick P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1:7"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "7",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs 0–3, leaving 4.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=0–3: P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       }
+      ],
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 3: preempt! P2 needs 3 < the 4 that P1 has left. P1 goes back to the queue with 4.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=3: pick P2",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2:3",
+       "P1:4"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "3",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs 3–5, leaving 1.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=3–5: P2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "P2"
+       }
+      ],
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 5: P3 needs 5, not < 1, so P2 keeps the CPU.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=5: pick P2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P2",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P2:1",
+       "P1:4",
+       "P3:5"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "1",
+        "",
+        ""
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P2 runs 5–6 and finishes (CT = 6).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=5–6: P2",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "P2"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 6: P2 just finished. Remaining: P1 4, P3 5, P4 2. Least: P4.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=6: pick P4",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P4:2",
+       "P1:4",
+       "P3:5"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "2",
+        "",
+        ""
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P4 runs 6–8 and finishes (CT = 8).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=6–8: P4",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       }
+      ],
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "0",
+        "8",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 8: P4 just finished. Remaining: P3 5, P1 4. Least: P1.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=8: pick P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P1:4",
+       "P3:5"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "4",
+        "",
+        ""
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "0",
+        "8",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P1 runs 8–12 and finishes (CT = 12).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=8–12: P1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "P1"
+       }
+      ],
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "0",
+        "12",
+        "5"
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "0",
+        "8",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "t = 12: P1 just finished. Remaining: P3 5. Least: P3.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=12: pick P3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: P3",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [
+       "P3:5"
+      ],
+      "highlight": [
+       0
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "cursor": 12
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "0",
+        "12",
+        "5"
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "5",
+        "",
+        ""
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "0",
+        "8",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "P3 runs 12–17 and finishes (CT = 17).",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "t=12–17: P3",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "P1"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "label": "P2"
+       },
+       {
+        "from": 6,
+        "to": 8,
+        "label": "P4"
+       },
+       {
+        "from": 8,
+        "to": 12,
+        "label": "P1"
+       },
+       {
+        "from": 12,
+        "to": 17,
+        "label": "P3"
+       }
+      ],
+      "cursor": 17
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "",
+        "AT",
+        "BT",
+        "left",
+        "CT",
+        "WT"
+       ],
+       [
+        "P1",
+        "0",
+        "7",
+        "0",
+        "12",
+        "5"
+       ],
+       [
+        "P2",
+        "3",
+        "3",
+        "0",
+        "6",
+        "0"
+       ],
+       [
+        "P3",
+        "5",
+        "5",
+        "0",
+        "17",
+        "7"
+       ],
+       [
+        "P4",
+        "6",
+        "2",
+        "0",
+        "8",
+        "0"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Waits P1 5, P2 0, P3 7, P4 0: average 3.",
+   "patches": [
+    {
+     "id": "status",
+     "set": {
+      "text": "avg WT 3",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU idle",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rq",
+     "set": {
+      "items": [],
+      "highlight": []
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "highlight": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

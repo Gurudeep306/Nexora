@@ -1,0 +1,527 @@
+{
+ "version": 1,
+ "title": "GATE 2024: SRTF 6 against non-preemptive SJF 7.5",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 312,
+  "below": 560
+ },
+ "intro": "A 0/10, B 2/6, C 4/3, D 6/7 (arrival/burst). The same jobs under SRTF and under non-preemptive SJF; compare the average waiting times.",
+ "elements": [
+  {
+   "id": "status",
+   "type": "text",
+   "x": 620,
+   "y": 16,
+   "text": "start",
+   "anchor": "end",
+   "size": 13,
+   "tone": "accent",
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "y": 13,
+    "anchor": "start",
+    "size": 11
+   }
+  },
+  {
+   "id": "la",
+   "type": "text",
+   "x": 20,
+   "y": 62,
+   "text": "SRTF",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 56,
+    "size": 11
+   }
+  },
+  {
+   "id": "ga",
+   "type": "gantt",
+   "x": 76,
+   "y": 48,
+   "w": 544,
+   "h": 32,
+   "t0": 0,
+   "t1": 26,
+   "bars": [],
+   "cursor": 0,
+   "size": 11,
+   "narrow": {
+    "x": 60,
+    "y": 40,
+    "w": 268,
+    "size": 9
+   }
+  },
+  {
+   "id": "lb",
+   "type": "text",
+   "x": 20,
+   "y": 126,
+   "text": "NP-SJF",
+   "weight": "bold",
+   "size": 13,
+   "narrow": {
+    "x": 12,
+    "y": 112,
+    "size": 11
+   }
+  },
+  {
+   "id": "gb",
+   "type": "gantt",
+   "x": 76,
+   "y": 112,
+   "w": 544,
+   "h": 32,
+   "t0": 0,
+   "t1": 26,
+   "bars": [],
+   "size": 11,
+   "narrow": {
+    "x": 60,
+    "y": 98,
+    "w": 268,
+    "size": 9
+   }
+  },
+  {
+   "id": "ch",
+   "type": "chart",
+   "x": 90,
+   "y": 170,
+   "w": 460,
+   "h": 140,
+   "bars": [
+    {
+     "label": "SRTF",
+     "value": 0
+    },
+    {
+     "label": "NP-SJF",
+     "value": 0
+    }
+   ],
+   "max": 8,
+   "label": "average waiting time",
+   "narrow": {
+    "x": 12,
+    "y": 152,
+    "w": 316
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SRTF: A runs 0–2.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       }
+      ],
+      "cursor": 2
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF A 0–2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: B runs 2–4.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       }
+      ],
+      "cursor": 4
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF B 2–4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: C runs 4–6.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 6,
+        "label": "C"
+       }
+      ],
+      "cursor": 6
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF C 4–6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: C runs 6–7.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "C"
+       }
+      ],
+      "cursor": 7
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF C 6–7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: B runs 7–11.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "B"
+       }
+      ],
+      "cursor": 11
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF B 7–11"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: D runs 11–18.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 18,
+        "label": "D"
+       }
+      ],
+      "cursor": 18
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF D 11–18"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SRTF: A runs 18–26.",
+   "patches": [
+    {
+     "id": "ga",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 2,
+        "label": "A"
+       },
+       {
+        "from": 2,
+        "to": 4,
+        "label": "B"
+       },
+       {
+        "from": 4,
+        "to": 7,
+        "label": "C"
+       },
+       {
+        "from": 7,
+        "to": 11,
+        "label": "B"
+       },
+       {
+        "from": 11,
+        "to": 18,
+        "label": "D"
+       },
+       {
+        "from": 18,
+        "to": 26,
+        "label": "A"
+       }
+      ],
+      "cursor": 26
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF A 18–26"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NP-SJF: A runs 0–10 (SJF cannot preempt, so the shorter B and C wait behind A's full 10 units).",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "A"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SJF A 0–10"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NP-SJF: C runs 10–13 (SJF cannot preempt, so the shorter B and C wait behind A's full 10 units).",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "A"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "C"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SJF C 10–13"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NP-SJF: B runs 13–19 (SJF cannot preempt, so the shorter B and C wait behind A's full 10 units).",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "A"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "C"
+       },
+       {
+        "from": 13,
+        "to": 19,
+        "label": "B"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SJF B 13–19"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "NP-SJF: D runs 19–26 (SJF cannot preempt, so the shorter B and C wait behind A's full 10 units).",
+   "patches": [
+    {
+     "id": "gb",
+     "set": {
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "label": "A"
+       },
+       {
+        "from": 10,
+        "to": 13,
+        "label": "C"
+       },
+       {
+        "from": 13,
+        "to": 19,
+        "label": "B"
+       },
+       {
+        "from": 19,
+        "to": 26,
+        "label": "D"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SJF D 19–26"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Average waiting: SRTF 6, NP-SJF 7.5. GATE 2024's answer (option B): SRTF = 6, NP-SJF = 7.5.",
+   "patches": [
+    {
+     "id": "ch",
+     "set": {
+      "bars": [
+       {
+        "label": "SRTF",
+        "value": 6,
+        "tone": "success"
+       },
+       {
+        "label": "NP-SJF",
+        "value": 7.5,
+        "tone": "warning"
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "set": {
+      "text": "SRTF 6 < SJF 7.5",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}
