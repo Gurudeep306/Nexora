@@ -14,7 +14,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cpu",
         "timer",
@@ -25,7 +25,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "timer",
         "rq",
@@ -36,7 +36,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "cpu",
         "rq"
@@ -46,7 +46,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "timer",
         "rq",
@@ -57,7 +57,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "cpu",
         "rq"
@@ -67,7 +67,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "timer",
         "rq"
@@ -77,7 +77,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "cpu",
         "rq"
@@ -87,7 +87,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "timer",
         "rq"
@@ -97,7 +97,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "cpu",
         "rq"
@@ -107,7 +107,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "g",
         "rq"
@@ -117,7 +117,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "cpu",
         "rq"
@@ -127,7 +127,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "g",
         "tb"
@@ -137,7 +137,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 12,
+      "step": 13,
       "spot": [
         "cpu",
         "rq"
@@ -147,7 +147,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 13,
+      "step": 14,
       "spot": [
         "timer",
         "rq"
@@ -157,7 +157,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 14,
+      "step": 15,
       "spot": [
         "cpu",
         "rq"
@@ -167,7 +167,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 15,
+      "step": 16,
       "spot": [
         "g",
         "tb"
@@ -177,7 +177,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 16,
+      "step": 17,
       "spot": [
         "cpu",
         "rq"
@@ -187,7 +187,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 17,
+      "step": 18,
       "spot": [
         "timer",
         "rq"
@@ -197,7 +197,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 18,
+      "step": 19,
       "spot": [
         "cpu",
         "rq"
@@ -207,7 +207,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 19,
+      "step": 20,
       "spot": [
         "g",
         "tb"
@@ -217,7 +217,7 @@
     },
     {
       "at": "rr-gantt-viz",
-      "step": 20,
+      "step": 21,
       "spot": [
         "tb",
         "g"
@@ -240,7 +240,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "ga",
         "qa",
@@ -252,7 +252,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "ga",
         "gb"
@@ -262,7 +262,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "ga",
         "gb"
@@ -272,7 +272,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "ga",
         "gb"
@@ -282,7 +282,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "ga",
         "gb"
@@ -292,7 +292,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "ga",
         "gb"
@@ -302,7 +302,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "ga",
         "gb"
@@ -312,7 +312,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "ga",
         "gb"
@@ -322,7 +322,7 @@
     },
     {
       "at": "tie-rule-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "note"
       ],
@@ -335,7 +335,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "rq",
         "g"
@@ -345,7 +345,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "g",
         "rq"
@@ -355,7 +355,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "g"
       ],
@@ -363,7 +363,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "g",
         "rq"
@@ -373,7 +373,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "g"
       ],
@@ -381,7 +381,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g",
         "rq"
@@ -391,7 +391,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "g"
       ],
@@ -399,7 +399,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "g",
         "rq"
@@ -409,7 +409,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "g"
       ],
@@ -418,7 +418,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "gap",
         "g"
@@ -428,7 +428,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "gap",
         "f1"
@@ -438,7 +438,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "f2",
         "f3"
@@ -448,7 +448,7 @@
     },
     {
       "at": "response-bound-viz",
-      "step": 12,
+      "step": 13,
       "spot": [
         "g"
       ],
@@ -462,7 +462,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g2"
       ],
@@ -471,7 +471,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "g2"
       ],
@@ -479,7 +479,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "g2"
       ],
@@ -487,7 +487,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "g2"
       ],
@@ -495,7 +495,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "g2"
       ],
@@ -503,7 +503,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g2"
       ],
@@ -511,7 +511,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "g2"
       ],
@@ -519,7 +519,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "g2"
       ],
@@ -527,7 +527,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "g2"
       ],
@@ -535,7 +535,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "g2"
       ],
@@ -543,7 +543,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "g2"
       ],
@@ -551,7 +551,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "g2",
         "g4"
@@ -561,7 +561,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 12,
+      "step": 13,
       "spot": [
         "ch"
       ],
@@ -570,7 +570,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 13,
+      "step": 14,
       "spot": [
         "ch"
       ],
@@ -579,7 +579,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 14,
+      "step": 15,
       "spot": [
         "ch"
       ],
@@ -588,7 +588,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 15,
+      "step": 16,
       "spot": [
         "ch"
       ],
@@ -597,7 +597,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 16,
+      "step": 17,
       "spot": [
         "ch"
       ],
@@ -606,7 +606,7 @@
     },
     {
       "at": "overhead-viz",
-      "step": 17,
+      "step": 18,
       "spot": [
         "ch",
         "know"
@@ -621,7 +621,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g",
         "ch"
@@ -631,7 +631,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "g",
         "ch"
@@ -641,7 +641,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "g",
         "ch"
@@ -651,7 +651,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "g",
         "tb"
@@ -661,7 +661,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "g",
         "tb"
@@ -671,7 +671,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g",
         "ch"
@@ -681,7 +681,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "g",
         "ch"
@@ -691,7 +691,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "g",
         "tb"
@@ -701,7 +701,7 @@
     },
     {
       "at": "quantum-sweep-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "ch"
       ],
@@ -719,20 +719,11 @@
     },
     {
       "at": "cs-count-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g"
       ],
       "say": "P 0 se 3 tak chalta hai. Bilkul pehla dispatch yahan count nahi hota; questions convention batati hain."
-    },
-    {
-      "at": "cs-count-viz",
-      "step": 1,
-      "spot": [
-        "cnt",
-        "g"
-      ],
-      "say": "Switch 1: P se Q at 3, P ka quantum expire hua. Q 3 se 6 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
@@ -741,7 +732,7 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 2: Q se R at 6. R 6 se 9 tak chalta hai."
+      "say": "Switch 1: P se Q at 3, P ka quantum expire hua. Q 3 se 6 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
@@ -750,7 +741,7 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 3: R se S at 9, kyunki R khatam ho gaya tha. S 9 se 12 tak chalta hai."
+      "say": "Switch 2: Q se R at 6. R 6 se 9 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
@@ -759,7 +750,7 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 4: S se P at 12. P 12 se 13 tak chalta hai aur khatam ho jata hai."
+      "say": "Switch 3: R se S at 9, kyunki R khatam ho gaya tha. S 9 se 12 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
@@ -768,7 +759,7 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 5: P se Q at 13, kyunki P khatam ho gaya tha. Q 13 se 16 tak chalta hai."
+      "say": "Switch 4: S se P at 12. P 12 se 13 tak chalta hai aur khatam ho jata hai."
     },
     {
       "at": "cs-count-viz",
@@ -777,7 +768,7 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 6: Q se S at 16. S 16 se 18 tak chalta hai."
+      "say": "Switch 5: P se Q at 13, kyunki P khatam ho gaya tha. Q 13 se 16 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
@@ -786,11 +777,20 @@
         "cnt",
         "g"
       ],
-      "say": "Switch 7: S se Q at 18, kyunki S khatam ho gaya tha. Q 18 se 19 tak chalta hai aur khatam."
+      "say": "Switch 6: Q se S at 16. S 16 se 18 tak chalta hai."
     },
     {
       "at": "cs-count-viz",
       "step": 8,
+      "spot": [
+        "cnt",
+        "g"
+      ],
+      "say": "Switch 7: S se Q at 18, kyunki S khatam ho gaya tha. Q 18 se 19 tak chalta hai aur khatam."
+    },
+    {
+      "at": "cs-count-viz",
+      "step": 9,
       "spot": [
         "cnt",
         "tb"
@@ -803,7 +803,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cpu",
         "rq",
@@ -813,7 +813,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "cpu",
         "rq"
@@ -822,7 +822,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "cpu",
         "rq"
@@ -831,7 +831,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "cpu",
         "rq",
@@ -841,7 +841,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "cpu",
         "ioC"
@@ -850,7 +850,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "cpu"
       ],
@@ -858,7 +858,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "cpu",
         "ioB"
@@ -867,7 +867,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "cpu",
         "rq"
@@ -876,7 +876,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "cpu",
         "ioB"
@@ -885,7 +885,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "cpu",
         "rq"
@@ -894,7 +894,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "cpu"
       ],
@@ -902,7 +902,7 @@
     },
     {
       "at": "rr-io-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "rq",
         "cpu"
@@ -919,7 +919,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g0",
         "tb"
@@ -928,7 +928,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "g1",
         "tb"
@@ -937,7 +937,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "g2",
         "tb"
@@ -946,7 +946,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "g3",
         "tb"
@@ -956,7 +956,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "cw",
         "cr"
@@ -965,7 +965,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "cw",
         "cr"
@@ -974,7 +974,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "cw",
         "cr"
@@ -983,7 +983,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "cw",
         "cr"
@@ -992,7 +992,7 @@
     },
     {
       "at": "compare-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "tb"
       ],
@@ -1004,7 +1004,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cpu",
         "rq"
@@ -1014,7 +1014,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "rq",
         "g"
@@ -1024,7 +1024,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "rq",
         "g"
@@ -1034,7 +1034,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "rq"
       ],
@@ -1043,7 +1043,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "rq"
       ],
@@ -1052,7 +1052,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "rq",
         "tb"
@@ -1062,7 +1062,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "rq"
       ],
@@ -1071,7 +1071,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "rq"
       ],
@@ -1080,7 +1080,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "rq",
         "tb"
@@ -1090,7 +1090,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "rq"
       ],
@@ -1099,7 +1099,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "tb",
         "g"
@@ -1109,7 +1109,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "rq"
       ],
@@ -1118,7 +1118,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 12,
+      "step": 13,
       "spot": [
         "rq"
       ],
@@ -1127,7 +1127,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 13,
+      "step": 14,
       "spot": [
         "rq"
       ],
@@ -1136,7 +1136,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 14,
+      "step": 15,
       "spot": [
         "rq"
       ],
@@ -1145,7 +1145,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 15,
+      "step": 16,
       "spot": [
         "g"
       ],
@@ -1154,7 +1154,7 @@
     },
     {
       "at": "pyq-1993-viz",
-      "step": 16,
+      "step": 17,
       "spot": [
         "tb",
         "know"
@@ -1162,12 +1162,12 @@
       "say": "p 11 par depart karta hai, option C. Quantum-1 shortcut se check: 4 plus min(1,3) plus min(8,3) plus min(1,3) plus min(2,3) = 11."
     },
     {
-      "at": "cse-1993-ii-a-7-10",
+      "at": "pyq-cse-1993-ii-a-7-10",
       "say": "Yahan ruko aur 1993 ka question khud try karo. Chart banao ya shortcut use karo; dekho kaun sa option tumhare jawab se match karta hai."
     },
     {
       "at": "pyq-1996-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cpu",
         "rq"
@@ -1177,7 +1177,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "rq"
       ],
@@ -1186,7 +1186,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "rq"
       ],
@@ -1195,7 +1195,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "rq"
       ],
@@ -1204,7 +1204,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "rq",
         "tb"
@@ -1214,7 +1214,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "rq"
       ],
@@ -1223,7 +1223,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "rq",
         "tb"
@@ -1233,7 +1233,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "rq"
       ],
@@ -1242,7 +1242,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "tb",
         "g"
@@ -1252,7 +1252,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "rq"
       ],
@@ -1261,7 +1261,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "rq"
       ],
@@ -1270,7 +1270,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 11,
+      "step": 12,
       "spot": [
         "rq"
       ],
@@ -1279,7 +1279,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 12,
+      "step": 13,
       "spot": [
         "rq"
       ],
@@ -1288,7 +1288,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 13,
+      "step": 14,
       "spot": [
         "rq"
       ],
@@ -1297,7 +1297,7 @@
     },
     {
       "at": "pyq-1996-viz",
-      "step": 14,
+      "step": 15,
       "spot": [
         "tb",
         "know"
@@ -1305,16 +1305,16 @@
       "say": "A 9 par complete hota hai, option D. Shortcut: 4 plus min(1,3) plus min(8,3) plus min(1,3) = 9."
     },
     {
-      "at": "cse-1996-a-45",
+      "at": "pyq-cse-1996-a-45",
       "say": "Ruko aur 1996 ka question khud try karo. Wahi pattern, ek job kam; shortcut tumhe usi option par pahunchana chahiye."
     },
     {
-      "at": "cse-1997-a-21",
+      "at": "pyq-cse-1997-a-21",
       "say": "1997 ke question ka koi walkthrough nahi hai: yeh poochhta hai kaunsa discipline kaunse kaam ke saath jata hai. Ruko, time-sharing, batch, disk arm movement aur nested interrupts ko table se unki policies ke saath match karo, phir check karo."
     },
     {
       "at": "pyq-1998-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cd"
       ],
@@ -1323,7 +1323,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "cd"
       ],
@@ -1331,7 +1331,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "cd"
       ],
@@ -1340,7 +1340,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "cd"
       ],
@@ -1349,7 +1349,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "cd",
         "tb"
@@ -1359,7 +1359,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "tb"
       ],
@@ -1368,7 +1368,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "tb"
       ],
@@ -1376,7 +1376,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "tb"
       ],
@@ -1384,7 +1384,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "tb"
       ],
@@ -1392,7 +1392,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "tb"
       ],
@@ -1400,7 +1400,7 @@
     },
     {
       "at": "pyq-1998-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "know"
       ],
@@ -1408,13 +1408,13 @@
       "speak": "Jawab hai q at most (t - ns)/(n - 1), option A. Options B aur D mein inequality ulta hai, aur C mein n + 1 se divide hai; inme se koi gap count n minus one q plus n s se nahi aata."
     },
     {
-      "at": "cse-1998-a-52",
+      "at": "pyq-cse-1998-a-52",
       "say": "Ruko aur 1998 ka question khud try karo: (n - 1)q + ns <= t ko q ke liye solve karo, aur dekho options wade ki kis reading se match karti hain.",
       "speak": "Ruko aur 1998 ka question khud try karo: n minus one q plus n s at most t ko q ke liye solve karo, aur dekho options wade ki kis reading se match karti hain."
     },
     {
       "at": "pyq-2008-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g2"
       ],
@@ -1423,7 +1423,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "g2"
       ],
@@ -1432,7 +1432,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "g2"
       ],
@@ -1441,7 +1441,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "g2"
       ],
@@ -1450,7 +1450,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "g2"
       ],
@@ -1459,7 +1459,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g2"
       ],
@@ -1468,7 +1468,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "g2"
       ],
@@ -1477,7 +1477,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "g2"
       ],
@@ -1486,7 +1486,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "g2"
       ],
@@ -1495,7 +1495,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "g2"
       ],
@@ -1504,7 +1504,7 @@
     },
     {
       "at": "pyq-2008-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "g10",
         "know"
@@ -1513,12 +1513,12 @@
       "speak": "Neeche ka chart, quantum 10: quantum har burst se lamba hai, isliye timer kabhi fire nahi hota. Har process apna poora burst arrival order mein chalata hai; chart bilkul FCFS hai. Policy first come first serve mein badal jati hai, option C."
     },
     {
-      "at": "it-2008-it-55",
+      "at": "pyq-it-2008-it-55",
       "say": "Ruko aur IT 2008 ka question khud try karo: socho kya hota hai jab time slice sabse lambi burst se bhi zyada ho."
     },
     {
       "at": "pyq-2012-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "cpu",
         "rq"
@@ -1528,7 +1528,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "rq"
       ],
@@ -1537,7 +1537,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "rq"
       ],
@@ -1546,7 +1546,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "rq"
       ],
@@ -1555,7 +1555,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "rq"
       ],
@@ -1564,7 +1564,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g",
         "tb"
@@ -1574,7 +1574,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "g"
       ],
@@ -1583,7 +1583,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "rq"
       ],
@@ -1592,7 +1592,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "g"
       ],
@@ -1601,7 +1601,7 @@
     },
     {
       "at": "pyq-2012-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "tb",
         "know"
@@ -1610,12 +1610,12 @@
       "speak": "RR completion order: पी वन, पी थ्री, पी टू. FCFS order: पी वन, पी टू, पी थ्री. Option C. Chhota पी थ्री round robin ke neeche lamba पी टू ko paar kar jata hai; koi arrival expiry ke saath coincide nahi karta, isliye dono conventions ek jaise hain."
     },
     {
-      "at": "cse-2012-cs-31",
+      "at": "pyq-cse-2012-cs-31",
       "say": "Ruko aur 2012 ka question khud try karo: dono charts banao aur completion orders compare karo."
     },
     {
       "at": "pyq-2020-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "gs"
       ],
@@ -1624,7 +1624,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "gs"
       ],
@@ -1633,7 +1633,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "gs"
       ],
@@ -1642,7 +1642,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "gs"
       ],
@@ -1651,7 +1651,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "gr"
       ],
@@ -1660,7 +1660,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "gr"
       ],
@@ -1669,7 +1669,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "gr"
       ],
@@ -1678,7 +1678,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "gr"
       ],
@@ -1687,7 +1687,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "gr"
       ],
@@ -1696,7 +1696,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "gr"
       ],
@@ -1705,7 +1705,7 @@
     },
     {
       "at": "pyq-2020-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "ch",
         "know"
@@ -1713,16 +1713,8 @@
       "say": "Average turnaround: SJF 10.5 ms, RR 15.75 ms. Absolute difference 5.25 ms hai, yahi jawab hai."
     },
     {
-      "at": "cse-2020-cs-50",
+      "at": "pyq-cse-2020-cs-50",
       "say": "Ruko aur 2020 ka question khud try karo: dono average turnarounds nikalo aur absolute difference lo."
-    },
-    {
-      "at": "pyq-2014-viz",
-      "step": 0,
-      "spot": [
-        "cpu"
-      ],
-      "say": "GATE 2014 walkthrough. A 0 se 50 tak chalata hai."
     },
     {
       "at": "pyq-2014-viz",
@@ -1730,7 +1722,7 @@
       "spot": [
         "cpu"
       ],
-      "say": "B 50 se 100 tak chalata hai."
+      "say": "GATE 2014 walkthrough. A 0 se 50 tak chalata hai."
     },
     {
       "at": "pyq-2014-viz",
@@ -1738,11 +1730,19 @@
       "spot": [
         "cpu"
       ],
-      "say": "C 100 se 150 tak chalata hai."
+      "say": "B 50 se 100 tak chalata hai."
     },
     {
       "at": "pyq-2014-viz",
       "step": 3,
+      "spot": [
+        "cpu"
+      ],
+      "say": "C 100 se 150 tak chalata hai."
+    },
+    {
+      "at": "pyq-2014-viz",
+      "step": 4,
       "spot": [
         "cpu",
         "ioA"
@@ -1751,7 +1751,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "cpu"
       ],
@@ -1759,7 +1759,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "cpu"
       ],
@@ -1767,7 +1767,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "cpu"
       ],
@@ -1775,7 +1775,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "cpu"
       ],
@@ -1783,7 +1783,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "cpu"
       ],
@@ -1791,7 +1791,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "cpu",
         "ioC"
@@ -1800,7 +1800,7 @@
     },
     {
       "at": "pyq-2014-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "ioC",
         "know"
@@ -1808,12 +1808,12 @@
       "say": "C ki computation 500 par khatam hoti hai; uska I/O 500 se 1000 tak chalta hai, isliye C apna pehla I/O 1000 ms par complete karta hai, jawab. I/O mein jo process hai woh koi turn nahi leta, isi liye B aur C ko jaldi slices milte hain."
     },
     {
-      "at": "cse-2014-2-cs-32",
+      "at": "pyq-cse-2014-2-cs-32",
       "say": "Ruko aur 2014 ka question khud try karo: yaad rakho C ki computation ke end mein 500 ms I/O jodo, uske start mein nahi."
     },
     {
       "at": "pyq-2022-viz",
-      "step": 0,
+      "step": 1,
       "spot": [
         "g",
         "rq"
@@ -1822,7 +1822,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 1,
+      "step": 2,
       "spot": [
         "rq"
       ],
@@ -1830,7 +1830,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 2,
+      "step": 3,
       "spot": [
         "rq"
       ],
@@ -1838,7 +1838,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 3,
+      "step": 4,
       "spot": [
         "rq"
       ],
@@ -1846,7 +1846,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 4,
+      "step": 5,
       "spot": [
         "rq"
       ],
@@ -1854,7 +1854,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 5,
+      "step": 6,
       "spot": [
         "g"
       ],
@@ -1862,7 +1862,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 6,
+      "step": 7,
       "spot": [
         "ot"
       ],
@@ -1870,7 +1870,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 7,
+      "step": 8,
       "spot": [
         "ot"
       ],
@@ -1878,7 +1878,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 8,
+      "step": 9,
       "spot": [
         "ot"
       ],
@@ -1886,7 +1886,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 9,
+      "step": 10,
       "spot": [
         "ot"
       ],
@@ -1894,7 +1894,7 @@
     },
     {
       "at": "pyq-2022-viz",
-      "step": 10,
+      "step": 11,
       "spot": [
         "ot",
         "tb"
@@ -1902,7 +1902,7 @@
       "say": "Option D counts ko contradict karta hai, isliye possible nahi hai; jawab hai option D."
     },
     {
-      "at": "cse-2022-cs-32",
+      "at": "pyq-cse-2022-cs-32",
       "say": "Ruko aur 2022 ka question khud try karo: required switch counts ko turns ke order mein badlo, phir bursts par inequalities mein, aur woh option dhoondo jo unhe todta hai."
     },
     {

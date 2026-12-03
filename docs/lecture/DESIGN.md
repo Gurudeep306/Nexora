@@ -95,8 +95,12 @@ the animation stay in English (they are short technical terms).
 
 - `at`: a heading id or block id of the lesson. Parts follow the lesson's
   order.
-- `step`, `spot`: on an animation block, the frame to show (0 = start) and
-  the element ids to spotlight (must exist in the scene).
+- `step`, `spot`: on an animation block, the frame to show and the element
+  ids to spotlight (must exist in the scene). Frame 0 is the scene's intro;
+  frame k shows the scene's k-th step (the first step is 1, the last is the
+  number of steps). A scene may start at 0 or 1 and must reach its last step.
+  A later part on the same block without `step` talks over the frame on screen.
+- Past-paper blocks are named `pyq-<question id>` (`pyq-cse-2020-cs-50`).
 - `say`: what is shown in subtitles; `speak` (optional): what the voice is
   given when it must differ (numbers or symbols written out, Hinglish words
   a voice would mispronounce).

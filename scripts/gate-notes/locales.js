@@ -16,7 +16,7 @@ const crypto = require("crypto");
 
 const LANGS = ["en", "hinglish", "hi"]; // en: lectures only (the lesson itself is the English)
 const TRANSLATED = new Set(["hinglish", "hi"]);
-const TEXT_ATTRS = new Set(["title", "caption", "term", "why", "label"]); // attribute values that are reading text
+const TEXT_ATTRS = new Set(["title", "caption", "term", "why", "label", "name"]); // attribute values that are reading text
 const MAX_PART = 700;
 
 const sha1 = (text) => crypto.createHash("sha1").update(text).digest("hex");
@@ -25,6 +25,7 @@ const isStr = (v, max) => typeof v === "string" && v.trim().length > 0 && v.leng
 /** Everything in a compiled lesson body that a translation must not change, in order. */
 function skeleton(body) {
   const out = [];
+  out.formulas = [];
   const walk = (n) => {
     if (Array.isArray(n)) return n.forEach(walk);
     if (!n || typeof n !== "object") return;
@@ -38,7 +39,10 @@ function skeleton(body) {
         out.push(`heading ${n.d}`);
         break;
       case "im":
-        out.push(`formula ${n.v}`);
+        // Inline formulas may move within a paragraph (Hindi word order), so
+        // only their place in the block is kept here; values are compared as a set.
+        out.push("formula");
+        out.formulas.push(n.v);
         break;
       case "pre":
         out.push(`code block ${n.v}`);
@@ -137,9 +141,13 @@ function checkLecture(file, raw, lang, lesson, scenes, report) {
     }
     const spec = scenes.get(o.spec);
     if (!spec) return;
+    // A part without a step talks over the frame already on screen.
+    if (p.step === undefined && lastStep.has(p.at)) return;
+    // Frame 0 is the scene's intro; frame k shows step k (1 … n).
     const steps = (spec.steps || []).length;
     if (!Number.isInteger(p.step) || p.step < 0 || p.step > steps) return (ok = false), err(`${where}: step must be 0–${steps} for "${o.spec}"`, i);
-    const prev = lastStep.has(p.at) ? lastStep.get(p.at) : -1;
+    // The intro (frame 0) may be left to the lead-in: a scene starts at 0 or 1.
+    const prev = lastStep.has(p.at) ? lastStep.get(p.at) : p.step === 1 ? 0 : -1;
     if (p.step < prev || p.step > prev + 1) (ok = false), err(`${where}: "${p.at}" must be taught step by step (after step ${prev} comes ${prev + 1}, found ${p.step})`, i);
     lastStep.set(p.at, Math.max(prev, p.step));
     if (p.spot !== undefined) {
@@ -243,6 +251,13 @@ function buildLocales(s, tools) {
             bad = true;
             break;
           }
+        }
+        const fa = [...a.formulas].sort().join("\n");
+        const fb = [...b.formulas].sort().join("\n");
+        if (!bad && fa !== fb) {
+          const miss = a.formulas.find((f) => !b.formulas.includes(f)) ?? b.formulas.find((f) => !a.formulas.includes(f));
+          report.error(file, 1, `the formulas differ from the English lesson (for example "${String(miss).slice(0, 80)}"): keep every formula as in English`);
+          bad = true;
         }
         const enRaw = english.c.links.map((x) => x.href).join("\n");
         if (!bad && c.links.map((x) => x.href).join("\n") !== enRaw) {
