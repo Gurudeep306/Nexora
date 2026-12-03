@@ -257,17 +257,15 @@ def value_trace(init, ops, title, intro, final_caption, max_show=15):
         wide = W > 400
         pad = 20 if wide else 12
         rows = [["#", "proc", "op", "S after"]] + [[str(k + 1), "", "", ""] for k in range(len(ev))]
+        H = max(600, 260 + len(rows) * 24 + 54)
         els = [
             {"id": "ch", "type": "chart", "x": pad, "y": 40, "w": W - 2 * pad - (150 if wide else 0), "h": 200,
              "bars": [{"label": str(k + 1), "value": 0} for k in range(len(shown))], "max": max(1, init, max((e["value"] for e in shown), default=1)),
              "label": f"S after each operation (init {init})"},
-            {"id": "tb", "type": "table", "x": pad + (W - 2 * pad - 140) if wide else pad, "y": 260 if wide else 40,
+            {"id": "tb", "type": "table", "x": pad, "y": 260,
              "cellW": 64 if wide else 58, "cellH": 24, "rows": rows, "header": True, "mono": True},
-            {"id": "note", "type": "text", "x": pad, "y": 560 if wide else 330, "text": "", "size": 13, "weight": "bold"},
+            {"id": "note", "type": "text", "x": pad, "y": H - 40, "text": "", "size": 13, "weight": "bold"},
         ]
-        if not wide:
-            els[1]["y"] = 260
-            els[2]["y"] = 560
         steps = []
         rows = [list(r) for r in rows]
         for k, e in enumerate(shown):
@@ -288,7 +286,7 @@ def value_trace(init, ops, title, intro, final_caption, max_show=15):
             {"id": "ch", "set": {"bars": [{"label": str(j + 1), "value": max(0, shown[j]["value"]), "tone": "success" if j == len(shown) - 1 else "info"} for j in range(len(shown))]}},
             {"id": "note", "set": {"text": f"final S = {s.value}"}},
         ]})
-        return {"title": title, "height": 600 if wide else 600, "intro": intro, "elements": els, "steps": steps}
+        return {"title": title, "height": H, "intro": intro, "elements": els, "steps": steps}
 
     return responsive(build)
 
@@ -514,7 +512,7 @@ def pyq_2013():
         [("P", "S"), ("rmw", "x", -2), ("V", "S")],
     ]
     code = [
-        ["P(S)", "x = x+1  (read, add, write)", "V(S)"],
+        ["P(S)", "x = x+1 (not atomic)", "V(S)"],
         ["P(S)", "x = x+1", "V(S)"],
         ["P(S)", "x = x-2", "V(S)"],
         ["P(S)", "x = x-2", "V(S)"],

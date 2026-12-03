@@ -501,7 +501,7 @@ def mounting():
             ND("usbmp", cx + 110 if wide else cx + 85, 150, 26, "usb", mono=True),
             B("usbfs", cx + 40 if wide else 30, 220 if wide else 210, 180 if wide else 150, 60,
               "USB file system", "ink", "none", False, 12 if wide else 10),
-            T("usbfiles", cx + 130 if wide else 192, 250 if wide else 240, "pic.jpg  docs/", 12 if wide else 10, mono=True),
+            T("usbfiles", cx + 130 if wide else 192, 296 if wide else 285, "pic.jpg  docs/", 12 if wide else 10, mono=True),
             AR("a1", "root", "home"),
             AR("a2", "root", "mnt"),
             AR("a3", "mnt", "usbmp", "mount point"),
@@ -674,7 +674,7 @@ def pyq_2021():
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
-        qy = 64
+        qy = 76
         wy = 216
         note_y = wy + 6 * 26 + 40
         ops = [["operation", "scan?", "why"],

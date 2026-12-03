@@ -693,8 +693,8 @@ def pyq_2001():
     entries = table_entries(32, 4096)
     fb = frame_number_bits(26, 4096)
     assert entries == 2 ** 20 and fb == 14 and entries * 2 == 2 * 2 ** 20
-    lines = ["32-bit VA, 4 KB pages -> entries = 2^(32-12) = 2^20",
-             "physical 64 MB = 2^26 B -> frame no = 26 - 12 = 14 bits",
+    lines = ["32-bit VA, 4 KB pages -> 2^20 entries",
+             "64 MB = 2^26 B -> frame no = 26-12 = 14 bits",
              "PTE needs ~14 bits -> rounded to 2 bytes",
              "table ~ 2^20 x 2 B = 2 MB",
              "if PTE were 4 B instead: 2^20 x 4 B = 4 MB",

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 1992: value 7, then 20 P and 15 V",
  "width": 640,
- "height": 600,
+ "height": 1178,
  "narrow": {
   "width": 340,
-  "height": 600,
+  "height": 1178,
   "below": 560
  },
  "intro": "At some instant a counting semaphore holds 7. Then 20 P operations and 15 V operations are completed on it. P and V only ever subtract or add 1, so the final value depends on the counts alone.",
@@ -89,7 +89,7 @@
   {
    "id": "tb",
    "type": "table",
-   "x": 480,
+   "x": 20,
    "y": 260,
    "cellW": 64,
    "cellH": 24,
@@ -322,7 +322,7 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 560,
+   "y": 1138,
    "text": "",
    "size": 13,
    "weight": "bold",

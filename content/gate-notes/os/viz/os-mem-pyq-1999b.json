@@ -66,12 +66,12 @@
    "id": "t2",
    "type": "text",
    "x": 20,
-   "y": 106,
+   "y": 96,
    "text": "VPN (page number) = high 7 bits",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 98,
+    "y": 92,
     "size": 11
    }
   },
@@ -110,12 +110,12 @@
    "id": "t3",
    "type": "text",
    "x": 20,
-   "y": 178,
+   "y": 168,
    "text": "direct-mapped TLB, 16 entries: VPN = tag + index",
    "size": 13,
    "narrow": {
     "x": 12,
-    "y": 170,
+    "y": 164,
     "size": 11
    }
   },

@@ -14,11 +14,12 @@
    "id": "fa",
    "type": "text",
    "x": 20,
-   "y": 36,
+   "y": 30,
    "text": "(a) more than one program in memory",
    "size": 13,
    "narrow": {
     "x": 14,
+    "y": 32,
     "size": 12
    }
   },
@@ -43,7 +44,7 @@
    "id": "fb",
    "type": "text",
    "x": 20,
-   "y": 136,
+   "y": 130,
    "text": "(a) + (b) another program runs when one waits for I/O",
    "size": 13,
    "narrow": {

@@ -118,11 +118,11 @@
    "w": 608,
    "lineH": 24,
    "lines": [
-    "int x;                  // a variable",
-    "... = x;                // read x",
-    "load [100], R1          // compiled: absolute addr 100",
-    "base register = 5000    // set once by the loader",
-    "MMU: physical = base + logical   // every access, at run time"
+    "int x;               // a variable",
+    "... = x;             // read x",
+    "load [100], R1       // absolute 100",
+    "base register = 5000 // loader sets it",
+    "MMU: physical = base + logical"
    ],
    "size": 12,
    "narrow": {
@@ -291,7 +291,7 @@
     {
      "id": "phys",
      "set": {
-      "text": "run-time binding: physical = base + logical, always"
+      "text": "run-time: physical = base + logical"
      }
     }
    ]
