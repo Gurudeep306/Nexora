@@ -1,0 +1,906 @@
+{
+ "version": 1,
+ "title": "Trap-and-emulate: what traps and what silently breaks",
+ "width": 640,
+ "height": 530,
+ "narrow": {
+  "width": 340,
+  "height": 590,
+  "below": 560
+ },
+ "intro": "A 10-instruction guest with the guest OS at ring 1. Privileged instructions trap to the hypervisor; sensitive non-privileged ones (POPF, SGDT, PUSHF) fail silently.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "guest program; guest OS at ring 1",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 250,
+   "lineH": 20,
+   "lines": [
+    " 1 ADD",
+    " 2 LGDT ;PRIV",
+    " 3 MOV",
+    " 4 POPF ;SENS-NP",
+    " 5 ADD",
+    " 6 HLT ;PRIV",
+    " 7 SGDT ;SENS-NP",
+    " 8 MOV",
+    " 9 PUSHF ;SENS-NP",
+    "10 ADD"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 240
+   }
+  },
+  {
+   "id": "hv",
+   "type": "box",
+   "x": 550,
+   "y": 56,
+   "w": 70,
+   "h": 110,
+   "label": "HYPER-\nVISOR",
+   "tone": "muted",
+   "fill": "none",
+   "mono": false,
+   "size": 11,
+   "narrow": {
+    "x": 240
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 280,
+   "cellW": 150,
+   "cellH": 22,
+   "rows": [
+    [
+     "#",
+     "instr",
+     "event",
+     "cyc"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 320,
+    "cellW": 80
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 516,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 576,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The guest runs 10 instructions. Innocuous ones (ADD, MOV) run natively; privileged (LGDT, HLT) trap; sensitive non-privileged (POPF, SGDT, PUSHF) fail silently.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Watch each line's fate in the table",
+      "tone": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 1: ADD — innocuous: runs natively, 1 cycle, same result as on real hardware.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 0
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: ok",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 2: LGDT — PRIVILEGED at ring 1: the CPU traps to the hypervisor (11 cycles); the hypervisor emulates it on the virtual machine.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "LGDT: TRAP",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 3: MOV — innocuous: runs natively, 1 cycle, same result as on real hardware.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 2
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: ok",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 4: POPF — SENSITIVE but not privileged: NO trap fires — it quietly reads the real machine's state. A correctness bug, not a slowdown.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 3
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "POPF: WRONG",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 5: ADD — innocuous: runs natively, 1 cycle, same result as on real hardware.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 4
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: ok",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 6: HLT — PRIVILEGED at ring 1: the CPU traps to the hypervisor (11 cycles); the hypervisor emulates it on the virtual machine.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "TRAP",
+        "11"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "HLT: TRAP",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 7: SGDT — SENSITIVE but not privileged: NO trap fires — it quietly reads the real machine's state. A correctness bug, not a slowdown.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 6
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "7",
+        "SGDT",
+        "WRONG",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "SGDT: WRONG",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 8: MOV — innocuous: runs natively, 1 cycle, same result as on real hardware.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 7
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "7",
+        "SGDT",
+        "WRONG",
+        "1"
+       ],
+       [
+        "8",
+        "MOV",
+        "ok",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        8,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "MOV: ok",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 9: PUSHF — SENSITIVE but not privileged: NO trap fires — it quietly reads the real machine's state. A correctness bug, not a slowdown.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 8
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "7",
+        "SGDT",
+        "WRONG",
+        "1"
+       ],
+       [
+        "8",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "9",
+        "PUSHF",
+        "WRONG",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        9,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "PUSHF: WRONG",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Line 10: ADD — innocuous: runs natively, 1 cycle, same result as on real hardware.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 9
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "#",
+        "instr",
+        "event",
+        "cyc"
+       ],
+       [
+        "1",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "2",
+        "LGDT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "3",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "4",
+        "POPF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "5",
+        "ADD",
+        "ok",
+        "1"
+       ],
+       [
+        "6",
+        "HLT",
+        "TRAP",
+        "11"
+       ],
+       [
+        "7",
+        "SGDT",
+        "WRONG",
+        "1"
+       ],
+       [
+        "8",
+        "MOV",
+        "ok",
+        "1"
+       ],
+       [
+        "9",
+        "PUSHF",
+        "WRONG",
+        "1"
+       ],
+       [
+        "10",
+        "ADD",
+        "ok",
+        "1"
+       ]
+      ],
+      "highlight": [
+       [
+        10,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hv",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ADD: ok",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Result: 2 traps (LGDT, HLT) at 10 extra cycles each, 3 silently wrong (POPF, SGDT, PUSHF). Time 30 of 10 cycles = 3x slow — and wrong results.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "2 traps, 3 wrong, 30 cyc",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+{
+ "version": 1,
+ "title": "Shadow page tables: one-hop translation, write-protect traps",
+ "width": 640,
+ "height": 440,
+ "narrow": {
+  "width": 340,
+  "height": 540,
+  "below": 560
+ },
+ "intro": "Guest PT (GVA->GPA), host PT (GPA->HPA) and the shadow (GVA->HPA). A translation is one shadow read; a guest PT write traps and forces a shadow update.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "Shadow page table: GVA -> HPA in one hop",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 20,
+   "y": 66,
+   "text": "guest PT",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "accent",
+   "narrow": {
+    "x": 10
+   }
+  },
+  {
+   "id": "gpt",
+   "type": "table",
+   "x": 20,
+   "y": 84,
+   "cellW": 94.6667,
+   "cellH": 22,
+   "rows": [
+    [
+     "GVA",
+     "GPA"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "cellW": 50.6667
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 225.33333333333334,
+   "y": 66,
+   "text": "host PT",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 119.33333333333333
+   }
+  },
+  {
+   "id": "hpt",
+   "type": "table",
+   "x": 225.33333333333334,
+   "y": 84,
+   "cellW": 94.6667,
+   "cellH": 22,
+   "rows": [
+    [
+     "GPA",
+     "HPA"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 119.33333333333333,
+    "cellW": 50.6667
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 430.6666666666667,
+   "y": 66,
+   "text": "SHADOW",
+   "size": 11,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "tone": "success",
+   "narrow": {
+    "x": 228.66666666666666
+   }
+  },
+  {
+   "id": "spt",
+   "type": "table",
+   "x": 430.6666666666667,
+   "y": 84,
+   "cellW": 94.6667,
+   "cellH": 22,
+   "rows": [
+    [
+     "GVA",
+     "HPA"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 228.66666666666666,
+    "cellW": 50.6667
+   }
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "gpt",
+   "to": "hpt",
+   "tone": "muted",
+   "dashed": true,
+   "curve": 0.2
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "hpt",
+   "to": "spt",
+   "tone": "muted",
+   "dashed": true,
+   "curve": 0.2
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 380,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 480,
+    "size": 11
+   }
+  },
+  {
+   "id": "lbl",
+   "type": "text",
+   "x": 320.0,
+   "y": 410,
+   "text": "GVA 2: shadow read + data = 2 accesses",
+   "size": 11,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 170.0,
+    "y": 510
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The guest keeps its own PT (GVA->GPA); the host maps GPA->HPA. The hypervisor maintains a SHADOW table, the composition GVA->HPA, so the MMU walks one ordinary table.",
+   "patches": [
+    {
+     "id": "spt",
+     "set": {
+      "rows": [
+       [
+        "GVA",
+        "HPA"
+       ],
+       [
+        "0",
+        "100"
+       ],
+       [
+        "1",
+        "101"
+       ],
+       [
+        "2",
+        "102"
+       ]
+      ],
+      "highlight": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shadow = guest PT x host PT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Translating GVA page 2: read shadow[2] = HPA 102 (ONE access), then the data — 2 accesses, exactly like native paging. No EPT walk.",
+   "patches": [
+    {
+     "id": "spt",
+     "set": {
+      "highlight": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "rows": [
+       [
+        "GVA",
+        "HPA"
+       ],
+       [
+        "0",
+        "100"
+       ],
+       [
+        "1",
+        "101"
+       ],
+       [
+        "2",
+        "102"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "GVA 2 -> HPA 102 in 2 accesses",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Same for GVA 0 (HPA 100) and GVA 1 (HPA 101): every guest page has its shadow entry — the shadow mirrors the guest's structure level by level.",
+   "patches": [
+    {
+     "id": "spt",
+     "set": {
+      "highlight": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One shadow read per page",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With a TLB caching shadow entries, hot translations cost a single data access. A k-level guest table costs k+1 cold accesses — native cost. That is why shadows came first.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Shadow walk = k+1, native cost",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: the guest's PT pages are WRITE-PROTECTED. When the guest OS demand-pages (writes its PT, GVA 3 -> GPA 13), the write traps.",
+   "patches": [
+    {
+     "id": "gpt",
+     "set": {
+      "rows": [
+       [
+        "GVA",
+        "GPA"
+       ],
+       [
+        "0",
+        "10"
+       ],
+       [
+        "1",
+        "11"
+       ],
+       [
+        "2",
+        "12"
+       ],
+       [
+        "3",
+        "13"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Guest PT write -> TRAP",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The hypervisor handles the trap and updates the shadow: shadow[3] = host_pt[13] = HPA 103. Every guest PT write costs one trap plus the update.",
+   "patches": [
+    {
+     "id": "spt",
+     "set": {
+      "rows": [
+       [
+        "GVA",
+        "HPA"
+       ],
+       [
+        "0",
+        "100"
+       ],
+       [
+        "1",
+        "101"
+       ],
+       [
+        "2",
+        "102"
+       ],
+       [
+        "3",
+        "103"
+       ]
+      ],
+      "highlight": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success",
+      "dashed": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "shadow[3] = 103, in sync",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A demand-paging guest faults often: 1000 faults = 1000 guest PTE writes = 1000 write-protect traps + shadow updates. The fast walk is paid for at PT-write time.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "1000 faults = 1000 traps",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: shadow tables give native-speed walks but trap on every guest PT write. Nested page tables (next) invert the trade: no traps, longer cold walks.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Shadow: fast walk, PT-write traps",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}

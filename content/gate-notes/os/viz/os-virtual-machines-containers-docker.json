@@ -1,0 +1,426 @@
+{
+ "version": 1,
+ "title": "Container creation: clone + pivot_root + cgroup",
+ "width": 640,
+ "height": 500,
+ "narrow": {
+  "width": 340,
+  "height": 580,
+  "below": 560
+ },
+ "intro": "The C calls that build a container: clone() with CLONE_NEW* namespace flags, chroot/pivot_root for a private root, fresh /proc, own hostname, execve — and a cgroup set from outside.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "text": "clone() with namespace flags",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 10,
+    "size": 11
+   }
+  },
+  {
+   "id": "code",
+   "type": "code",
+   "x": 20,
+   "y": 56,
+   "w": 600,
+   "lineH": 21,
+   "lines": [
+    "// container setup: new namespaces, private root",
+    "clone(child, stack, CLONE_NEWPID | CLONE_NEWNS",
+    "      | CLONE_NEWNET | CLONE_NEWUTS, 0);",
+    "// in the child:",
+    "chroot(\"/srv/web/rootfs\");   // own fs view",
+    "pivot_root(\".\", \"oldroot\");  // make it /",
+    "mount(\"proc\", \"/proc\", \"proc\", 0, 0);",
+    "sethostname(\"web\", 3);       // own hostname",
+    "execve(\"/bin/sh\", argv, env); // the payload",
+    "// outside: echo 50000 100000 > cpu.max"
+   ],
+   "numbers": true,
+   "narrow": {
+    "x": 10,
+    "w": 320
+   }
+  },
+  {
+   "id": "tb",
+   "type": "table",
+   "x": 20,
+   "y": 300,
+   "cellW": 200,
+   "cellH": 22,
+   "rows": [
+    [
+     "resource",
+     "shared",
+     "how"
+    ]
+   ],
+   "header": true,
+   "mono": true,
+   "narrow": {
+    "x": 10,
+    "y": 320,
+    "cellW": 106.6667
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320.0,
+   "y": 486,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "narrow": {
+    "x": 170.0,
+    "y": 566,
+    "size": 11
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A container (Docker, LXC, a Kubernetes pod) is this recipe packaged: image = the filesystem tree; runtime = clone with flags + pivot_root + cgroup limits + exec. No hypervisor.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "image=files; runtime=ns+cgroup",
+      "tone": "accent",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "clone() with CLONE_NEW* flags (CLONE_NEWPID, CLONE_NEWNS, CLONE_NEWNET, CLONE_NEWUTS, CLONE_NEWIPC, CLONE_NEWUSER) creates the child inside fresh namespaces.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 1,
+      "marks": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "resource",
+        "shared",
+        "how"
+       ],
+       [
+        "kernel",
+        "YES",
+        "the risk"
+       ],
+       [
+        "processes",
+        "no",
+        "PID ns"
+       ],
+       [
+        "filesystem",
+        "no",
+        "mount ns"
+       ],
+       [
+        "hostname",
+        "no",
+        "UTS ns"
+       ],
+       [
+        "network",
+        "no",
+        "net ns"
+       ],
+       [
+        "CPU/RAM",
+        "capped",
+        "cgroup"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "clone(CLONE_NEW*) = namespaces"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the child: chroot + pivot_root give a private filesystem root, a fresh /proc shows only the container's PIDs, sethostname sets its own hostname.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 5,
+      "marks": [
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "resource",
+        "shared",
+        "how"
+       ],
+       [
+        "kernel",
+        "YES",
+        "the risk"
+       ],
+       [
+        "processes",
+        "no",
+        "PID ns"
+       ],
+       [
+        "filesystem",
+        "no",
+        "mount ns"
+       ],
+       [
+        "hostname",
+        "no",
+        "UTS ns"
+       ],
+       [
+        "network",
+        "no",
+        "net ns"
+       ],
+       [
+        "CPU/RAM",
+        "capped",
+        "cgroup"
+       ]
+      ],
+      "highlight": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Own /, /proc, hostname"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "execve starts the payload. The cgroup limits (cpu.max, memory.max) were set from OUTSIDE — limits, not views.",
+   "patches": [
+    {
+     "id": "code",
+     "set": {
+      "current": 9,
+      "marks": [
+       9
+      ]
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "resource",
+        "shared",
+        "how"
+       ],
+       [
+        "kernel",
+        "YES",
+        "the risk"
+       ],
+       [
+        "processes",
+        "no",
+        "PID ns"
+       ],
+       [
+        "filesystem",
+        "no",
+        "mount ns"
+       ],
+       [
+        "hostname",
+        "no",
+        "UTS ns"
+       ],
+       [
+        "network",
+        "no",
+        "net ns"
+       ],
+       [
+        "CPU/RAM",
+        "capped",
+        "cgroup"
+       ]
+      ],
+      "highlight": [
+       [
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "cgroup caps from outside",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From the host, the container is ordinary processes: host PIDs in /proc, namespace IDs in /proc/<pid>/ns/*. setns() can join them from outside.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Host sees plain PIDs + ns links",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The user namespace closes the privilege gap: root inside the container is an unprivileged UID on the host — capabilities are scoped to the namespace.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Root inside = nobody outside",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What is NOT virtualised: the kernel. All containers share the one host kernel — its syscalls, its bugs, its attack surface. That is why containers are light AND isolate less.",
+   "patches": [
+    {
+     "id": "tb",
+     "set": {
+      "rows": [
+       [
+        "resource",
+        "shared",
+        "how"
+       ],
+       [
+        "kernel",
+        "YES",
+        "the risk"
+       ],
+       [
+        "processes",
+        "no",
+        "PID ns"
+       ],
+       [
+        "filesystem",
+        "no",
+        "mount ns"
+       ],
+       [
+        "hostname",
+        "no",
+        "UTS ns"
+       ],
+       [
+        "network",
+        "no",
+        "net ns"
+       ],
+       [
+        "CPU/RAM",
+        "capped",
+        "cgroup"
+       ]
+      ],
+      "highlight": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Shared kernel = the risk",
+      "tone": "danger",
+      "weight": "bold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Summary: clone(CLONE_NEW*) creates namespaces, pivot_root gives a private fs, cgroups cap resources, execve runs the payload — all inside the shared kernel.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "container = namespaces + cgroup",
+      "tone": "success",
+      "weight": "bold"
+     }
+    }
+   ]
+  }
+ ]
+}
