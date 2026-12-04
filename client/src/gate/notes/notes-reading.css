@@ -195,7 +195,7 @@
 .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) {
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
 }
@@ -206,7 +206,7 @@
   gap: 0.25em 0.75em;
   margin: 0;
   padding: 0.7em 1.15em;
-  border-bottom: 1px solid var(--color-border));
+  border-bottom: 1px solid var(--color-border);
 }
 .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-kicker {
   font-family: var(--font-mono);

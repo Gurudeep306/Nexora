@@ -14,8 +14,8 @@
     --lv-gap: 10px;
     --lv-r: 14px;
     --lv-ctrl: 46px;
-    background: var(--color-bg-app));
-    color: var(--color-text-primary));
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
     font-family: var(--font-body);
   }
 
@@ -149,8 +149,8 @@
     justify-content: center;
     height: 46px;
     padding: 0 26px;
-    background: var(--color-accent-brand));
-    color: var(--color-on-accent-brand));
+    background: var(--color-accent-brand);
+    color: var(--color-on-accent-brand);
     border-radius: var(--kit-btn-radius, 6px);
     font-weight: 600;
     font-size: 15px;
@@ -158,7 +158,7 @@
     transition: background 0.15s;
   }
   .lv-join:hover:not(:disabled) {
-    background: var(--color-accent-brand-hover));
+    background: var(--color-accent-brand-hover);
   }
   .lv-join:disabled {
     opacity: 0.6;
@@ -344,7 +344,7 @@
     box-shadow: inset 0 0 0 1px var(--color-accent-brand);
   }
   .lv-choice:has(input:focus-visible) {
-    outline: 2px solid var(--color-focus));
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -611,7 +611,7 @@
     min-width: 0;
     min-height: 0;
     padding: 12px;
-    background: var(--color-bg-surface-2));
+    background: var(--color-bg-surface-2);
   }
   .lv-stage-box {
     position: relative;
@@ -1446,7 +1446,7 @@
     display: flex;
     flex-direction: column;
     padding: 12px;
-    background: var(--color-bg-surface-2));
+    background: var(--color-bg-surface-2);
   }
   .lv-board.is-device {
     background: var(--color-bg-surface);
@@ -1940,7 +1940,7 @@
   .lv-hero-lead {
     margin: 14px 0 0;
     max-width: 46ch;
-    font-family: var(--font-body));
+    font-family: var(--font-body);
     font-size: 17px;
     line-height: 1.5;
     color: var(--color-text-muted);

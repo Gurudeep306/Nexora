@@ -574,9 +574,9 @@
 [data-kit='journal'] .nr-figure {
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: var(--color-bg-surface));
+  background: var(--color-bg-surface);
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label {
   display: flex;
@@ -584,13 +584,13 @@
   gap: 0.75rem;
   margin: 0;
   padding: 0.8rem 1.25rem;
-  border-bottom: 1px solid var(--color-border));
+  border-bottom: 1px solid var(--color-border);
   font-family: var(--font-display, var(--font-body));
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.005em;
   text-transform: none;
-  color: var(--color-text-primary));
+  color: var(--color-text-primary);
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no {
   flex: none;
@@ -599,7 +599,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-muted));
+  color: var(--color-text-muted);
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no::before {
   content: 'Fig. ' counter(nr-fig);
@@ -636,7 +636,7 @@
 [data-kit='journal'] .nr-figure-caption {
   font-family: var(--kit-read);
   font-style: italic;
-  color: var(--color-text-muted));
+  color: var(--color-text-muted);
 }
 
 /* Callouts: a label and one hairline, no fill */
@@ -891,13 +891,13 @@
 }
 /* Play: the same ink circle as the notes animations (viz/viz.css .nxv-key--play). */
 [data-kit='journal'] .viz-play {
-  background: var(--color-text-primary));
-  color: var(--color-bg-surface));
+  background: var(--color-text-primary);
+  color: var(--color-bg-surface);
   box-shadow: none;
   border-radius: 999px;
 }
 [data-kit='journal'] .viz-play:hover {
-  background: color-mix(in oklab, var(--color-text-primary)) 86%, var(--color-bg-surface)));
+  background: color-mix(in oklab, var(--color-text-primary) 86%, var(--color-bg-surface));
   transform: none !important;
 }
 [data-kit='journal'] .viz-progress > div {
@@ -915,12 +915,12 @@
 /* Phase 4 contrast: clay is never text. Small labels on the manilla figure use
    the figure's own muted ink; the selected code tab is ink with a clay rule. */
 [data-kit='journal'] .nr-figure :is(.viz-addr, .viz-idx) {
-  color: var(--color-text-secondary));
+  color: var(--color-text-secondary);
 }
 [data-kit='journal'] .bg-accent-brand\/15.text-accent-brand {
   background: transparent;
   color: var(--color-text-primary);
-  box-shadow: inset 0 -2px 0 var(--color-accent-brand));
+  box-shadow: inset 0 -2px 0 var(--color-accent-brand);
   border-radius: 0;
 }
 [data-kit='journal'] .viz-slot {
@@ -931,7 +931,7 @@
    specimen plate (from .nr-figure); the drawing sits straight on it; the
    "current" colour is clay (marks only, never text). */
 [data-kit='journal'] .nr-figure .nxv {
-  --viz-subject: var(--color-accent-brand));
+  --viz-subject: var(--color-accent-brand);
 }
 [data-kit='journal'] .nr-figure .nxv-stage {
   /* The drawing sits straight on the plate; it stays capped inside (viz.css). */
@@ -939,18 +939,18 @@
 }
 [data-kit='journal'] .nr-figure :is(.nxv-caption, .nxv-captions) {
   font-family: var(--kit-read, var(--font-display));
-  color: var(--color-text-primary));
+  color: var(--color-text-primary);
 }
 [data-kit='journal'] .nr-figure .nxv-figcaption {
   font-family: var(--font-body);
-  color: var(--color-text-muted));
+  color: var(--color-text-muted);
 }
 
 /* Notes front page: the subject's animation on a manilla plate. */
 [data-kit='journal'] .nh-thumb {
-  background: var(--color-bg-surface-2));
+  background: var(--color-bg-surface-2);
   border-radius: 16px;
-  --viz-subject: var(--color-accent-brand));
+  --viz-subject: var(--color-accent-brand);
 }
 [data-kit='journal'] .nh-soon li {
   color: var(--color-text-muted);
@@ -1005,7 +1005,7 @@
 }
 [data-kit='journal'] .nh-lesson.is-next {
   background: transparent;
-  box-shadow: inset 2px 0 0 var(--color-accent-brand));
+  box-shadow: inset 2px 0 0 var(--color-accent-brand);
   padding-left: 12px;
 }
 [data-kit='journal'] .nh-lesson-meta {
@@ -1264,7 +1264,7 @@
   }
 }
 .cr-row[data-bucket='live'] {
-  box-shadow: inset 2px 0 0 var(--color-accent-brand));
+  box-shadow: inset 2px 0 0 var(--color-accent-brand);
 }
 .cr-row[data-bucket='live'] .cr-date {
   padding-left: 0.5rem;
@@ -1324,7 +1324,7 @@
 .cr-live {
   color: var(--color-text-primary);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-brand));
+  text-decoration-color: var(--color-accent-brand);
   text-underline-offset: 3px;
 }
 .cr-when {
@@ -1358,7 +1358,7 @@
   text-underline-offset: 3px;
 }
 .cr-link:hover {
-  text-decoration-color: var(--color-accent-brand));
+  text-decoration-color: var(--color-accent-brand);
 }
 
 /* ── Field Journal — phase 6: the Atlas key ───────────────────────────── */
@@ -1648,7 +1648,7 @@
 }
 [data-kit='journal'] .cc-card.cc-live {
   border-color: var(--color-border-strong);
-  box-shadow: inset 3px 0 0 var(--color-accent-brand));
+  box-shadow: inset 3px 0 0 var(--color-accent-brand);
 }
 [data-kit='journal'] .cc-live-badge {
   animation: none;
@@ -1673,5 +1673,5 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--color-accent-brand));
+  background: var(--color-accent-brand);
 }
