@@ -1,68 +1,109 @@
-/* Achievements as seals (journal style; components/achievements/SealCard.tsx). */
+/* Achievements Bento Grid (components/achievements/SealCard.tsx).
+   Linear/Vercel surface discipline: crisp 1px hairlines, squircle icon tiles,
+   tabular-nums progress, zero cartoonish wax seals or italic serif ledger lines. */
 @layer components {
   .ac-groups {
     display: grid;
-    gap: 2.5rem;
+    gap: 2rem;
   }
   .ac-group-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border);
-    margin-bottom: 1rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 0.875rem;
   }
   .ac-group-title {
     margin: 0;
-    font-family: var(--ed-serif);
-    font-weight: 400;
-    font-size: 1.75rem;
-    letter-spacing: -0.015em;
+    font-family: var(--kit-display, var(--font-display, var(--font-body)));
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     color: var(--color-text-primary);
   }
   .ac-group-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.175rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-surface-2);
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-text-muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
   }
   .ac-seals {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--color-border);
+    grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+    gap: 0.75rem;
   }
   .ac-seal {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
+    gap: 0.875rem;
     align-items: start;
-    padding: 1.1rem 1rem 1.1rem 0;
-    border-bottom: 1px solid var(--color-border);
+    padding: 1rem;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+  }
+  .ac-seal:hover {
+    border-color: var(--color-border-strong);
+  }
+  .ac-seal.is-earned {
+    border-color: color-mix(in oklab, var(--color-accent-brand) 30%, var(--color-border));
+    background: color-mix(in oklab, var(--color-accent-brand) 3%, var(--color-bg-surface));
+  }
+  .ac-seal.is-earned:hover {
+    border-color: color-mix(in oklab, var(--color-accent-brand) 50%, var(--color-border));
+  }
+  .ac-seal.is-locked {
+    background: color-mix(in oklab, var(--color-bg-surface) 78%, var(--color-bg-app));
   }
   .ac-seal-disc {
     display: grid;
     place-items: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 999px;
-    background: var(--color-bg-surface);
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: var(--color-bg-surface-2);
+    border: 1px solid var(--color-border);
     color: var(--color-text-primary);
-    box-shadow: inset 0 0 0 1px var(--color-border-strong), inset 0 0 0 5px var(--color-bg-surface), inset 0 0 0 6px var(--color-border);
+    box-shadow: none;
+    flex-shrink: 0;
+  }
+  .ac-seal-disc svg {
+    width: 18px;
+    height: 18px;
   }
   .ac-seal.is-earned .ac-seal-disc {
-    box-shadow: inset 0 0 0 2px var(--color-accent-brand), inset 0 0 0 5px var(--color-bg-surface), inset 0 0 0 6px var(--color-text-primary);
+    background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
+    border-color: color-mix(in oklab, var(--color-accent-brand) 34%, var(--color-border));
+    color: var(--color-accent-brand);
+    box-shadow: none;
   }
   .ac-seal.is-locked .ac-seal-disc {
-    background: var(--color-bg-surface-3);
+    background: var(--color-bg-surface-2);
+    border-color: var(--color-border);
     color: var(--color-text-muted);
-    box-shadow: inset 0 1px 0 0 var(--color-border-strong), inset 0 0 0 1px var(--color-border);
+    box-shadow: none;
   }
-  .ac-seal-title {
-    margin: 0.15rem 0 0;
-    font-size: 1.125rem;
-    font-weight: 400;
-    line-height: 1.25;
+  .ac-seal-body {
+    min-width: 0;
+  }
+  .ac-seal .ac-seal-title {
+    margin: 0;
+    font-family: var(--kit-display, var(--font-display, var(--font-body)));
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
     color: var(--color-text-primary);
   }
   .ac-seal.is-locked .ac-seal-title {
@@ -70,30 +111,37 @@
   }
   .ac-seal-rule {
     margin: 0.25rem 0 0;
-    font-family: var(--ed-serif);
-    font-style: italic;
-    font-size: 0.9375rem;
-    line-height: 1.4;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.8125rem;
+    line-height: 1.45;
     color: var(--color-text-secondary);
   }
   .ac-seal-meta {
-    margin: 0.5rem 0 0;
+    margin: 0.625rem 0 0;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
     font-family: var(--font-mono);
     font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
+  }
+  .ac-seal.is-earned .ac-seal-meta {
+    color: var(--color-text-secondary);
   }
   .ac-seal-track {
     flex: 1;
-    max-width: 8rem;
-    height: 2px;
+    max-width: 7.5rem;
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
     background: var(--color-bg-surface-3);
   }
   .ac-seal-track > span {
     display: block;
     height: 100%;
-    background: var(--color-text-secondary);
+    border-radius: 999px;
+    background: var(--color-accent-brand);
   }
 }
