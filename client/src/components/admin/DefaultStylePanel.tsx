@@ -42,7 +42,7 @@ const DEFAULT_CFG: AdminThemeCfg = {
 export function DefaultStylePanel() {
   const toast = useToast()
   const { status, refresh } = useSite()
-  const { setLook, setPreferredMode } = useTheme()
+  const { setLook, setAppearance } = useTheme()
   const [busy, setBusy] = useState(false)
   const [cfg, setCfg] = useState<AdminThemeCfg>(() => ({
     ...DEFAULT_CFG,
@@ -70,7 +70,7 @@ export function DefaultStylePanel() {
         corners: next.corners,
         tabStyle: next.tabStyle,
       })
-      setPreferredMode(next.mode)
+      setAppearance(next.mode)
       toast.success('Site appearance saved', next.enforceForAll ? 'Enforced across every page.' : 'Set as default for new visitors.')
       void refresh()
     } catch (e) {
