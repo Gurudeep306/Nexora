@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2018: is the system in a safe state?",
  "width": 640,
- "height": 426,
+ "height": 484.3333333333333,
  "narrow": {
   "width": 340,
-  "height": 722,
+  "height": 1470.0,
   "below": 560
  },
  "intro": "Four processes, resources E, F, G; 3 instances of E and 3 of F are the only ones available (Available = (3,3,0)). Run the safety algorithm on Need.",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "GATE 2018: is the system in a safe state?",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (3, 3, 0)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (3, 3, 0)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 242,
+   "y": 350.3333333333333,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 548,
-    "size": 12
+    "y": 1344.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 90,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 5,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "E",
@@ -122,34 +126,35 @@
      "0"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_max",
    "type": "text",
    "x": 224.66666666666666,
-   "y": 90,
+   "y": 92,
    "text": "Max",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 244
+    "y": 512.0,
+    "size": 15
    }
   },
   {
    "id": "t_max",
-   "type": "table",
+   "type": "grid",
    "x": 224.66666666666666,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 5,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "E",
@@ -181,35 +186,36 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 250,
-    "cellW": 78.0
+    "y": 520.0,
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 429.3333333333333,
-   "y": 90,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 398
+    "y": 932.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 429.3333333333333,
-   "y": 96,
-   "cellW": 47.666666666666664,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 5,
+   "cols": 4,
+   "cell": 47.666666666666664,
+   "values": [
     [
      "Proc",
      "E",
@@ -241,41 +247,41 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 404,
-    "cellW": 78.0
+    "y": 940.0,
+    "cell": 78.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 276,
+   "y": 380.3333333333333,
+   "rows": 1,
+   "cols": 4,
    "cell": 56,
-   "items": [],
-   "cap": 4,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 582,
-    "cell": 48
+    "y": 1374.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 364,
+   "y": 442.3333333333333,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 664
+    "y": 1430.0,
+    "size": 14
    }
   }
  ],
@@ -368,8 +374,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0"
+      "values": [
+       [
+        "P0"
+       ]
       ]
      }
     },
@@ -446,9 +454,11 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0",
-       "P2"
+      "values": [
+       [
+        "P0",
+        "P2"
+       ]
       ]
      }
     },
@@ -525,10 +535,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0",
-       "P2",
-       "P1"
+      "values": [
+       [
+        "P0",
+        "P2",
+        "P1"
+       ]
       ]
      }
     },
@@ -605,11 +617,13 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0",
-       "P2",
-       "P1",
-       "P3"
+      "values": [
+       [
+        "P0",
+        "P2",
+        "P1",
+        "P3"
+       ]
       ]
      }
     },
@@ -642,11 +656,13 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0",
-       "P2",
-       "P1",
-       "P3"
+      "values": [
+       [
+        "P0",
+        "P2",
+        "P1",
+        "P3"
+       ]
       ]
      }
     }

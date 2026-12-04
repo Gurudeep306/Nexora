@@ -5,7 +5,7 @@
  "height": 330,
  "narrow": {
   "width": 360,
-  "height": 460
+  "height": 490
  },
  "intro": "An empty 4-variable map. Rows will be labelled by A B and columns by C D. Minterm m has A as its most significant bit.",
  "elements": [
@@ -283,8 +283,38 @@
    "tone": "muted",
    "narrow": {
     "x": 30,
-    "y": 430,
-    "size": 12
+    "y": 422,
+    "size": 13
+   }
+  },
+  {
+   "id": "n4b",
+   "type": "text",
+   "x": 380,
+   "y": 254,
+   "text": "",
+   "anchor": "start",
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 30,
+    "y": 442,
+    "size": 13
+   }
+  },
+  {
+   "id": "n4c",
+   "type": "text",
+   "x": 380,
+   "y": 278,
+   "text": "",
+   "anchor": "start",
+   "size": 14,
+   "tone": "muted",
+   "narrow": {
+    "x": 30,
+    "y": 462,
+    "size": 13
    }
   }
  ],
@@ -648,7 +678,19 @@
     {
      "id": "n4",
      "set": {
-      "text": "Memorise the pattern: swap the last two of every row, then the last two rows."
+      "text": "Memorise the pattern:"
+     }
+    },
+    {
+     "id": "n4b",
+     "set": {
+      "text": "swap the last two of every row,"
+     }
+    },
+    {
+     "id": "n4c",
+     "set": {
+      "text": "then the last two rows."
      }
     }
    ]

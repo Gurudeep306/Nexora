@@ -151,7 +151,8 @@ def kmap_gray_layout():
     grid["values"] = [["" for _ in range(4)] for _ in range(4)]
     els += base
     els += [note("n1", 380, 110, 30, 340), note("n2", 380, 140, 30, 366), note("n3", 380, 170, 30, 392),
-            note("n4", 380, 230, 30, 430, size=14, nsize=12, tone="muted")]
+            note("n4", 380, 230, 30, 422, size=14, tone="muted"), note("n4b", 380, 254, 30, 442, size=14, tone="muted"),
+            note("n4c", 380, 278, 30, 462, size=14, tone="muted")]
     vals = [["" for _ in range(4)] for _ in range(4)]
     steps = [step("Columns are labelled by C D and rows by A B, each in Gray order 00, 01, 11, 10: the third label is 11, not 10, so that every step along an axis flips exactly one bit.",
                   ("n1", {"text": "Gray order: 00 → 01 → 11 → 10", "tone": "accent"}),
@@ -174,8 +175,9 @@ def kmap_gray_layout():
                       ("n1", {"text": "0 1 3 2 / 4 5 7 6", "tone": "success"}),
                       ("n2", {"text": "12 13 15 14 / 8 9 11 10", "tone": "success"}),
                       ("n3", {"text": "rows 3 and 4 are AB = 11, then 10", "tone": "ink"}),
-                      ("n4", {"text": "Memorise the pattern: swap the last two of every row, then the last two rows."})))
-    return spec("Placing minterms on a 4-variable K-map in Gray order", (W, 330), (NW, 460),
+                      ("n4", {"text": "Memorise the pattern:"}), ("n4b", {"text": "swap the last two of every row,"}),
+                      ("n4c", {"text": "then the last two rows."})))
+    return spec("Placing minterms on a 4-variable K-map in Gray order", (W, 330), (NW, 490),
                 "An empty 4-variable map. Rows will be labelled by A B and columns by C D. Minterm m has A as its most significant bit.",
                 els, steps)
 
@@ -760,7 +762,8 @@ def nand_nand_from_kmap():
         p, _ = pins("and", *G[gid], gw, gh, 2)
         npn, _ = pins("and", *NG[gid], gw, gh, 2)
         els.append(wire(f"iw{k}", [p[pi][0] - 40, p[pi][1]], p[pi], {"points": wire_pts([npn[pi][0] - 40, npn[pi][1]], npn[pi])}, hidden=True))
-        els.append(text(f"il{k}", p[pi][0] - 46, p[pi][1], lab, {"x": npn[pi][0] - 46, "y": npn[pi][1], "size": 12}, anchor="end", size=13, weight="bold", hidden=True))
+        dy = -4 if pi == 0 else 4  # the two inputs of a gate are close: keep their letters apart
+        els.append(text(f"il{k}", p[pi][0] - 46, p[pi][1] + dy, lab, {"x": npn[pi][0] - 46, "y": npn[pi][1] + dy, "size": 12}, anchor="end", size=13, weight="bold", hidden=True))
     p3, o3 = pins("or", *G["g3"], gw, gh, 2)
     np3, no3 = pins("or", *NG["g3"], gw, gh, 2)
     for k, gid in enumerate(("g1", "g2")):

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "An UNSAFE state: the scan gets stuck",
  "width": 640,
- "height": 426,
+ "height": 666,
  "narrow": {
   "width": 340,
-  "height": 568,
+  "height": 1310.0,
   "below": 560
  },
  "intro": "4 processes, resources A and B with 7 and 6 instances. Available is (1,1). Two processes can run, but after them nobody's Need fits in Work — the state is unsafe: some future request sequence could deadlock.",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "An UNSAFE state: the scan gets stuck",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (1, 1)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (1, 1)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 242,
+   "y": 532,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 394,
-    "size": 12
+    "y": 1184.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
-   "x": 20.0,
-   "y": 90,
+   "x": 40.5,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
-   "x": 20.0,
-   "y": 96,
-   "cellW": 97.66666666666667,
-   "cellH": 26,
-   "rows": [
+   "type": "grid",
+   "x": 40.5,
+   "y": 100,
+   "rows": 5,
+   "cols": 3,
+   "cell": 84,
+   "values": [
     [
      "Proc",
      "A",
@@ -117,34 +121,35 @@
      "1"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 104.0
+    "cell": 104.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
-   "x": 327.0,
-   "y": 90,
+   "x": 347.5,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 244
+    "y": 642.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
-   "x": 327.0,
-   "y": 96,
-   "cellW": 97.66666666666667,
-   "cellH": 26,
-   "rows": [
+   "type": "grid",
+   "x": 347.5,
+   "y": 100,
+   "rows": 5,
+   "cols": 3,
+   "cell": 84,
+   "values": [
     [
      "Proc",
      "A",
@@ -171,41 +176,41 @@
      "2"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 250,
-    "cellW": 104.0
+    "y": 650.0,
+    "cell": 104.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 276,
+   "y": 562,
+   "rows": 1,
+   "cols": 4,
    "cell": 56,
-   "items": [],
-   "cap": 4,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 428,
-    "cell": 48
+    "y": 1214.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 364,
+   "y": 624,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 510
+    "y": 1270.0,
+    "size": 14
    }
   }
  ],
@@ -278,8 +283,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0"
+      "values": [
+       [
+        "P0"
+       ]
       ]
      }
     },
@@ -348,9 +355,11 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P0",
-       "P1"
+      "values": [
+       [
+        "P0",
+        "P1"
+       ]
       ]
      }
     },
@@ -384,7 +393,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P2 blocked: needs (4, 2) > Work (3, 3)",
+      "text": "P2 blocked: needs (4, 2) > Work",
       "tone": "danger"
      }
     }
@@ -411,7 +420,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P3 blocked: needs (4, 2) > Work (3, 3)",
+      "text": "P3 blocked: needs (4, 2) > Work",
       "tone": "danger"
      }
     }

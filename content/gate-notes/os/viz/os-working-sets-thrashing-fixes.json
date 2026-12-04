@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Fixing thrashing: structure, memory, or load control",
  "width": 640,
- "height": 350,
+ "height": 250,
  "narrow": {
   "width": 340,
-  "height": 360,
+  "height": 250,
   "below": 560
  },
  "intro": "The GATE 2023 column loop faults 4096 times with 30 frames. Three remedies: row-major order (32), 64 frames (32), or suspending a process.",
@@ -14,68 +14,222 @@
    "id": "h",
    "type": "text",
    "x": 20,
-   "y": 40,
+   "y": 30,
    "text": "same column loop, four situations",
-   "size": 13,
+   "size": 19,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "size": 11
+    "x": 12,
+    "size": 16
    }
   },
   {
-   "id": "ch",
-   "type": "chart",
+   "id": "b0-lab",
+   "type": "text",
    "x": 20,
-   "y": 70,
-   "w": 600,
-   "h": 200,
-   "bars": [
-    {
-     "label": "30 frames",
-     "value": 0,
-     "tone": "danger"
-    },
-    {
-     "label": "row-major",
-     "value": 0,
-     "tone": "success"
-    },
-    {
-     "label": "64 frames",
-     "value": 0,
-     "tone": "info"
-    },
-    {
-     "label": "suspend 1",
-     "value": 0,
-     "tone": "warning"
-    }
-   ],
-   "max": 4096,
-   "unit": " faults",
-   "label": "page faults of the column loop",
+   "y": 66,
+   "text": "30 frames",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
    "narrow": {
-    "x": 10,
-    "w": 320
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-bar",
+   "type": "box",
+   "x": 100,
+   "y": 56.0,
+   "w": 458.0,
+   "h": 20,
+   "label": "",
+   "tone": "danger",
+   "fill": "danger",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 92,
+    "w": 174.0,
+    "size": 14
+   }
+  },
+  {
+   "id": "b0-val",
+   "type": "text",
+   "x": 620,
+   "y": 66,
+   "text": "4096 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-lab",
+   "type": "text",
+   "x": 20,
+   "y": 96,
+   "text": "row-major",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-bar",
+   "type": "box",
+   "x": 100,
+   "y": 86.0,
+   "w": 3.578125,
+   "h": 20,
+   "label": "",
+   "tone": "success",
+   "fill": "success",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 92,
+    "w": 2,
+    "size": 14
+   }
+  },
+  {
+   "id": "b1-val",
+   "type": "text",
+   "x": 620,
+   "y": 96,
+   "text": "32 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-lab",
+   "type": "text",
+   "x": 20,
+   "y": 126,
+   "text": "64 frames",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-bar",
+   "type": "box",
+   "x": 100,
+   "y": 116.0,
+   "w": 3.578125,
+   "h": 20,
+   "label": "",
+   "tone": "info",
+   "fill": "info",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 92,
+    "w": 2,
+    "size": 14
+   }
+  },
+  {
+   "id": "b2-val",
+   "type": "text",
+   "x": 620,
+   "y": 126,
+   "text": "32 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-lab",
+   "type": "text",
+   "x": 20,
+   "y": 156,
+   "text": "suspend 1",
+   "size": 16,
+   "anchor": "start",
+   "mono": false,
+   "weight": "bold",
+   "narrow": {
+    "x": 12,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-bar",
+   "type": "box",
+   "x": 100,
+   "y": 146.0,
+   "w": 3.578125,
+   "h": 20,
+   "label": "",
+   "tone": "warning",
+   "fill": "warning",
+   "size": 16,
+   "mono": false,
+   "narrow": {
+    "x": 92,
+    "w": 2,
+    "size": 14
+   }
+  },
+  {
+   "id": "b3-val",
+   "type": "text",
+   "x": 620,
+   "y": 156,
+   "text": "32 f",
+   "size": 16,
+   "anchor": "end",
+   "mono": true,
+   "weight": "normal",
+   "narrow": {
+    "x": 328,
+    "size": 14
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
-   "y": 310,
+   "x": 20,
+   "y": 212,
    "text": "",
-   "size": 13,
-   "anchor": "middle",
+   "size": 16,
+   "anchor": "start",
    "mono": false,
    "weight": "normal",
    "narrow": {
-    "x": 170.0,
-    "y": 320,
-    "size": 11
+    "x": 12,
+    "size": 14
    }
   }
  ],
@@ -86,7 +240,7 @@
     {
      "id": "note",
      "set": {
-      "text": "four situations, one loop — compare the fault counts"
+      "text": "one loop, four situations"
      }
     }
    ]
@@ -95,36 +249,9 @@
    "caption": "Baseline: the column loop with 30 frames for one process -> 4096 faults. The process's working set (32 pages) does not fit in 30 frames: thrashing.",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "30 frames",
-        "value": 4096,
-        "tone": "danger"
-       },
-       {
-        "label": "row-major",
-        "value": 0,
-        "tone": "success"
-       },
-       {
-        "label": "64 frames",
-        "value": 0,
-        "tone": "info"
-       },
-       {
-        "label": "suspend 1",
-        "value": 0,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "30 frames < 32-page WS: 4096 faults — thrashing"
+      "text": "30 < 32-page WS: 4096 faults"
      }
     }
    ]
@@ -133,36 +260,9 @@
    "caption": "Fix 1 — program structure: traverse row-major instead. Same data, same 30 frames: 32 faults. Locality-friendly code shrinks the working set itself, so it fits the frames it has.",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "30 frames",
-        "value": 4096,
-        "tone": "danger"
-       },
-       {
-        "label": "row-major",
-        "value": 32,
-        "tone": "success"
-       },
-       {
-        "label": "64 frames",
-        "value": 0,
-        "tone": "info"
-       },
-       {
-        "label": "suspend 1",
-        "value": 0,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "row-major: 32 faults — structure fix, no extra RAM"
+      "text": "row-major: 32 faults, free fix"
      }
     }
    ]
@@ -173,7 +273,7 @@
     {
      "id": "note",
      "set": {
-      "text": "row order = each page fully used before moving on: 32 faults"
+      "text": "each page used fully: 32 faults"
      }
     }
    ]
@@ -182,36 +282,9 @@
    "caption": "Fix 2 — more memory: give the process 64 frames (or add RAM to the machine): the 32-page working set fits, 32 faults. More RAM cuts the fault rate, which is why adding memory speeds up a paging machine (GATE 2005).",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "30 frames",
-        "value": 4096,
-        "tone": "danger"
-       },
-       {
-        "label": "row-major",
-        "value": 32,
-        "tone": "success"
-       },
-       {
-        "label": "64 frames",
-        "value": 32,
-        "tone": "info"
-       },
-       {
-        "label": "suspend 1",
-        "value": 0,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "64 frames >= 32-page WS: 32 faults — RAM fix"
+      "text": "64 >= 32: 32 faults (RAM fix)"
      }
     }
    ]
@@ -220,47 +293,20 @@
    "caption": "Fix 3 — load control (working-set strategy / PFF): suspend one of several processes so the others' working sets fit, or move free frames to the thrashing process. Fewer processes with full working sets beat many starved ones.",
    "patches": [
     {
-     "id": "ch",
-     "set": {
-      "bars": [
-       {
-        "label": "30 frames",
-        "value": 4096,
-        "tone": "danger"
-       },
-       {
-        "label": "row-major",
-        "value": 32,
-        "tone": "success"
-       },
-       {
-        "label": "64 frames",
-        "value": 32,
-        "tone": "info"
-       },
-       {
-        "label": "suspend 1",
-        "value": 32,
-        "tone": "warning"
-       }
-      ]
-     }
-    },
-    {
      "id": "note",
      "set": {
-      "text": "suspend a process -> its frames free up -> running WS fit -> faults collapse"
+      "text": "suspend -> frames free up"
      }
     }
    ]
   },
   {
-   "caption": "In this example suspending one of two processes (or PFF moving frames over) leaves 60 frames for the survivor — its 32-page working set fits, so it faults only 32 times. The OS trades degree of multiprogramming for low fault rate.",
+   "caption": "In this example suspending one of two processes leaves 60 frames for the survivor — its 32-page working set fits, so it faults only 32 times. The OS trades degree of multiprogramming for a low fault rate.",
    "patches": [
     {
      "id": "note",
      "set": {
-      "text": "load control: fewer processes, full working sets -> 32 faults"
+      "text": "load control: 32 faults"
      }
     }
    ]
@@ -271,7 +317,7 @@
     {
      "id": "note",
      "set": {
-      "text": "4096 -> 32 faults: fix structure first, then RAM, then suspend",
+      "text": "4096 -> 32: structure, RAM, suspend",
       "weight": "bold",
       "tone": "success"
      }

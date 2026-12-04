@@ -14,6 +14,7 @@
  *   node scripts/gate-notes/viz-audit.mjs os                 # every OS scene
  *   node scripts/gate-notes/viz-audit.mjs os os-mem-split    # one scene
  *   node scripts/gate-notes/viz-audit.mjs dl --json out.json # full report
+ *   node scripts/gate-notes/viz-audit.mjs os --width 328     # as on a 360 px phone
  *
  * Exit code 1 when any scene has a problem.
  */
@@ -31,7 +32,9 @@ const { chromium } = require('playwright')
 const args = process.argv.slice(2)
 const jAt = args.indexOf('--json')
 const jsonOut = jAt >= 0 ? args[jAt + 1] : null
-const [subject, only] = args.filter((a, i) => !a.startsWith('--') && !(jAt >= 0 && i === jAt + 1))
+const wAt = args.indexOf('--width')
+const figWidth = wAt >= 0 ? Number(args[wAt + 1]) : 598
+const [subject, only] = args.filter((a, i) => !a.startsWith('--') && !(jAt >= 0 && i === jAt + 1) && !(wAt >= 0 && i === wAt + 1))
 if (!subject) {
   console.error('usage: viz-audit.mjs <subject> [scene] [--json file]')
   process.exit(2)
@@ -52,7 +55,7 @@ try {
   for (let b = 0; b < names.length; b += 20) {
     const batch = names.slice(b, b + 20)
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } })
-    await page.goto(`http://localhost:${port}/viz-lab?scene=${subject}/${batch.join(',')}&frames=1`, { waitUntil: 'networkidle', timeout: 180000 })
+    await page.goto(`http://localhost:${port}/viz-lab?scene=${subject}/${batch.join(',')}&frames=1&w=${figWidth}`, { waitUntil: 'networkidle', timeout: 180000 })
     await page.waitForSelector('[data-ready="yes"]', { timeout: 180000 })
     await page.waitForTimeout(800)
     const part = await page.evaluate((MIN_PX) => {

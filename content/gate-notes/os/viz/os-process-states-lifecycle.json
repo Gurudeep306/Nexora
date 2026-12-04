@@ -22,6 +22,7 @@
    "bars": [],
    "cursor": 0,
    "label": "P's states over time",
+   "size": 15,
    "narrow": {
     "w": 300
    }
@@ -30,7 +31,7 @@
    "id": "st",
    "type": "text",
    "x": 20,
-   "y": 136,
+   "y": 140,
    "text": "P: new",
    "size": 13,
    "tone": "accent"
@@ -39,13 +40,13 @@
    "id": "rq",
    "type": "queue",
    "x": 20,
-   "y": 170,
+   "y": 174,
    "cell": 42,
    "cap": 6,
    "items": [],
    "label": "ready queue",
    "narrow": {
-    "y": 172,
+    "y": 176,
     "cell": 40
    }
   },
@@ -53,13 +54,13 @@
    "id": "dq",
    "type": "queue",
    "x": 20,
-   "y": 234,
+   "y": 238,
    "cell": 42,
    "cap": 4,
    "items": [],
    "label": "disk queue",
    "narrow": {
-    "y": 240,
+    "y": 244,
     "cell": 40
    }
   },
@@ -67,12 +68,12 @@
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 296,
+   "y": 298,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 304
+    "y": 306
    }
   }
  ],

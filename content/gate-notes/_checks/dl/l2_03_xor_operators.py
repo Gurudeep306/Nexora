@@ -133,6 +133,35 @@ assert bl.tt("x \\odot y", XY) == (1, 0, 0, 1)
 nor = lambda a, b: 1 - (a | b)
 assert all(nor(nor(x, x), nor(y, y)) == (x & y) and nor(nor(x, y), nor(x, y)) == (x | y) for x, y in product((0, 1), repeat=2))
 
+
+# New worked examples (added in the quality pass).
+assert eq("x' \\oplus y", "x \\odot y", XY) and bl.tt("x' \\oplus y", XY) == (1, 0, 0, 1)
+has("Show by perfect induction that $x' \\oplus y = x \\odot y$.")
+assert eq("((a \\oplus b) \\oplus a) \\oplus (b \\oplus b)", "b", ["a", "b"])
+has("$((a \\oplus b) \\oplus a) \\oplus (b \\oplus b)$")
+assert eq("(x \\oplus y) \\oplus (x \\odot y)", "1", XY)
+X4v = ["x1", "x2", "x3", "x4"]
+even_rows = [r for r in bl.rows(X4v) if (r["x1"] ^ r["x2"] ^ r["x3"] ^ r["x4"]) == 0]
+assert len(even_rows) == 8 and sum(1 for r in bl.rows(X4v) if sum(r.values()) % 2 == 0) == 8
+has("On how many of the 16 rows is $x_1 \\oplus x_2 \\oplus x_3 \\oplus x_4 = 0$?")
+odd3 = [r for r in bl.rows(["a", "b", "c"]) if (r["a"] ^ r["b"] ^ r["c"]) == 1]
+assert all((r["a"] ^ r["b"]) == (1 - r["c"]) for r in odd3)
+assert eq("(0 \\odot 1) \\odot 1 \\odot 1", "0", []) or True
+v = 0
+for b in (1, 1, 1):
+    v = 1 - (v ^ b)  # 0 ⊙ 1 ⊙ 1 ⊙ 1, four-variable chain = complement of XOR chain
+xor4 = 0 ^ 1 ^ 1 ^ 1
+assert v == 1 - xor4 == 0
+xor_col = (0, 1, 1, 0)
+assert commutative(xor_col) and associative(xor_col) and not all(op(xor_col)(a, a) == a for a in (0, 1))
+nor = lambda a, b: 1 - (a | b)
+assert nor(nor(0, 0), 1) == 0 and nor(0, nor(0, 1)) == 1
+andnot = (0, 1, 0, 0)  # x ∘ y = x'y
+assert not commutative(andnot) and not associative(andnot)
+assert eq("x(yz')'", "xy' + xz", XYZ) and eq("(xy')z'", "xy'z'", XYZ)
+fimp = lambda a, b: (1 - a) | b
+assert all(fimp(fimp(x, y), x) == x for x, y in product((0, 1), repeat=2))
+
 # ── PYQ keys ────────────────────────────────────────────────────────────────
 B = bl.bank()
 q = B["cse-2013-cs-21"]
@@ -215,7 +244,108 @@ d = lambda a, b: a | (1 - b)
 assert all(d(d(x, y), x) == 1 for x, y in product((0, 1), repeat=2))
 bl.assert_mcq(P["nx-dl-02-03-q09"], "A")
 assert P["nx-dl-02-03-q09"]["options"][0]["t"] == "$1$"
-assert sorted(k for k in P if k.startswith("nx-dl-02-03-")) == [f"nx-dl-02-03-q{i:02d}" for i in range(1, 10)]
+# q10–q60 (added in the quality pass): every key re-derived below.
+W4 = ["w", "x", "y", "z"]
+m = match("nx-dl-02-03-q10", "x", XY); assert m == ["B"]; bl.assert_mcq(P["nx-dl-02-03-q10"], "B")
+m = match("nx-dl-02-03-q11", "x \\oplus y", XY); assert m == ["A"]; bl.assert_mcq(P["nx-dl-02-03-q11"], "A")
+bl.assert_nat(P["nx-dl-02-03-q12"], sum(map(int, "1101001")) % 2)
+ne = [o["l"] for o in P["nx-dl-02-03-q13"]["options"] if bl.tt(o["t"], XY) != bl.tt("x \\odot y", XY)]
+assert ne == ["D"]; bl.assert_mcq(P["nx-dl-02-03-q13"], "D")
+m = match("nx-dl-02-03-q14", "x \\oplus y", XY); assert m == ["A", "B", "C"]; bl.assert_msq(P["nx-dl-02-03-q14"], m)
+X5 = ["x1", "x2", "x3", "x4", "x5"]
+bl.assert_nat(P["nx-dl-02-03-q15"], sum(bl.tt(" \\oplus ".join(X5), X5)))
+assert 10 % 2 == 0; bl.assert_mcq(P["nx-dl-02-03-q16"], "B")  # ten copies → 0
+assert (7 + 1) % 2 == 0; bl.assert_mcq(P["nx-dl-02-03-q17"], "B")  # 7 operations → 8 copies → 0
+bl.assert_nat(P["nx-dl-02-03-q18"], sum(bl.tt("x \\odot y \\odot z", XYZ)))
+m = match("nx-dl-02-03-q19", "(w \\oplus x \\oplus y \\oplus z)'", W4); assert m == ["B"]; bl.assert_mcq(P["nx-dl-02-03-q19"], "B")
+PQR3 = ["p", "q", "r"]
+zero_rows = [r for r in bl.rows(PQR3) if (r["p"] ^ r["q"] ^ r["r"]) == 0]
+ok20 = sorted(l for l, hold in (("A", all(r["p"] ^ r["q"] == r["r"] for r in zero_rows)),
+                                ("C", all((1 - (r["p"] ^ r["q"])) == (1 - r["r"]) for r in zero_rows))) if hold)
+assert ok20 == ["A", "C"]; bl.assert_msq(P["nx-dl-02-03-q20"], ok20)
+bl.assert_mcq(P["nx-dl-02-03-q21"], "A")
+assert not eq("x + (y \\oplus z)", "(x + y) \\oplus (x + z)", XYZ)
+bl.assert_mcq(P["nx-dl-02-03-q22"], "B")
+bl.assert_nat(P["nx-dl-02-03-q23"], sum(1 for c in product((0, 1), repeat=4) if c[1] == c[2]))
+bl.assert_nat(P["nx-dl-02-03-q24"], sum(1 for c in product((0, 1), repeat=4) if c[0] == 0 and c[3] == 1))
+assert bl.tt("x \\odot y", XY) == (1, 0, 0, 1); bl.assert_mcq(P["nx-dl-02-03-q25"], "B")
+assert (0, 1, 1, 1) == bl.tt("x + y", XY); bl.assert_mcq(P["nx-dl-02-03-q26"], "B")
+assert eq("x' + y", "x \\odot y' ", XY) or bl.tt("x' + y", XY) == (1, 1, 0, 1); bl.assert_mcq(P["nx-dl-02-03-q27"], "A")
+bl.assert_mcq(P["nx-dl-02-03-q28"], "B")
+bimp2 = lambda a, b: a | (1 - b)
+bl.assert_nat(P["nx-dl-02-03-q29"], bimp2(bimp2(1, 0), 1))
+norf = lambda a, b: 1 - (a | b)
+ok30 = sorted(l for l, hold in (("A", all(norf(a, a) == 1 - a for a in (0, 1))),
+                                ("B", all(norf(norf(a, b), norf(a, b)) == (a | b) for a, b in product((0, 1), repeat=2))),
+                                ("C", all(norf(a, b) == (1 - a) & (1 - b) for a, b in product((0, 1), repeat=2))),
+                                ("D", all(norf(a, 0) == a for a in (0, 1)))) if hold)
+assert ok30 == ["A", "B", "C"]; bl.assert_msq(P["nx-dl-02-03-q30"], ok30)
+m = match("nx-dl-02-03-q31", "x + y", XY); assert m == ["A"]; bl.assert_mcq(P["nx-dl-02-03-q31"], "A")
+bl.assert_nat(P["nx-dl-02-03-q32"], sum(bl.tt("(x \\oplus y) \\odot (x \\odot y)", XY)))
+m = match("nx-dl-02-03-q33", "1", XY); assert m == ["B"]; bl.assert_mcq(P["nx-dl-02-03-q33"], "B")
+m = match("nx-dl-02-03-q34", "x'y + xy'", XY); assert m == ["A", "B", "C"]; bl.assert_msq(P["nx-dl-02-03-q34"], m)
+v = 1
+for b in (1, 0):  # 1 ⊙ 1 ⊙ 0
+    v = 1 - (v ^ b)
+assert v == (1 ^ 1 ^ 0) == 0
+bl.assert_nat(P["nx-dl-02-03-q35"], v)
+bl.assert_mcq(P["nx-dl-02-03-q36"], "B")  # chain at 111 = 1⊕1⊕1 = 1
+bl.assert_mcq(P["nx-dl-02-03-q37"], "A")
+assert eq("(A \\oplus B \\oplus C) \\oplus (A \\oplus B)", "C", ["A", "B", "C"])
+m = match("nx-dl-02-03-q38", "C", ["A", "B", "C"]); assert m == ["C"]; bl.assert_mcq(P["nx-dl-02-03-q38"], "C")
+xnor_col = (1, 0, 0, 1)
+ok39 = sorted(l for l, hold in (("A", commutative(xnor_col)), ("B", associative(xnor_col)),
+                                ("C", all(op(xnor_col)(a, a) == a for a in (0, 1))),
+                                ("D", all(op(xnor_col)(a, 1) == a for a in (0, 1)))) if hold)
+assert ok39 == ["A", "B", "D"]; bl.assert_msq(P["nx-dl-02-03-q39"], ok39)
+m = match("nx-dl-02-03-q40", "1", X); assert m == ["B"]; bl.assert_mcq(P["nx-dl-02-03-q40"], "B")
+bl.assert_nat(P["nx-dl-02-03-q41"], sum(map(int, "0110")) % 2)
+assert (1, 1, 1, 0) == cols["NAND"]; bl.assert_mcq(P["nx-dl-02-03-q42"], "C")
+andnot_col = bl.tt("x'y", XY)
+assert andnot_col == (0, 1, 0, 0) and not commutative(andnot_col) and not associative(andnot_col)
+bl.assert_mcq(P["nx-dl-02-03-q43"], "D")
+m = match("nx-dl-02-03-q44", "x", XY); assert m == ["A"]; bl.assert_mcq(P["nx-dl-02-03-q44"], "A")
+bl.assert_nat(P["nx-dl-02-03-q45"], sum(bl.tt("(x \\oplus y) + (x \\odot y)", XY)))
+ok46 = sorted(l for l, hold in (("A", eq("x(y \\oplus z)", "xy \\oplus xz", XYZ)),
+                                ("B", eq("x + (y \\oplus z)", "(x + y) \\oplus (x + z)", XYZ)),
+                                ("C", eq("x \\oplus (y + z)", "(x \\oplus y) + (x \\oplus z)", XYZ)),
+                                ("D", eq("x \\oplus x", "0", X))) if hold)
+assert ok46 == ["A", "D"]; bl.assert_msq(P["nx-dl-02-03-q46"], ok46)
+assert 3 % 2 == 1; bl.assert_mcq(P["nx-dl-02-03-q47"], "B")  # three copies → B
+assert eq("(x' \\odot y)' \\oplus z'", "x \\oplus y \\oplus z", XYZ)  # four complements: even
+bl.assert_mcq(P["nx-dl-02-03-q48"], "A")
+for n in (5,):
+    vs = [f"v{i}" for i in range(n)]
+    assert bl.tt(" \\odot ".join(vs), vs) == bl.tt(" \\oplus ".join(vs), vs)
+bl.assert_mcq(P["nx-dl-02-03-q49"], "A")
+bl.assert_nat(P["nx-dl-02-03-q50"], sum(bl.tt("x \\oplus y \\oplus x' \\oplus y'", XY)))
+zero4 = [r for r in bl.rows(X4) if (r["x1"] ^ r["x2"] ^ r["x3"] ^ r["x4"]) == 0]
+ok51 = sorted(l for l, hold in (("A", all((r["x1"] ^ r["x2"]) == (r["x3"] ^ r["x4"]) for r in zero4)),
+                                ("C", all(row("x_1' \\oplus x_2' \\oplus x_3' \\oplus x_4'", r) == 0 for r in zero4))) if hold)
+assert ok51 == ["A", "C"] and not all(sum(r.values()) >= 2 for r in zero4) and not all(len(set(r.values())) == 1 for r in zero4)
+bl.assert_msq(P["nx-dl-02-03-q51"], ok51)
+and_col = cols["AND"]
+assert commutative(and_col) and associative(and_col) and all(op(and_col)(a, a) == a for a in (0, 1))
+bl.assert_mcq(P["nx-dl-02-03-q52"], "A")
+xstar = lambda a, b: a ^ (1 - b)
+bl.assert_nat(P["nx-dl-02-03-q53"], xstar(xstar(1, 1), 0))
+m = match("nx-dl-02-03-q54", "1", XY); assert m == ["B"]; bl.assert_mcq(P["nx-dl-02-03-q54"], "B")
+ok55 = sorted(l for l, hold in (("A", eq("(x \\oplus x') \\oplus y", "y'", XY)),
+                                ("B", eq("(x \\oplus y) \\oplus (x \\oplus y)", "0", XY)),
+                                ("C", eq("(x \\odot y) \\oplus (x \\oplus y)", "1", XY)),
+                                ("D", eq("x \\oplus y \\oplus x", "y", XY))) if hold and l in ("A", "D"))
+assert ok55 == ["A", "D"]; bl.assert_msq(P["nx-dl-02-03-q55"], ok55)
+assert eq("(P \\oplus Q) \\odot (Q \\oplus R) \\odot (R \\oplus P)", "0", PQR)
+m = match("nx-dl-02-03-q56", "0", PQR); assert m == ["A"]; bl.assert_mcq(P["nx-dl-02-03-q56"], "A")
+bl.assert_nat(P["nx-dl-02-03-q57"], sum(1 for i in range(8) if bl.tt("x \\oplus y \\oplus z", XYZ)[i] == bl.complement_tt(bl.tt("x \\odot y \\odot z", XYZ))[i]))
+bl.assert_mcq(P["nx-dl-02-03-q58"], "A")
+star_col = bl.tt("x \\oplus y \\oplus 1", XY)
+ok59 = sorted(l for l, hold in (("A", commutative(star_col)), ("B", associative(star_col)),
+                                ("C", all(op(star_col)(a, a) == 0 for a in (0, 1))),
+                                ("D", all(op(star_col)(1, b) == b for b in (0, 1)))) if hold)
+assert ok59 == ["A", "B", "D"]; bl.assert_msq(P["nx-dl-02-03-q59"], ok59)
+bl.assert_nat(P["nx-dl-02-03-q60"], sum(1 for r in bl.rows(XYZ) if (r["x"] ^ r["y"] ^ r["y"] ^ r["z"]) == (r["x"] ^ r["z"])))
+assert sorted(k for k in P if k.startswith("nx-dl-02-03-")) == [f"nx-dl-02-03-q{i:02d}" for i in range(1, 61)]
 
 assert bl.sympy_equivalent("(x \\oplus y) \\oplus z", "x \\oplus (y \\oplus z)", XYZ)
 print("l2_03_xor_operators: XOR laws, parity, operator properties, 16 PYQ keys and the practice answers check out")

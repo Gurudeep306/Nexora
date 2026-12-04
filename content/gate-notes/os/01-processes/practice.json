@@ -705,17 +705,23 @@
     "id": "nx-os-01-02-q06",
     "type": "MCQ",
     "marks": 1,
-    "text": "To change the CPU mode from privileged (kernel) to non-privileged (user), what is needed?",
+    "text": "A CPU has two modes, privileged (kernel) and non-privileged (user). What is needed to change the mode from privileged to non-privileged?",
     "answer": "D",
     "solution": [
-      "Interrupts and traps only ever RAISE privilege (user -> kernel).",
-      "Leaving kernel mode is done by the kernel itself on its return path (restoring the saved PSW with bit 1), so no interrupt is needed — a non-privileged instruction suffices."
+      "Protection only has to stop a program from GAINING privilege. That is why the way up (user to kernel) is always through an interrupt or trap: control jumps to code the kernel chose, never to code the user chose.",
+      "Going down (kernel to user) gives privilege away, so it cannot break protection. The hardware does not need to guard it: the kernel can simply clear the mode bit with an ordinary instruction and carry on as a user program.",
+      "So neither an interrupt (A, B) nor a privileged instruction (C) is NEEDED. This is GATE 2001 Q1.13, and its key is D.",
+      "Real CPUs usually drop to user mode with a special return-from-trap instruction (iret, sret), and that one is privileged because it also jumps and restores registers. The question asks what is needed in principle, which is less."
     ],
-    "concept": "Traps go one way: into the kernel. Dropping back needs no trap.",
+    "concept": "Raising privilege must go through the kernel's door (a trap); lowering it cannot hurt protection, so nothing special is needed.",
     "common_wrong": [
       {
         "answer": "B",
-        "why": "A software interrupt (trap) enters kernel mode; it cannot be the mechanism for leaving it."
+        "why": "A software interrupt (trap) is the way INTO kernel mode, not out of it."
+      },
+      {
+        "answer": "C",
+        "why": "Real CPUs do use a privileged return instruction, but that is a design choice. Giving up privilege cannot harm protection, so a privileged instruction is not needed: the GATE key is D."
       }
     ],
     "blocks": [
@@ -1268,7 +1274,7 @@
     "id": "nx-os-01-03-q06",
     "type": "NAT",
     "marks": 1,
-    "text": "Same machine as the previous question: the stack has 0x100 bytes in use and the stack grows down from 0x10000. What is the stack pointer (sp), in decimal? (Answer in integer)",
+    "text": "A 16-bit machine has its stack top at 0x10000, and the stack grows down. The stack has 0x100 bytes in use. What is the stack pointer (sp), in decimal? (Answer in integer)",
     "answer": 65280,
     "solution": [
       "sp = stack top - stack used = 0x10000 - 0x100 = 0xFF00 = 65280."
@@ -3248,6 +3254,1815 @@
     ]
   },
   {
+    "id": "nx-os-01-06-q15",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is SHARED by all threads of the same process?",
+    "answer": "C",
+    "solution": [
+      "Code, globals, heap and open files all live in the one address space every thread shares.",
+      "The stack, registers and PC are per-thread CPU/execution state — not shared."
+    ],
+    "concept": "Shared = address space; private = CPU state and stack.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Each thread has its own stack for its locals and frames."
+      },
+      {
+        "answer": "D",
+        "why": "The program counter is per-thread — each thread is at its own instruction."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "shared-table",
+      "trick-shared"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Stack"
+      },
+      {
+        "l": "B",
+        "t": "Registers"
+      },
+      {
+        "l": "C",
+        "t": "Heap"
+      },
+      {
+        "l": "D",
+        "t": "Program counter"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q16",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are PRIVATE to each thread of a process? (One or more options may be correct.)",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Stack and thread id are per-thread state.",
+      "Code segment and heap live in the shared address space, so they are NOT private."
+    ],
+    "concept": "Private per-thread state: stack, registers, PC, thread id, TLS.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "Code and heap are in the shared address space — the common slip is including them."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The code segment is one copy shared by all threads."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "trap-stack"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Code segment"
+      },
+      {
+        "l": "B",
+        "t": "Stack"
+      },
+      {
+        "l": "C",
+        "t": "Thread id"
+      },
+      {
+        "l": "D",
+        "t": "Heap"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q17",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A function holds a static int counter, incremented on every call. Two threads of the same process call it concurrently. Where does counter live?",
+    "answer": "B",
+    "solution": [
+      "static changes lifetime, not location: the variable still lives in the data segment.",
+      "All threads of the process therefore share the one counter — increments race unless synchronized."
+    ],
+    "concept": "static locals are shared (data segment), not per-thread.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A static keeps its value across calls, so it cannot live in a stack frame that is destroyed on return."
+      },
+      {
+        "answer": "D",
+        "why": "The heap is shared too, but nothing copies it per call — there is exactly one copy."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "shared-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "On each thread's own stack, so each thread has a private copy"
+      },
+      {
+        "l": "B",
+        "t": "In the data segment — one copy shared by all threads"
+      },
+      {
+        "l": "C",
+        "t": "In a CPU register"
+      },
+      {
+        "l": "D",
+        "t": "In the heap, with a fresh copy per call"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q18",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which statement about thread-local storage (for example errno in POSIX threads) is TRUE?",
+    "answer": "B",
+    "solution": [
+      "Thread-local storage (TLS) gives every thread its own copy of a variable — this is how errno is per-thread in POSIX.",
+      "The copies are private, so threads never clash on them."
+    ],
+    "concept": "TLS = per-thread copy; errno is the classic example.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Sharing errno would make one thread's error overwrite another's — the opposite of the design."
+      },
+      {
+        "answer": "D",
+        "why": "The kernel does not manage TLS; the thread library does, per thread."
+      }
+    ],
+    "blocks": [
+      "thread-def",
+      "shared-private-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is shared by all threads so error codes stay consistent"
+      },
+      {
+        "l": "B",
+        "t": "Each thread gets its own private copy"
+      },
+      {
+        "l": "C",
+        "t": "It lives on the one shared stack"
+      },
+      {
+        "l": "D",
+        "t": "It is allocated by the kernel once per process"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q19",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following are NOT shared by all threads of one process? (One or more options may be correct.)",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The fd table and globals are per-process (shared by the threads).",
+      "The stack and the general-purpose registers are per-thread — not shared."
+    ],
+    "concept": "Not shared: stack, registers, PC.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Both the fd table and globals live in the process-wide shared state."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "shared-table",
+      "trick-shared"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Open file descriptors"
+      },
+      {
+        "l": "B",
+        "t": "Stack"
+      },
+      {
+        "l": "C",
+        "t": "Global variables"
+      },
+      {
+        "l": "D",
+        "t": "General-purpose registers"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q20",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Typical costs: a process context switch takes 10 µs, a same-process thread switch takes 2 µs. How many times longer is the process switch? (Integer answer.)",
+    "answer": 5,
+    "solution": [
+      "Ratio = 10 / 2 = 5.",
+      "The process switch additionally switches the address space (page-table base register, TLB flush); the thread switch does not."
+    ],
+    "concept": "Switch ratio = PROC_SWITCH_US / THREAD_SWITCH_US = 5.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "That confuses the thread-switch cost with the ratio."
+      },
+      {
+        "answer": 10,
+        "why": "That is the absolute process-switch cost in µs, not the ratio."
+      }
+    ],
+    "blocks": [
+      "trick-cost",
+      "benefits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q21",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server performs 2000 context switches between different processes, each costing 10 µs. What is the total switching time in microseconds?",
+    "answer": 20000,
+    "solution": [
+      "Total = 2000 × 10 µs = 20000 µs = 20 ms."
+    ],
+    "concept": "Total cost = count × per-switch cost.",
+    "common_wrong": [
+      {
+        "answer": 2000,
+        "why": "That is the number of switches, not the total time."
+      },
+      {
+        "answer": 20,
+        "why": "20 is the total in milliseconds; the question asks for microseconds."
+      }
+    ],
+    "blocks": [
+      "trick-cost",
+      "thread-costs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q22",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process has a 16 MB address space, 4 KB pages and 8-byte page-table entries. How many bytes of page table does each fork() copy?",
+    "answer": 32768,
+    "solution": [
+      "Entries = 16 MB / 4 KB = 4096; bytes = 4096 × 8 = 32768 B per fork.",
+      "A thread created in the same process copies 0 page-table bytes — it shares the table."
+    ],
+    "concept": "Page-table bytes = (address space / page size) × entry size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "4096 is the entry count, not the byte count."
+      },
+      {
+        "answer": 16384,
+        "why": "That would be 4-byte entries; the question says 8-byte entries."
+      }
+    ],
+    "blocks": [
+      "ex-fork-memory",
+      "create-cost-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server handles 10000 requests and creates one worker per request with fork(), each fork costing 1000 µs. What is the total creation time in milliseconds?",
+    "answer": 10000,
+    "solution": [
+      "Total = 10000 × 1000 µs = 10,000,000 µs = 10000 ms.",
+      "With pthread_create at 50 µs it would be 10000 × 50 µs = 500 ms — a 20× saving."
+    ],
+    "concept": "Total creation = count × per-create cost, converted to ms.",
+    "common_wrong": [
+      {
+        "answer": 500,
+        "why": "500 ms is the THREAD total (10000 × 50 µs); the question asks about fork()."
+      },
+      {
+        "answer": 10,
+        "why": "That mixes up per-request cost with the total."
+      }
+    ],
+    "blocks": [
+      "ex-server-cost",
+      "benefits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q24",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Given a process context switch of 10 µs and a same-process thread switch of 2 µs, which statement is correct?",
+    "answer": "A",
+    "solution": [
+      "A same-process thread switch saves only CPU state (PC, SP, registers, flags).",
+      "The page-table base register and TLB stay valid, which is most of the saving."
+    ],
+    "concept": "Thread switch = process switch minus address-space state.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The process switch does strictly more work: it also switches the address space."
+      },
+      {
+        "answer": "C",
+        "why": "10 µs ≠ 2 µs — the costs are given and differ."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-cost"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "The thread switch is cheaper because the address space does not change, so no TLB flush is needed"
+      },
+      {
+        "l": "B",
+        "t": "The process switch is cheaper because the kernel does less work"
+      },
+      {
+        "l": "C",
+        "t": "Both cost the same"
+      },
+      {
+        "l": "D",
+        "t": "It depends on the number of CPUs"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q25",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Each fork() copies an 8192-byte page table. How many page-table bytes do 100 fork() calls copy in total?",
+    "answer": 819200,
+    "solution": [
+      "Total = 100 × 8192 B = 819200 B ≈ 0.8 MB.",
+      "100 threads in the same process would copy 0 B — they share the one page table."
+    ],
+    "concept": "fork duplicates the page table; threads share it.",
+    "common_wrong": [
+      {
+        "answer": 8192,
+        "why": "8192 B is the per-fork copy, not the total for 100 forks."
+      }
+    ],
+    "blocks": [
+      "ex-fork-memory",
+      "create-cost-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q26",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process runs 6 user-level threads in the many-to-one model on an 8-CPU machine. At most how many CPUs can this process use at the same instant?",
+    "answer": "A",
+    "solution": [
+      "Many-to-one maps all user threads onto ONE kernel thread, and one kernel thread runs on one CPU.",
+      "Parallelism = number of kernel-level entities = 1."
+    ],
+    "concept": "many-to-one parallelism is bounded by its single kernel thread.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "6 user threads still share one kernel thread — only 1 CPU."
+      },
+      {
+        "answer": "C",
+        "why": "8 CPUs exist but the process has only one kernel thread to place."
+      }
+    ],
+    "blocks": [
+      "many-to-one",
+      "models-table",
+      "trick-models"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "6"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "0"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q27",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the one-to-one model a process has 6 threads on a 4-CPU machine. At most how many CPUs can it use at the same instant?",
+    "answer": "B",
+    "solution": [
+      "Each thread has its own kernel thread; the 6 kernel threads are placed on the 4 CPUs, at most 4 at a time.",
+      "Usable CPUs = min(kernel threads, CPUs) = min(6, 4) = 4."
+    ],
+    "concept": "one-to-one parallelism = min(#threads, #CPUs).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Only 4 CPUs exist; 6 threads cannot exceed the hardware."
+      },
+      {
+        "answer": "C",
+        "why": "That would be the many-to-one answer."
+      }
+    ],
+    "blocks": [
+      "one-to-one",
+      "models-table",
+      "trick-models"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "6"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "1"
+      },
+      {
+        "l": "D",
+        "t": "0"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q28",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In the many-to-many model, 10 user threads are multiplexed onto 3 LWPs on an 8-CPU machine. At most how many CPUs can the process use at once?",
+    "answer": 3,
+    "solution": [
+      "Usable CPUs = min(LWPs, CPUs) = min(3, 8) = 3.",
+      "Parallelism in many-to-many is bounded by the number of kernel threads."
+    ],
+    "concept": "many-to-many parallelism = min(#LWPs, #CPUs).",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "8 CPUs exist but only 3 LWPs can be placed on them."
+      },
+      {
+        "answer": 10,
+        "why": "10 user threads are multiplexed; only 3 kernel threads exist."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "trick-models"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q29",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In the many-to-one model, one user thread invokes a blocking read() on a socket. What happens?",
+    "answer": "B",
+    "solution": [
+      "All user threads ride on the single kernel thread; the kernel blocks that one entity.",
+      "With it blocked, no user thread of the process can run — GATE 2004 statement 2."
+    ],
+    "concept": "ULT blocking system call blocks the entire process.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the one-to-one (kernel-level) behaviour."
+      },
+      {
+        "answer": "D",
+        "why": "No user-space library can make a blocking kernel call non-blocking."
+      }
+    ],
+    "blocks": [
+      "ult-def",
+      "ult-klt-table",
+      "ult-block-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only that user thread blocks; the others continue"
+      },
+      {
+        "l": "B",
+        "t": "The whole process blocks until the read completes"
+      },
+      {
+        "l": "C",
+        "t": "The kernel terminates the blocked thread"
+      },
+      {
+        "l": "D",
+        "t": "The library turns the call into a non-blocking poll"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q30",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the one-to-one model, thread K2 of a 3-thread process blocks on read(). Which threads can still run?",
+    "answer": "C",
+    "solution": [
+      "The kernel manages each thread individually and blocks only K2.",
+      "K1 and K3 stay ready and keep the CPU busy — GATE 2007 statement D is FALSE for this reason."
+    ],
+    "concept": "KLT blocking is per-thread.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the many-to-one behaviour."
+      },
+      {
+        "answer": "B",
+        "why": "K2 is the blocked one; the question asks who can still run."
+      }
+    ],
+    "blocks": [
+      "klt-def",
+      "klt-block-viz",
+      "trick-ult-klt"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "None — the process is blocked"
+      },
+      {
+        "l": "B",
+        "t": "Only K2"
+      },
+      {
+        "l": "C",
+        "t": "K1 and K3"
+      },
+      {
+        "l": "D",
+        "t": "The whole process, including K2"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q31",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about the many-to-many model are TRUE? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The library re-maps the other user threads of the blocked LWP onto free LWPs.",
+      "The kernel sees only the LWPs, so parallelism is at most #LWPs; the mapping adds complexity."
+    ],
+    "concept": "many-to-many: local blocking, parallelism ≤ #LWPs, more complex.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "The kernel schedules LWPs, not user threads; the library-kernel coordination makes it more complex, not less."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C is false — user threads are invisible to the kernel in this model too."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "models-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "A blocking system call blocks only the LWP the calling thread was running on"
+      },
+      {
+        "l": "B",
+        "t": "True parallelism is bounded by the number of kernel threads (LWPs)"
+      },
+      {
+        "l": "C",
+        "t": "The kernel schedules each user thread individually"
+      },
+      {
+        "l": "D",
+        "t": "It is simpler to implement than the one-to-one model"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q32",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two-level model: a process has 6 user threads; 2 are bound permanently to their own LWPs and the remaining 4 are multiplexed onto 2 more LWPs. How many kernel threads (LWPs) does the process have in total?",
+    "answer": "B",
+    "solution": [
+      "2 bound threads → 2 dedicated LWPs; the 4 multiplexed threads share 2 more LWPs.",
+      "Total kernel threads = 2 + 2 = 4."
+    ],
+    "concept": "two-level = some 1-1 bindings plus a many-to-many pool.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "6 counts the user threads, not the kernel threads."
+      },
+      {
+        "answer": "A",
+        "why": "2 counts only the bound threads' LWPs; the multiplexed pool adds 2 more."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "models-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "6"
+      },
+      {
+        "l": "D",
+        "t": "8"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q33",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Linux pthreads implement which multithreading model?",
+    "answer": "B",
+    "solution": [
+      "Linux maps each pthread to a kernel task — the one-to-one model (like Windows and macOS)."
+    ],
+    "concept": "Linux/Windows/macOS = one-to-one.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Many-to-one is the pure user-space library model (green threads)."
+      }
+    ],
+    "blocks": [
+      "one-to-one",
+      "klt-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Many-to-one"
+      },
+      {
+        "l": "B",
+        "t": "One-to-one"
+      },
+      {
+        "l": "C",
+        "t": "Many-to-many"
+      },
+      {
+        "l": "D",
+        "t": "Two-level only"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q34",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Green threads and GNU Pth are examples of which model?",
+    "answer": "A",
+    "solution": [
+      "They are user-space libraries multiplexing many user threads onto one kernel thread."
+    ],
+    "concept": "green threads = many-to-one (ULT).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Many-to-many uses a pool of LWPs provided by the kernel."
+      }
+    ],
+    "blocks": [
+      "many-to-one",
+      "ult-klt-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Many-to-one"
+      },
+      {
+        "l": "B",
+        "t": "One-to-one"
+      },
+      {
+        "l": "C",
+        "t": "Many-to-many"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q35",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In the many-to-many model with 7 user threads and 3 LWPs, how many kernel-level entities serve the process?",
+    "answer": 3,
+    "solution": [
+      "The library multiplexes min(7, 3) = 3 LWPs.",
+      "model_map('many-to-many', 7, 3) = 3."
+    ],
+    "concept": "many-to-many kernel entities = min(user threads, LWPs).",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "7 is the user-thread count; the kernel only provides 3 LWPs."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "trick-models",
+      "models-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q36",
+    "type": "NAT",
+    "marks": 2,
+    "text": "shared = 0. Two threads each perform one increment (load/add/store). The interleaving is: T2 load, T1 load, T1 add, T1 store, T2 add, T2 store. What is the final value of shared?",
+    "answer": 1,
+    "solution": [
+      "T2 loads 0, T1 loads 0; T1 computes 1 and stores → shared = 1.",
+      "T2 computes 0 + 1 = 1 from its stale load and stores → shared = 1 again. One update is lost."
+    ],
+    "concept": "Any interleaving where both loads happen before both stores loses one update.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 would require each store to see the other's update — the loads were both stale."
+      },
+      {
+        "answer": 0,
+        "why": "Both threads did store, so the value cannot stay 0."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "race-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q37",
+    "type": "NAT",
+    "marks": 2,
+    "text": "shared = 0. Two threads each perform one increment (load/add/store), but each thread finishes its load/add/store completely before the other starts. What is the final value of shared?",
+    "answer": 2,
+    "solution": [
+      "T1 runs load→add→store: shared = 1. Then T2 runs load→add→store: shared = 2.",
+      "No interleaving, no lost update — counter_run on the good schedule gives (2, 0)."
+    ],
+    "concept": "Serialized increments never lose an update.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is the racy schedule's result, not the serialized one."
+      }
+    ],
+    "blocks": [
+      "race-viz",
+      "trap-race"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q38",
+    "type": "NAT",
+    "marks": 2,
+    "text": "shared = 0. Three threads T1, T2, T3 each perform one increment (load/add/store). The interleaving is: T1 load, T2 load, T3 load, T3 add, T3 store, T2 add, T2 store, T1 add, T1 store. What is the final value of shared?",
+    "answer": 1,
+    "solution": [
+      "All three load 0 before any store; each computes 1 and stores — the last store wins.",
+      "Three increments happened but shared = 1: two updates lost (counter_run gives (1, 2))."
+    ],
+    "concept": "All-loads-first loses n−1 updates for n threads.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "3 would need each store to observe the previous one — all loads were stale."
+      },
+      {
+        "answer": 2,
+        "why": "Only the last of the three stores survives; the value is 1, not 2."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "race-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q39",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "main() joins both worker threads. Which statement is TRUE?",
+    "answer": "B",
+    "solution": [
+      "Joining waits for termination; it does not synchronize access to shared data.",
+      "Only a mutex/semaphore makes shared access safe (next chapter)."
+    ],
+    "concept": "A join is not a lock.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The lesson's lost-update example loses an update even with joins if the threads overlap."
+      },
+      {
+        "answer": "C",
+        "why": "join() has no effect on memory protection or locking."
+      }
+    ],
+    "blocks": [
+      "trap-race",
+      "trick-join-order"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "The join guarantees that no update can be lost"
+      },
+      {
+        "l": "B",
+        "t": "The join only makes the print order deterministic; if the threads ran concurrently, a race could still occur"
+      },
+      {
+        "l": "C",
+        "t": "join() locks the shared variable"
+      },
+      {
+        "l": "D",
+        "t": "join() flushes the TLB"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q40",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Are the threads of one process protected from each other the way separate processes are?",
+    "answer": "B",
+    "solution": [
+      "Memory protection between processes comes from separate address spaces; threads share one, so there is nothing to protect them with (GATE 2024 statement D)."
+    ],
+    "concept": "No protection between threads by default.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "GATE 2024's correct statement is exactly that there is NO protection by default."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "shared-private-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Yes, always"
+      },
+      {
+        "l": "B",
+        "t": "No — they share one address space, so any thread can overwrite another's data"
+      },
+      {
+        "l": "C",
+        "t": "Only the stack is unprotected"
+      },
+      {
+        "l": "D",
+        "t": "Only the heap is unprotected"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q41",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The CPU switches from thread T1 to thread T2 of the SAME process. Which of the following are saved? (One or more options may be correct.)",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "CPU state is per thread: PC, stack pointer, general registers and flags are saved.",
+      "The page-table base register belongs to the shared address space, and the kernel stack to the kernel's per-task bookkeeping of a process switch — neither is part of a same-process thread switch."
+    ],
+    "concept": "Thread switch saves CPU state (PC, SP, GPRs, flags), not address-space state.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The page-table base register describes the address space, which T1 and T2 share — nothing to save."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The kernel stack is switched on process switches, not same-process thread switches."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-switch",
+      "pyq-2023-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Page-table base register"
+      },
+      {
+        "l": "B",
+        "t": "Condition flags"
+      },
+      {
+        "l": "C",
+        "t": "Kernel stack"
+      },
+      {
+        "l": "D",
+        "t": "Stack pointer"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q42",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is NOT saved on a same-process thread switch, but IS saved on a switch between processes?",
+    "answer": "C",
+    "solution": [
+      "PC, SP and GPRs are per-thread CPU state — saved on any switch.",
+      "The page-table base register is per-process address-space state: identical for T1 and T2, saved only when the process changes (GATE 2023)."
+    ],
+    "concept": "Thread switch = process switch minus the address-space state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The program counter is the most basic thing a switch must save."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-switch"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Program counter"
+      },
+      {
+        "l": "B",
+        "t": "Stack pointer"
+      },
+      {
+        "l": "C",
+        "t": "Page-table base register"
+      },
+      {
+        "l": "D",
+        "t": "General-purpose registers"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q43",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process context switch costs 10 µs, of which 6 µs is TLB refill after the address space changes. A same-process thread switch costs 2 µs. How many microseconds are saved per switch by switching threads instead of processes?",
+    "answer": 8,
+    "solution": [
+      "Saving = 10 µs − 2 µs = 8 µs per switch.",
+      "Most of the process-switch cost is the address-space change the thread switch avoids."
+    ],
+    "concept": "Savings = process-switch cost − thread-switch cost.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "6 µs is only the TLB refill part; the whole process switch costs 10."
+      },
+      {
+        "answer": 2,
+        "why": "2 µs is the thread-switch cost, not the saving."
+      }
+    ],
+    "blocks": [
+      "ctx-switch-def",
+      "trick-cost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q44",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "main() creates 3 threads, and each of those 3 threads creates 2 more threads (no joins anywhere). What is the peak number of threads, including main?",
+    "answer": "C",
+    "solution": [
+      "1 (main) + 3 (first level) + 3×2 (second level) = 10."
+    ],
+    "concept": "Each created thread can itself create threads.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "9 forgets to count main itself."
+      },
+      {
+        "answer": "A",
+        "why": "6 counts only the second-level threads."
+      }
+    ],
+    "blocks": [
+      "pthreads-def",
+      "trick-join-order"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "6"
+      },
+      {
+        "l": "B",
+        "t": "9"
+      },
+      {
+        "l": "C",
+        "t": "10"
+      },
+      {
+        "l": "D",
+        "t": "12"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q45",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In the pthread program of this lesson (main joins T1 before creating T2, then joins T2), which line is printed LAST?",
+    "answer": "C",
+    "solution": [
+      "join(t1) forces T1's line first; join(t2) forces T2's second; main's printf runs after both joins.",
+      "The exact output is 100, 200, 200 — asserted by compiling and running the program in the check script."
+    ],
+    "concept": "Joins make the printed order deterministic.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With a join before each create, the order is fixed."
+      }
+    ],
+    "blocks": [
+      "pthreads-def",
+      "trick-join-order",
+      "pthread-viz"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "thread 1: shared = 100"
+      },
+      {
+        "l": "B",
+        "t": "thread 2: shared = 200"
+      },
+      {
+        "l": "C",
+        "t": "main: shared = 200"
+      },
+      {
+        "l": "D",
+        "t": "The order is random"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q46",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "How is pthread_create's fourth argument (void *arg) passed to the new thread's start routine?",
+    "answer": "B",
+    "solution": [
+      "The start routine receives one generic void*; to pass an int you pass &x and cast back — the lesson's worker does *(int *)arg.",
+      "The pointed-to data must outlive the thread's read of it."
+    ],
+    "concept": "The argument is a pointer and must outlive the thread.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Copies would be useless for sharing; the API passes the pointer itself."
+      }
+    ],
+    "blocks": [
+      "pthreads-def",
+      "trap-arg-life"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "As a copy of the value"
+      },
+      {
+        "l": "B",
+        "t": "As a void* pointer to it"
+      },
+      {
+        "l": "C",
+        "t": "As an int"
+      },
+      {
+        "l": "D",
+        "t": "As a pthread_t handle"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "main() creates a thread that prints one line, then main immediately returns without joining. Which statement is TRUE?",
+    "answer": "B",
+    "solution": [
+      "When main returns, exit() runs and kills all threads — a missing join can truncate output.",
+      "Joining before main returns is what makes the output deterministic."
+    ],
+    "concept": "main returning kills all threads; join first.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The print races with process exit — it is not guaranteed."
+      },
+      {
+        "answer": "C",
+        "why": "The process ends when main returns; the thread does not keep it alive."
+      }
+    ],
+    "blocks": [
+      "pthreads-def",
+      "trick-join-order",
+      "trap-arg-life"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "The line is always printed"
+      },
+      {
+        "l": "B",
+        "t": "The output may be lost, because main returning terminates the whole process"
+      },
+      {
+        "l": "C",
+        "t": "The thread keeps the process alive forever"
+      },
+      {
+        "l": "D",
+        "t": "join() is required for the thread to start"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q48",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A worker thread ends with return (void *)(long)42; main calls pthread_join(t, &ret) and prints the collected value. What number is printed?",
+    "answer": 42,
+    "solution": [
+      "pthread_join optionally collects the return value through its second argument.",
+      "Returning from the start routine is equivalent to pthread_exit(ret)."
+    ],
+    "concept": "join collects the thread's return value.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "0 is what pthread_create returns on success — a different call."
+      }
+    ],
+    "blocks": [
+      "pthreads-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q49",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following end only the CALLING thread, leaving the process alive? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Return from the start routine and pthread_exit both terminate just the calling thread.",
+      "exit() terminates the whole process; pthread_join waits for another thread, it does not end the caller."
+    ],
+    "concept": "Thread termination: return or pthread_exit; exit() kills the process.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "exit() kills the entire process; pthread_join blocks, it does not end the caller."
+      }
+    ],
+    "blocks": [
+      "pthreads-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Returning from its start routine"
+      },
+      {
+        "l": "B",
+        "t": "pthread_exit()"
+      },
+      {
+        "l": "C",
+        "t": "pthread_join() called by that thread on itself"
+      },
+      {
+        "l": "D",
+        "t": "exit()"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q50",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two threads each print one distinct line, and main does not join between the creates. How many distinct output orderings are possible?",
+    "answer": "B",
+    "solution": [
+      "Without a join, either thread may print first: T1-then-T2 or T2-then-T1 — 2 orderings."
+    ],
+    "concept": "No join → both orders are possible.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would require a join or a lock fixing the order."
+      }
+    ],
+    "blocks": [
+      "trick-join-order",
+      "pthreads-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "3"
+      },
+      {
+        "l": "D",
+        "t": "4"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q51",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following statements are TRUE? (One or more options may be correct.)",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is false: one kernel thread → one CPU. C is false: the PTBR belongs to the shared address space (GATE 2023).",
+      "B is true: all threads share the code segment. D is true: the library re-maps the other threads of that LWP."
+    ],
+    "concept": "Mixed model/shared/switch facts.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "A is false (many-to-one has one kernel thread) and C is false (PTBR is not saved on a thread switch)."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C is false — exactly what GATE 2023 tests."
+      }
+    ],
+    "blocks": [
+      "many-to-one",
+      "shared-private-def",
+      "ctx-switch-def",
+      "many-to-many"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "User-level threads in the many-to-one model can run in parallel on different CPUs"
+      },
+      {
+        "l": "B",
+        "t": "Kernel threads of one process share its code segment"
+      },
+      {
+        "l": "C",
+        "t": "A same-process thread switch saves the page-table base register"
+      },
+      {
+        "l": "D",
+        "t": "In the many-to-many model a blocking call affects only the LWP the calling thread was on"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q52",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which statement about context-switch speed is TRUE?",
+    "answer": "B",
+    "solution": [
+      "A user-thread switch is pure library code in user mode; a kernel-thread switch pays a mode change (GATE 2004 statement 1 is false for this reason)."
+    ],
+    "concept": "ULT switch faster; KLT switch costs a trap.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The kernel switch costs a mode change, so it is slower — GATE 2004 statement 1."
+      }
+    ],
+    "blocks": [
+      "ult-klt-table",
+      "ult-def",
+      "klt-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Kernel-thread switches are faster than user-thread switches"
+      },
+      {
+        "l": "B",
+        "t": "User-thread switches are faster because they need no entry into the kernel"
+      },
+      {
+        "l": "C",
+        "t": "Both cost exactly the same"
+      },
+      {
+        "l": "D",
+        "t": "Thread switches are free"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q53",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A compute job takes 40 s on one CPU and is split into 4 equal independent parts. Run as 4 threads of one process (one-to-one model) on a 4-CPU machine, the makespan is 10 s. What is the speedup?",
+    "answer": 4,
+    "solution": [
+      "Speedup = 40 / 10 = 4 — ideal linear speedup, possible only because the threads share one address space and run on 4 CPUs."
+    ],
+    "concept": "Speedup = old time / new time; 4 threads on 4 CPUs → 40/4 = 10 s.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "10 s is the new makespan, not the speedup."
+      },
+      {
+        "answer": 2.5,
+        "why": "That would be 40/16 — dividing twice."
+      }
+    ],
+    "blocks": [
+      "benefits",
+      "one-to-one",
+      "ex-scalability"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q54",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of the following statements is FALSE?",
+    "answer": "C",
+    "solution": [
+      "A, B and D are true: code and fd table are shared; the stack is private.",
+      "C is FALSE — kernel threads of a process DO share the code segment (GATE 2014-1 Q20 asks exactly this)."
+    ],
+    "concept": "All threads share code; only CPU state and stack are private.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Each thread gets its own stack at creation — B is true."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "ult-klt-table",
+      "shared-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Threads of one process share the code segment"
+      },
+      {
+        "l": "B",
+        "t": "Each thread has its own stack"
+      },
+      {
+        "l": "C",
+        "t": "Kernel threads of one process cannot share the code segment"
+      },
+      {
+        "l": "D",
+        "t": "The file-descriptor table is shared by the threads"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q55",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following does the operating system keep PER THREAD rather than per process? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Per thread: thread id, register set (incl. PC/SP) and stack (GATE 2011).",
+      "Virtual-memory state belongs to the process — all its threads share the one page table."
+    ],
+    "concept": "Per-thread OS state excludes virtual-memory state.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "D is per-process: the page table is shared by all threads of the process."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "The page table is exactly the part that is NOT per-thread."
+      }
+    ],
+    "blocks": [
+      "thread-def",
+      "shared-private-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Thread id"
+      },
+      {
+        "l": "B",
+        "t": "CPU register state"
+      },
+      {
+        "l": "C",
+        "t": "Stack"
+      },
+      {
+        "l": "D",
+        "t": "Virtual-memory (page-table) state"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q56",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Many-to-many: 4 user threads U1–U4 run on 2 LWPs (U1, U2 on LWP1; U3, U4 on LWP2). U1 makes a blocking call. How many user threads can still run while it is blocked?",
+    "answer": 3,
+    "solution": [
+      "LWP1 blocks; the library re-maps U2 onto LWP2, so U2, U3 and U4 keep running.",
+      "Only the blocked LWP's group stops — 4 − 1 = 3 threads still run."
+    ],
+    "concept": "many-to-many blocking is local to one LWP's group; the library re-maps the rest.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "U1 is blocked, so it cannot run; the other three can."
+      },
+      {
+        "answer": 2,
+        "why": "That counts only U3 and U4; U2 is re-mapped onto the free LWP2 and runs too."
+      }
+    ],
+    "blocks": [
+      "many-to-many",
+      "models-table",
+      "ex-m2m-block"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q57",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two threads of one process both call malloc(). The pointers they get refer to:",
+    "answer": "B",
+    "solution": [
+      "There is one heap in the process's address space and one allocator; all threads allocate from it.",
+      "The blocks are distinct (the allocator hands out different regions) but the heap itself is shared."
+    ],
+    "concept": "Heap is shared; allocations from it are distinct.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "malloc never returns the same block to two live allocations."
+      },
+      {
+        "answer": "C",
+        "why": "Threads of one process share one address space — no separate heaps."
+      }
+    ],
+    "blocks": [
+      "shared-private-def",
+      "shared-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "the same memory block"
+      },
+      {
+        "l": "B",
+        "t": "different blocks in the SAME shared heap"
+      },
+      {
+        "l": "C",
+        "t": "different address spaces"
+      },
+      {
+        "l": "D",
+        "t": "locations on their own stacks"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q58",
+    "type": "NAT",
+    "marks": 1,
+    "text": "pthread_create costs 50 µs per thread. Creating 250 worker threads costs how many microseconds in total?",
+    "answer": 12500,
+    "solution": [
+      "Total = 250 × 50 µs = 12500 µs = 12.5 ms.",
+      "The same 250 workers as processes would cost 250 × 1000 µs = 250000 µs — 20× more."
+    ],
+    "concept": "Total thread-creation cost = count × per-create cost.",
+    "common_wrong": [
+      {
+        "answer": 250,
+        "why": "250 is the thread count, not the total cost."
+      },
+      {
+        "answer": 50,
+        "why": "50 µs is the per-thread cost."
+      }
+    ],
+    "blocks": [
+      "trick-cost",
+      "ex-server-cost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-06-q59",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are benefits of multithreading? (One or more options may be correct.)",
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "These are exactly the four textbook benefits; all four hold (scalability needs kernel threads)."
+    ],
+    "concept": "The four benefits: responsiveness, resource sharing, economy, scalability.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "D also holds — with kernel-level threads, threads run in parallel on different CPUs."
+      }
+    ],
+    "blocks": [
+      "benefits",
+      "ult-klt-table"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Responsiveness — the program keeps running while part of it is blocked"
+      },
+      {
+        "l": "B",
+        "t": "Resource sharing — memory and files are shared automatically"
+      },
+      {
+        "l": "C",
+        "t": "Economy — creating and switching threads is cheaper than processes"
+      },
+      {
+        "l": "D",
+        "t": "Scalability — true parallelism on multiprocessors"
+      }
+    ]
+  },
+  {
+    "id": "nx-os-01-06-q60",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of the following statements about threads is FALSE?",
+    "answer": "C",
+    "solution": [
+      "A, B and D are true. C is FALSE: in the many-to-one model a blocking system call blocks the single kernel thread, hence the whole process (GATE 2004 statement 2)."
+    ],
+    "concept": "The FALSE statement is the ULT blocking one.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "D is true — exactly GATE 2023's point: the PTBR is not saved on a thread switch."
+      },
+      {
+        "answer": "B",
+        "why": "B is true — every thread gets its own stack."
+      }
+    ],
+    "blocks": [
+      "thread-costs",
+      "ult-def",
+      "shared-private-def",
+      "ctx-switch-def"
+    ],
+    "source": "nexora",
+    "options": [
+      {
+        "l": "A",
+        "t": "Threads of a process share the heap"
+      },
+      {
+        "l": "B",
+        "t": "Each thread has its own stack"
+      },
+      {
+        "l": "C",
+        "t": "A blocking system call made by a user-level thread blocks only that thread"
+      },
+      {
+        "l": "D",
+        "t": "A same-process thread switch does not save the page-table base register"
+      }
+    ]
+  },
+  {
     "id": "nx-os-01-07-q01",
     "type": "MCQ",
     "marks": 1,
@@ -3794,6 +5609,1838 @@
       "models-def",
       "ex-cost-2",
       "trick-model"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q15",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the seven-state model, a process in waiting-suspend whose I/O completes moves to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "waiting"
+      },
+      {
+        "l": "B",
+        "t": "ready"
+      },
+      {
+        "l": "C",
+        "t": "ready suspend"
+      },
+      {
+        "l": "D",
+        "t": "running"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The event completed while the process was swapped out, so it moves to the suspended twin of ready: waiting-suspend -> ready-suspend.",
+      "It cannot go to ready (ready means in memory) or running (it must be dispatched from ready first)."
+    ],
+    "concept": "An event completing while suspended moves the process to the suspended twin of the target state.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "waiting is where it already was; the event must change the state."
+      },
+      {
+        "answer": "B",
+        "why": "ready requires being in memory; the process is still on disk."
+      },
+      {
+        "answer": "D",
+        "why": "running needs a dispatch from ready; two more transitions away."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "seven-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q16",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of the following is NOT a transition of the seven-state model?",
+    "options": [
+      {
+        "l": "A",
+        "t": "ready -> ready suspend"
+      },
+      {
+        "l": "B",
+        "t": "waiting suspend -> waiting"
+      },
+      {
+        "l": "C",
+        "t": "ready suspend -> running"
+      },
+      {
+        "l": "D",
+        "t": "waiting -> waiting suspend"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "ready suspend -> running would skip both the swap-in (activate) and the dispatch; it is not in the eleven transitions.",
+      "The other three are suspend, activate and suspend respectively."
+    ],
+    "concept": "From a suspended state a process must activate first; it can never jump to running.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "ready -> ready suspend is the suspend transition."
+      },
+      {
+        "answer": "B",
+        "why": "waiting suspend -> waiting is activate."
+      },
+      {
+        "answer": "D",
+        "why": "waiting -> waiting suspend is suspend."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "trick-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q17",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The transition ready-suspend -> ready is called:",
+    "options": [
+      {
+        "l": "A",
+        "t": "dispatch"
+      },
+      {
+        "l": "B",
+        "t": "activate (swap in)"
+      },
+      {
+        "l": "C",
+        "t": "admit"
+      },
+      {
+        "l": "D",
+        "t": "event done"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Swap-in by the medium-term scheduler is the activate transition: ready suspend -> ready.",
+      "Dispatch is ready -> running; admit is new -> ready; event done is waiting -> ready."
+    ],
+    "concept": "Suspend/activate are the medium-term scheduler's pair of transitions.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Dispatch moves ready -> running, not out of suspend."
+      },
+      {
+        "answer": "C",
+        "why": "Admit moves new -> ready."
+      },
+      {
+        "answer": "D",
+        "why": "Event done moves waiting -> ready."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "schedulers-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q18",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are valid transitions in the five-state model? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "new -> ready"
+      },
+      {
+        "l": "B",
+        "t": "ready -> terminated"
+      },
+      {
+        "l": "C",
+        "t": "waiting -> running"
+      },
+      {
+        "l": "D",
+        "t": "running -> waiting"
+      },
+      {
+        "l": "E",
+        "t": "waiting -> ready"
+      }
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ],
+    "solution": [
+      "Check each pair against the six transitions: new->ready (admit) yes; ready->terminated no; waiting->running no; running->waiting (I/O) yes; waiting->ready (event done) yes."
+    ],
+    "concept": "A pair is a transition iff it is one of the six; everything else is impossible.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A ready process has not run; it cannot exit."
+      },
+      {
+        "answer": "C",
+        "why": "A blocked process must wake to ready first."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "trick-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q19",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of the following are valid transitions in the seven-state model? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "ready suspend -> ready"
+      },
+      {
+        "l": "B",
+        "t": "waiting suspend -> ready suspend"
+      },
+      {
+        "l": "C",
+        "t": "waiting suspend -> running"
+      },
+      {
+        "l": "D",
+        "t": "ready -> waiting suspend"
+      },
+      {
+        "l": "E",
+        "t": "running -> terminated"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "E"
+    ],
+    "solution": [
+      "activate (ready suspend -> ready) yes; event-done-while-suspended (waiting suspend -> ready suspend) yes; waiting suspend -> running no (two steps away); ready -> waiting suspend no (only waiting can be suspended); running -> terminated (exit) yes."
+    ],
+    "concept": "The seven-state model adds five transitions to the six of the five-state model.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "From waiting suspend the furthest direct move is ready suspend."
+      },
+      {
+        "answer": "D",
+        "why": "Only a waiting process can be swapped out; ready suspend comes from ready."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "trick-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q20",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A state diagram has exactly these edges: new->ready, ready->running, running->waiting, waiting->ready, running->terminated. The OS is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "preemptive"
+      },
+      {
+        "l": "B",
+        "t": "non-preemptive"
+      },
+      {
+        "l": "C",
+        "t": "real-time"
+      },
+      {
+        "l": "D",
+        "t": "multiprocessor"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "There is no running->ready edge, so the scheduler can never take the CPU away from a running process: non-preemptive.",
+      "This is exactly IT 2006's diagram: the statement 'uses preemptive scheduling' is FALSE for it."
+    ],
+    "concept": "Preemptive iff the running->ready edge exists.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Preemptive needs the running->ready (timer) edge, which is absent."
+      },
+      {
+        "answer": "C",
+        "why": "Real-time is about deadlines, not this diagram."
+      },
+      {
+        "answer": "D",
+        "why": "Multiprocessor is about the number of CPUs."
+      }
+    ],
+    "blocks": [
+      "preempt-def",
+      "preempt-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q21",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The same five states, but the diagram also has a running->ready edge. The OS is now:",
+    "options": [
+      {
+        "l": "A",
+        "t": "preemptive"
+      },
+      {
+        "l": "B",
+        "t": "non-preemptive"
+      },
+      {
+        "l": "C",
+        "t": "batch"
+      },
+      {
+        "l": "D",
+        "t": "uniprogrammed"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The running->ready edge is the timer preempt: the OS can take the CPU away, so it is preemptive.",
+      "This is GATE 1996's diagram (option B)."
+    ],
+    "concept": "One extra arrow is the whole difference between preemptive and non-preemptive.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Non-preemptive is the diagram WITHOUT this edge."
+      },
+      {
+        "answer": "C",
+        "why": "Batch systems are non-preemptive; the edge decides, not the name."
+      },
+      {
+        "answer": "D",
+        "why": "A uniprogrammed OS would have no ready queue at all."
+      }
+    ],
+    "blocks": [
+      "preempt-def",
+      "preempt-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q22",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many valid transitions does the five-state process model have?",
+    "answer": 6,
+    "solution": [
+      "Count the six: admit, dispatch, preempt, I/O wait, event done, exit."
+    ],
+    "concept": "The five-state model has exactly six transitions.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "Four are the moves out of/into running plus admit and event done; exit makes six."
+      },
+      {
+        "answer": "5",
+        "why": "Forgetting exit."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "states5-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q23",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many ordered pairs of distinct states are NOT transitions in the five-state model?",
+    "answer": 14,
+    "solution": [
+      "There are 5*4 = 20 ordered pairs of distinct states; 6 are transitions, so 20 - 6 = 14 are impossible."
+    ],
+    "concept": "Impossible ordered pairs = n*(n-1) - transitions = 20 - 6.",
+    "common_wrong": [
+      {
+        "answer": "20",
+        "why": "That is all ordered pairs, not the impossible ones."
+      },
+      {
+        "answer": "8",
+        "why": "Counting only pairs into running."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "trick-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q24",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many valid transitions does the seven-state (suspended) model have?",
+    "answer": 11,
+    "solution": [
+      "The six of the five-state model plus suspend/activate for ready, suspend/activate for waiting, and waiting-suspend -> ready-suspend: 6 + 5 = 11."
+    ],
+    "concept": "The seven-state model has 11 transitions.",
+    "common_wrong": [
+      {
+        "answer": "7",
+        "why": "Counting only the added states, not the new edges."
+      },
+      {
+        "answer": "10",
+        "why": "Forgetting the event-done-while-suspended edge."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "seven-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q25",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process is admitted, dispatched, preempted by the timer, dispatched again, blocks on I/O, is woken by the interrupt, dispatched once more, and exits. How many state transitions did it make?",
+    "answer": 8,
+    "solution": [
+      "Each listed event is exactly one transition: 8 events, 8 transitions, all valid."
+    ],
+    "concept": "A life given as events is a list of transitions; count them.",
+    "common_wrong": [
+      {
+        "answer": "7",
+        "why": "Missing one of the dispatches."
+      },
+      {
+        "answer": "6",
+        "why": "Counting states visited (7 distinct) instead of transitions."
+      }
+    ],
+    "blocks": [
+      "life-viz",
+      "ex-life-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q26",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which scheduler controls the degree of multiprogramming?",
+    "options": [
+      {
+        "l": "A",
+        "t": "short-term (CPU) scheduler"
+      },
+      {
+        "l": "B",
+        "t": "long-term (job) scheduler"
+      },
+      {
+        "l": "C",
+        "t": "medium-term scheduler"
+      },
+      {
+        "l": "D",
+        "t": "dispatcher"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The long-term scheduler decides how many jobs are loaded into memory at once — the degree of multiprogramming."
+    ],
+    "concept": "Degree of multiprogramming is set by the long-term scheduler.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The short-term scheduler picks which ready process runs next."
+      },
+      {
+        "answer": "C",
+        "why": "The medium-term scheduler swaps processes out/in."
+      },
+      {
+        "answer": "D",
+        "why": "The dispatcher only performs the hand-over."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ex-degree-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q27",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which scheduler runs most frequently?",
+    "options": [
+      {
+        "l": "A",
+        "t": "long-term"
+      },
+      {
+        "l": "B",
+        "t": "medium-term"
+      },
+      {
+        "l": "C",
+        "t": "short-term (CPU) scheduler"
+      },
+      {
+        "l": "D",
+        "t": "job scheduler"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The short-term scheduler runs every few milliseconds — every time the CPU would otherwise idle (block, exit, preempt)."
+    ],
+    "concept": "The short-term scheduler is the busiest: it runs whenever the CPU changes process.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The long-term scheduler runs every few seconds or minutes."
+      },
+      {
+        "answer": "B",
+        "why": "The medium-term scheduler runs only under memory pressure."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "sched-gate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q28",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A system without swapping has no:",
+    "options": [
+      {
+        "l": "A",
+        "t": "long-term scheduler"
+      },
+      {
+        "l": "B",
+        "t": "short-term scheduler"
+      },
+      {
+        "l": "C",
+        "t": "medium-term scheduler"
+      },
+      {
+        "l": "D",
+        "t": "dispatcher"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Without swapping there is no suspend/activate, so the medium-term scheduler does not exist."
+    ],
+    "concept": "The medium-term scheduler exists only in systems that swap.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The long-term scheduler exists whenever there is a job queue."
+      },
+      {
+        "answer": "B",
+        "why": "The short-term scheduler always exists."
+      },
+      {
+        "answer": "D",
+        "why": "The dispatcher always exists."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "seven-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q29",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The dispatcher's entire runtime is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "useful user work"
+      },
+      {
+        "l": "B",
+        "t": "dispatch latency (pure overhead)"
+      },
+      {
+        "l": "C",
+        "t": "I/O wait time"
+      },
+      {
+        "l": "D",
+        "t": "page-fault service time"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "During dispatch latency no useful work happens: save old state, switch address space, load new state."
+    ],
+    "concept": "Dispatch latency is pure overhead.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The dispatcher runs kernel code, not the process."
+      },
+      {
+        "answer": "C",
+        "why": "I/O wait is time the process spends blocked, not the dispatcher."
+      },
+      {
+        "answer": "D",
+        "why": "Page faults are serviced by the kernel on demand, not by the dispatcher."
+      }
+    ],
+    "blocks": [
+      "schedulers-def",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q30",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The scheduling queues of the kernel hold:",
+    "options": [
+      {
+        "l": "A",
+        "t": "whole process memory images"
+      },
+      {
+        "l": "B",
+        "t": "PCBs"
+      },
+      {
+        "l": "C",
+        "t": "disk blocks"
+      },
+      {
+        "l": "D",
+        "t": "page-table pages"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Queues hold PCBs (pointers); the memory image stays put until it is swapped out."
+    ],
+    "concept": "Queues are queues of PCBs, never of whole images.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Only swapping moves whole images, and it is not a queue."
+      },
+      {
+        "answer": "C",
+        "why": "Disk blocks belong to the file system."
+      },
+      {
+        "answer": "D",
+        "why": "Page tables live in memory, managed per process."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "queues-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q31",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A process has called read() and is waiting for the disk. Its PCB is in:",
+    "options": [
+      {
+        "l": "A",
+        "t": "the ready queue"
+      },
+      {
+        "l": "B",
+        "t": "the job queue"
+      },
+      {
+        "l": "C",
+        "t": "the disk's device queue"
+      },
+      {
+        "l": "D",
+        "t": "the suspended area"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "running -> waiting on I/O moves the PCB from the running slot to that device's queue."
+    ],
+    "concept": "A blocked process waits in its device's queue.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The ready queue is for processes that could run now."
+      },
+      {
+        "answer": "B",
+        "why": "The job queue holds jobs not yet admitted."
+      },
+      {
+        "answer": "D",
+        "why": "Suspend means swapped out; this process is merely blocked."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "trans5-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q32",
+    "type": "NAT",
+    "marks": 2,
+    "text": "10 processes are in memory on a 3-CPU system; 2 of them are blocked and at some instant exactly 3 are running. How many are in the ready state at that instant?",
+    "answer": 5,
+    "solution": [
+      "10 in memory = 3 running + 2 waiting + ready, so ready = 10 - 3 - 2 = 5."
+    ],
+    "concept": "ready = in-memory - running - waiting; the CPU count only caps running.",
+    "common_wrong": [
+      {
+        "answer": "7",
+        "why": "10 - 3 = 7 forgets the 2 blocked."
+      },
+      {
+        "answer": "10",
+        "why": "All in memory ready — impossible, 3 are running and 2 blocked."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "ex-ncpu-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q33",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A program does one scanf and then 5 printf calls; every I/O request and every return from I/O is a context switch, and each return from I/O adds one ready-queue entry (the initial entry is not counted). How many ready-queue entries does it make?",
+    "answer": 6,
+    "solution": [
+      "I/O operations = 1 + 5 = 6; ready-queue entries = number of I/O operations = 6."
+    ],
+    "concept": "ready-queue entries = number of I/O operations (initial entry excluded).",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "Counting only the printfs."
+      },
+      {
+        "answer": "7",
+        "why": "Also counting the initial entry at creation."
+      }
+    ],
+    "blocks": [
+      "ex-readycount-1",
+      "queues-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q34",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A program performs exactly one printf and no other I/O. How many times does it enter the ready queue after the initial entry?",
+    "answer": 1,
+    "solution": [
+      "One I/O operation, one return from I/O, one ready-queue entry."
+    ],
+    "concept": "Each I/O return is one ready-queue entry.",
+    "common_wrong": [
+      {
+        "answer": "0",
+        "why": "The initial entry is excluded by the question."
+      }
+    ],
+    "blocks": [
+      "ex-readycount-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q35",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Let t1 be the time for a mode switch (user<->kernel) and t2 the time for a context switch between two processes. Then:",
+    "options": [
+      {
+        "l": "A",
+        "t": "t1 > t2"
+      },
+      {
+        "l": "B",
+        "t": "t1 < t2"
+      },
+      {
+        "l": "C",
+        "t": "t1 = t2"
+      },
+      {
+        "l": "D",
+        "t": "t1 and t2 are incomparable"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A mode switch saves only minimal state and keeps the same process and address space; a context switch also saves/loads the PCB state and switches the address space. In our model: 3 us < 10 us."
+    ],
+    "concept": "Mode switch is a part of the context switch, so it is always cheaper (GATE 2011).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The context switch strictly contains the mode switch's work."
+      },
+      {
+        "answer": "C",
+        "why": "They differ: the PCB save and address-space switch are extra."
+      },
+      {
+        "answer": "D",
+        "why": "They are comparable: t1 < t2 always."
+      }
+    ],
+    "blocks": [
+      "ctx-def",
+      "ex-modeswitch-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q36",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A context switch costs s = 0.5 ms and the CPU runs quanta of q = 20 ms, alternating work and switch. What percentage of CPU time is switch overhead (round to 2 decimals)?",
+    "answer": 2.44,
+    "solution": [
+      "overhead = s/(q+s) = 0.5/20.5 = 0.02439... = 2.44%."
+    ],
+    "concept": "Overhead fraction = s/(q+s).",
+    "common_wrong": [
+      {
+        "answer": "2.5",
+        "why": "Rounding 0.5/20 = 2.5% — the denominator is q+s, not q."
+      },
+      {
+        "answer": "0.025",
+        "why": "Giving the fraction 0.0244 as a percentage without scaling."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation",
+      "ex-cost-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q37",
+    "type": "NAT",
+    "marks": 2,
+    "text": "With s = 1 ms and q = 9 ms, what is the switch overhead in percent?",
+    "answer": 10.0,
+    "solution": [
+      "overhead = 1/(9+1) = 0.10 = 10%."
+    ],
+    "concept": "Overhead = s/(q+s).",
+    "common_wrong": [
+      {
+        "answer": "11.11",
+        "why": "Using s/q = 1/9."
+      },
+      {
+        "answer": "9",
+        "why": "Using q/(q+s)."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q38",
+    "type": "NAT",
+    "marks": 2,
+    "text": "With switch cost s = 0.5 ms, what is the smallest quantum among 5, 10, 20, 50, 100 ms for which the switch overhead is at most 1%? (answer in ms)",
+    "answer": 50,
+    "solution": [
+      "overheads: 5->9.09%, 10->4.76%, 20->2.44%, 50->0.99%, 100->0.5%. The first at or under 1% is q = 50 ms."
+    ],
+    "concept": "Overhead s/(q+s) falls as q grows; find the first q meeting the bound.",
+    "common_wrong": [
+      {
+        "answer": "20",
+        "why": "2.44% is still above 1%."
+      },
+      {
+        "answer": "100",
+        "why": "100 ms works but is not the smallest."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation",
+      "ctx-cost-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q39",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During a context switch, the TLB is:",
+    "options": [
+      {
+        "l": "A",
+        "t": "saved into the PCB"
+      },
+      {
+        "l": "B",
+        "t": "flushed or tagged — never saved"
+      },
+      {
+        "l": "C",
+        "t": "copied to disk"
+      },
+      {
+        "l": "D",
+        "t": "left untouched"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Caches and the TLB are invalidated on an address-space switch; they are not part of the saved state."
+    ],
+    "concept": "Only the processor state (PC, registers, state field) is saved; TLB/caches are flushed.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The TLB is hardware, not PCB content."
+      },
+      {
+        "answer": "C",
+        "why": "Swapping to disk is a different, heavier operation."
+      },
+      {
+        "answer": "D",
+        "why": "The TLB holds the old process's translations; leaving it would be wrong."
+      }
+    ],
+    "blocks": [
+      "ctx-def",
+      "pcb-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q40",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "When a running process is preempted, which must be stored in its PCB so it can resume correctly? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "program counter"
+      },
+      {
+        "l": "B",
+        "t": "all CPU registers"
+      },
+      {
+        "l": "C",
+        "t": "process state field"
+      },
+      {
+        "l": "D",
+        "t": "TLB contents"
+      },
+      {
+        "l": "E",
+        "t": "cache line contents"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "PC says where to resume, registers hold the values, the state field tells the scheduler it is ready. TLB and caches are flushed, not saved."
+    ],
+    "concept": "Context switch saves the processor state only.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "TLB entries are hardware translations; flushed on the address-space switch."
+      },
+      {
+        "answer": "E",
+        "why": "Cache lines are not saved either."
+      }
+    ],
+    "blocks": [
+      "pcb-def",
+      "ctx-def",
+      "ex-pcb-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q41",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why is waiting -> running impossible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "the disk is too slow"
+      },
+      {
+        "l": "B",
+        "t": "a blocked process must first move to ready, then be dispatched"
+      },
+      {
+        "l": "C",
+        "t": "the PCB is lost"
+      },
+      {
+        "l": "D",
+        "t": "the timer forbids it"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "waiting -> ready (event done) is the only way out of waiting; the scheduler then dispatches ready -> running. Two transitions, never one."
+    ],
+    "concept": "A blocked process must wake to ready first (GATE 2020 statement III, GATE 2024 option B).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Speed is irrelevant to the state machine."
+      },
+      {
+        "answer": "C",
+        "why": "The PCB stays in the kernel the whole time."
+      },
+      {
+        "answer": "D",
+        "why": "The timer causes preempt, not this."
+      }
+    ],
+    "blocks": [
+      "trick-valid",
+      "trans5-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q42",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why is ready -> waiting impossible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "only a running process can request I/O or wait for an event"
+      },
+      {
+        "l": "B",
+        "t": "the ready queue is too long"
+      },
+      {
+        "l": "C",
+        "t": "memory is full"
+      },
+      {
+        "l": "D",
+        "t": "the scheduler forbids it"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Only the running process acts; a ready process is not on the CPU and cannot issue a system call. GATE 2024 option C."
+    ],
+    "concept": "Only the running process can move to waiting.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Queue length is irrelevant."
+      },
+      {
+        "answer": "C",
+        "why": "Memory pressure causes suspend, not waiting."
+      },
+      {
+        "answer": "D",
+        "why": "The scheduler dispatches; it does not block processes."
+      }
+    ],
+    "blocks": [
+      "trick-valid",
+      "trans5-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q43",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On one CPU the timeline is P1 from 0 to 4, P2 from 4 to 9, P1 from 9 to 12. How many context switches occur, not counting the initial dispatch of P1?",
+    "answer": 2,
+    "solution": [
+      "The running process changes at t=4 (P1->P2) and t=9 (P2->P1): 2 switches."
+    ],
+    "concept": "Count the boundaries where the running process changes.",
+    "common_wrong": [
+      {
+        "answer": "1",
+        "why": "Missing the second boundary."
+      },
+      {
+        "answer": "3",
+        "why": "Also counting the initial dispatch, which the question excludes."
+      }
+    ],
+    "blocks": [
+      "ex-cscount-1",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q44",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Timeline on one CPU: P1 0-3, P2 3-6, P3 6-10, P1 10-14. How many context switches (excluding the initial dispatch)?",
+    "answer": 3,
+    "solution": [
+      "Boundaries at 3, 6 and 10: three changes of the running process."
+    ],
+    "concept": "Count CPU handovers.",
+    "common_wrong": [
+      {
+        "answer": "2",
+        "why": "Missing one boundary."
+      },
+      {
+        "answer": "4",
+        "why": "Counting the initial dispatch too."
+      }
+    ],
+    "blocks": [
+      "ex-cscount-1",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q45",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a five-state diagram with edges A: new->ready, B: ready->running, C: running->ready, D: running->terminated, E: waiting->ready, F: running->waiting, which statements are TRUE? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "I: after a process makes D, the next dispatched process makes A"
+      },
+      {
+        "l": "B",
+        "t": "II: a waiting process can make E while another process is running"
+      },
+      {
+        "l": "C",
+        "t": "III: the presence of edge C means the OS is preemptive"
+      },
+      {
+        "l": "D",
+        "t": "IV: a process in ready can make F"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "I is false: after D the dispatcher sends a ready process to running — edge B, not A. II is true: event done needs no CPU. III is true: C is the timer preempt. IV is false: only a running process can wait (F)."
+    ],
+    "concept": "Read edges against the transition table (GATE 2009's pattern).",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "After running->terminated the next move into the CPU is ready->running (B)."
+      },
+      {
+        "answer": "D",
+        "why": "ready->waiting is impossible (GATE 2024 option C)."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "trick-valid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q46",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "On a system with n CPUs and m processes in memory, the maximum number of processes in the Ready state is bounded by:",
+    "options": [
+      {
+        "l": "A",
+        "t": "n"
+      },
+      {
+        "l": "B",
+        "t": "m (memory / the process table), independent of n"
+      },
+      {
+        "l": "C",
+        "t": "n + m"
+      },
+      {
+        "l": "D",
+        "t": "the disk speed"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The ready queue holds every admitted process that is not running; its size is limited by memory, not by the CPU count. GATE 2015's option D."
+    ],
+    "concept": "Ready count is independent of the number of CPUs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "n bounds how many are RUNNING, not ready."
+      },
+      {
+        "answer": "C",
+        "why": "There is no such sum rule."
+      },
+      {
+        "answer": "D",
+        "why": "Disk speed affects I/O wait, not the ready count."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "ex-ncpu-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q47",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which events ALWAYS move the running process P to a non-running state? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "A: P makes a blocking read() from disk"
+      },
+      {
+        "l": "B",
+        "t": "B: P takes a page fault on a page that is in swap space"
+      },
+      {
+        "l": "C",
+        "t": "C: a disk interrupt delivers another process's data"
+      },
+      {
+        "l": "D",
+        "t": "D: the timer interrupt fires"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A blocking read moves P running->waiting; a page fault on a swapped-out page blocks P waiting for the page-in. A disk interrupt for another process does not touch P; a timer interrupt MAY preempt P but the scheduler may resume the same process — not 'always'. GATE 2024 Set 2, key A;B."
+    ],
+    "concept": "Only blocking events force the running process out; interrupts merely enter the kernel.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The interrupt handler may not switch at all."
+      },
+      {
+        "answer": "D",
+        "why": "Preemption is a scheduler decision, not forced by the timer."
+      }
+    ],
+    "blocks": [
+      "ctx-gate",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q48",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A ready-suspend process is swapped back in by the medium-term scheduler. It moves to:",
+    "options": [
+      {
+        "l": "A",
+        "t": "running"
+      },
+      {
+        "l": "B",
+        "t": "ready"
+      },
+      {
+        "l": "C",
+        "t": "new"
+      },
+      {
+        "l": "D",
+        "t": "waiting suspend"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Activate is ready suspend -> ready; only then can the short-term scheduler dispatch it to running."
+    ],
+    "concept": "Swap-in returns to ready, never straight to the CPU.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Running needs a dispatch from ready."
+      },
+      {
+        "answer": "C",
+        "why": "New is only at creation."
+      },
+      {
+        "answer": "D",
+        "why": "Waiting suspend is for blocked processes."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "schedulers-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q49",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In the seven-state model, how many valid transitions start from one of the two suspended states?",
+    "answer": 3,
+    "solution": [
+      "ready suspend -> ready (activate), waiting suspend -> waiting (activate), waiting suspend -> ready suspend (event done while suspended): 3 transitions."
+    ],
+    "concept": "Count edges whose source is a suspended state.",
+    "common_wrong": [
+      {
+        "answer": "2",
+        "why": "Forgetting the event-done-while-suspended edge."
+      },
+      {
+        "answer": "5",
+        "why": "Counting edges into suspended states instead."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "seven-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q50",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The job queue holds:",
+    "options": [
+      {
+        "l": "A",
+        "t": "processes on disk waiting to be admitted into memory"
+      },
+      {
+        "l": "B",
+        "t": "processes in memory waiting for the CPU"
+      },
+      {
+        "l": "C",
+        "t": "processes blocked on a device"
+      },
+      {
+        "l": "D",
+        "t": "terminated processes"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The job queue is the long-term scheduler's input: jobs on disk not yet in memory."
+    ],
+    "concept": "Job queue = not yet admitted; ready queue = in memory, waiting for CPU.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the ready queue."
+      },
+      {
+        "answer": "C",
+        "why": "That is a device queue."
+      },
+      {
+        "answer": "D",
+        "why": "Terminated processes are reclaimed, not queued."
+      }
+    ],
+    "blocks": [
+      "queues-def",
+      "queues-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q51",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In xv6, the states corresponding to ready, running and waiting are:",
+    "options": [
+      {
+        "l": "A",
+        "t": "RUNNABLE, RUNNING, SLEEPING"
+      },
+      {
+        "l": "B",
+        "t": "READY, RUNNING, BLOCKED"
+      },
+      {
+        "l": "C",
+        "t": "NEW, READY, RUNNING"
+      },
+      {
+        "l": "D",
+        "t": "SLEEPING, RUNNABLE, ZOMBIE"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "xv6 uses RUNNABLE (ready), RUNNING (on CPU), SLEEPING (waiting), plus UNUSED, EMBRYO and ZOMBIE."
+    ],
+    "concept": "Book names differ; xv6: RUNNABLE/RUNNING/SLEEPING/ZOMBIE.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Those are the Silberschatz/GATE-style names."
+      },
+      {
+        "answer": "C",
+        "why": "NEW is not an xv6 state; EMBRYO is."
+      },
+      {
+        "answer": "D",
+        "why": "ZOMBIE exists but is the post-exit state, not waiting."
+      }
+    ],
+    "blocks": [
+      "states5-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q52",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process is created, admitted, dispatched, and exits without ever blocking. How many state transitions does it make?",
+    "answer": 3,
+    "solution": [
+      "new->ready (admit), ready->running (dispatch), running->terminated (exit): 3 transitions."
+    ],
+    "concept": "Count the events in the life.",
+    "common_wrong": [
+      {
+        "answer": "2",
+        "why": "Forgetting the admit."
+      },
+      {
+        "answer": "4",
+        "why": "Counting new and terminated as transitions."
+      }
+    ],
+    "blocks": [
+      "trans5-table",
+      "ex-life-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q53",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the five-state model are TRUE? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "On a uniprocessor, at most one process is in the running state at any instant"
+      },
+      {
+        "l": "B",
+        "t": "A process can move directly from new to running"
+      },
+      {
+        "l": "C",
+        "t": "The waiting -> ready transition is caused by the device interrupt"
+      },
+      {
+        "l": "D",
+        "t": "A terminated process can return to the ready state"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "I true: one CPU, one running process. II false: new->running skips admission and the ready queue. III true: event done. IV false: terminated is final."
+    ],
+    "concept": "State-machine facts: one running, no skipping, terminated is final.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "new -> ready -> running is required."
+      },
+      {
+        "answer": "D",
+        "why": "A terminated process never moves again."
+      }
+    ],
+    "blocks": [
+      "states5-def",
+      "trans5-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q54",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A timer interrupt preempts P1; the scheduler picks P2. The kernel's actions in the correct order are:",
+    "options": [
+      {
+        "l": "A",
+        "t": "trap into kernel; save P1's PC+regs into PCB1; scheduler picks P2; switch page-table base + flush TLB; load P2's PC+regs from PCB2; resume P2"
+      },
+      {
+        "l": "B",
+        "t": "save P1; trap; load P2; scheduler picks P2; switch address space; resume"
+      },
+      {
+        "l": "C",
+        "t": "scheduler picks P2; trap; save P1; resume P2; switch address space"
+      },
+      {
+        "l": "D",
+        "t": "trap; load P2; save P1; switch address space; scheduler picks P2; resume"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Trap first (hardware), then save the old state, choose, switch address space, load the new state, resume. Loading before saving would destroy P1's state."
+    ],
+    "concept": "Context switch order: trap, save, choose, switch address space, load, resume.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The trap must come first; the hardware pushes PC/registers on interrupt."
+      },
+      {
+        "answer": "C",
+        "why": "The scheduler cannot run before the kernel is entered."
+      },
+      {
+        "answer": "D",
+        "why": "Saving P1 after loading P2 loses P1's state."
+      }
+    ],
+    "blocks": [
+      "ctx-def",
+      "ctx-viz",
+      "ex-ctx-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q55",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In our cost model a context switch = save 4 us + address-space switch 2 us + load 4 us, and a mode switch = 3 us. What is the total time for 5 context switches, in microseconds?",
+    "answer": 50,
+    "solution": [
+      "One switch = 4+2+4 = 10 us; 5 switches = 50 us. (The 3 us mode switch is not part of a process switch.)"
+    ],
+    "concept": "Context switch cost = save + address-space switch + load.",
+    "common_wrong": [
+      {
+        "answer": "15",
+        "why": "Adding the mode switch once."
+      },
+      {
+        "answer": "13",
+        "why": "10 us per switch plus the 3 us mode switch."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation",
+      "ctx-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q56",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "When a process is swapped out, its memory image goes to disk but its ______ stays in the kernel:",
+    "options": [
+      {
+        "l": "A",
+        "t": "PCB"
+      },
+      {
+        "l": "B",
+        "t": "page table"
+      },
+      {
+        "l": "C",
+        "t": "registers"
+      },
+      {
+        "l": "D",
+        "t": "stack contents"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Only the image leaves memory; the PCB (PID, state, pointers, and the saved processor state) remains in the kernel."
+    ],
+    "concept": "Suspend moves the image, not the PCB.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The page table is part of the image's memory management, swapped with it."
+      },
+      {
+        "answer": "C",
+        "why": "Register values live in the PCB's processor-state part — the values stay, the registers themselves do not."
+      },
+      {
+        "answer": "D",
+        "why": "Stack contents are part of the image."
+      }
+    ],
+    "blocks": [
+      "seven-def",
+      "pcb-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q57",
+    "type": "NAT",
+    "marks": 1,
+    "text": "With s = 0.5 ms and quantum q = 100 ms, the switch overhead is what percent (round to 2 decimals)?",
+    "answer": 0.5,
+    "solution": [
+      "0.5/100.5 = 0.004975... = 0.5%."
+    ],
+    "concept": "Overhead = s/(q+s).",
+    "common_wrong": [
+      {
+        "answer": "0.5025",
+        "why": "Rounding 0.5/100 without the +s in the denominator gives 0.5 exactly here; 0.5 is the correctly rounded value."
+      }
+    ],
+    "blocks": [
+      "ctx-cost-derivation"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q58",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which transitions are impossible in BOTH the five-state and the seven-state model? (multiple correct)",
+    "options": [
+      {
+        "l": "A",
+        "t": "waiting -> running"
+      },
+      {
+        "l": "B",
+        "t": "ready -> waiting"
+      },
+      {
+        "l": "C",
+        "t": "new -> ready"
+      },
+      {
+        "l": "D",
+        "t": "running -> ready"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "waiting->running and ready->waiting are impossible in both models (the seven-state model only adds suspend edges). new->ready and running->ready are valid in both."
+    ],
+    "concept": "Suspend adds edges; it never removes the five-state rules.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "new->ready (admit) is valid."
+      },
+      {
+        "answer": "D",
+        "why": "running->ready (preempt) is valid."
+      }
+    ],
+    "blocks": [
+      "trick-valid",
+      "seven-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q59",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program performs 1 scanf, 20 printf calls and 1 getchar; every return from I/O is one ready-queue entry (initial entry excluded). How many ready-queue entries?",
+    "answer": 22,
+    "solution": [
+      "I/O operations = 1 + 20 + 1 = 22; ready-queue entries = 22."
+    ],
+    "concept": "ready-queue entries = number of I/O operations.",
+    "common_wrong": [
+      {
+        "answer": "21",
+        "why": "Missing the getchar."
+      },
+      {
+        "answer": "23",
+        "why": "Counting the initial entry as well."
+      }
+    ],
+    "blocks": [
+      "ex-readycount-1"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-01-04-q60",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The state field of a process's PCB is updated:",
+    "options": [
+      {
+        "l": "A",
+        "t": "on every state transition"
+      },
+      {
+        "l": "B",
+        "t": "only at context switch"
+      },
+      {
+        "l": "C",
+        "t": "never"
+      },
+      {
+        "l": "D",
+        "t": "only at process creation"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Every transition (admit, dispatch, preempt, I/O wait, event done, exit, suspend, activate) is recorded in the PCB's state field."
+    ],
+    "concept": "Every transition updates the PCB.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Creation and dispatch update it too, but so does every other transition."
+      },
+      {
+        "answer": "C",
+        "why": "The field exists precisely to track state."
+      },
+      {
+        "answer": "D",
+        "why": "Creation is only the first update."
+      }
+    ],
+    "blocks": [
+      "pcb-def",
+      "states5-def"
     ],
     "source": "nexora"
   }

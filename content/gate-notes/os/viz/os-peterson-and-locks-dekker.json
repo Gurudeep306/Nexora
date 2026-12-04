@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Dekker's algorithm (the idea behind Peterson's)",
- "width": 640,
+ "width": 430,
  "height": 430,
  "narrow": {
   "width": 340,
@@ -15,8 +15,8 @@
    "type": "code",
    "x": 16,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "flag0 = true",
     "while flag1:",
@@ -28,7 +28,7 @@
     "turn=1; flag0=0"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     6
    ],
@@ -36,17 +36,17 @@
     "x": 8,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "c1",
    "type": "code",
-   "x": 328.0,
+   "x": 223.0,
    "y": 30,
-   "w": 296.0,
-   "lineH": 19,
+   "w": 191.0,
+   "lineH": 21,
    "lines": [
     "flag1 = true",
     "while flag0:",
@@ -58,7 +58,7 @@
     "turn=0; flag1=0"
    ],
    "current": 0,
-   "size": 12,
+   "size": 15,
    "marks": [
     6
    ],
@@ -66,23 +66,23 @@
     "x": 174.0,
     "y": 26,
     "w": 158.0,
-    "lineH": 16,
-    "size": 10
+    "lineH": 18,
+    "size": 11
    }
   },
   {
    "id": "b_f0",
    "type": "box",
    "x": 16,
-   "y": 212,
-   "w": 132,
+   "y": 228,
+   "w": 120,
    "h": 44,
    "label": "b_f0",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 182,
+    "y": 198,
     "w": 158.0,
     "size": 12
    }
@@ -90,16 +90,16 @@
   {
    "id": "b_f1",
    "type": "box",
-   "x": 160,
-   "y": 212,
-   "w": 132,
+   "x": 148,
+   "y": 228,
+   "w": 120,
    "h": 44,
    "label": "b_f1",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 174.0,
-    "y": 182,
+    "y": 198,
     "w": 158.0,
     "size": 12
    }
@@ -107,16 +107,16 @@
   {
    "id": "b_t",
    "type": "box",
-   "x": 304,
-   "y": 212,
-   "w": 132,
+   "x": 280,
+   "y": 228,
+   "w": 120,
    "h": 44,
    "label": "b_t",
    "mono": true,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 8.0,
-    "y": 236,
+    "y": 252,
     "w": 158.0,
     "size": 12
    }
@@ -125,50 +125,50 @@
    "id": "cs0",
    "type": "box",
    "x": 16,
-   "y": 268,
-   "w": 132,
-   "h": 34,
+   "y": 284,
+   "w": 120,
+   "h": 36,
    "label": "P0: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 8.0,
-    "y": 300,
+    "y": 316,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "cs1",
    "type": "box",
-   "x": 164,
-   "y": 268,
-   "w": 132,
-   "h": 34,
+   "x": 152,
+   "y": 284,
+   "w": 120,
+   "h": 36,
    "label": "P1: outside",
-   "size": 12,
+   "size": 15,
    "tone": "muted",
    "narrow": {
     "x": 174.0,
-    "y": 300,
+    "y": 316,
     "w": 158.0,
-    "size": 11
+    "size": 12
    }
   },
   {
    "id": "status",
    "type": "text",
-   "x": 320.0,
-   "y": 330,
+   "x": 215.0,
+   "y": 348,
    "text": "Dekker, 2 processes",
    "anchor": "middle",
-   "size": 13,
+   "size": 15,
    "weight": "bold",
    "tone": "accent",
    "narrow": {
     "x": 170.0,
-    "y": 358,
-    "size": 11
+    "y": 374,
+    "size": 12
    }
   }
  ],

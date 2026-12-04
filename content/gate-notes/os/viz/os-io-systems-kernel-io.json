@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "What the kernel's I/O subsystem does for every device",
- "width": 640,
+ "width": 540,
  "height": 314,
  "narrow": {
   "width": 340,
@@ -15,36 +15,36 @@
    "type": "box",
    "x": 20.0,
    "y": 70,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "I/O name resolution: /dev/sda1 -> device + driver",
+   "label": "name resolution: /dev/sda1",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
    "id": "cache",
    "type": "box",
-   "x": 330.0,
+   "x": 280.0,
    "y": 70,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "buffer cache: disk blocks kept in memory",
+   "label": "buffer cache: RAM blocks",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "y": 136,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -52,37 +52,37 @@
    "type": "box",
    "x": 20.0,
    "y": 136,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "I/O scheduling: order requests (e.g. elevator)",
+   "label": "I/O scheduling: elevator",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "y": 202,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
    "id": "err",
    "type": "box",
-   "x": 330.0,
+   "x": 280.0,
    "y": 136,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "error handling: retries, bad-sector remapping",
+   "label": "errors: retry, remap",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "y": 268,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
@@ -90,53 +90,53 @@
    "type": "box",
    "x": 20.0,
    "y": 202,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "protection: who may open which device",
+   "label": "protection: /dev perms",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "y": 334,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
    "id": "spool",
    "type": "box",
-   "x": 330.0,
+   "x": 280.0,
    "y": 202,
-   "w": 290.0,
+   "w": 240.0,
    "h": 52,
-   "label": "spooling: queue slow devices on disk",
+   "label": "spooling: disk queue",
    "tone": "ink",
    "fill": "none",
    "mono": false,
-   "size": 11,
+   "size": 14,
    "narrow": {
     "x": 10,
     "y": 400,
     "w": 320,
-    "size": 10
+    "size": 12
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 270.0,
    "y": 284,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
     "y": 482,
-    "size": 11
+    "size": 12
    }
   }
  ],

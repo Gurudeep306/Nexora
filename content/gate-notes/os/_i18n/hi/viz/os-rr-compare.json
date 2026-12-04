@@ -1,0 +1,15 @@
+{
+  "title": "Round robin की FCFS, SJF और SRTF से तुलना",
+  "intro": "चारों policies के लिए वही उदाहरण, हर एक का एक Gantt chart। तालिका बताती है कि कौन-सी policy preempt करती है और किसे burst lengths पहले से जाननी होती हैं; charts औसत waiting time और response time की तुलना करते हैं।",
+  "captions": [
+    "FCFS: chart तैयार है। औसत waiting time 5.5, औसत turnaround time 10, औसत response time 5.5। Preemptive: नहीं; क्या burst lengths पहले से चाहिए: नहीं।",
+    "SJF: chart तैयार है। औसत waiting time 3.75, औसत turnaround time 8.25, औसत response time 3.75। Preemptive: नहीं; क्या burst lengths पहले से चाहिए: हाँ।",
+    "SRTF: chart तैयार है। औसत waiting time 3.25, औसत turnaround time 7.75, औसत response time 2। Preemptive: हाँ; क्या burst lengths पहले से चाहिए: हाँ।",
+    "RR q=2: chart तैयार है। औसत waiting time 7, औसत turnaround time 11.5, औसत response time 1.75। Preemptive: हाँ (timer); क्या burst lengths पहले से चाहिए: नहीं।",
+    "Charts पर FCFS: waiting time 5.5, response time 5.5।",
+    "Charts पर SJF: waiting time 3.75, response time 3.75।",
+    "Charts पर SRTF: waiting time 3.25, response time 2।",
+    "Charts पर RR q=2: waiting time 7, response time 1.75। Round robin चारों में सबसे अच्छा response time देता है।",
+    "Round robin का औसत waiting time सबसे खराब (7) है, लेकिन औसत response time सबसे अच्छा (1.75) है। SRTF waiting time को न्यूनतम करता है, पर उसे हर burst पहले से जानना पड़ता है। Round robin का सारा संतुलन यही है: पहला उत्तर जल्दी, पूरा होने में देर—और इसे burst lengths की जानकारी नहीं चाहिए; इसीलिए time-sharing systems इसका उपयोग करते हैं।"
+  ]
+}

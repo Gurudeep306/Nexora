@@ -1,11 +1,11 @@
 {
  "version": 1,
  "title": "The preemptive-priority decision procedure",
- "width": 640,
- "height": 380,
+ "width": 500,
+ "height": 410,
  "narrow": {
   "width": 340,
-  "height": 450,
+  "height": 480,
   "below": 560
  },
  "intro": "Every preemptive-priority schedule is produced by these nine lines: on an arrival, preempt only if the newcomer's priority is strictly higher; on a burst end, run the best process in the ready queue. The current line is highlighted as the running example unfolds.",
@@ -15,58 +15,59 @@
    "type": "code",
    "x": 20,
    "y": 40,
-   "w": 340,
-   "lineH": 26,
+   "w": 260,
+   "lineH": 28,
    "lines": [
-    "on arrival of X at time t:",
-    "  if X.prio < running.prio: # strictly higher",
-    "    preempt running      # keeps remainder",
+    "on arrival of X at t:",
+    "  if X.prio < run.prio:",
+    "    # strictly higher",
+    "    preempt run",
     "    run X",
     "  else:",
     "    ready.push(X)",
     "on burst end:",
-    "  run best of ready # ties: earliest arrival"
+    "  run best ready # first"
    ],
    "current": 0,
-   "size": 13,
+   "size": 15,
    "narrow": {
     "x": 12,
     "w": 316,
-    "lineH": 24,
-    "size": 11
+    "lineH": 26,
+    "size": 13
    }
   },
   {
    "id": "rq",
    "type": "queue",
-   "x": 390,
+   "x": 300,
    "y": 60,
-   "cell": 52,
+   "cell": 48,
    "items": [],
    "cap": 4,
    "label": "ready queue",
    "mono": true,
    "narrow": {
     "x": 12,
-    "y": 276,
-    "cell": 48
+    "y": 300
    }
   },
   {
    "id": "g",
    "type": "gantt",
    "x": 20,
-   "y": 292,
-   "w": 600,
+   "y": 316,
+   "w": 460,
    "h": 38,
    "t0": 0,
    "t1": 17,
    "bars": [],
    "cursor": 0,
    "label": "running example",
+   "size": 15,
    "narrow": {
     "x": 12,
-    "y": 366,
+    "y": 396,
     "w": 316
    }
   }
@@ -78,7 +79,7 @@
     {
      "id": "code",
      "set": {
-      "current": 7
+      "current": 8
      }
     },
     {
@@ -140,12 +141,12 @@
    ]
   },
   {
-   "caption": "t = 1: P1 is preempted and goes back to the ready queue with its remaining 4 units; P2 runs (line 3).",
+   "caption": "t = 1: P1 is preempted and goes back to the ready queue with its remaining 4 units; P2 runs (line 4).",
    "patches": [
     {
      "id": "code",
      "set": {
-      "current": 2
+      "current": 3
      }
     },
     {
@@ -177,12 +178,12 @@
    ]
   },
   {
-   "caption": "t = 2: P3 (4) arrives. P3 (4) < P2 (2) is false, so P3 just joins the ready queue (line 6). No preemption on equal-or-worse priority.",
+   "caption": "t = 2: P3 (4) arrives. P3 (4) < P2 (2) is false, so P3 just joins the ready queue (line 7). No preemption on equal-or-worse priority.",
    "patches": [
     {
      "id": "code",
      "set": {
-      "current": 5
+      "current": 6
      }
     },
     {
@@ -257,12 +258,12 @@
    ]
   },
   {
-   "caption": "t = 3: P4 runs 3–5 and finishes. A finish is also a burst end, so line 8 picks the best of the ready queue: P2 (2), 1 unit left.",
+   "caption": "t = 3: P4 runs 3–5 and finishes. A finish is also a burst end, so line 9 picks the best of the ready queue: P2 (2), 1 unit left.",
    "patches": [
     {
      "id": "code",
      "set": {
-      "current": 3
+      "current": 4
      }
     },
     {
@@ -305,7 +306,7 @@
     {
      "id": "code",
      "set": {
-      "current": 7
+      "current": 8
      }
     },
     {
@@ -357,7 +358,7 @@
     {
      "id": "code",
      "set": {
-      "current": 7
+      "current": 8
      }
     },
     {
@@ -412,7 +413,7 @@
     {
      "id": "code",
      "set": {
-      "current": 7
+      "current": 8
      }
     },
     {

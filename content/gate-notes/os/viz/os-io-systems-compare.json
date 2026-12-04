@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Same transfer, three techniques: CPU cost compared",
- "width": 640,
+ "width": 480,
  "height": 370,
  "narrow": {
   "width": 340,
@@ -13,24 +13,24 @@
   {
    "id": "hd",
    "type": "text",
-   "x": 320.0,
+   "x": 240.0,
    "y": 40,
-   "text": "CPU time spent on the same byte-wise disk transfer",
-   "size": 13,
+   "text": "CPU time spent on one disk transfer",
+   "size": 17,
    "anchor": "middle",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 14
    }
   },
   {
    "id": "ch",
    "type": "chart",
-   "x": 30,
+   "x": 16,
    "y": 90,
-   "w": 580,
+   "w": 448,
    "h": 220,
    "bars": [
     {
@@ -43,23 +43,23 @@
    "unit": " %",
    "label": "CPU busy with I/O",
    "narrow": {
-    "x": 12,
-    "w": 316
+    "x": 10,
+    "w": 320
    }
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 240.0,
    "y": 344,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

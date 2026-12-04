@@ -1706,7 +1706,7 @@
     "id": "nx-os-07-04-q05",
     "type": "NAT",
     "marks": 2,
-    "text": "The same device (one byte every 2 microseconds) is now transferred by cycle-stealing DMA, memory time 0.25 us per byte, and DMA requests are always granted. What is the maximum percentage of time the CPU is held up? (Answer in percent, one decimal.)",
+    "text": "A device that delivers one byte every 2 microseconds is transferred by cycle-stealing DMA, memory time 0.25 us per byte, and DMA requests are always granted. What is the maximum percentage of time the CPU is held up? (Answer in percent, one decimal.)",
     "answer": 12.5,
     "solution": [
       "Cycle stealing holds the CPU up only for the stolen memory cycles: 0.25 us per byte.",
@@ -1754,7 +1754,7 @@
     "id": "nx-os-07-04-q07",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and records as q06, but the program uses one buffer and always reads ahead. What is the elapsed time in seconds? (Three decimals.)",
+    "text": "A program reads and processes 500 consecutive records of 1000 bytes each from a device with access time 5 ms and transfer rate 200000 bytes/s; processing each record takes the CPU 2 ms. The program uses one buffer and always reads ahead. What is the elapsed time in seconds? (Three decimals.)",
     "answer": 5.002,
     "solution": [
       "Each read takes a + t = 10 ms; processing is 2 ms, so reads dominate the overlap.",
@@ -1777,7 +1777,7 @@
     "id": "nx-os-07-04-q08",
     "type": "NAT",
     "marks": 2,
-    "text": "Same device and 500 records as q06, but records are packed 4 per block on the device and one buffer reads ahead. What is the elapsed time in seconds? (Three decimals.)",
+    "text": "A program reads and processes 500 consecutive records of 1000 bytes each from a device with access time 5 ms and transfer rate 200000 bytes/s; processing each record takes the CPU 2 ms. Records are packed 4 per block on the device, and one buffer reads ahead. What is the elapsed time in seconds? (Three decimals.)",
     "answer": 3.133,
     "solution": [
       "One block = 4000 B, transfer = 20 ms; one access+block read = 5 + 20 = 25 ms; 125 blocks, each serving 4 records (8 ms processing).",
@@ -2040,6 +2040,1474 @@
       "polling-def",
       "interrupt-def",
       "dma-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q15",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A disk rotates at 4800 rpm and has 20 sectors of 512 bytes per track. How many microseconds does one sector pass under the head? (Answer in microseconds, integer.)",
+    "answer": 625,
+    "solution": [
+      "One revolution at 4800 rpm takes 60000/4800 = 12.5 ms.",
+      "20 sectors share the revolution: 12.5 ms / 20 = 0.625 ms = 625 us."
+    ],
+    "concept": "Sector time = (60000/rpm) / sectors-per-track, the first step of every DMA/interrupt numerical.",
+    "common_wrong": [
+      {
+        "answer": 600,
+        "why": "600 us would be 60000/4800/20 computed in ms without converting to us, or an rpm mix-up; 12.5 ms / 20 = 0.625 ms = 625 us."
+      }
+    ],
+    "blocks": [
+      "trick-dma-pct",
+      "ex-io-03"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q16",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A disk rotates at 7200 rpm with 32 sectors of 512 bytes per track. How many microseconds does one byte pass under the head? (Two decimals.)",
+    "answer": [
+      0.505,
+      0.515
+    ],
+    "solution": [
+      "Revolution: 60000/7200 = 8.333 ms; sector: 8.333/32 = 0.2604 ms = 260.4 us.",
+      "Byte time = 260.4/512 = 0.5086 us ≈ 0.51 us."
+    ],
+    "concept": "Byte time = sector time / bytes per sector.",
+    "common_wrong": [
+      {
+        "answer": 0.26,
+        "why": "That is the SECTOR time in ms misread as the byte time; divide by 512 bytes: 0.5086 us."
+      }
+    ],
+    "blocks": [
+      "trick-dma-pct",
+      "ex-io-03",
+      "ex-io-20"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q17",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A fast disk rotates at 10000 rpm with 40 sectors of 1 KB per track. How many microseconds does one byte pass under the head? (Three decimals.)",
+    "answer": [
+      0.1455,
+      0.1465
+    ],
+    "solution": [
+      "Revolution: 60000/10000 = 6 ms; sector: 6/40 = 0.15 ms = 150 us.",
+      "Byte time = 150/1024 = 0.146484 us ≈ 0.146 us."
+    ],
+    "concept": "Byte time shrinks with rpm and sector size — fast disks have very small per-byte times.",
+    "common_wrong": [
+      {
+        "answer": 0.15,
+        "why": "That is the sector time in ms; one byte is 1/1024 of a 1 KB sector: 0.146 us."
+      }
+    ],
+    "blocks": [
+      "trick-dma-pct",
+      "ex-io-22"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q18",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device delivers one byte every 2 microseconds of wall-clock time. Byte-wise interrupt-driven transfer costs the CPU 0.3 us of memory time plus 0.7 us of interrupt overhead per byte. What percentage of the time is the CPU busy? (One decimal.)",
+    "answer": 50.0,
+    "solution": [
+      "CPU per byte = 0.3 + 0.7 = 1.0 us; wall-clock per byte = 2 us.",
+      "Percentage = 100 x 1.0/2 = 50.0 %."
+    ],
+    "concept": "Interrupt-driven byte-wise: CPU % = (m+h)/b x 100.",
+    "common_wrong": [
+      {
+        "answer": 15.0,
+        "why": "15 % pays only the memory time (0.3/2); the interrupt overhead 0.7 us per byte must be added."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "trick-io-compare",
+      "ex-io-04"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q19",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device that delivers one byte every 2 microseconds is transferred by cycle-stealing DMA with memory time 0.3 us per byte and DMA requests always granted. What is the maximum percentage of time the CPU is held up? (One decimal.)",
+    "answer": 15.0,
+    "solution": [
+      "Cycle stealing holds the CPU up only for the stolen memory cycles: 0.3 us per byte.",
+      "Percentage = 100 x 0.3/2 = 15.0 %. The per-byte interrupt overhead is NOT paid with DMA."
+    ],
+    "concept": "DMA: CPU hold-up % = m/b x 100 — memory time only.",
+    "common_wrong": [
+      {
+        "answer": 50.0,
+        "why": "50 % adds the interrupt overhead per byte; with DMA there is one interrupt per block, not per byte."
+      }
+    ],
+    "blocks": [
+      "cycle-stealing-def",
+      "trick-dma-pct",
+      "dma-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q20",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A disk rotates at 7200 rpm with 32 sectors of 512 B per track (one byte passes every ≈ 0.5086 us). Byte-wise interrupt-driven transfer costs the CPU 0.1 us memory + 0.3 us interrupt overhead per byte. What percentage of the time is the CPU busy? (One decimal.)",
+    "answer": [
+      78.55,
+      78.64999999999999
+    ],
+    "solution": [
+      "Byte time = 0.5086 us; CPU per byte = 0.4 us.",
+      "Percentage = 100 x 0.4/0.5086 = 78.64 % ≈ 78.6 %."
+    ],
+    "concept": "Interrupt % on a real disk geometry: (m+h)/b with b from rpm and sectors.",
+    "common_wrong": [
+      {
+        "answer": 19.7,
+        "why": "That is the DMA figure (m/b only); interrupt-driven adds the 0.3 us overhead per byte."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "trick-dma-pct",
+      "ex-io-20"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q21",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Same 7200 rpm disk (byte time ≈ 0.5086 us), now transferred by cycle-stealing DMA with memory time 0.1 us per byte, requests always granted. Maximum percentage of time the CPU is held up? (One decimal.)",
+    "answer": [
+      19.65,
+      19.75
+    ],
+    "solution": [
+      "CPU held up 0.1 us per byte; percentage = 100 x 0.1/0.5086.",
+      "= 19.66 % ≈ 19.7 %."
+    ],
+    "concept": "DMA hold-up % = m/b x 100 on disk geometry.",
+    "common_wrong": [
+      {
+        "answer": 78.6,
+        "why": "That is the byte-wise interrupt answer ((m+h)/b); DMA pays only the memory cycle m/b."
+      }
+    ],
+    "blocks": [
+      "dma-def",
+      "cycle-stealing-def",
+      "ex-io-20"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q22",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device delivers one byte every 1.5 microseconds. Byte-wise interrupt-driven transfer costs the CPU 0.2 us memory + 0.1 us interrupt overhead per byte. What percentage of the time is the CPU busy? (One decimal.)",
+    "answer": 20.0,
+    "solution": [
+      "CPU per byte = 0.3 us; percentage = 100 x 0.3/1.5 = 20.0 %."
+    ],
+    "concept": "Interrupt % with a small overhead: (m+h)/b = 0.3/1.5.",
+    "common_wrong": [
+      {
+        "answer": 13.3,
+        "why": "13.3 % is the DMA figure (0.2/1.5); add the 0.1 us interrupt overhead per byte."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "trick-io-compare"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A DMA transfer moves a 2048-byte block to memory with memory time 0.1 us per byte. How much CPU time is stolen for the whole block, in microseconds? (One decimal.)",
+    "answer": 204.8,
+    "solution": [
+      "Stolen time = bytes x memory time per byte = 2048 x 0.1 = 204.8 us.",
+      "Cycle stealing suspends the CPU only for the stolen memory cycles."
+    ],
+    "concept": "Stolen CPU time for a block = bytes x m.",
+    "common_wrong": [
+      {
+        "answer": 2048,
+        "why": "That forgets the 0.1 us per byte; the stolen time is 2048 x 0.1 = 204.8 us."
+      }
+    ],
+    "blocks": [
+      "cycle-stealing-def",
+      "ex-io-06",
+      "ex-io-21"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q24",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A DMA transfer moves a 4096-byte block with memory time 0.25 us per byte. Total CPU time stolen for the block, in microseconds? (Integer.)",
+    "answer": 1024,
+    "solution": [
+      "Stolen = 4096 x 0.25 = 1024 us."
+    ],
+    "concept": "Stolen time scales linearly with block size.",
+    "common_wrong": [
+      {
+        "answer": 4096,
+        "why": "Multiplying bytes by 1 us instead of the given 0.25 us; 4096 x 0.25 = 1024 us."
+      }
+    ],
+    "blocks": [
+      "cycle-stealing-def",
+      "ex-io-21"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q25",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 1 KB (1024-byte) block is transferred byte-wise interrupt-driven: memory time 0.1 us/byte, interrupt overhead 0.4 us per byte. Total CPU time for the block, in microseconds? (Integer.)",
+    "answer": 512,
+    "solution": [
+      "Per byte the CPU pays 0.1 + 0.4 = 0.5 us; for 1024 bytes: 1024 x 0.5 = 512 us."
+    ],
+    "concept": "Byte-wise interrupt CPU time for a block = bytes x (m + h).",
+    "common_wrong": [
+      {
+        "answer": 102.8,
+        "why": "That pays the interrupt overhead once per block; byte-wise means per BYTE: 1024 x 0.5 = 512 us."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "ex-io-19"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q26",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The same 1024-byte block is transferred with ONE interrupt per block (block-wise ISR): memory time 0.1 us/byte, interrupt overhead 0.4 us once. Total CPU time for the block, in microseconds? (One decimal.)",
+    "answer": 102.8,
+    "solution": [
+      "Block-wise: 1024 x 0.1 + 0.4 = 102.4 + 0.4 = 102.8 us."
+    ],
+    "concept": "Block-wise interrupt CPU time = bytes x m + h (paid once).",
+    "common_wrong": [
+      {
+        "answer": 512,
+        "why": "That is the byte-wise figure; with one interrupt per block the 0.4 us is paid once, not 1024 times."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "ex-io-19"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q27",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program reads and processes 200 records from a device with access time 8 ms, transfer time 2 ms per record, and CPU processing 4 ms per record. No buffering. Elapsed time in seconds? (Three decimals.)",
+    "answer": 2.8,
+    "solution": [
+      "Serial cost per record = 8 + 2 + 4 = 14 ms; 200 x 14 = 2800 ms = 2.800 s."
+    ],
+    "concept": "No buffering: T = n(a+t+p).",
+    "common_wrong": [
+      {
+        "answer": 2.0,
+        "why": "2.000 s drops the access time; all three terms are serial without a buffer."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "buffering-def",
+      "ex-io-30"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q28",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program reads and processes 200 records from a device with access time 8 ms, transfer time 2 ms per record, and CPU processing 4 ms per record. One buffer always reads ahead. Elapsed time in seconds? (Three decimals.)",
+    "answer": 2.004,
+    "solution": [
+      "Each read = 10 ms > 4 ms processing, so reads dominate: T1 = 10 + 199 x 10 + 4 = 2004 ms = 2.004 s."
+    ],
+    "concept": "One read-ahead buffer: T1 = (a+t) + (n-1)max(a+t, p) + p.",
+    "common_wrong": [
+      {
+        "answer": 2.0,
+        "why": "2.000 s forgets the final unoverlapped 4 ms processing (the 14.000 vs 14.003 s trap of GATE 1997)."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-30",
+      "single-buf-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q29",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program reads and processes 200 records from a device. Each read takes an access time of 8 ms plus a transfer time of 2 ms, and the CPU needs 4 ms to process each record. The program uses TWO buffers: the device fills one buffer while the CPU processes the record in the other (copying a record out of a buffer takes negligible time). What is the elapsed time, in seconds, from the start of the first read until the last record is processed? (Three decimals.)",
+    "answer": 2.004,
+    "solution": [
+      "Each read takes a + t = 8 + 2 = 10 ms; each record needs p = 4 ms of CPU. Reads are slower than processing, so the device is the bottleneck and never waits: it reads back to back.",
+      "Follow the timeline. Record 1 is ready at 10 ms, record 2 at 20 ms, …, record 200 at 200 × 10 = 2000 ms. The CPU finishes each record (4 ms) long before the next one arrives, so it is idle between reads.",
+      "The last record arrives at 2000 ms and still has to be processed: it finishes at 2000 + 4 = 2004 ms = 2.004 s.",
+      "Notice this equals the one-buffer answer. Because copying a record out of a buffer is negligible, one read-ahead buffer already overlaps every read with processing; a second buffer only helps when the CPU processes the record inside the buffer, which would otherwise make the device wait."
+    ],
+    "concept": "With buffers, the elapsed time is set by the slower stage; the first read and the last record's processing are never overlapped.",
+    "common_wrong": [
+      {
+        "answer": 2.0,
+        "why": "max(200 × 10, 10 + 200 × 4) = 2000 ms forgets that the last record still needs its 4 ms of processing after it arrives."
+      },
+      {
+        "answer": 2.81,
+        "why": "Adding everything for 200 records plus one extra read treats the run as unbuffered; with buffering, reading and processing overlap."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-30",
+      "buf-types-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q30",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device has access 3 ms, transfer 5 ms per record; the CPU needs 10 ms per record; 100 records. No buffering: elapsed time in ms? (Integer.)",
+    "answer": 1800,
+    "solution": [
+      "Serial per record = 3 + 5 + 10 = 18 ms; 100 x 18 = 1800 ms."
+    ],
+    "concept": "No buffering: T = n(a+t+p).",
+    "common_wrong": [
+      {
+        "answer": 1500,
+        "why": "1500 ms drops the access time; access + transfer + process are all serial."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-12"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q31",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device has access 3 ms and transfer 5 ms per record; the CPU needs 10 ms per record; 100 records are read and processed with one read-ahead buffer. Elapsed time in ms? (Integer.)",
+    "answer": 1008,
+    "solution": [
+      "Read = 8 ms < 10 ms processing, so processing dominates: T1 = 8 + 99 x 10 + 10 = 1008 ms."
+    ],
+    "concept": "One buffer when the CPU is the bottleneck: max(8, 10) = 10 per step.",
+    "common_wrong": [
+      {
+        "answer": 800,
+        "why": "800 ms = 100 x 8 ms assumes reads overlap processing completely AND ignores the unoverlapped first read and last process; T1 = 8 + 99x10 + 10 = 1008 ms."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-12"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q32",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device has access 3 ms and transfer 5 ms per record; the CPU needs 10 ms per record; 100 records are read and processed with two buffers. Elapsed time in ms? (Integer.)",
+    "answer": 1008,
+    "solution": [
+      "T2 = max(100 x 8, 8 + 100 x 10) = max(800, 1008) = 1008 ms — same as one buffer because the CPU is the bottleneck."
+    ],
+    "concept": "Two buffers: T2 = max(n(a+t), a+t+np); a slow CPU caps the gain.",
+    "common_wrong": [
+      {
+        "answer": 800,
+        "why": "800 ms is max(800, 1008) misread; the CPU side (8 + 1000 = 1008 ms) is the larger and wins."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-12"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q33",
+    "type": "NAT",
+    "marks": 2,
+    "text": "GATE-1997-style device (a = 10 ms, t = 4 ms, p = 3 ms, n = 1000 records), records packed 4 per block, one buffer reads ahead. Elapsed time in seconds? (Three decimals.)",
+    "answer": 6.512,
+    "solution": [
+      "One block = 4 records: transfer 16 ms; access+read = 26 ms; 250 blocks; last block's processing = 12 ms.",
+      "T = 26 + 249 x max(26, 12) + 12 = 26 + 6474 + 12 = 6512 ms = 6.512 s."
+    ],
+    "concept": "Blocking factor k: T = (a+kt) + (n/k - 1)max(a+kt, kp) + kp.",
+    "common_wrong": [
+      {
+        "answer": 6.5,
+        "why": "6.500 s = 250 x 26 ms forgets the final block's 12 ms processing; add kp = 12 ms."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-11",
+      "ex-io-31"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q34",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program reads and processes 1000 records from a device with access time 10 ms. Transferring one record takes 4 ms and processing one record takes 3 ms of CPU. Records are packed 2 per block (each read fetches one block: one access plus two record transfers), and the program uses TWO buffers, so the device reads the next block while the CPU processes the current one (copying out of a buffer is negligible). What is the elapsed time in seconds until the last record is processed? (Three decimals.)",
+    "answer": 9.006,
+    "solution": [
+      "1000 records at 2 per block is 500 blocks. One block read = access + 2 transfers = 10 + 2 × 4 = 18 ms. Processing one block = 2 × 3 = 6 ms.",
+      "Reading (18 ms) is slower than processing (6 ms), so the device is the bottleneck and reads blocks back to back: block k is in memory at 18k ms, the last at 500 × 18 = 9000 ms.",
+      "The last block still needs its 6 ms of processing: 9000 + 6 = 9006 ms = 9.006 s.",
+      "This is the same as with one buffer (GATE 1997 part (c) gives 9.006 s): with a negligible copy out of the buffer, one buffer already overlaps reading with processing, so a second buffer adds nothing."
+    ],
+    "concept": "Blocking cuts the number of accesses; buffering overlaps reading with processing, but the slower stage and the final processing step set the time.",
+    "common_wrong": [
+      {
+        "answer": 9.0,
+        "why": "max(500 × 18, 18 + 1000 × 3) = 9000 ms forgets the last block's 6 ms of processing after it arrives."
+      },
+      {
+        "answer": 12.0,
+        "why": "Adding read and processing time for every block (500 × 24 ms) ignores that the buffers let them overlap."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-11",
+      "buf-types-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q35",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device has access 5 ms, transfer 5 ms per record, processing 2 ms per record; 500 records packed 5 per block, one buffer reads ahead. Elapsed time in seconds? (Three decimals.)",
+    "answer": 3.01,
+    "solution": [
+      "One block = 5 records: transfer 25 ms; access+read = 30 ms; 100 blocks; last block's processing = 10 ms.",
+      "T = 30 + 99 x max(30, 10) + 10 = 30 + 2970 + 10 = 3010 ms = 3.010 s."
+    ],
+    "concept": "Blocking factor 5: pay the access once per 5 records.",
+    "common_wrong": [
+      {
+        "answer": 3.0,
+        "why": "3.000 s = 100 x 30 ms forgets the final 10 ms processing of the last block."
+      }
+    ],
+    "blocks": [
+      "trick-buffer-time",
+      "ex-io-11"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q36",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A block cache has hit ratio 0.9, memory access 0.1 ms, disk access 10 ms. Average read time in ms? (Two decimals.)",
+    "answer": 1.09,
+    "solution": [
+      "Average = 0.9 x 0.1 + 0.1 x 10 = 0.09 + 1.0 = 1.09 ms."
+    ],
+    "concept": "Cache EMAT = h x mem + (1-h) x disk.",
+    "common_wrong": [
+      {
+        "answer": 5.05,
+        "why": "5.05 ms averages the two latencies without weighting; use 0.9/0.1 weights."
+      }
+    ],
+    "blocks": [
+      "cache-def",
+      "ex-io-13",
+      "ex-io-32"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q37",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A block cache has hit ratio 0.7, memory access 0.2 ms, disk access 20 ms. Average read time in ms? (Two decimals.)",
+    "answer": 6.14,
+    "solution": [
+      "Average = 0.7 x 0.2 + 0.3 x 20 = 0.14 + 6.0 = 6.14 ms."
+    ],
+    "concept": "Cache EMAT with a low hit ratio — the disk still dominates.",
+    "common_wrong": [
+      {
+        "answer": 10.1,
+        "why": "10.1 ms averages 0.2 and 20 unweighted; weight by 0.7/0.3 instead."
+      }
+    ],
+    "blocks": [
+      "cache-def",
+      "ex-io-34"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q38",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A block cache has memory access 0.1 ms and disk access 10 ms. What hit ratio makes the average read time 2 ms? (Two decimals.)",
+    "answer": [
+      0.8,
+      0.81
+    ],
+    "solution": [
+      "Solve h x 0.1 + (1-h) x 10 = 2 => 10 - 9.9h = 2 => h = 8/9.9 ≈ 0.808."
+    ],
+    "concept": "Solve h x m + (1-h) x d = target for h.",
+    "common_wrong": [
+      {
+        "answer": 0.8,
+        "why": "0.8 gives 0.8x0.1 + 0.2x10 = 2.08 ms; the exact solve is h = 8/9.9 ≈ 0.808."
+      }
+    ],
+    "blocks": [
+      "cache-def",
+      "ex-io-13",
+      "ex-io-33"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q39",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Four spooled print jobs of 25, 75, 50 and 150 pages are printed by a line printer at 4 ms per page (spool disk writes negligible). When does the last page come out, in ms? (Integer.)",
+    "answer": 1200,
+    "solution": [
+      "Total pages = 300; 300 x 4 ms = 1200 ms."
+    ],
+    "concept": "Spool elapsed = total pages x per-page print time.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "That is the page count, not the time; 300 pages x 4 ms = 1200 ms."
+      }
+    ],
+    "blocks": [
+      "spooling-def",
+      "ex-io-14",
+      "ex-io-35"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q40",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Two spooled jobs of 500 pages each are printed at 8 ms per page. Total time from first page to last, in ms? (Integer.)",
+    "answer": 8000,
+    "solution": [
+      "1000 pages x 8 ms = 8000 ms."
+    ],
+    "concept": "Spool elapsed = sum(pages) x per-page time.",
+    "common_wrong": [
+      {
+        "answer": 1000,
+        "why": "Page count again; the time is 1000 x 8 = 8000 ms."
+      }
+    ],
+    "blocks": [
+      "spooling-def",
+      "ex-io-36"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q41",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A device needs 7 ms to get ready. The CPU polls every 0.3 ms, each poll costing 40 us. How much CPU time is wasted on polls that find 'not ready', in microseconds? (Integer.)",
+    "answer": 920,
+    "solution": [
+      "Polls = ceil(7/0.3) = 24; only the last finds it ready, so 23 polls are wasted.",
+      "23 x 40 us = 920 us."
+    ],
+    "concept": "Wasted poll time = (ceil(wait/interval) - 1) x poll cost.",
+    "common_wrong": [
+      {
+        "answer": 960,
+        "why": "960 us = 24 x 40 us counts the final useful poll too; only the 23 'not ready' polls are wasted."
+      }
+    ],
+    "blocks": [
+      "polling-def",
+      "ex-io-01",
+      "ex-io-17"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A device needs 5 ms to get ready. The CPU polls every 2 ms, each poll costing 100 us. CPU time wasted on 'not ready' polls, in microseconds? (Integer.)",
+    "answer": 200,
+    "solution": [
+      "Polls = ceil(5/2) = 3; 2 are wasted: 2 x 100 = 200 us."
+    ],
+    "concept": "Rounding up: ceil(5/2) = 3 polls, the last one useful.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "300 us = 3 x 100 us counts the useful last poll; wasted = (3-1) x 100 = 200 us."
+      }
+    ],
+    "blocks": [
+      "polling-def",
+      "ex-io-17"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q43",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In memory-mapped I/O, the device controller's registers are:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Mapped into the normal memory address space, so ordinary load/store instructions reach them"
+      },
+      {
+        "l": "B",
+        "t": "Reached only by dedicated IN/OUT instructions with a separate port address space"
+      },
+      {
+        "l": "C",
+        "t": "Visible only to the DMA engine, never to the CPU"
+      },
+      {
+        "l": "D",
+        "t": "Stored on the device itself and not addressable at all"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Memory-mapped I/O assigns each register an address in the ordinary memory space; the CPU uses normal loads/stores.",
+      "Port-mapped (isolated) I/O is the alternative, with dedicated IN/OUT instructions — the two are equivalent in power."
+    ],
+    "concept": "Memory-mapped vs port-mapped I/O: same registers, different address space.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That describes port-mapped (isolated) I/O, the alternative convention, not memory-mapped."
+      }
+    ],
+    "blocks": [
+      "io-hardware-def",
+      "hw-layers-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q44",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In interrupt-driven I/O, who raises the interrupt request (IRQ) line on the bus?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The CPU, to ask the device for data"
+      },
+      {
+        "l": "B",
+        "t": "The device controller, when it has data or has finished a command"
+      },
+      {
+        "l": "C",
+        "t": "The interrupt service routine itself"
+      },
+      {
+        "l": "D",
+        "t": "The DMA engine, on every byte"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The controller sets a status bit and asserts the IRQ line; the CPU then vectors to the ISR.",
+      "The CPU never raises IRQs; the ISR runs AFTER the interrupt; DMA raises one interrupt only at block end."
+    ],
+    "concept": "The controller, not the CPU, initiates the interrupt.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The CPU is the receiver of the interrupt, not the sender; the controller asserts the IRQ line."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "hw-layers-viz",
+      "interrupt-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q45",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Before jumping to the interrupt service routine, the CPU must save:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only the program counter"
+      },
+      {
+        "l": "B",
+        "t": "The program counter and the CPU registers (the interrupted process's state)"
+      },
+      {
+        "l": "C",
+        "t": "The whole main memory"
+      },
+      {
+        "l": "D",
+        "t": "Nothing — the ISR uses its own registers only"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The ISR would clobber registers, so the CPU saves PC + registers and restores them on return-from-interrupt.",
+      "Only the PC would leave the interrupted program's register values corrupted."
+    ],
+    "concept": "Interrupt entry saves the interrupted state; IRET restores it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Saving only the PC leaves the registers clobbered by the ISR; the whole state (PC + registers) is saved."
+      }
+    ],
+    "blocks": [
+      "interrupt-def",
+      "interrupt-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q46",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about DMA are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The controller moves the whole block between device and memory without further CPU involvement"
+      },
+      {
+        "l": "B",
+        "t": "Each memory cycle the transfer needs is stolen from the CPU (cycle stealing)"
+      },
+      {
+        "l": "C",
+        "t": "The CPU is interrupted once per byte transferred"
+      },
+      {
+        "l": "D",
+        "t": "The CPU programs the controller once at the start and gets one interrupt at the end of the block"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: true — the DMA engine does the transfer. B: true — cycle stealing pauses the CPU for one memory cycle per byte/word.",
+      "C: false — one interrupt per BLOCK, not per byte (that is byte-wise interrupt-driven I/O). D: true."
+    ],
+    "concept": "DMA = program once, steal memory cycles, one interrupt per block.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C is the trap: DMA interrupts once per block, not once per byte; picking C means confusing DMA with byte-wise interrupt-driven I/O."
+      }
+    ],
+    "blocks": [
+      "dma-def",
+      "cycle-stealing-def",
+      "dma-viz",
+      "ex-io-06"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q47",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which I/O technique is the sensible default for a keyboard?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Polling — keystrokes are so slow the CPU should just wait"
+      },
+      {
+        "l": "B",
+        "t": "Interrupt-driven I/O — the CPU works until a keypress raises an interrupt"
+      },
+      {
+        "l": "C",
+        "t": "DMA — every keypress should move a block straight to memory"
+      },
+      {
+        "l": "D",
+        "t": "Memory-mapped I/O only"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A keypress is rare and the wait is long, so polling would hostage the CPU; DMA hardware for one byte is overkill.",
+      "Interrupt-driven I/O lets the CPU run freely and pays one small ISR per keypress."
+    ],
+    "concept": "Match the technique to the device rate: slow/medium devices use interrupts.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Polling a keyboard means spinning on the status register for an arbitrarily long wait — exactly what interrupts avoid."
+      }
+    ],
+    "blocks": [
+      "io-techniques",
+      "trick-io-compare",
+      "compare-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q48",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "poll(fds, n, timeout) on a set of file descriptors:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Moves the ready data into the caller's buffers"
+      },
+      {
+        "l": "B",
+        "t": "Blocks the process until at least one fd is ready (or the timeout expires), moving NO data"
+      },
+      {
+        "l": "C",
+        "t": "Sets O_NONBLOCK on all the fds"
+      },
+      {
+        "l": "D",
+        "t": "Returns the total byte count available across all fds"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "poll() is a readiness wait: it returns the count of ready fds and sets revents (e.g. POLLIN); the process then reads itself.",
+      "See Program 3: poll returned 1 with POLLIN=1, then a separate read() fetched the byte."
+    ],
+    "concept": "poll/select/epoll = block until ready, without moving data.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "poll() moves no data; after it reports readiness the process calls read() itself."
+      }
+    ],
+    "blocks": [
+      "blocking-io-def",
+      "ex-io-38"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q49",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about a non-blocking read (fd opened with O_NONBLOCK) are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "On an empty pipe it returns -1 immediately with errno = EAGAIN"
+      },
+      {
+        "l": "B",
+        "t": "The process is moved to the blocked state until data arrives"
+      },
+      {
+        "l": "C",
+        "t": "A return value of 0 means 'no data right now'"
+      },
+      {
+        "l": "D",
+        "t": "The call never waits, so the process stays in the running state"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: true — -1/EAGAIN at once (Program 2 prints exactly this). D: true — no blocking, the process retries or uses poll().",
+      "B: false — that is a BLOCKING read. C: false — 0 means EOF (all write ends closed), not 'try again'."
+    ],
+    "concept": "Non-blocking: -1/EAGAIN now, retry later; 0 is EOF, not EAGAIN.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C"
+        ],
+        "why": "B describes blocking I/O and C confuses EOF (0) with EAGAIN; with O_NONBLOCK the process is never parked and 'no data yet' is -1/EAGAIN."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "A non-blocking read never moves the process to the blocked state."
+      }
+    ],
+    "blocks": [
+      "blocking-io-def",
+      "ex-io-15",
+      "ex-io-40",
+      "blocking-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q50",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Asynchronous I/O (e.g. aio_read with a completion callback) differs from blocking and non-blocking I/O because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "It never uses interrupts"
+      },
+      {
+        "l": "B",
+        "t": "The call returns immediately and the kernel delivers a notification when the data has actually arrived in the caller's buffer"
+      },
+      {
+        "l": "C",
+        "t": "It always uses DMA"
+      },
+      {
+        "l": "D",
+        "t": "It blocks the CPU in the ISR until the transfer finishes"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Async returns BEFORE the operation completes; the kernel completes the transfer and then notifies (signal/callback).",
+      "Blocking and non-blocking both return only when the operation is done."
+    ],
+    "concept": "Async = return now, kernel finishes and notifies later.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "DMA may be used underneath, but async is about the CALL contract (returns before completion), not the transfer mechanism."
+      }
+    ],
+    "blocks": [
+      "blocking-io-def",
+      "ex-io-39"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q51",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "I/O redirection (shell: program < input.txt) works because:",
+    "options": [
+      {
+        "l": "A",
+        "t": "The program's source code is rewritten to open input.txt"
+      },
+      {
+        "l": "B",
+        "t": "The shell replaces fd 0 with the file's fd before exec, so the program's read() calls go to the file unchanged"
+      },
+      {
+        "l": "C",
+        "t": "A pipe is created between the file and the program"
+      },
+      {
+        "l": "D",
+        "t": "The file is copied into the program's stdin buffer by the kernel at exec time"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Redirection just swaps file descriptors: fd 0 points at the file, and the program's read(0, ...) reads the file without knowing.",
+      "GATE 1997-a-22: redirection can use an existing file as a program's input."
+    ],
+    "concept": "Redirection = fd 0/1 replaced before exec; the program is unchanged.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "No pipe is involved; the shell opens the file and dup2's it onto fd 0 before exec."
+      }
+    ],
+    "blocks": [
+      "io-redir",
+      "blocking-io-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q52",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following are services of the kernel I/O subsystem (as opposed to the device driver)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Buffer cache for disk blocks"
+      },
+      {
+        "l": "B",
+        "t": "Spooling queues for slow shared devices"
+      },
+      {
+        "l": "C",
+        "t": "Retrying failed commands and remapping bad sectors"
+      },
+      {
+        "l": "D",
+        "t": "Deciding which PROCESS runs next on the CPU"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A, B, C are the shared kernel services above the drivers.",
+      "D is the CPU scheduler (Chapter 2), not the I/O subsystem."
+    ],
+    "concept": "Kernel I/O subsystem = naming, cache, scheduling of I/O, errors, protection, spooling.",
+    "common_wrong": [
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "D is the CPU scheduler (Chapter 2), not the I/O subsystem; the I/O subsystem orders I/O requests, not processes."
+      }
+    ],
+    "blocks": [
+      "kernel-io-subsys",
+      "kernel-io-viz",
+      "ex-io-26",
+      "ex-io-27"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q53",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A disk command fails with an error bit in STATUS. The kernel I/O subsystem's error handling first:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Reports EIO to the application immediately"
+      },
+      {
+        "l": "B",
+        "t": "Retries the command, and only reports failure (or remaps a bad sector) after retries are exhausted"
+      },
+      {
+        "l": "C",
+        "t": "Reboots the device controller"
+      },
+      {
+        "l": "D",
+        "t": "Switches to polling for all future I/O on that device"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Transient errors are retried inside the kernel; the application sees success unless the retries fail (then EIO).",
+      "Bad sectors are remapped to spare sectors transparently."
+    ],
+    "concept": "Error handling = invisible retries + bad-sector remapping; EIO only at the end.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "EIO is the LAST resort after retries; the kernel retries first and the process usually sees success."
+      }
+    ],
+    "blocks": [
+      "kernel-io-subsys",
+      "ex-io-27"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q54",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Protection of I/O devices in a Unix-like kernel is done by:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Giving every process DMA access to every device"
+      },
+      {
+        "l": "B",
+        "t": "Treating device files in /dev as ordinary files with permission bits, checked at open()"
+      },
+      {
+        "l": "C",
+        "t": "Disabling interrupts while any device is open"
+      },
+      {
+        "l": "D",
+        "t": "Encrypting all device commands"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "open(\"/dev/sda\") passes the same permission check as any file; only authorized users get the raw disk.",
+      "See ex-io-28: mode 660 root:disk denies outsiders with EACCES."
+    ],
+    "concept": "Device protection = file permission bits on /dev entries.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "DMA access is not granted to every process; the /dev file's permission bits gate the open."
+      }
+    ],
+    "blocks": [
+      "kernel-io-subsys",
+      "ex-io-28"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q55",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of the following require a device driver?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A hard disk"
+      },
+      {
+        "l": "B",
+        "t": "A network interface card"
+      },
+      {
+        "l": "C",
+        "t": "A GPU"
+      },
+      {
+        "l": "D",
+        "t": "The TLB / cache / CPU registers"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Disk, NIC and GPU are external devices behind controllers with command protocols — each has a driver.",
+      "TLB, cache and CPU registers are CPU-internal hardware on the memory bus — no controller, no driver (GATE 2001-a-22)."
+    ],
+    "concept": "Drivers exist only for I/O devices behind controllers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "D is the trap: TLB/cache/registers are CPU-internal hardware, not I/O devices behind controllers, so no driver exists for them."
+      }
+    ],
+    "blocks": [
+      "driver-def",
+      "driver-gate-note",
+      "ex-io-08",
+      "ex-io-23"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q56",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Polling (busy-waiting) is a reasonable choice when:",
+    "options": [
+      {
+        "l": "A",
+        "t": "The device is slow, so the CPU should wait for it"
+      },
+      {
+        "l": "B",
+        "t": "The expected wait is shorter than (or comparable to) the cost of taking an interrupt"
+      },
+      {
+        "l": "C",
+        "t": "The system has only one CPU and many processes"
+      },
+      {
+        "l": "D",
+        "t": "The data must be moved by DMA anyway"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "If the device is ready almost immediately, spinning briefly is cheaper than vectoring to an ISR and back.",
+      "For long waits polling hostages the CPU — interrupts or DMA are required instead."
+    ],
+    "concept": "Poll when wait < interrupt overhead; interrupt/DMA when the wait is long.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A slow device means a LONG wait, during which polling burns 100 % of the CPU — the opposite of reasonable."
+      }
+    ],
+    "blocks": [
+      "polling-def",
+      "ex-io-07",
+      "ex-io-18"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q57",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The controller's STATUS register typically holds bits such as:",
+    "options": [
+      {
+        "l": "A",
+        "t": "BUSY / DONE / ERROR"
+      },
+      {
+        "l": "B",
+        "t": "Only the program counter"
+      },
+      {
+        "l": "C",
+        "t": "Page-table entries"
+      },
+      {
+        "l": "D",
+        "t": "File permission bits"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "STATUS tells the CPU whether the device is busy, finished or in error; the CPU polls or the ISR reads it.",
+      "CONTROL receives commands; DATA holds the byte/block being transferred."
+    ],
+    "concept": "Controller registers: DATA, STATUS (busy/done/error), CONTROL.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Permission bits live in the file's inode, not in the controller; the STATUS register has BUSY/DONE/ERROR."
+      }
+    ],
+    "blocks": [
+      "io-hardware-def",
+      "hw-layers-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q58",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which devices are typically SPOOLED (output queued on disk for a slow shared device)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A line printer shared by many jobs"
+      },
+      {
+        "l": "B",
+        "t": "The swap area used by virtual memory"
+      },
+      {
+        "l": "C",
+        "t": "A plotter shared by several users"
+      },
+      {
+        "l": "D",
+        "t": "An interactive keyboard"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Printers and plotters are slow, single-copy, shared peripherals — the classic spooled devices (GATE 1992-a-2-xii).",
+      "Swap space is paging (virtual memory), not spooling; a keyboard is interactive input."
+    ],
+    "concept": "Spooling = disk queue in front of slow shared peripherals.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "Swap space belongs to virtual memory (paging), not to spooling; spooling queues slow shared peripherals like printers and plotters."
+      }
+    ],
+    "blocks": [
+      "spooling-def",
+      "spooling-gate-note",
+      "ex-io-37",
+      "spool-viz"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q59",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "During cycle stealing, the DMA controller:",
+    "options": [
+      {
+        "l": "A",
+        "t": "Pauses the CPU for one memory-bus cycle per byte (or word) moved, then lets it resume"
+      },
+      {
+        "l": "B",
+        "t": "Halts the CPU for the entire block transfer"
+      },
+      {
+        "l": "C",
+        "t": "Uses the CPU's registers to move the data"
+      },
+      {
+        "l": "D",
+        "t": "Disables all interrupts until the block is done"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Each stolen cycle suspends the CPU for just that cycle; over a block the CPU loses exactly bytes x m.",
+      "One interrupt at the end signals completion — interrupts are not disabled."
+    ],
+    "concept": "Cycle stealing = one stolen bus cycle per byte, not a full halt.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The CPU is slowed, not stopped: it is paused only for the individual stolen memory cycles."
+      }
+    ],
+    "blocks": [
+      "cycle-stealing-def",
+      "dma-def",
+      "ex-io-06"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-07-04-q60",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about a BLOCKING read on an empty pipe are TRUE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The kernel moves the process to the blocked state and the CPU runs other processes"
+      },
+      {
+        "l": "B",
+        "t": "The process spins on the status register while waiting"
+      },
+      {
+        "l": "C",
+        "t": "When data arrives, an interrupt wakes the process: blocked -> ready -> running, and read() returns the data"
+      },
+      {
+        "l": "D",
+        "t": "The process consumes 100 % CPU during the wait"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: true — blocking parks the process, burning no CPU. C: true — the write triggers an interrupt that wakes the reader.",
+      "B and D describe polling, not a blocking read."
+    ],
+    "concept": "Blocking = park the process; the completion interrupt wakes it.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "Spinning on the device is POLLING; a blocking read parks the process in the blocked state instead."
+      }
+    ],
+    "blocks": [
+      "blocking-io-def",
+      "ex-io-15",
+      "blocking-viz",
+      "ex-io-11"
     ],
     "source": "nexora"
   },

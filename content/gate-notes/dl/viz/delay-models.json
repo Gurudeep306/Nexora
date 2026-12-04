@@ -15,7 +15,7 @@
    "x": 350.0,
    "y": 22,
    "text": "GATE 2015: block model vs gate level (µs)",
-   "size": 17,
+   "size": 20,
    "anchor": "middle",
    "weight": "bold",
    "only": "wide"
@@ -26,7 +26,7 @@
    "x": 180.0,
    "y": 22,
    "text": "2015: block vs gate level",
-   "size": 15,
+   "size": 16,
    "anchor": "middle",
    "weight": "bold",
    "only": "narrow"
@@ -35,9 +35,9 @@
    "id": "lb",
    "type": "text",
    "x": 20,
-   "y": 60,
+   "y": 58,
    "text": "block model: each FA waits for the previous one",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "weight": "bold",
    "narrow": {
@@ -49,14 +49,14 @@
    "id": "lg",
    "type": "text",
    "x": 20,
-   "y": 180,
+   "y": 178,
    "text": "gate level: after FA0 a carry needs only AND + OR",
-   "size": 14,
+   "size": 18,
    "anchor": "start",
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "y": 198,
+    "y": 196,
     "size": 12
    }
   },
@@ -69,7 +69,7 @@
    "h": 36,
    "hidden": true,
    "label": "FA0 4.8",
-   "size": 13,
+   "size": 18,
    "only": "wide"
   },
   {
@@ -90,7 +90,7 @@
    "x": 110,
    "y": 94,
    "text": "",
-   "size": 13,
+   "size": 18,
    "anchor": "end",
    "narrow": {
     "x": 50
@@ -105,7 +105,7 @@
    "h": 36,
    "hidden": true,
    "label": "FA1 4.8",
-   "size": 13,
+   "size": 18,
    "only": "wide"
   },
   {
@@ -129,7 +129,7 @@
    "h": 36,
    "hidden": true,
    "label": "FA2 4.8",
-   "size": 13,
+   "size": 18,
    "only": "wide"
   },
   {
@@ -153,7 +153,7 @@
    "h": 36,
    "hidden": true,
    "label": "FA3 4.8",
-   "size": 13,
+   "size": 18,
    "only": "wide"
   },
   {
@@ -177,7 +177,7 @@
    "h": 36,
    "hidden": true,
    "label": "c1",
-   "size": 13,
+   "size": 18,
    "narrow": {
     "x": 56.0,
     "y": 214,
@@ -194,7 +194,7 @@
    "h": 36,
    "hidden": true,
    "label": "c2",
-   "size": 13,
+   "size": 18,
    "narrow": {
     "x": 128.0,
     "y": 214,
@@ -211,7 +211,7 @@
    "h": 36,
    "hidden": true,
    "label": "c3",
-   "size": 13,
+   "size": 18,
    "narrow": {
     "x": 164.0,
     "y": 214,
@@ -228,7 +228,7 @@
    "h": 36,
    "hidden": true,
    "label": "c4",
-   "size": 13,
+   "size": 18,
    "narrow": {
     "x": 200.0,
     "y": 214,
@@ -267,15 +267,15 @@
    "id": "tt0",
    "type": "text",
    "x": 120,
-   "y": 282,
+   "y": 284,
    "text": "0",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "tone": "muted",
    "narrow": {
     "x": 56,
-    "y": 302,
+    "y": 304,
     "size": 12
    }
   },
@@ -310,15 +310,15 @@
    "id": "tt1",
    "type": "text",
    "x": 254.4,
-   "y": 282,
+   "y": 284,
    "text": "4.8",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "tone": "muted",
    "narrow": {
     "x": 128.0,
-    "y": 302,
+    "y": 304,
     "size": 12
    }
   },
@@ -353,15 +353,15 @@
    "id": "tt2",
    "type": "text",
    "x": 388.8,
-   "y": 282,
+   "y": 284,
    "text": "9.6",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "tone": "muted",
    "narrow": {
     "x": 200.0,
-    "y": 302,
+    "y": 304,
     "size": 12
    }
   },
@@ -396,15 +396,15 @@
    "id": "tt3",
    "type": "text",
    "x": 523.2,
-   "y": 282,
+   "y": 284,
    "text": "14.4",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "tone": "muted",
    "narrow": {
     "x": 272.0,
-    "y": 302,
+    "y": 304,
     "size": 12
    }
   },
@@ -439,15 +439,15 @@
    "id": "tt4",
    "type": "text",
    "x": 657.6,
-   "y": 282,
+   "y": 284,
    "text": "19.2",
-   "size": 13,
+   "size": 18,
    "anchor": "middle",
    "mono": true,
    "tone": "muted",
    "narrow": {
     "x": 344.0,
-    "y": 302,
+    "y": 304,
     "size": 12
    }
   },
@@ -482,15 +482,15 @@
    "id": "res",
    "type": "text",
    "x": 350.0,
-   "y": 312,
+   "y": 314,
    "text": "",
-   "size": 15,
+   "size": 19,
    "anchor": "middle",
    "weight": "bold",
    "narrow": {
     "x": 180.0,
-    "y": 336,
-    "size": 13
+    "y": 338,
+    "size": 14
    }
   }
  ],

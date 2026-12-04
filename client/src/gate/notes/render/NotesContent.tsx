@@ -319,6 +319,42 @@ function Frame({ node, as: As = 'section', className, icon, kicker, title, child
 const label = (node: DirectiveNode, attr?: string): ReactNode =>
   node.label ? <Inlines nodes={node.label} /> : attr && node.attrs[attr] ? node.attrs[attr] : undefined
 
+/**
+ * "of …" on a derivation or proof. `of` is either a block id in this lesson
+ * (shown as that block's title, linked to it, never as the raw id) or plain
+ * words ("the parity theorem").
+ */
+const ID_LIKE = /^[a-z0-9]+(-[a-z0-9]+)+$/
+
+/** The words for `of`: a block's title, following a derivation "of" another derivation; null for an unknown id. */
+function ofTitle(of: string, concepts: Record<string, string> | undefined): string | null {
+  let id = of
+  for (let hop = 0; hop < 4; hop++) {
+    const known = concepts?.[id]
+    if (!known) return ID_LIKE.test(id) ? null : id
+    const title = known.includes(': ') ? known.slice(known.indexOf(': ') + 2) : known
+    if (!ID_LIKE.test(title) || !concepts?.[title]) return ID_LIKE.test(title) ? null : title
+    id = title
+  }
+  return null
+}
+
+function OfRef({ of, link = true }: { of: string; link?: boolean }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const title = ofTitle(of, ctx?.concepts)
+  if (!title) return null
+  // In a proof's <summary> a link would be a control inside a control: words only there.
+  if (link && ctx?.concepts?.[of]) {
+    return (
+      <>
+        of <a href={`#${did(of)}`}>{title}</a>
+      </>
+    )
+  }
+  return <>of {title}</>
+}
+
 const LEVEL: Record<string, string> = { easy: 'Easy', medium: 'Medium', gate: 'GATE level' }
 
 const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
@@ -339,7 +375,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   ),
   proof: ({ node, children }) => <Proof node={node}>{children}</Proof>,
   derivation: ({ node, children }) => (
-    <Frame node={node} icon="function" kicker="Derivation" title={node.attrs.of ? <>of {node.attrs.of}</> : label(node)}>
+    <Frame node={node} as="div" icon="function" kicker="Derivation" title={node.attrs.of ? <OfRef of={node.attrs.of} /> : label(node)}>
       {children}
     </Frame>
   ),
@@ -410,7 +446,11 @@ function Proof({ node, children }: BlockProps) {
       <summary className="nb-head">
         <Icon name="check" className="nb-icon" aria-hidden="true" />
         <span className="nb-kicker">Proof</span>
-        {node.attrs.of && <span className="nb-title">of {node.attrs.of}</span>}
+        {node.attrs.of && (
+          <span className="nb-title">
+            <OfRef of={node.attrs.of} link={false} />
+          </span>
+        )}
       </summary>
       <div className="nb-body">
         {children}

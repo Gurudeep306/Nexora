@@ -199,6 +199,22 @@ $-1.25$, $-1.25$, $-1.25$, $-1.5$. For negative numbers, "toward $-\infty$" incr
 :::
 ::::
 
+::::example{#ex-rnd-tie3 level="medium" title="Two more ties at 3 fraction bits" depth="standard"}
+Round $1.1001_2$ and $1.0111_2$ to 3 fraction bits (round to nearest even).
+
+:::step{why="Both cut after 3 bits with exactly one 1 beyond: G = 1, R = S = 0, an exact tie."}
+$1.100\,|\,1$ and $1.011\,|\,1$.
+:::
+
+:::step{why="Ties go to the even last kept bit. $1.100$ ends in 0: keep it. $1.011$ ends in 1: round up."}
+$1.1001_2 = 1.5625 \to 1.100_2 = 1.5$; $1.0111_2 = 1.4375 \to 1.100_2 = 1.5$.
+:::
+
+:::answer
+Both round to $1.100_2 = 1.5$: the first tie went down (even), the second up (to even).
+:::
+::::
+
 :::note{#recap-round title="Recap" depth="quick"}
 Every operation rounds once. Default: nearest, ties to even. G = 0 → down; G = 1 and (R or S) → up;
 G = 1 alone → tie to even. Relative error ≤ $2^{-p}$ for round to nearest.
@@ -240,6 +256,12 @@ sum $1.1101 \times 2^3 = 14.5 = 12 + 2.5$.
 :::
 
 :::viz{#add-viz spec="fp-align-add" mode="animate" depth="standard"}
+:::
+
+:::viz{#mul-viz spec="fp-mul-fields" mode="animate" depth="standard"}
+:::
+
+:::viz{#div-viz spec="fp-div-fields" mode="animate" depth="standard"}
 :::
 
 :::trap{#trap-align title="Aligning without the hidden 1, or shifting the larger number" depth="quick"}
@@ -340,6 +362,25 @@ would round the same way.
 :::
 ::::
 
+::::example{#ex-add-cancel level="medium" title="8 − 7.75: cancellation then renormalise" depth="standard"}
+Subtract $7.75$ from $8$ in a toy format with 4 fraction bits.
+
+:::step{why="$8 = 1.0000 \times 2^3$, $7.75 = 1.1110 \times 2^2$."}
+Align $7.75$ to exponent 3: shift right once: $0.1111 \times 2^3$.
+:::
+
+:::step{why="Subtract the magnitudes: $1.0000 - 0.1111 = 0.0001$."}
+The result $0.0001 \times 2^3$ is below 1: cancellation.
+:::
+
+:::step{why="Normalise left by 4: $0.0001 \times 2^3 = 1.0000 \times 2^{-1}$."}
+:::
+
+:::answer
+$8 - 7.75 = 0.25 = 1.0_2 \times 2^{-1}$, exact. Cancellation is exact here; the danger is only when the inputs were already rounded.
+:::
+::::
+
 :::note{#recap-add title="Recap" depth="quick"}
 Align the smaller operand to the larger exponent (hidden 1 included, extra bits into G, R, S), add
 the significands in sign-magnitude, renormalise (carry → shift right; cancellation → shift left),
@@ -365,7 +406,7 @@ There are floats $a, b, c$ with $(a + b) + c \ne a + (b + c)$ when each addition
 however, **commutative**: $a + b = b + a$ always, because both round the same exact sum.
 :::
 
-:::proof{#proof-not-associative of="non-associativity" depth="standard"}
+:::proof{#proof-not-associative of="not-associative" depth="standard"}
 **Idea first:** rounding after each step throws away different information depending on the order.
 
 A counterexample suffices. In single precision let $a = 2^{24}$, $b = 1$, $c = 1$. Then $a + b$ is the
@@ -461,6 +502,26 @@ No: the sum is $1 + 2^{-23}$, so `sum == 1.0f` is false. Never test a float loop
 :::
 ::::
 
+::::example{#ex-abs-224 level="gate" title="2^24 + 1 vs 2^24 + 2" depth="standard"}
+In single precision, compute $2^{24} + 1$ and $2^{24} + 2$.
+
+:::step{why="Above $2^{24}$ the ulp is $2^{24-23} = 2$, so the floats there are spaced by 2."}
+$2^{24} + 1$ is exactly halfway between $2^{24}$ and $2^{24} + 2$: a tie.
+:::
+
+:::step{why="Ties to even: $2^{24} = 1.000\dots0 \times 2^{24}$ has last bit 0."}
+$2^{24} + 1$ rounds to $2^{24}$ (`0x4B800000`).
+:::
+
+:::step{why="$2^{24} + 2$ is exactly a float (the gap is 2), so it is kept exactly."}
+$2^{24} + 2 = 16777218$.
+:::
+
+:::answer
+$2^{24}+1 \to 2^{24}$ (absorbed); $2^{24}+2 \to 2^{24}+2$ (exact).
+:::
+::::
+
 :::trap{#trap-order title="Assuming (a + b) + c = a + (b + c)" depth="quick"}
 In GATE 2000 and 2004 the two orders give different answers on purpose. Work strictly left to right
 inside each bracket, round after **every** operation, and only then compare. Absorption happens when a
@@ -519,6 +580,9 @@ modulo $2^{32}$). Example: $\times 16$ adds `0x02000000`.
 **Why it works:** the significand of $2^k$ is $1.0$, and $1.f \times 1.0 = 1.f$, so the fraction field is
 copied unchanged. **When it fails:** when the new exponent leaves $1 \dots 254$ (overflow to $\infty$,
 or underflow into the denormals, where the fraction shifts).
+:::
+
+:::viz{#pow2-viz spec="pow2-hex-add" mode="animate" depth="standard"}
 :::
 
 :::trap{#trap-bias-twice title="Adding the stored exponents without removing a bias" depth="quick"}
@@ -610,6 +674,66 @@ $[1, 2) \times [1, 2) = [1, 4)$.
 :::
 ::::
 
+::::example{#ex-mul-bias2 level="medium" title="2.0 × 2.0: the bias once" depth="standard"}
+Multiply the words `0x40000000` (2.0) by itself in single precision.
+
+:::step{why="Both have exponent field 128; significand $1.0 \times 1.0 = 1.0$, no shift."}
+$e = 128 + 128 - 127 = 129$.
+:::
+
+:::step{why="Assemble 0 | 10000001 | 000…"}
+:::
+
+:::answer
+`0x40800000` = $1.0 \times 2^2 = 4$. If the bias were left in twice, $e$ would be 255 — the reserved field for infinity.
+:::
+::::
+
+::::example{#ex-div-bias2 level="medium" title="4.0 ÷ 2.0: the bias added back" depth="standard"}
+Divide `0x40800000` (4.0) by `0x40000000` (2.0).
+
+:::step{why="Decode both words: 4.0 has exponent field 129, 2.0 has 128; both significands are 1.0."}
+:::
+
+:::step{why="Division subtracts true exponents and re-adds the bias: $e = 129 - 128 + 127 = 128$; significands $1.0 / 1.0 = 1.0$."}
+:::
+
+:::answer
+`0x40000000` = 2.0. Subtracting the fields would give $e = 1$, wrong by 127.
+:::
+::::
+
+::::example{#ex-mul-round level="gate" title="A product that needs rounding" depth="standard"}
+Multiply $1.5$ by $1.5$ in a toy format with 2 fraction bits.
+
+:::step{why="$1.1_2 \times 1.1_2 = 10.01_2 = 2.25$, which is $\ge 2$."}
+Normalise: $10.01 \times 2^0 = 1.001 \times 2^1$.
+:::
+
+:::step{why="Keep 2 fraction bits: $1.00\,|\,1$: G = 1, R = S = 0, a tie. LSB of $1.00$ is 0, so round down."}
+:::
+
+:::answer
+$1.00 \times 2^1 = 2.0$. The exact product was $2.25$; the error $0.25$ equals half an ulp (ulp = 0.5), the worst case for round to nearest.
+:::
+::::
+
+::::example{#ex-div-shift level="gate" title="1.0 ÷ 1.5: quotient below 1, then round" depth="standard"}
+Divide $1.0$ by $1.5$ in a toy format with 3 fraction bits.
+
+:::step{why="$1.000 / 1.100 = 0.10101\dots_2$, below 1."}
+Normalise left once: $1.0101\dots \times 2^{-1}$.
+:::
+
+:::step{why="Keep 3 fraction bits: $1.010\,|\,1\,01\dots$: G = 1 and R = 1, more than half an ulp: round up."}
+$1.011 \times 2^{-1}$.
+:::
+
+:::answer
+$1.011_2 \times 2^{-1} = 0.6875$. Exact $2/3 \approx 0.6667$; error $\tfrac{1}{48} \approx 0.0208 <$ half ulp $0.0625$.
+:::
+::::
+
 :::note{#recap-mul title="Recap" depth="quick"}
 Multiply: XOR the signs, $e = e_x + e_y - B$, multiply significands, at most one right shift, round.
 Divide: $e = e_x - e_y + B$, at most one left shift. $\times 2^k$ = add $k$ to the exponent field.
@@ -626,6 +750,9 @@ Divide: $e = e_x - e_y + B$, at most one left shift. $\times 2^k$ = add $k$ to t
 
 Unlike integer overflow (Lesson 4), floating-point overflow never wraps around to a wrong-signed
 value: it saturates to infinity, and the exception is flagged.
+:::
+
+:::viz{#ovf-viz spec="overflow-threshold" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: overflow and underflow
@@ -695,6 +822,49 @@ $x_{\max}$. So overflow is decided **after** rounding, not by comparing with $x_
 :::
 ::::
 
+::::example{#ex-pow2-neg level="medium" title="−1.0 × 2⁻³ on the hex word" depth="standard"}
+Multiply `0xBF800000` (−1.0) by $2^{-3}$ using the exponent-field trick.
+
+:::step{why="Subtract 3 from the exponent field and flip the sign bit: `0xBF800000 − 0x02400000`."}
+:::
+
+:::step{why="$191 - 3 = 188 = 10111100$: sign 1, exponent 10111100, fraction 0."}
+$1.0 \times 2^{-4}$ with sign 1.
+:::
+
+:::answer
+`0xBE000000` = −0.125. Check: $-1 \times 2^{-3} = -0.125$. ✓ (The exponent field went 191 → 188, i.e. true exponent −4.)
+:::
+::::
+
+::::example{#ex-rel-err level="gate" title="The relative error of storing 1/3" depth="standard"}
+The single-precision word for $1/3$ is `0x3EAAAAAB`. Find its relative error.
+
+:::step{why="The stored value is slightly above $1/3$: the ulp in the binade $[2^{-2}, 2^{-1})$ is $2^{-25}$, and the rounded fraction ends one bit above the truncated one, so the absolute error is $\tfrac{2^{-25}}{3} = \tfrac{1}{3\cdot 2^{25}} = \tfrac{1}{100663296} \approx 9.9 \times 10^{-9}$."}
+:::
+
+:::step{why="Relative error $= \tfrac{2^{-25}/3}{1/3} = 2^{-25} \approx 2.98 \times 10^{-8}$."}
+:::
+
+:::answer
+Relative error $= 2^{-25} \approx 2.98 \times 10^{-8}$, within the $2^{-24} \approx 5.96 \times 10^{-8}$ bound for round to nearest.
+:::
+::::
+
+::::example{#ex-unf-tie level="gate" title="Edge case: 2⁻¹²⁶ × 2⁻²⁴ lands exactly on the tie" depth="standard"}
+Compute $2^{-126} \times 2^{-24}$ in single precision.
+
+:::step{why="The exact product is $2^{-150}$, exactly half of the smallest denormal $2^{-149}$."}
+:::
+
+:::step{why="A tie between 0 and $2^{-149}$: ties to even picks 0 (last bit 0)."}
+:::
+
+:::answer
+Underflow to $+0$ (`0x00000000`). One more factor of 2 (i.e. $3\cdot 2^{-150}$) would round up to $2^{-148}$.
+:::
+::::
+
 :::note{#recap-ovf title="Recap" depth="quick"}
 Overflow → $\pm\infty$ (round to nearest); underflow → denormal or $\pm 0$. Floats saturate; they do
 not wrap. The overflow threshold is the rounding midpoint above $x_{\max}$.
@@ -758,6 +928,158 @@ Python's own floats.
 :::
 
 :::practice{id="nx-dl-01-07-q09" depth="standard"}
+:::
+:::practice{id="nx-dl-01-07-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-01-07-q60" depth="standard"}
 :::
 
 ## Summary

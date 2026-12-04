@@ -2,10 +2,10 @@
  "version": 1,
  "title": "P4 requests (1,0,2): denied as unsafe",
  "width": 640,
- "height": 452,
+ "height": 685.5,
  "narrow": {
   "width": 340,
-  "height": 620,
+  "height": 1206.0,
   "below": 560
  },
  "intro": "P4 asks for 1 of A and 2 of C. Request ≤ Need and Request ≤ Available both hold, so the kernel pretends to grant, re-runs safety, and must refuse. This is exactly GATE 1996's part (b).",
@@ -14,83 +14,87 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "P4 requests (1,0,2): denied as unsafe",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Avail (4, 1, 3)",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "w": 146
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "work",
    "type": "box",
-   "x": 190,
-   "y": 42,
-   "w": 158,
-   "h": 34,
+   "x": 212,
+   "y": 46,
+   "w": 180,
+   "h": 40,
    "label": "Work (4, 1, 3)",
    "tone": "muted",
    "fill": "none",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 172,
-    "w": 146
+    "x": 184,
+    "w": 158,
+    "size": 15
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 268,
+   "y": 551.5,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "y": 446,
-    "size": 12
+    "y": 1080.0,
+    "size": 14
    }
   },
   {
    "id": "lab_t_alloc",
    "type": "text",
    "x": 20.0,
-   "y": 90,
+   "y": 92,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 6,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "A",
@@ -128,34 +132,35 @@
      "2"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 78.0
+    "cell": 78.0
    }
   },
   {
    "id": "lab_t_need",
    "type": "text",
    "x": 327.0,
-   "y": 90,
+   "y": 92,
    "text": "Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 270
+    "y": 590.0,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
+   "type": "grid",
    "x": 327.0,
-   "y": 96,
-   "cellW": 73.25,
-   "cellH": 26,
-   "rows": [
+   "y": 100,
+   "rows": 6,
+   "cols": 4,
+   "cell": 73.25,
+   "values": [
     [
      "Proc",
      "A",
@@ -193,41 +198,41 @@
      "3"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 276,
-    "cellW": 78.0
+    "y": 598.0,
+    "cell": 78.0
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 302,
+   "y": 581.5,
+   "rows": 1,
+   "cols": 5,
    "cell": 56,
-   "items": [],
-   "cap": 5,
-   "label": "safe sequence",
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 480,
-    "cell": 48
+    "y": 1110.0,
+    "cell": 46
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 390,
+   "y": 643.5,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 562
+    "y": 1166.0,
+    "size": 14
    }
   }
  ],
@@ -238,7 +243,7 @@
     {
      "id": "status",
      "set": {
-      "text": "checks 1 and 2 pass for P4's (1,0,2)",
+      "text": "checks 1 and 2 pass for (1,0,2)",
       "tone": "success"
      }
     }
@@ -250,7 +255,7 @@
     {
      "id": "t_alloc",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -293,7 +298,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -383,7 +388,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P0 blocked: needs (4, 2, 2) > Work (3, 1, 1)",
+      "text": "P0 blocked: needs (4, 2, 2) > Work",
       "tone": "danger"
      }
     }
@@ -414,7 +419,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P1 blocked: needs (2, 2, 2) > Work (3, 1, 1)",
+      "text": "P1 blocked: needs (2, 2, 2) > Work",
       "tone": "danger"
      }
     }
@@ -445,7 +450,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P2 blocked: needs (1, 2, 2) > Work (3, 1, 1)",
+      "text": "P2 blocked: needs (1, 2, 2) > Work",
       "tone": "danger"
      }
     }
@@ -476,7 +481,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P3 blocked: needs (3, 1, 2) > Work (3, 1, 1)",
+      "text": "P3 blocked: needs (3, 1, 2) > Work",
       "tone": "danger"
      }
     }
@@ -507,7 +512,7 @@
     {
      "id": "status",
      "set": {
-      "text": "P4 blocked: needs (1, 3, 1) > Work (3, 1, 1)",
+      "text": "P4 blocked: needs (1, 3, 1) > Work",
       "tone": "danger"
      }
     }
@@ -538,7 +543,7 @@
     {
      "id": "t_alloc",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -581,7 +586,7 @@
     {
      "id": "t_need",
      "set": {
-      "rows": [
+      "values": [
        [
         "Proc",
         "A",
@@ -646,7 +651,7 @@
     {
      "id": "note",
      "set": {
-      "text": "P4 must wait even though the resources are free right now"
+      "text": "P4 waits though the resources are free now"
      }
     }
    ]

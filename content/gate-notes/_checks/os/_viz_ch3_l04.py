@@ -28,7 +28,7 @@ def sem_line(st, names):
 
 # ── Generic machine walker: semaphore boxes + queues + code + state ────────
 def walker(title, intro, procs, sems, variables, schedule, final_caption,
-           code=None, show_buf=False, buf_cap=4, extra_boxes=()):
+           code=None, show_buf=False, buf_cap=4, extra_boxes=(), loops=()):
     st, steps = run_trace(procs, sems, variables, schedule,
                           buf_cap=buf_cap if show_buf else None)
     names = list(sems)
@@ -52,10 +52,10 @@ def walker(title, intro, procs, sems, variables, schedule, final_caption,
             cw = (640 - 2 * cpad - (min(len(code), n) - 1) * 8) / min(len(code), n)
             for i in range(min(len(code), n)):
                 els.append({"id": f"code{i}", "type": "code", "x": cpad + i * (cw + 8), "y": top,
-                            "w": cw, "lineH": 16, "lines": code[i], "current": 0, "size": 11,
+                            "w": cw, "lineH": 21, "lines": code[i], "current": 0, "size": 13,
                             "only": "wide"})
             if wide:
-                top += max(len(c) for c in code[:n]) * 16 + 14
+                top += max(len(c) for c in code[:n]) * 21 + 16
         else:
             top += 4
         els.append({"id": "now", "type": "text", "x": pad, "y": top + 4, "text": "",
@@ -78,12 +78,12 @@ def walker(title, intro, procs, sems, variables, schedule, final_caption,
                         "w": vw, "h": 32, "label": bl, "tone": "muted", "size": 12})
         height = bot + (56 if (varnames or extra_boxes) else 8)
         return {"title": title, "height": height, "intro": intro, "elements": els,
-                "steps": walker_steps(steps, names, varnames, n, code, show_buf, final_caption)}
+                "steps": walker_steps(steps, names, varnames, n, code, show_buf, final_caption, loops)}
 
     return responsive(build)
 
 
-def walker_steps(steps, names, varnames, n, code, show_buf, final_caption):
+def walker_steps(steps, names, varnames, n, code, show_buf, final_caption, loops=()):
     out = []
     prev = None
     for i, desc, st in steps:
@@ -110,7 +110,11 @@ def walker_steps(steps, names, varnames, n, code, show_buf, final_caption):
                                                  "highlight": [len(st["buf"]) - 1] if st["buf"] else []}})
         if code:
             for i2 in range(min(len(code), n)):
-                patches.append({"id": f"code{i2}", "set": {"current": min(st["pc"][i2], len(code[i2]) - 1)}})
+                # A process whose code is a loop (its last line jumps back) shows the loop once: the
+                # program counter wraps instead of running off the listing.
+                pc = st["pc"][i2]
+                cur = pc % len(code[i2]) if i2 in loops else min(pc, len(code[i2]) - 1)
+                patches.append({"id": f"code{i2}", "set": {"current": cur}})
         cap = f"{pname(i)} executes: {desc}. Now {sem_line(st, names)}."
         if st["out"]:
             cap += f" Output: {st['out']}."
@@ -580,7 +584,7 @@ def scene_barb():
     procs, sems, vars_ = barber(4, 2)
     r = barber_check(4, 2)
     assert not r["deadlock"]
-    barber_code = ["P(customers)", "P(mutex)", "waiting--", "V(mutex)", "cut hair", "V(barbers)"] * 4
+    barber_code = ["loop: P(customers)", "P(mutex)", "waiting--", "V(mutex)", "cut hair", "V(barbers)"]
     cust_code = ["P(mutex)", "if waiting < 2:", "  waiting++", "  V(mutex)", "  V(customers)", "  P(barbers)", "else: leave"]
     sched = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
     return walker(
@@ -588,7 +592,7 @@ def scene_barb():
         "2 waiting chairs. Semaphores: customers = 0 (customers waiting), barbers = 0 (barber ready), mutex = 1 (guards 'waiting'). The barber loops: P(customers); P(mutex); waiting--; V(mutex); cut hair; V(barbers). A customer: P(mutex); if waiting < chairs { waiting++; V(mutex); V(customers); P(barbers); get haircut } else { V(mutex); leave }.",
         procs, sems, vars_, sched,
         "All 4 customers are accounted for (haircuts + turned away = 4, verified over all interleavings) and the barber never cuts without a customer: P(customers) blocks him when the shop is empty — the barber literally sleeps. When the chairs are full, new customers are turned away instead of deadlocking.",
-        code=[barber_code, cust_code])
+        code=[barber_code, cust_code], loops=(0,))
 
 
 # ── 16. Monitor anatomy ─────────────────────────────────────────────────────

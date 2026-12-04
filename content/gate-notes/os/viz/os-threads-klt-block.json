@@ -2,30 +2,57 @@
  "version": 1,
  "title": "Kernel-level threads: only the calling thread blocks",
  "width": 640,
- "height": 290,
+ "height": 354,
  "narrow": {
   "width": 340,
-  "height": 310,
+  "height": 286,
   "below": 560
  },
  "intro": "In the one-to-one model each user thread has its own kernel thread. K1 makes a blocking read at t = 2 — watch K2 and K3 keep running on the CPU.",
  "elements": [
   {
+   "id": "rl0",
+   "type": "text",
+   "x": 20,
+   "y": 24,
+   "text": "K1 (thread 1)",
+   "size": 16,
+   "narrow": {
+    "x": 10,
+    "y": 20,
+    "size": 11
+   }
+  },
+  {
    "id": "g0",
    "type": "gantt",
    "x": 20,
-   "y": 36,
+   "y": 46,
    "w": 600,
-   "h": 34,
+   "h": 30,
    "t0": 0,
    "t1": 9,
    "bars": [],
    "cursor": 0,
-   "label": "K1 (thread 1)",
-   "size": 12,
+   "size": 17,
    "narrow": {
-    "x": 12,
-    "w": 316,
+    "x": 10,
+    "y": 42,
+    "w": 320,
+    "h": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "rl1",
+   "type": "text",
+   "x": 20,
+   "y": 130,
+   "text": "K2 (thread 2)",
+   "size": 16,
+   "narrow": {
+    "x": 10,
+    "y": 100,
     "size": 11
    }
   },
@@ -33,19 +60,32 @@
    "id": "g1",
    "type": "gantt",
    "x": 20,
-   "y": 106,
+   "y": 152,
    "w": 600,
-   "h": 34,
+   "h": 30,
    "t0": 0,
    "t1": 9,
    "bars": [],
    "cursor": 0,
-   "label": "K2 (thread 2)",
-   "size": 12,
+   "size": 17,
    "narrow": {
-    "x": 12,
-    "y": 110,
-    "w": 316,
+    "x": 10,
+    "y": 122,
+    "w": 320,
+    "h": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "rl2",
+   "type": "text",
+   "x": 20,
+   "y": 236,
+   "text": "K3 (thread 3)",
+   "size": 16,
+   "narrow": {
+    "x": 10,
+    "y": 180,
     "size": 11
    }
   },
@@ -53,35 +93,35 @@
    "id": "g2",
    "type": "gantt",
    "x": 20,
-   "y": 176,
+   "y": 258,
    "w": 600,
-   "h": 34,
+   "h": 30,
    "t0": 0,
    "t1": 9,
    "bars": [],
    "cursor": 0,
-   "label": "K3 (thread 3)",
-   "size": 12,
+   "size": 17,
    "narrow": {
-    "x": 12,
-    "y": 184,
-    "w": 316,
-    "size": 11
+    "x": 10,
+    "y": 202,
+    "w": 320,
+    "h": 26,
+    "size": 13
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 250,
+   "y": 334,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 262,
-    "size": 12
+    "y": 268,
+    "size": 11
    }
   }
  ],

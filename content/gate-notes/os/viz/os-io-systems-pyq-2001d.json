@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "PYQ 2001-b-56(d): maximum CPU hold-up with cycle-stealing DMA",
- "width": 640,
+ "width": 560,
  "height": 422,
  "narrow": {
   "width": 340,
@@ -16,13 +16,13 @@
    "x": 20,
    "y": 46,
    "text": "given in the question",
-   "size": 12,
+   "size": 17,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 14
    }
   },
   {
@@ -30,7 +30,7 @@
    "type": "table",
    "x": 20,
    "y": 66,
-   "cellW": 300,
+   "cellW": 260,
    "cellH": 26,
    "rows": [
     [
@@ -67,13 +67,13 @@
    "x": 20,
    "y": 214,
    "text": "working",
-   "size": 12,
+   "size": 17,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 14
    }
   },
   {
@@ -81,7 +81,7 @@
    "type": "table",
    "x": 20,
    "y": 234,
-   "cellW": 200,
+   "cellW": 173.3333,
    "cellH": 26,
    "rows": [
     [
@@ -100,16 +100,16 @@
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 280.0,
    "y": 398,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

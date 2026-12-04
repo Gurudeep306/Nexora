@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Preemptive vs non-preemptive: one arrow",
  "width": 640,
- "height": 300,
+ "height": 480,
  "narrow": {
   "width": 340,
-  "height": 500,
+  "height": 990,
   "below": 560
  },
  "intro": "Both diagrams have the same five states. The only difference is the single running -> ready arrow: with it the OS is preemptive, without it non-preemptive.",
@@ -13,141 +13,141 @@
   {
    "id": "new",
    "type": "node",
-   "cx": 40,
-   "cy": 80,
-   "r": 22,
+   "cx": 70,
+   "cy": 120,
+   "r": 30,
    "label": "new",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 55,
+    "cx": 170,
     "cy": 60
    }
   },
   {
    "id": "ready",
    "type": "node",
-   "cx": 125,
-   "cy": 70,
-   "r": 22,
+   "cx": 235,
+   "cy": 120,
+   "r": 30,
    "label": "ready",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 55
+    "cy": 150
    }
   },
   {
    "id": "run",
    "type": "node",
-   "cx": 220,
-   "cy": 80,
-   "r": 22,
-   "label": "run",
-   "size": 11,
+   "cx": 400,
+   "cy": 120,
+   "r": 30,
+   "label": "running",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 285,
-    "cy": 60
+    "cx": 170,
+    "cy": 240
    }
   },
   {
    "id": "wait",
    "type": "node",
-   "cx": 125,
-   "cy": 200,
-   "r": 22,
-   "label": "wait",
-   "size": 11,
+   "cx": 400,
+   "cy": 235,
+   "r": 30,
+   "label": "waiting",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 155
+    "cy": 330
    }
   },
   {
    "id": "term",
    "type": "node",
-   "cx": 225,
-   "cy": 200,
-   "r": 22,
-   "label": "exit",
-   "size": 11,
+   "cx": 565,
+   "cy": 120,
+   "r": 40,
+   "label": "terminated",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 285,
-    "cy": 155
+    "cx": 170,
+    "cy": 420
    }
   },
   {
    "id": "r-new",
    "type": "node",
-   "cx": 370,
-   "cy": 80,
-   "r": 22,
+   "cx": 70,
+   "cy": 310,
+   "r": 26,
    "label": "new",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 55,
-    "cy": 270
+    "cx": 170,
+    "cy": 560
    }
   },
   {
    "id": "r-ready",
    "type": "node",
-   "cx": 455,
-   "cy": 70,
-   "r": 22,
+   "cx": 235,
+   "cy": 310,
+   "r": 26,
    "label": "ready",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 265
+    "cy": 650
    }
   },
   {
    "id": "r-run",
    "type": "node",
-   "cx": 550,
-   "cy": 80,
-   "r": 22,
-   "label": "run",
-   "size": 11,
+   "cx": 400,
+   "cy": 310,
+   "r": 26,
+   "label": "running",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 285,
-    "cy": 270
+    "cx": 170,
+    "cy": 740
    }
   },
   {
    "id": "r-wait",
    "type": "node",
-   "cx": 455,
-   "cy": 200,
-   "r": 22,
-   "label": "wait",
-   "size": 11,
+   "cx": 400,
+   "cy": 425,
+   "r": 26,
+   "label": "waiting",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "cx": 170,
-    "cy": 365
+    "cy": 830
    }
   },
   {
    "id": "r-term",
    "type": "node",
-   "cx": 555,
-   "cy": 200,
-   "r": 22,
-   "label": "exit",
-   "size": 11,
+   "cx": 565,
+   "cy": 310,
+   "r": 36,
+   "label": "terminated",
+   "size": 13,
    "tone": "muted",
    "narrow": {
-    "cx": 285,
-    "cy": 365
+    "cx": 170,
+    "cy": 920
    }
   },
   {
@@ -161,15 +161,16 @@
   {
    "id": "l-new-ready-l",
    "type": "text",
-   "x": 84.48630120864576,
-   "y": 95.8835602734889,
+   "x": 152.5,
+   "y": 143.0,
    "text": "admit",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -183,15 +184,16 @@
   {
    "id": "l-ready-run-l",
    "type": "text",
-   "x": 170.72035866319328,
-   "y": 95.9065926996639,
+   "x": 317.5,
+   "y": 143.0,
    "text": "dispatch",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -201,16 +203,16 @@
    "to": "wait",
    "head": "end",
    "hidden": true,
-   "curve": 0.15
+   "curve": -0.15
   },
   {
    "id": "l-run-wait-l",
    "type": "text",
-   "x": 185.82877901584993,
-   "y": 154.55195005421453,
+   "x": 423.3125,
+   "y": 181.5,
    "text": "I/O wait",
-   "anchor": "middle",
-   "size": 11,
+   "anchor": "start",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -224,16 +226,16 @@
    "to": "ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.2
+   "curve": 0.25
   },
   {
    "id": "l-wait-ready-l",
    "type": "text",
-   "x": 142.0,
-   "y": 139.0,
+   "x": 299.4484394279247,
+   "y": 207.40006516862974,
    "text": "event done",
-   "anchor": "middle",
-   "size": 11,
+   "anchor": "end",
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
@@ -251,15 +253,16 @@
   {
    "id": "l-run-term-l",
    "type": "text",
-   "x": 205.51473775743003,
-   "y": 144.70771926010707,
+   "x": 482.5,
+   "y": 143.0,
    "text": "exit",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "end"
    }
   },
   {
@@ -269,20 +272,6 @@
    "to": "r-ready",
    "head": "end",
    "hidden": true
-  },
-  {
-   "id": "r-new-ready-l",
-   "type": "text",
-   "x": 414.4863012086457,
-   "y": 95.8835602734889,
-   "text": "admit",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
   },
   {
    "id": "r-ready-run",
@@ -297,41 +286,13 @@
    }
   },
   {
-   "id": "r-ready-run-l",
-   "type": "text",
-   "x": 500.7203586631933,
-   "y": 95.9065926996639,
-   "text": "dispatch",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
-  },
-  {
    "id": "r-run-wait",
    "type": "arrow",
    "from": "r-run",
    "to": "r-wait",
    "head": "end",
    "hidden": true,
-   "curve": 0.15
-  },
-  {
-   "id": "r-run-wait-l",
-   "type": "text",
-   "x": 515.8287790158499,
-   "y": 154.55195005421453,
-   "text": "I/O wait",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
+   "curve": -0.15
   },
   {
    "id": "r-wait-ready",
@@ -340,21 +301,7 @@
    "to": "r-ready",
    "head": "end",
    "hidden": true,
-   "curve": -0.2
-  },
-  {
-   "id": "r-wait-ready-l",
-   "type": "text",
-   "x": 472.0,
-   "y": 139.0,
-   "text": "event done",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
+   "curve": 0.25
   },
   {
    "id": "r-run-term",
@@ -363,20 +310,6 @@
    "to": "r-term",
    "head": "end",
    "hidden": true
-  },
-  {
-   "id": "r-run-term-l",
-   "type": "text",
-   "x": 535.51473775743,
-   "y": 144.70771926010707,
-   "text": "exit",
-   "anchor": "middle",
-   "size": 11,
-   "tone": "muted",
-   "narrow": {
-    "x": 0,
-    "y": -100
-   }
   },
   {
    "id": "r-pre",
@@ -393,55 +326,54 @@
   {
    "id": "r-pre-l",
    "type": "text",
-   "x": 504.2796413368067,
-   "y": 62.0934073003361,
+   "x": 317.5,
+   "y": 280.5625,
    "text": "preempt",
    "anchor": "middle",
-   "size": 11,
+   "size": 13,
    "tone": "muted",
    "narrow": {
     "x": 0,
-    "y": -100
+    "y": -100,
+    "anchor": "start"
    }
   },
   {
    "id": "t1",
    "type": "text",
-   "x": 130,
-   "y": 34,
+   "x": 170,
+   "y": 60,
    "text": "non-preemptive",
    "anchor": "middle",
-   "size": 12,
+   "size": 14,
    "tone": "muted",
    "narrow": {
-    "x": 170,
-    "y": 24
+    "y": 30
    }
   },
   {
    "id": "t2",
    "type": "text",
-   "x": 460,
-   "y": 34,
+   "x": 170,
+   "y": 250,
    "text": "preemptive",
    "anchor": "middle",
-   "size": 12,
+   "size": 14,
    "tone": "muted",
    "narrow": {
-    "x": 170,
-    "y": 234
+    "y": 530
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 278,
+   "y": 458,
    "text": "",
-   "size": 12,
+   "size": 13,
    "tone": "accent",
    "narrow": {
-    "y": 478
+    "y": 968
    }
   }
  ],

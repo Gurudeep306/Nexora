@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2017-2: safe, not deadlocked",
  "width": 640,
- "height": 420,
+ "height": 510,
  "narrow": {
   "width": 340,
-  "height": 640,
+  "height": 820,
   "below": 560
  },
  "intro": "9 tape drives shared by P1, P2, P3 with current allocation 3, 1, 3 and maximum requirements 7, 6, 5. Available = 9 − 7 = 2. Is the state safe, and is the system deadlocked?",
@@ -14,48 +14,50 @@
    "id": "title",
    "type": "text",
    "x": 20,
-   "y": 24,
+   "y": 26,
    "text": "GATE 2017-2: 9 tape drives, three processes",
-   "size": 15,
+   "size": 18,
    "weight": "bold",
    "narrow": {
     "x": 14,
-    "y": 22,
-    "size": 13
+    "y": 24,
+    "size": 16
    }
   },
   {
    "id": "status",
    "type": "text",
    "x": 20,
-   "y": 52,
+   "y": 56,
    "text": "",
-   "size": 13,
+   "size": 16,
    "narrow": {
     "x": 14,
-    "size": 12
+    "size": 14
    }
   },
   {
    "id": "lab1",
    "type": "text",
    "x": 20,
-   "y": 74,
+   "y": 84,
    "text": "Allocation",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
-    "x": 14
+    "x": 14,
+    "size": 15
    }
   },
   {
    "id": "t_alloc",
-   "type": "table",
+   "type": "grid",
    "x": 20,
-   "y": 80,
-   "cellW": 100,
-   "cellH": 26,
-   "rows": [
+   "y": 92,
+   "rows": 4,
+   "cols": 2,
+   "cell": 52,
+   "values": [
     [
      "Proc",
      "alloc"
@@ -73,34 +75,35 @@
      "3"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "cellW": 88
+    "cell": 46
    }
   },
   {
    "id": "lab2",
    "type": "text",
-   "x": 246,
-   "y": 74,
+   "x": 270,
+   "y": 84,
    "text": "Max and Need",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 190
+    "y": 300,
+    "size": 15
    }
   },
   {
    "id": "t_need",
-   "type": "table",
-   "x": 246,
-   "y": 80,
-   "cellW": 76,
-   "cellH": 26,
-   "rows": [
+   "type": "grid",
+   "x": 270,
+   "y": 92,
+   "rows": 4,
+   "cols": 3,
+   "cell": 52,
+   "values": [
     [
      "Proc",
      "max",
@@ -122,93 +125,97 @@
      "2"
     ]
    ],
-   "header": true,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 196,
-    "cellW": 88
+    "y": 308,
+    "cell": 46
    }
   },
   {
    "id": "avail",
    "type": "box",
    "x": 20,
-   "y": 204,
-   "w": 170,
-   "h": 34,
+   "y": 330,
+   "w": 180,
+   "h": 40,
    "label": "Available 2",
    "tone": "info",
    "fill": "info",
-   "size": 13,
+   "size": 16,
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 320,
-    "w": 150
+    "y": 540,
+    "w": 160,
+    "size": 15
    }
   },
   {
-   "id": "chart",
-   "type": "chart",
-   "x": 204,
-   "y": 200,
-   "w": 436,
-   "h": 120,
-   "bars": [
-    {
-     "label": "P1 4",
-     "value": 4
-    },
-    {
-     "label": "P2 5",
-     "value": 5
-    },
-    {
-     "label": "P3 2",
-     "value": 2
-    },
-    {
-     "label": "avail 2",
-     "value": 2,
-     "tone": "info"
-    }
-   ],
-   "max": 5,
-   "label": "need vs available",
+   "id": "lab3",
+   "type": "text",
+   "x": 220,
+   "y": 330,
+   "text": "need vs available",
+   "size": 16,
+   "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 368,
-    "w": 326
+    "y": 596,
+    "size": 15
+   }
+  },
+  {
+   "id": "cmp",
+   "type": "grid",
+   "x": 220,
+   "y": 338,
+   "rows": 1,
+   "cols": 4,
+   "cell": 66,
+   "values": [
+    [
+     "P1 4",
+     "P2 5",
+     "P3 2",
+     "avail 2"
+    ]
+   ],
+   "mono": true,
+   "narrow": {
+    "x": 14,
+    "y": 604,
+    "cell": 56
    }
   },
   {
    "id": "seq",
-   "type": "queue",
+   "type": "grid",
    "x": 20,
-   "y": 268,
-   "cell": 52,
-   "items": [],
-   "cap": 3,
-   "label": "safe sequence",
+   "y": 396,
+   "rows": 1,
+   "cols": 3,
+   "cell": 56,
+   "values": [],
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 508,
-    "cell": 46
+    "y": 700,
+    "cell": 48
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 20,
-   "y": 356,
+   "y": 470,
    "text": "",
-   "size": 12,
+   "size": 16,
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 594
+    "y": 770,
+    "size": 14
    }
   }
  ],
@@ -245,7 +252,7 @@
    ]
   },
   {
-   "caption": "Need = Max − Alloc: P1 7−3 = 4, P2 6−1 = 5, P3 5−3 = 2. The chart compares each need with the 2 available.",
+   "caption": "Need = Max − Alloc: P1 7−3 = 4, P2 6−1 = 5, P3 5−3 = 2. The comparison row lists each need next to the 2 available.",
    "patches": [
     {
      "id": "t_need",
@@ -304,8 +311,10 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P3"
+      "values": [
+       [
+        "P3"
+       ]
       ]
      }
     },
@@ -347,9 +356,11 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P3",
-       "P1"
+      "values": [
+       [
+        "P3",
+        "P1"
+       ]
       ]
      }
     },
@@ -368,10 +379,12 @@
     {
      "id": "seq",
      "set": {
-      "items": [
-       "P3",
-       "P1",
-       "P2"
+      "values": [
+       [
+        "P3",
+        "P1",
+        "P2"
+       ]
       ]
      }
     },

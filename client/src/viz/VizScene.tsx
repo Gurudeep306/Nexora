@@ -5,11 +5,22 @@
   always crisp SVG text; only outlines are sketched (when a rough.js
   generator is passed in).
 */
-import { memo, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
 import { strokePaths, type Sketcher } from './sketch'
 import { arcLabelPoint, arcPath, gateShape, loopGeom } from './geometry'
+
+/** Smallest text on screen, in CSS px (docs/gate/notes-pipeline/animations.md, "Drawn to be read"). */
+const VIZ_MIN_TEXT_PX = 12.5
+
+/**
+ * A label's size in canvas units, never below the floor VizScene sets in
+ * --nxv-min: the canvas size that shows as VIZ_MIN_TEXT_PX at the figure's
+ * current width. A wide canvas drawn in a narrow column keeps readable text.
+ */
+const fz = (size: number) => ({ fontSize: `max(${size}px, var(--nxv-min, 0px))` })
+
 
 const TONE: Record<VizTone, string> = {
   ink: 'var(--color-text-primary)',
@@ -203,7 +214,7 @@ function Label({ x, y, text, mono, size = 15, color, weight, anchor = 'middle' }
       textAnchor={anchor}
       dominantBaseline="central"
       className={mono ? 'nxv-mono' : 'nxv-hand'}
-      fontSize={size}
+      style={fz(size)}
       fontWeight={weight === 'bold' ? 700 : undefined}
       fill={color}
     >
@@ -284,7 +295,7 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           textAnchor={el.anchor ?? 'start'}
           dominantBaseline="central"
           className={el.mono ? 'nxv-mono' : 'nxv-hand'}
-          fontSize={el.size ?? 15}
+          style={fz(el.size ?? 15)}
           fontWeight={el.weight === 'bold' ? 700 : undefined}
           fill={stroke}
         >
@@ -461,16 +472,16 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           {el.items.length > 0 &&
             (isQ ? (
               frontSpot === 'below' ? (
-                <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={12} color="var(--color-text-muted)" />
+                <Label x={el.x + cw / 2} y={el.y + ch + 14} text="front" size={13} color="var(--color-text-muted)" />
               ) : frontSpot === 'left' ? (
-                <Label x={el.x - 6} y={el.y + ch / 2} text="front" size={12} color="var(--color-text-muted)" anchor="end" />
+                <Label x={el.x - 6} y={el.y + ch / 2} text="front" size={13} color="var(--color-text-muted)" anchor="end" />
               ) : (
                 // No room for the word: a short bar on the first slot's outer edge marks the front.
                 <rect x={el.x - 4} y={el.y + 6} width={2.5} height={ch - 12} rx={1.25} fill="var(--color-text-muted)" />
               )
             ) : (
               <g className="nxv-move" style={{ transform: `translate(${el.x + el.w + 8}px, ${el.y + (cap - el.items.length) * ch + ch / 2}px)` }}>
-                <text x={0} y={0} dominantBaseline="central" className="nxv-hand" fontSize={12} fill="var(--color-text-muted)">
+                <text x={0} y={0} dominantBaseline="central" className="nxv-hand" style={fz(12)} fill="var(--color-text-muted)">
                   ← top
                 </text>
               </g>
@@ -502,11 +513,11 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
             return (
               <g key={i}>
                 {el.numbers !== false && (
-                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" fontSize={fs - 2} fill="var(--color-text-muted)">
+                  <text x={el.x + gutter - 8} y={y} textAnchor="end" dominantBaseline="central" className="nxv-mono" style={fz(Math.max(13, fs - 2))} fill="var(--color-text-muted)">
                     {i + 1}
                   </text>
                 )}
-                <text x={el.x + gutter} y={y} dominantBaseline="central" className="nxv-mono" fontSize={fs} fill={now ? 'var(--color-text-primary)' : stroke} fontWeight={now ? 700 : undefined} style={{ whiteSpace: 'pre' }} xmlSpace="preserve">
+                <text x={el.x + gutter} y={y} dominantBaseline="central" className="nxv-mono" fill={now ? 'var(--color-text-primary)' : stroke} fontWeight={now ? 700 : undefined} style={{ ...fz(fs), whiteSpace: 'pre' }} xmlSpace="preserve">
                   {ln}
                 </text>
               </g>
@@ -537,11 +548,11 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
               <g key={b.label}>
                 <rect x={cx - bw / 2} y={base - plotH} width={bw} height={plotH} rx={4} className="nxv-bar" style={{ transform: `scaleY(${frac})` }} fill={wash(b.tone ?? el.fill ?? 'subject', true)} stroke={t} strokeWidth={1.4} />
                 <g className="nxv-move" style={{ transform: `translate(${cx}px, ${base - plotH * frac - 10}px)` }}>
-                  <text x={0} y={0} textAnchor="middle" className="nxv-mono" fontSize={13} fontWeight={700} fill={t}>
+                  <text x={0} y={0} textAnchor="middle" className="nxv-mono" style={fz(13)} fontWeight={700} fill={t}>
                     {vText}
                   </text>
                 </g>
-                <Label x={cx} y={base + 16} text={b.label} size={12} color="var(--color-text-secondary)" />
+                <Label x={cx} y={base + 17} text={b.label} size={13} color="var(--color-text-secondary)" />
               </g>
             )
           })}
@@ -605,6 +616,7 @@ export function VizScene({
   sketch,
   titleId,
   descId,
+  readableText = true,
 }: {
   spec: VizSpec
   layout?: VizLayout
@@ -614,6 +626,8 @@ export function VizScene({
   sketch: Sketcher | null
   titleId: string
   descId: string
+  /** Keep text at least VIZ_MIN_TEXT_PX on screen (off for thumbnails, which are small on purpose). */
+  readableText?: boolean
 }) {
   const byId = useMemo(() => new Map(frame.elements.map((e) => [e.id, e])), [frame.elements])
   const changed = useMemo(() => new Set(frame.changed), [frame.changed])
@@ -622,6 +636,27 @@ export function VizScene({
   const [box, setBox] = useState<string | null>(known)
   const measure = useRef<SVGGElement>(null)
   const measuring = !!frames?.length && !box
+  const view = box ?? `0 0 ${width} ${height}`
+  // The text floor in canvas units for the size this figure is drawn at (fz above).
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [minFs, setMinFs] = useState(0)
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!svg || !readableText) return
+    const [, , vw, vh] = view.split(/\s+/).map(Number)
+    const update = () => {
+      const r = svg.getBoundingClientRect()
+      if (!(r.width > 0) || !(vw > 0)) return
+      // preserveAspectRatio "meet": the smaller of the two scales is the one drawn.
+      const scale = Math.min(r.width / vw, r.height > 0 && vh > 0 ? r.height / vh : Infinity)
+      setMinFs(Math.round((VIZ_MIN_TEXT_PX / scale) * 100) / 100)
+    }
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(update)
+    ro.observe(svg)
+    return () => ro.disconnect()
+  }, [view, readableText])
   useLayoutEffect(() => {
     if (!measuring || !measure.current) return
     try {
@@ -637,7 +672,7 @@ export function VizScene({
     }
   }, [measuring, spec, layout, width, height])
   return (
-    <svg viewBox={box ?? `0 0 ${width} ${height}`} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
+    <svg ref={svgRef} viewBox={view} style={{ '--nxv-min': `${minFs}px` } as CSSProperties} className="nxv-svg" role="img" aria-labelledby={`${titleId} ${descId}`}>
       <title id={titleId}>{spec.title}</title>
       <desc id={descId}>{frame.caption}</desc>
       {measuring && (

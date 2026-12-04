@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "Spooling: a disk queue in front of a slow printer",
- "width": 640,
+ "width": 480,
  "height": 434,
  "narrow": {
   "width": 340,
@@ -16,13 +16,13 @@
    "x": 20,
    "y": 56,
    "text": "submit queue (in memory)",
-   "size": 12,
+   "size": 15,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 12
    }
   },
   {
@@ -47,13 +47,13 @@
    "x": 20,
    "y": 198,
    "text": "spool area on disk",
-   "size": 12,
+   "size": 15,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 12
    }
   },
   {
@@ -61,17 +61,17 @@
    "type": "box",
    "x": 20,
    "y": 220,
-   "w": 600,
+   "w": 440,
    "h": 44,
    "label": "spool files: job1.out job2.out job3.out",
    "tone": "muted",
    "fill": "none",
    "mono": true,
-   "size": 12,
+   "size": 14,
    "narrow": {
     "x": 10,
     "w": 320,
-    "size": 10
+    "size": 11
    }
   },
   {
@@ -80,13 +80,13 @@
    "x": 20,
    "y": 298,
    "text": "line printer (slow, 1 at a time)",
-   "size": 12,
+   "size": 15,
    "anchor": "start",
    "mono": false,
    "weight": "bold",
    "narrow": {
     "x": 10,
-    "size": 11
+    "size": 12
    }
   },
   {
@@ -94,17 +94,17 @@
    "type": "box",
    "x": 20,
    "y": 320,
-   "w": 600,
+   "w": 440,
    "h": 44,
    "label": "printing: job1 ...",
    "tone": "muted",
    "fill": "none",
    "mono": false,
-   "size": 12,
+   "size": 15,
    "narrow": {
     "x": 10,
     "w": 320,
-    "size": 11
+    "size": 12
    }
   },
   {
@@ -112,30 +112,28 @@
    "type": "arrow",
    "from": "q",
    "to": "spool",
-   "head": "end",
-   "label": "to disk (fast)"
+   "head": "end"
   },
   {
    "id": "a2",
    "type": "arrow",
    "from": "spool",
    "to": "prn",
-   "head": "end",
-   "label": "printed later"
+   "head": "end"
   },
   {
    "id": "note",
    "type": "text",
-   "x": 320.0,
+   "x": 240.0,
    "y": 400,
    "text": "",
-   "size": 13,
+   "size": 15,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "size": 11
+    "size": 12
    }
   }
  ],

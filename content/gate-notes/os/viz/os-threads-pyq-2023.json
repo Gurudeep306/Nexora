@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Context switch T1→T2 inside one process (GATE 2023 walkthrough)",
  "width": 640,
- "height": 320,
+ "height": 330,
  "narrow": {
   "width": 340,
-  "height": 350,
+  "height": 356,
   "below": 560
  },
  "intro": "Switching from thread T1 to thread T2 of the SAME process: the CPU state must be saved and restored; the memory state (address space) is identical, so it is NOT saved.",
@@ -15,12 +15,12 @@
    "type": "table",
    "x": 20,
    "y": 36,
-   "cellW": 240,
+   "cellW": 260,
    "cellH": 30,
    "rows": [
     [
      "register / state",
-     "saved on T1→T2 (same process)?"
+     "saved T1→T2?"
     ],
     [
      "program counter",
@@ -42,7 +42,7 @@
    "header": true,
    "narrow": {
     "x": 12,
-    "cellW": 190,
+    "cellW": 163,
     "cellH": 28
    }
   },
@@ -50,28 +50,28 @@
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 200,
+   "y": 226,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 216,
-    "size": 12
+    "y": 240,
+    "size": 11
    }
   },
   {
    "id": "cmp",
    "type": "text",
    "x": 320,
-   "y": 240,
+   "y": 262,
    "text": "",
    "anchor": "middle",
-   "size": 12,
+   "size": 16,
    "narrow": {
     "x": 170,
-    "y": 262,
+    "y": 280,
     "size": 11
    }
   },
@@ -79,15 +79,15 @@
    "id": "ans",
    "type": "text",
    "x": 320,
-   "y": 285,
+   "y": 302,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 315,
-    "size": 12
+    "y": 320,
+    "size": 11
    }
   }
  ],
@@ -105,7 +105,7 @@
       "rows": [
        [
         "register / state",
-        "saved on T1→T2 (same process)?"
+        "saved T1→T2?"
        ],
        [
         "program counter",
@@ -143,7 +143,7 @@
       "rows": [
        [
         "register / state",
-        "saved on T1→T2 (same process)?"
+        "saved T1→T2?"
        ],
        [
         "program counter",
@@ -181,7 +181,7 @@
       "rows": [
        [
         "register / state",
-        "saved on T1→T2 (same process)?"
+        "saved T1→T2?"
        ],
        [
         "program counter",
@@ -219,7 +219,7 @@
       "rows": [
        [
         "register / state",
-        "saved on T1→T2 (same process)?"
+        "saved T1→T2?"
        ],
        [
         "program counter",

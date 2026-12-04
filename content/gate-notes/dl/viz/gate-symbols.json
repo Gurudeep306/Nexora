@@ -2,10 +2,10 @@
  "version": 1,
  "title": "The seven logic gates with their truth tables filling row by row",
  "width": 680,
- "height": 380,
+ "height": 388,
  "narrow": {
   "width": 360,
-  "height": 680
+  "height": 688
  },
  "intro": "NOT, AND, OR, NAND, NOR, XOR and XNOR, each fed by the inputs A and B (NOT reads only A). The strip under each gate will hold its output for rows 00, 01, 10 and 11.",
  "elements": [
@@ -159,7 +159,7 @@
    "id": "t0",
    "type": "bits",
    "x": 50,
-   "y": 172,
+   "y": 180,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -170,7 +170,7 @@
    ],
    "narrow": {
     "x": 40,
-    "y": 172
+    "y": 180
    }
   },
   {
@@ -216,14 +216,14 @@
    "id": "l10",
    "type": "text",
    "x": 192,
-   "y": 100.0,
+   "y": 97.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 100.0
+    "y": 97.0
    }
   },
   {
@@ -256,14 +256,14 @@
    "id": "l11",
    "type": "text",
    "x": 192,
-   "y": 114.0,
+   "y": 117.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 114.0
+    "y": 117.0
    }
   },
   {
@@ -325,7 +325,7 @@
    "id": "t1",
    "type": "bits",
    "x": 216,
-   "y": 172,
+   "y": 180,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -336,7 +336,7 @@
    ],
    "narrow": {
     "x": 215,
-    "y": 172
+    "y": 180
    }
   },
   {
@@ -382,14 +382,14 @@
    "id": "l20",
    "type": "text",
    "x": 358,
-   "y": 100.0,
+   "y": 97.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 250.0
+    "y": 247.0
    }
   },
   {
@@ -422,14 +422,14 @@
    "id": "l21",
    "type": "text",
    "x": 358,
-   "y": 114.0,
+   "y": 117.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 264.0
+    "y": 267.0
    }
   },
   {
@@ -491,7 +491,7 @@
    "id": "t2",
    "type": "bits",
    "x": 382,
-   "y": 172,
+   "y": 180,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -502,7 +502,7 @@
    ],
    "narrow": {
     "x": 40,
-    "y": 322
+    "y": 330
    }
   },
   {
@@ -548,14 +548,14 @@
    "id": "l30",
    "type": "text",
    "x": 524,
-   "y": 100.0,
+   "y": 97.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 250.0
+    "y": 247.0
    }
   },
   {
@@ -588,14 +588,14 @@
    "id": "l31",
    "type": "text",
    "x": 524,
-   "y": 114.0,
+   "y": 117.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 264.0
+    "y": 267.0
    }
   },
   {
@@ -657,7 +657,7 @@
    "id": "t3",
    "type": "bits",
    "x": 548,
-   "y": 172,
+   "y": 180,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -668,7 +668,7 @@
    ],
    "narrow": {
     "x": 215,
-    "y": 322
+    "y": 330
    }
   },
   {
@@ -714,14 +714,14 @@
    "id": "l40",
    "type": "text",
    "x": 26,
-   "y": 250.0,
+   "y": 247.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 400.0
+    "y": 397.0
    }
   },
   {
@@ -754,14 +754,14 @@
    "id": "l41",
    "type": "text",
    "x": 26,
-   "y": 264.0,
+   "y": 267.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 414.0
+    "y": 417.0
    }
   },
   {
@@ -823,7 +823,7 @@
    "id": "t4",
    "type": "bits",
    "x": 50,
-   "y": 322,
+   "y": 330,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -834,7 +834,7 @@
    ],
    "narrow": {
     "x": 40,
-    "y": 472
+    "y": 480
    }
   },
   {
@@ -880,14 +880,14 @@
    "id": "l50",
    "type": "text",
    "x": 192,
-   "y": 250.0,
+   "y": 247.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 400.0
+    "y": 397.0
    }
   },
   {
@@ -920,14 +920,14 @@
    "id": "l51",
    "type": "text",
    "x": 192,
-   "y": 264.0,
+   "y": 267.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 191,
-    "y": 414.0
+    "y": 417.0
    }
   },
   {
@@ -989,7 +989,7 @@
    "id": "t5",
    "type": "bits",
    "x": 216,
-   "y": 322,
+   "y": 330,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -1000,7 +1000,7 @@
    ],
    "narrow": {
     "x": 215,
-    "y": 472
+    "y": 480
    }
   },
   {
@@ -1046,14 +1046,14 @@
    "id": "l60",
    "type": "text",
    "x": 358,
-   "y": 250.0,
+   "y": 247.0,
    "text": "A",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 550.0
+    "y": 547.0
    }
   },
   {
@@ -1086,14 +1086,14 @@
    "id": "l61",
    "type": "text",
    "x": 358,
-   "y": 264.0,
+   "y": 267.0,
    "text": "B",
    "anchor": "middle",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 16,
-    "y": 564.0
+    "y": 567.0
    }
   },
   {
@@ -1155,7 +1155,7 @@
    "id": "t6",
    "type": "bits",
    "x": 382,
-   "y": 322,
+   "y": 330,
    "bits": "    ",
    "cell": 22,
    "labels": [
@@ -1166,7 +1166,7 @@
    ],
    "narrow": {
     "x": 40,
-    "y": 622
+    "y": 630
    }
   }
  ],

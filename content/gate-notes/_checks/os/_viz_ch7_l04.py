@@ -3,6 +3,11 @@ oslib_c7_04.
 
     python3 content/gate-notes/_checks/os/_viz_ch7_l04.py --write   # regenerate
     python3 content/gate-notes/_checks/os/_viz_ch7_l04.py           # check current
+
+Text-size policy (scripts/gate-notes/viz-audit.mjs renders the wide canvas at
+487 px and flags anything under 12 px on screen): on the wide canvas titles are
+17-18 units, labels 15-16, notes 15; on the narrow canvas everything stays
+>= 12 units. Arrows and lines never carry labels (the caption says it instead).
 """
 import pathlib
 import sys
@@ -11,9 +16,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import oslib_c7_04 as F  # noqa: E402
 from _vizkit import responsive, num  # noqa: E402
 
+# Wide-canvas text sizes; narrow-canvas sizes stay >= 12 units.
+TITLE_W, TITLE_N = 17, 14
+LABEL_W, LABEL_N = 15, 12
+NOTE_W, NOTE_N = 15, 12
+
 
 # ── small element constructors ───────────────────────────────────────────────
-def T(id, x, y, text, size=13, anchor="start", mono=False, weight="normal", tone=None):
+def T(id, x, y, text, size=LABEL_W, anchor="start", mono=False, weight="normal", tone=None):
     e = {"id": id, "type": "text", "x": x, "y": y, "text": text, "size": size,
          "anchor": anchor, "mono": mono, "weight": weight}
     if tone:
@@ -21,20 +31,19 @@ def T(id, x, y, text, size=13, anchor="start", mono=False, weight="normal", tone
     return e
 
 
-def B(id, x, y, w, h, label, tone="ink", fill="none", mono=False, size=13):
+def B(id, x, y, w, h, label, tone="ink", fill="none", mono=False, size=LABEL_W):
     return {"id": id, "type": "box", "x": x, "y": y, "w": w, "h": h, "label": label,
             "tone": tone, "fill": fill, "mono": mono, "size": size}
 
 
-def ND(id, cx, cy, r, label, tone="ink", fill="none", mono=False, size=13):
+def ND(id, cx, cy, r, label, tone="ink", fill="none", mono=False, size=LABEL_W):
     return {"id": id, "type": "node", "cx": cx, "cy": cy, "r": r, "label": label,
             "tone": tone, "fill": fill, "mono": mono, "size": size}
 
 
-def AR(id, frm, to, label=None, tone=None, dashed=False, curve=None, head="end"):
+def AR(id, frm, to, tone=None, dashed=False, curve=None, head="end"):
+    # Arrows never carry labels: the step caption says what the arrow means.
     e = {"id": id, "type": "arrow", "from": frm, "to": to, "head": head}
-    if label:
-        e["label"] = label
     if tone:
         e["tone"] = tone
     if dashed:
@@ -52,11 +61,8 @@ def TB(id, x, y, cellW, cellH, rows, highlight=None, header=True, mono=True):
     return e
 
 
-def Q(id, x, y, cell, items, cap, label=None):
-    e = {"id": id, "type": "queue", "x": x, "y": y, "cell": cell, "items": list(items), "cap": cap}
-    if label:
-        e["label"] = label
-    return e
+def Q(id, x, y, cell, items, cap):
+    return {"id": id, "type": "queue", "x": x, "y": y, "cell": cell, "items": list(items), "cap": cap}
 
 
 def GR(id, x, y, cols, cell, values, highlight=None, label=None):
@@ -71,16 +77,11 @@ def GR(id, x, y, cols, cell, values, highlight=None, label=None):
     return e
 
 
-def GA(id, x, y, w, h, t0, t1, bars, cursor=None, label=None, ticks=None, size=12):
+def GA(id, x, y, w, h, t0, t1, bars, cursor=None, size=16):
     e = {"id": id, "type": "gantt", "x": x, "y": y, "w": w, "h": h,
-         "t0": num(t0), "t1": num(t1), "bars": bars}
+         "t0": num(t0), "t1": num(t1), "bars": bars, "size": size}
     if cursor is not None:
         e["cursor"] = num(cursor)
-    if ticks:
-        e["ticks"] = [num(t) for t in ticks]
-    if label:
-        e["label"] = label
-    e["size"] = size
     return e
 
 
@@ -116,12 +117,14 @@ def walk(title, intro, givens, work, caps, notes, lab2="working"):
         gy = 66
         wy = gy + len(givens) * 26 + 38
         ny = wy + (n + 1) * 26 + 34
+        sw = TITLE_W if wide else TITLE_N
+        nw = NOTE_W if wide else NOTE_N
         els = [
-            T("gl", m, gy - 20, "given in the question", 12 if wide else 11, weight="bold"),
+            T("gl", m, gy - 20, "given in the question", sw, weight="bold"),
             TB("gt", m, gy, (W - 2 * m) / len(givens[0]), 26, givens),
-            T("wl", m, wy - 20, lab2, 12 if wide else 11, weight="bold"),
+            T("wl", m, wy - 20, lab2, sw, weight="bold"),
             TB("wt", m, wy, (W - 2 * m) / len(work[0]), 26, [work[0]]),
-            T("note", W / 2, ny, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, ny, "", nw, anchor="middle"),
         ]
         steps = []
         for i in range(len(caps)):
@@ -137,7 +140,7 @@ def walk(title, intro, givens, work, caps, notes, lab2="working"):
         return {"title": title, "height": int(ny + 24), "intro": intro,
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 1. I/O hardware layers ───────────────────────────────────────────────────
@@ -146,22 +149,23 @@ def hw_layers():
         wide = W > 400
         cx = W / 2
         y_cpu, y_bus, y_ctl, y_dev = 60, 130, 200, 330 if wide else 320
+        lw = LABEL_W if wide else LABEL_N
+        sw = NOTE_W if wide else NOTE_N
+        bw = 300 if wide else 240
         els = [
-            B("cpu", cx - 150 if wide else cx - 120, y_cpu - 26, 300 if wide else 240, 52,
-              "CPU + memory", "ink", "none", False, 13),
-            B("bus", cx - 150 if wide else cx - 120, y_bus - 14, 300 if wide else 240, 28,
-              "system bus (address/data/control)", "muted", "none", False, 11 if wide else 10),
-            B("ctl", cx - 150 if wide else cx - 120, y_ctl - 30, 300 if wide else 240, 60,
-              "device controller", "ink", "none", False, 13),
-            T("regs", cx, y_dev + 56, "controller registers: data | status | control", 11 if wide else 10,
-              anchor="middle", mono=True, tone="muted"),
-            B("dev", cx - 150 if wide else cx - 120, y_dev - 26, 300 if wide else 240, 52,
-              "the device itself (disk, keyboard, printer…)", "ink", "none", False, 12 if wide else 10),
-            AR("a1", "cpu", "bus", "command / address"),
-            AR("a2", "bus", "ctl", "to controller registers"),
-            AR("a3", "ctl", "dev", None, curve=0.32),
-            AR("a4", "dev", "ctl", "data back", curve=-0.32),
-            T("note", cx, 430 if wide else 420, "", 13 if wide else 11, anchor="middle"),
+            B("cpu", cx - bw / 2, y_cpu - 26, bw, 52, "CPU + memory", "ink", "none", False, lw),
+            B("bus", cx - bw / 2, y_bus - 14, bw, 28, "system bus (address/data/control)",
+              "muted", "none", False, LABEL_W - 1 if wide else LABEL_N),
+            B("ctl", cx - bw / 2, y_ctl - 30, bw, 60, "device controller", "ink", "none", False, lw),
+            T("regs", cx, y_dev + 56, "controller registers: data | status | control",
+              NOTE_W - 1 if wide else NOTE_N, anchor="middle", mono=True, tone="muted"),
+            B("dev", cx - bw / 2, y_dev - 26, bw, 52, "the device itself (disk, keyboard, printer)",
+              "ink", "none", False, LABEL_W - 1 if wide else LABEL_N),
+            AR("a1", "cpu", "bus"),
+            AR("a2", "bus", "ctl"),
+            AR("a3", "ctl", "dev", curve=0.32),
+            AR("a4", "dev", "ctl", curve=-0.32),
+            T("note", cx, 430 if wide else 420, "", sw, anchor="middle"),
         ]
         return {"title": "I/O hardware: CPU talks to a controller, never to the device",
                 "height": 460 if wide else 450,
@@ -169,7 +173,7 @@ def hw_layers():
                 "elements": els, "steps": [
                     {"caption": "The CPU and memory sit on one side of the system bus; the device hangs off the other side through its controller. The CPU can only read and write the controller's registers (memory-mapped I/O) or use special in/out instructions (port-mapped I/O).",
                      "patches": [{"id": "cpu", "set": {"tone": "accent", "fill": "accent"}},
-                                 {"id": "note", "set": {"text": "CPU can only address the controller's registers"}}]},
+                                 {"id": "note", "set": {"text": "CPU can only address the controller registers"}}]},
                     {"caption": "The controller holds three registers: DATA (the byte or block being transferred), STATUS (ready/busy/error bits), and CONTROL (the command the CPU writes).",
                      "patches": [{"id": "ctl", "set": {"tone": "accent", "fill": "accent"}},
                                  {"id": "regs", "set": {"tone": "accent"}},
@@ -184,16 +188,16 @@ def hw_layers():
                      "patches": [{"id": "a4", "set": {"tone": "info"}},
                                  {"id": "note", "set": {"text": "device -> controller: data ready"}}]},
                     {"caption": "Step 4 (programmed I/O): the CPU reads the DATA register to fetch the byte. One byte per CPU load — this is why byte-wise programmed I/O is so expensive (GATE 2001).",
-                     "patches": [{"id": "a2", "set": {"tone": "warning", "label": "CPU fetches 1 byte"}},
+                     "patches": [{"id": "a2", "set": {"tone": "warning"}},
                                  {"id": "note", "set": {"text": "CPU reads data register: 1 byte per load"}}]},
                     {"caption": "With DMA the controller moves the WHOLE block between its buffer and memory by itself (stealing bus cycles); the CPU only writes the command at the start and gets ONE interrupt at the end.",
-                     "patches": [{"id": "a2", "set": {"tone": "success", "label": "DMA: whole block"}},
-                                 {"id": "note", "set": {"text": "DMA: one command, one interrupt, block moved"}}]},
+                     "patches": [{"id": "a2", "set": {"tone": "success"}},
+                                 {"id": "note", "set": {"text": "DMA: one command, one interrupt, whole block"}}]},
                     {"caption": "Memory-mapped vs port-mapped: some CPUs map the registers into the normal address space (memory-mapped I/O), others have dedicated IN/OUT instructions (isolated I/O). Same registers, different address space; GATE never asks which a specific machine uses.",
                      "patches": [{"id": "bus", "set": {"tone": "info", "fill": "info"}},
                                  {"id": "note", "set": {"text": "memory-mapped I/O vs port-mapped (IN/OUT)"}}]},
                     {"caption": "Summary: device -> controller (data/status/control registers) -> bus -> CPU/memory. The CPU issues commands and moves data only through the controller; DMA lets the controller move blocks alone.",
-                     "patches": [{"id": "note", "set": {"text": "CPU talks to the controller, DMA moves the block", "weight": "bold", "tone": "success"}}]},
+                     "patches": [{"id": "note", "set": {"text": "CPU talks to the controller; DMA moves blocks", "weight": "bold", "tone": "success"}}]},
                 ]}
 
     return responsive(build)
@@ -204,26 +208,30 @@ def polling():
     wait_ms, interval_ms, cost_ms = 10.0, 0.5, 0.05  # each poll costs 50 us
     cost_us = cost_ms * 1000.0
     wasted_us, npolls = F.polling_wasted_us(wait_ms, interval_ms, cost_us)
-    total = 14.0  # ms shown: 10 ms wait + 4 ms of real work after
+    total = 20.0  # ms shown: 10 ms wait + 10 ms of real work after
 
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
-        gy = 70
+        gy = 86
         gw = W - 2 * m
+        tw = TITLE_W if wide else TITLE_N
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         bars = []
         for i in range(npolls):
             bars.append(gbar(i * interval_ms, i * interval_ms + cost_ms, "poll",
                              "warning", "warning"))
         bars.append(gbar(wait_ms, total, "work", "success", "success"))
         els = [
-            T("hd", m, 40, "CPU busy-waits for a device that needs 10 ms", 13 if wide else 11, weight="bold"),
-            GA("g", m, gy, gw, 34, 0, total, bars[:1], cursor=0, label="CPU timeline (ms)"),
-            TB("tb", m, gy + 60, (W - 2 * m) / 3, 26,
+            T("hd", m, 40, "CPU busy-waits for a device that needs 10 ms", tw, weight="bold"),
+            T("l1", m, gy - 16, "CPU timeline (ms)", lw, weight="bold"),
+            GA("g", m, gy, gw, 34, 0, total, bars[:1], cursor=0),
+            TB("tb", m, gy + 62, (W - 2 * m) / 3, 26,
                [["quantity", "value", "meaning"],
                 ["polls", f"{npolls}", "one per 0.5 ms"],
                 ["wasted", f"{wasted_us:.0f} us", "19 empty polls"]]),
-            T("note", W / 2, gy + 60 + 3 * 26 + 44, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, gy + 62 + 3 * 26 + 44, "", nw, anchor="middle"),
         ]
         steps = []
         for i in range(1, npolls + 1):
@@ -241,7 +249,7 @@ def polling():
                 "patches": [{"id": "g", "set": {"bars": barset, "cursor": cur}},
                             {"id": "note", "set": {"text": note, "tone": tone}}]})
         steps.append({
-            "caption": f"After the device is ready the CPU does 4 ms of real work (green). Total: {npolls} polls, "
+            "caption": f"After the device is ready the CPU does 10 ms of real work (green). Total: {npolls} polls, "
                      f"{wasted_us:.0f} us of CPU burned asking 'ready?' — and the CPU was busy the whole 10 ms wait, so polling keeps 100 % of the CPU hostage.",
             "patches": [{"id": "g", "set": {"bars": bars, "cursor": total}},
                         {"id": "tb", "set": {"rows": [["quantity", "value", "meaning"],
@@ -254,64 +262,68 @@ def polling():
             "caption": "That is the whole cost of polling: the CPU loops on the STATUS register, so during the wait it does nothing else. Fine for a toaster, terrible for a disk — which is why real systems interrupt or use DMA.",
             "patches": [{"id": "note", "set": {"text": "polling = 100 % CPU hostage during the wait", "weight": "bold", "tone": "success"}}]})
         return {"title": "Polling (busy-wait): the CPU asks 'ready yet?' in a loop",
-                "height": int(gy + 60 + 3 * 26 + 74),
+                "height": int(gy + 62 + 3 * 26 + 74),
                 "intro": f"A device needs {wait_ms} ms to get ready. A polling CPU asks every {interval_ms} ms, each ask costing {cost_us:.0f} us. Watch the CPU's timeline fill with amber poll slivers.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 3. Interrupt-driven I/O ──────────────────────────────────────────────────
 def interrupt_io():
-    # abstract timeline (ms): device busy 0-5, ISR 5-5.5 moves a chunk, CPU works rest
+    # abstract timeline (ms): device busy 0-4, ISR 4-5.2 moves a chunk, CPU works rest
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
         gy = 76
         total = 12.0
         gw = W - 2 * m
+        tw = TITLE_W if wide else TITLE_N
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         bars = [
-            gbar(0, 5, "device works", "info", "info"),
-            gbar(5, 5.5, "ISR", "accent", "accent"),
-            gbar(5.5, 12, "CPU: other work", "success", "success"),
+            gbar(0, 4, "device works", "info", "info"),
+            gbar(4, 5.2, "ISR", "accent", "accent"),
+            gbar(5.2, 12, "CPU: other work", "success", "success"),
         ]
         els = [
-            T("hd", m, 40, "Interrupt-driven I/O: the CPU is free until the device says DONE", 13 if wide else 11, weight="bold"),
-            GA("g", m, gy, gw, 34, 0, total, [bars[0]], cursor=0, label="one I/O request (ms)"),
-            TB("tb", m, gy + 62, (W - 2 * m) / 3, 26,
+            T("hd", m, 40, "Interrupt-driven I/O: the CPU is free until DONE", tw, weight="bold"),
+            T("l1", m, gy - 16, "one I/O request (ms)", lw, weight="bold"),
+            GA("g", m, gy, gw, 34, 0, total, [bars[0]], cursor=0),
+            TB("tb", m, gy + 64, (W - 2 * m) / 3, 26,
                [["phase", "time", "who works"],
-                ["device prepares", "0-5 ms", "device+ctl"],
-                ["ISR copies data", "0.5 ms", "CPU briefly"],
-                ["CPU other work", "6.5 ms", "CPU, free"]]),
-            T("note", W / 2, gy + 62 + 4 * 26 + 42, "", 13 if wide else 11, anchor="middle"),
+                ["device prepares", "0-4 ms", "device+ctl"],
+                ["ISR copies data", "1.2 ms", "CPU briefly"],
+                ["CPU other work", "6.8 ms", "CPU, free"]]),
+            T("note", W / 2, gy + 64 + 4 * 26 + 42, "", nw, anchor="middle"),
         ]
         steps = [
-            {"caption": "The CPU writes the command to the controller's CONTROL register and goes back to its own program. No asking, no waiting: the device works on its own for 5 ms.",
-             "patches": [{"id": "g", "set": {"bars": [bars[0]], "cursor": 5}},
+            {"caption": "The CPU writes the command to the controller's CONTROL register and goes back to its own program. No asking, no waiting: the device works on its own for 4 ms.",
+             "patches": [{"id": "g", "set": {"bars": [bars[0]], "cursor": 4}},
                          {"id": "tb", "set": {"highlight": [[1, 0], [1, 1], [1, 2]]}},
-                         {"id": "note", "set": {"text": "command issued; CPU free for 5 ms"}}]},
-            {"caption": "At t = 5 ms the controller sets DONE and raises an interrupt line on the bus. The CPU finishes its current instruction, saves its state (program counter, registers) and jumps to the interrupt vector.",
-             "patches": [{"id": "g", "set": {"bars": [bars[0], bars[1]], "cursor": 5.5}},
+                         {"id": "note", "set": {"text": "command issued; CPU free for 4 ms"}}]},
+            {"caption": "At t = 4 ms the controller sets DONE and raises an interrupt line on the bus. The CPU finishes its current instruction, saves its state (program counter, registers) and jumps to the interrupt vector.",
+             "patches": [{"id": "g", "set": {"bars": [bars[0], bars[1]], "cursor": 5.2}},
                          {"id": "note", "set": {"text": "interrupt! CPU vectors to the ISR", "tone": "accent"}}]},
-            {"caption": "The ISR (interrupt service routine) reads the STATUS register, copies the data from the DATA register to memory, and returns. Cost here: 0.5 ms for this chunk — the interrupt overhead plus the memory copy.",
-             "patches": [{"id": "g", "set": {"bars": [bars[0], bars[1]], "cursor": 5.5}},
+            {"caption": "The ISR (interrupt service routine) reads the STATUS register, copies the data from the DATA register to memory, and returns. Cost here: 1.2 ms for this chunk — the interrupt overhead plus the memory copy.",
+             "patches": [{"id": "g", "set": {"bars": [bars[0], bars[1]], "cursor": 5.2}},
                          {"id": "tb", "set": {"highlight": [[2, 0], [2, 1], [2, 2]]}},
-                         {"id": "note", "set": {"text": "ISR: status + copy data (0.5 ms)", "tone": "accent"}}]},
+                         {"id": "note", "set": {"text": "ISR: status + copy data (1.2 ms)", "tone": "accent"}}]},
             {"caption": "The ISR executes a return-from-interrupt; the CPU's saved state is restored and the interrupted program continues exactly where it left off — it never knew it was interrupted.",
              "patches": [{"id": "g", "set": {"bars": bars, "cursor": 12}},
                          {"id": "note", "set": {"text": "IRET: resume the interrupted program"}}]},
-            {"caption": "Compare with polling: the same 5 ms wait cost the CPU 100 % of its time; here it cost one 0.5 ms ISR. The price: every byte (or block) moved this way pays the interrupt overhead — GATE 2001-b-56-c counts exactly that: 0.4 us overhead + 0.1 us memory per byte.",
+            {"caption": "Compare with polling: the same 4 ms wait cost the CPU 100 % of its time; here it cost one 1.2 ms ISR. The price: every byte (or block) moved this way pays the interrupt overhead — GATE 2001-b-56-c counts exactly that: 0.4 us overhead + 0.1 us memory per byte.",
              "patches": [{"id": "tb", "set": {"highlight": [[3, 0], [3, 1], [3, 2]]}},
-                         {"id": "note", "set": {"text": "CPU used 0.5 ms of 12 ms, not 5 ms of 5 ms"}}]},
+                         {"id": "note", "set": {"text": "CPU used 1.2 ms of 12 ms, not 4 ms of 4 ms"}}]},
             {"caption": "Summary: command -> device works alone -> interrupt -> short ISR moves data -> resume. Interrupt-driven I/O frees the CPU during the wait and pays a fixed overhead per transfer (per byte if the ISR moves bytes, per block if it moves blocks).",
              "patches": [{"id": "note", "set": {"text": "free during wait; overhead per ISR run", "weight": "bold", "tone": "success"}}]},
         ]
-        return {"title": "Interrupt-driven I/O: one short ISR instead of a 5 ms wait",
-                "height": int(gy + 62 + 4 * 26 + 74),
+        return {"title": "Interrupt-driven I/O: one short ISR instead of a long wait",
+                "height": int(gy + 64 + 4 * 26 + 74),
                 "intro": "The CPU issues a command and works on something else. When the controller raises an interrupt, a short ISR copies the data and the interrupted program resumes. Watch the timeline.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 4. DMA with cycle stealing ───────────────────────────────────────────────
@@ -322,7 +334,10 @@ def dma():
         gy = 76
         total = 12.0
         gw = W - 2 * m
-        # device reads block 0-6; DMA steals 6-8 (in 3 chunks), CPU free except slivers
+        tw = TITLE_W if wide else TITLE_N
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
+        # device reads block 0-6; DMA steals 6-8 (in 2 chunks), CPU free except slivers
         bars_cpu = [
             gbar(0, 6, "CPU runs", "success", "success"),
             gbar(6, 8, "steal", "warning", "warning"),
@@ -335,12 +350,12 @@ def dma():
             gbar(10, 12, "idle", "muted", "none"),
         ]
         els = [
-            T("hd", m, 40, "DMA: the controller moves the block, stealing bus cycles", 13 if wide else 11, weight="bold"),
-            T("l1", m, gy - 18, "CPU", 12 if wide else 11, weight="bold"),
+            T("hd", m, 40, "DMA: the controller moves the block, stealing cycles", tw, weight="bold"),
+            T("l1", m, gy - 16, "CPU", lw, weight="bold"),
             GA("gc", m, gy, gw, 30, 0, total, [bars_cpu[0]], cursor=0),
-            T("l2", m, gy + 52, "bus / device", 12 if wide else 11, weight="bold"),
-            GA("gb", m, gy + 70, gw, 30, 0, total, [bars_bus[0]], cursor=0),
-            T("note", W / 2, gy + 70 + 30 + 34, "", 13 if wide else 11, anchor="middle"),
+            T("l2", m, gy + 62, "bus / device", lw, weight="bold"),
+            GA("gb", m, gy + 84, gw, 30, 0, total, [bars_bus[0]], cursor=0),
+            T("note", W / 2, gy + 84 + 30 + 40, "", nw, anchor="middle"),
         ]
         seq = [
             (6, "CPU writes command + buffer address into the controller, then runs its own program. The device reads the block into the controller's buffer (0-6 ms).", "command + start DMA; CPU free"),
@@ -363,11 +378,11 @@ def dma():
                 {"id": "gb", "set": {"bars": bus_seq[i], "cursor": cur_seq[i]}},
                 {"id": "note", "set": nset}]})
         return {"title": "DMA with cycle stealing: amber slivers, not a full ISR",
-                "height": int(gy + 70 + 30 + 70),
+                "height": int(gy + 84 + 30 + 72),
                 "intro": "With DMA the controller moves a whole block to memory by itself. Each memory cycle it needs is stolen from the CPU (amber slivers); at the end one interrupt fires. Watch both timelines.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 5. Polling vs interrupt vs DMA comparison chart ──────────────────────────
@@ -378,19 +393,21 @@ def compare():
 
     def build(W):
         wide = W > 400
-        m = 30 if wide else 12
+        m = 16 if wide else 10
         cy = 90
         ch_h = 220
+        tw = TITLE_W if wide else TITLE_N
+        nw = NOTE_W if wide else NOTE_N
         bars = [
             {"label": "polling", "value": 100.0, "tone": "danger"},
             {"label": "interrupt", "value": round(p_int, 1), "tone": "warning"},
             {"label": "DMA", "value": round(p_dma, 1), "tone": "success"},
         ]
         els = [
-            T("hd", W / 2, 40, "CPU time spent on the same byte-wise disk transfer", 13 if wide else 11,
+            T("hd", W / 2, 40, "CPU time spent on one disk transfer", tw,
               anchor="middle", weight="bold"),
             CH("ch", m, cy, W - 2 * m, ch_h, [bars[0]], maxv=100.0, unit=" %", label="CPU busy with I/O"),
-            T("note", W / 2, cy + ch_h + 34, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, cy + ch_h + 34, "", nw, anchor="middle"),
         ]
         seq = [
             ([bars[0]], "Polling: the CPU loops on the status register for the whole transfer — 100 % of its time is I/O babysitting.", "polling: 100 %"),
@@ -409,7 +426,7 @@ def compare():
                 "intro": f"GATE 2001-b-56's disk: 3000 rpm, 16 sectors/track of 1 KB, so one byte passes under the head every {d['byte_time_us']:.4f} us. How much of that time does each technique tie up the CPU?",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=480, narrow=340)
 
 
 # ── 6. The driver and the kernel I/O stack ───────────────────────────────────
@@ -419,39 +436,41 @@ def driver_stack():
         m = 60 if wide else 12
         bw = W - 2 * m
         y0, bh, gap = 60, 44, 12
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         layers = [
             ("app", "application: read(fd, buf, n)", "ink"),
-            ("sys", "system call trap -> kernel mode", "ink"),
-            ("vfs", "kernel I/O subsystem (VFS): name lookup, buffer cache, scheduling", "ink"),
-            ("drv", "device driver: builds the command, arms DMA/interrupt", "ink"),
-            ("ctl", "device controller: registers + local buffer", "ink"),
+            ("sys", "system call: trap to kernel mode", "ink"),
+            ("vfs", "kernel I/O subsystem (VFS + cache)", "ink"),
+            ("drv", "device driver: commands + DMA", "ink"),
+            ("ctl", "device controller: registers", "ink"),
             ("dev", "the device", "ink"),
         ]
         els = []
         for i, (lid, label, tone) in enumerate(layers):
-            els.append(B(lid, m, y0 + i * (bh + gap), bw, bh, label, tone, "none", False, 12 if wide else 10))
+            els.append(B(lid, m, y0 + i * (bh + gap), bw, bh, label, tone, "none", False, lw))
             if i:
                 els.append(AR(f"a{i}", layers[i - 1][0], lid))
         note_y = y0 + len(layers) * (bh + gap) + 14
-        els.append(T("note", W / 2, note_y, "", 13 if wide else 11, anchor="middle"))
+        els.append(T("note", W / 2, note_y, "", nw, anchor="middle"))
         jobs = [
-            ("app", "The application calls read()/write() — it never sees the device, only the file descriptor."),
-            ("sys", "The system call traps into the kernel; the kernel checks the fd and permissions."),
-            ("vfs", "The VFS layer resolves the file, serves the read from the buffer cache if the block is cached, else queues a block I/O request."),
-            ("drv", "The device driver translates the request into device commands (e.g. READ sector 7), programs the controller, and arms DMA or the interrupt."),
-            ("ctl", "The controller executes the command on the device and buffers the data."),
-            ("dev", "The device does the physical work; when done it interrupts (or the DMA finishes), and the driver completes the request."),
+            ("app", "application active", "The application calls read()/write() — it never sees the device, only the file descriptor."),
+            ("sys", "syscall traps to kernel", "The system call traps into the kernel; the kernel checks the fd and permissions."),
+            ("vfs", "VFS layer active", "The VFS layer resolves the file, serves the read from the buffer cache if the block is cached, else queues a block I/O request."),
+            ("drv", "driver builds commands", "The device driver translates the request into device commands (e.g. READ sector 7), programs the controller, and arms DMA or the interrupt."),
+            ("ctl", "controller runs command", "The controller executes the command on the device and buffers the data."),
+            ("dev", "device does the work", "The device does the physical work; when done it interrupts (or the DMA finishes), and the driver completes the request."),
         ]
         steps = []
-        for i, (lid, cap) in enumerate(jobs):
+        for i, (lid, short, cap) in enumerate(jobs):
             steps.append({"caption": cap, "patches": [
                 {"id": lid, "set": {"tone": "accent", "fill": "accent"}},
-                {"id": "note", "set": {"text": cap.split(": ", 1)[0] + " is active now", "tone": "accent"}}]})
+                {"id": "note", "set": {"text": short, "tone": "accent"}}]})
         steps.append({"caption": "A driver is the kernel module that knows ONE device family: it speaks the controller's register protocol. GATE 2001-a-22: a disk requires a device driver; a register, a cache or main memory does not — those are CPU/memory hardware, not I/O devices.",
                      "patches": [{"id": "drv", "set": {"tone": "success", "fill": "success"}},
                                  {"id": "note", "set": {"text": "driver = the device-specific kernel code", "weight": "bold", "tone": "success"}}]})
         steps.append({"caption": "Summary of the path: application -> system call -> kernel I/O subsystem -> device driver -> controller -> device, and data flows back the same way (or straight to memory via DMA).",
-                     "patches": [{"id": "note", "set": {"text": "app -> syscall -> kernel -> driver -> controller -> device", "weight": "bold", "tone": "success"}}]})
+                     "patches": [{"id": "note", "set": {"text": "app -> syscall -> kernel -> driver -> device", "weight": "bold", "tone": "success"}}]})
         return {"title": "The I/O stack: from read() to the spinning disk",
                 "height": int(note_y + 30),
                 "intro": "An application's read() travels down through the kernel's I/O subsystem to a device driver, then to the controller and the device. Watch each layer light up with its job.",
@@ -463,12 +482,12 @@ def driver_stack():
 # ── 7. Kernel I/O subsystem services ─────────────────────────────────────────
 def kernel_io():
     services = [
-        ("name", "I/O name resolution: /dev/sda1 -> device + driver"),
-        ("cache", "buffer cache: disk blocks kept in memory"),
-        ("sched", "I/O scheduling: order requests (e.g. elevator)"),
-        ("err", "error handling: retries, bad-sector remapping"),
-        ("prot", "protection: who may open which device"),
-        ("spool", "spooling: queue slow devices on disk"),
+        ("name", "name resolution: /dev/sda1"),
+        ("cache", "buffer cache: RAM blocks"),
+        ("sched", "I/O scheduling: elevator"),
+        ("err", "errors: retry, remap"),
+        ("prot", "protection: /dev perms"),
+        ("spool", "spooling: disk queue"),
     ]
 
     def build(W):
@@ -476,17 +495,17 @@ def kernel_io():
         m = 20 if wide else 10
         cw = (W - 2 * m - 20) / 2 if wide else (W - 2 * m)
         ch = 52
+        lw = LABEL_W - 1 if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         els = []
-        pos = {}
         for i, (sid, label) in enumerate(services):
             r, c = divmod(i, 2) if wide else (i, 0)
             x = m + c * (cw + 20) if wide else m
             y = 70 + r * (ch + 14)
-            pos[sid] = (x, y)
-            els.append(B(sid, x, y, cw, ch, label, "ink", "none", False, 11 if wide else 10))
+            els.append(B(sid, x, y, cw, ch, label, "ink", "none", False, lw))
         rows_n = 3 if wide else 6
         note_y = 70 + rows_n * (ch + 14) + 16
-        els.append(T("note", W / 2, note_y, "", 13 if wide else 11, anchor="middle"))
+        els.append(T("note", W / 2, note_y, "", nw, anchor="middle"))
         caps = [
             "The kernel's I/O subsystem sits between the file system and the drivers. It offers services every device benefits from.",
             "Name resolution: a path like /dev/sda1 or a file name is mapped to a device number, which selects the right driver.",
@@ -516,7 +535,7 @@ def kernel_io():
                 "intro": "Above the drivers, the kernel offers shared services: naming, caching, scheduling, error handling, protection and spooling. Watch each one light up.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=540, narrow=340)
 
 
 # ── 8. Single buffering on the 1997-b-74 numbers ─────────────────────────────
@@ -534,6 +553,9 @@ def single_buffer():
         m = 20 if wide else 10
         gy = 80
         gw = W - 2 * m
+        tw = TITLE_W if wide else TITLE_N
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         # show first 3 records over a 3*step + pr window (ms)
         total_ms = nshow * step + pr
         bars_dev, bars_cpu = [], []
@@ -542,12 +564,12 @@ def single_buffer():
             bars_dev.append(gbar(s, s + step, f"read r{i+1}", "info", "info"))
             bars_cpu.append(gbar(s + step, s + step + pr, f"p{i+1}", "success", "success"))
         els = [
-            T("hd", m, 40, "1997-b-74(b): one read-ahead buffer, first 3 records", 13 if wide else 11, weight="bold"),
-            T("l1", m, gy - 18, "device", 12 if wide else 11, weight="bold"),
+            T("hd", m, 40, "1997-b-74(b): one read-ahead buffer, first 3 records", tw, weight="bold"),
+            T("l1", m, gy - 16, "device", lw, weight="bold"),
             GA("gd", m, gy, gw, 30, 0, total_ms, [bars_dev[0]], cursor=0),
-            T("l2", m, gy + 62, "CPU", 12 if wide else 11, weight="bold"),
-            GA("gc", m, gy + 80, gw, 30, 0, total_ms, [], cursor=0),
-            T("note", W / 2, gy + 80 + 30 + 34, "", 13 if wide else 11, anchor="middle"),
+            T("l2", m, gy + 62, "CPU", lw, weight="bold"),
+            GA("gc", m, gy + 84, gw, 30, 0, total_ms, [], cursor=0),
+            T("note", W / 2, gy + 84 + 30 + 38, "", nw, anchor="middle"),
         ]
         steps = []
         for i in range(nshow):
@@ -572,11 +594,11 @@ def single_buffer():
                                  {"id": "gc", "set": {"bars": bars_cpu, "cursor": total_ms}},
                                  {"id": "note", "set": {"text": f"answer: {total:.3f} s", "weight": "bold", "tone": "success"}}]})
         return {"title": "Single buffering with read-ahead (GATE 1997-b-74b)",
-                "height": int(gy + 80 + 30 + 72),
+                "height": int(gy + 84 + 30 + 70),
                 "intro": f"Record 3200 B, access 10 ms, transfer {t:.0f} ms, process {pr:.0f} ms, 1000 records, ONE buffer that always reads ahead. First {nshow} records shown; the pattern repeats 1000 times.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 9. Buffering strategies compared ─────────────────────────────────────────
@@ -592,6 +614,8 @@ def buffer_types():
     def build(W):
         wide = W > 400
         m = 20 if wide else 10
+        tw = TITLE_W if wide else TITLE_N
+        nw = NOTE_W if wide else NOTE_N
         rows = [["strategy", "total (s)", "how"],
                 ["none", f"{e0:.3f}", "serial"],
                 ["1 buffer", f"{e1:.3f}", "overlap"],
@@ -600,20 +624,20 @@ def buffer_types():
         ty = 76
         note_y = ty + 5 * 26 + 30
         els = [
-            T("hd", W / 2, 40, "GATE 1997-b-74: four ways to read 1000 records of 3200 B", 13 if wide else 11,
+            T("hd", W / 2, 40, "GATE 1997-b-74: four ways to read 1000 records", tw,
               anchor="middle", weight="bold"),
             TB("tb", m, ty, (W - 2 * m) / 3, 26, [rows[0]]),
-            T("note", W / 2, note_y, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, note_y, "", nw, anchor="middle"),
         ]
         caps = [
             "No buffering: every record pays access 10 ms + transfer 4 ms + process 3 ms = 17 ms, all serial: 1000 x 17 ms = 17.000 s (part a).",
             f"One buffer with read-ahead: the device reads record i+1 while the CPU processes record i. Since 14 ms > 3 ms, the device is the bottleneck: 1000 x 14 + 3 = {e1:.3f} s (part b).",
-            f"Two buffers: the device reads into the other buffer while the CPU drains the current one — device and CPU never wait for each other: max(1000 x 14, 14 + 1000 x 3) = {e2:.3f} s. Same here, because the device is the bottleneck.",
+            f"Two buffers: the device reads into the other buffer while the CPU drains the current one: max(1000 x 14 + 3, 14 + 1000 x 3) = {e2:.3f} s. No gain here: with a negligible copy, one buffer already overlaps every read, and the device is the bottleneck.",
             f"Blocking factor 2: one access fetches 2 records (transfer 8 ms), so 500 accesses: 500 x 18 + 6 = {eb2:.3f} s (part c). Fewer accesses is the big win — access time, not transfer, dominates.",
             f"Summary: 17.000 -> {e1:.3f} -> {e2:.3f} -> {eb2:.3f} s. Buffering overlaps CPU and device; blocking cuts the number of accesses. Both matter, access most of all.",
         ]
-        notes = ["serial: 17.000 s", "1 buffer: 14.003 s", "2 buffers: 14.000 s",
-                 "bf=2: 9.006 s", f"17.000 -> {eb2:.3f} s"]
+        notes = ["serial: 17.000 s", f"1 buffer: {e1:.3f} s", f"2 buffers: {e2:.3f} s",
+                 f"bf=2: {eb2:.3f} s", f"17.000 -> {eb2:.3f} s"]
         steps = []
         for i, cap in enumerate(caps):
             hl = [[i + 1, c] for c in range(3)] if i < 4 else [[r, c] for r in range(1, 5) for c in range(3)]
@@ -623,10 +647,10 @@ def buffer_types():
                                        "weight": "bold" if i == 4 else "normal"}}]})
         return {"title": "Buffering and blocking: 17 s down to 9 s for the same file",
                 "height": int(note_y + 30),
-                "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.000 s, 9.006 s.",
+                "intro": "The same 1000 records under four strategies. Watch the totals fill in: 17.000 s, 14.003 s, 14.003 s, 9.006 s.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=560, narrow=340)
 
 
 # ── 10. Spooling ─────────────────────────────────────────────────────────────
@@ -637,16 +661,18 @@ def spooling():
         wide = W > 400
         m = 20 if wide else 10
         qy, sy, py = 80, 220, 320
+        lw = LABEL_W if wide else LABEL_N
+        nw = NOTE_W if wide else NOTE_N
         els = [
-            T("l1", m, 56, "submit queue (in memory)", 12 if wide else 11, weight="bold"),
+            T("l1", m, 56, "submit queue (in memory)", lw, weight="bold"),
             Q("q", m, qy, min(90, (W - 2 * m) / 3), jobs, 3),
-            T("l2", m, sy - 22, "spool area on disk", 12 if wide else 11, weight="bold"),
-            B("spool", m, sy, W - 2 * m, 44, "spool files: job1.out job2.out job3.out", "muted", "none", True, 12 if wide else 10),
-            T("l3", m, py - 22, "line printer (slow, 1 at a time)", 12 if wide else 11, weight="bold"),
-            B("prn", m, py, W - 2 * m, 44, "printing: job1 ...", "muted", "none", False, 12 if wide else 11),
-            AR("a1", "q", "spool", "to disk (fast)"),
-            AR("a2", "spool", "prn", "printed later"),
-            T("note", W / 2, py + 44 + 36, "", 13 if wide else 11, anchor="middle"),
+            T("l2", m, sy - 22, "spool area on disk", lw, weight="bold"),
+            B("spool", m, sy, W - 2 * m, 44, "spool files: job1.out job2.out job3.out", "muted", "none", True, lw - 1),
+            T("l3", m, py - 22, "line printer (slow, 1 at a time)", lw, weight="bold"),
+            B("prn", m, py, W - 2 * m, 44, "printing: job1 ...", "muted", "none", False, lw),
+            AR("a1", "q", "spool"),
+            AR("a2", "spool", "prn"),
+            T("note", W / 2, py + 44 + 36, "", nw, anchor="middle"),
         ]
         steps = [
             {"caption": "Three users finish their programs and each submits print jobs. Without spooling, each would have to WAIT while the slow line printer chews through its output — the terminal is stuck.",
@@ -674,7 +700,7 @@ def spooling():
                 "intro": "Many jobs want the one line printer. Spooling writes each job's output to a disk file first (fast), so submits return at once; a daemon prints the files one by one.",
                 "elements": els, "steps": steps}
 
-    return responsive(build)
+    return responsive(build, wide=480, narrow=340)
 
 
 # ── 11. Disk-block cache ─────────────────────────────────────────────────────
@@ -718,7 +744,7 @@ def cache():
              "patches": [{"id": "note", "set": {"text": f"avg = 0.9*{mem_ms} + 0.1*{disk_ms} = {emat:.2f} ms"}}]},
             {"caption": "Caching works because of locality: programs re-read the same blocks (code, directory entries, just-written data). Writes go to the cache too (write-back) and are flushed later — which is why crash consistency (journaling) matters.",
              "patches": [{"id": "note", "set": {"text": "locality makes the cache pay off", "tone": "info"}}]},
-            {"caption": f"Summary: buffer cache turns repeated disk accesses into memory accesses; average = hit*mem + miss*disk = {emat:.2f} ms here. Buffering (next scene) and caching overlap: buffers smooth one transfer, the cache removes whole transfers.",
+            {"caption": f"Summary: buffer cache turns repeated disk accesses into memory accesses; average = hit*mem + miss*disk = {emat:.2f} ms here. Buffering (previous scenes) and caching overlap: buffers smooth one transfer, the cache removes whole transfers.",
              "patches": [{"id": "note", "set": {"text": f"cache avg {emat:.2f} ms vs disk {disk_ms} ms", "weight": "bold", "tone": "success"}}]},
         ]
         return {"title": "The buffer cache: hits cost memory time, misses cost disk time",
@@ -735,16 +761,18 @@ def blocking_io():
         wide = W > 400
         cx = W / 2
         y = 80
+        nw = NOTE_W if wide else NOTE_N
+        lw = LABEL_W if wide else LABEL_N
         els = [
-            ND("run", cx - 130 if wide else cx - 95, y, 26, "running"),
-            ND("blk", cx + 130 if wide else cx + 95, y, 26, "blocked"),
-            ND("rdy", cx, y + 120 if wide else y + 110, 26, "ready"),
-            ND("eag", cx, y + 230 if wide else y + 220, 26, "EAGAIN", tone="warning"),
-            AR("a1", "run", "blk", "blocking read"),
-            AR("a2", "blk", "rdy", "data arrived"),
-            AR("a3", "rdy", "run", "dispatched", curve=-0.25),
-            AR("a4", "run", "eag", "O_NONBLOCK", "warning", curve=0.3),
-            T("note", cx, y + 320 if wide else y + 310, "", 13 if wide else 11, anchor="middle"),
+            ND("run", cx - 130 if wide else cx - 95, y, 26, "running", size=lw),
+            ND("blk", cx + 130 if wide else cx + 95, y, 26, "blocked", size=lw),
+            ND("rdy", cx, y + 120 if wide else y + 110, 26, "ready", size=lw),
+            ND("eag", cx, y + 230 if wide else y + 220, 26, "EAGAIN", tone="warning", size=lw),
+            AR("a1", "run", "blk"),
+            AR("a2", "blk", "rdy"),
+            AR("a3", "rdy", "run", curve=-0.25),
+            AR("a4", "run", "eag", tone="warning", curve=0.3),
+            T("note", cx, y + 320 if wide else y + 310, "", nw, anchor="middle"),
         ]
         steps = [
             {"caption": "BLOCKING read (the default): the process calls read() on an empty pipe, the kernel finds no data, and moves the process from running to the BLOCKED (waiting) state. The CPU is given to other processes.",

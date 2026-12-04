@@ -2,10 +2,10 @@
  "version": 1,
  "title": "pthread_create and pthread_join: running the program",
  "width": 640,
- "height": 368,
+ "height": 404,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 344,
   "below": 560
  },
  "intro": "A complete POSIX program. Follow the current line: create T1, join it, create T2, join it, and watch the shared variable and the printed output.",
@@ -13,122 +13,123 @@
   {
    "id": "code",
    "type": "code",
-   "x": 20,
+   "x": 16,
    "y": 32,
-   "w": 330,
-   "lineH": 22,
+   "w": 380,
+   "lineH": 24,
    "lines": [
     "int shared = 0;",
-    "void *worker(void *arg) {",
-    "  int id = *(int *)arg;",
+    "void *worker(void *a) {",
+    "  int id = *(int *)a;",
     "  shared += 100;",
-    "  printf(\"thread %d...\", id);",
+    "  printf(...);",
     "  return NULL;",
     "}",
     "int main(void) {",
-    "  pthread_create(&t1, NULL, worker, &a);",
-    "  pthread_join(t1, NULL);",
-    "  pthread_create(&t2, NULL, worker, &b);",
-    "  pthread_join(t2, NULL);",
-    "  printf(\"main: shared = %d\", shared);",
+    "  create(&t1, worker, &a);",
+    "  join(t1);",
+    "  create(&t2, worker, &b);",
+    "  join(t2);",
+    "  printf(main...);",
     "}"
    ],
-   "size": 12,
+   "size": 18,
    "narrow": {
-    "x": 10,
-    "y": 26,
-    "w": 200,
-    "lineH": 19,
+    "x": 8,
+    "y": 24,
+    "w": 236,
+    "lineH": 18,
     "size": 11
    }
   },
   {
    "id": "shr",
    "type": "box",
-   "x": 390,
+   "x": 420,
    "y": 44,
-   "w": 110,
+   "w": 130,
    "h": 44,
    "label": "shared = 0",
    "mono": true,
    "tone": "accent",
-   "size": 12,
+   "size": 16,
    "narrow": {
-    "x": 220,
-    "y": 34,
-    "h": 40,
-    "size": 11
+    "x": 252,
+    "y": 32,
+    "w": 82,
+    "h": 36,
+    "size": 10
    }
   },
   {
    "id": "outlab",
    "type": "text",
-   "x": 390,
-   "y": 118,
+   "x": 420,
+   "y": 122,
    "text": "output:",
-   "size": 12,
+   "size": 16,
    "weight": "bold",
    "narrow": {
-    "x": 220,
-    "y": 100,
-    "size": 11
+    "x": 252,
+    "y": 92,
+    "size": 10
    }
   },
   {
    "id": "out1",
    "type": "text",
-   "x": 390,
-   "y": 140,
+   "x": 420,
+   "y": 146,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 220,
-    "y": 120,
-    "size": 11
+    "x": 252,
+    "y": 112,
+    "size": 10
    }
   },
   {
    "id": "out2",
    "type": "text",
-   "x": 390,
-   "y": 160,
+   "x": 420,
+   "y": 170,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 220,
-    "y": 138,
-    "size": 11
+    "x": 252,
+    "y": 130,
+    "size": 10
    }
   },
   {
    "id": "out3",
    "type": "text",
-   "x": 390,
-   "y": 180,
+   "x": 420,
+   "y": 194,
    "text": "",
-   "size": 12,
+   "size": 16,
    "mono": true,
    "narrow": {
-    "x": 220,
-    "y": 156,
-    "size": 11
+    "x": 252,
+    "y": 148,
+    "size": 10
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 352,
+   "y": 380,
    "text": "",
    "anchor": "middle",
-   "size": 13,
+   "size": 16,
    "weight": "bold",
    "narrow": {
     "x": 170,
-    "y": 316,
-    "size": 11
+    "y": 322,
+    "size": 10
    }
   }
  ],

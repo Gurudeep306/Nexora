@@ -92,6 +92,56 @@ Available (2,1); Need: P0 (3,2), P1 (1,2), P2 (2,1).
 :::
 ::::
 
+::::example{#ex-avail-fast level="easy" title="Computing Available quickly" depth="quick"}
+Three processes share X and Y with totals (9, 7). Allocation: P0 (1,2), P1 (3,1), P2 (2,2). Compute Available.
+
+:::step{why="Available is total minus everything actually held."}
+Σ Allocation = (1+3+2, 2+1+2) = (6, 5), so Available = (9,7) − (6,5) = (3,2).
+:::
+
+:::step{why="Max is not used here."}
+Using Max would give a wrong (smaller) free count — the drawer holds Total − Allocation.
+:::
+
+:::answer
+Available = (3, 2).
+:::
+::::
+
+
+::::example{#ex-need-table-2 level="medium" title="A full Need table for four processes" depth="standard"}
+Four processes share A, B, C with totals (8, 6, 9). Allocation: P0 (1,0,1), P1 (2,1,0), P2 (0,2,1), P3 (1,1,2). Max: P0 (2,1,2), P1 (3,2,1), P2 (1,3,2), P3 (2,2,3). Compute Available and the whole Need table.
+
+:::step{why="Sum the Allocation columns first."}
+Σ Allocation = (4, 4, 4), so Available = (8,6,9) − (4,4,4) = (4,2,5).
+:::
+
+:::step{why="Need is row-wise Max − Allocation."}
+P0 (2,1,2)−(1,0,1) = (1,1,1); P1 (3,2,1)−(2,1,0) = (1,1,1); P2 (1,3,2)−(0,2,1) = (1,1,1); P3 (2,2,3)−(1,1,2) = (1,1,1).
+:::
+
+:::answer
+Available (4,2,5); Need: P0, P1, P2, P3 all (1,1,1).
+:::
+::::
+
+
+::::example{#ex-max-below-alloc level="gate" title="A Max smaller than Allocation is an invalid state" depth="standard"}
+A process declares Max (1,2) but the kernel finds Allocation (2,1) for it. What does Need come out as, and what must the kernel do?
+
+:::step{why="Need = Max − Allocation can go negative."}
+Need = (1,2) − (2,1) = (−1, 1) — a negative component means the declaration was impossible: the process already holds more than it declared it would ever need.
+:::
+
+:::step{why="The kernel rejects the declaration, it does not clamp."}
+A valid Banker's state requires Allocation ≤ Max component-wise; the kernel checks this when the process announces its Max and raises an error otherwise.
+:::
+
+:::answer
+Need = (−1, 1) is impossible; the kernel rejects the Max declaration as invalid (Allocation must be ≤ Max).
+:::
+::::
+
 ## Safe states and safe sequences
 
 :::intuition{#safe-analogy title="The repayment order" depth="standard"}
@@ -115,6 +165,73 @@ The converse is false: an **unsafe** state does not mean deadlock right now — 
 :::note{#unsafe-vs-deadlock-note title="Why it matters in GATE" depth="quick"}
 "Unsafe" and "deadlocked" are different predicates: unsafe = no safe sequence exists; deadlocked = right now, a set of processes each waits for resources held by the others. A safe state is never deadlocked; an unsafe state is not necessarily deadlocked. *Common mistake:* answering "deadlocked" whenever the safety scan fails.
 :::
+
+::::example{#ex-safe-single level="easy" title="One resource type: is it safe?" depth="quick"}
+One resource R with 6 instances. Allocation: P0 1, P1 2, P2 1. Max: P0 4, P1 5, P2 2. Is the state safe? Give a safe sequence.
+
+:::step{why="Available = 6 − 4 = 2. Needs: P0 3, P1 3, P2 1."}
+With Work = 2 only P2's Need (1) fits.
+:::
+
+:::step{why="P2 finishes and releases 1: Work = 3."}
+Now P0 (3) or P1 (3) fits; pick P0: Work = 4, then P1 (3) fits.
+:::
+
+:::answer
+Safe — e.g. P2 → P0 → P1 (also P2 → P1 → P0).
+:::
+::::
+
+
+::::example{#ex-verify-seq level="medium" title="Verifying a claimed safe sequence by hand" depth="standard"}
+Two resource types X, Y with 3 units each. Allocation: P0 (1,1), P1 (1,0), P2 (0,1). Max: P0 (2,2), P1 (2,1), P2 (3,3). A friend claims P1 → P0 → P2 is a safe sequence. Verify each step.
+
+:::step{why="Available = (3,3) − (2,2) = (1,1). Needs: P0 (1,1), P1 (1,1), P2 (3,2)."}
+Work (1,1): P1's Need (1,1) fits — P1 runs first, releases (1,0), Work = (2,1).
+:::
+
+:::step{why="P0's Need (1,1) fits Work (2,1) — P0 runs, releases (1,1), Work = (3,2)."}
+P2's Need (3,2) now fits Work (3,2) — P2 runs. Everyone finished in the claimed order.
+:::
+
+:::answer
+The claim is correct: P1 → P0 → P2 is a safe sequence (Work: (1,1) → (2,1) → (3,2) → (3,3)).
+:::
+::::
+
+
+::::example{#ex-safe-2res level="medium" title="A safe scan with three resource types" depth="standard"}
+Resources X, Y, Z with totals (6, 5, 4). Allocation: P0 (0,1,0), P1 (0,2,0), P2 (0,0,1). Max: P0 (3,2,1), P1 (2,3,1), P2 (2,3,3). Run the safety scan.
+
+:::step{why="Available = (6,5,4) − (0,3,1) = (6,2,3). Needs: P0 (3,1,1), P1 (2,1,1), P2 (2,3,2)."}
+Work (6,2,3): P0 (3,1,1) and P1 (2,1,1) fit; P2 needs 3 of Y and only 2 are free.
+:::
+
+:::step{why="Pick P0: Work = (6,2,3) + (0,1,0) = (6,3,3). Then P1 (2,1,1) fits: Work = (6,5,3). Then P2 (2,3,2) fits."}
+All three finish in order P0 → P1 → P2.
+:::
+
+:::answer
+Safe, with safe sequence P0 → P1 → P2.
+:::
+::::
+
+
+::::example{#ex-safe-no-deadlock level="gate" title="Why a safe state can never deadlock" depth="standard"}
+Using the previous example's state (safe sequence P0 → P1 → P2), argue from the sequence alone that no future request pattern can deadlock it.
+
+:::step{why="P0's Need (3,1,1) fits the current Available (6,2,3), so P0 can always get everything it still needs now."}
+It finishes and releases (0,1,0), so Available only grows.
+:::
+
+:::step{why="Then P1's Need (2,1,1) fits the grown Work (6,3,3), and after P1, P2's Need (2,3,2) fits (6,5,3)."}
+Inductively every process finishes in the sequence order — since requests never exceed Need, no process can ever be blocked forever. No deadlock is reachable.
+:::
+
+:::answer
+The safe sequence is a completion schedule: run the processes in that order and all finish, so deadlock is impossible from a safe state.
+:::
+::::
 
 ## The safety algorithm, row by row
 
@@ -184,6 +301,39 @@ The scan is stuck with P2, P3 unfinished.
 :::trap{#trap-unsafe title="Unsafe does not mean deadlocked" depth="standard"}
 The scan failing means "no order exists in which everyone can finish", not "everyone is blocked right now". GATE 2022 tests exactly this: an unsafe state does not *necessarily* deadlock. Conversely, a deadlocked state is always unsafe (if processes are truly blocked, no one can finish, so no safe sequence exists).
 :::
+
+::::example{#ex-safety-forced level="medium" title="When the first pick is forced" depth="standard"}
+One resource R with 7 instances. Allocation: P0 2, P1 1, P2 2. Max: P0 5, P1 3, P2 5. Which process must go first in every safe sequence?
+
+:::step{why="Available = 7 − 5 = 2. Needs: P0 3, P1 2, P2 3."}
+Work 2 fits only P1 — so every safe sequence starts with P1.
+:::
+
+:::step{why="After P1, Work = 3 and P0 or P2 can go next."}
+The first position is forced; later positions are not.
+:::
+
+:::answer
+P1 must run first in every safe sequence.
+:::
+::::
+
+
+::::example{#ex-safety-count level="gate" title="How many safe sequences does the running example have?" depth="standard"}
+For the lesson's running example (Available (4,1,3)), how many distinct safe sequences exist?
+
+:::step{why="First pass: only P3's Need (3,1,2) fits Work (4,1,3) — every other process needs more B than the 1 free."}
+So all safe sequences start with P3; after P3, Work = (5,2,4).
+:::
+
+:::step{why="Enumerate the valid orders of {P0, P1, P2, P4} against the growing Work."}
+All orders that keep each next Need ≤ Work are valid; counting them (by code, not by hand) gives 16.
+:::
+
+:::answer
+16 distinct safe sequences, every one starting with P3.
+:::
+::::
 
 ## The resource-request algorithm
 
@@ -267,6 +417,39 @@ P0 **waits** (no state change at all, no safety run). When other processes relea
 :::
 ::::
 
+::::example{#ex-request-rollback level="easy" title="A denied request changes nothing" depth="quick"}
+In the running example, P4's request (1,0,2) is denied. Show the real tables are unchanged afterwards.
+
+:::step{why="The pretend-grant built a trial state with Available (3,1,1)."}
+That trial state was unsafe, so it is discarded.
+:::
+
+:::step{why="The kernel never writes the trial values into the real tables."}
+Available stays (4,1,3), Allocation[P4] stays (0,1,2), Need[P4] stays (2,3,3) — verified by re-running the checks on the original state.
+:::
+
+:::answer
+Nothing changes: Available (4,1,3), Allocation[P4] (0,1,2), Need[P4] (2,3,3); P4 waits.
+:::
+::::
+
+
+::::example{#ex-request-two level="gate" title="Two requests arrive; only one may be permitted" depth="standard"}
+Resources X, Y, Z with totals (7, 4, 3). Allocation: P0 (0,0,1), P1 (0,0,1), P2 (2,0,1). Max: P0 (5,2,1), P1 (2,1,2), P2 (4,1,3). Available is (5,4,0). P0 asks (1,0,0) and P1 asks (1,0,0). Which may be permitted?
+
+:::step{why="P0's request: (1,0,0) ≤ Need[P0] (5,2,0) and ≤ Available (5,4,0). Pretend-grant → Available (4,4,0), Need[P0] (4,2,0). Safety: P0 fits, then P1 (2,1,1), then P2 (2,1,2) — safe."}
+P0's request is GRANTED.
+:::
+
+:::step{why="P1's request: (1,0,0) ≤ Need[P1] (2,1,1) and ≤ Available. Pretend-grant → Available (4,4,0), Need[P1] (1,1,1). Safety with Work (4,4,0): P0 needs 5 of X (short), P1 needs 1 of Z (0 free), P2 needs 2 of Z (short) — nobody fits."}
+The trial state is UNSAFE, so P1's request is refused and rolled back.
+:::
+
+:::answer
+Only P0's request may be permitted (GATE 2014 pattern).
+:::
+::::
+
 ## Deadlock detection: when avoidance was not used
 
 :::intuition{#detection-analogy title="The audit" depth="standard"}
@@ -332,6 +515,56 @@ The reduction finishes both.
 :::
 ::::
 
+::::example{#ex-detect-single level="easy" title="Single-instance cycle: deadlock" depth="standard"}
+Single-instance resources R1, R2: R1 → P1, R2 → P2 (assignment edges); P1 claims R2, P2 claims R1. Is anyone deadlocked?
+
+:::step{why="Free instances: R1 0, R2 0."}
+Wait-for graph: P1 → P2 (R2 held by P2) and P2 → P1 (R1 held by P1) — a cycle.
+:::
+
+:::step{why="With exactly one instance per resource, a wait-for cycle IS a deadlock."}
+Detection agrees: Work (0,0) fits nobody's request; P1 and P2 are the deadlocked set.
+:::
+
+:::answer
+Deadlocked: P1 and P2 (the cycle P1 → P2 → P1).
+:::
+::::
+
+
+::::example{#ex-rag-cycle-multi level="gate" title="A wait-for cycle that is NOT a deadlock" depth="standard"}
+R has 1 instance held by P2; S has 2 instances held by P1 and P3. P1 claims R; P2 claims S; P3 claims nothing. The wait-for graph has the cycle P1 → P2 → P1. Deadlocked?
+
+:::step{why="Wait-for edges: P1 → P2 (R held by P2), P2 → P1 and P2 → P3 (S held by P1, P3). The cycle P1 → P2 → P1 exists."}
+But S is multi-instance, so a cycle alone proves nothing.
+:::
+
+:::step{why="Reduction: free R 0, S 0. P3 claims nothing, so P3 can run: it releases one S → free S 1."}
+Then P2's claim on S fits: P2 runs, releases R → free R 1. Then P1's claim on R fits. Everyone finishes: P3 → P2 → P1.
+:::
+
+:::answer
+Not deadlocked — the reduction P3 → P2 → P1 finishes everyone, despite the wait-for cycle (GATE 2022's false statement).
+:::
+::::
+
+
+::::example{#ex-rag-waitfor level="medium" title="Reading the wait-for edges" depth="standard"}
+R has 2 instances held one each by A and B; S has 1 instance held by B. A claims S; B claims one more R. Which wait-for edges exist?
+
+:::step{why="A claims S, held by B → A → B."}
+B claims R; R's holders are A and B, but a process never waits for itself, so B → A.
+:::
+
+:::step{why="So the wait-for graph is A → B → A — a cycle."}
+Free instances are R 0 and S 0 (every instance is assigned). The reduction asks who can run now: A's claim on S needs 1 free S — none; B's claim on R needs 1 free R — none. Nobody can run, so A and B ARE deadlocked here — the cycle is a real deadlock because no instance is free.
+:::
+
+:::answer
+Edges A → B and B → A; with free R 0 and S 0 the reduction is stuck at once, so A and B are deadlocked. (With a free instance the same cycle would not be a deadlock — that is the multi-instance rule.)
+:::
+::::
+
 ### Resource-allocation graphs, walked
 
 :::definition{#rag-reduce term="Reducing a RAG with multiple instances" depth="standard"}
@@ -352,7 +585,7 @@ Resource R has 2 instances, held one each by A and B. Resource S has 1 instance,
 B finishes first.
 :::
 
-:::step{why="A's claim on S can now be met: A runs and releases its R. Free R 2, S 0... after A, everything is released."}
+:::step{why="A's claim on S can now be met (S 1 free): A runs and releases its R. After A, every instance is free again: R 2, S 1."}
 A finishes second.
 :::
 
@@ -387,6 +620,56 @@ Now detection: P3's request (0,1,1) fits, then P1 (1,2,0), then P0 — everyone 
 
 :::answer
 Abort **P2** (cost 1); one abort clears the deadlock. (Rolling P1 back to a checkpoint holding (1,0,1) instead would also work, releasing (1,0,0) — rollback costs the redo of P1's work after the checkpoint.)
+:::
+::::
+
+::::example{#ex-recovery-abort-all level="easy" title="Aborting all deadlocked processes" depth="quick"}
+Detection found P0, P1, P2 deadlocked with abort costs P0 4, P1 2, P2 1. The kernel aborts all three. What is the total cost, and what is left?
+
+:::step{why="Total cost = 4 + 2 + 1 = 7."}
+All deadlocked processes are gone, so no wait-for cycle among them can survive.
+:::
+
+:::step{why="Their allocations are released to Available."}
+Re-running detection on the survivors finds nobody deadlocked.
+:::
+
+:::answer
+Total cost 7; after aborting all three, no deadlock remains.
+:::
+::::
+
+
+::::example{#ex-recovery-preempt level="medium" title="Preemption can starve a victim" depth="standard"}
+A deadlock involves P_a (cost 1) and P_b (cost 5). Preemption repeatedly snatches a resource from the lowest-cost victim. What happens if there is no starvation protection?
+
+:::step{why="Each preemption round picks the cheapest victim — always P_a (cost 1)."}
+P_a loses its resource, redoes its work, and is the cheapest again next round.
+:::
+
+:::step{why="Without a rule like 'a victim must not be picked twice in a row', P_a may be preempted forever."}
+That is starvation: P_a never finishes while the system progresses.
+:::
+
+:::answer
+P_a can be preempted indefinitely — preemption needs starvation protection (e.g. a victim-selection rule that rotates).
+:::
+::::
+
+
+::::example{#ex-recovery-one-insufficient level="gate" title="One abort may not be enough" depth="standard"}
+Single-instance resources R1–R4 held by P1–P4; claims P1→R2, P2→R3, P2→R4, P3→R1, P4→R2. Wait-for cycles: P1→P2→P3→P1 and P2→P4→P2, so all four are deadlocked. Does aborting P1 alone free the system? Does aborting P2?
+
+:::step{why="Abort P1: remaining edges P2→P3, P2→P4, P3→(gone), P4→P2 — the cycle P2 → P4 → P2 survives."}
+Still deadlocked, so a single abort of P1 is NOT enough.
+:::
+
+:::step{why="Abort P2: remaining edges are P3 → P1 and P4 → (gone); P1's target is gone too."}
+No cycle remains — the system is deadlock free. (Equally, aborting P1 and P4 together works.)
+:::
+
+:::answer
+Aborting P1 alone does not suffice (P2↔P4 survives); aborting P2 alone does (GATE 2025 pattern).
 :::
 ::::
 
@@ -472,6 +755,39 @@ $x_p + x_q < \\min_k y_k$ — only p and q can complete; the rest are stuck (opt
 :::
 ::::
 
+::::example{#ex-min-units-unequal level="easy" title="Unequal peaks" depth="quick"}
+Three processes have peak demands 2, 3 and 4 on one resource type. Minimum units for a deadlock-free guarantee?
+
+:::step{why="Worst case: each holds peak−1: 1 + 2 + 3 = 6 held, nothing free."}
+That deadlocks iff m ≤ 6.
+:::
+
+:::step{why="Guarantee needs one more: m ≥ Σ(sᵢ−1) + 1 = 7."}
+With 7 units, even the worst case leaves 1 free.
+:::
+
+:::answer
+7 units.
+:::
+::::
+
+
+::::example{#ex-largest-k level="medium" title="Largest safe K for four processes" depth="standard"}
+Four processes share 10 units of one resource; each requests one unit at a time. What is the largest K such that 'each process needs at most K' is still guaranteed deadlock-free?
+
+:::step{why="Need n(K−1) < m: 4(K−1) < 10 → K−1 < 2.5 → K ≤ 3."}
+K = 3: worst case holds 8, leaves 2 free — safe.
+:::
+
+:::step{why="K = 4 would let all 10 be held with everyone still wanting more."}
+So K = 4 is not guaranteed; K = 3 is the largest.
+:::
+
+:::answer
+K = 3.
+:::
+::::
+
 ## The kernel's view: the safety check in C
 
 Everything above is what the kernel actually runs. Here is the safety algorithm as a small, complete C program on a 3-process, 2-resource state (Allocation {{0,1},{2,0},{3,0}}, Max {{7,5},{3,2},{6,4}}, totals (7,5)). It prints the order in which processes can finish, or UNSAFE:
@@ -545,6 +861,56 @@ Sequence P1 → P2 → P0, matching the program's output.
 
 :::answer
 Available (2,4); safe sequence P1 → P2 → P0; output ends with "SAFE: all 3 processes can finish".
+:::
+::::
+
+::::example{#ex-c-unsafe level="easy" title="The same C program on an unsafe state" depth="quick"}
+Change the C program's alloc to {{0,1},{2,0},{5,0}} (totals still (7,5), same Max). What does the program print?
+
+:::step{why="Available = (7,5) − (7,1) = (0,4). Needs: P0 (7,4), P1 (1,2), P2 (1,4)."}
+Work (0,4): P1 needs 1 of A — short; P2 needs 1 of A — short; P0 needs 7 of A — short. Nobody fits.
+:::
+
+:::step{why="The pick loop finds no process, so it prints UNSAFE and returns."}
+No state was modified — Work was only a copy.
+:::
+
+:::answer
+available = (0, 4), then "UNSAFE: no process can finish".
+:::
+::::
+
+
+::::example{#ex-c-release level="medium" title="Releasing Allocation, not Need" depth="standard"}
+In the C program's run, after P1 is picked, why does Work become (4,4) and not (3,6)?
+
+:::step{why="Work before the pick is (2,4); P1's Need is (1,2) and its Allocation is (2,0)."}
+The line work += alloc[pick] adds the ALLOCATION: Work = (2,4) + (2,0) = (4,4).
+:::
+
+:::step{why="Adding Need instead would give (3,6), which overcounts: Need is what P1 could still ask for, not what it holds."}
+Only held resources are returned when a process finishes.
+:::
+
+:::answer
+Work = (4,4) because a finished process releases its Allocation (2,0), not its Need (1,2).
+:::
+::::
+
+
+::::example{#ex-c-copy level="gate" title="Why the safety check works on a copy" depth="standard"}
+In the request algorithm, the pretend-grant runs safety on a trial state. In the C code, the same idea is Work = avail. Why must Work be a copy?
+
+:::step{why="If the scan failed and the real Available had been modified, the kernel could not roll back."}
+With Work as a copy, a failed scan changes nothing — rollback is free.
+:::
+
+:::step{why="Verify numerically on the running example: P4's denied request (1,0,2) leaves Available at (4,1,3), not the trial (3,1,1)."}
+The copy is exactly what makes 'pretend, test, then commit or discard' possible.
+:::
+
+:::answer
+Work is a copy of Available so a failed safety scan can be discarded without touching the real state; after P4's denial, Available is still (4,1,3).
 :::
 ::::
 
@@ -680,6 +1046,144 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::
 
 :::practice{id="nx-os-04-02-q14" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-04-02-q60" depth="standard"}
 :::
 
 ## Summary

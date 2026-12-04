@@ -1,0 +1,429 @@
+{
+ "version": 1,
+ "title": "Simplifying an expression with the laws, one step at a time",
+ "width": 640,
+ "height": 420,
+ "narrow": {
+  "width": 360,
+  "height": 384
+ },
+ "intro": "The expression x′y′ + xy + x′y will be rewritten step by step down to x′ + y, each step naming the law used.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 24,
+   "text": "Simplifying x′y′ + xy + x′y step by step",
+   "anchor": "middle",
+   "size": 17,
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "headn",
+   "type": "text",
+   "x": 180.0,
+   "y": 24,
+   "text": "Simplify x′y′+xy+x′y",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320.0,
+   "y": 58,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "tone": "accent",
+   "narrow": {
+    "x": 180.0,
+    "y": 56,
+    "size": 14
+   }
+  },
+  {
+   "id": "s0",
+   "type": "text",
+   "x": 60,
+   "y": 100,
+   "text": "x'y' + xy + x'y",
+   "size": 17,
+   "mono": true,
+   "tone": "ink",
+   "narrow": {
+    "x": 40,
+    "y": 92,
+    "size": 15
+   }
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 60,
+   "y": 160,
+   "text": "x'y' + x'y + xy",
+   "size": 17,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 40,
+    "y": 146,
+    "size": 15
+   }
+  },
+  {
+   "id": "a1",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     116
+    ],
+    [
+     320.0,
+     144
+    ]
+   ],
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      106
+     ],
+     [
+      180.0,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 60,
+   "y": 220,
+   "text": "x'(y' + y) + xy",
+   "size": 17,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 40,
+    "y": 200,
+    "size": 15
+   }
+  },
+  {
+   "id": "a2",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     176
+    ],
+    [
+     320.0,
+     204
+    ]
+   ],
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      160
+     ],
+     [
+      180.0,
+      186
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "x": 60,
+   "y": 280,
+   "text": "x' + xy",
+   "size": 17,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 40,
+    "y": 254,
+    "size": 15
+   }
+  },
+  {
+   "id": "a3",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     236
+    ],
+    [
+     320.0,
+     264
+    ]
+   ],
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      214
+     ],
+     [
+      180.0,
+      240
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "type": "text",
+   "x": 60,
+   "y": 340,
+   "text": "x' + y",
+   "size": 17,
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 40,
+    "y": 308,
+    "size": 15
+   }
+  },
+  {
+   "id": "a4",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     296
+    ],
+    [
+     320.0,
+     324
+    ]
+   ],
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      268
+     ],
+     [
+      180.0,
+      294
+     ]
+    ]
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "text",
+   "x": 320.0,
+   "y": 392,
+   "text": "",
+   "anchor": "middle",
+   "size": 15,
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "y": 352,
+    "size": 14
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start: x'y' + xy + x'y. No single law applies yet — look for a pair of terms sharing a literal.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cap",
+     "set": {
+      "text": "start"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 1: x'y' + xy + x'y → x'y' + x'y + xy — commutativity: reorder the terms.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cap",
+     "set": {
+      "text": "commutativity: reorder the terms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 2: x'y' + x'y + xy → x'(y' + y) + xy — factor x′ out of the first two terms (distributivity).",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cap",
+     "set": {
+      "text": "factor x′ out of the first two terms (distributivity)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 3: x'(y' + y) + xy → x' + xy — y′ + y = 1 (complement), so x′·1 = x′ (identity).",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cap",
+     "set": {
+      "text": "y′ + y = 1 (complement), so x′·1 = x′ (identity)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Step 4: x' + xy → x' + y — redundant literal: x′ + xy = x′ + y.",
+   "patches": [
+    {
+     "id": "a4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "cap",
+     "set": {
+      "text": "redundant literal: x′ + xy = x′ + y"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "x′ + y is the simplest sum of products: a truth table over all 4 rows confirms every step was an identity.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "verdict",
+     "set": {
+      "text": "x′y′ + xy + x′y = x′ + y  ✓ (all 4 rows agree)",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -233,6 +233,9 @@ other values. For two or three variables this is often the fastest proof of all.
 :::viz{#laws-viz spec="law-cards" mode="animate" depth="standard"}
 :::
 
+:::viz{#truth-viz spec="truth-fill" mode="animate" depth="standard"}
+:::
+
 :::trick{#trick-absorb-scan title="Scan for absorption before expanding" depth="standard"}
 Before multiplying anything out, scan the expression for two patterns: a term that contains another
 whole term (absorb it: $x + xy = x$), and a literal whose complement stands alone (delete it:
@@ -262,6 +265,9 @@ truth table is a valid proof.
 
 A minimal form need not be unique (Chapter 3), so options in GATE are compared by checking rows, not
 by matching letters.
+:::
+
+:::viz{#simplify-viz spec="simplify-steps" mode="animate" depth="standard"}
 :::
 
 ### Worked examples: simplifying with the laws
@@ -347,6 +353,38 @@ Simplify $AB + AB' + A'B$.
 
 :::answer
 $AB + AB' = A$, then $A + A'B = A + B$ (redundant literal). Answer $A + B$.
+:::
+::::
+
+
+::::example{#ex-simp-chain level="medium" title="Absorb, then apply the redundant-literal rule" depth="standard"}
+Simplify $A' + AB + A'B'$.
+
+:::step{why="Absorption: $A' + A'B' = A'$, so the third term disappears."}
+$A' + AB + A'B' = A' + AB$.
+:::
+
+:::step{why="Redundant literal: $A' + AB = A' + B$ (the $A$ is redundant because $A'$ is already there)."}
+Result: $A' + B$.
+:::
+
+:::answer
+$A' + B$ (a truth table over all 4 rows of $A, B$ confirms it).
+:::
+::::
+
+::::example{#ex-simp-pos level="gate" title="A product of sums that collapses" depth="standard"}
+Simplify $(A + B)(A + B')$.
+
+:::step{why="Distributivity in the other direction: $(A + B)(A + B') = A + BB'$."}
+Expand: $AA + AB' + AB + BB' = A + A(B + B') + BB' = A + A + 0 = A$.
+:::
+
+:::step{why="Shortest path: $BB' = 0$ and $A + 0 = A$."}
+:::
+
+:::answer
+$A$.
 :::
 ::::
 
@@ -483,6 +521,37 @@ Dual $x'y'$, complement $xy$; three different functions ($f$ is NAND, its dual N
 $(x + y)' = x'y'$ and $(xy)' = x' + y'$. To complement any expression, swap every operator and
 complement every literal; the complement is the dual with complemented literals.
 :::
+
+
+::::example{#ex-dm-nested level="medium" title="Complement of a sum containing a product" depth="standard"}
+Find $(xy + z)'$.
+
+:::step{why="De Morgan on the outer sum: $(xy + z)' = (xy)' \cdot z'$."}
+Apply De Morgan again inside: $(xy)' = x' + y'$.
+:::
+
+:::step{why="Sanity check on row $x=1, y=0, z=0$: LHS $(0 + 0)' = 1$; RHS $(0 + 1) \cdot 1 = 1$. All 8 rows agree."}
+:::
+
+:::answer
+$(xy + z)' = (x' + y')z'$.
+:::
+::::
+
+::::example{#ex-dm-double level="gate" title="Two nested complements cancel only the operators" depth="standard"}
+Find $((A + B)' + C)'$.
+
+:::step{why="De Morgan on the outer sum: $((A + B)' + C)' = (A + B)'' \cdot C'$."}
+The double complement $(A + B)'' = A + B$ (involution).
+:::
+
+:::step{why="Check row $A=1, B=0, C=0$: LHS $((1)' + 0)' = 1$; RHS $(1 + 0) \cdot 1 = 1$. $ABC'$ would give $0$ there — wrong."}
+:::
+
+:::answer
+$((A + B)' + C)' = (A + B)C'$ — NOT $ABC'$; only the outer operators flipped twice.
+:::
+::::
 
 ## The consensus theorem
 
@@ -631,6 +700,22 @@ The consensus of $xy$ and $x'z$ is $yz$, and $xy + x'z + yz = xy + x'z$ (dual:
 $(x + y)(x' + z)(y + z) = (x + y)(x' + z)$). It can be dropped, or added to make factoring possible.
 :::
 
+
+::::example{#ex-cons-4var level="gate" title="Consensus with a fourth variable attached" depth="standard"}
+Is $BCD$ redundant in $AB + A'C + BCD$?
+
+:::step{why="The consensus of $AB$ and $A'C$ is $BC$; any term containing $BC$ (here $BCD = BC \cdot D$) is redundant."}
+$AB + A'C + BCD = AB + A'C + BC + BCD = AB + A'C + BC = AB + A'C$.
+:::
+
+:::step{why="Spot check on row $A=0, B=1, C=1, D=1$: LHS $0 + 0 + 1 = 1$; without $BCD$ still $1$. On row $A=1, B=0, C=0, D=1$: both sides $0$."}
+:::
+
+:::answer
+Yes: $AB + A'C + BCD = AB + A'C$ (checked on all 16 rows of $A, B, C, D$).
+:::
+::::
+
 ## Shannon expansion
 
 :::intuition{#shannon-intuition title="Ask one question, then deal with the two cases" depth="standard"}
@@ -774,6 +859,22 @@ $f = x' f|_{x=0} + x f|_{x=1}$, and dually $f = (x + f|_{x=0})(x' + f|_{x=1})$. 
 $x$ cannot be dropped.
 :::
 
+
+::::example{#ex-sh-cofactor level="medium" title="Cofactors of XOR" depth="standard"}
+Expand $f = A'B + AB'$ (the XOR) on the variable $A$ using Shannon's expansion.
+
+:::step{why="$f = A' \cdot f(0, B) + A \cdot f(1, B)$ where $f(0, B) = B$ and $f(1, B) = B'$."}
+$f = A'B + AB'$.
+:::
+
+:::step{why="Verify on row $A=1, B=0$: the expansion gives $1 \cdot f(1,0) = B' = 1$; the original gives $AB' = 1$. ✓"}
+:::
+
+:::answer
+$f(0,B) = B$, $f(1,B) = B'$, and $f = A'B + AB'$ — expanding on $A$ reproduced the XOR. (Expanding on $B$ gives $f = B'A + BA'$, the same function.)
+:::
+::::
+
 ## Proving and disproving identities
 
 :::intuition{#prove-intuition title="One counterexample sinks a claim; a proof must cover every case" depth="standard"}
@@ -881,6 +982,22 @@ Note the difference: the dual of the right side $x + y$ is $xy$, while its compl
 
 :::answer
 $x(x' + y) = xy$ (the dual redundant-literal rule), true by the duality principle.
+:::
+::::
+
+
+::::example{#ex-pd-xnor level="gate" title="Prove an identity by expanding the product" depth="standard"}
+Decide whether $(x + y)(x' + y') = xy' + x'y$.
+
+:::step{why="Expand the left side: $xx' + xy' + x'y + yy'$."}
+$xx' = 0$ and $yy' = 0$, leaving $xy' + x'y$.
+:::
+
+:::step{why="Cross-check on row $x=1, y=0$: LHS $(1)(1) = 1$; RHS $1 \\cdot 1 + 0 = 1$. On row $x=1, y=1$: LHS $0$, RHS $0$."}
+:::
+
+:::answer
+The identity holds (it is the XNOR written as a sum of products; a 4-row truth table agrees).
 :::
 ::::
 
@@ -1032,6 +1149,22 @@ A sum is 0 iff every term is 0; a product is 1 iff every factor is 1. $f = g \if
 can never cancel a term from both sides.
 :::
 
+
+::::example{#ex-eq-or level="easy" title="OR is 1 but AND is 0" depth="standard"}
+Solve the system $A + B = 1$, $AB = 0$.
+
+:::step{why="$AB = 0$ rules out $A = B = 1$."}
+$A + B = 1$ rules out $A = B = 0$.
+:::
+
+:::step{why="Enumerate the remaining rows: $(0,1)$: $AB = 0$ ✓, $A+B = 1$ ✓. $(1,0)$: ✓, ✓. Both work."}
+:::
+
+:::answer
+Exactly two solutions: $(A, B) = (0, 1)$ and $(1, 0)$ — the XOR condition.
+:::
+::::
+
 ## GATE questions on this lesson
 
 All twelve previous-year questions, roughly from the easiest to the hardest. Try each before opening
@@ -1103,6 +1236,159 @@ care.
 :::
 
 :::practice{id="nx-dl-02-02-q09" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q10" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q11" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q12" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q13" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q14" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q15" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q16" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q17" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q18" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q19" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q20" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q21" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q22" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q23" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q24" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q25" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q26" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q27" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q28" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q29" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q30" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q31" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q32" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q33" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q34" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q35" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q36" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q37" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q38" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q39" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q40" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q41" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q42" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q43" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q44" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q45" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q46" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q47" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q48" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q49" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q50" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q51" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q52" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q53" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q54" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q55" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q56" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q57" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q58" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q59" depth="standard"}
+:::
+
+:::practice{id="nx-dl-02-02-q60" depth="standard"}
 :::
 
 ## Summary

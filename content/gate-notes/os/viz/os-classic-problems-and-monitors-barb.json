@@ -2,7 +2,7 @@
  "version": 1,
  "title": "The sleeping barber",
  "width": 640,
- "height": 654,
+ "height": 419,
  "narrow": {
   "width": 340,
   "height": 256,
@@ -109,27 +109,9 @@
    "x": 20.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
-    "P(customers)",
-    "P(mutex)",
-    "waiting--",
-    "V(mutex)",
-    "cut hair",
-    "V(barbers)",
-    "P(customers)",
-    "P(mutex)",
-    "waiting--",
-    "V(mutex)",
-    "cut hair",
-    "V(barbers)",
-    "P(customers)",
-    "P(mutex)",
-    "waiting--",
-    "V(mutex)",
-    "cut hair",
-    "V(barbers)",
-    "P(customers)",
+    "loop: P(customers)",
     "P(mutex)",
     "waiting--",
     "V(mutex)",
@@ -137,7 +119,7 @@
     "V(barbers)"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
@@ -146,7 +128,7 @@
    "x": 324.0,
    "y": 152,
    "w": 296.0,
-   "lineH": 16,
+   "lineH": 21,
    "lines": [
     "P(mutex)",
     "if waiting < 2:",
@@ -157,14 +139,14 @@
     "else: leave"
    ],
    "current": 0,
-   "size": 11,
+   "size": 13,
    "only": "wide"
   },
   {
    "id": "now",
    "type": "text",
    "x": 20,
-   "y": 554,
+   "y": 319,
    "text": "",
    "size": 12,
    "weight": "bold",
@@ -178,7 +160,7 @@
    "id": "out",
    "type": "text",
    "x": 20,
-   "y": 576,
+   "y": 341,
    "text": "",
    "size": 13,
    "mono": true,
@@ -192,7 +174,7 @@
    "id": "var0",
    "type": "box",
    "x": 20,
-   "y": 598,
+   "y": 363,
    "w": 112,
    "h": 32,
    "label": "waiting = 0",
@@ -209,7 +191,7 @@
    "id": "var1",
    "type": "box",
    "x": 142,
-   "y": 598,
+   "y": 363,
    "w": 112,
    "h": 32,
    "label": "haircuts = 0",
@@ -226,7 +208,7 @@
    "id": "var2",
    "type": "box",
    "x": 264,
-   "y": 598,
+   "y": 363,
    "w": 112,
    "h": 32,
    "label": "turned_away = 0",
@@ -1290,7 +1272,7 @@
     {
      "id": "code0",
      "set": {
-      "current": 6
+      "current": 0
      }
     },
     {
@@ -1380,7 +1362,7 @@
     {
      "id": "code0",
      "set": {
-      "current": 7
+      "current": 1
      }
     },
     {

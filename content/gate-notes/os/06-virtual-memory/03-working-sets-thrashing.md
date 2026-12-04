@@ -92,12 +92,65 @@ Locality of reference implies that the next page reference of a process:
 (c) will always be to a page already in memory;
 (d) will always cause a page fault.
 
-:::step{why="Locality is an empirical tendency, never a guarantee: 'likely', not 'always'. And a resident page does not imply the next reference hits it; a fault is the opposite of what locality predicts."}
+:::step{why="Locality is an empirical tendency, never a guarantee: 'likely', not 'always'."}
+Options (a), (c) and (d) all replace 'likely' with 'always', which locality does not promise.
+:::
+
+:::step{why="A resident page does not imply the next reference hits it, and locality certainly does not predict faults — it predicts the opposite: repeats of recent pages."}
 Only (b) states the tendency correctly.
 :::
 
 :::answer
 (b). GATE 1997's key. (a), (c) and (d) all replace 'likely' with 'always', which locality does not promise.
+:::
+::::
+
+::::example{#ex-locality-2 level="easy" title="Distinct pages in the window" depth="standard"}
+Reference string 3, 3, 4, 3, 4 with $\\Delta = 3$. How many DISTINCT pages are in $W(5, 3)$, and how many of the 5
+references fault?
+
+:::step{why="W(5,3) is the set of distinct pages among the last 3 references (t = 3, 4, 5): {4, 3, 4} collapses to {3, 4}."}
+|W(5,3)| = 2.
+:::
+
+:::step{why="Fault iff the page is not in the previous window: t=1 page 3 faults (empty), t=2 hit, t=3 page 4 not in {3} faults, t=4 page 3 IS in {3,4} hit, t=5 page 4 IS in {4,3} hit."}
+Faults: 2.
+:::
+
+:::answer
+|W(5,3)| = 2 distinct pages; 2 faults out of 5 references.
+:::
+::::
+
+::::example{#ex-locality-3 level="medium" title="A tight loop faults rarely" depth="standard"}
+Reference string a, b, a, b, c with $\\Delta = 2$. Count the faults.
+
+:::step{why="t=1 a faults (empty window); t=2 b not in {a} faults; t=3 a IS in {a,b} hit; t=4 b IS in {a,b} hit."}
+t=1..4: 2 faults, 2 hits.
+:::
+
+:::step{why="t=5: c is not in W(4,2) = {a,b} -> fault."}
+Total 3 faults.
+:::
+
+:::answer
+3 faults (a, b, c first touches); the a/b alternation never faults because both pages stay in the Δ = 2 window.
+:::
+::::
+
+::::example{#ex-locality-4 level="gate" title="A third page breaks the alternation" depth="standard"}
+Reference string 1, 2, 1, 3, 2, 1 with $\\Delta = 2$. Count the faults.
+
+:::step{why="Δ = 2 holds only two pages. t=1: 1 faults. t=2: 2 faults. t=3: 1 ∈ {1,2} hit. t=4: 3 ∉ {2,1} fault."}
+t=1..4: 3 faults, 1 hit.
+:::
+
+:::step{why="t=5: 2 ∉ W(4,2) = {1,3} -> fault. t=6: 1 ∉ W(5,2) = {3,2} -> fault. A third page pushes the older ones out of the window, so even returning pages fault."}
+Total 5 faults out of 6 references.
+:::
+
+:::answer
+5 faults. With a window smaller than the loop's page span, locality stops helping — the working set has outgrown Δ.
 :::
 ::::
 
@@ -178,6 +231,39 @@ Faults: 2 (page 5 at t=1, page 6 at t=5).
 :::
 ::::
 
+::::example{#ex-ws-distinct level="medium" title="Repeats count once in the set" depth="standard"}
+Reference string 2, 2, 2, 3, 2 with $\\Delta = 3$. Give the faults and the frame need after each reference.
+
+:::step{why="t=1: 2 faults, W = {2}. t=2, t=3: 2 ∈ {2} -> hits, W stays {2} (the set does not grow on repeats)."}
+Sizes so far: 1, 1, 1.
+:::
+
+:::step{why="t=4: 3 ∉ {2} -> fault, W = {2,3}. t=5: 2 ∈ {2,3} -> hit, W = {2,3}."}
+Faults: 2; sizes: 1, 1, 1, 2, 2 — average 1.4 frames.
+:::
+
+:::answer
+2 faults; frames needed after each reference: 1, 1, 1, 2, 2 (average 1.4).
+:::
+::::
+
+::::example{#ex-ws-avg level="gate" title="Average frames over a full cycle" depth="standard"}
+Reference string 1, 2, 3, 4, 1, 2, 3, 4 with $\\Delta = 4$. Give the faults, |W| after each reference, and the
+average frames.
+
+:::step{why="t=1..4: pages 1, 2, 3, 4 each fault on first touch (window too small to contain them before). Sizes 1, 2, 3, 4."}
+4 faults so far.
+:::
+
+:::step{why="t=5..8: each page IS in W(t−1,4) = {1,2,3,4} -> all hit; |W| stays 4. Average = (1+2+3+4+4+4+4+4)/8 = 26/8."}
+4 faults, 4 hits; average 3.25 frames.
+:::
+
+:::answer
+4 faults; sizes 1, 2, 3, 4, 4, 4, 4, 4; average 3.25 frames — a Δ that covers the whole loop makes every repeat a hit.
+:::
+::::
+
 :::note{#recap-ws title="Recap" depth="quick"}
 $W(t, \\Delta)$ = distinct pages among the last $\\Delta$ references. A reference faults iff its page is not in
 $W(t-1, \\Delta)$; afterwards the process needs $|W(t, \\Delta)|$ frames. Locality is why $|W|$ stays small.
@@ -222,12 +308,67 @@ slow.
 Which statement about thrashing is true? (a) it reduces page I/O; (b) it decreases the degree of
 multiprogramming; (c) it implies excessive page I/O; (d) it improves system performance.
 
-:::step{why="Thrashing = the system is almost entirely busy with page faults: page I/O is excessive, performance collapses. The degree of multiprogramming is an OS decision, not a consequence of thrashing."}
+:::step{why="Thrashing = the system is almost entirely busy with page faults: page I/O is excessive and performance collapses."}
+Options (a) and (d) are backwards.
+:::
+
+:::step{why="The degree of multiprogramming is an OS decision (suspend), not a consequence of thrashing, so (b) is false too."}
 Only (c) is true.
 :::
 
 :::answer
 (c). GATE 1997's key.
+:::
+::::
+
+::::example{#ex-thrash-signs level="easy" title="Reading the utilisation collapse" depth="standard"}
+A 100-frame machine with 10-page working sets shows CPU utilisation 95% at DMP 5 and 4% at DMP 30. What is
+happening at DMP 30, and what should the OS do?
+
+:::step{why="The knee is at d* = floor(100/10) = 10. At DMP 30 each process gets 100//30 = 3 frames < 10: the working sets do not fit — faults dominate, utilisation collapses."}
+At DMP 30 the system is thrashing.
+:::
+
+:::step{why="Load control: suspend (swap out) processes until Σ WS of the running set fits the frames again."}
+Suspend processes to bring the DMP back below the knee.
+:::
+
+:::answer
+Thrashing past the knee; the OS should reduce the DMP (suspend processes) so the survivors fit their working sets.
+:::
+::::
+
+::::example{#ex-thrash-dmp level="medium" title="Does thrashing lower the DMP by itself?" depth="standard"}
+True or false: while a system thrashes, the degree of multiprogramming automatically falls until the thrashing
+stops.
+
+:::step{why="Thrashing is a state of excessive page I/O; nothing in it removes processes from memory. The scheduler keeps all d processes resident — that is exactly why it stays thrashing."}
+False by itself.
+:::
+
+:::step{why="Only the OS's deliberate load control (working-set strategy / PFF) suspends a process and lowers the DMP."}
+The OS must suspend processes; thrashing alone just makes everything slow.
+:::
+
+:::answer
+False — reducing the DMP is the OS's deliberate response, not a consequence of thrashing (GATE 1997's trap option).
+:::
+::::
+
+::::example{#ex-thrash-rate level="medium" title="Fault rate of a starved process" depth="standard"}
+A process cycles through 8 pages (references 0,1,…,7,0,1,2,3) but has only 3 frames, FIFO. What is its page-fault
+frequency over these 12 references?
+
+:::step{why="With 3 frames and an 8-page cycle, every reference finds its page evicted: 12 faults in 12 references."}
+PFF = 12/12 = 1.0.
+:::
+
+:::step{why="PFF ≈ 1 means the CPU spends all its time in the fault handler — the definition of thrashing for this process."}
+A fault rate of 1.0 is maximal thrashing.
+:::
+
+:::answer
+PFF = 1.0 — every single reference faults; the process is thrashing.
 :::
 ::::
 
@@ -269,8 +410,12 @@ CPU work done; past the knee it means less.
 A machine has 100 frames. Every process has a working set of 10 pages. At which degree of multiprogramming does
 thrashing begin?
 
-:::step{why="Frames per process = F/d; thrashing when F/d < w, i.e. d > F/w."}
-$d^* = \\lfloor 100/10 \\rfloor = 10$: at d = 10 each gets exactly 10 frames (OK); at d = 11 each gets 9 < 10 -> thrashing.
+:::step{why="Frames per process = floor(F/d); thrashing starts at the first d with floor(F/d) < w."}
+$d^* = \\lfloor 100/10 \\rfloor = 10$.
+:::
+
+:::step{why="At d = 10 each process gets exactly 10 frames (OK); at d = 11 each gets floor(100/11) = 9 < 10 -> thrashing."}
+Thrashing begins at d = 11.
 :::
 
 :::answer
@@ -299,12 +444,32 @@ Thrashing; the OS should reduce the DMP (suspend processes) — utilisation reco
 A machine has 96 frames; each of the running processes needs 8 pages. For DMP = 1, 6, 12, 13, give frames per
 process and say whether thrashing is expected.
 
-:::step{why="frames each = floor(96/d) (remainder free); thrashing when frames each < 8."}
-d=1: 96; d=6: 16; d=12: 8; d=13: 7.
+:::step{why="frames each = floor(96/d); thrashing when frames each < 8."}
+Compute: d=1: 96; d=6: 16; d=12: 8; d=13: 7.
+:::
+
+:::step{why="96, 16 and 8 are all >= 8, so d = 1, 6, 12 are safe; 7 < 8, so d = 13 thrashes."}
+See the answer.
 :::
 
 :::answer
 d = 1, 6, 12 are safe (96, 16, 8 ≥ 8); d = 13 gives 7 < 8 frames each — thrashing expected.
+:::
+::::
+
+::::example{#ex-knee-2 level="gate" title="Knee at F = 200, w = 16" depth="standard"}
+A machine has 200 frames; every process's working set is 16 pages. At which DMP does thrashing begin?
+
+:::step{why="Knee d* = floor(200/16) = 12: at d = 12 each process gets 200//12 = 16 frames — exactly enough."}
+d = 12 is the last safe value.
+:::
+
+:::step{why="At d = 13 each gets 200//13 = 15 < 16 frames: the working sets no longer fit — every access faults."}
+Thrashing begins at d = 13.
+:::
+
+:::answer
+Knee at 12; thrashing from DMP 13.
 :::
 ::::
 
@@ -358,12 +523,50 @@ Suspend the process with WS 5; running sum 7 ≤ 10, with 3 frames spare.
 Two processes run with working sets of 6 and 4 pages on a 16-frame machine; a third process (WS 5) is suspended.
 May the OS resume it?
 
-:::step{why="Running sum = 6 + 4 = 10 ≤ 16; spare = 16 − 10 = 6 ≥ 5 = the suspended process's WS."}
+:::step{why="Running sum = 6 + 4 = 10 ≤ 16; spare = 16 − 10 = 6, and the suspended process's WS is 5 ≤ 6."}
+The initiate rule (spare frames ≥ the waiting working set) is satisfied.
+:::
+
+:::step{why="10 + 5 = 15 ≤ 16, so all three working sets fit together."}
 Yes: 10 + 5 = 15 ≤ 16, so all three working sets fit.
 :::
 
 :::answer
 Yes — resume the third process; total 15 ≤ 16 frames. (If its WS were 7, 10 + 7 = 17 > 16, so it would stay suspended.)
+:::
+::::
+
+::::example{#ex-ws-strategy-3 level="medium" title="Suspend the largest: 7+2+4 vs 12" depth="standard"}
+Running processes have working sets 7, 2 and 4 pages; the machine has 12 frames. What does the working-set
+strategy do, and what is the running sum afterwards?
+
+:::step{why="Σ WS = 7 + 2 + 4 = 13 > 12: they cannot all be resident — someone must be suspended."}
+Suspend the largest working set: the 7-page process.
+:::
+
+:::step{why="Remaining sum = 2 + 4 = 6 ≤ 12, leaving 6 spare frames (which may later initiate a suspended process)."}
+Running sum 6 ≤ 12.
+:::
+
+:::answer
+Suspend the 7-page process; running sum 6 ≤ 12 frames, 6 frames spare.
+:::
+::::
+
+::::example{#ex-ws-strategy-4 level="gate" title="Tie on the largest, then initiate" depth="standard"}
+(a) Three processes with working sets 3, 3, 3 on an 8-frame machine: what happens? (b) Two processes run with
+working sets 5 and 5 on a 16-frame machine; a third (WS 3) is suspended. May it be resumed?
+
+:::step{why="(a) Σ = 9 > 8: suspend one of the tied largest (any 3-page process); the rest sums to 6 ≤ 8."}
+(a) Suspend one 3-page process; running sum 6.
+:::
+
+:::step{why="(b) Running sum = 10 ≤ 16, spare = 6 ≥ 3 = the suspended process's WS: 10 + 3 = 13 ≤ 16, so initiate (resume) it."}
+(b) Yes — resume it; total 13 ≤ 16.
+:::
+
+:::answer
+(a) Suspend one process (sum 9 > 8 → 6 ≤ 8). (b) Initiate: spare 6 ≥ WS 3, total 13 ≤ 16.
 :::
 ::::
 
@@ -404,8 +607,12 @@ allocating more frames when PFF is *low* — that is backwards; low PFF means th
 ::::example{#ex-pff-1 level="easy" title="Which way do the frames go?" depth="quick"}
 A process has 5 frames; its measured PFF is 0.55 with bounds $L = 0.10$, $U = 0.40$. What does the PFF scheme do?
 
-:::step{why="0.55 > U = 0.40: the fault rate is too high — the process needs more frames."}
-Allocate one more frame: 5 → 6 (if a frame is free; otherwise suspend it via the working-set strategy).
+:::step{why="Compare first: 0.55 > U = 0.40, so the fault rate is too high — the process is thrashing."}
+The band [0.10, 0.40] is exceeded on the high side.
+:::
+
+:::step{why="High PFF means the frames are too few: allocate one more frame, 5 → 6 (if a frame is free; otherwise suspend it via the working-set strategy)."}
+Allocate one more frame: 5 → 6.
 :::
 
 :::answer
@@ -434,12 +641,33 @@ PFF 0.05 → frames 5 → 4; PFF 0.20 → keep 5.
 Over the last 10,000 references a process faulted 300 times. Is it thrashing if $U = 0.40$, $L = 0.10$?
 
 :::step{why="PFF = faults/references = 300/10000 = 0.03."}
-0.03 < L = 0.10 → the process has more frames than it needs.
+Compute the ratio first, then compare with the band.
+:::
+
+:::step{why="0.03 < L = 0.10 → the process is below the lower bound: it has more frames than it needs, so the PFF scheme would take a frame back (down to its minimum)."}
+0.03 < L = 0.10 → spare frames.
 :::
 
 :::answer
 PFF = 0.03 < 0.10: not thrashing at all — it is below the lower bound, so the PFF scheme would take a frame
 back (down to its minimum).
+:::
+::::
+
+::::example{#ex-pff-boundary level="gate" title="Exactly on the bounds means keep" depth="standard"}
+A process holds 5 frames; bounds are $L = 0.10$, $U = 0.40$. Its measured PFF is exactly 0.40, then exactly 0.10.
+What does the PFF scheme do each time?
+
+:::step{why="The rules are strict inequalities: PFF > U triggers more frames, PFF < L triggers giving one back. PFF = U = 0.40 is NOT above the upper bound."}
+PFF 0.40 → inside the band → keep 5 frames.
+:::
+
+:::step{why="Likewise PFF = L = 0.10 is NOT below the lower bound."}
+PFF 0.10 → keep 5 frames.
+:::
+
+:::answer
+Both measurements keep the allocation (5 frames) — the bounds are exclusive; only strictly outside the band changes anything.
 :::
 ::::
 
@@ -488,6 +716,57 @@ An infinite page-fault loop between pages 2 and 4 — the process can never run 
 :::
 ::::
 
+::::example{#ex-minframes-2 level="medium" title="2 KB pages, two operands" depth="standard"}
+Pages are 2 KB. An instruction reads a 4-byte word at address 4094 and writes a 4-byte word at address 6144. The
+process has 1 frame. What is the minimum frame count, and what happens with 1?
+
+:::step{why="4094 = 1×2048 + 2046 → page 1. 6144 = 3×2048 + 0 → page 3. The instruction needs pages 1 and 3 at once."}
+Minimum = 2 frames.
+:::
+
+:::step{why="With 1 frame, loading page 3 evicts page 1; the retry then faults on page 1 again — an endless loop on one instruction."}
+With 1 frame: infinite fault loop between pages 1 and 3.
+:::
+
+:::answer
+Minimum 2 frames; with 1 the instruction never completes (permanent thrashing of a single instruction).
+:::
+::::
+
+::::example{#ex-minframes-3 level="medium" title="Worst case: both operands straddle" depth="standard"}
+An ISA allows an instruction whose source operand can straddle a page boundary and whose destination operand can
+also straddle one. What is the maximum number of frames a single such instruction can need?
+
+:::step{why="A straddling source occupies 2 pages, a straddling destination 2 more — all must be resident while the instruction executes."}
+Up to 4 frames.
+:::
+
+:::step{why="Hence the ISA sets the minimum frames per process at up to 4 in the worst case; below it the process can never execute that instruction."}
+The minimum is set by the ISA, not by RAM or page size.
+:::
+
+:::answer
+Up to 4 frames (2 for the source + 2 for the destination) — the ISA's worst case defines the minimum.
+:::
+::::
+
+::::example{#ex-minframes-4 level="gate" title="A word at the very end of a page" depth="standard"}
+Pages are 4 KB and words are 4 bytes. A load reads the word at address 4095. How many pages does that one word
+touch, and what is the minimum frame count for the instruction?
+
+:::step{why="The word occupies bytes 4095, 4096, 4097, 4098. Page = address//4096: byte 4095 is on page 0, bytes 4096–4098 are on page 1."}
+The word straddles pages 0 and 1 → 2 pages.
+:::
+
+:::step{why="Both pages must be resident for the load to complete, so one instruction needs 2 frames even though the address itself is on page 0."}
+Minimum 2 frames.
+:::
+
+:::answer
+2 pages (0 and 1); the instruction needs 2 frames — a boundary word always straddles.
+:::
+::::
+
 ## Program structure and page faults
 
 :::intuition{#array-analogy title="Walking a library shelf vs jumping across the hall" depth="standard"}
@@ -505,11 +784,12 @@ Program structure is therefore a first-class performance factor in a paged syste
 :::
 
 :::definition{#array-traversal term="Row vs column traversal of a row-major array" depth="standard"}
-For `A[R][C]` stored row-major with page size holding $e$ elements: element `A[r][c]` is at index $rC + c$, page
+For `A[R][C]` stored row-major with a page holding $e$ elements: element `A[r][c]` is at index $rC + c$, page
 $\\lfloor (rC + c)/e \\rfloor$. Row-major traversal (`for r: for c:`) walks pages in order with $e$ consecutive
 accesses per page. Column traversal (`for c: for r:` of `A[r][c]`, i.e. the loop `for i: for j: A[j][i]`) has
-stride $C$ elements per step: it touches $\\lceil C/e \\rceil$-spaced pages, and each column visits up to $\\lceil R C
-/ e \\rceil$... in the GATE case every column touches **all** pages of the array.
+stride $C$ elements per step. If $C \\ge e$ the stride is at least a full page, so every access lands on a different
+page than the last; in GATE 2023's case ($C = 128$, $e = 512$) four accesses share a page, yet each column still
+visits **all** $\\lceil RC/e \\rceil = 32$ pages of the array — more than the 30 frames, so every access faults.
 :::
 
 See the same 8×8 array traversed both ways — 8 faults vs 64 faults with the same 6 frames:
@@ -583,6 +863,40 @@ span exceeds the frames, every access faults.
 :::
 ::::
 
+::::example{#ex-array-16 level="medium" title="16×16 array, 4 elements per page" depth="standard"}
+`int A[16][16]` row-major, 4 elements per page (64 pages total), 12 frames, LRU. Count faults for row-major and
+column-major traversal.
+
+:::step{why="Row-major walks pages 0…63 in order, 4 accesses each: one fault per page → 64 faults (each page is finished before the next; 12 frames suffice)."}
+Row traversal: 64 faults.
+:::
+
+:::step{why="Column access A[j][i] is element 16j+i; page = (16j+i)//4 = 4j + i//4. One column touches 16 distinct pages (4j for j = 0..15); 12 frames < 16, so every access of every column faults: 256."}
+Column traversal: 256 faults.
+:::
+
+:::answer
+64 vs 256 — the same 4× difference pattern as the 8×8 case (computed by oslib_c6_03.array_faults).
+:::
+::::
+
+::::example{#ex-stride-64 level="gate" title="Stride exactly one page" depth="standard"}
+`int A[64][64]` row-major, one row (64 elements) per page, 32 frames, LRU, column traversal
+(`for i: for j: A[j][i]`). How many faults, and why is this the worst case?
+
+:::step{why="Column stride = 64 elements = exactly one page: consecutive accesses of a column land on consecutive pages 0,1,…,63 — every access is a new page."}
+Each column touches all 64 pages.
+:::
+
+:::step{why="32 frames < 64 pages per column: by the time the next column returns to page 0 it was evicted — all 64×64 = 4096 accesses fault."}
+4096 faults (row-major would give 64).
+:::
+
+:::answer
+4096 faults. Stride = page size is the worst case: zero reuse between consecutive accesses.
+:::
+::::
+
 ## TLB reach vs the working set
 
 :::intuition{#tlb-analogy-2 title="The tray holds 128 cards" depth="standard"}
@@ -622,6 +936,56 @@ No — 128 pages fit the reach, 72 miss the TLB on every access (page-table walk
 :::
 ::::
 
+::::example{#ex-tlb-ws-2 level="medium" title="Reach exactly equals the working set" depth="standard"}
+TLB with 64 entries, 8 KB pages. The process's working set is 64 pages. Does the TLB cover the working set?
+
+:::step{why="Reach = 64 × 8 KB = 512 KB. Working set = 64 × 8 KB = 512 KB. 512 KB ≥ 512 KB — exactly covered (boundary counts as covered)."}
+tlb_covers_ws(64, 8192, 64) = True.
+:::
+
+:::step{why="One more working-set page (65) would need 520 KB > 512 KB — the boundary is exact."}
+Yes, but with zero slack.
+:::
+
+:::answer
+Yes — reach equals the working set exactly (512 KB = 512 KB); 65 pages would not be covered.
+:::
+::::
+
+::::example{#ex-tlb-ws-3 level="medium" title="36 pages always miss" depth="standard"}
+TLB with 64 entries, 4 KB pages (reach 256 KB = 64 pages). The working set is 100 pages (400 KB), all resident.
+How many working-set pages can never stay TLB-cached, and are there page faults?
+
+:::step{why="Only 64 of the 100 pages fit the reach; 100 − 64 = 36 pages miss the TLB on every access."}
+36 pages always miss.
+:::
+
+:::step{why="All 100 pages are in memory, so no reference faults — the misses cost a page-table walk, not a page fault."}
+0 page faults.
+:::
+
+:::answer
+36 pages TLB-miss forever (walk, no fault); 0 page faults — tlb_covers_ws(64, 4096, 100) = False.
+:::
+::::
+
+::::example{#ex-tlb-ws-4 level="gate" title="Miss fraction without faults" depth="standard"}
+Same setup as the previous example (reach covers 64 of 100 working-set pages, all resident). What fraction of
+working-set references miss the TLB, and what is the page-fault frequency?
+
+:::step{why="36 of 100 working-set pages are outside the reach, so 36/100 = 0.36 of references take the slow path every time."}
+TLB miss fraction = 0.36.
+:::
+
+:::step{why="Every page is resident: PFF = 0. A TLB hit can never fault, and here even the misses do not fault — they only walk the page table."}
+PFF = 0.
+:::
+
+:::answer
+36% of references miss the TLB (page-table walk); PFF = 0 — the fault rate and the TLB hit rate are capped by different things (frames vs reach).
+:::
+::::
+
 ## Fixing thrashing: the three remedies
 
 :::viz{#viz-fixes spec="os-working-sets-thrashing-fixes" mode="animate" depth="standard"}
@@ -638,12 +1002,66 @@ collapse.
 ::::example{#ex-fixes-pick level="easy" title="Cheapest fix first" depth="quick"}
 A machine thrashes while running a column-major traversal. List the remedies in order of cost.
 
-:::step{why="Structure fix costs nothing (rewrite the loop); RAM costs money; suspending reduces multiprogramming deliberately."}
-1) row-major traversal, 2) more frames/RAM, 3) suspend processes (load control).
+:::step{why="Rank by cost: rewriting the loop is free; buying RAM costs money; suspending processes deliberately reduces multiprogramming."}
+Order: structure, memory, load control.
+:::
+
+:::step{why="Detection was the PFF rising above its upper bound (or the utilisation curve's collapse); the fixes then apply in that order of cheapness."}
+1) row-major traversal, 2) more frames/RAM, 3) suspend processes.
 :::
 
 :::answer
 Structure first (free), then memory, then load control.
+:::
+::::
+
+::::example{#ex-fixes-2 level="medium" title="PFF reads 0.9 — what now?" depth="standard"}
+A process's measured PFF is 0.9 with upper bound 0.40. List the OS's options in the right order.
+
+:::step{why="PFF 0.9 >> U: the process is thrashing. First choice: give it more frames if any are free."}
+1) allocate more frames (up to its max).
+:::
+
+:::step{why="If no frame is free, the working-set strategy suspends it; longer-term fixes are program structure (smaller working set) or more RAM."}
+2) suspend it if no frame is free; 3) restructure the program; 4) add memory.
+:::
+
+:::answer
+More frames if free, else suspend; then structure, then RAM — detection was the PFF crossing the upper bound.
+:::
+::::
+
+::::example{#ex-fixes-3 level="easy" title="Cheapest remedy" depth="standard"}
+A machine thrashes because a loop walks a row-major array column-wise. Which single change costs nothing and fixes
+most of the faults?
+
+:::step{why="Changing the loop to row-major order touches pages in storage order, shrinking the working set so it fits the existing frames — no new RAM, no lost processes."}
+Rewrite the loop as row-major.
+:::
+
+:::step{why="GATE 2023's numbers: 4096 faults drop to 32 with the same 30 frames."}
+Faults collapse from 4096 to 32.
+:::
+
+:::answer
+Traverse in storage order (row-major) — free, and it fixes the locality problem at its root.
+:::
+::::
+
+::::example{#ex-fixes-4 level="gate" title="Two 20-page processes on 30 frames" depth="standard"}
+Two processes each have a 20-page working set; the machine has 30 frames. Apply the working-set strategy and give
+the resulting running sum.
+
+:::step{why="Σ WS = 20 + 20 = 40 > 30: both cannot be resident; suspend one (the largest — tied, so either)."}
+Suspend one process.
+:::
+
+:::step{why="Running sum = 20 ≤ 30 — the survivor's whole working set now fits, so its faults stop."}
+Running sum 20 ≤ 30.
+:::
+
+:::answer
+Suspend one process; running sum 20 ≤ 30 frames — thrashing stops for the survivor.
 :::
 ::::
 
@@ -692,7 +1110,6 @@ revise §Program structure and the scene:
 ## Practice
 
 Our own questions in GATE formats: warm-ups first, then exam-level questions.
-
 :::practice{id="nx-os-06-03-q01" depth="standard"}
 :::
 
@@ -735,6 +1152,143 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::practice{id="nx-os-06-03-q14" depth="standard"}
 :::
 
+:::practice{id="nx-os-06-03-q15" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q16" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q17" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q18" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q19" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q20" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q21" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q22" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q23" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q24" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q25" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q26" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q27" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q28" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q29" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q30" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q31" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q32" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q33" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q34" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q35" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q36" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q37" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q38" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q39" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q40" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q41" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q42" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q43" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q44" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q45" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q46" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q47" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q48" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q49" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q50" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q51" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q52" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q53" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q54" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q55" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q56" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q57" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q58" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q59" depth="standard"}
+:::
+
+:::practice{id="nx-os-06-03-q60" depth="standard"}
+:::
 ## Summary
 
 :::summary{#summary-card title="Summary" depth="quick"}
