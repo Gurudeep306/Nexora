@@ -1,84 +1,121 @@
-/* The test reel (ResultsPanel.tsx): cells that fill in order, and the
-   waiting row while the judge works. Tokens only; still for reduced motion. */
+/* Verdict Test Reel (ResultsPanel.tsx):
+   Linear/Zed status-driven verdict strip with crisp 6px test cells,
+   1px hairlines, tabular numerals, and reduced-motion discipline. */
+
 @layer components {
   .rp-reel,
   .rp-judging {
     display: grid;
     gap: 8px;
   }
+
   .rp-judging {
     justify-items: center;
-    padding: 28px 12px;
+    padding: 24px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
   }
+
   .rp-reel-cells {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
   }
+
   .rp-cell {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: 1px solid var(--color-border);
     border-radius: 6px;
-    background: var(--color-bg-surface);
+    background: var(--color-bg-surface-2);
     color: var(--color-bg-app);
+    font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      transform 0.18s ease;
+      background-color 140ms ease,
+      border-color 140ms ease,
+      transform 140ms ease;
   }
+
+  .rp-cell:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .rp-cell:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
   .rp-cell.is-pass {
-    border-color: transparent;
+    border-color: color-mix(in oklab, var(--color-state-success) 45%, transparent);
     background: var(--color-state-success);
+    color: var(--color-bg-app);
   }
+
   .rp-cell.is-fail {
-    border-color: transparent;
+    border-color: color-mix(in oklab, var(--color-state-error) 45%, transparent);
     background: var(--color-state-error);
+    color: var(--color-bg-app);
   }
+
   .rp-cell.is-open {
     outline: 2px solid var(--color-text-primary);
     outline-offset: 1px;
   }
+
   .rp-reel-count {
     margin: 0;
-    font-size: 13px;
-    color: var(--color-text-primary);
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
   }
+
   .rp-reel-all {
     font-weight: 600;
     color: var(--color-state-success);
   }
+
   @media (prefers-reduced-motion: no-preference) {
     .rp-cell.is-pass,
     .rp-cell.is-fail {
-      animation: rp-pop 0.22s ease-out;
+      animation: rp-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .rp-reel-cells.is-waiting .rp-cell {
       cursor: default;
-      animation: rp-scan 1.4s ease-in-out infinite;
+      animation: rp-scan 1.3s ease-in-out infinite;
     }
   }
+
   @keyframes rp-pop {
     from {
-      transform: scale(0.6);
+      transform: scale(0.78);
+      opacity: 0.6;
     }
     to {
       transform: scale(1);
+      opacity: 1;
     }
   }
-  /* A slow wave across the waiting tests: the judge is working, nothing is decided yet. */
+
   @keyframes rp-scan {
     0%,
     100% {
-      background: var(--color-bg-surface);
+      background: var(--color-bg-surface-2);
+      border-color: var(--color-border);
     }
     50% {
-      background: color-mix(in oklab, var(--color-accent-brand) 22%, var(--color-bg-surface));
+      background: color-mix(in oklab, var(--color-accent-brand) 18%, var(--color-bg-surface-2));
+      border-color: color-mix(in oklab, var(--color-accent-brand) 40%, var(--color-border));
     }
   }
 }
