@@ -37,7 +37,7 @@
    "type": "text",
    "x": 20,
    "y": 140,
-   "text": "s = read sensor (2 ms)   c = compute (4 ms)   a = actuate (2 ms)",
+   "text": "s sensor 2 ms · c compute 4 ms · a actuate 2 ms",
    "size": 12,
    "narrow": {
     "x": 14,

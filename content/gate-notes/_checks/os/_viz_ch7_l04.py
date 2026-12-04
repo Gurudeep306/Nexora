@@ -157,7 +157,7 @@ def hw_layers():
             B("bus", cx - bw / 2, y_bus - 14, bw, 28, "system bus (address/data/control)",
               "muted", "none", False, LABEL_W - 1 if wide else LABEL_N),
             B("ctl", cx - bw / 2, y_ctl - 30, bw, 60, "device controller", "ink", "none", False, lw),
-            T("regs", cx, y_dev + 56, "controller registers: data | status | control",
+            T("regs", cx, y_dev + 56, "registers: data | status | control",
               NOTE_W - 1 if wide else NOTE_N, anchor="middle", mono=True, tone="muted"),
             B("dev", cx - bw / 2, y_dev - 26, bw, 52, "the device itself (disk, keyboard, printer)",
               "ink", "none", False, LABEL_W - 1 if wide else LABEL_N),
@@ -516,10 +516,19 @@ def kernel_io():
             "Spooling: output for a slow device (a line printer) is written to a disk file first, freeing the application at once; a daemon prints it later. GATE 1992-a-2-xii: a line printer is the classic spooled device.",
             "Summary: the kernel I/O subsystem = name resolution + buffer cache + scheduling + error handling + protection + spooling + the driver interface.",
         ]
+        short = ["kernel I/O subsystem: shared services",
+                 "name -> device number -> driver",
+                 "buffer cache: repeat reads hit RAM",
+                 "I/O scheduling: reorder to cut seeks",
+                 "errors: retry, remap, then report",
+                 "protection: /dev files have permissions",
+                 "spooling: slow device fed from disk",
+                 "6 services every device shares"]
+        assert len(short) == len(caps)
         steps = []
         for i, cap in enumerate(caps):
             tone = "accent" if 0 < i < 7 else None
-            nset = {"text": cap[:60]}
+            nset = {"text": short[i]}
             if tone:
                 nset["tone"] = tone
             patch = [{"id": "note", "set": nset}]
@@ -671,7 +680,8 @@ def spooling():
             T("l3", m, py - 22, "line printer (slow, 1 at a time)", lw, weight="bold"),
             B("prn", m, py, W - 2 * m, 44, "printing: job1 ...", "muted", "none", False, lw),
             AR("a1", "q", "spool"),
-            AR("a2", "spool", "prn"),
+            # down the right edge, clear of the printer's title
+            AR("a2", [W - m - 30, sy + 44], [W - m - 30, py]),
             T("note", W / 2, py + 44 + 36, "", nw, anchor="middle"),
         ]
         steps = [

@@ -235,7 +235,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Δvruntime = Δt × 1024/w: 10 ms at nice 5 → +30.57 ms vruntime"
+      "text": "10 ms at nice 5 → +30.57 ms vruntime"
      }
     }
    ]
@@ -257,7 +257,7 @@
     {
      "id": "note",
      "set": {
-      "text": "40 tasks: slice floor 0.75 ms → one round = 30 ms, past the target"
+      "text": "40 tasks × 0.75 ms floor = 30 ms round"
      }
     }
    ]

@@ -2,10 +2,10 @@
   "version": 1,
   "title": "The lock-key mechanism",
   "width": 640,
-  "height": 416,
+  "height": 446,
   "narrow": {
     "width": 340,
-    "height": 426,
+    "height": 456,
     "below": 560
   },
   "intro": "Objects carry locks (bit patterns), capabilities carry keys. An access succeeds only when the presented key equals the object's lock and the right is included \u2014 so changing a lock revokes every old key at once.",
@@ -14,7 +14,7 @@
       "id": "ol",
       "type": "text",
       "x": 40,
-      "y": 76,
+      "y": 72,
       "text": "object locks (bit patterns)",
       "size": 12,
       "anchor": "start",
@@ -29,7 +29,7 @@
       "id": "n0",
       "type": "text",
       "x": 40,
-      "y": 134,
+      "y": 150,
       "text": "report",
       "size": 11,
       "anchor": "start",
@@ -43,7 +43,7 @@
       "id": "b0",
       "type": "bits",
       "x": 40,
-      "y": 100,
+      "y": 116,
       "bits": "1011",
       "cell": 24,
       "labels": [
@@ -61,7 +61,7 @@
       "id": "n1",
       "type": "text",
       "x": 40,
-      "y": 194,
+      "y": 234,
       "text": "printer",
       "size": 11,
       "anchor": "start",
@@ -75,7 +75,7 @@
       "id": "b1",
       "type": "bits",
       "x": 40,
-      "y": 160,
+      "y": 200,
       "bits": "0110",
       "cell": 24,
       "labels": [
@@ -93,7 +93,7 @@
       "id": "cl",
       "type": "text",
       "x": 456,
-      "y": 76,
+      "y": 72,
       "text": "capability keys",
       "size": 12,
       "anchor": "start",
@@ -108,7 +108,7 @@
       "id": "ck",
       "type": "table",
       "x": 456,
-      "y": 100,
+      "y": 116,
       "cellW": 56,
       "cellH": 26,
       "rows": [
@@ -144,7 +144,7 @@
       "id": "rl",
       "type": "text",
       "x": 40,
-      "y": 230,
+      "y": 260,
       "text": "access checks: key must EQUAL the lock",
       "size": 12,
       "anchor": "start",
@@ -152,7 +152,7 @@
       "weight": "bold",
       "narrow": {
         "x": 10,
-        "y": 240,
+        "y": 270,
         "size": 11
       }
     },
@@ -160,7 +160,7 @@
       "id": "rq",
       "type": "table",
       "x": 40,
-      "y": 250,
+      "y": 280,
       "cellW": 186.6667,
       "cellH": 26,
       "rows": [
@@ -174,7 +174,7 @@
       "mono": true,
       "narrow": {
         "x": 10,
-        "y": 260,
+        "y": 290,
         "cellW": 106.6667
       }
     },
@@ -182,7 +182,7 @@
       "id": "note",
       "type": "text",
       "x": 320.0,
-      "y": 390,
+      "y": 420,
       "text": "",
       "size": 13,
       "anchor": "middle",
@@ -190,7 +190,7 @@
       "weight": "normal",
       "narrow": {
         "x": 170.0,
-        "y": 400,
+        "y": 430,
         "size": 11
       }
     }

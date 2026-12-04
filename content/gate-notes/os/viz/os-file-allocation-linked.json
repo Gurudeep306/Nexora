@@ -156,8 +156,7 @@
    "type": "arrow",
    "from": "fcb",
    "to": "n7",
-   "head": "end",
-   "label": "head"
+   "head": "end"
   },
   {
    "id": "note",

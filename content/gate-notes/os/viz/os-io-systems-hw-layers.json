@@ -69,7 +69,7 @@
    "type": "text",
    "x": 320.0,
    "y": 386,
-   "text": "controller registers: data | status | control",
+   "text": "registers: data | status | control",
    "size": 14,
    "anchor": "middle",
    "mono": true,

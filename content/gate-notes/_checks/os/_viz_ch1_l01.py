@@ -138,13 +138,13 @@ def spool():
         T = int(mk)
         els = [
             {"id": "gc", "type": "gantt", "x": pad, "y": 36, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "CPU"},
-            {"id": "gp", "type": "gantt", "x": pad, "y": 112 if wide else 118, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "printer (150 lines/min)"},
-            {"id": "disk", "type": "box", "x": pad, "y": 192 if wide else 200, "w": 210 if wide else 180, "h": 44, "label": "spool on disk", "tone": "info", "fill": "info", "size": 12},
-            {"id": "l1", "type": "text", "x": pad, "y": 252 if wide else 262, "text": "each job writes its output here (a fast disk write)", "size": 12},
-            {"id": "l2", "type": "text", "x": pad, "y": 274 if wide else 284, "text": "the printer drains the queue in the background", "size": 12},
-            {"id": "note", "type": "text", "x": W - pad, "y": 214 if wide else 306, "anchor": "end", "text": "", "size": 13 if wide else 12, "weight": "bold"},
+            {"id": "gp", "type": "gantt", "x": pad, "y": 126 if wide else 126, "w": W - 2 * pad, "h": 36, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "printer (150 lines/min)"},
+            {"id": "disk", "type": "box", "x": pad, "y": 206 if wide else 206, "w": 210 if wide else 180, "h": 44, "label": "spool on disk", "tone": "info", "fill": "info", "size": 12},
+            {"id": "l1", "type": "text", "x": pad, "y": 266 if wide else 268, "text": "each job writes its output here (a fast disk write)", "size": 12},
+            {"id": "l2", "type": "text", "x": pad, "y": 288 if wide else 290, "text": "the printer drains the queue in the background", "size": 12},
+            {"id": "note", "type": "text", "x": W - pad, "y": 228 if wide else 314, "anchor": "end", "text": "", "size": 13 if wide else 12, "weight": "bold"},
         ]
-        return {"title": "Spooling: the printer works while the CPU does something else", "height": 310 if wide else 340,
+        return {"title": "Spooling: the printer works while the CPU does something else", "height": 324 if wide else 346,
                 "intro": f"Three jobs each print {lines} lines. The printer does {ppm} lines/min, so printing takes {fmt(print_min)} min; each job needs only {cpu_min} min of CPU. With spooling, output goes to a disk buffer and the printer drains it in the background.",
                 "elements": els, "steps": spool_steps(cpu_seg, prt_seg, T, int(cpu_busy), int(print_min), int(blocked))}
     return responsive(build)
@@ -522,7 +522,7 @@ def embedded():
         pad = 20 if wide else 14
         els = [
             {"id": "g", "type": "gantt", "x": pad, "y": 60, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": T, "bars": [], "cursor": 0, "ticks": [10, 20, 30], "label": "control loop, one cycle every 10 ms"},
-            {"id": "leg", "type": "text", "x": pad, "y": 140 if wide else 148, "text": "s = read sensor (2 ms)   c = compute (4 ms)   a = actuate (2 ms)", "size": 12 if wide else 11},
+            {"id": "leg", "type": "text", "x": pad, "y": 140 if wide else 148, "text": "s sensor 2 ms · c compute 4 ms · a actuate 2 ms", "size": 12 if wide else 11},
             {"id": "note", "type": "text", "x": W / 2, "y": 176 if wide else 182, "anchor": "middle", "text": "", "size": 13 if wide else 12, "weight": "bold"},
         ]
         return {"title": "Embedded system: the same small loop, forever", "height": 230 if wide else 240,

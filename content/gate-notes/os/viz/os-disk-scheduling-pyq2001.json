@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 2001-b-68: elevator seek time",
  "width": 640,
- "height": 392,
+ "height": 418,
  "narrow": {
   "width": 340,
-  "height": 380,
+  "height": 406,
   "below": 560
  },
  "intro": "100 tracks, 3000 rpm, 0.2 ms per track step. Requests 32, 7, 45, 5, 10; head at 25 moving up. Elevator (SCAN) seek time?",
@@ -205,7 +205,7 @@
    "id": "ql",
    "type": "text",
    "x": 26,
-   "y": 144,
+   "y": 170,
    "text": "pending queue (front → back)",
    "size": 11,
    "anchor": "start",
@@ -214,14 +214,14 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 132
+    "y": 158
    }
   },
   {
    "id": "q",
    "type": "queue",
    "x": 26,
-   "y": 154,
+   "y": 180,
    "cell": 34,
    "items": [
     "32",
@@ -233,7 +233,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 142,
+    "y": 168,
     "cell": 29
    }
   },
@@ -241,7 +241,7 @@
    "id": "tl",
    "type": "text",
    "x": 26,
-   "y": 198,
+   "y": 224,
    "text": "arm moves",
    "size": 11,
    "anchor": "start",
@@ -250,14 +250,14 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 186
+    "y": 212
    }
   },
   {
    "id": "tb",
    "type": "table",
    "x": 26,
-   "y": 208,
+   "y": 234,
    "cellW": 147,
    "cellH": 22,
    "rows": [
@@ -272,7 +272,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 196,
+    "y": 222,
     "cellW": 78
    }
   },
@@ -280,7 +280,7 @@
    "id": "pw",
    "type": "text",
    "x": 26,
-   "y": 368,
+   "y": 394,
    "text": "",
    "size": 12,
    "anchor": "start",
@@ -289,7 +289,7 @@
    "tone": "info",
    "narrow": {
     "x": 14,
-    "y": 356,
+    "y": 382,
     "size": 11
    }
   }

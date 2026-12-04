@@ -843,7 +843,7 @@ def io_walk(title, intro, jobs, algo, final_cap, final_status):
                 "anchor": "end" if wide else "start", "size": 13 if wide else 11, "tone": "accent", "weight": "bold"}]
         rowsdef = [("cpu", "CPU")] + [(n, f"{n} I/O") for n in names]
         for i, (key, l) in enumerate(rowsdef):
-            y = (40 if wide else 34) + i * (38 if wide else 34)
+            y = (40 if wide else 34) + i * (38 if wide else 46)
             els.append({"id": "l" + key, "type": "text", "x": pad, "y": y + 15, "text": l, "anchor": "start", "weight": "bold", "size": 13 if wide else 10})
             el = {"id": key, "type": "gantt", "x": x0, "y": y, "w": w, "h": 26 if wide else 22, "t0": 0, "t1": T, "bars": [], "size": 12 if wide else 9}
             if key != "cpu":
@@ -852,7 +852,7 @@ def io_walk(title, intro, jobs, algo, final_cap, final_status):
             else:
                 el["cursor"] = 0
             els.append(el)
-        yb = (40 if wide else 34) + len(rowsdef) * (38 if wide else 34) + 8
+        yb = (40 if wide else 34) + len(rowsdef) * (38 if wide else 46) + 8
         els.append({"id": "idle", "type": "box", "x": pad, "y": yb, "w": 210 if wide else 170, "h": 36, "label": "idle: 0", "tone": "muted", "size": 13 if wide else 11})
         return {"title": title, "height": yb + 52, "intro": intro, "elements": els,
                 "steps": io_steps(r, jobs, names, arr, io, bursts, in_io, final_cap, final_status)}
@@ -948,10 +948,10 @@ def pyq_2024():
             {"id": "ga", "type": "gantt", "x": gx, "y": 48 if wide else 40, "w": W - gx - pad, "h": 32, "t0": 0, "t1": T, "bars": [], "cursor": 0, "size": 11 if wide else 9},
             {"id": "lb", "type": "text", "x": pad, "y": 126 if wide else 112, "text": "NP-SJF", "weight": "bold", "size": 13 if wide else 11},
             {"id": "gb", "type": "gantt", "x": gx, "y": 112 if wide else 98, "w": W - gx - pad, "h": 32, "t0": 0, "t1": T, "bars": [], "size": 11 if wide else 9},
-            {"id": "ch", "type": "chart", "x": pad + (70 if wide else 0), "y": 170 if wide else 152, "w": W - 2 * pad - (140 if wide else 0), "h": 140,
+            {"id": "ch", "type": "chart", "x": pad + (70 if wide else 0), "y": 170 if wide else 168, "w": W - 2 * pad - (140 if wide else 0), "h": 140,
              "bars": [{"label": "SRTF", "value": 0}, {"label": "NP-SJF", "value": 0}], "max": 8, "label": "average waiting time"},
         ]
-        return {"title": "GATE 2024: SRTF 6 against non-preemptive SJF 7.5", "height": 330 if wide else 312,
+        return {"title": "GATE 2024: SRTF 6 against non-preemptive SJF 7.5", "height": 330 if wide else 328,
                 "intro": "A 0/10, B 2/6, C 4/3, D 6/7 (arrival/burst). The same jobs under SRTF and under non-preemptive SJF; compare the average waiting times.",
                 "elements": els, "steps": pyq2024_steps(jobs, rs, rn)}
 

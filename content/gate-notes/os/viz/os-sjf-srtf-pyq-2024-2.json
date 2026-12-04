@@ -5,7 +5,7 @@
  "height": 330,
  "narrow": {
   "width": 340,
-  "height": 312,
+  "height": 328,
   "below": 560
  },
  "intro": "A 0/10, B 2/6, C 4/3, D 6/7 (arrival/burst). The same jobs under SRTF and under non-preemptive SJF; compare the average waiting times.",
@@ -113,7 +113,7 @@
    "label": "average waiting time",
    "narrow": {
     "x": 12,
-    "y": 152,
+    "y": 168,
     "w": 316
    }
   }

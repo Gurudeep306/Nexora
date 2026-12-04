@@ -170,7 +170,8 @@ def arm_scene(name, title, intro, head, path, order, queue0, maxcyl,
             tone = "accent" if p == head else ("info" if p in served else "muted")
             els.append(ND(f"n{p}", X(p), ay + gh / 2, 8 if wide else 7, "",
                           tone=tone, fill="accent" if p == head else "none"))
-        qy = ay + gh + 36
+        # Gantt tick labels sit below the axis; keep the queue heading clear of them.
+        qy = ay + gh + 62
         els.append(T("ql", m, qy - 10, "pending queue (front → back)", 11, tone="muted"))
         els.append({"id": "q", "type": "queue", "x": m, "y": qy, "cell": num(qcell),
                     "items": [str(c) for c in queue0], "mono": True})
@@ -212,15 +213,16 @@ def anatomy():
             ("l3", "tracks: concentric circles on each surface"),
             ("l4", "cylinder: the same-numbered track on every surface"),
             ("l5", "sectors: the pie slices of a track"),
-            ("l6", "capacity = surfaces × tracks/surface × sectors/track × bytes/sector"),
+            ("l6", "capacity = surfaces × tracks/surface"),
+            ("l6b", "× sectors/track × bytes/sector"),
         ]
         ly = 60 if wide else 300
         for i, (lid, txt) in enumerate(lines):
             els.append(T(lid, tx if wide else 15, ly + i * 34 if wide else ly + i * 24,
                          txt, 12 if wide else 10, tone="ink"))
-        els.append(T("sum", tx if wide else 15, (ly + 6 * 34 + 14) if wide else ly + 6 * 24 + 10,
+        els.append(T("sum", tx if wide else 15, (ly + 7 * 34 + 14) if wide else ly + 7 * 24 + 10,
                      "", 12 if wide else 11, weight="bold", tone="success"))
-        h = (ly + 7 * 34 + 30) if wide else 560
+        h = (ly + 8 * 34 + 30) if wide else 560
         steps = [
             {"caption": "A hard disk is a stack of platters spinning on one spindle. Each platter is a metal or glass disc coated with magnetic material.",
              "patches": [{"id": "c1", "set": {"tone": "ink"}}]},
@@ -238,7 +240,8 @@ def anatomy():
              "patches": [{"id": f"s{k}", "set": {"tone": "ink"}} for k in range(6, 12)] +
                         [{"id": "l5", "set": {"tone": "info"}}]},
             {"caption": "So the raw capacity is surfaces × tracks per surface × sectors per track × bytes per sector — formatting overhead (headers, gaps) reduces the usable part.",
-             "patches": [{"id": "l6", "set": {"tone": "info", "weight": "bold"}}]},
+             "patches": [{"id": "l6", "set": {"tone": "info", "weight": "bold"}},
+                         {"id": "l6b", "set": {"tone": "info", "weight": "bold"}}]},
             {"caption": "Example: 8 surfaces, 400 tracks per surface, 20 sectors of 4000 B with 96 B overhead gives 8 × 400 × 20 × 3904 = 249,856,000 usable bytes.",
              "patches": [{"id": "sum", "set": {"text": "8 × 400 × 20 × 3904 = 249,856,000 bytes"}}]},
         ]
@@ -264,7 +267,8 @@ def access():
         els = [
             T("t", W / 2, 22 if wide else 18, "Disk access time = seek + rotation + transfer", 14 if wide else 12,
               anchor="middle", weight="bold"),
-            T("f", m, 52 if wide else 44, "access time = seek time + rotational latency + transfer time", 12 if wide else 10, tone="info"),
+            T("f", m, 52 if wide else 44, "access time = seek time + rotational latency", 13, tone="info"),
+            T("fb", m, 70 if wide else 62, "+ transfer time", 13, tone="info"),
             T("sk_l", m, y0 + 14, "seek", 12, tone="muted"),
             B("sk", m + 64, y0, 6, 20, "", tone="muted"),
             T("skv", m + 64 + w_sk + 8, y0 + 14, "4 ms", 12, tone="warning"),
@@ -276,6 +280,7 @@ def access():
             T("trv", m + 64 + w_tr + 8, y0 + 74, "0.01 ms", 12, tone="success"),
             T("tot", m, y0 + 104, "", 13, weight="bold"),
             T("n2", m, y0 + 132, "", 12, tone="muted"),
+            T("n2b", m, y0 + 152, "", 13, tone="muted"),
         ]
         steps = [
             {"caption": "To read one 512-byte sector: first the arm must move to the right track — the seek time, here 4 ms. This is the only part the scheduling algorithms can reduce.",
@@ -287,16 +292,20 @@ def access():
             {"caption": "One sector access therefore costs 4 + 3 + 0.01 = 7.01 ms, dominated by seek and rotation — which is why the arm's path matters far more than raw streaming speed.",
              "patches": [{"id": "tot", "set": {"text": f"one sector: 4 + 3 + 0.01 = {F.fmt(tot1)} ms", "tone": "accent", "weight": "bold"}}]},
             {"caption": "GATE 2015-1-cs-48 scales this up: 2000 sectors, each needing its own seek (4 ms) and average latency (3 ms).",
-             "patches": [{"id": "n2", "set": {"text": "2000 × (4 ms seek + 3 ms latency) + transfer of 2000 × 512 B"}}]},
+             "patches": [{"id": "n2", "set": {"text": "2000 × (4 ms seek + 3 ms latency)"}},
+                         {"id": "n2b", "set": {"text": "+ transfer of 2000 × 512 B"}}]},
             {"caption": "The seek part is 2000 × 4 = 8000 ms and the latency part 2000 × 3 = 6000 ms.",
-             "patches": [{"id": "n2", "set": {"text": "seek total 8000 ms; latency total 6000 ms"}}]},
+             "patches": [{"id": "n2", "set": {"text": "seek total 8000 ms;"}},
+                         {"id": "n2b", "set": {"text": "latency total 6000 ms"}}]},
             {"caption": "The disk streams 600 × 512 B per 6 ms = 51,200 B/ms, so 2000 sectors = 1,024,000 B take only 20 ms to transfer.",
-             "patches": [{"id": "n2", "set": {"text": "transfer = 1,024,000 B / 51,200 B/ms = 20 ms"}}]},
+             "patches": [{"id": "n2", "set": {"text": "transfer = 1,024,000 B / 51,200 B/ms"}},
+                         {"id": "n2b", "set": {"text": "= 20 ms"}}]},
             {"caption": "Total = 8000 + 6000 + 20 = 14,020 ms — seek and rotation are 99.9% of the time; transfer is almost free. That is the GATE 2015 answer.",
              "patches": [{"id": "tot", "set": {"text": "total = 8000 + 6000 + 20 = 14020 ms", "tone": "success", "weight": "bold"}},
-                         {"id": "n2", "set": {"text": "answer: 14020 ms", "tone": "success"}}]},
+                         {"id": "n2", "set": {"text": "answer: 14020 ms", "tone": "success"}},
+                         {"id": "n2b", "set": {"text": ""}}]},
         ]
-        return {"title": "Disk access time", "height": int(y0 + 160),
+        return {"title": "Disk access time", "height": int(y0 + 182),
                 "intro": "One sector read broken into its three time parts: seek (4 ms), average rotation (3 ms), transfer (0.01 ms).",
                 "elements": els, "steps": steps}
     return responsive(build)
@@ -397,12 +406,14 @@ def compare():
         els = [
             T("t", W / 2, 22 if wide else 18, "Total head movement: all six algorithms, same queue",
               14 if wide else 12, anchor="middle", weight="bold"),
-            T("sub", W / 2, 42 if wide else 36, f"head at {h}, queue {' '.join(map(str, q))}, cylinders 0–{n - 1}",
-              11 if wide else 10, anchor="middle", tone="muted"),
-            CH("c", m, 76 if wide else 64, W - 2 * m, 240 if wide else 200,
+            T("sub", W / 2, 42 if wide else 36, f"head at {h}, queue {' '.join(map(str, q[:4]))}",
+              13, anchor="middle", tone="muted"),
+            T("subq", W / 2, 60 if wide else 54, f"{' '.join(map(str, q[4:]))}, cylinders 0–{n - 1}",
+              13, anchor="middle", tone="muted"),
+            CH("c", m, 76 if wide else 80, W - 2 * m, 240 if wide else 200,
                [(nm, 0) for nm, _ in algos],
                maxv=max(r["total"] for _, r in algos) * 1.15, unit=" cyl", label="total head movement (cylinders)"),
-            T("note", W / 2, (76 + 240 + 44) if wide else (64 + 200 + 40), "", 12 if wide else 11,
+            T("note", W / 2, (76 + 240 + 44) if wide else (80 + 200 + 40), "", 12 if wide else 11,
               anchor="middle"),
         ]
         steps = [{"caption": "The same queue and head position are run under all six algorithms; each bar is one algorithm's total head movement in cylinders.",
@@ -416,7 +427,7 @@ def compare():
         steps.append({"caption": f"On this queue LOOK is shortest ({F.look(h, q)['total']}), then SSTF ({F.sstf(h, q)['total']}); FCFS is worst ({F.fcfs(h, q)['total']}). SSTF is not always optimal — but it is never far off, and LOOK/C-LOOK avoid the empty end sweeps.",
                       "patches": [{"id": "note", "set": {"text": "LOOK and SSTF win here; FCFS zigzags worst", "tone": "success", "weight": "bold"}}]})
         assert 8 <= len(steps) <= 25
-        return {"title": "Comparing the six algorithms", "height": int((76 + 240 + 70) if wide else (64 + 200 + 66)),
+        return {"title": "Comparing the six algorithms", "height": int((76 + 240 + 70) if wide else (80 + 200 + 66)),
                 "intro": "One request queue, six algorithms: bars grow one algorithm at a time with its total head movement.",
                 "elements": els, "steps": steps}
     return responsive(build)
@@ -691,8 +702,8 @@ def pyq2015():
             for p in dict.fromkeys([50] + r["path"]):
                 els.append(ND(f"n{tag}{p}", X(p, W), y + 12, 7 if wide else 6, "",
                               tone="accent" if p == 50 else "info", fill="accent" if p == 50 else "none"))
-        els.append(T("note", W / 2, (166 + 60) if wide else (166 + 52), "", 12 if wide else 11, anchor="middle"))
-        h = (166 + 90) if wide else (166 + 80)
+        els.append(T("note", W / 2, 244, "", 12 if wide else 11, anchor="middle"))
+        h = 274
         steps = []
         ta = tb = 0
         pa = list(s["path"])

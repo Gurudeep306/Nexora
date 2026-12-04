@@ -412,9 +412,9 @@
         "65468 B"
        ],
        [
-        "note",
-        "pointer is bookkeeping",
-        "not counted"
+        "pointer",
+        "4 B per block",
+        "not waste"
        ]
       ],
       "highlight": [
@@ -479,9 +479,9 @@
         "65468 B"
        ],
        [
-        "note",
-        "pointer is bookkeeping",
-        "not counted"
+        "pointer",
+        "4 B per block",
+        "not waste"
        ]
       ],
       "highlight": [
@@ -546,9 +546,9 @@
         "65468 B"
        ],
        [
-        "note",
-        "pointer is bookkeeping",
-        "not counted"
+        "pointer",
+        "4 B per block",
+        "not waste"
        ]
       ],
       "highlight": [

@@ -406,13 +406,14 @@ const Element = memo(function Element({ el, byId, sketch }: { el: VizElement; by
           {el.bars.map((b) => {
             const x0 = X(b.from)
             const bw = Math.max(0, X(b.to) - x0)
+            // A dashed outline already says idle; the word needs room to be read.
             const idle = b.label === 'idle'
             const bTone = tone(b.tone ?? (idle ? 'muted' : el.tone))
             const bFill = idle ? 'none' : wash(b.fill ?? el.fill ?? 'subject', el.emphasis === 'strong')
             return (
               <g key={`${b.from}:${b.label}`} className="nxv-grow-x">
                 <rect x={x0} y={el.y} width={bw} height={el.h} rx={3} fill={bFill} stroke={bTone} strokeWidth={1.4} strokeDasharray={idle ? '4 4' : dash} />
-                {bw >= 18 && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, bw / Math.max(2, b.label.length) * 1.4))} color={bTone} weight={idle ? 'normal' : 'bold'} />}
+                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, bw / Math.max(2, b.label.length) * 1.4))} color={bTone} weight={idle ? 'normal' : 'bold'} />}
               </g>
             )
           })}
