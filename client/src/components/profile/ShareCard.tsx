@@ -35,7 +35,6 @@ export const ShareCard = forwardRef<SVGSVGElement, { profile: PublicProfile; sta
       ]
     : [['Followers', profile.counts.followers.toLocaleString()]]
   const display = "'Inter Tight Variable', 'Geist Variable', system-ui, sans-serif"
-  const sans = "'Geist Variable', Geist, system-ui, sans-serif"
   const mono = "'JetBrains Mono Variable', ui-monospace, Menlo, monospace"
   const mix = (c: number) => (c === 0 ? paper.oat : `color-mix(in oklab, ${paper.clay} ${Math.round(30 + (c / max) * 70)}%, ${paper.oat})`)
 
