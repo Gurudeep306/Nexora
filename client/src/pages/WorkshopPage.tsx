@@ -26,6 +26,8 @@ import { difficultyLabel, parseJson } from '@/components/workshop/types'
 
 type Tab = 'problems' | 'contests'
 
+const STUDIO_KPI_CLS = 'rounded-[10px] border border-border bg-bg-surface shadow-none'
+
 export default function WorkshopPage() {
   const { user } = useAuth()
   const me = user?.username ?? ''
@@ -79,11 +81,21 @@ export default function WorkshopPage() {
         subtitle="Write your own problems and host contests with them."
         actions={
           tab === 'problems' ? (
-            <Button variant="accent" size="sm" onClick={() => setProblemModal({ open: true, editing: null })}>
+            <Button
+              variant="accent"
+              size="sm"
+              className="rounded-[6px]"
+              onClick={() => setProblemModal({ open: true, editing: null })}
+            >
               <Plus /> New Problem
             </Button>
           ) : (
-            <Button variant="accent" size="sm" onClick={() => navigate('/contests/new')}>
+            <Button
+              variant="accent"
+              size="sm"
+              className="rounded-[6px]"
+              onClick={() => navigate('/contests/new')}
+            >
               <Trophy /> New Contest
             </Button>
           )
@@ -92,9 +104,22 @@ export default function WorkshopPage() {
 
       {/* ── Stats ── */}
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard icon="workshop" label="Custom problems" value={statsApi.data?.totalCustom ?? allProblems.length} accent="primary" />
-        <StatCard icon="trophy" label="My contests" value={statsApi.data?.totalContests ?? myContests.length} accent="gold" />
         <StatCard
+          className={STUDIO_KPI_CLS}
+          icon="workshop"
+          label="Custom problems"
+          value={statsApi.data?.totalCustom ?? allProblems.length}
+          accent="primary"
+        />
+        <StatCard
+          className={STUDIO_KPI_CLS}
+          icon="trophy"
+          label="My contests"
+          value={statsApi.data?.totalContests ?? myContests.length}
+          accent="gold"
+        />
+        <StatCard
+          className={STUDIO_KPI_CLS}
           icon="problems"
           label="Written for contests"
           value={allProblems.filter((p) => p.creator === me && p.contest_only).length}
@@ -117,17 +142,22 @@ export default function WorkshopPage() {
         problemsApi.loading ? (
           <LoadingBlock rows={5} />
         ) : problemsApi.error ? (
-          <Card>
+          <Card className="rounded-[10px] border border-border bg-bg-surface p-6 shadow-none">
             <ErrorState message={problemsApi.error} onRetry={problemsApi.refetch} />
           </Card>
         ) : allProblems.length === 0 ? (
-          <Card>
+          <Card className="rounded-[10px] border border-border bg-bg-surface px-6 py-10 shadow-none">
             <EmptyState
               icon="workshop"
               title="No problems written yet"
-              description="No custom problems exist yet. Create the first one — statement, samples and judge testcases."
+              description="Create your first custom problem with a statement, samples, and judge testcases."
               action={
-                <Button variant="accent" size="sm" onClick={() => setProblemModal({ open: true, editing: null })}>
+                <Button
+                  variant="accent"
+                  size="sm"
+                  className="rounded-[6px]"
+                  onClick={() => setProblemModal({ open: true, editing: null })}
+                >
                   <Plus /> Write a problem
                 </Button>
               }
@@ -142,11 +172,14 @@ export default function WorkshopPage() {
               return (
                 <motion.div
                   key={p.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, delay: Math.min(i * 0.04, 0.3) }}
+                  transition={{ duration: 0.18, delay: Math.min(i * 0.035, 0.25) }}
                 >
-                  <Card interactive className="flex h-full flex-col p-4">
+                  <Card
+                    interactive
+                    className="flex h-full flex-col rounded-[10px] border border-border bg-bg-surface p-4 shadow-none transition-colors hover:border-border-strong"
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <Badge
                         variant={rating < 1200 ? 'success' : rating < 1600 ? 'warning' : rating < 2000 ? 'danger' : 'accent'}
@@ -156,36 +189,54 @@ export default function WorkshopPage() {
                       </Badge>
                       {p.creator === me && <Badge variant="gold">Yours</Badge>}
                     </div>
-                    <p className="mt-2.5 line-clamp-2 font-display text-sm tracking-wide text-foreground">
+                    <p className="mt-3 line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-text-primary">
                       {p.title}
                     </p>
                     {p.statement && (
-                      <p className="mt-1.5 line-clamp-2 text-xs text-foreground-dim">{p.statement}</p>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-text-secondary">{p.statement}</p>
                     )}
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {tags.slice(0, 4).map((t) => (
-                        <span key={t} className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] text-foreground-faint">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="mt-2 text-[11px] text-foreground-faint">
+                    {tags.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {tags.slice(0, 4).map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-[6px] border border-border bg-bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <p className="mt-3 text-[11px] text-text-muted tabular-nums">
                       {testcases.length} testcase{testcases.length === 1 ? '' : 's'}
                       {p.creator && <> · by @{p.creator}</>}
                       {p.created_at && <> · {timeAgo(p.created_at)}</>}
                     </p>
-                    <div className="mt-auto flex gap-2 pt-4">
-                      <Link to={`/solve/custom/${p.id}`} className="flex-1">
-                        <Button size="sm" variant="primary" className="w-full">
-                          <Play /> Solve
+                    <div className="mt-auto pt-4">
+                      <div className="flex items-center gap-2 border-t border-border pt-3.5">
+                        <Link to={`/solve/custom/${p.id}`} className="flex-1">
+                          <Button size="sm" variant="primary" className="w-full rounded-[6px]">
+                            <Play /> Solve
+                          </Button>
+                        </Link>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="rounded-[6px]"
+                          onClick={() => setProblemModal({ open: true, editing: p })}
+                        >
+                          <Pencil /> Edit
                         </Button>
-                      </Link>
-                      <Button size="sm" variant="outline" onClick={() => setProblemModal({ open: true, editing: p })}>
-                        <Pencil /> Edit
-                      </Button>
-                      <Button size="icon-sm" variant="ghost" aria-label={`Delete ${p.title}`} onClick={() => setDeleteProblem(p)}>
-                        <Trash2 />
-                      </Button>
+                        <Button
+                          size="icon-sm"
+                          variant="ghost"
+                          className="rounded-[6px] text-text-muted hover:text-state-error"
+                          aria-label={`Delete ${p.title}`}
+                          onClick={() => setDeleteProblem(p)}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
                     </div>
                   </Card>
                 </motion.div>
