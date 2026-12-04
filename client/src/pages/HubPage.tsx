@@ -1,45 +1,76 @@
-import { useMemo, useState } from 'react'
-import { ErrorState, Skeleton } from '@/components/ui'
+import { useMemo, useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  Activity,
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  Check,
+  Code2,
+  Compass,
+  Flame,
+  GraduationCap,
+  LayoutGrid,
+  RefreshCw,
+  Sparkles,
+  Target,
+  Trophy,
+} from 'lucide-react'
+import { ErrorState, RankGlyph, Skeleton, Sparkline } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { useAuth } from '@/context/AuthContext'
 import type { StatsResponse } from '@/components/hub/types'
 import type { PlatformContest } from '@/components/contests/types'
 import { useNexusWeb, progressOf } from '@/components/nexus/SubjectsHub'
-import { useProgress } from '@/learn/progress'
+import { isDone, useProgress } from '@/learn/progress'
 import { DSA_TOPICS } from '@/learn/content/dsa/syllabus'
-import { FieldNotes, Ledger, Masthead, ResetsIn, Rooms, Spread, Week, type Room, type TodayRow } from '@/components/today/Today'
-import { alsoInProgress, findContinue, nextSteps, until } from '@/components/today/today-data'
+import { ResetsIn } from '@/components/today/Today'
+import {
+  alsoInProgress,
+  findContinue,
+  greeting,
+  humanize,
+  lastDays,
+  nextSteps,
+  thisWeek,
+  until,
+  verdictWord,
+  weekSentence,
+} from '@/components/today/today-data'
 import { Bookshelf } from '@/components/today/Bookshelf'
 import { ForYou, type TodayPicks } from '@/components/today/ForYou'
+import { LiveFigure } from '@/components/today/LiveFigure'
+import { Discover } from '@/components/today/Discover'
+import { CountUp, LEVELS } from '@/components/landing/motifs'
 import { useNotesProgress } from '@/gate/notes/progress'
 import { discoverPool } from '@/lib/discover'
 import { subjectHref } from '@/components/nexus/course'
+import { prefetchHandlers } from '@/routes'
+import { cn, timeAgo } from '@/lib/utils'
+import '@/components/hub/hub-dashboard.css'
 
-/*
- * Home — "Today". The front page of a field journal on the day you open it:
- * what to do next, and how you are doing, in five seconds.
- *
- *   1. Masthead      date and streak, a greeting, the best next step (clay)
- *   2. The spread    Continue (with a live figure) · Today's three
- *   3. Your ledger   four figures with 30-day sparklines, the level ladder
- *   4. This week     seven small day columns, one sentence
- *   5. The rooms     six cards that reach every page
- *   6. Field notes   recent solves and pages read
- *
- * Every sentence comes from real data (components/today/today-data.ts).
- */
+type HubTab = 'for-you' | 'library' | 'activity' | 'workspaces'
 
 function HomeSkeleton() {
   return (
-    <div className="space-y-10" aria-busy="true" aria-label="Loading your home page">
-      <Skeleton className="h-6 w-64" />
-      <Skeleton className="h-14 w-full max-w-xl" />
-      <Skeleton className="h-80 w-full rounded-3xl" />
-      <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-28 w-full" />
-        ))}
+    <div className="hb-page" aria-busy="true" aria-label="Loading your home dashboard">
+      <Skeleton className="h-20 w-full rounded-xl" />
+      <div className="hb-grid">
+        <div className="space-y-4">
+          <Skeleton className="h-64 w-full rounded-xl" />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-28 rounded-xl" />
+            ))}
+          </div>
+          <Skeleton className="h-72 w-full rounded-xl" />
+        </div>
+        <div className="space-y-4">
+          <Skeleton className="h-52 w-full rounded-xl" />
+          <Skeleton className="h-36 w-full rounded-xl" />
+          <Skeleton className="h-44 w-full rounded-xl" />
+        </div>
       </div>
     </div>
   )
@@ -51,10 +82,11 @@ export default function HubPage() {
   const fullName = (typeof user?.display_name === 'string' && user.display_name) || username || 'there'
   const name = fullName.split(/\s+/)[0]
 
-  // Stamped with the time it arrived, so the masthead can say how fresh it is.
-  const statsApi = useApi<StatsResponse & { fetchedAt?: number }>(() => api.get<StatsResponse>('/api/stats', { query: { username: username || undefined } }).then((r) => ({ ...r, fetchedAt: Date.now() })), [username], {
-    cacheKey: `stats:${username}`,
-  })
+  const statsApi = useApi<StatsResponse & { fetchedAt?: number }>(
+    () => api.get<StatsResponse>('/api/stats', { query: { username: username || undefined } }).then((r) => ({ ...r, fetchedAt: Date.now() })),
+    [username],
+    { cacheKey: `stats:${username}` },
+  )
   const reviewApi = useApi<{ dueCount: number }>(() => api.get('/api/gate/me/review', { query: { limit: 1 } }), [], { cacheKey: 'gate:me:review:count' })
   const dailyApi = useApi<{ questionId: string; solvedToday?: boolean }>(() => api.get('/api/gate/daily'), [], { cacheKey: 'gate:daily' })
   const planApi = useApi<{ plan: { examDate?: string | null } | null }>(() => api.get('/api/gate/me/plan'), [], { cacheKey: 'gate:me:plan' })
@@ -66,98 +98,147 @@ export default function HubPage() {
   const contestsApi = useApi<{ contests: PlatformContest[] }>(() => api.get('/api/contests', { timeoutMs: 60000 }), [], { cacheKey: 'contests' })
   const { clusters } = useNexusWeb()
   const { items } = useProgress()
-  // "For you today": real picks that change every day, and on Shuffle.
   const [shuffle, setShuffle] = useState(0)
   const picksApi = useApi<TodayPicks & { ok: boolean }>(() => api.get(`/api/today/picks?shuffle=${shuffle}`), [shuffle], { cacheKey: `today-picks:${shuffle}` })
   const notesProgress = useNotesProgress('*')
 
-  // When the numbers on the page were last fetched.
+  const [activeTab, setActiveTab] = useState<HubTab>('for-you')
+  const [focusIdx, setFocusIdx] = useState(0)
+
   const stats = statsApi.data
-  const [now] = useState(() => Date.now())
+  const [nowDate] = useState(() => new Date())
+  const now = nowDate.getTime()
   const updatedAt = stats?.fetchedAt ?? null
 
   const cont = useMemo(() => findContinue(items, clusters), [items, clusters])
-  // Every real part of the site the "Something to explore" box can pick from.
-  const pool = useMemo(() => discoverPool({ dsa: DSA_TOPICS, clusters: clusters ?? [], links: { subject: subjectHref } }), [clusters])
   const also = useMemo(() => alsoInProgress(items, clusters, cont), [items, clusters, cont])
+  const focusItems = useMemo(() => (cont ? [cont, ...also].slice(0, 5) : []), [cont, also])
+  const pool = useMemo(() => discoverPool({ dsa: DSA_TOPICS, clusters: clusters ?? [], links: { subject: subjectHref } }), [clusters])
   const reviewDue = reviewApi.data?.dueCount ?? 0
   const steps = useMemo(() => nextSteps({ cont, stats: stats ?? null, reviewDue, gateDaily: dailyApi.data ?? null }), [cont, stats, reviewDue, dailyApi.data])
+
+  const days30 = useMemo(() => (stats ? lastDays(30, stats, items) : []), [stats, items])
+  const week = useMemo(() => (stats ? thisWeek(stats, items) : []), [stats, items])
+
+  const recentActivity = useMemo(() => {
+    if (!stats) return []
+    const out: { at: number; text: ReactNode; to: string; verdict?: ReturnType<typeof verdictWord> }[] = []
+    for (const s of stats.recent ?? []) {
+      const at = Date.parse(s.submitted_at)
+      if (!at) continue
+      const v = verdictWord(s.verdict)
+      out.push({
+        at,
+        to: '/submissions',
+        verdict: v,
+        text: (
+          <>
+            {v.tone === 'success' ? 'Solved' : 'Attempted'} <strong>{s.title}</strong>
+            {s.language ? ` · ${s.language}` : ''}
+          </>
+        ),
+      })
+    }
+    for (const [k, v] of Object.entries(items)) {
+      if (!k.startsWith('page:') || !isDone(v) || !v.doneAt) continue
+      const [topic, page] = k.slice(5).split('/')
+      const t = DSA_TOPICS.find((x) => x.id === topic)
+      out.push({
+        at: Date.parse(v.doneAt),
+        to: `/learn/dsa/${topic}/${page}`,
+        text: (
+          <>
+            Read <strong>{humanize(page ?? '')}</strong>
+            {t ? ` in ${t.title}` : ''}
+          </>
+        ),
+      })
+    }
+    return out.sort((a, b) => b.at - a.at).slice(0, 10)
+  }, [stats, items])
 
   if (statsApi.loading && !stats) return <HomeSkeleton />
   if (statsApi.error && !stats) {
     return (
-      <div>
-        <h1 className="ed-title m-0">Today</h1>
+      <div className="hb-page">
         <ErrorState message={statsApi.error} onRetry={statsApi.refetch} />
       </div>
     )
   }
   if (!stats) return <HomeSkeleton />
 
-  // Today's three.
+  const activeFocus = focusItems[focusIdx % Math.max(1, focusItems.length)] ?? null
+  const focusPct = activeFocus
+    ? activeFocus.page
+      ? activeFocus.page.of
+        ? Math.round((activeFocus.page.read / activeFocus.page.of) * 100)
+        : 0
+      : (activeFocus.pct ?? 0)
+    : 0
+
   const challenge = stats.dailyChallenges?.find((c) => !c.completed) ?? stats.dailyChallenges?.[0]
-  const rows: TodayRow[] = [
+  const quests = [
     challenge
       ? {
           key: 'challenge',
-          line: challenge.completed ? `Today’s challenge, ${challenge.title}, is done.` : `Solve today’s challenge, ${challenge.title}.`,
-          meta: challenge.completed ? `+${challenge.bonus_xp} XP` : <><ResetsIn /> · +{challenge.bonus_xp} XP</>,
+          line: challenge.completed ? `Completed: ${challenge.title}` : `Daily Challenge: ${challenge.title}`,
+          meta: challenge.completed ? `+${challenge.bonus_xp} XP earned` : <><ResetsIn /> · +{challenge.bonus_xp} XP</>,
           to: `/solve/${challenge.problem_rowid}`,
           done: !!challenge.completed,
         }
-      : { key: 'challenge', line: 'Pick any problem and let the judge check it.', to: '/problems' },
+      : { key: 'challenge', line: 'Solve a coding problem today', meta: 'Any difficulty', to: '/problems', done: false },
     {
       key: 'gate',
-      line: dailyApi.data?.solvedToday ? 'You answered the GATE question of the day.' : 'Answer the GATE question of the day.',
-      meta: dailyApi.data?.solvedToday ? undefined : <ResetsIn />,
+      line: dailyApi.data?.solvedToday ? 'GATE Daily Question completed' : 'Answer GATE Question of the Day',
+      meta: dailyApi.data?.solvedToday ? 'Streak protected' : <ResetsIn />,
       to: '/gate/daily',
       done: !!dailyApi.data?.solvedToday,
     },
     {
       key: 'review',
-      line: reviewDue > 0 ? `${reviewDue} ${reviewDue === 1 ? 'card is' : 'cards are'} due in your review queue.` : 'Your review queue is clear.',
-      meta: reviewDue > 0 ? 'spaced repetition · GATE' : undefined,
+      line: reviewDue > 0 ? `Review ${reviewDue} spaced-repetition ${reviewDue === 1 ? 'card' : 'cards'}` : 'Review queue cleared',
+      meta: reviewDue > 0 ? 'GATE mastery retention' : 'All caught up',
       to: '/gate/review',
       done: reviewDue === 0,
     },
   ]
+  const questsDone = quests.filter((q) => q.done).length
 
-  // The rooms, each with one live line.
   const nextContest = (contestsApi.data?.contests ?? [])
     .filter((c) => c.startTime && c.startTime > now && c.phase !== 'FINISHED')
     .sort((a, b) => (a.startTime ?? 0) - (b.startTime ?? 0))[0]
   const examDate = planApi.data?.plan?.examDate ? Date.parse(planApi.data.plan.examDate) : NaN
   const daysToExam = Number.isFinite(examDate) ? Math.ceil((examDate - now) / 86_400_000) : null
-  const mastery = clusters?.length ? Math.round(clusters.reduce((a, c) => a + progressOf(c), 0) / clusters.length) : null
-  const linked = accountsApi.data ? accountsApi.data.accounts.filter((a) => a.verified).length : null
+  const mastery = clusters?.length ? Math.round(clusters.reduce((a, c) => a + progressOf(c), 0) / clusters.length) : 0
+  const linked = accountsApi.data ? accountsApi.data.accounts.filter((a) => a.verified).length : 0
   const judges = accountsApi.data?.judges.length ?? 0
   const readyChapters = DSA_TOPICS.filter((t) => t.load).length
 
-  const rooms: Room[] = [
+  const lvl = stats.level
+  const nextRankName = LEVELS[Math.min(LEVELS.length - 1, lvl.level)]
+  const xpPct = lvl.xpForNext > 0 ? Math.min(100, Math.round((lvl.xpInLevel / lvl.xpForNext) * 100)) : 100
+  const xpLeft = Math.max(0, lvl.xpForNext - lvl.xpInLevel)
+  const solvesLeft = Math.max(0, lvl.probsForNext - lvl.probsInLevel)
+
+  const workspaces = [
     {
-      kicker: 'The Library',
-      name: 'Learn',
+      title: 'Lessons & GATE Prep',
       to: '/learn',
-      live: cont?.page
-        ? `${cont.page.of - cont.page.read} ${cont.page.of - cont.page.read === 1 ? 'page' : 'pages'} left in ${cont.title}.`
-        : cont
-          ? `Next in ${cont.subject}: ${cont.title}.`
-          : `${readyChapters} DSA chapters ready to read.`,
+      icon: BookOpen,
+      live: activeFocus ? `Active: ${activeFocus.title}` : `${readyChapters} DSA chapters & GATE prep ready.`,
       links: [
-        { label: 'DSA course', to: '/learn/dsa' },
-        { label: 'GATE notes', to: '/gate/notes' },
-        { label: 'Paths', to: '/learn?tab=paths' },
+        { label: 'DSA Course', to: '/learn/dsa' },
+        { label: 'GATE Prep', to: '/learn?tab=gate' },
+        { label: 'GATE Notes', to: '/gate/notes' },
       ],
     },
     {
-      kicker: 'The Workshop',
-      name: 'Problems',
+      title: 'Coding Judge',
       to: '/problems',
+      icon: Code2,
       live: nextContest?.startTime
-        ? `Next contest in ${until(nextContest.startTime - now)}: ${nextContest.name}.`
-        : stats.attempted
-          ? `${stats.solved.toLocaleString('en-IN')} solved, ${stats.attempted.toLocaleString('en-IN')} still open.`
-          : `${stats.solved.toLocaleString('en-IN')} solved.`,
+        ? `Next contest in ${until(nextContest.startTime - now)}: ${nextContest.name}`
+        : `${stats.solved.toLocaleString('en-IN')} solved across external & native judges.`,
       links: [
         { label: 'Contests', to: '/contests' },
         { label: 'Workshop', to: '/workshop' },
@@ -165,44 +246,45 @@ export default function HubPage() {
       ],
     },
     {
-      kicker: 'The Exam Hall',
-      name: 'GATE',
+      title: 'Nexus Skill Map',
+      to: '/nexus',
+      icon: Compass,
+      live: clusters ? `${mastery}% mastery across ${clusters.length} CS subjects.` : 'Interactive computer science curriculum map.',
+      links: [
+        { label: 'Tree View', to: '/nexus?tab=map' },
+        { label: 'Ranks', to: '/nexus?tab=ranks' },
+      ],
+    },
+    {
+      title: 'GATE Exam Desk',
       to: '/gate',
+      icon: GraduationCap,
       live:
         daysToExam != null && daysToExam >= 0
-          ? `GATE in ${daysToExam} ${daysToExam === 1 ? 'day' : 'days'}${reviewDue ? `, ${reviewDue} cards due today` : ''}.`
-          : reviewDue
-            ? `${reviewDue} review ${reviewDue === 1 ? 'card' : 'cards'} due today.`
-            : 'Past papers with verified solutions, notes and timed tests.',
+          ? `${daysToExam} days until GATE${reviewDue ? ` · ${reviewDue} review due` : ''}`
+          : '3,987 past questions, timed CBT mocks, and analytics.',
       links: [
-        { label: 'Practice', to: '/gate/practice' },
-        { label: 'Tests', to: '/gate/tests' },
+        { label: 'PYQ Bank', to: '/gate/practice' },
+        { label: 'CBT Mocks', to: '/gate/cbt' },
         { label: 'Review', to: '/gate/review' },
       ],
     },
     {
-      kicker: 'The Atlas',
-      name: 'Nexus',
-      to: '/nexus',
-      live: mastery != null && clusters ? `Mastery ${mastery}% across ${clusters.length} subjects.` : 'Every subject as one web of skills.',
-      links: [{ label: 'Every subject', to: '/learn' }],
-    },
-    {
-      kicker: 'The Ledger',
-      name: 'Analytics',
+      title: 'Analytics & Profile',
       to: '/analytics',
+      icon: BarChart3,
       live: `${Math.round(stats.accuracy)}% accuracy over ${stats.submissions.toLocaleString('en-IN')} submissions.`,
       links: [
+        { label: 'Profile', to: '/profile' },
         { label: 'Achievements', to: '/achievements' },
         { label: 'Submissions', to: '/submissions' },
-        { label: 'Profile', to: '/profile' },
       ],
     },
     {
-      kicker: 'The Bridge',
-      name: 'Linked accounts',
+      title: 'Connected Judges',
       to: '/settings?tab=platform',
-      live: linked != null && judges ? `${linked} of ${judges} judge accounts linked.` : 'Link your judge accounts to bring your solves in.',
+      icon: Trophy,
+      live: judges ? `${linked} of ${judges} judge accounts synced.` : 'Sync Codeforces, AtCoder, and LeetCode.',
       links: [
         { label: 'Social', to: '/social' },
         { label: 'Appearance', to: '/theme' },
@@ -211,41 +293,368 @@ export default function HubPage() {
     },
   ]
 
+  const dateLabel = nowDate.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
+  const primaryStep = steps[0]
+
   return (
-    <div className="today">
-      <Masthead
-        name={name}
-        streak={stats.streak.current}
-        goal={{ done: stats.todayStats.solved, of: dailyGoal }}
-        steps={steps}
-        syncing={statsApi.loading}
-        updatedAt={updatedAt}
-        level={stats.level?.level}
-        onSync={() => {
-          statsApi.refetch()
-          reviewApi.refetch()
-          dailyApi.refetch()
-          void refresh()
-        }}
-      />
-      <Spread cont={cont} rows={rows} also={also} pool={pool} />
-      <ForYou
-        picks={picksApi.data ?? null}
-        items={items}
-        clusters={clusters}
-        notesProgress={notesProgress}
-        shuffle={shuffle}
-        onShuffle={() => setShuffle((n) => n + 1)}
-        loading={picksApi.loading}
-      />
-      <Bookshelf items={items} homeOf={(id) => {
-        const c = clusters?.find((x) => x.gate?.notes === id)
-        return c ? `/learn/${c.id}` : `/gate/notes/${id}`
-      }} />
-      <Ledger stats={stats} items={items} />
-      <Week stats={stats} items={items} />
-      <Rooms rooms={rooms} />
-      <FieldNotes stats={stats} items={items} />
+    <div className="hb-page">
+      {/* Compact Command Header Bar */}
+      <header className="hb-topbar">
+        <div>
+          <p className="hb-hello-meta">
+            {dateLabel} · Daily Goal {Math.min(stats.todayStats.solved, dailyGoal)}/{dailyGoal}
+          </p>
+          <h1 className="hb-hello">
+            {greeting(nowDate)}, {name}
+          </h1>
+        </div>
+        <div className="hb-pills">
+          <Link to="/analytics" className="hb-pill is-accent" title="Active streak">
+            <Flame className="size-3.5" />
+            {stats.streak.current}d streak
+          </Link>
+          <Link to="/nexus?tab=ranks" className="hb-pill" title="Current rank and XP">
+            <RankGlyph level={lvl.level} size={18} />
+            Lv {lvl.level} · {lvl.name}
+          </Link>
+          <Link to="/settings?tab=prefs" className="hb-pill" title="Daily solve target">
+            <Target className="size-3.5 text-text-muted" />
+            {stats.todayStats.solved}/{dailyGoal} today
+          </Link>
+          <button
+            type="button"
+            className="hb-sync-btn"
+            onClick={() => {
+              statsApi.refetch()
+              reviewApi.refetch()
+              dailyApi.refetch()
+              void refresh()
+            }}
+            title={updatedAt ? `Last synced ${timeAgo(updatedAt)}` : 'Sync stats'}
+          >
+            <RefreshCw className={cn('size-3.5', statsApi.loading && 'animate-spin')} />
+            {statsApi.loading ? 'Syncing' : 'Sync'}
+          </button>
+        </div>
+      </header>
+
+      {/* Main 2-Column Asymmetric Bento Grid */}
+      <div className="hb-grid">
+        <div className="hb-main">
+          {/* Hero Active Focus Split Card */}
+          <section className={cn('hb-hero', activeFocus && 'has-figure')} aria-label="Continue learning">
+            {activeFocus ? (
+              <>
+                <div className="min-w-0">
+                  <p className="hb-kicker">Resume Learning · {activeFocus.subject}</p>
+                  <h2 className="hb-hero-title">{activeFocus.title}</h2>
+                  <p className="hb-hero-sub">
+                    {primaryStep?.line ?? 'Pick up right where you left off with synchronized visualizations and practice.'}
+                  </p>
+                  <div className="hb-bar-wrap">
+                    <div className="hb-bar" role="progressbar" aria-valuenow={focusPct} aria-valuemin={0} aria-valuemax={100}>
+                      <span style={{ width: `${Math.max(focusPct, 4)}%` }} />
+                    </div>
+                    <div className="hb-bar-meta">
+                      <span>
+                        {activeFocus.page
+                          ? `Page ${Math.min(activeFocus.page.read + 1, activeFocus.page.of)} of ${activeFocus.page.of}`
+                          : `${focusPct}% subject mastery`}
+                      </span>
+                      <span>{focusPct}%</span>
+                    </div>
+                  </div>
+                  <div className="hb-hero-actions">
+                    <Link to={activeFocus.to} {...prefetchHandlers(activeFocus.to)} className="hb-cta-primary">
+                      Resume now
+                      <ArrowRight className="size-4" />
+                    </Link>
+                    {primaryStep && primaryStep.to !== activeFocus.to && (
+                      <Link to={primaryStep.to} {...prefetchHandlers(primaryStep.to)} className="hb-cta-ghost">
+                        {primaryStep.cta}
+                      </Link>
+                    )}
+                  </div>
+                  {focusItems.length > 1 && (
+                    <div className="hb-switch-row" role="group" aria-label="Switch active subject">
+                      {focusItems.map((it, idx) => (
+                        <button
+                          key={it.to}
+                          type="button"
+                          className={cn('hb-switch-chip', idx === focusIdx % focusItems.length && 'is-on')}
+                          onClick={() => setFocusIdx(idx)}
+                        >
+                          {it.title}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="hb-stage">
+                  <LiveFigure item={activeFocus} />
+                </div>
+              </>
+            ) : (
+              <div>
+                <p className="hb-kicker">Start Your Journey</p>
+                <h2 className="hb-hero-title">Pick your first topic or challenge</h2>
+                <p className="hb-hero-sub">Every algorithm unfolds step by step. Start a lesson, explore the Nexus skill map, or solve a coding problem.</p>
+                <div className="mt-4">
+                  <Discover pool={pool} scope="home" />
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* 4-Card Live Telemetry Strip */}
+          <section className="hb-metrics" aria-label="Performance metrics">
+            <div className="hb-metric">
+              <span className="hb-metric-lbl">Total XP</span>
+              <span className="hb-metric-val">
+                <CountUp to={stats.totalXp} />
+              </span>
+              <Sparkline values={days30.map((d) => d.xp)} width={120} height={22} className="text-accent-brand" />
+              <span className="hb-metric-sub">{xpLeft > 0 ? `${xpLeft.toLocaleString('en-IN')} to ${nextRankName}` : 'Max rank reached'}</span>
+            </div>
+            <div className="hb-metric">
+              <span className="hb-metric-lbl">Problems Solved</span>
+              <span className="hb-metric-val">
+                <CountUp to={stats.solved} />
+              </span>
+              <Sparkline values={days30.map((d) => d.solved)} width={120} height={22} className="text-accent-brand" />
+              <span className="hb-metric-sub">{Math.round(stats.accuracy)}% acceptance</span>
+            </div>
+            <div className="hb-metric">
+              <span className="hb-metric-lbl">Curriculum Mastery</span>
+              <span className="hb-metric-val">{mastery}%</span>
+              <div className="hb-bar my-1.5">
+                <span style={{ width: `${mastery}%` }} />
+              </div>
+              <span className="hb-metric-sub">{clusters?.length ?? 0} CS subjects</span>
+            </div>
+            <div className="hb-metric">
+              <span className="hb-metric-lbl">{daysToExam != null && daysToExam >= 0 ? 'GATE Countdown' : 'Best Streak'}</span>
+              <span className="hb-metric-val">
+                {daysToExam != null && daysToExam >= 0 ? `${daysToExam}d` : `${stats.streak.best}d`}
+              </span>
+              <span className="hb-metric-sub">
+                {daysToExam != null && daysToExam >= 0
+                  ? `${reviewDue} review cards due`
+                  : `${stats.submissions.toLocaleString('en-IN')} total submissions`}
+              </span>
+            </div>
+          </section>
+
+          {/* Tabbed Workspace Panel (Zero vertical clutter) */}
+          <section className="hb-panel" aria-label="Workspace explorer">
+            <div className="hb-tabs" role="tablist" aria-label="Home sections">
+              {(
+                [
+                  { id: 'for-you', label: 'For You', icon: Sparkles },
+                  { id: 'library', label: 'Reading Shelf', icon: BookOpen },
+                  { id: 'activity', label: 'Recent Activity', icon: Activity },
+                  { id: 'workspaces', label: 'All Workspaces', icon: LayoutGrid },
+                ] as const
+              ).map((t) => {
+                const IconComp = t.icon
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === t.id}
+                    onClick={() => setActiveTab(t.id)}
+                    className={cn('hb-tab', activeTab === t.id && 'is-on')}
+                  >
+                    <IconComp className="size-3.5" />
+                    {t.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {activeTab === 'for-you' && (
+              <ForYou
+                picks={picksApi.data ?? null}
+                items={items}
+                clusters={clusters}
+                notesProgress={notesProgress}
+                shuffle={shuffle}
+                onShuffle={() => setShuffle((n) => n + 1)}
+                loading={picksApi.loading}
+              />
+            )}
+
+            {activeTab === 'library' && (
+              <Bookshelf
+                items={items}
+                homeOf={(id) => {
+                  const c = clusters?.find((x) => x.gate?.notes === id)
+                  return c ? `/learn/${c.id}` : `/gate/notes/${id}`
+                }}
+              />
+            )}
+
+            {activeTab === 'activity' && (
+              <div>
+                {recentActivity.length === 0 ? (
+                  <p className="m-0 py-6 text-center text-sm text-text-muted">
+                    No activity recorded yet.{' '}
+                    <Link to="/problems" className="text-accent-brand hover:underline">
+                      Solve your first problem
+                    </Link>
+                    .
+                  </p>
+                ) : (
+                  <ol className="hb-act-list">
+                    {recentActivity.map((item, idx) => (
+                      <li key={idx}>
+                        <Link to={item.to} className="hb-act-row">
+                          <span className="hb-act-time">{timeAgo(item.at)}</span>
+                          <span className="hb-act-text">{item.text}</span>
+                          {item.verdict && <span className={cn('hb-verdict', `is-${item.verdict.tone}`)}>{item.verdict.word}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                <div className="mt-3 pt-2 border-t border-border text-right">
+                  <Link to="/submissions" className="text-xs font-semibold text-accent-brand hover:underline">
+                    View all submissions →
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'workspaces' && (
+              <div className="hb-ws-grid">
+                {workspaces.map((w) => {
+                  const IconComp = w.icon
+                  return (
+                    <article key={w.title} className="hb-ws-card">
+                      <div>
+                        <div className="hb-ws-head">
+                          <Link to={w.to} {...prefetchHandlers(w.to)} className="hb-ws-title">
+                            {w.title}
+                          </Link>
+                          <IconComp className="size-4 text-text-muted" aria-hidden="true" />
+                        </div>
+                        <p className="hb-ws-live">{w.live}</p>
+                      </div>
+                      <div className="hb-ws-links">
+                        {w.links.map((l) => (
+                          <Link key={l.to} to={l.to} {...prefetchHandlers(l.to)} className="hb-ws-link">
+                            {l.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Right Sticky Command Rail */}
+        <aside className="hb-rail" aria-label="Daily quests, streak and rank">
+          {/* Today's Quests */}
+          <section className="hb-rail-card" aria-label="Daily quests">
+            <div className="hb-rail-head">
+              <h2 className="hb-rail-title">Today&apos;s Quests</h2>
+              <span className="hb-rail-badge">
+                {questsDone}/{quests.length}
+              </span>
+            </div>
+            <ul className="hb-quests">
+              {quests.map((q) => (
+                <li key={q.key}>
+                  <Link to={q.to} {...prefetchHandlers(q.to)} className={cn('hb-quest', q.done && 'is-done')}>
+                    <span className="hb-quest-check" aria-hidden="true">
+                      {q.done ? <Check className="size-3.5" /> : <ArrowRight className="size-3" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="hb-quest-line">{q.line}</span>
+                      {q.meta && <span className="hb-quest-meta">{q.meta}</span>}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 7-Day Habit & Streak Card */}
+          <section className="hb-rail-card" aria-label="Weekly consistency">
+            <div className="hb-rail-head">
+              <h2 className="hb-rail-title">This Week</h2>
+              <span className="hb-rail-badge">Best {stats.streak.best}d</span>
+            </div>
+            <div className="hb-week-row">
+              {week.map((d) => {
+                const count = d.solved + d.lessons
+                return (
+                  <div key={d.date} className={cn('hb-day', d.today && 'is-today', count > 0 && 'is-active')} title={`${d.label}: ${d.solved} solved, ${d.lessons} pages`}>
+                    <span className="hb-day-dot">{count > 0 ? count : '·'}</span>
+                    <span className="hb-day-lbl">{d.label.slice(0, 2)}</span>
+                  </div>
+                )
+              })}
+            </div>
+            <p className="mt-3 mb-0 text-xs text-text-secondary">{weekSentence(week)}</p>
+          </section>
+
+          {/* Rank Progression Card */}
+          <section className="hb-rail-card" aria-label="Rank progression">
+            <div className="hb-rail-head">
+              <div className="flex items-center gap-2.5">
+                <RankGlyph level={lvl.level} size={32} />
+                <div>
+                  <h2 className="hb-rail-title">{lvl.name}</h2>
+                  <p className="m-0 font-mono text-[11px] text-text-muted">
+                    Level {lvl.level} of {LEVELS.length}
+                  </p>
+                </div>
+              </div>
+              <Link to="/nexus?tab=ranks" className="text-xs font-semibold text-accent-brand hover:underline">
+                Ladder →
+              </Link>
+            </div>
+            <div className="hb-bar" role="progressbar" aria-valuenow={xpPct} aria-valuemin={0} aria-valuemax={100}>
+              <span style={{ width: `${xpPct}%` }} />
+            </div>
+            <p className="mt-2.5 mb-0 font-mono text-[11.5px] text-text-secondary tabular-nums">
+              {lvl.level < LEVELS.length
+                ? `${xpLeft > 0 ? `${xpLeft.toLocaleString('en-IN')} XP` : 'XP done'}${solvesLeft > 0 ? ` · ${solvesLeft} solves` : ''} to ${nextRankName}`
+                : 'Top rank achieved'}
+            </p>
+          </section>
+
+          {/* Quick Jump Shortcuts */}
+          <section className="hb-rail-card" aria-label="Quick launch">
+            <div className="hb-rail-head">
+              <h2 className="hb-rail-title">Quick Launch</h2>
+            </div>
+            <div className="hb-quick-grid">
+              <Link to="/problems" className="hb-quick-btn">
+                <span className="hb-quick-name">Coding Judge</span>
+                <span className="hb-quick-sub">Practice problems</span>
+              </Link>
+              <Link to="/learn?tab=gate" className="hb-quick-btn">
+                <span className="hb-quick-name">GATE Prep</span>
+                <span className="hb-quick-sub">{reviewDue > 0 ? `${reviewDue} due` : 'Notes & PYQs'}</span>
+              </Link>
+              <Link to="/nexus" className="hb-quick-btn">
+                <span className="hb-quick-name">Nexus Map</span>
+                <span className="hb-quick-sub">{mastery}% mastery</span>
+              </Link>
+              <Link to="/contests" className="hb-quick-btn">
+                <span className="hb-quick-name">Contests</span>
+                <span className="hb-quick-sub">{nextContest?.startTime ? `In ${until(nextContest.startTime - now)}` : 'Upcoming'}</span>
+              </Link>
+            </div>
+          </section>
+        </aside>
+      </div>
     </div>
   )
 }
