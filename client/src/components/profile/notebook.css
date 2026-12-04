@@ -1,79 +1,147 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Nexora Profile — Split Identity Rail + Modular Bento Workspace
-   Linear × Vercel × GitHub 2026 precision — 1px hairlines, tabular numerals,
-   tight 6px/12px radii, zero Field Journal / wax-seal remnants.
+   Nexora Flagship Profile UI — Apple HIG × Linear × Vercel × LeetCode 2026
+   12-Column Responsive Bento Grid, Pointer Spotlight, Donut & Radar Charts,
+   Frosted Sticky Tabs, and Calibrated Light/Dark Surface Elevation.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.pf-shell {
+.pf-page {
+  max-width: 1280px;
+  margin: 0 auto;
   display: grid;
-  gap: 1.5rem;
-  align-items: start;
+  gap: 1.25rem;
+}
+
+/* ── Shared Surface Treatment (Light depth shadow / Dark specular hairline) ── */
+.pf-hero-card,
+.pf-rank-card,
+.pf-kpi,
+.pf-panel {
+  position: relative;
+  border-radius: 14px;
+  background: var(--color-bg-surface);
+  border: 1px solid color-mix(in oklab, var(--color-border) 88%, transparent);
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-mode='light'] :is(.pf-hero-card, .pf-rank-card, .pf-kpi, .pf-panel) {
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.04),
+    0 8px 24px -12px oklch(0 0 0 / 0.08);
+}
+[data-mode='dark'] :is(.pf-hero-card, .pf-rank-card, .pf-kpi, .pf-panel) {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.09),
+    0 12px 30px -16px oklch(0 0 0 / 0.55);
+}
+
+/* Pointer Spotlight Glow */
+.pf-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-accent-brand) 9%, transparent), transparent 68%);
+}
+.pf-spotlight:hover::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-spotlight::after {
+    display: none;
+  }
+}
+
+.pf-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Top 12-Col Hero Row (8:4 Split) ── */
+.pf-hero-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
 }
 @media (min-width: 1024px) {
-  .pf-shell {
-    grid-template-columns: 316px minmax(0, 1fr);
-    gap: 1.75rem;
-  }
-  .pf-sidebar {
-    position: sticky;
-    top: 4.5rem;
+  .pf-hero-grid {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
   }
 }
 
-.pf-sidebar {
-  display: grid;
-  gap: 0.875rem;
-  min-width: 0;
-}
-
-.pf-workspace {
-  display: grid;
-  gap: 1.125rem;
-  min-width: 0;
-}
-
-/* ── Identity Card (Left Rail) ── */
-.pf-id-card {
+.pf-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
 }
-.pf-id-banner {
+.pf-banner {
   position: relative;
-  height: 5.25rem;
+  height: 6.75rem;
+  width: 100%;
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-bg-surface-2);
   background-image:
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 22%, transparent) 1px, transparent 0);
-  background-size: 16px 16px;
+    radial-gradient(ellipse 70% 110% at 12% 0%, color-mix(in oklab, var(--pf-accent, var(--color-accent-brand)) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 55% 95% at 88% 100%, color-mix(in oklab, var(--color-accent-brand) 10%, transparent), transparent 65%),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 18%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 18px 18px;
 }
-.pf-id-body {
-  padding: 0 1.125rem 1.125rem;
+.pf-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, color-mix(in oklab, var(--color-bg-surface) 75%, transparent) 100%);
+  pointer-events: none;
 }
-.pf-id-avatar-row {
+
+.pf-hero-body {
+  padding: 0 1.5rem 1.25rem;
+  flex: 1;
+}
+.pf-hero-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: -2.25rem;
-}
-.pf-id-avatar-frame {
+  gap: 0.875rem;
+  margin-top: -2.625rem;
   position: relative;
-  display: inline-flex;
-  padding: 3px;
+  z-index: 2;
+}
+.pf-avatar-frame {
+  padding: 4px;
+  border-radius: 18px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 12px;
   background: var(--color-bg-surface);
+  box-shadow: 0 4px 14px -4px oklch(0 0 0 / 0.16);
+}
+.pf-avatar > :first-child {
+  width: 82px !important;
+  height: 82px !important;
+  border-radius: 14px !important;
+}
+.pf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 2.75rem;
 }
 .pf-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.2rem 0.55rem;
+  height: 30px;
+  padding: 0 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background: var(--color-bg-app);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -87,86 +155,259 @@
 }
 .pf-status-dot.is-online {
   background: var(--color-state-success);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-state-success) 22%, transparent);
 }
 
+.pf-display-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
 .pf-team {
   display: inline-flex;
   align-items: center;
-  padding: 0.125rem 0.45rem;
+  padding: 0.15rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--color-accent-brand) 30%, var(--color-border));
   border-radius: 6px;
   background: color-mix(in oklab, var(--color-accent-brand) 10%, transparent);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--color-accent-brand);
 }
 
-/* 3-col social counters inside sidebar */
-.pf-stat-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-bg-app);
-  overflow: hidden;
-}
-.pf-stat-cell {
+.pf-meta-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.45rem 1.1rem;
+  margin-top: 0.875rem;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.pf-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--pf-accent, var(--color-accent-brand));
+  text-decoration: none;
+  font-weight: 500;
+}
+.pf-meta-link:hover {
+  text-decoration: underline;
+}
+
+/* Integrated Bottom Social Metric Footer Strip */
+.pf-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-bg-app) 55%, var(--color-bg-surface));
+}
+.pf-strip-cell {
+  display: flex;
+  align-items: baseline;
   justify-content: center;
-  padding: 0.55rem 0.35rem;
-  text-align: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.75rem;
   border-right: 1px solid var(--color-border);
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
   transition: background-color 140ms ease;
 }
-.pf-stat-cell:last-child {
+.pf-strip-cell:last-child {
   border-right: 0;
 }
-button.pf-stat-cell {
+button.pf-strip-cell {
   cursor: pointer;
 }
-button.pf-stat-cell:hover:not(:disabled) {
+button.pf-strip-cell:hover:not(:disabled) {
   background: var(--color-bg-surface-2);
 }
-.pf-stat-num {
+.pf-strip-cell strong {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
-  line-height: 1.2;
 }
-.pf-stat-lbl {
-  margin-top: 0.125rem;
-  font-size: 11px;
+
+/* ── Right Rank Card (4-col partner) ── */
+.pf-rank-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+}
+.pf-rank-top {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.pf-rank-glyph-wrap {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: radial-gradient(circle at center, color-mix(in oklab, var(--color-accent-brand) 14%, transparent), var(--color-bg-app) 75%);
+  flex: none;
+}
+.pf-rank-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+.pf-rank-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.pf-rank-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+.pf-rank-foot {
+  display: grid;
+  gap: 0.625rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border);
+}
+.pf-rank-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-app);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.pf-rank-next strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.pf-rank-rules-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.pf-rank-rules-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+}
+
+/* ── Sticky Frosted Segmented Tabs ── */
+.pf-tabs-wrap {
+  position: sticky;
+  top: 3.625rem;
+  z-index: 20;
+  padding: 0.35rem 0;
+  background: color-mix(in oklab, var(--color-bg-app) 84%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.pf-tabs {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pf-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.425rem 0.85rem;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+.pf-tab:hover {
+  color: var(--color-text-primary);
+}
+.pf-tab.is-active {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.pf-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--color-bg-surface-2);
+  border: 1px solid var(--color-border);
+  z-index: 0;
+}
+.pf-tab > *:not(.pf-tab-bg) {
+  position: relative;
+  z-index: 1;
+}
+.pf-tab-badge {
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+  background: var(--color-bg-app);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
-/* ── Bento KPI Row (4 high-signal cards) ── */
+/* ── 4 Tonal KPI Bento Row ── */
 .pf-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.875rem;
 }
-@media (min-width: 1280px) {
+@media (min-width: 640px) {
+  .pf-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1120px) {
   .pf-kpi-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .pf-kpi {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.95rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
-  transition: border-color 140ms ease;
+  gap: 0.625rem;
+  padding: 1.05rem 1.15rem;
 }
 .pf-kpi:hover {
   border-color: var(--color-border-strong);
@@ -177,35 +418,41 @@ button.pf-stat-cell:hover:not(:disabled) {
   justify-content: space-between;
   gap: 0.5rem;
 }
-.pf-kpi-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
 .pf-kpi-icon {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--color-bg-surface-2);
-  color: var(--color-text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.pf-kpi-icon.is-brand {
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
+  color: var(--color-accent-brand);
+}
+.pf-kpi-icon.is-emerald {
+  background: color-mix(in oklab, var(--color-state-success) 14%, transparent);
+  color: var(--color-state-success);
+}
+.pf-kpi-icon.is-amber {
+  background: color-mix(in oklab, var(--color-state-warning) 14%, transparent);
+  color: var(--color-state-warning);
+}
+.pf-kpi-icon.is-info {
+  background: color-mix(in oklab, var(--color-state-info) 14%, transparent);
+  color: var(--color-state-info);
 }
 .pf-kpi-val {
   font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: 1.75rem;
   font-weight: 650;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
 }
 .pf-kpi-unit {
-  margin-left: 2px;
-  font-size: 0.875rem;
+  margin-left: 3px;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--color-text-muted);
 }
@@ -214,70 +461,75 @@ button.pf-stat-cell:hover:not(:disabled) {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 1.375rem;
+  min-height: 1.5rem;
 }
 .pf-kpi-sub {
   font-size: 12px;
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
-.pf-kpi-spark {
+.pf-kpi-spark.ed-spark {
+  width: 82px !important;
+  height: 22px !important;
   flex: none;
-  color: var(--color-accent-brand);
-  opacity: 0.9;
+}
+.pf-kpi-spark.ed-spark path {
+  stroke: var(--color-accent-brand) !important;
+  stroke-width: 1.75 !important;
+}
+.pf-kpi-spark.ed-spark circle {
+  fill: var(--color-accent-brand) !important;
 }
 
-/* ── Modular Bento Panels (Folio replacement) ── */
-.pf-bento-row {
+/* ── 12-Col Bento Matrix ── */
+.pf-bento-12 {
   display: grid;
-  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
 }
-@media (min-width: 768px) {
-  .pf-bento-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 1024px) {
+  .pf-bento-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+  .pf-span-8 { grid-column: span 8; }
+  .pf-span-7 { grid-column: span 7; }
+  .pf-span-5 { grid-column: span 5; }
+  .pf-span-4 { grid-column: span 4; }
+  .pf-span-3 { grid-column: span 3; }
 }
 
 .pf-panel {
-  border: 1px solid var(--color-border);
-  border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
-  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
   min-width: 0;
 }
 .pf-panel-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.875rem;
-}
-.pf-panel-kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  margin-bottom: 1rem;
 }
 .pf-panel-title {
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 .pf-panel-action {
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
+  background: var(--color-bg-app);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
+  white-space: nowrap;
   transition: border-color 140ms ease, color 140ms ease;
 }
 .pf-panel-action:hover {
@@ -285,39 +537,74 @@ button.pf-stat-cell:hover:not(:disabled) {
   color: var(--color-text-primary);
 }
 
-.pf-calendar-line {
-  margin: 0.75rem 0 0;
-  font-size: 12.5px;
-  color: var(--color-text-secondary);
-}
 .pf-note {
   margin: 0;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
-/* ── Segmented Difficulty Bar & Rows ── */
-.pf-diff-bar {
+/* ── Difficulty Donut + Legend ── */
+.pf-donut-wrap {
   display: flex;
-  gap: 3px;
-  height: 8px;
+  flex-direction: column;
+  gap: 1.125rem;
+  margin: auto 0;
+}
+@media (min-width: 520px) and (max-width: 1023px) {
+  .pf-donut-wrap {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.pf-donut-box {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  flex: none;
+}
+.pf-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.pf-donut-total {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+.pf-donut-lbl {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+/* ── Stacked Bar + Bars ── */
+.pf-stack-bar {
+  display: flex;
+  gap: 2px;
+  height: 9px;
   width: 100%;
   margin-bottom: 1rem;
-  border-radius: 4px;
+  border-radius: 999px;
   overflow: hidden;
   background: var(--color-bg-surface-2);
 }
-.pf-diff-seg {
-  height: 100%;
-  border-radius: 2px;
-}
-.pf-diff-seg.is-easy { background: var(--color-state-success); }
-.pf-diff-seg.is-medium { background: var(--color-state-warning); }
-.pf-diff-seg.is-hard { background: var(--color-state-error); }
-
 .pf-bars {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.65rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -341,15 +628,11 @@ button.pf-stat-cell:hover:not(:disabled) {
   white-space: nowrap;
 }
 .pf-bar-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   flex: none;
-  background: var(--color-accent-brand);
 }
-.pf-bar-dot.is-easy { background: var(--color-state-success); }
-.pf-bar-dot.is-medium { background: var(--color-state-warning); }
-.pf-bar-dot.is-hard { background: var(--color-state-error); }
 .pf-bar-num {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -372,120 +655,109 @@ button.pf-stat-cell:hover:not(:disabled) {
   border-radius: 999px;
   background: var(--color-accent-brand);
 }
-.pf-bar-fill.is-easy { background: var(--color-state-success); }
-.pf-bar-fill.is-medium { background: var(--color-state-warning); }
-.pf-bar-fill.is-hard { background: var(--color-state-error); }
 
-/* ── Modern Rank Card (Sidebar) ── */
-.pf-rank {
-  display: grid;
-  gap: 0.75rem;
-  padding: 1rem 1.125rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--kit-card-radius, 12px);
-  background: var(--color-bg-surface);
-}
-.pf-rank-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.pf-rank-kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.pf-rank-name {
-  margin: 0.1rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-}
-.pf-rank-meter {
-  display: grid;
-  gap: 0.3rem;
-}
-.pf-rank-meter-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.pf-rank-done {
-  color: var(--color-state-success);
-  font-weight: 600;
-}
-.pf-rank-track {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-bg-surface-2);
-  overflow: hidden;
-}
-.pf-rank-track span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--color-accent-brand);
-}
-.pf-rank-line {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--color-text-secondary);
-}
-.pf-rank-line strong {
-  color: var(--color-text-primary);
-  font-weight: 600;
-}
-
-/* ── Modern Geometric Rank Pill (Replaces Wax Seal) ── */
-.pf-level-pill {
+/* ── Mini View Segmented Control (Radar | Bars) ── */
+.pf-seg {
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.2rem 0.55rem 0.2rem 0.25rem;
+  padding: 2px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-bg-surface-2);
-  font-size: 12px;
+  background: var(--color-bg-app);
+}
+.pf-seg button {
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.pf-seg button.is-on {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* ── Connected Judges ── */
+.pf-judges {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-judge-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-bg-app);
+  transition: border-color 140ms ease;
+}
+.pf-judge-card:hover {
+  border-color: var(--color-border-strong);
+}
+.pf-judge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pf-judge-name {
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--color-text-primary);
 }
-.pf-level-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  border-radius: 4px;
-  background: var(--color-accent-brand);
-  color: var(--color-on-accent-brand, #fff);
+.pf-judge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--color-state-success) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-state-success);
+}
+.pf-judge-handle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent-brand);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-judge-handle:hover {
+  text-decoration: underline;
+}
+.pf-judge-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
 }
 
-/* ── Milestone Tiles (Replaces Circular Wax Seals) ── */
+/* ── Milestone Tiles ── */
 .pf-milestones {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 0.625rem;
 }
 .pf-milestone {
   display: flex;
   align-items: flex-start;
-  gap: 0.7rem;
+  gap: 0.75rem;
   margin: 0;
-  padding: 0.75rem;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg-app);
   transition: border-color 140ms ease;
 }
@@ -494,29 +766,29 @@ button.pf-stat-cell:hover:not(:disabled) {
   background: color-mix(in oklab, var(--color-accent-brand) 4%, var(--color-bg-surface));
 }
 .pf-milestone.is-locked {
-  opacity: 0.76;
+  opacity: 0.78;
 }
 .pf-milestone-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   border: 1px solid var(--color-border);
   background: var(--color-bg-surface);
   color: var(--color-text-muted);
 }
 .pf-milestone.is-earned .pf-milestone-icon {
-  border-color: color-mix(in oklab, var(--color-accent-brand) 35%, transparent);
-  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+  border-color: color-mix(in oklab, var(--color-accent-brand) 38%, transparent);
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
   color: var(--color-accent-brand);
 }
 .pf-milestone-body {
   min-width: 0;
   flex: 1;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.2rem;
 }
 .pf-milestone-name {
   font-size: 13px;
@@ -555,108 +827,132 @@ button.pf-stat-cell:hover:not(:disabled) {
   background: var(--color-accent-brand);
 }
 
-/* ── Connected Judge Accounts (Sidebar Card) ── */
-.pf-judges {
+/* ── Linear-Style Activity Stream ── */
+.pf-timeline {
   display: grid;
-  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pf-judge-row {
+.pf-tl-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--color-border);
+  gap: 0.75rem;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
   border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+.pf-tl-item:last-child {
+  border-bottom: 0;
+}
+.pf-tl-item:hover {
   background: var(--color-bg-app);
 }
-.pf-judge-left {
-  min-width: 0;
+.pf-tl-icon {
   display: grid;
-  gap: 1px;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex: none;
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-secondary);
 }
-.pf-judge-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+.pf-tl-icon.is-solved {
+  background: color-mix(in oklab, var(--color-state-success) 14%, transparent);
+  color: var(--color-state-success);
 }
-.pf-judge-handle {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+.pf-tl-icon.is-unlock {
+  background: color-mix(in oklab, var(--color-state-warning) 14%, transparent);
+  color: var(--color-state-warning);
+}
+.pf-tl-icon.is-post {
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
   color: var(--color-accent-brand);
+}
+.pf-tl-content {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 0.15rem;
+}
+.pf-tl-link,
+.pf-tl-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
   text-decoration: none;
+}
+.pf-tl-link span,
+.pf-tl-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.pf-judge-handle:hover {
-  text-decoration: underline;
+.pf-tl-link:hover {
+  color: var(--color-accent-brand);
 }
-.pf-judge-right {
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-}
-
-/* ── Tab Bar ── */
-.pf-tabs {
+.pf-tl-meta {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-bg-surface);
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 0.45rem;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
 }
-.pf-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease;
-}
-.pf-tab:hover {
-  color: var(--color-text-primary);
-}
-.pf-tab.is-active {
-  background: var(--color-bg-surface-2);
-  color: var(--color-text-primary);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--color-border);
-}
-.pf-tab-badge {
+.pf-tl-badge {
   padding: 0.05rem 0.35rem;
   border-radius: 4px;
-  background: var(--color-bg-app);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-secondary);
+}
+.pf-tl-badge.is-solved {
+  background: color-mix(in oklab, var(--color-state-success) 12%, transparent);
+  color: var(--color-state-success);
+}
+.pf-tl-badge.is-unlock {
+  background: color-mix(in oklab, var(--color-state-warning) 12%, transparent);
+  color: var(--color-state-warning);
+}
+.pf-tl-badge.is-post {
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+  color: var(--color-accent-brand);
+}
+.pf-tl-time {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
-/* ── Achievements Filter Pills ── */
+/* ── Achievements Tab Progress & Filters ── */
+.pf-ach-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
 .pf-filter-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-  margin-bottom: 1rem;
 }
 .pf-filter-btn {
-  padding: 0.3rem 0.65rem;
+  padding: 0.3rem 0.7rem;
   border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-bg-app);

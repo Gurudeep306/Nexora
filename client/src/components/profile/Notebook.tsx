@@ -1,29 +1,45 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { langName } from '@/lib/langNames'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
-import { CheckCircle2, Flame, GraduationCap, Sparkles, Trophy } from 'lucide-react'
+import { Check, CheckCircle2, Flame, GraduationCap, Sparkles, Trophy } from 'lucide-react'
 import { Icon } from '@/components/icon/Icon'
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { Sparkline } from '@/components/ui/Sparkline'
 import { cn, timeAgo } from '@/lib/utils'
 import type { Achievement, Showcase } from '@/components/social/feed/types'
 import { lastDays } from './notebook-data'
-import { achievementIcon } from './Showcase'
+import { achievementIcon, TopicRadar } from './Showcase'
 import './notebook.css'
 
 type Stats = NonNullable<Showcase['stats']>
 type Day = NonNullable<Showcase['heatmap']>[number]
 const EASE = [0.16, 1, 0.3, 1] as const
 
-/** Crisp geometric level chip (replaces legacy dashed wax seal). */
+const LANG_COLORS = [
+  'var(--color-accent-brand)',
+  'var(--color-state-info)',
+  'var(--color-state-success)',
+  'var(--color-state-warning)',
+  'var(--color-state-error)',
+  'var(--color-text-muted)',
+]
+
+/** Crisp geometric rank badge (exported for compatibility). */
 export function RankSeal({ level, name }: { level: number; name: string }) {
   return (
-    <span className="pf-level-pill" title={`Level ${level} · ${name}`}>
-      <span className="pf-level-num">{level}</span>
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-app px-2 py-0.5 text-xs font-semibold text-text-primary" title={`Level ${level} · ${name}`}>
+      <span className="rounded bg-accent-brand px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-on-accent-brand tabular-nums">L{level}</span>
       <span>{name}</span>
     </span>
   )
+}
+
+function handleSpotlight(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== 'mouse') return
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
 function KpiCard({
@@ -31,74 +47,80 @@ function KpiCard({
   value,
   sub,
   icon,
+  tone,
   spark,
 }: {
   label: string
   value: ReactNode
   sub?: ReactNode
   icon: ReactNode
+  tone: 'brand' | 'emerald' | 'amber' | 'info'
   spark?: number[]
 }) {
   const flat = !spark || spark.every((v) => v === 0)
   return (
-    <div className="pf-kpi">
+    <div className="pf-kpi pf-spotlight" onPointerMove={handleSpotlight}>
       <div className="pf-kpi-top">
-        <span className="pf-kpi-label">{label}</span>
-        <span className="pf-kpi-icon" aria-hidden="true">
+        <span className="pf-kicker">{label}</span>
+        <span className={cn('pf-kpi-icon', `is-${tone}`)} aria-hidden="true">
           {icon}
         </span>
       </div>
       <div className="pf-kpi-val">{value}</div>
       <div className="pf-kpi-foot">
         {sub && <span className="pf-kpi-sub">{sub}</span>}
-        {!flat && <Sparkline values={spark!} width={76} height={20} className="pf-kpi-spark" />}
+        {!flat && <Sparkline values={spark!} width={82} height={22} className="pf-kpi-spark" />}
       </div>
     </div>
   )
 }
 
-/** 4-card Bento KPI row with 30-day sparklines. */
+/** 4-card Tonal Bento KPI strip with 30-day sparklines. */
 export function Colophon({ s, days, today }: { s: Stats; days?: Day[]; today: Date }) {
   const n = (v: number) => <AnimatedNumber value={v} />
   const gateSub = s.gate.attempted
     ? `${s.gate.correct}/${s.gate.attempted} GATE · ${s.gate.tests} ${s.gate.tests === 1 ? 'mock' : 'mocks'}`
     : s.contests.joined
-      ? `${s.contests.joined} ${s.contests.joined === 1 ? 'contest' : 'contests'}`
-      : 'No GATE or contest attempts'
+      ? `${s.contests.joined} ${s.contests.joined === 1 ? 'contest' : 'contests'} joined`
+      : 'Ready for first test'
 
   return (
-    <section className="pf-kpi-grid" aria-label="Key metrics">
+    <section className="pf-kpi-grid" aria-label="Key performance metrics">
       <KpiCard
         label="Total XP"
         value={n(s.xp)}
-        sub={`Lv ${s.level.level} · ${s.level.name}`}
-        icon={<Sparkles className="size-3.5" />}
+        sub={`Level ${s.level.level} · ${s.level.name}`}
+        icon={<Sparkles className="size-4" />}
+        tone="brand"
         spark={lastDays(days, 30, (d) => d.xp, today)}
       />
       <KpiCard
         label="Problems Solved"
         value={n(s.solved)}
         sub={`${s.attempted.toLocaleString()} attempted`}
-        icon={<CheckCircle2 className="size-3.5" />}
+        icon={<CheckCircle2 className="size-4" />}
+        tone="emerald"
         spark={lastDays(days, 30, (d) => d.solved, today)}
       />
       <KpiCard
-        label="Active Streak"
+        label="Current Streak"
         value={
           <>
             {n(s.streak.current)}
             <span className="pf-kpi-unit">days</span>
           </>
         }
-        sub={`Best ${s.streak.best}d`}
-        icon={<Flame className="size-3.5" />}
+        sub={`Longest run ${s.streak.best}d`}
+        icon={<Flame className="size-4" />}
+        tone="amber"
         spark={lastDays(days, 30, (d) => (d.count > 0 ? 1 : 0), today)}
       />
       <KpiCard
         label={s.gate.accuracy != null ? 'GATE Accuracy' : 'Contest Rating'}
         value={s.gate.accuracy != null ? `${s.gate.accuracy}%` : (s.contests.rating ?? '—')}
         sub={gateSub}
-        icon={s.gate.accuracy != null ? <GraduationCap className="size-3.5" /> : <Trophy className="size-3.5" />}
+        icon={s.gate.accuracy != null ? <GraduationCap className="size-4" /> : <Trophy className="size-4" />}
+        tone="info"
         spark={lastDays(days, 30, (d) => d.gate, today)}
       />
     </section>
@@ -122,119 +144,186 @@ export function Folio({
   return (
     <section className={cn('pf-panel', className)} aria-label={title}>
       <header className="pf-panel-head">
-        <div>
-          <p className="pf-panel-kicker">{kicker}</p>
+        <div className="min-w-0">
+          <p className="pf-kicker">{kicker}</p>
           <h2 className="pf-panel-title">{title}</h2>
         </div>
         {action}
       </header>
-      {children}
+      <div className="flex flex-1 flex-col justify-between">{children}</div>
     </section>
   )
 }
 
-/** Segmented stacked difficulty bar + breakdown rows. */
+/** LeetCode-style SVG Donut Ring + Breakdown Rows. */
 export function DifficultyMultiples({ d }: { d: Stats['difficulty'] }) {
-  const still = useReducedMotion()
+  const [hoverTone, setHoverTone] = useState<string | null>(null)
   const rows = [
-    { k: 'Easy', v: d.easy, tone: 'easy' },
-    { k: 'Medium', v: d.medium, tone: 'medium' },
-    { k: 'Hard', v: d.hard, tone: 'hard' },
+    { k: 'Easy', v: d.easy, color: 'var(--color-state-success)' },
+    { k: 'Medium', v: d.medium, color: 'var(--color-state-warning)' },
+    { k: 'Hard', v: d.hard, color: 'var(--color-state-error)' },
   ]
-  const total = d.easy + d.medium + d.hard
-  const max = Math.max(1, ...rows.map((r) => r.v))
+  const ratedTotal = d.easy + d.medium + d.hard
+  const totalDisplay = ratedTotal + d.unrated
+  const activeRow = rows.find((r) => r.k === hoverTone)
+
+  const R = 42
+  const C = 2 * Math.PI * R
+  let acc = 0
+
   return (
-    <div>
-      {total > 0 && (
-        <div className="pf-diff-bar" aria-hidden="true">
-          {rows.map((r) =>
-            r.v > 0 ? (
-              <span key={r.k} className={cn('pf-diff-seg', `is-${r.tone}`)} style={{ width: `${(r.v / total) * 100}%` }} />
-            ) : null,
-          )}
+    <div className="pf-donut-wrap">
+      <div className="pf-donut-box">
+        <svg viewBox="0 0 104 104" className="size-full -rotate-90" role="img" aria-label={`Difficulty breakdown: Easy ${d.easy}, Medium ${d.medium}, Hard ${d.hard}`}>
+          <circle cx="52" cy="52" r={R} fill="none" stroke="var(--color-bg-surface-2)" strokeWidth="10" />
+          {ratedTotal > 0 &&
+            rows.map((r) => {
+              if (!r.v) return null
+              const len = (r.v / ratedTotal) * C
+              const gap = ratedTotal === r.v ? 0 : 2
+              const el = (
+                <circle
+                  key={r.k}
+                  cx="52"
+                  cy="52"
+                  r={R}
+                  fill="none"
+                  stroke={r.color}
+                  strokeWidth={hoverTone === r.k ? 12 : 10}
+                  strokeDasharray={`${Math.max(1, len - gap)} ${C}`}
+                  strokeDashoffset={-acc}
+                  strokeLinecap="round"
+                  className="transition-all duration-150 cursor-pointer"
+                  onMouseEnter={() => setHoverTone(r.k)}
+                  onMouseLeave={() => setHoverTone(null)}
+                />
+              )
+              acc += len
+              return el
+            })}
+        </svg>
+        <div className="pf-donut-center pointer-events-none">
+          <span className="pf-donut-total">{activeRow ? activeRow.v : totalDisplay}</span>
+          <span className="pf-donut-lbl">{activeRow ? activeRow.k : 'Solved'}</span>
         </div>
-      )}
+      </div>
+
       <ul className="pf-bars">
         {rows.map((r) => {
-          const pct = total > 0 ? Math.round((r.v / total) * 100) : 0
+          const pct = ratedTotal > 0 ? Math.round((r.v / ratedTotal) * 100) : 0
           return (
-            <li key={r.k} className="pf-bar-row">
+            <li
+              key={r.k}
+              className="pf-bar-row cursor-default"
+              onMouseEnter={() => setHoverTone(r.k)}
+              onMouseLeave={() => setHoverTone(null)}
+            >
               <span className="pf-bar-name">
-                <span className={cn('pf-bar-dot', `is-${r.tone}`)} aria-hidden="true" />
+                <span className="pf-bar-dot" style={{ background: r.color }} aria-hidden="true" />
                 {r.k}
               </span>
               <span className="pf-bar-num">
-                {r.v.toLocaleString()} {total > 0 ? `(${pct}%)` : ''}
+                {r.v.toLocaleString()} {ratedTotal > 0 ? `· ${pct}%` : ''}
               </span>
               <span className="pf-bar-track" aria-hidden="true">
+                <span className="pf-bar-fill" style={{ width: `${pct}%`, background: r.color }} />
+              </span>
+            </li>
+          )
+        })}
+        {d.unrated > 0 && (
+          <li className="pf-note pt-1">+{d.unrated.toLocaleString()} unrated problems solved</li>
+        )}
+      </ul>
+    </div>
+  )
+}
+
+/** Topic mastery with interactive Radar | Bars toggle (Radar by default when >= 3 topics). */
+export function TopicBars({ topics }: { topics: { topic: string; solved: number }[] }) {
+  const still = useReducedMotion()
+  const [view, setView] = useState<'radar' | 'bars'>('radar')
+  if (!topics.length) return <p className="pf-note py-4">Solve tagged problems to map your strengths across algorithms and subjects.</p>
+
+  const canRadar = topics.length >= 3
+  const showRadar = canRadar && view === 'radar'
+  const top = topics.slice(0, 7)
+  const max = Math.max(...top.map((t) => t.solved))
+
+  return (
+    <div className="space-y-3">
+      {canRadar && (
+        <div className="flex justify-end">
+          <div className="pf-seg" role="group" aria-label="Topic chart mode">
+            <button type="button" className={cn(view === 'radar' && 'is-on')} onClick={() => setView('radar')}>
+              Radar
+            </button>
+            <button type="button" className={cn(view === 'bars' && 'is-on')} onClick={() => setView('bars')}>
+              Bars
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showRadar ? (
+        <TopicRadar topics={top.slice(0, 6)} />
+      ) : (
+        <ul className="pf-bars">
+          {top.map((t) => (
+            <li key={t.topic} className="pf-bar-row">
+              <span className="pf-bar-name capitalize">{t.topic}</span>
+              <span className="pf-bar-num">{t.solved}</span>
+              <span className="pf-bar-track" aria-hidden="true">
                 <motion.span
-                  className={cn('pf-bar-fill', `is-${r.tone}`)}
-                  initial={{ scaleX: still ? r.v / max : 0 }}
-                  whileInView={{ scaleX: r.v / max }}
+                  className="pf-bar-fill"
+                  initial={{ scaleX: still ? t.solved / max : 0 }}
+                  whileInView={{ scaleX: t.solved / max }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.65, ease: EASE }}
+                  transition={{ duration: 0.6, ease: EASE }}
                 />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+/** GitHub-style multi-color stacked bar + ranked language shares. */
+export function LanguageList({ langs }: { langs: NonNullable<Showcase['languages']> }) {
+  if (!langs.length) return <p className="pf-note py-4">Submit solutions in any language to populate your stack profile.</p>
+  const top = langs.slice(0, 6)
+  const total = top.reduce((a, l) => a + l.submissions, 0) || 1
+  return (
+    <div>
+      <div className="pf-stack-bar" aria-hidden="true">
+        {top.map((l, idx) => (
+          <span key={l.language} style={{ width: `${(l.submissions / total) * 100}%`, background: LANG_COLORS[idx % LANG_COLORS.length] }} />
+        ))}
+      </div>
+      <ul className="pf-bars">
+        {top.map((l, idx) => {
+          const pct = Math.round((l.submissions / total) * 100)
+          const color = LANG_COLORS[idx % LANG_COLORS.length]
+          return (
+            <li key={l.language} className="pf-bar-row">
+              <span className="pf-bar-name">
+                <span className="pf-bar-dot" style={{ background: color }} aria-hidden="true" />
+                {langName(l.language)}
+              </span>
+              <span className="pf-bar-num">
+                {l.submissions} · {pct}%
               </span>
             </li>
           )
         })}
       </ul>
-      {d.unrated > 0 && <p className="pf-note mt-3">+{d.unrated.toLocaleString()} unrated problems solved.</p>}
     </div>
   )
 }
 
-/** Topic mastery bars. */
-export function TopicBars({ topics }: { topics: { topic: string; solved: number }[] }) {
-  const still = useReducedMotion()
-  if (!topics.length) return <p className="pf-note">Solve problems to track your strongest topics here.</p>
-  const max = Math.max(...topics.map((t) => t.solved))
-  return (
-    <ul className="pf-bars">
-      {topics.slice(0, 8).map((t) => (
-        <li key={t.topic} className="pf-bar-row">
-          <span className="pf-bar-name">{t.topic}</span>
-          <span className="pf-bar-num">{t.solved}</span>
-          <span className="pf-bar-track" aria-hidden="true">
-            <motion.span
-              className="pf-bar-fill"
-              initial={{ scaleX: still ? t.solved / max : 0 }}
-              whileInView={{ scaleX: t.solved / max }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65, ease: EASE }}
-            />
-          </span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Language stack bars. */
-export function LanguageList({ langs }: { langs: NonNullable<Showcase['languages']> }) {
-  if (!langs.length) return <p className="pf-note">No submissions recorded yet.</p>
-  const total = langs.reduce((a, l) => a + l.submissions, 0) || 1
-  return (
-    <ul className="pf-bars">
-      {langs.slice(0, 6).map((l) => {
-        const pct = Math.round((l.submissions / total) * 100)
-        return (
-          <li key={l.language} className="pf-bar-row">
-            <span className="pf-bar-name">{langName(l.language)}</span>
-            <span className="pf-bar-num">
-              {l.submissions} · {pct}%
-            </span>
-            <span className="pf-bar-track" aria-hidden="true">
-              <span className="pf-bar-fill" style={{ transform: `scaleX(${pct / 100})` }} />
-            </span>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-/** Rectangular milestone tile (replaces circular wax seal). */
+/** Rectangular milestone tile with tonal earned indicator or progress meter. */
 export function Seal({ a }: { a: Achievement; size?: number }) {
   const earned = !!a.unlocked_at
   const pct = a.target > 0 ? Math.min(100, Math.round((a.progress / a.target) * 100)) : 0
@@ -259,7 +348,7 @@ export function Seal({ a }: { a: Achievement; size?: number }) {
   )
 }
 
-/** Compact Milestones Bento card. */
+/** Milestones Bento preview card. */
 export function Shelf({ achievements, onAll }: { achievements: Achievement[]; onAll?: () => void }) {
   const earned = achievements.filter((a) => a.unlocked_at)
   const next = achievements
@@ -285,7 +374,7 @@ export function Shelf({ achievements, onAll }: { achievements: Achievement[]; on
           ))}
         </div>
       ) : (
-        <p className="pf-note">Solve your first problem to unlock your first milestone.</p>
+        <p className="pf-note py-4">Solve your first problem to unlock your first milestone.</p>
       )}
     </Folio>
   )
@@ -297,39 +386,51 @@ const JUDGE: Record<string, { name: string; url: (h: string) => string }> = {
   leetcode: { name: 'LeetCode', url: (h) => `https://leetcode.com/u/${encodeURIComponent(h)}/` },
 }
 
-/** Connected Platforms card for the Identity Sidebar. */
+/** Connected Competitive Judge Cards. */
 export function Bridge({ linked, isSelf }: { linked: NonNullable<Showcase['linked']>; isSelf: boolean }) {
   if (!linked.length && !isSelf) return null
   return (
-    <Folio kicker="Integrations" title="Connected Judges" className="p-4">
+    <Folio kicker="Integrations" title="Connected Judges">
       {linked.length ? (
         <ul className="pf-judges">
           {linked.map((l) => {
             const j = JUDGE[l.platform] ?? { name: l.platform, url: () => '#' }
             return (
-              <li key={l.platform} className="pf-judge-row">
-                <div className="pf-judge-left">
+              <li key={l.platform} className="pf-judge-card">
+                <div className="pf-judge-top">
                   <span className="pf-judge-name">{j.name}</span>
-                  <a className="pf-judge-handle" href={j.url(l.handle)} target="_blank" rel="noopener noreferrer">
-                    @{l.handle}
-                  </a>
+                  <span className="pf-judge-verified">
+                    <Check className="size-3" aria-hidden="true" />
+                    Verified
+                  </span>
                 </div>
-                <div className="pf-judge-right">
-                  {l.rating != null && <div>{l.rating} rating</div>}
-                  {l.solved != null && <div>{l.solved.toLocaleString()} solved</div>}
-                </div>
+                <a className="pf-judge-handle" href={j.url(l.handle)} target="_blank" rel="noopener noreferrer">
+                  @{l.handle}
+                </a>
+                {(l.rating != null || l.solved != null) && (
+                  <div className="pf-judge-stats">
+                    {l.rating != null && (
+                      <span>
+                        {l.rating} rating{l.max_rating != null && l.max_rating !== l.rating ? ` (peak ${l.max_rating})` : ''}
+                      </span>
+                    )}
+                    {l.solved != null && <span>{l.solved.toLocaleString()} solved</span>}
+                  </div>
+                )}
               </li>
             )
           })}
         </ul>
       ) : (
-        <p className="pf-note">
-          No judges linked yet.{' '}
-          <Link to="/settings?tab=platform" className="text-accent-brand hover:underline">
-            Connect Codeforces, AtCoder or LeetCode
+        <div className="rounded-lg border border-dashed border-border bg-bg-app p-4 text-center">
+          <p className="pf-note mb-2.5">Sync your Codeforces, AtCoder, or LeetCode rating and solves.</p>
+          <Link
+            to="/settings?tab=platform"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-bg-surface px-3 py-1.5 text-xs font-semibold text-accent-brand no-underline transition-colors hover:border-accent-brand"
+          >
+            Connect Judges →
           </Link>
-          .
-        </p>
+        </div>
       )}
     </Folio>
   )

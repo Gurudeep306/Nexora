@@ -192,11 +192,11 @@ export default function EditProfileSheet({ open, onClose, profile, onSaved }: { 
         {/* Live preview */}
         <div className="order-1 lg:order-2">
           <p className="mb-2 text-[11px] font-semibold tracking-wider text-text-muted uppercase">Live preview</p>
-          <div className="sticky top-0 overflow-hidden rounded-2xl border border-border bg-bg-surface">
+          <div className="sticky top-0 overflow-hidden rounded-xl border border-border bg-bg-surface">
             <CoverArt cover={d.cover} seed={profile.username} accent={d.accent} className="h-24" />
             <div className="px-4 pb-4">
-              <div className="-mt-8 inline-flex rounded-full p-[3px]" style={{ background: accent }}>
-                <Avatar seed={profile.username} avatar={formatAvatar(pic.avatar)} src={pic.photo} name={name} size="xl" ring={false} className="rounded-full ring-2 ring-bg-surface" />
+              <div className="-mt-8 inline-flex rounded-2xl border border-border-strong bg-bg-surface p-[3px] shadow-sm">
+                <Avatar seed={profile.username} avatar={formatAvatar(pic.avatar)} src={pic.photo} name={name} size="xl" ring={false} className="pf-avatar [&>*:first-child]:!size-14 [&>*:first-child]:!rounded-xl" />
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <span className="font-display text-base font-semibold text-text-primary">{name}</span>
