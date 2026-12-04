@@ -1,4 +1,5 @@
-/* Topics (TopicChips.tsx): quiet chips, the filter pill and the chooser. Tokens only. */
+/* Topics (TopicChips.tsx): quiet chips, the filter control and the chooser.
+   Nexora OKLCH semantic tokens only: hairline borders, 6px controls/badges, tabular-nums. */
 .tp-chips {
   display: inline-flex;
   flex-wrap: wrap;
@@ -7,10 +8,11 @@
   min-width: 0;
 }
 .tp-chip {
-  /* The look comes from the theme's badge ([data-ui='badge']); only size here. */
+  /* The look comes from the theme's badge ([data-ui='badge']); size and crisp radius here. */
   max-width: 12rem;
   overflow: hidden;
   padding: 1px 8px;
+  border-radius: 6px;
   font-size: 11px;
   line-height: 1.5;
   white-space: nowrap;
@@ -19,6 +21,7 @@
 }
 .tp-more {
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .tp-chip-btn {
   cursor: pointer;
@@ -42,7 +45,7 @@
   outline-offset: 2px;
 }
 
-/* The filter pill: the same size as the other filter pills. */
+/* The filter control: matches other filter controls. */
 .tp-pill {
   position: relative;
   display: inline-flex;
@@ -51,6 +54,7 @@
   max-width: 14rem;
   height: 2rem;
   padding: 0 1.75rem 0 0.75rem;
+  border-radius: 6px;
   font-size: 13px;
   line-height: 1;
   white-space: nowrap;
@@ -93,10 +97,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  padding: 0 11px;
+  min-height: 30px;
+  padding: 0 10px;
   border: 1px solid var(--color-border);
-  border-radius: var(--kit-btn-radius, 999px);
+  border-radius: 6px;
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -111,11 +115,13 @@
 }
 .tp-option:hover {
   border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
 }
 .tp-option[aria-pressed='true'] {
-  border-color: var(--color-text-primary);
-  background: var(--color-bg-surface-2);
-  font-weight: 550;
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface));
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 .tp-actions {
   display: flex;
@@ -134,7 +140,8 @@
 .tp-count {
   margin-left: 2px;
   color: var(--color-text-muted);
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 /* A topic no problem has yet: still choosable, but quieter. */
