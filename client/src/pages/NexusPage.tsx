@@ -102,10 +102,9 @@ function RadialOverview() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   // The tree opens first everywhere (phones get its list layout).
-  const [tab, setTab] = useState<'map' | 'index' | 'ranks'>(() => {
-    // ?tab=ranks (Home's rank badge) opens the ladder.
+  const [tab, setTab] = useState<'index' | 'map' | 'ranks'>(() => {
     const asked = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null
-    return asked === 'ranks' || asked === 'index' ? asked : 'map'
+    return asked === 'ranks' || asked === 'map' ? asked : 'index'
   })
   // The opening animation: full on the first open this session, short after.
   const [intro] = useState(() => pickIntro(typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
@@ -352,22 +351,15 @@ function RadialOverview() {
       <div className="nx-hud mb-4 flex flex-wrap items-end justify-between gap-3" style={hud(140)}>
         <Tabs
           variant="pills"
-          items={
-            atlas
-              ? [
-                  { id: 'map', label: 'Chart' },
-                  { id: 'index', label: 'Index' },
-                  { id: 'ranks', label: 'Ranks' },
-                ]
-              : [
-                  { id: 'map', label: '/web', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
-                  { id: 'ranks', label: '/ranks', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" />, badge: statsApi.data ? statsApi.data.allTitles.length : undefined },
-                ]
-          }
+          items={[
+            { id: 'index', label: 'Skill Map', icon: <Icon name="book" className="size-3.5" aria-hidden="true" /> },
+            { id: 'map', label: 'Tree View', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
+            { id: 'ranks', label: 'Ranks', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" />, badge: statsApi.data ? statsApi.data.allTitles.length : undefined },
+          ]}
           active={tab}
-          onChange={(id) => setTab(id as 'map' | 'index' | 'ranks')}
+          onChange={(id) => setTab(id as 'index' | 'map' | 'ranks')}
         />
-        {tab === 'map' && resume && (
+        {(tab === 'index' || tab === 'map') && resume && (
           <div className="flex min-w-0 flex-wrap items-center gap-3">
             <ContinueChip name={resume.name} subjectName={resume.subjectName} onClick={() => openSubject(resume.subject, resume.key.split(':').slice(1).join(':'))} />
           </div>
