@@ -10,7 +10,6 @@ import { GraphPreview } from '@/components/landing/GraphPreview'
 import { CountUp, CyclingPhrase, LevelLadder, Marquee } from '@/components/landing/motifs'
 import { OAUTH_KEY, useAuth } from '@/context/AuthContext'
 import { useTheme } from '@/context/ThemeContext'
-import '@fontsource-variable/newsreader/opsz.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import '@/components/landing/landing.css'
 
@@ -23,7 +22,7 @@ import '@/components/landing/landing.css'
  * Every number here comes from the site's own content. No testimonials until real ones exist.
  */
 
-const EASE = [0.22, 1, 0.36, 1] as const
+const EASE = [0.16, 1, 0.3, 1] as const
 const YEAR = new Date().getFullYear()
 const CTA = 'Start learning free'
 const SIGNUP = '/auth?mode=register'
@@ -57,24 +56,24 @@ const SUBJECTS: string[][] = [
 ]
 
 const ROOMS: { n: string; name: string; title: string; text: string }[] = [
-  { n: 'I', name: 'The Library', title: 'Courses that move', text: 'Deep courses where every algorithm plays out frame by frame, with the derivations and proofs left in. Each problem carries a full editorial and solutions in C++, Java, Python, JavaScript and C.' },
-  { n: 'II', name: 'The Workshop', title: 'A judge that tells the truth', text: 'Problems from Codeforces, CodeChef, AtCoder, LeetCode, SPOJ and Project Euler, run against real tests in more than 30 languages, without leaving the page.' },
-  { n: 'III', name: 'The Exam Hall', title: 'GATE, rehearsed properly', text: 'Every paper since 1991 with checked solutions, timed mocks in a console that feels like the real one, daily questions, and a review queue that brings back what slipped.' },
-  { n: 'IV', name: 'The Atlas', title: 'A map that fills in as you go', text: 'Sixty-odd subjects drawn as trees of ideas. Mastery is earned, not ticked: it grows from the lessons you finish and the problems you solve.' },
-  { n: 'V', name: 'The Ledger', title: 'Progress you can feel', text: 'XP for every solve, streaks for every day, and eleven levels to climb, from a single Bit to ∞ Overflow.' },
-  { n: 'VI', name: 'The Bridge', title: 'Your history comes with you', text: 'Link Codeforces, AtCoder or LeetCode and prove the account is yours once. Your solves and rating cross over, and the badges follow.' },
+  { n: '01', name: 'Lessons', title: 'Interactive visual courses', text: 'Step-by-step animated algorithms with full derivations, proofs, and reference solutions in C++, Java, Python, JavaScript, and C.' },
+  { n: '02', name: 'Coding Judge', title: 'Real-time multi-language judge', text: 'Practice problems from Codeforces, CodeChef, AtCoder, LeetCode, and CSES executed against real test suites in 30+ languages.' },
+  { n: '03', name: 'GATE Prep', title: 'Complete GATE CS & DA suite', text: '3,987 past-year questions across 54 papers (1991–2026), worked solutions, timed CBT mock exams, and spaced-repetition review.' },
+  { n: '04', name: 'Nexus Map', title: 'Structured CS skill tree', text: '60+ computer science subjects organized from domains to topics. Mastery updates automatically as you complete lessons and solves.' },
+  { n: '05', name: 'Analytics', title: 'Actionable mastery telemetry', text: 'Earn XP on every solve, maintain daily streaks, track weak topics, and climb eleven engineering ranks from Bit to ∞ Overflow.' },
+  { n: '06', name: 'Integrations', title: 'Sync external judge profiles', text: 'Connect Codeforces, AtCoder, and LeetCode once to import your solved history, ratings, and verified badges.' },
 ]
 
 const MOVEMENTS: { n: string; title: string; text: string }[] = [
-  { n: 'I', title: 'Watch', text: 'An idea plays out in front of you, one frame at a time, with the code beside it and a sentence that says why.' },
-  { n: 'II', title: 'Build', text: 'Write it yourself, in the language you think in, and let the judge be honest with you.' },
-  { n: 'III', title: 'Prove', text: 'Carry it into GATE, an interview or a contest, and see on the map how far you have travelled.' },
+  { n: '01', title: 'Visualize', text: 'Step through interactive algorithm simulations frame by frame with synchronized code and clear explanations.' },
+  { n: '02', title: 'Implement', text: 'Write and test your solution in 30+ languages inside the built-in IDE with instant verdict diagnostics.' },
+  { n: '03', title: 'Master', text: 'Apply concepts to GATE PYQs, timed mock exams, and contests while tracking mastery across the Nexus skill map.' },
 ]
 
 const FAQ: { q: string; a: string }[] = [
   { q: 'Is NexoraGuru free?', a: 'Yes. The lessons, the problems, the judge and the GATE papers cost nothing, and signing up needs no card.' },
   { q: 'Who is it for?', a: 'Anyone learning computer science in India: first-years meeting pointers for the first time, final-years facing placements, GATE aspirants, and contest regulars who want to understand what they already use.' },
-  { q: 'How much does it cover?', a: 'Sixty-odd subjects, from data structures, operating systems and networks to compilers, machine learning, cryptography and quantum computing. The DSA course is the deepest so far, and more chapters are written to the same depth all the time.' },
+  { q: 'How much does it cover?', a: '60+ subjects, from data structures, operating systems and networks to compilers, machine learning, cryptography and quantum computing. The DSA course is the deepest so far, and more chapters are written to the same depth all the time.' },
   { q: 'Which languages can I write in?', a: 'The judge runs more than 30. Course solutions come in C++, Java, Python, JavaScript and C.' },
   { q: 'How much of GATE CSE is here?', a: '3,987 questions from 54 papers, 1991 to 2026, each with a checked solution and its figures, plus notes, practice, timed tests and spaced-repetition review.' },
   { q: 'Can I bring my Codeforces or LeetCode progress?', a: 'Yes. Link the account, prove it is yours once, and your solved problems, counts and rating come across. Your code stays on the judge.' },
@@ -257,7 +256,7 @@ export default function LandingPage() {
   }
   if (!preview && (oauthPending || oauthReturn)) return <Navigate to="/auth" replace />
 
-  const rise = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: EASE } })
+  const rise = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.28, delay: Math.min(delay, 0.14), ease: EASE } })
 
   return (
     <div className="lp min-h-dvh">
@@ -268,18 +267,18 @@ export default function LandingPage() {
 
       <main id="main">
         {/* Hero: a declarative sans headline, an editorial serif reply */}
-        <section className="mx-auto max-w-[1280px] px-6 pt-14 pb-16 md:px-10 md:pt-24 md:pb-24">
+        <section className="mx-auto max-w-[1280px] px-6 pt-10 pb-10 md:px-10 md:pt-14 md:pb-14">
           <motion.p {...rise(0)} className="ed-label ed-muted">
-            A field journal for computer science
+            Interactive computer science platform
           </motion.p>
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-20">
             <motion.h1 {...rise(0.06)} className="ed-display-sans">
               Every idea in{' '}
-              <a href="#atlas" className="ed-link">
+              <a href="#atlas" className="lp-hero-accent">
                 computer science
               </a>
               ,{' '}
-              <a href="#specimens" className="ed-link">
+              <a href="#specimens" className="lp-hero-accent">
                 set in motion
               </a>
               .
@@ -296,7 +295,7 @@ export default function LandingPage() {
               </div>
             </motion.div>
           </div>
-          <motion.p {...rise(0.22)} className="ed-body ed-muted mt-14 md:mt-20">
+          <motion.p {...rise(0.22)} className="ed-body ed-muted mt-8 md:mt-10">
             Today, watch <CyclingPhrase phrases={GLIMPSES} />
           </motion.p>
         </section>
@@ -306,7 +305,7 @@ export default function LandingPage() {
           <motion.div {...rise(0.28)} className="ed-feature p-6 md:p-12">
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h2 id="spec-title" className="ed-label">
-                Specimens, playing live
+                Interactive simulations, live
               </h2>
               <p className="ed-caption ed-muted">Three ideas from three subjects. Hover to pause, or step through.</p>
             </div>
@@ -323,7 +322,7 @@ export default function LandingPage() {
         <Reveal id="atlas" className="scroll-mt-20 pb-24 md:pb-32">
           <div className="mx-auto grid max-w-[1280px] gap-6 px-6 md:px-10 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="ed-label ed-muted">The atlas</p>
+              <p className="ed-label ed-muted">Curriculum Map</p>
               <h2 className="ed-heading mt-4 max-w-[16ch]">
                 <CountUp to={60} suffix="+" /> subjects, one map
               </h2>
@@ -341,8 +340,8 @@ export default function LandingPage() {
         <Reveal id="inside" className="mx-auto max-w-[1280px] scroll-mt-20 px-6 pb-24 md:px-10 md:pb-32">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="ed-label ed-muted">Inside</p>
-              <h2 className="ed-heading mt-4 max-w-[18ch]">One house, six rooms</h2>
+              <p className="ed-label ed-muted">Platform</p>
+              <h2 className="ed-heading mt-4 max-w-[18ch]">Six integrated workspaces</h2>
             </div>
             <p className="ed-body ed-ink-2 lg:max-w-[46ch]">Wander in through any door. They all connect, and everything you do in one shows up in the others.</p>
           </div>
@@ -363,7 +362,7 @@ export default function LandingPage() {
         {/* GATE CSE */}
         <Reveal id="gate" className="mx-auto max-w-[1280px] scroll-mt-20 px-4 pb-24 md:px-10 md:pb-32">
           <div className="ed-oat p-6 md:p-12">
-            <p className="ed-label ed-muted">The exam hall · GATE CSE</p>
+            <p className="ed-label ed-muted">GATE CS &amp; DA</p>
             <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-20">
               <div>
                 <h2 className="ed-heading max-w-[20ch]">Thirty-five years of papers, every answer checked</h2>
@@ -403,7 +402,7 @@ export default function LandingPage() {
         <Reveal className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
-              <p className="ed-label ed-muted">The ledger</p>
+              <p className="ed-label ed-muted">Progression</p>
               <h2 className="ed-heading mt-4 max-w-[16ch]">From a single Bit to ∞ Overflow</h2>
               <p className="ed-body ed-ink-2 mt-4 max-w-[44ch]">Every solve earns XP. Keep a streak alive, climb eleven levels, and watch your bar fill one byte at a time.</p>
             </div>
@@ -414,7 +413,7 @@ export default function LandingPage() {
         {/* Three movements */}
         <Reveal id="how" className="mx-auto max-w-[1280px] scroll-mt-20 px-6 pb-24 md:px-10 md:pb-32">
           <p className="ed-label ed-muted">How it works</p>
-          <h2 className="ed-heading mt-4">In three movements</h2>
+          <h2 className="ed-heading mt-4">Three steps to mastery</h2>
           <ol className="mt-12 grid list-none gap-10 p-0 md:grid-cols-3 md:gap-8">
             {MOVEMENTS.map((m) => (
               <li key={m.title} className="ed-rule border-t pt-6">
@@ -469,13 +468,13 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-[1280px] gap-10 px-6 py-16 md:grid-cols-[2fr_1fr_1fr] md:px-10">
           <div>
             <div className="flex items-center gap-2.5">
-              <LogoMark size={22} className="!text-[var(--ed-on-inverse)]" />
+              <LogoMark size={22} />
               <span className="ed-wordmark">NexoraGuru</span>
             </div>
-            <p className="ed-body-sm mt-4 max-w-[36ch] text-[var(--ed-on-inverse-muted)]">A field journal for computer science, written in motion. Made in India, for students everywhere.</p>
+            <p className="ed-body-sm mt-4 max-w-[36ch] text-text-secondary">Interactive computer science platform, written in motion. Made in India, for students everywhere.</p>
           </div>
           <nav aria-label="Explore" className="flex flex-col items-start gap-2">
-            <p className="ed-label mb-2 text-[var(--ed-on-inverse-muted)]">Explore</p>
+            <p className="ed-label mb-2 text-text-secondary">Explore</p>
             {NAV.map((n) => (
               <a key={n.href} href={n.href} className="ed-ui-sm">
                 {n.label}
@@ -483,7 +482,7 @@ export default function LandingPage() {
             ))}
           </nav>
           <nav aria-label="Account" className="flex flex-col items-start gap-2">
-            <p className="ed-label mb-2 text-[var(--ed-on-inverse-muted)]">Account</p>
+            <p className="ed-label mb-2 text-text-secondary">Account</p>
             <Link to="/auth" className="ed-ui-sm">
               Sign in
             </Link>
@@ -493,7 +492,7 @@ export default function LandingPage() {
           </nav>
         </div>
         <div className="ed-footer-rule mx-auto max-w-[1280px] px-6 py-6 md:px-10">
-          <p className="ed-caption text-[var(--ed-on-inverse-muted)]">© {YEAR} NexoraGuru</p>
+          <p className="ed-caption text-text-secondary">© {YEAR} NexoraGuru</p>
         </div>
       </footer>
     </div>

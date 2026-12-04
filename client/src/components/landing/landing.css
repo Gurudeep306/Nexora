@@ -18,9 +18,9 @@
       background-color var(--dur-fast) var(--ease-standard);
   }
   .lp .ed-nav.is-scrolled {
-    background: color-mix(in oklab, var(--color-bg-app) 88%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in oklab, var(--color-bg-app) 94%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom-color: var(--color-border);
   }
   .lp .ed-nav a.ed-nav-link {
@@ -93,16 +93,17 @@
 
   /* ── Footer: crisp high-contrast architectural inversion ──────────── */
   .lp .ed-footer {
-    background: var(--color-text-primary);
-    color: var(--color-bg-app);
+    background: var(--color-bg-surface-2);
+    color: var(--color-text-primary);
+    border-top: 1px solid var(--color-border);
   }
   .lp .ed-footer a {
-    color: color-mix(in oklab, var(--color-bg-app) 70%, var(--color-text-primary));
+    color: var(--color-text-secondary);
     text-decoration: none;
     transition: color var(--dur-fast) var(--ease-standard);
   }
   .lp .ed-footer a:hover {
-    color: var(--color-bg-app);
+    color: var(--color-text-primary);
   }
 
   /* ── Wordmark, menu links, footer rule ────────────────────────────── */
@@ -126,7 +127,7 @@
     color: var(--color-accent-brand);
   }
   .lp .ed-footer-rule {
-    border-top: 1px solid color-mix(in oklab, var(--color-bg-app) 14%, transparent);
+    border-top: 1px solid var(--color-border);
   }
 
   /* ── Hero: the cycling glimpse ────────────────────────────────────── */
@@ -466,3 +467,16 @@
     background: var(--color-accent-brand);
   }
 }
+
+  .lp .lp-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .lp .lp-hero-accent {
+    color: var(--color-accent-brand);
+    text-decoration: none;
+    transition: opacity 140ms ease;
+  }
+  .lp .lp-hero-accent:hover {
+    opacity: 0.85;
+  }

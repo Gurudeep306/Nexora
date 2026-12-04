@@ -171,7 +171,7 @@ function LookBar() {
   const picks = THEMES.slice(0, 6)
   return (
     <div className="auth-look" role="group" aria-label="Appearance">
-      <div className="auth-look-styles" role="radiogroup" aria-label="Design style">
+      {picks.length > 1 && (<div className="auth-look-styles" role="radiogroup" aria-label="Design style">
         {picks.map((st) => {
           const l = themeLook(look, st)
           const p = PALETTE_BY_ID.get(l.theme)!
@@ -190,7 +190,7 @@ function LookBar() {
             />
           )
         })}
-      </div>
+      </div>)}
       <button type="button" className="auth-look-mode" onClick={() => setAppearance(mode === 'dark' ? 'light' : 'dark')} aria-label={mode === 'dark' ? 'Switch to light' : 'Switch to dark'} title={mode === 'dark' ? 'Light' : 'Dark'}>
         {mode === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
       </button>
@@ -384,7 +384,7 @@ export default function AuthPage() {
   }
 
 
-  const title = oauthPending ? 'Choose a username' : mode === 'login' ? 'Sign in' : 'Create your account'
+  const title = oauthPending ? 'Choose a username' : mode === 'login' ? 'Sign in' : 'Create an account'
   const subtitle = oauthPending
     ? `Connected with ${oauthPending.provider === 'google' ? 'Google' : 'GitHub'}. Pick a username to finish.`
     : mode === 'login'
@@ -444,8 +444,8 @@ export default function AuthPage() {
 
         <main className="auth-main">
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE }}
             className="auth-glass"
             onPointerMove={onPointer}
@@ -468,7 +468,7 @@ export default function AuthPage() {
             </motion.span>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={title} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease: EASE }}>
-                <h1 className="auth-title">{oauthPending ? 'Almost there' : mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
+                <h1 className="auth-title">{oauthPending ? 'Almost there' : mode === 'login' ? 'Welcome back' : 'Create an account'}</h1>
                 <p className="auth-lead">{lead}</p>
               </motion.div>
             </AnimatePresence>
@@ -680,7 +680,7 @@ export default function AuthPage() {
         <footer className="auth-foot">
           <span>© {new Date().getFullYear()} NexoraGuru</span>
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5" aria-hidden="true" /> Passwords are salted and hashed
+            <ShieldCheck className="size-3.5" aria-hidden="true" /> Encrypted &amp; secure
           </span>
           <Status />
           <Clock />
