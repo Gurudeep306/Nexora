@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0}
+:root{--sans:Geist,system-ui,sans-serif;--mono:'Geist Mono',monospace}
+.dark{--bg:oklch(0.165 0.010 265);--side:oklch(0.150 0.009 265);--s1:oklch(0.200 0.011 265);--s2:oklch(0.232 0.012 265);--s3:oklch(0.268 0.013 265);--fg:oklch(0.955 0.004 265);--fg2:oklch(0.800 0.010 265);--fg3:oklch(0.680 0.012 265);--edge:oklch(1 0 0 / 0.07);--hl:inset 0 1px 0 oklch(1 0 0 / 0.045);--sh:0 1px 2px oklch(0 0 0 / 0.30),0 8px 24px -12px oklch(0 0 0 / 0.45);--acc:oklch(0.700 0.130 262);--onacc:oklch(0.170 0.020 262);--track:oklch(0.27 0.012 265)}
+.light{--bg:oklch(0.982 0.003 265);--side:oklch(0.970 0.004 265);--s1:oklch(1 0 0);--s2:oklch(0.968 0.004 265);--s3:oklch(0.942 0.006 265);--fg:oklch(0.205 0.012 265);--fg2:oklch(0.400 0.014 265);--fg3:oklch(0.500 0.014 265);--edge:oklch(0.2 0.02 265 / 0.08);--hl:none;--sh:0 1px 2px oklch(0.2 0.02 265 / 0.05),0 8px 24px -14px oklch(0.2 0.02 265 / 0.14);--acc:oklch(0.520 0.170 262);--onacc:oklch(1 0 0);--track:oklch(0.93 0.006 265)}
+.app{width:1440px;height:880px;display:grid;grid-template-columns:240px 1fr;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.side{background:var(--side);padding:18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--edge)}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 20px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo svg{color:var(--fg)}
+.nav{height:36px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:8px;font-size:14px;color:var(--fg2)}
+.nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.85}
+.nav.on{background:var(--s2);color:var(--fg);font-weight:500}
+.sect{font-size:11.5px;color:var(--fg3);padding:18px 10px 6px;font-weight:500}
+.main{display:flex;flex-direction:column;min-width:0}
+.bar{height:56px;display:flex;align-items:center;gap:14px;padding:0 32px}
+.search{width:420px;height:36px;border-radius:9px;background:var(--s2);display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--fg3);font-size:13.5px}
+.search kbd{margin-left:auto;font:500 11px var(--mono);color:var(--fg3);background:var(--s3);padding:2px 6px;border-radius:5px}
+.sp{flex:1}
+.av{width:30px;height:30px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--fg2)}
+.content{padding:28px 32px 0 32px;max-width:1120px}
+.hello{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:0}
+.serif .hello{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:38px;letter-spacing:-.015em}
+.date{color:var(--fg3);font-size:14px;margin:6px 0 26px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.card{background:var(--s1);border-radius:14px;box-shadow:var(--hl),var(--sh),0 0 0 1px var(--edge);padding:22px}
+.kicker{font-size:12px;color:var(--fg3);font-weight:500}
+.title{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:8px 0 6px}
+.serif .title{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
+.body{font-size:14px;line-height:1.55;color:var(--fg2);max-width:520px}
+.viz{display:flex;gap:6px;margin:22px 0 4px;align-items:flex-end;height:64px}
+.cell{flex:1;height:40px;border-radius:6px;background:var(--s3);display:grid;place-items:center;font:500 12px var(--mono);color:var(--fg2)}
+.cell.lo,.cell.hi{box-shadow:inset 0 0 0 1.5px var(--fg3)}
+.cell.mid{background:var(--acc);color:var(--onacc)}
+.lab{display:flex;gap:6px;font:500 10.5px var(--mono);color:var(--fg3)}.lab span{flex:1;text-align:center}
+.prog{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:12.5px;color:var(--fg3)}
+.track{flex:1;height:4px;border-radius:4px;background:var(--track)}.track i{display:block;height:100%;width:62%;border-radius:4px;background:var(--fg2)}
+.acts{display:flex;gap:8px;margin-top:20px}
+.btn{height:36px;padding:0 14px;border-radius:9px;font:500 13.5px var(--sans);border:0;display:inline-flex;align-items:center;gap:8px}
+.pri{background:var(--acc);color:var(--onacc)}
+.sec{background:var(--s3);color:var(--fg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.stat{padding:14px 4px;border-bottom:1px solid var(--edge)}
+.stat:nth-child(odd){padding-right:16px;border-right:1px solid var(--edge)}.stat:nth-child(even){padding-left:16px}
+.stat:nth-last-child(-n+2){border-bottom:0}
+.n{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.serif .n{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px}
+.l{font-size:12.5px;color:var(--fg3);margin-top:2px}
+.h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.list{margin-top:16px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-top:1px solid var(--edge);font-size:14px}
+.row:first-of-type{border-top:0}
+.ic{width:32px;height:32px;border-radius:8px;background:var(--s2);display:grid;place-items:center;color:var(--fg2)}
+.ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.row .t{font-weight:500}.row .m{font-size:12.5px;color:var(--fg3);margin-top:1px}
+.row .r{margin-left:auto;font-size:12.5px;color:var(--fg3)}
+.row .due{color:var(--acc);font-weight:500}
+.note{position:fixed;right:20px;bottom:12px;font:400 11px var(--mono);color:var(--fg3)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 19V5l7 9 7-9v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>NexoraGuru</div>
+    <div class="nav on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Learn</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>GATE</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>Practice</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M7 7l3 3M17 7l-3 3M12 15v3"/></svg>Nexus</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Community</div>
+    <div class="sect">Recent</div>
+    <div class="nav">Binary search on answers</div>
+    <div class="nav">Paging · GATE 2019</div>
+    <div class="nav">Deadlock avoidance</div>
+  </aside>
+  <div class="main">
+    <div class="bar"><div class="search">Search lessons, problems, questions<kbd>⌘K</kbd></div><div class="sp"></div><div class="av">AS</div></div>
+    <div class="content">
+      <h1 class="hello">Good evening, Aarav</h1>
+      <p class="date">Friday, 4 December · 12-day streak</p>
+      <div class="grid">
+        <section class="card">
+          <div class="kicker">Continue · Arrays · Lesson 4 of 9</div>
+          <div class="title">Binary search on answers</div>
+          <div class="body">Find the smallest ship capacity that delivers every package within D days, by searching over the answer instead of the array.</div>
+          <div class="viz"><div class="cell lo">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell mid">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell hi">18</div></div>
+          <div class="lab"><span>lo</span><span></span><span></span><span></span><span>mid</span><span></span><span></span><span></span><span>hi</span></div>
+          <div class="prog"><div class="track"><i></i></div>62% · 14 min left</div>
+          <div class="acts"><button class="btn pri">Continue lesson</button><button class="btn sec">Practice problems</button></div>
+        </section>
+        <section class="card">
+          <div class="h3">This week</div>
+          <div class="stats"><div class="stat"><div class="n">7,960</div><div class="l">XP</div></div><div class="stat"><div class="n">12</div><div class="l">day streak</div></div><div class="stat"><div class="n">265</div><div class="l">problems solved</div></div><div class="stat"><div class="n">71%</div><div class="l">GATE accuracy</div></div></div>
+        </section>
+      </div>
+      <section class="card list">
+        <div class="h3">Today</div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div><div class="t">GATE 2019 · Q32 · Paging</div><div class="m">Operating systems · 2 marks</div></div><div class="r due">Due today</div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><div><div class="t">Koko eating bananas</div><div class="m">Binary search · Medium</div></div><div class="r">Next up</div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><div><div class="t">Review 6 cards</div><div class="m">Spaced repetition</div></div><div class="r">5 min</div></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="note" id="note"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const app = document.getElementById('app');
+app.classList.add(q.get('m') || 'dark');
+if (q.get('v') === 'serif') app.classList.add('serif');
+document.body.style.background = getComputedStyle(app).getPropertyValue('--bg');
+document.getElementById('note').textContent = (q.get('v') === 'serif' ? '2 · serif headings' : '1 · one font') + ' · ' + (q.get('m') || 'dark') + ' · sample data';
+</script>
+</body>
+</html>
