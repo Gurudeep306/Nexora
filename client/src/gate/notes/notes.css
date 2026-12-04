@@ -1,98 +1,53 @@
-/*
-  GATE Notes — the reader's look: "handwritten feel, never cursive, easy to
-  read for hours".
-
-  Tokens only. Everything is derived from the theme's semantic roles, so
-  the notes follow all palettes, light and dark, and print:
-
-    --notes-subject       the subject's accent role (set inline from _meta.json `color`)
-    --notes-subject-ink   that accent mixed half-way toward body text: AA (≥ 4.5:1)
-                          on the page in every palette (tests/gate-notes.test.js)
-    --notes-hand          THE body typeface. One variable; the face is chosen by
-                          data-notes-font on .notes-root (NOTES_BODY_FONT in prefs.ts)
-
-  Hand faces run at different sizes, so each carries its own size, leading
-  and weights. Maths keeps KaTeX's fonts, coloured like dark ink; code keeps
-  the app's mono face.
-*/
+/* ═══════════════════════════════════════════════════════════════════════════
+   GATE Notes — Technical Documentation & Interactive Labs.
+   Unified Nexora Light & Dark OKLCH design system (Stripe Docs / Vercel Docs):
+   - Crisp geometric sans & JetBrains Mono typography (zero handwritten fonts)
+   - 1px solid var(--color-border) hairlines & stepped neutral surfaces
+   - Tight radii (6px controls/badges, 8–12px cards), tabular numerals
+   - Full theme & print compatibility across all palettes
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .notes-root {
   --notes-subject: var(--color-accent-brand);
-  --notes-subject-ink: color-mix(in oklab, var(--notes-subject) 50%, var(--color-text-primary));
+  --notes-subject-ink: color-mix(in oklab, var(--notes-subject) 55%, var(--color-text-primary));
   --notes-ink: var(--color-text-primary);
-  --notes-math-ink: color-mix(in oklab, var(--color-text-primary) 80%, var(--color-state-info));
+  --notes-math-ink: color-mix(in oklab, var(--color-text-primary) 88%, var(--color-state-info));
   --notes-blue-ink: color-mix(in oklab, var(--color-state-info) 80%, var(--color-text-primary));
   --notes-red-ink: color-mix(in oklab, var(--color-state-error) 80%, var(--color-text-primary));
   --notes-paper: var(--color-bg-surface);
-  --notes-dot: color-mix(in oklab, var(--color-text-muted) 26%, transparent);
-  --notes-margin-rule: color-mix(in oklab, var(--color-state-error) 38%, transparent);
-  --notes-sticky: color-mix(in oklab, var(--color-state-warning) 22%, var(--color-bg-surface));
-  --notes-highlight: color-mix(in oklab, var(--color-state-warning) 34%, transparent);
+  --notes-highlight: color-mix(in oklab, var(--notes-subject) 12%, transparent);
 
-  /* Hand faces (self-hosted, OFL; loaded by prefs.ts when a notes page opens). */
-  --notes-font-shantell: 'Shantell Sans Variable', var(--font-body);
-  --notes-font-kalam: 'Kalam', var(--font-body);
-  --notes-font-patrick: 'Patrick Hand', var(--font-body);
-  --notes-font-clean: 'Atkinson Hyperlegible Next Variable', var(--font-body);
-
-  --notes-hand: var(--notes-font-shantell);
-  --notes-size: 19px;
-  --notes-leading: 1.7;
+  /* Unified technical reading typography */
+  --notes-hand: var(--kit-read, var(--font-body, 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif));
+  --notes-size: 15.5px;
+  --notes-leading: 1.68;
   --notes-weight: 400;
-  --notes-strong: 650;
-  --notes-head: 700;
+  --notes-strong: 600;
+  --notes-head: 650;
   --notes-variation: normal;
   --notes-stroke: 0;
 }
 [data-mode='dark'] .notes-root {
-  --notes-dot: transparent;
-  --notes-sticky: color-mix(in oklab, var(--color-state-warning) 15%, var(--color-bg-surface));
-  --notes-highlight: color-mix(in oklab, var(--color-state-warning) 26%, transparent);
-  --notes-margin-rule: color-mix(in oklab, var(--color-state-error) 30%, transparent);
+  --notes-highlight: color-mix(in oklab, var(--notes-subject) 18%, transparent);
 }
 
-.notes-root[data-notes-font='shantell'] {
-  --notes-hand: var(--notes-font-shantell);
-  --notes-size: 19px;
-  --notes-leading: 1.7;
-  --notes-weight: 400;
-  --notes-strong: 640;
-  --notes-head: 720;
-  /* "Informal" axis part-way: hand-made detail that still reads like print. */
-  --notes-variation: 'INFM' 45;
-}
-.notes-root[data-notes-font='kalam'] {
-  --notes-hand: var(--notes-font-kalam);
-  --notes-size: 20px;
-  --notes-leading: 1.65;
-  --notes-weight: 400;
-  --notes-strong: 700;
-  --notes-head: 700;
-}
-.notes-root[data-notes-font='patrick'] {
-  --notes-hand: var(--notes-font-patrick);
-  --notes-size: 21px;
-  --notes-leading: 1.58;
-  --notes-weight: 400;
-  --notes-strong: 400;
-  --notes-head: 400;
-  /* One weight only: a hair of stroke makes bold and headings heavier. */
-  --notes-stroke: 0.55px;
-}
+/* Preserve font-preference hook attributes while keeping crisp technical legibility */
+.notes-root[data-notes-font='shantell'],
+.notes-root[data-notes-font='kalam'],
+.notes-root[data-notes-font='patrick'],
 .notes-root[data-notes-font='clean'] {
-  --notes-hand: var(--notes-font-clean);
-  --notes-size: 18.5px;
-  --notes-leading: 1.7;
+  --notes-hand: var(--kit-read, var(--font-body, ui-sans-serif, system-ui, sans-serif));
+  --notes-size: 15.5px;
+  --notes-leading: 1.68;
   --notes-weight: 400;
-  --notes-strong: 700;
-  --notes-head: 700;
+  --notes-strong: 600;
+  --notes-head: 650;
+  --notes-variation: normal;
+  --notes-stroke: 0;
 }
 @media (max-width: 639px) {
   .notes-root {
-    --notes-size: 18px;
-  }
-  .notes-root[data-notes-font='patrick'] {
-    --notes-size: 20px;
+    --notes-size: 15px;
   }
 }
 
@@ -131,19 +86,24 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 36px;
-  height: 36px;
+  min-width: 32px;
+  height: 32px;
   padding: 0 8px;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-icon-btn:hover {
   background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
   color: var(--color-text-primary);
 }
 .notes-icon-btn:focus-visible {
@@ -231,18 +191,22 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: var(--kit-control-radius, 0.375rem);
+  font-size: 13px;
   color: var(--color-text-secondary);
   line-height: 1.35;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-tree-link:hover {
   background: var(--color-bg-surface-2);
   color: var(--color-text-primary);
 }
 .notes-tree-link.is-current {
-  background: color-mix(in oklab, var(--notes-subject) 12%, transparent);
+  background: color-mix(in oklab, var(--notes-subject) 10%, transparent);
   color: var(--color-text-primary);
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--notes-subject-ink);
@@ -314,19 +278,23 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-btn-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-tool:hover {
   background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
 }
 .notes-tool.is-on {
   border-color: var(--notes-subject-ink);
@@ -342,59 +310,46 @@
 }
 .notes-tool--main.is-on {
   border-color: var(--color-state-success);
-  background: color-mix(in oklab, var(--color-state-success) 14%, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-state-success) 12%, var(--color-bg-surface));
   color: var(--color-text-primary);
 }
 
-/* ── Paper ───────────────────────────────────────────────────────────── */
+/* ── Document Surface ────────────────────────────────────────────────── */
 
 .notes-paper {
   position: relative;
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: var(--kit-card-radius, 0.75rem);
   background-color: var(--notes-paper);
-  background-image: radial-gradient(circle at 1px 1px, var(--notes-dot) 1px, transparent 1.4px);
-  background-size: 24px 24px;
-  padding: 1.25rem 1rem 1.75rem;
-  box-shadow: var(--shadow-card);
+  background-image: none;
+  padding: 1.5rem 1.25rem 2rem;
+  box-shadow: inset 0 1px 0 0 var(--specular);
 }
 @media (min-width: 640px) {
   .notes-paper {
-    padding: 1.75rem 1.75rem 2.25rem 3.5rem;
-  }
-  /* The notebook margin line. */
-  .notes-paper::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 2.25rem;
-    width: 1.5px;
-    background: var(--notes-margin-rule);
-    pointer-events: none;
+    padding: 2rem 2.25rem 2.5rem;
   }
 }
 
 .notes-prose {
-  max-width: 1000px;
+  max-width: 740px;
   font-family: var(--notes-hand);
   font-size: var(--notes-size);
   line-height: var(--notes-leading);
   font-weight: var(--notes-weight);
-  font-variation-settings: var(--notes-variation);
-  -webkit-text-stroke: var(--notes-stroke) currentColor;
+  font-variation-settings: normal;
+  -webkit-text-stroke: 0;
   color: var(--notes-ink);
   font-kerning: normal;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: break-word;
 }
 .notes-prose > :first-child {
   margin-top: 0;
 }
-/* Plain paragraphs, lists and headings keep a comfortable measure (~72ch);
-   blocks, tables and diagrams take the whole column. */
+/* Plain paragraphs, lists and headings keep an optimal reading measure (~70ch). */
 .notes-prose > :is(p, ul, ol, blockquote, .notes-h, .nm-display) {
-  max-width: 72ch;
+  max-width: 70ch;
 }
 .notes-prose p,
 .notes-prose ul,
@@ -407,7 +362,6 @@
 }
 .notes-prose strong {
   font-weight: var(--notes-strong);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 1.6) currentColor;
 }
 .notes-prose em {
   font-style: italic;
@@ -415,9 +369,9 @@
 .notes-prose a {
   color: var(--notes-subject-ink);
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: color-mix(in oklab, var(--notes-subject-ink) 55%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--notes-subject-ink) 45%, transparent);
 }
 .notes-prose a:hover {
   text-decoration-color: currentColor;
@@ -427,24 +381,20 @@
   padding-left: 1.4em;
 }
 .notes-prose ul {
-  list-style: none;
+  list-style: disc;
 }
 .notes-prose ul > li {
   position: relative;
 }
-.notes-prose ul > li::before {
-  content: '–';
-  position: absolute;
-  left: -1.05em;
-  color: var(--notes-subject-ink);
-  font-weight: 700;
+.notes-prose ul > li::marker {
+  color: var(--color-text-muted);
 }
 .notes-prose ol {
   list-style: decimal;
 }
 .notes-prose ol > li::marker {
-  color: var(--notes-subject-ink);
-  font-weight: var(--notes-strong);
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 .notes-prose li + li {
   margin-top: 0.25em;
@@ -457,39 +407,38 @@
   margin: 0;
 }
 .notes-prose blockquote {
-  padding-left: 1em;
-  border-left: 3px solid var(--color-border-strong);
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-border-strong);
   color: var(--color-text-secondary);
 }
 .notes-prose hr {
-  margin: 2em 0;
+  margin: 1.75em 0;
   border: 0;
-  border-top: 1.5px dashed var(--color-border-strong);
+  border-top: 1px solid var(--color-border);
 }
 
-/* Headings: heavier, with a hand-drawn squiggle in the subject colour. */
+/* Headings: crisp geometric display hierarchy (no decorative squiggles) */
 .notes-h,
 .notes-sample-title {
-  font-family: var(--notes-hand);
-  font-variation-settings: var(--notes-variation);
-  letter-spacing: normal;
+  font-family: var(--kit-display, var(--font-display));
+  font-variation-settings: normal;
+  letter-spacing: -0.02em;
 }
 .notes-h {
-  margin: 1.9em 0 0.6em;
+  margin: 1.75em 0 0.55em;
   font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 2) currentColor;
   line-height: 1.25;
   color: var(--color-text-primary);
   scroll-margin-top: 8rem;
 }
 h2.notes-h {
-  font-size: 1.45em;
+  font-size: 1.35em;
 }
 h3.notes-h {
-  font-size: 1.18em;
+  font-size: 1.125em;
 }
 h4.notes-h {
-  font-size: 1.05em;
+  font-size: 1em;
 }
 .notes-h-text {
   position: relative;
@@ -497,44 +446,30 @@ h4.notes-h {
   max-width: 100%;
 }
 .notes-squiggle {
-  position: absolute;
-  left: -2px;
-  right: -4px;
-  bottom: -0.38em;
-  width: calc(100% + 6px);
-  height: 0.42em;
-  fill: none;
-  stroke: var(--notes-subject-ink);
-  stroke-width: 2.4px;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+  display: none;
 }
 
-/* Key terms: a highlighter band through the lower half. */
+/* Key terms: subtle inline emphasis pill */
 .notes-key {
-  padding: 0 0.12em;
-  margin: 0 -0.04em;
-  color: inherit;
-  background: linear-gradient(176deg, transparent 0 46%, var(--notes-highlight) 48% 88%, transparent 90%);
-  border-radius: 0.2em;
+  padding: 0.05em 0.28em;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background: var(--notes-highlight);
+  border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-/* Maths in dark ink, code in mono. */
+/* Maths in high-contrast ink, code in JetBrains Mono */
 .notes-prose .katex {
-  font-size: 1.06em;
+  font-size: 1.04em;
   color: var(--notes-math-ink);
-  -webkit-text-stroke: 0;
-  font-variation-settings: normal;
-}
-.notes-root[data-notes-font='patrick'] .notes-prose .katex {
-  font-size: 0.98em;
 }
 .nm-display {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.15em 0;
+  padding: 0.25em 0;
 }
 .nm-display .katex-display {
   margin: 0;
@@ -542,26 +477,26 @@ h4.notes-h {
 .notes-code,
 .notes-pre {
   font-family: var(--font-mono);
-  -webkit-text-stroke: 0;
-  font-variation-settings: normal;
 }
 .notes-code {
-  padding: 0.08em 0.35em;
-  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
   background: var(--color-code-bg);
-  font-size: 0.8em;
+  font-size: 0.84em;
 }
 .notes-pre {
   overflow-x: auto;
-  padding: 0.9em 1em;
-  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-code-bg);
-  font-size: 0.76em;
+  font-size: 0.82em;
   line-height: 1.6;
 }
 .notes-img {
   max-width: 100%;
-  border-radius: 10px;
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
 }
 
 /* Tables */
@@ -570,19 +505,19 @@ h4.notes-h {
 }
 .notes-table table {
   border-collapse: collapse;
-  font-size: 0.92em;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
 }
 .notes-table th,
 .notes-table td {
-  padding: 0.3em 0.9em;
-  border-bottom: 1.5px solid color-mix(in oklab, var(--color-text-primary) 18%, transparent);
+  padding: 0.45em 0.85em;
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
 .notes-table th {
-  font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 1.6) currentColor;
-  border-bottom-width: 2px;
-  border-bottom-color: var(--notes-subject-ink);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-border-strong);
 }
 
 /* Meta line, crumbs, prerequisites, resume */
@@ -631,17 +566,16 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 32px;
   margin: 0 0 1rem;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px dashed var(--notes-subject-ink);
-  background: transparent;
+  padding: 0 10px;
+  border-radius: var(--kit-control-radius, 0.375rem);
+  border: 1px solid color-mix(in oklab, var(--notes-subject-ink) 45%, var(--color-border));
+  background: color-mix(in oklab, var(--notes-subject) 6%, var(--color-bg-surface));
   color: var(--notes-subject-ink);
   font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  -webkit-text-stroke: 0;
+  font-size: 12.5px;
+  font-weight: 550;
   cursor: pointer;
 }
 
@@ -652,10 +586,8 @@ h4.notes-h {
   z-index: 5;
   margin: -0.25rem -0.25rem 0.5rem 1rem;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.45;
-  -webkit-text-stroke: 0;
-  font-variation-settings: normal;
 }
 .notes-outline > details > summary {
   list-style: none;
@@ -667,14 +599,14 @@ h4.notes-h {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  width: min(18rem, 80vw);
+  width: min(17rem, 80vw);
   max-height: 60vh;
   overflow: auto;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-bg-surface);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--elev-2);
 }
 .notes-outline-panel p {
   margin: 0 0 4px !important;
@@ -712,45 +644,45 @@ h4.notes-h {
   display: none;
 }
 
-/* ── Callouts (:::blocks) ────────────────────────────────────────────── */
+/* ── Callouts (:::blocks) — Stripe Docs / Vercel Docs hairlines ─────── */
 
 .nb {
   position: relative;
-  margin: 1.75em 0;
+  margin: 1.5em 0;
   scroll-margin-top: 8rem;
 }
 .nb-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2em 0.6em;
-  margin-bottom: 0.6em;
+  gap: 0.25em 0.55em;
+  margin-bottom: 0.5em;
   line-height: 1.35;
 }
 .nb-kicker {
-  font-size: 0.8em;
-  font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 1.6) currentColor;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--notes-subject-ink);
 }
 .nb-title {
-  font-size: 1.04em;
-  font-weight: var(--notes-strong);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 1.6) currentColor;
+  font-size: 0.97em;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 .nb-title dfn {
   font-style: normal;
 }
 .nb-icon {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1em;
+  height: 1em;
   align-self: center;
   color: var(--notes-subject-ink);
 }
 .nb-emoji {
-  font-size: 0.95em;
+  font-size: 0.9em;
 }
 .nb-body > :first-child {
   margin-top: 0;
@@ -760,15 +692,15 @@ h4.notes-h {
 }
 .nb-loading {
   height: 12rem;
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
+  background: var(--color-bg-surface-2);
 }
 .nb-missing {
   color: var(--color-text-secondary);
   font-size: 0.9em;
 }
 
-/* Boxed blocks share one roomy frame; each look below only changes ink and edge. */
+/* Unified stepped callout container */
 .nb-intuition,
 .nb-definition,
 .nb-theorem,
@@ -784,8 +716,10 @@ h4.notes-h {
 .nb-pyq,
 .nb-practice,
 .nb-table {
-  padding: 1.1em 1.4em 1.2em;
-  border-radius: 16px;
+  padding: 0.9rem 1.125rem;
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface-2);
 }
 @media (max-width: 639px) {
   .nb-intuition,
@@ -803,68 +737,55 @@ h4.notes-h {
   .nb-pyq,
   .nb-practice,
   .nb-table {
-    padding: 0.95em 1em 1.05em;
+    padding: 0.85rem 0.95rem;
   }
 }
 
-/* intuition — a lightbulb, a warm subject wash and a thick left edge */
+/* intuition — subtle subject accent rail */
 .nb-intuition {
-  border: 1.5px solid color-mix(in oklab, var(--notes-subject) 35%, transparent);
-  border-left-width: 5px;
-  border-left-color: var(--notes-subject-ink);
-  background: color-mix(in oklab, var(--notes-subject) 7%, transparent);
+  border-color: color-mix(in oklab, var(--notes-subject) 28%, var(--color-border));
+  border-left: 3px solid var(--notes-subject-ink);
+  background: color-mix(in oklab, var(--notes-subject) 5%, var(--color-bg-surface));
 }
 
-/* definition — a box with a sketched border */
+/* definition — crisp hairline with accent rail */
 .nb-definition {
-  border: 2px solid var(--notes-subject-ink);
-  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
-  background: color-mix(in oklab, var(--notes-subject) 5%, transparent);
+  border-color: color-mix(in oklab, var(--notes-subject) 32%, var(--color-border));
+  border-left: 3px solid var(--notes-subject-ink);
+  background: var(--color-bg-surface);
 }
 
-/* theorem — a card with a name tab */
+/* theorem — structured technical specification block */
 .nb-theorem {
-  margin-top: 2.8em;
-  border: 1.5px solid var(--notes-subject-ink);
-  border-radius: 4px 14px 14px 14px;
-  background: var(--notes-paper);
-}
-.nb-theorem > .nb-head {
-  position: absolute;
-  bottom: 100%;
-  left: -1.5px;
-  margin: 0;
-  padding: 0.12em 0.85em 0.05em;
-  border-radius: 10px 10px 0 0;
-  background: var(--notes-subject-ink);
-  color: var(--notes-paper);
-}
-.nb-theorem > .nb-head .nb-kicker {
-  color: var(--notes-paper);
+  border-color: color-mix(in oklab, var(--notes-subject) 35%, var(--color-border));
+  border-left: 3px solid var(--notes-subject-ink);
+  background: var(--color-bg-surface);
 }
 
-/* proof — indented, ends in a hand-drawn ∎ */
+/* proof — collapsible disclosure block */
 .nb-proof {
-  border: 1.5px dashed var(--color-border-strong);
-  background: color-mix(in oklab, var(--color-text-primary) 2.5%, transparent);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface-2);
 }
 .nb-theorem + .nb-proof {
   margin-top: -0.75em;
 }
 .nb-proof > summary {
   display: flex;
+  align-items: center;
   cursor: pointer;
   list-style: none;
-  font-style: italic;
+  font-weight: 500;
+  color: var(--color-text-secondary);
 }
 .nb-proof > summary::-webkit-details-marker {
   display: none;
 }
 .nb-proof > summary::before {
   content: '▸';
-  margin-right: 0.35em;
+  margin-right: 0.4em;
   color: var(--notes-subject-ink);
-  transition: transform 150ms var(--ease-standard);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
   font-style: normal;
 }
 .nb-proof[open] > summary::before {
@@ -872,34 +793,40 @@ h4.notes-h {
 }
 .notes-qed {
   display: block;
-  width: 1.05em;
-  height: 1.05em;
-  margin: 0.1em 0 0 auto;
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0.2em 0 0 auto;
   fill: none;
-  stroke: var(--notes-ink);
+  stroke: var(--color-text-muted);
   stroke-width: 1.5px;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* derivation — a dashed work-box */
+/* derivation */
 .nb-derivation {
-  border: 1.5px dashed color-mix(in oklab, var(--notes-subject-ink) 60%, transparent);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border-strong);
+  background: var(--color-bg-surface);
 }
 
 /* example — level badge */
 .nb-example {
-  border: 1.5px solid var(--color-border-strong);
-  background: var(--notes-paper);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
 }
 .nb-level {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   margin-right: 0.4em;
-  padding: 0 0.55em;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.78em;
-  font-weight: var(--notes-strong);
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .nb-level-easy {
   color: var(--color-state-success);
@@ -911,11 +838,11 @@ h4.notes-h {
   color: var(--notes-red-ink);
 }
 
-/* check — hidden answer */
+/* check — interactive concept check */
 .nb-check {
-  border: 1.5px solid color-mix(in oklab, var(--color-state-info) 40%, transparent);
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--color-state-info) 6%, transparent);
+  border-color: color-mix(in oklab, var(--color-state-info) 35%, var(--color-border));
+  border-left: 3px solid var(--color-state-info);
+  background: color-mix(in oklab, var(--color-state-info) 5%, var(--color-bg-surface));
 }
 .nb-reveal--main {
   border-color: transparent !important;
@@ -929,91 +856,87 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  margin-top: 0.4em;
-  padding: 0 14px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
+  min-height: 34px;
+  margin-top: 0.5em;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-btn-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  -webkit-text-stroke: 0;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .nb-reveal:hover {
   background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
 }
 .nb-answer {
-  margin-top: 0.6em;
-  padding: 0.5em 0.9em;
+  margin-top: 0.65em;
+  padding: 0.6em 0.9em;
+  border: 1px solid color-mix(in oklab, var(--color-state-success) 35%, var(--color-border));
   border-left: 3px solid var(--color-state-success);
-  background: color-mix(in oklab, var(--color-state-success) 7%, transparent);
-  border-radius: 0 10px 10px 0;
+  background: color-mix(in oklab, var(--color-state-success) 6%, var(--color-bg-surface));
+  border-radius: var(--kit-control-radius, 0.375rem);
 }
 
-/* trick — a yellow sticky note, tilted on wide screens */
+/* trick — crisp warning/tip callout (zero sticky-note tape or shadows) */
 .nb-trick {
-  background: var(--notes-sticky);
-  border-radius: 4px 4px 18px 4px;
-  box-shadow:
-    0 1px 1px color-mix(in oklab, var(--shadow-ink, black) 12%, transparent),
-    0 12px 20px -14px color-mix(in oklab, var(--shadow-ink, black) 55%, transparent);
-}
-.nb-trick::before {
-  /* tape */
-  content: '';
-  position: absolute;
-  top: -0.6em;
-  left: 50%;
-  width: 4.5em;
-  height: 1.2em;
-  transform: translateX(-50%) rotate(-2deg);
-  background: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
-  border-radius: 2px;
+  border: 1px solid color-mix(in oklab, var(--color-state-warning) 35%, var(--color-border));
+  border-left: 3px solid var(--color-state-warning);
+  background: color-mix(in oklab, var(--color-state-warning) 6%, var(--color-bg-surface));
+  box-shadow: none;
 }
 .nb-trick .nb-kicker,
 .nb-trick .nb-icon {
-  color: var(--color-text-primary);
+  color: var(--color-state-warning);
 }
 
-
-/* trap — a red-ink margin note */
+/* trap — crisp error/caution callout */
 .nb-trap {
-  border: 1.5px solid color-mix(in oklab, var(--notes-red-ink) 35%, transparent);
-  border-left: 5px solid var(--notes-red-ink);
-  background: color-mix(in oklab, var(--color-state-error) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-state-error) 35%, var(--color-border));
+  border-left: 3px solid var(--color-state-error);
+  background: color-mix(in oklab, var(--color-state-error) 5%, var(--color-bg-surface));
 }
-.nb-trap .nb-kicker {
+.nb-trap .nb-kicker,
+.nb-trap .nb-icon {
   color: var(--notes-red-ink);
 }
 
-/* table / summary / note */
+/* table / summary / note / aside */
 .nb-table {
   margin-left: 0;
   margin-right: 0;
   border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
 }
 .nb-summary {
-  border: 2px solid var(--notes-subject-ink);
-  border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--notes-subject-ink);
+  background: var(--color-bg-surface-2);
 }
-.nb-summary ul > li::before {
-  content: '✓';
+.nb-summary ul > li::marker {
+  color: var(--notes-subject-ink);
 }
 .nb-note {
-  border: 1.5px dotted var(--color-border-strong);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border-strong);
+  background: var(--color-bg-surface-2);
 }
 .nb-note .nb-kicker,
 .nb-note .nb-icon {
   color: var(--color-text-secondary);
 }
 
-/* aside — blue-ink handwriting, inline at every width */
 .nb-aside {
-  border: 1.5px dotted var(--notes-blue-ink);
-  color: var(--notes-blue-ink);
+  border: 1px solid color-mix(in oklab, var(--color-state-info) 30%, var(--color-border));
+  border-left: 3px solid var(--color-state-info);
+  background: color-mix(in oklab, var(--color-state-info) 4%, var(--color-bg-surface));
+  color: var(--color-text-secondary);
 }
 .nb-aside .nb-kicker,
 .nb-aside .nb-icon,
@@ -1024,10 +947,10 @@ h4.notes-h {
 /* Worked examples: problem header, numbered steps with a "why" line, answer row */
 .nb-ex-problem {
   margin: 0 0 1em;
-  padding: 0.85em 1.1em;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--notes-subject) 10%, var(--notes-paper));
-  border: 1.5px solid color-mix(in oklab, var(--notes-subject) 35%, transparent);
+  padding: 0.75rem 1rem;
+  border-radius: var(--kit-control-radius, 0.375rem);
+  background: var(--color-bg-surface-2);
+  border: 1px solid var(--color-border);
 }
 .nb-ex-problem > p {
   margin: 0.2em 0;
@@ -1035,16 +958,16 @@ h4.notes-h {
 .nb-ex-problem-label,
 .nb-ex-answer-label {
   display: block;
-  font-size: 0.78em;
-  font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 1.6) currentColor;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--notes-subject-ink);
 }
 .nb-ex-steps {
   display: grid;
-  gap: 0.9em;
+  gap: 0.75em;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
@@ -1054,8 +977,8 @@ h4.notes-h {
 }
 .nb-ex-step {
   display: grid;
-  grid-template-columns: 2.1em minmax(0, 1fr);
-  gap: 0.8em;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.75rem;
   align-items: start;
 }
 
@@ -1063,35 +986,42 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1em;
-  height: 2.1em;
-  border: 2px solid var(--notes-subject-ink);
-  border-radius: 999px;
-  font-weight: var(--notes-head);
-  color: var(--notes-subject-ink);
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.375rem);
+  background: var(--color-bg-surface-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 .nb-ex-step-body {
-  padding-bottom: 0.9em;
-  border-bottom: 1.5px dashed color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+  padding-bottom: 0.75em;
+  border-bottom: 1px solid var(--color-border);
 }
 .nb-ex-step-body > :first-child,
 .nb-ex-step-body > .sr-only + * {
-  margin-top: 0.15em;
+  margin-top: 0.1em;
 }
 .nb-ex-step-body > :last-child {
   margin-bottom: 0;
 }
 .nb-ex-step-title {
-  font-weight: var(--notes-strong);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 .nb-ex-why {
   margin: 0.5em 0 0 !important;
-  padding-left: 0.8em;
-  border-left: 3px solid color-mix(in oklab, var(--notes-blue-ink) 60%, transparent);
-  color: var(--notes-blue-ink);
+  padding-left: 0.75rem;
+  border-left: 2px solid color-mix(in oklab, var(--color-state-info) 55%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.94em;
 }
 .nb-ex-why-label {
-  font-weight: var(--notes-strong);
+  font-weight: 600;
+  color: var(--notes-blue-ink);
 }
 .nb-ex-step .nm-display {
   margin: 0.5em 0;
@@ -1103,17 +1033,18 @@ h4.notes-h {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.4em 1em;
-  margin-top: 1em;
-  padding: 0.75em 1.1em;
-  border-radius: 12px;
-  border: 2px solid var(--color-state-success);
-  background: color-mix(in oklab, var(--color-state-success) 9%, transparent);
-  font-size: 1.05em;
+  gap: 0.35em 0.85em;
+  margin-top: 0.85em;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--kit-control-radius, 0.375rem);
+  border: 1px solid color-mix(in oklab, var(--color-state-success) 45%, var(--color-border));
+  border-left: 3px solid var(--color-state-success);
+  background: color-mix(in oklab, var(--color-state-success) 7%, var(--color-bg-surface));
+  font-size: 1em;
 }
 
 .nb-ex-answer .nb-ex-answer-label {
-  color: var(--color-text-primary);
+  color: var(--color-state-success);
 }
 .nb-ex-answer p {
   margin: 0;
@@ -1122,7 +1053,7 @@ h4.notes-h {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 1em;
+  margin-top: 0.85em;
 }
 .nb-ex-controls .nb-reveal {
   margin-top: 0;
@@ -1132,7 +1063,7 @@ h4.notes-h {
 .nb-pyq,
 .nb-practice {
   border: 1px solid var(--color-border);
-  background: color-mix(in oklab, var(--color-text-primary) 2%, transparent);
+  background: var(--color-bg-surface);
 }
 /* Question embeds are the shared question card: no second box around it. */
 .nb.nb-bare {
@@ -1144,38 +1075,36 @@ h4.notes-h {
 .nb-pyq > .nb-body,
 .nb-practice > .nb-body {
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 15px;
   line-height: 1.6;
   font-weight: 400;
-  font-variation-settings: normal;
-  -webkit-text-stroke: 0;
 }
 .nb-pyq .katex,
 .nb-practice .np-options .katex {
-  font-size: 1.05em;
+  font-size: 1.04em;
 }
 .npyq-more {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 36px;
   margin-top: 8px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 550;
 }
 .nb-viz {
-  margin: 1.8em 0;
+  margin: 1.5em 0;
 }
 
-/* Our own practice question */
-/* Our own practice question: the shared question card (components/question). */
+/* Embedded practice question controls */
 .np-hint {
   margin: 0 0 4px !important;
-  font-size: 12.5px;
-  color: var(--color-text-secondary);
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 .np-options {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   margin: 0.6em 0;
 }
 .np-option {
@@ -1183,17 +1112,21 @@ h4.notes-h {
   align-items: flex-start;
   gap: 10px;
   width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 12px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .np-option:hover:not(:disabled) {
   background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
 }
 .np-option:disabled {
   cursor: default;
@@ -1203,54 +1136,56 @@ h4.notes-h {
 }
 .np-option.is-on {
   border-color: var(--color-accent-brand);
-  background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-accent-brand) 8%, var(--color-bg-surface));
 }
 .np-option.is-key {
   border-color: var(--color-state-success);
-  background: color-mix(in oklab, var(--color-state-success) 10%, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-state-success) 8%, var(--color-bg-surface));
 }
 .np-option.is-wrong {
   border-color: var(--color-state-error);
-  background: color-mix(in oklab, var(--color-state-error) 10%, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-state-error) 8%, var(--color-bg-surface));
 }
 .np-letter {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: 999px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--kit-control-radius, 0.375rem);
+  background: var(--color-bg-surface-2);
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
 }
 .np-option-text {
-  padding-top: 2px;
+  padding-top: 1px;
 }
 .np-nat {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0.6em 0;
 }
 .np-nat label {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
 .np-nat input {
   width: 12rem;
   max-width: 100%;
-  min-height: 42px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 10px;
   border: 1px solid var(--color-border-input);
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   background: var(--color-bg-field);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 .np-nat input:focus-visible {
   outline: 2px solid var(--focus-ring-color, var(--color-accent-brand));
@@ -1266,18 +1201,22 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-btn-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .np-btn:hover:not(:disabled) {
   background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
 }
 .np-btn:disabled {
   opacity: 0.5;
@@ -1294,16 +1233,16 @@ h4.notes-h {
 .np-feedback {
   margin-top: 0.75em;
   padding: 0.6em 0.9em;
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   border: 1px solid;
 }
 .np-feedback.is-correct {
   border-color: color-mix(in oklab, var(--color-state-success) 45%, transparent);
-  background: color-mix(in oklab, var(--color-state-success) 9%, transparent);
+  background: color-mix(in oklab, var(--color-state-success) 8%, transparent);
 }
 .np-feedback.is-incorrect {
   border-color: color-mix(in oklab, var(--color-state-error) 45%, transparent);
-  background: color-mix(in oklab, var(--color-state-error) 8%, transparent);
+  background: color-mix(in oklab, var(--color-state-error) 7%, transparent);
 }
 .np-why {
   margin-top: 0.35em;
@@ -1314,7 +1253,7 @@ h4.notes-h {
 .np-solution {
   margin-top: 0.85em;
   padding-top: 0.6em;
-  border-top: 1px dashed var(--color-border-strong);
+  border-top: 1px solid var(--color-border);
 }
 .np-solution ol {
   margin: 0.4em 0 0;
@@ -1332,37 +1271,40 @@ h4.notes-h {
 .notes-done {
   display: flex;
   justify-content: center;
-  margin-top: 2.5em;
-  padding-top: 1.5em;
-  border-top: 1.5px dashed var(--color-border-strong);
+  margin-top: 2em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--color-border);
   clear: both;
 }
 .notes-done-btn {
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 38px;
+  padding: 0 16px;
   font-family: var(--font-body);
-  font-size: 15px;
-  -webkit-text-stroke: 0;
+  font-size: 13.5px;
 }
 .notes-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
   margin-top: 1rem;
 }
 .notes-pager-link {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-height: 64px;
+  min-height: 58px;
   padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
+  transition:
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-pager-link:hover {
-  border-color: var(--notes-subject-ink);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
 }
 .notes-pager-link.is-next {
   grid-column: 2;
@@ -1373,14 +1315,16 @@ h4.notes-h {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
 }
 .notes-pager-title {
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 550;
   line-height: 1.35;
 }
 
@@ -1394,22 +1338,24 @@ h4.notes-h {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--notes-subject) 14%, var(--color-bg-surface));
+  width: 38px;
+  height: 38px;
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
+  border: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--notes-subject) 10%, var(--color-bg-surface));
   color: var(--notes-subject-ink);
 }
 .notes-overview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
-  margin-bottom: 1.5rem;
-  padding: 16px 20px;
+  gap: 14px 24px;
+  margin-bottom: 1.25rem;
+  padding: 14px 18px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--kit-card-radius, 0.75rem);
   background: var(--color-bg-surface);
+  box-shadow: inset 0 1px 0 0 var(--specular);
 }
 .notes-overview dl {
   display: flex;
@@ -1419,16 +1365,18 @@ h4.notes-h {
   margin: 0;
 }
 .notes-overview dt {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
 }
 .notes-overview dd {
-  margin: 0;
-  font-size: 20px;
+  margin: 2px 0 0;
+  font-family: var(--kit-display, var(--font-display));
+  font-size: 18px;
   font-weight: 650;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -1471,59 +1419,59 @@ h4.notes-h {
 }
 .notes-chapters {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .notes-chapter {
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--kit-card-radius, 0.75rem);
   background: var(--color-bg-surface);
   overflow: hidden;
 }
 .notes-chapter > header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
+  gap: 12px;
+  padding: 12px 16px;
 }
 .notes-chapter h2 {
-  letter-spacing: normal;
+  letter-spacing: -0.015em;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 10px;
   margin: 0;
-  font-family: var(--notes-hand);
-  font-variation-settings: var(--notes-variation);
-  font-size: 21px;
-  font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 2) currentColor;
+  font-family: var(--kit-display, var(--font-display));
+  font-size: 16.5px;
+  font-weight: 600;
   color: var(--color-text-primary);
 }
 .notes-chapter-n {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--notes-subject-ink);
-  -webkit-text-stroke: 0;
+  font-variant-numeric: tabular-nums;
 }
 .notes-chapter header p {
   margin: 2px 0 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
 .notes-chapter-time {
   flex: none;
-  font-size: 13px;
-  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .notes-lessons {
   margin: 0;
-  padding: 0 8px 8px;
+  padding: 4px 8px 8px;
   list-style: none;
   border-top: 1px solid var(--color-border);
 }
@@ -1532,10 +1480,11 @@ h4.notes-h {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
-  min-height: 48px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   color: var(--color-text-primary);
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-lesson-row:hover {
   background: var(--color-bg-surface-2);
@@ -1543,11 +1492,14 @@ h4.notes-h {
 .notes-lesson-title {
   flex: 1 1 14rem;
   min-width: 0;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
 }
 .notes-lesson-meta {
-  font-size: 13px;
-  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── All subjects ────────────────────────────────────────────────────── */
@@ -1571,22 +1523,24 @@ h4.notes-h {
   gap: 2px;
   padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
+  transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-results a:hover {
   border-color: var(--color-border-strong);
 }
 .notes-result-title {
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
 }
 .notes-result-meta {
-  font-size: 12.5px;
-  color: var(--color-text-secondary);
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 .notes-result-snippet {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
 .notes-empty {
@@ -1595,13 +1549,13 @@ h4.notes-h {
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .notes-grid > li {
-  --notes-subject-ink: color-mix(in oklab, var(--notes-subject) 50%, var(--color-text-primary));
+  --notes-subject-ink: color-mix(in oklab, var(--notes-subject) 55%, var(--color-text-primary));
   display: flex;
 }
 .notes-card {
@@ -1609,17 +1563,16 @@ h4.notes-h {
   flex: 1;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 18px 18px;
+  padding: 16px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--kit-card-radius, 0.75rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  box-shadow: var(--shadow-card);
-  transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+  transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-card:hover {
-  border-color: var(--notes-subject-ink);
-  transform: translateY(-1px);
+  border-color: var(--color-border-strong);
 }
 .notes-card-top {
   display: flex;
@@ -1627,28 +1580,29 @@ h4.notes-h {
   justify-content: space-between;
 }
 .notes-card-title {
-  font-family: var(--notes-hand);
-  font-variation-settings: var(--notes-variation);
-  font-size: 22px;
-  font-weight: var(--notes-head);
-  -webkit-text-stroke: calc(var(--notes-stroke) * 2) currentColor;
+  font-family: var(--kit-display, var(--font-display));
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 .notes-card-desc {
   flex: 1;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
 .notes-card-meta {
-  font-size: 12.5px;
-  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .notes-card-bar {
   display: block;
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+  background: var(--color-bg-surface-3);
   overflow: hidden;
 }
 .notes-card-bar > span {
@@ -1658,11 +1612,13 @@ h4.notes-h {
   background: var(--notes-subject-ink);
 }
 .notes-badge {
-  padding: 2px 8px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
+  padding: 2px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg-surface-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 
@@ -1807,40 +1763,41 @@ h4.notes-h {
 
 .notes-pyqs {
   margin: 0 0 1.25rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius-sm, 0.5rem);
   background: var(--color-bg-surface);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: 1.45;
-  -webkit-text-stroke: 0;
-  font-variation-settings: normal;
 }
 .notes-pyqs > summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 12px;
   cursor: pointer;
   color: var(--color-text-primary);
 }
 .notes-pyqs > summary strong {
   display: inline-flex;
-  min-width: 1.6em;
+  min-width: 1.5em;
   justify-content: center;
   margin-left: 6px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: var(--notes-subject-ink);
-  color: var(--notes-paper);
-  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-bg-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 .notes-pyqs ul {
   display: grid;
-  gap: 4px;
+  gap: 2px;
   margin: 0 !important;
-  padding: 0 10px 10px !important;
+  padding: 0 8px 8px !important;
   list-style: none !important;
 }
 .notes-pyqs li::before {
@@ -1850,28 +1807,32 @@ h4.notes-h {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 14px;
-  min-height: 40px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: 4px 12px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   color: var(--color-text-primary) !important;
   text-decoration: none !important;
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .notes-pyq-row:hover {
   background: var(--color-bg-surface-2);
 }
 .notes-pyq-year {
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .notes-pyq-where {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--notes-subject-ink);
 }
 .notes-pyq-tests {
   display: block;
   padding: 0 8px 6px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--color-text-secondary);
 }
 
@@ -1879,16 +1840,14 @@ h4.notes-h {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  margin: 0 0 0.9em;
+  gap: 6px 8px;
+  margin: 0 0 0.85em;
   font-family: var(--font-body);
-  font-size: 14px;
-  -webkit-text-stroke: 0;
-  font-variation-settings: normal;
+  font-size: 13px;
 }
 .nb-concepts-label {
-  font-weight: 700;
-  color: var(--color-text-secondary);
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 .nb-concepts ul {
   display: flex;
@@ -1904,16 +1863,22 @@ h4.notes-h {
 .nb-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1.5px solid var(--notes-subject-ink);
-  border-radius: 999px;
-  color: var(--notes-subject-ink) !important;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.375rem);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary) !important;
   text-decoration: none !important;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .nb-chip:hover {
-  background: color-mix(in oklab, var(--notes-subject) 12%, transparent);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
 }
 .nb-chip:focus-visible {
   outline: 2px solid var(--focus-ring-color, var(--color-accent-brand));
@@ -1921,10 +1886,10 @@ h4.notes-h {
 }
 
 .notes-coverage {
-  margin: -0.5rem 0 1.5rem;
-  padding: 14px 20px;
+  margin: -0.25rem 0 1.25rem;
+  padding: 12px 16px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--kit-card-radius, 0.75rem);
   background: var(--color-bg-surface);
 }
 .notes-coverage-head {
@@ -1932,19 +1897,21 @@ h4.notes-h {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  margin-bottom: 10px;
-  font-size: 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
   color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 .notes-coverage-head strong {
-  font-size: 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
   color: var(--color-text-primary);
 }
 .notes-coverage-bar {
   display: block;
-  height: 10px;
+  height: 5px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+  background: var(--color-bg-surface-3);
   overflow: hidden;
 }
 .notes-coverage-bar > span {
@@ -1961,17 +1928,18 @@ h4.notes-h {
 
 /* ── Live Lab (Gate Bench) ───────────────────────────────────────────── */
 .nb-lab {
-  margin: 1.9em 0;
+  margin: 1.75em 0;
 }
 .lab {
-  border: 1px solid var(--color-border-strong);
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 0.75rem);
   background: var(--color-bg-surface);
-  padding: 12px 14px 14px;
+  padding: 14px 16px 16px;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
 }
 .lab-head {
   display: flex;
@@ -1981,39 +1949,47 @@ h4.notes-h {
   margin-bottom: 8px;
 }
 .lab-kicker {
-  font-size: 11.5px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--notes-subject-ink, var(--color-accent-brand));
 }
 .lab-title {
-  font-weight: 700;
-  font-size: 17px;
+  font-family: var(--kit-display, var(--font-display));
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.015em;
 }
 .lab-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 8px;
 }
 .lab-tab {
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 30px;
+  padding: 0 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 0.375rem);
   background: transparent;
   color: var(--color-text-secondary);
-  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .lab-tab.is-on {
   border-color: var(--color-accent-brand);
-  background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface));
   color: var(--color-text-primary);
-  font-weight: 650;
+  font-weight: 600;
 }
 .lab-grid {
   display: grid;
@@ -2042,11 +2018,11 @@ h4.notes-h {
 }
 .lab-select,
 .lab-input {
-  min-height: 34px;
+  min-height: 32px;
   max-width: 100%;
   padding: 0 8px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font: inherit;
@@ -2059,10 +2035,10 @@ h4.notes-h {
 .lab-toggle,
 .lab-x,
 .lab-row-btn {
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.375rem);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font: inherit;
