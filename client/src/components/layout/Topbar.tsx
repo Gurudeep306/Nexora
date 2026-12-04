@@ -101,7 +101,7 @@ export function Topbar() {
             group: 'Problems',
             label: p.title,
             icon: iconComponent('problems'),
-            trailing: <PlatformBadge platform={p.platform} />,
+            trailing: <PlatformBadge platform={p.platform} className="rounded-[6px]" />,
             onSelect: () => {
               pushRecentSearch({ kind: 'problem', label: p.title, to: `/solve/${p.id}`, hint: p.platform })
               navigate(`/solve/${p.id}`)
@@ -143,15 +143,21 @@ export function Topbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const showStats = (user?.streak != null && user.streak > 0) || user?.xp != null
+
   return (
-    <header data-ui="topbar" data-scrolled={scrolled || undefined} className="sticky top-0 z-30 flex h-14 items-center gap-2 titlebar px-3 md:px-6 animate-fade-in">
+    <header
+      data-ui="topbar"
+      data-scrolled={scrolled || undefined}
+      className="sticky top-0 z-30 flex h-13 items-center gap-2 border-b border-border/80 titlebar px-3 md:h-14 md:px-5 animate-fade-in"
+    >
       <Tooltip label="NexoraGuru home" side="bottom">
         <Link
           to="/hub"
           aria-label="NexoraGuru home"
-          className="hidden shrink-0 items-center gap-2 rounded-lg transition-opacity hover:opacity-85 md:flex"
+          className="hidden shrink-0 items-center gap-2 rounded-[6px] transition-opacity hover:opacity-85 md:flex"
         >
-          <LogoMark size={28} interactive />
+          <LogoMark size={26} interactive />
           {/* The serif wordmark beside the mark, drawn by styles that use it. */}
           <span className="topbar-wordmark ed-wordmark" aria-hidden="true">
             NexoraGuru
@@ -166,11 +172,13 @@ export function Topbar() {
       <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[13px]">
         {meta.section && (
           <>
-            <span data-ui="crumb-section" className="hidden text-text-muted sm:inline">{meta.section}</span>
-            <ChevronRight data-ui="crumb-sep" className="hidden size-3.5 text-text-muted sm:inline" aria-hidden="true" />
+            <span data-ui="crumb-section" className="hidden text-text-muted sm:inline">
+              {meta.section}
+            </span>
+            <ChevronRight data-ui="crumb-sep" className="hidden size-3 text-text-muted/60 sm:inline" aria-hidden="true" />
           </>
         )}
-        <span className="truncate font-medium text-text-primary" aria-current="page">
+        <span className="truncate font-medium tracking-[-0.01em] text-text-primary" aria-current="page">
           {meta.label}
         </span>
       </nav>
@@ -197,19 +205,19 @@ export function Topbar() {
         placeholderNode={<RotatingText items={['Find a lesson…', 'Search problems…', 'Jump to a subject…', 'Go to a page…']} />}
         variant="bar"
         containerClassName="mx-auto hidden w-full max-w-md md:block"
-        className="text-[13px]"
+        className="!rounded-[6px] text-[13px]"
         aria-label="Search lessons, problems and pages"
         footer={
           <button
             type="button"
             onClick={openCommandPalette}
-            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-[calc(var(--radius-control)*0.8)] px-2.5 text-[12px] text-text-muted transition-colors hover:bg-text-primary/[0.05] hover:text-text-primary active:!scale-100"
+            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-[6px] px-2.5 text-[12px] text-text-muted transition-colors hover:bg-text-primary/[0.05] hover:text-text-primary active:!scale-100"
           >
             <Icon name="keyboard" className="size-3.5" />
             <span className="flex-1 text-left">Open the full command palette</span>
-            <span className="flex gap-0.5">
-              <Kbd>{IS_MAC ? '⌘' : 'Ctrl'}</Kbd>
-              <Kbd>K</Kbd>
+            <span className="flex items-center gap-1">
+              <Kbd className="!rounded-[6px] border-border/80 bg-bg-surface px-1.5 shadow-none">{IS_MAC ? '⌘' : 'Ctrl'}</Kbd>
+              <Kbd className="!rounded-[6px] border-border/80 bg-bg-surface px-1.5 shadow-none">K</Kbd>
             </span>
           </button>
         }
@@ -217,39 +225,46 @@ export function Topbar() {
 
       <div className="ml-auto flex items-center gap-1 md:ml-0">
         <button
+          type="button"
           onClick={openCommandPalette}
           aria-label="Search"
-          className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-text-primary/6 hover:text-text-primary md:hidden"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-[6px] text-text-secondary transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary md:hidden"
         >
-          <Icon name="search" className="size-[17px]" />
+          <Icon name="search" className="size-[16px]" />
         </button>
+
         {user?.streak != null && user.streak > 0 && (
           <Tooltip label={`${user.streak}-day streak — keep it alive`} side="bottom">
-            <span className="flex h-8 items-center gap-1 rounded-lg border border-state-gold/20 bg-state-gold/5 px-2 text-xs font-semibold text-state-gold tabular-nums">
-              <Icon name="flame" className="size-3.5" />
+            <span className="flex h-7 items-center gap-1 rounded-[6px] border border-border/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary">
+              <Icon name="flame" className="size-3.5 text-state-gold" />
               {user.streak}
             </span>
           </Tooltip>
         )}
+
         {user?.xp != null && (
           <Tooltip label="Total XP" side="bottom">
             <Link
               to="/analytics"
-              className="hidden h-8 items-center gap-1 rounded-lg border border-accent-brand/20 bg-accent-brand/5 px-2 text-xs font-semibold text-accent-brand tabular-nums transition-colors hover:border-accent-brand/30 sm:flex"
+              className="hidden h-7 items-center gap-1 rounded-[6px] border border-border/80 bg-bg-surface/80 px-2 text-[12px] font-medium text-text-secondary tabular-nums transition-colors hover:border-border hover:text-text-primary sm:flex"
             >
-              <Icon name="bolt" className="size-3.5" />
+              <Icon name="bolt" className="size-3.5 text-text-muted" />
               <AnimatedNumber value={user.xp} />
             </Link>
           </Tooltip>
         )}
+
+        {showStats && <span className="mx-1 hidden h-4 w-px bg-border/80 sm:block" aria-hidden="true" />}
+
         {featureOn('ai_tutor') && (
           <Tooltip label="NexoraGuru AI (⌘J)" side="bottom">
             <button
+              type="button"
               onClick={() => openAssistantEvent()}
               aria-label="Open AI assistant"
-              className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-text-primary/6 hover:text-text-primary"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-[6px] text-text-secondary transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary"
             >
-              <Icon name="sparkles" className="size-[17px]" />
+              <Icon name="sparkles" className="size-[16px]" />
             </button>
           </Tooltip>
         )}
@@ -258,19 +273,27 @@ export function Topbar() {
         <LookPopover />
         {user && <MessagesButton me={user.username} />}
         <Notifications />
+
         {user && (
-          <UserMenu side="bottom" align="end">
-            <button aria-label="Account menu" className="ml-0.5 cursor-pointer rounded-full">
-              <Avatar
-                seed={user.username}
-                avatar={user.avatar}
-                src={typeof user.avatar_url === 'string' ? user.avatar_url : undefined}
-                name={user.username}
-                size="sm"
-                ring={false}
-              />
-            </button>
-          </UserMenu>
+          <>
+            <span className="mx-1 h-4 w-px bg-border/80" aria-hidden="true" />
+            <UserMenu side="bottom" align="end">
+              <button
+                type="button"
+                aria-label="Account menu"
+                className="flex size-8 cursor-pointer items-center justify-center rounded-[6px] transition-colors hover:bg-text-primary/[0.06]"
+              >
+                <Avatar
+                  seed={user.username}
+                  avatar={user.avatar}
+                  src={typeof user.avatar_url === 'string' ? user.avatar_url : undefined}
+                  name={user.username}
+                  size="sm"
+                  ring={false}
+                />
+              </button>
+            </UserMenu>
+          </>
         )}
       </div>
     </header>
@@ -301,11 +324,17 @@ function MessagesButton({ me }: { me: string }) {
           e.preventDefault()
           quickChat.toggle()
         }}
-        className={cn('relative flex size-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-text-primary/6 hover:text-text-primary', (here || quick.open) && 'bg-text-primary/6 text-text-primary')}
+        className={cn(
+          'relative flex size-8 items-center justify-center rounded-[6px] text-text-secondary transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary',
+          (here || quick.open) && 'bg-text-primary/[0.07] text-text-primary',
+        )}
       >
-        <MessageCircle className="size-[17px]" aria-hidden="true" />
+        <MessageCircle className="size-[16px]" aria-hidden="true" />
         {n > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-state-error px-1 text-[10px] font-semibold text-bg-app tabular-nums" aria-hidden="true">
+          <span
+            className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-[6px] bg-state-error px-1 text-[10px] font-semibold text-bg-app tabular-nums"
+            aria-hidden="true"
+          >
             {n > 99 ? '99+' : n}
           </span>
         )}
