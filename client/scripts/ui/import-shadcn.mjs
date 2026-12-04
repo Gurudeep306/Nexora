@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+/*
+  Import shadcn/ui components (Base UI, "nova" style) into src/components/sc,
+  dressed in the Nexora "Elevated" look.
+
+  Why a script: shadcn components are copied source. This keeps the copy
+  repeatable, so a component can be refreshed later with the same changes.
+
+  1. Generate the components in a scratch Vite project (shadcn CLI 4.23.0):
+       npx shadcn@4.23.0 init -t vite -b base -p nova
+       npx shadcn@4.23.0 add <names> -y -o
+  2. Run:  node scripts/ui/import-shadcn.mjs <scratch>/src/components/ui [names…]
+
+  What it changes in each file:
+  - Colour tokens get a `ui-` prefix (bg-primary → bg-ui-primary,
+    var(--popover) → var(--ui-popover)). The old site already uses names like
+    `accent` (green) and `secondary` (blue) with other meanings, so the new
+    kit has its own names and the two never collide. Values: styles/nexora-ui.css.
+  - Imports point at our paths: `cn` from @/lib/utils, siblings from
+    @/components/sc, the mobile hook from @/components/sc/use-mobile.
+  - "Solid" look: hairline rings around surfaces become elevation shadows,
+    outlined inputs become filled fields, controls are one step larger.
+  - Sonner reads the site's own light/dark mode instead of next-themes.
+*/
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const DEST = path.resolve(here, '../../src/components/sc')
+
+const TOKENS = [
+  'sidebar-primary-foreground', 'sidebar-accent-foreground', 'sidebar-foreground', 'sidebar-primary',
+  'sidebar-accent', 'sidebar-border', 'sidebar-ring', 'sidebar',
+  'card-foreground', 'popover-foreground', 'primary-foreground', 'secondary-foreground',
+  'muted-foreground', 'accent-foreground', 'destructive-foreground',
+  'background', 'foreground', 'card', 'popover', 'primary', 'secondary', 'muted', 'accent',
+  'destructive', 'border', 'input', 'ring',
+  'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5',
+]
+const UTIL = [
+  'bg', 'text', 'border', 'border-t', 'border-b', 'border-l', 'border-r', 'border-x', 'border-y',
+  'border-s', 'border-e', 'ring', 'ring-offset', 'inset-ring', 'outline', 'fill', 'stroke', 'from', 'via', 'to',
+  'divide', 'placeholder', 'caret', 'decoration', 'shadow', 'accent',
+]
+const tokenAlt = TOKENS.join('|')
+const utilAlt = UTIL.sort((a, b) => b.length - a.length).join('|')
+// e.g. "hover:bg-primary/80", "focus-visible:ring-ring/50", "dark:bg-input/30"
+const CLASS_RE = new RegExp(`(?<![\\w-])(${utilAlt})-(${tokenAlt})(?![\\w-])`, 'g')
+const VAR_RE = new RegExp(`var\\(--(${tokenAlt})\\)`, 'g')
+const COLOR_VAR_RE = new RegExp(`--color-(${tokenAlt})(?![\\w-])`, 'g')
+
+// The solid look. Applied after the token rename, so names are already `ui-*`.
+const SOLID = [
+  // Surfaces: depth instead of a hairline outline.
+  [/ring-1 ring-ui-foreground\/10/g, 'shadow-(--ui-elev-2) ring-1 ring-(--ui-edge)'],
+  // Fields: filled, borderless until focus.
+  [/border border-ui-input bg-transparent/g, 'border border-transparent bg-ui-field'],
+  [/dark:bg-ui-input\/30/g, ''],
+  // One step larger controls.
+  [/"h-8 w-full min-w-0 rounded-lg/g, '"h-9 w-full min-w-0 rounded-lg'],
+]
+const PER_FILE = {
+  'card.tsx': [
+    // Cards sit a little lower than popovers.
+    [/shadow-\(--ui-elev-2\) ring-1 ring-\(--ui-edge\)/, 'shadow-(--ui-elev-1) ring-1 ring-(--ui-edge)'],
+    [/rounded-xl/g, 'rounded-2xl'],
+  ],
+  'button.tsx': [
+    [/default:\n\s*"h-8 /, (m) => m.replace('h-8', 'h-9 px-3.5')],
+    [/lg: "h-9 /, 'lg: "h-10 px-4 '],
+    [/icon: "size-8"/, 'icon: "size-9"'],
+    [/"icon-lg": "size-9"/, '"icon-lg": "size-10"'],
+    [/default: "bg-ui-primary text-ui-primary-foreground hover:bg-ui-primary\/80"/,
+      'default: "bg-ui-primary text-ui-primary-foreground shadow-(--ui-elev-btn) hover:bg-ui-primary/90"'],
+  ],
+  'sonner.tsx': [
+    [/import \{ useTheme \} from "next-themes"\n/, 'import { useSyncExternalStore } from "react"\n'],
+    [/const \{ theme = "system" \} = useTheme\(\)/,
+      'const theme = useSyncExternalStore(subscribeMode, readMode, () => "light")'],
+    [/const Toaster =/, `function readMode(): "light" | "dark" {
+  return document.documentElement.getAttribute("data-mode") === "dark" ? "dark" : "light"
+}
+function subscribeMode(cb: () => void) {
+  const mo = new MutationObserver(cb)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] })
+  return () => mo.disconnect()
+}
+
+const Toaster =`],
+  ],
+}
+
+function transform(name, src) {
+  let s = src
+  s = s.replace(/^"use client"\n\n?/m, '')
+  s = s.replace(/from "cn"/g, 'from "@/lib/utils"')
+  s = s.replace(/@\/components\/ui\//g, '@/components/sc/')
+  s = s.replace(/@\/hooks\/use-mobile/g, '@/components/sc/use-mobile')
+  s = s.replace(CLASS_RE, (_, u, t) => `${u}-ui-${t}`)
+  s = s.replace(VAR_RE, (_, t) => `var(--ui-${t})`)
+  s = s.replace(COLOR_VAR_RE, (_, t) => `--color-ui-${t}`)
+  if (!/\bReact\./.test(s.replace(/import \* as React from "react"\n/, ''))) s = s.replace(/import \* as React from "react"\n/, '')
+  for (const [a, b] of SOLID) s = s.replace(a, b)
+  for (const [a, b] of PER_FILE[name] || []) {
+    const before = s
+    s = s.replace(a, b)
+    if (s === before) throw new Error(`${name}: solid rule did not apply: ${a}`)
+  }
+  return `// Generated from shadcn/ui (MIT, Base UI "nova") by scripts/ui/import-shadcn.mjs.\n${s}`
+}
+
+const [src, ...only] = process.argv.slice(2)
+if (!src) {
+  console.error('usage: node scripts/ui/import-shadcn.mjs <generated components/ui dir> [names…]')
+  process.exit(1)
+}
+fs.mkdirSync(DEST, { recursive: true })
+const files = fs.readdirSync(src).filter((f) => f.endsWith('.tsx') && (!only.length || only.includes(f.replace(/\.tsx$/, ''))))
+for (const f of files) fs.writeFileSync(path.join(DEST, f), transform(f, fs.readFileSync(path.join(src, f), 'utf8')))
+const hook = path.join(src, '..', '..', 'hooks', 'use-mobile.ts')
+if (fs.existsSync(hook)) fs.writeFileSync(path.join(DEST, 'use-mobile.ts'), transform('use-mobile.ts', fs.readFileSync(hook, 'utf8')))
+console.log(`imported ${files.length} components into src/components/sc`)
