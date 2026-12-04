@@ -12,8 +12,8 @@ const mod = (...p) => import(pathToFileURL(path.join(__dirname, '..', 'client', 
 
 test('theme scenes: one per theme, the same every time, no broken numbers', async () => {
   const A = await mod('components', 'look', 'sceneArt.ts');
-  const { THEMES } = await mod('theme', 'styles.ts');
-  for (const t of THEMES) assert.ok(A.SCENE_IDS.includes(t.bundle.pattern), `${t.id}: scene ${t.bundle.pattern} exists`);
+  const { THEMES, PATTERNS } = await mod('theme', 'styles.ts');
+  for (const t of THEMES) assert.ok(PATTERNS.some((p) => p.id === t.bundle.pattern), `${t.id}: material pattern ${t.bundle.pattern} exists`);
   assert.equal(new Set(THEMES.map((t) => t.bundle.pattern)).size, THEMES.length, 'every theme has its own scene');
   for (const id of A.SCENE_IDS) {
     const a = JSON.stringify(A[id]());
