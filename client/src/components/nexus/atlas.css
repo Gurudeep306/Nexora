@@ -1,22 +1,25 @@
-/* The Atlas: the journal style's Nexus page (NexusPage, AtlasIndex, the
-   RadialWeb hover plate). Layered so utilities still win for spacing. */
+/* Nexus Skill Map, Telemetry Ledger, Hover Plates & Sky Map
+   Unified Nexora OKLCH Light & Dark architectural design system.
+   Layered so utility classes still win for spacing. */
 @layer components {
-  /* ── Hover plate ── */
+  /* ── Hover plate (node inspector popover on map) ── */
   .nx-plate {
     position: absolute;
     z-index: 5;
-    width: 226px;
-    padding: 0.8rem 0.95rem 0.75rem;
+    width: 236px;
+    padding: 0.75rem 0.875rem;
     border: 1px solid var(--color-border-strong);
-    border-radius: 14px;
+    border-radius: 10px;
     background: var(--color-bg-surface);
     color: var(--color-text-primary);
+    box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
     pointer-events: none;
-    animation: nx-plate-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: nx-plate-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @keyframes nx-plate-in {
     from {
-      transform: translateY(4px);
+      opacity: 0;
+      transform: translateY(3px);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -28,40 +31,45 @@
     margin: 0;
   }
   .nx-plate-kicker {
+    font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .nx-plate-title {
-    margin-top: 0.3rem !important;
-    font-family: var(--ed-serif);
-    font-size: 1.1875rem;
-    line-height: 1.2;
+    margin-top: 0.25rem !important;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--color-text-primary);
   }
   .nx-plate-state {
     margin-top: 0.35rem !important;
     font-family: var(--font-body);
     font-style: normal;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--color-text-secondary);
   }
   .nx-plate-state.is-done::before,
   .nx-plate-state.is-open::before {
     content: '';
     display: inline-block;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     margin-right: 0.4rem;
     border-radius: 999px;
     vertical-align: 1px;
   }
   .nx-plate-state.is-done::before {
-    background: var(--color-text-primary);
+    background: var(--color-state-success);
   }
   .nx-plate-state.is-open::before {
-    box-shadow: inset 0 0 0 1.5px var(--color-accent-brand);
+    background: var(--color-accent-brand);
   }
   .nx-plate-figs {
     margin-top: 0.5rem !important;
@@ -70,6 +78,7 @@
     gap: 0.25rem 0.75rem;
     font-family: var(--font-mono);
     font-size: 11px;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-secondary);
   }
   .nx-plate-hint {
@@ -80,65 +89,100 @@
     color: var(--color-text-muted);
   }
 
-  /* ── Ledger line (replaces the rank card) ── */
+  /* ── Telemetry ledger card (rank + progress + KPI strip) ── */
   .ax-ledger {
     display: grid;
-    gap: 0.6rem 2rem;
+    gap: 1rem 1.5rem;
     grid-template-columns: minmax(0, 1fr);
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--color-text-primary);
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: 1.5rem;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-1);
+    margin-bottom: 1.25rem;
   }
   @media (min-width: 900px) {
     .ax-ledger {
-      grid-template-columns: minmax(0, 1.4fr) repeat(3, auto);
-      align-items: end;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(6.5rem, auto));
+      align-items: center;
     }
   }
+  .ax-ledger-main {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-width: 0;
+  }
   .ax-ledger-rank {
-    font-family: var(--ed-serif);
-    font-size: 1.375rem;
-    line-height: 1.1;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-text-primary);
   }
   .ax-ledger-sub {
-    margin-top: 0.3rem;
-    font-size: 12px;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
   .ax-bar {
     position: relative;
-    height: 2px;
-    margin-top: 0.55rem;
-    background: var(--color-border);
+    height: 4px;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--color-bg-surface-3);
+  }
+  .ax-ledger-main .ax-bar {
+    max-width: 28rem;
   }
   .ax-bar > span {
     position: absolute;
     inset: 0 auto 0 0;
+    border-radius: inherit;
     background: var(--color-accent-brand);
+    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ax-fig {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+  @media (min-width: 900px) {
+    .ax-fig {
+      padding-top: 0;
+      padding-left: 1.25rem;
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+    }
   }
   .ax-fig dt {
+    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .ax-fig dd {
-    margin: 0.2rem 0 0;
-    font-family: var(--ed-serif);
-    font-size: 1.75rem;
-    line-height: 1;
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
 
-  /* ── Tonight's sky ── */
+  /* ── Recommended focus strip ("Tonight's sky") ── */
   .ax-tonight {
     display: grid;
-    gap: 0;
+    gap: 0.75rem;
     grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 1rem;
-    border-top: 1px solid var(--color-border);
+    margin-bottom: 1.25rem;
   }
   @media (min-width: 900px) {
     .ax-tonight {
@@ -147,43 +191,46 @@
   }
   .ax-tonight-item {
     display: grid;
-    gap: 0.25rem;
-    padding: 0.85rem 1rem 0.9rem 0;
-    border-bottom: 1px solid var(--color-border);
+    gap: 0.3rem;
+    align-content: start;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
     text-align: left;
-    background: none;
+    background: var(--color-bg-surface);
     cursor: pointer;
     color: inherit;
+    transition:
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  @media (min-width: 900px) {
-    .ax-tonight-item + .ax-tonight-item {
-      padding-left: 1rem;
-      box-shadow: inset 1px 0 0 var(--color-border);
-    }
-  }
-  .ax-tonight-item:hover .ax-tonight-title {
-    text-decoration: underline;
-    text-decoration-color: var(--color-border-strong);
-    text-underline-offset: 3px;
+  .ax-tonight-item:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-surface-2);
   }
   .ax-tonight-item:focus-visible {
-    outline: 2px solid var(--color-accent-brand);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .ax-tonight-kicker {
+    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .ax-tonight-title {
-    font-family: var(--ed-serif);
-    font-size: 1.1875rem;
-    line-height: 1.25;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--color-text-primary);
   }
   .ax-tonight-why {
     font-size: 12.5px;
+    line-height: 1.45;
     color: var(--color-text-secondary);
   }
 
@@ -201,113 +248,133 @@
     margin-right: 0.35rem;
   }
 
-  /* ── The Index: constellations as small multiples ── */
+  /* ── Skill Map Index: Domain -> Subject small multiples ── */
+  .ax-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
   .ax-index {
     display: grid;
     gap: 2.25rem;
   }
   .ax-stream-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 0.9rem;
-    margin-bottom: 0.9rem;
-    border-top: 1px solid var(--color-text-primary);
+    padding-bottom: 0.625rem;
+    margin-bottom: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .ax-stream-title {
     margin: 0;
-    font-family: var(--ed-serif);
-    font-weight: 400;
-    font-size: 1.625rem;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display, var(--font-body));
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
   .ax-stream-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1875rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-surface-2);
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
   }
   .ax-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
-    gap: 0.25rem 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+    gap: 0.75rem;
   }
   .ax-const {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 0.85rem;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.875rem;
     align-items: center;
-    padding: 0.6rem 0.25rem;
-    border-radius: 12px;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
     text-align: left;
-    background: none;
+    background: var(--color-bg-surface);
     color: inherit;
     cursor: pointer;
-    transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--elev-1);
+    transition:
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .ax-const:hover {
+    border-color: var(--color-border-strong);
     background: var(--color-bg-surface-2);
+    transform: translateY(-1px);
   }
   .ax-const:focus-visible {
-    outline: 2px solid var(--color-accent-brand);
-    outline-offset: 1px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   .ax-const svg {
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
   }
   .ax-const-name {
-    font-family: var(--ed-serif);
-    font-size: 1.0625rem;
-    line-height: 1.2;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--color-text-primary);
   }
   .ax-const-meta {
-    margin-top: 0.25rem;
+    margin-top: 0.2rem;
     font-family: var(--font-mono);
     font-size: 11px;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
   }
   .ax-const .ax-bar {
-    margin-top: 0.45rem;
+    margin-top: 0.5rem;
   }
   .ax-glyph-ring {
     fill: none;
     stroke: var(--color-border);
-    stroke-width: 0.6;
+    stroke-width: 0.75;
   }
   .ax-glyph-done {
-    fill: var(--color-text-primary);
+    fill: var(--color-state-success);
   }
   .ax-glyph-open {
-    fill: var(--color-bg-app);
+    fill: var(--color-bg-surface);
     stroke: var(--color-accent-brand);
-    stroke-width: 1;
+    stroke-width: 1.25;
   }
   .ax-glyph-locked {
     fill: none;
     stroke: var(--color-text-muted);
-    stroke-width: 0.6;
+    stroke-opacity: 0.55;
+    stroke-width: 0.75;
   }
   .ax-glyph-core {
     fill: var(--color-text-primary);
   }
-  .ax-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    margin-bottom: 1.5rem;
-  }
 }
 
-/* The chart is the page's hero: on the canvas, not in a card. Ring names
-   are drawn on the chart itself, so the zone rail steps aside. */
+/* Unified chart container across styles */
 [data-kit='journal'] .nx-chart {
-  border-width: 1px 0;
-  border-color: var(--color-border);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: 0 0 #0000;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--elev-1);
 }
 [data-kit='journal'] .nx-rail:not(.nx-bloom > .nx-rail) {
   display: none;
@@ -318,10 +385,12 @@
   .ax-sky-scroll {
     overflow-x: auto;
     outline: none;
-    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
   }
   .ax-sky-scroll:focus-visible {
-    outline: 2px solid var(--color-accent-brand);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .ax-sky-plate {
@@ -337,25 +406,25 @@
     fill: none;
     stroke: var(--color-border-strong);
     stroke-width: 1;
-    stroke-dasharray: 5 5;
+    stroke-dasharray: 4 4;
   }
   .ax-region-name {
-    font-family: var(--font-sans, system-ui);
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     fill: var(--color-text-secondary);
   }
   .ax-region-count {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     fill: var(--color-text-muted);
   }
   .ax-link {
     fill: none;
     stroke: var(--color-text-muted);
-    stroke-opacity: 0.32;
-    transition: stroke-opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    stroke-opacity: 0.28;
+    transition: stroke-opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .ax-links.is-dim .ax-link {
     stroke-opacity: 0.08;
@@ -371,7 +440,7 @@
   .ax-hot.is-drawing .ax-link-hot {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: ax-draw 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: ax-draw 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes ax-draw {
     to {
@@ -394,8 +463,8 @@
   }
   .ax-sub:focus-visible .ax-sub-hit {
     fill: var(--color-bg-surface-2);
-    stroke: var(--color-accent-brand);
-    stroke-width: 2;
+    stroke: var(--color-focus);
+    stroke-width: 1.5;
   }
   .ax-sub.is-linked .ax-sub-hit {
     fill: var(--color-bg-surface);
@@ -403,8 +472,9 @@
     stroke-width: 1;
   }
   .ax-sub-name {
-    font-family: var(--ed-serif);
-    font-size: 13.5px;
+    font-family: var(--font-display, var(--font-body));
+    font-size: 13px;
+    font-weight: 600;
     fill: var(--color-text-primary);
   }
   .ax-sub-meta {
@@ -415,74 +485,75 @@
   .ax-you {
     fill: none;
     stroke: var(--color-accent-brand);
-    stroke-width: 1.6;
+    stroke-width: 1.5;
   }
   .ax-you-label {
     font-family: var(--font-mono);
     font-size: 9.5px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     fill: var(--color-text-primary);
   }
   .ax-you-key {
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     margin-right: 0.4rem;
     border-radius: 999px;
-    box-shadow: inset 0 0 0 1.6px var(--color-accent-brand);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent-brand);
     vertical-align: -1px;
   }
   .ax-sky-plate-card {
     position: absolute;
   }
-}
-@layer components {
+
+  /* Segmented view switcher */
   .ax-view {
     display: inline-flex;
-    gap: 1rem;
-    font-size: 13px;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg-surface);
+    font-size: 12.5px;
   }
   .ax-view button {
-    padding: 0.25rem 0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-weight: 500;
     color: var(--color-text-muted);
     background: none;
-    border-bottom: 2px solid transparent;
+    border: 0;
     cursor: pointer;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ax-view button:hover {
+    color: var(--color-text-primary);
   }
   .ax-view button[aria-pressed='true'] {
+    background: var(--color-bg-surface-2);
     color: var(--color-text-primary);
-    border-bottom-color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 1px var(--color-border);
   }
   .ax-view button:focus-visible {
-    outline: 2px solid var(--color-accent-brand);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
-}
 
-/* ── 2026-11: the rank badge on the ledger; bands; lessons ready ── */
-@layer components {
-  .ax-ledger-main {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-width: 0;
-  }
-  .ax-ledger-main .ax-bar {
-    max-width: 32rem;
-  }
-  /* A stream's band: a hairline with its lit share drawn over it in ink. */
+  /* Stream bands & ready links */
   .ax-band-rule {
     stroke: var(--color-border);
     stroke-width: 1;
   }
   .ax-band-lit {
-    stroke: var(--color-text-primary);
+    stroke: var(--color-accent-brand);
     stroke-width: 2;
   }
   .ax-sub-track {
     fill: none;
     stroke: var(--color-border);
-    stroke-width: 1;
+    stroke-width: 1.5;
   }
   .ax-sub-arc {
     fill: none;
@@ -496,47 +567,46 @@
     fill: var(--color-text-primary);
     font-weight: 600;
   }
-  /* Lessons ready: the subjects you can read now, as links. */
   .ax-ready-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.875rem;
-    margin: 0.125rem 0 0.125rem;
+    gap: 0.35rem;
+    margin: 0.25rem 0;
   }
   .ax-ready-link {
-    padding: 0;
-    font-family: var(--kit-display, var(--ed-serif));
-    font-size: 1.0625rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-surface-2);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--color-text-primary);
-    text-decoration: underline;
-    text-decoration-color: var(--color-border-strong);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
     cursor: pointer;
-    background: none;
-    border: 0;
+    transition:
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .ax-ready-link:hover {
-    text-decoration-color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-surface-3);
   }
   .ax-ready-link:focus-visible {
-    outline: 2px solid var(--color-text-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
-    border-radius: 2px;
   }
 }
 
-
-/* ── Unified Nexora Telemetry & Skill Map Overrides (Nexus) ── */
-@layer components {
-  .nx-plate {
-    border-radius: var(--kit-card-radius-sm, 0.75rem);
-    border-color: var(--color-border);
-    box-shadow: 0 12px 32px -12px oklch(0 0 0 / 0.35);
+@media (prefers-reduced-motion: reduce) {
+  .ax-const,
+  .ax-tonight-item,
+  .ax-bar > span {
+    transition: none;
   }
-  .nx-plate-title {
-    font-family: var(--font-display, var(--font-body));
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .ax-const:hover {
+    transform: none;
   }
 }

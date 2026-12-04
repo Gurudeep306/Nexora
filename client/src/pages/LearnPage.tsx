@@ -25,14 +25,22 @@ export default function LearnPage() {
   if (!view || tab === 'subjects')
     return (
       <div>
-        <header className="mb-12 md:mb-16">
-          <p className="ed-label ed-muted m-0">The Library</p>
-          <h1 className="ed-title mt-3 mb-0">Learn</h1>
-          <p className="ed-lead mt-3 mb-0 max-w-[60ch]">Pick up where you left off, or open a subject: its lessons, skill tree and practice sit together.</p>
-          <LessonFinder className="mt-8 max-w-2xl" />
-          <p className="ed-muted mt-4 mb-0 text-[14.5px]">
-            <Link to="/learn/ai-courses" className="underline underline-offset-2">AI courses</Link>: ten courses, from school maths to how big models are built.
+        <header className="mb-8 border-b border-border pb-6">
+          <p className="m-0 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">The Library</p>
+          <h1 className="mt-2 mb-0 font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">Learn</h1>
+          <p className="mt-2 mb-0 max-w-[60ch] text-sm leading-relaxed text-text-secondary sm:text-[15px]">
+            Pick up where you left off, or open a subject: its lessons, skill tree and practice sit together.
           </p>
+          <LessonFinder className="mt-5 max-w-2xl" />
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-text-muted">
+            <Link
+              to="/learn/ai-courses"
+              className="inline-flex items-center rounded-[6px] border border-border bg-bg-surface px-2.5 py-1 font-medium text-text-primary no-underline transition-colors hover:border-border-strong hover:bg-bg-surface-2"
+            >
+              AI courses
+            </Link>
+            <span>Ten structured courses, from school maths to how large models are built.</span>
+          </div>
         </header>
         <LearnHome />
       </div>
@@ -40,13 +48,13 @@ export default function LearnPage() {
 
   return (
     <div>
-      <header className="mb-8">
+      <header className="mb-8 border-b border-border pb-6">
         <div className="mb-3">
           <BackButton />
         </div>
-        <p className="ed-label ed-muted m-0">The Library</p>
-        <h1 className="ed-title mt-3 mb-0">{view.title}</h1>
-        <p className="ed-lead mt-3 mb-0 max-w-[60ch]">{view.line}</p>
+        <p className="m-0 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">The Library</p>
+        <h1 className="mt-2 mb-0 font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">{view.title}</h1>
+        <p className="mt-2 mb-0 max-w-[60ch] text-sm leading-relaxed text-text-secondary sm:text-[15px]">{view.line}</p>
       </header>
       {tab === 'tutorials' ? <TutorialsPanel /> : <PathsPanel />}
     </div>
