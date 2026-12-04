@@ -1,0 +1,345 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Art themes: the shared rules (docs/ui/theme-packs.md).
+
+   A theme in theme/packs.ts names its shapes; <html> carries them as
+   data-box, data-tabs, data-buttons and data-heading (theme/look.ts), and
+   data-art="on" while its painting and pattern are shown. Each theme's own
+   values (the painting, the pattern, faces, corners) come as variables from
+   the generated sheet (themeCss.ts): --pack-hero, --pack-hero-dark,
+   --pack-hero-sm, --pack-hero-dark-sm, --pack-hero-pos, --pack-pattern and
+   --pack-pattern-size. So a new theme needs no CSS of its own: pictures and
+   one entry in PACKS.
+
+   Colours are the theme's tokens only. No glows, no gradient text.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Boxes ─────────────────────────────────────────────────────────────────
+   Cards of the page kit, top level only (a card inside a card stays plain). */
+html[data-box] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  --box-fill: var(--card-bg, var(--color-bg-surface));
+}
+html[data-box] :is(.ed-card, .ed-card-sm):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  --box-fill: var(--ed-card);
+}
+
+/* cap: a band of the theme's pattern along the top edge, like a book's headband */
+html[data-box='cap'][data-art] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border-top: 6px solid transparent;
+  background:
+    linear-gradient(var(--box-fill), var(--box-fill)) padding-box,
+    var(--pack-pattern) 0 0 / var(--pack-pattern-size) border-box;
+}
+html[data-box='cap']:not([data-art]) :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border-top: 3px solid var(--color-accent-brand);
+}
+
+/* mount: a print in its mount — a second hairline just inside the edge */
+html[data-box='mount'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  box-shadow:
+    inset 0 0 0 5px var(--box-fill),
+    inset 0 0 0 6px color-mix(in oklab, var(--color-border) 100%, transparent);
+}
+
+/* frame: a gilt frame — an accent rule inside the edge */
+html[data-box='frame'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border-color: color-mix(in oklab, var(--color-accent-brand) 45%, var(--color-border));
+  box-shadow:
+    inset 0 0 0 3px var(--box-fill),
+    inset 0 0 0 4px color-mix(in oklab, var(--color-accent-brand) 55%, transparent);
+}
+
+/* tile: a glazed tile — an accent edge on top and a soft lift */
+html[data-box='tile'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border-top: 3px solid var(--color-accent-brand);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-text-primary) 8%, transparent);
+}
+
+/* ticket: a printed block — a dashed rule inside the edge */
+html[data-box='ticket'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  outline: 1px dashed color-mix(in oklab, var(--color-text-muted) 55%, transparent);
+  outline-offset: -6px;
+}
+
+/* block: a woodcut block — an ink edge and a hard offset shadow */
+html[data-box='block'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border: 1.5px solid var(--color-text-primary);
+  box-shadow: 3px 3px 0 var(--color-text-primary);
+}
+
+/* soft: paper lifted off the page */
+html[data-box='soft'] :is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box):not(:is(.card, .card-neon, .ed-card, .ed-card-sm, .kit-box) *) {
+  border-color: transparent;
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--color-text-primary) 6%, transparent),
+    0 6px 18px -6px color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────────────
+   underline is the kit's own (theme/styles.css). The others restyle the
+   same Tabs component (components/ui/Tabs.tsx). */
+html[data-tabs]:not([data-tabs='underline']) [data-ui='tabs'] {
+  gap: 0.375rem;
+}
+html[data-tabs]:not([data-tabs='underline']) [data-ui='tabs'] [data-ui='tab'] {
+  padding-inline: 0.875rem;
+  margin-inline: 0;
+  color: var(--color-text-secondary);
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+html[data-tabs]:not([data-tabs='underline']) [data-ui='tabs'] [data-ui='tab']:hover {
+  color: var(--color-text-primary);
+}
+html[data-tabs]:not([data-tabs='underline'], [data-tabs='ribbon']) .tab-ink {
+  display: none;
+}
+
+/* ribbon: the current tab is marked by a strip of the theme's pattern */
+html[data-tabs='ribbon'] [data-ui='tabs'] [data-ui='tab'] {
+  padding-inline: 0.25rem;
+  margin-inline: 0.5rem;
+}
+html[data-tabs='ribbon'][data-art] .tab-ink {
+  height: 5px;
+  bottom: -3px;
+  background: var(--pack-pattern) 0 50% / calc(var(--pack-pattern-size) * 0.5) repeat;
+  box-shadow:
+    inset 0 1px 0 var(--color-text-primary),
+    inset 0 -1px 0 var(--color-text-primary);
+}
+
+/* pill: a soft lozenge of the accent behind the current tab */
+html[data-tabs='pill'] [data-ui='tabs'] {
+  border-bottom-color: transparent;
+}
+html[data-tabs='pill'] [data-ui='tabs'] [data-ui='tab'] {
+  border-radius: 999px;
+  border: 0;
+}
+html[data-tabs='pill'] [data-ui='tabs'] [data-ui='tab'][aria-selected='true'] {
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, var(--color-bg-surface));
+  color: var(--color-text-primary);
+  box-shadow: none;
+}
+
+/* folder: index tabs on a file — the current one joins the page below */
+html[data-tabs='folder'] [data-ui='tabs'] {
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+html[data-tabs='folder'] [data-ui='tabs'] [data-ui='tab'] {
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--kit-control-radius, 0.5rem) var(--kit-control-radius, 0.5rem) 0 0;
+  margin-bottom: -1px;
+  background: var(--color-bg-surface-2);
+}
+html[data-tabs='folder'] [data-ui='tabs'] [data-ui='tab'][aria-selected='true'] {
+  background: var(--color-bg-app);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 2px 0 var(--color-accent-brand);
+}
+
+/* boxed: a row of joined boxes — the current one inked in */
+html[data-tabs='boxed'] [data-ui='tabs'] {
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--kit-control-radius, 0.25rem);
+}
+html[data-tabs='boxed'] [data-ui='tabs'] [data-ui='tab'] {
+  border: 0;
+  border-radius: 0;
+}
+html[data-tabs='boxed'] [data-ui='tabs'] [data-ui='tab'] + [data-ui='tab'] {
+  border-left: 1px solid var(--color-border);
+}
+html[data-tabs='boxed'] [data-ui='tabs'] [data-ui='tab'][aria-selected='true'] {
+  background: var(--color-text-primary);
+  color: var(--color-bg-app);
+  box-shadow: none;
+}
+html[data-tabs='boxed'] [data-ui='tabs'] [data-ui='tab'][aria-selected='true'] > span > span:last-child:not(:only-child) {
+  color: inherit;
+}
+
+/* chip: each tab a small outlined chip; the current one filled */
+html[data-tabs='chip'] [data-ui='tabs'] {
+  border-bottom-color: transparent;
+}
+html[data-tabs='chip'] [data-ui='tabs'] [data-ui='tab'] {
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.5rem);
+}
+html[data-tabs='chip'] [data-ui='tabs'] [data-ui='tab'][aria-selected='true'] {
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
+  color: var(--color-text-primary);
+  box-shadow: none;
+}
+
+/* ── Buttons: the shape of the theme's buttons ─────────────────────────── */
+html[data-buttons='soft'] {
+  --kit-btn-radius: 0.5rem;
+}
+html[data-buttons='pill'] {
+  --kit-btn-radius: 999px;
+}
+html[data-buttons='square'] {
+  --kit-btn-radius: 2px;
+}
+html[data-buttons='block'] {
+  --kit-btn-radius: 4px;
+}
+html[data-buttons='block'] [data-ui='button']:is([data-variant='primary'], [data-variant='accent'], [data-variant='secondary']) {
+  border: 1.5px solid var(--color-text-primary);
+  box-shadow: 2px 2px 0 var(--color-text-primary);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 200ms ease;
+}
+html[data-buttons='block'] [data-ui='button']:is([data-variant='primary'], [data-variant='accent'], [data-variant='secondary']):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--color-text-primary);
+}
+
+/* ── Page titles ───────────────────────────────────────────────────────── */
+html[data-heading='rule'] [data-ui='page-title']::after,
+html[data-heading='ornament'] [data-ui='page-title']::after {
+  content: '';
+  display: block;
+  margin-top: 0.625rem;
+}
+/* rule: a short accent rule under the title */
+html[data-heading='rule'] [data-ui='page-title']::after {
+  width: 2.5rem;
+  height: 2px;
+  background: var(--color-accent-brand);
+}
+/* ornament: a swatch of the theme's pattern, fading out */
+html[data-heading='ornament'][data-art] [data-ui='page-title']::after {
+  width: 7.5rem;
+  height: 8px;
+  background: var(--pack-pattern) 0 50% / calc(var(--pack-pattern-size) * 0.5) repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
+  mask-image: linear-gradient(to right, #000 55%, transparent);
+}
+html[data-heading='ornament']:not([data-art]) [data-ui='page-title']::after {
+  width: 2.5rem;
+  height: 2px;
+  background: var(--color-accent-brand);
+}
+
+/* ── The painting across the top of the page (components/look/ThemeArt.tsx) ── */
+.theme-art {
+  display: none;
+}
+html[data-art] .theme-art {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(220px, 34vh, 380px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+html[data-art] .theme-art__paint {
+  position: absolute;
+  inset: 0;
+  background: var(--pack-hero) var(--pack-hero-pos) / cover no-repeat;
+  opacity: 0.6;
+  /* Strong on the right, faded where titles sit on the left, gone at the
+     bottom: the painting frames the page, it never sits under the words. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 45%, transparent 100%),
+    linear-gradient(to right, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.35) 35%, #000 75%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 45%, transparent 100%),
+    linear-gradient(to right, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.35) 35%, #000 75%);
+  mask-composite: intersect;
+}
+html[data-art][data-mode='dark'] .theme-art__paint {
+  background-image: var(--pack-hero-dark);
+  opacity: 0.38;
+}
+@media (max-width: 767px) {
+  html[data-art] .theme-art {
+    height: 200px;
+  }
+  html[data-art] .theme-art__paint {
+    background-image: var(--pack-hero-sm);
+    opacity: 0.42;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  }
+  html[data-art][data-mode='dark'] .theme-art__paint {
+    background-image: var(--pack-hero-dark-sm);
+    opacity: 0.3;
+  }
+}
+/* A slow drift, like light moving over a print. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-art] .theme-art__paint {
+    animation: theme-art-drift 40s ease-in-out infinite alternate;
+  }
+}
+@keyframes theme-art-drift {
+  from {
+    transform: scale(1.04) translateX(0);
+  }
+  to {
+    transform: scale(1.04) translateX(-1.5%);
+  }
+}
+
+/* A faint print of the pattern down the page's foot, under the content. */
+html[data-art] .theme-art-foot {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 12px;
+  background: var(--pack-pattern) 0 50% / calc(var(--pack-pattern-size) * 0.6) repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.theme-art-foot {
+  display: none;
+}
+html[data-art] .theme-art-foot {
+  display: block;
+}
+
+/* On the landing and sign-in pages the painting is the page's backdrop:
+   taller, behind everything (those roots isolate their stacking). */
+html[data-art] .lp {
+  position: relative;
+  isolation: isolate;
+}
+html[data-art] .theme-art.theme-art--page {
+  z-index: -1;
+  height: min(100dvh, 760px);
+}
+html[data-art] .theme-art--page .theme-art__paint {
+  opacity: 0.55;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.8) 55%, transparent 100%),
+    linear-gradient(to right, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.5) 40%, #000 80%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.8) 55%, transparent 100%),
+    linear-gradient(to right, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.5) 40%, #000 80%);
+}
+/* Sign-in: the form sits on its own paper over the painting. */
+html[data-art] .auth-root.ed .auth-glass {
+  background: color-mix(in oklab, var(--color-bg-surface) 94%, transparent);
+}
+/* Dark: prints are on pale paper — dim them so the page stays dark. */
+html[data-art][data-mode='dark'] .theme-art__paint,
+html[data-art][data-mode='dark'] .theme-art--page .theme-art__paint {
+  opacity: 0.4;
+  filter: brightness(0.72) saturate(0.9);
+}

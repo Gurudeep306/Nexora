@@ -1,192 +1,124 @@
 import { useMemo, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import { RankGlyph, SearchInput, tierFor } from '@/components/ui'
+import { RankGlyph, SearchInput } from '@/components/ui'
 import type { WebCluster, WebStream } from './types'
-import { keyOf, keystone, tally, type StarKey } from './atlas-data'
+import type { StarKey } from './atlas-data'
 import './atlas.css'
+import './map/nexus-map.css'
+import { TIERS, buildMap, type Subject } from './map/model'
 
 /*
- * The Atlas's companion pieces (journal style):
- *  - TonightSky: three real suggestions above the chart.
+ * The Nexus page's companion pieces:
+ *  - AtlasIndex: every subject as one line of a catalogue, field by field.
  *  - AtlasLedger: the web rank as one ruled line.
- *  - AtlasIndex: every subject drawn as its own small constellation (rings
- *    by zone, a star per skill, sized by how much builds on it), grouped by
- *    stream. Small multiples on one scale; also the list view on phones.
  */
 
-const EASE = [0.22, 1, 0.36, 1] as const
+const SORTS = [
+  { id: 'path', label: 'Path order' },
+  { id: 'progress', label: 'Progress' },
+  { id: 'az', label: 'A–Z' },
+] as const
+type Sort = (typeof SORTS)[number]['id']
 
-/** One subject as a tiny star chart: you at the centre, a ring per zone, a star per skill. */
-export function ConstellationGlyph({ c, deps, size = 76, x, y, draw = size }: { c: WebCluster; deps: Map<StarKey, number>; size?: number; x?: number; y?: number; draw?: number }) {
-  const mid = size / 2
-  const zones = [...new Set(c.nodes.map((n) => n.z))].sort((a, b) => a - b)
-  const zi = new Map(zones.map((z, i) => [z, i]))
-  const rOf = (z: number) => (zones.length < 2 ? 22 : 9 + ((zi.get(z) ?? 0) / (zones.length - 1)) * (mid - 7 - 9))
-  const maxDep = Math.max(1, ...c.nodes.map((n) => deps.get(keyOf(c, n)) ?? 0))
-  const byZone = new Map<number, typeof c.nodes>()
-  for (const n of c.nodes) byZone.set(n.z, [...(byZone.get(n.z) ?? []), n])
-  const stars: { x: number; y: number; r: number; cls: string; k: string }[] = []
-  for (const [z, list] of byZone) {
-    const r = rOf(z)
-    list.forEach((n, i) => {
-      const a = -Math.PI / 2 + (i / list.length) * Math.PI * 2 + z * 0.61
-      const d = deps.get(keyOf(c, n)) ?? 0
-      const rad = 1.05 + 1.15 * (Math.log2(1 + d) / Math.log2(1 + maxDep))
-      stars.push({ x: mid + Math.cos(a) * r, y: mid + Math.sin(a) * r, r: rad, cls: n.s === 2 ? 'ax-glyph-done' : n.s === 1 ? 'ax-glyph-open' : 'ax-glyph-locked', k: n.id })
-    })
-  }
-  return (
-    <svg viewBox={`0 0 ${size} ${size}`} x={x} y={y} width={x != null ? draw : undefined} height={x != null ? draw : undefined} aria-hidden="true">
-      {zones.map((z) => (
-        <circle key={z} cx={mid} cy={mid} r={rOf(z)} className="ax-glyph-ring" />
-      ))}
-      {stars.map((s) => (
-        <circle key={s.k} cx={s.x.toFixed(2)} cy={s.y.toFixed(2)} r={s.r.toFixed(2)} className={s.cls} />
-      ))}
-      <circle cx={mid} cy={mid} r={2.4} className="ax-glyph-core" />
-    </svg>
-  )
-}
-
-export function AtlasIndex({ clusters, streams, deps, onOpen, onShow }: { clusters: WebCluster[]; streams: WebStream[]; deps: Map<StarKey, number>; onOpen: (id: string) => void; onShow: (id: string) => void }) {
+/**
+ * The Index: every subject as one line of a catalogue, field by field —
+ * its stage on the map, what it needs first, its chapters and your progress.
+ * Open a subject from its name, or see it on the map.
+ */
+export function AtlasIndex({ clusters, streams, onOpen, onShow }: { clusters: WebCluster[]; streams: WebStream[]; deps?: Map<StarKey, number>; onOpen: (id: string) => void; onShow: (id: string) => void }) {
   const [q, setQ] = useState('')
-  const still = useReducedMotion()
-  const groups = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    const list = clusters.filter((c) => !needle || c.name.toLowerCase().includes(needle) || c.short.toLowerCase().includes(needle))
-    return [...streams]
-      .sort((a, b) => a.order - b.order)
-      .map((st) => ({ st, list: list.filter((c) => c.stream === st.id).sort((a, b) => a.order - b.order) }))
-      .filter((g) => g.list.length)
-  }, [clusters, streams, q])
+  const [field, setField] = useState<string>('all')
+  const [sort, setSort] = useState<Sort>('path')
+  const { fields, byId } = useMemo(() => buildMap(clusters, streams, new Set()), [clusters, streams])
+  const needle = q.trim().toLowerCase()
+  const shown = fields
+    .filter((f) => field === 'all' || f.id === field)
+    .map((f) => {
+      const list = f.subjects.filter((s) => !needle || s.c.name.toLowerCase().includes(needle) || s.c.short.toLowerCase().includes(needle) || (s.c.description ?? '').toLowerCase().includes(needle))
+      const pct = (s: Subject) => (s.total ? s.learned / s.total : 0)
+      list.sort(sort === 'az' ? (a, b) => a.c.name.localeCompare(b.c.name) : sort === 'progress' ? (a, b) => pct(b) - pct(a) || a.level - b.level : (a, b) => a.level - b.level || a.c.order - b.c.order)
+      return { f, list }
+    })
+    .filter((g) => g.list.length)
+  const count = shown.reduce((n, g) => n + g.list.length, 0)
   return (
-    <div>
-      <div className="ax-filter">
-        <div className="w-full max-w-sm">
-          <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a constellation" aria-label="Find a subject" />
+    <div className="nxi">
+      <div className="nxi-tools">
+        <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a subject" aria-label="Find a subject" containerClassName="nxi-search" />
+        <div className="nxi-sort" role="radiogroup" aria-label="Sort subjects">
+          {SORTS.map((o) => (
+            <button key={o.id} type="button" role="radio" aria-checked={sort === o.id} onClick={() => setSort(o.id)}>
+              {o.label}
+            </button>
+          ))}
         </div>
-        <p className="m-0 text-[13px] text-text-muted">Each subject is drawn as its own small sky: you at the centre, a ring per zone, bigger stars unlock more.</p>
       </div>
-      <div className="ax-index">
-        {groups.map(({ st, list }) => {
-          const lit = list.reduce((a, c) => a + tally(c).mastered, 0)
-          const all = list.reduce((a, c) => a + tally(c).total, 0)
-          return (
-            <section key={st.id} aria-labelledby={`ax-st-${st.id}`}>
-              <header className="ax-stream-head">
-                <h2 id={`ax-st-${st.id}`} className="ax-stream-title">
-                  {st.name}
-                </h2>
-                <span className="ax-stream-count">
-                  {lit} of {all} stars lit
-                </span>
-              </header>
-              <div className="ax-grid">
-                {list.map((c, i) => {
-                  const t = tally(c)
-                  return (
-                    <motion.div key={c.id} initial={still ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: EASE, delay: Math.min(i * 0.03, 0.3) }}>
-                      <button type="button" className="ax-const w-full" onClick={() => onOpen(c.id)} onContextMenu={(e) => (e.preventDefault(), onShow(c.id))}>
-                        <ConstellationGlyph c={c} deps={deps} />
-                        <span className="min-w-0">
-                          <span className="ax-const-name block">{c.name}</span>
-                          <span className="ax-const-meta block">
-                            {t.mastered} of {t.total} stars · {t.pct}%
-                            {t.open ? ` · ${t.open} open` : ''}
-                          </span>
-                          <span className="ax-bar block" aria-hidden="true">
-                            <span style={{ width: `${t.pct}%` }} />
-                          </span>
-                        </span>
-                      </button>
-                    </motion.div>
-                  )
-                })}
-              </div>
-            </section>
-          )
-        })}
-        {!groups.length && <p className="font-serif text-lg text-text-secondary italic">No constellation by that name.</p>}
+      <div className="nxi-fields" role="radiogroup" aria-label="Field">
+        {[{ id: 'all', name: 'All fields', hue: '' }, ...fields].map((f) => (
+          <button key={f.id} type="button" role="radio" aria-checked={field === f.id} onClick={() => setField(f.id)}>
+            {f.hue && <i style={{ background: f.hue }} aria-hidden="true" />}
+            {f.name}
+          </button>
+        ))}
       </div>
-    </div>
-  )
-}
+      <p className="nxi-count">
+        {count} {count === 1 ? 'subject' : 'subjects'}
+      </p>
 
-/** Three real suggestions: the next star, the keystone in reach, and what is due for review. */
-export function TonightSky({
-  clusters,
-  deps,
-  next,
-  due,
-  onOpen,
-  ready = [],
-  onSubject,
-}: {
-  clusters: WebCluster[]
-  deps: Map<StarKey, number>
-  next: string | null
-  due: Set<string>
-  onOpen: (key: string) => void
-  /** Subjects with lessons written to read now. */
-  ready?: WebCluster[]
-  onSubject?: (id: string) => void
-}) {
-  const find = (k: string | null) => {
-    if (!k) return null
-    const [sid, ...rest] = k.split(':')
-    const c = clusters.find((x) => x.id === sid)
-    const n = c?.nodes.find((x) => x.id === rest.join(':'))
-    return c && n ? { c, n } : null
-  }
-  const nx = find(next)
-  const ks = keystone(clusters, deps)
-  const dueFirst = [...due][0] ?? null
-  const df = find(dueFirst)
-  const items = [
-    nx && {
-      key: keyOf(nx.c, nx.n),
-      kicker: 'Next star',
-      title: nx.n.n,
-      why: `${nx.c.name} · ring ${nx.n.z} ${tierFor(nx.n.z).name}${nx.n.p ? ` · ${nx.n.p}% there` : ''}`,
-    },
-    ks &&
-      (!nx || keyOf(ks.cluster, ks.node) !== keyOf(nx.c, nx.n)) && {
-        key: keyOf(ks.cluster, ks.node),
-        kicker: 'Keystone in reach',
-        title: ks.node.n,
-        why: `${ks.cluster.name} · ${ks.unlocks} ${ks.unlocks === 1 ? 'skill builds' : 'skills build'} on it`,
-      },
-    df && {
-      key: keyOf(df.c, df.n),
-      kicker: 'Due for review',
-      title: df.n.n,
-      why: due.size > 1 ? `and ${due.size - 1} more ${due.size - 1 === 1 ? 'star' : 'stars'} to revisit` : `${df.c.name} · keep it lit`,
-    },
-  ].filter(Boolean) as { key: string; kicker: string; title: string; why: string }[]
-  if (!items.length && !ready.length) return null
-  return (
-    <section className="ax-tonight" aria-label="Tonight's sky">
-      {items.slice(0, ready.length ? 2 : 3).map((it) => (
-        <button key={it.kicker} type="button" className="ax-tonight-item" onClick={() => onOpen(it.key)}>
-          <span className="ax-tonight-kicker">{it.kicker}</span>
-          <span className="ax-tonight-title">{it.title}</span>
-          <span className="ax-tonight-why">{it.why}</span>
-        </button>
+      {shown.map(({ f, list }) => (
+        <section key={f.id} className="nxi-group" aria-labelledby={`nxi-${f.id}`}>
+          <header className="nxi-group-head">
+            <i style={{ background: f.hue }} aria-hidden="true" />
+            <h2 id={`nxi-${f.id}`}>{f.name}</h2>
+            <span>
+              {f.learned} of {f.total} topics · {f.total ? Math.round((f.learned / f.total) * 100) : 0}%
+            </span>
+          </header>
+          <div className="nxi-cols" aria-hidden="true">
+            <span>Subject</span>
+            <span>Stage</span>
+            <span>Chapters</span>
+            <span>Progress</span>
+            <span />
+          </div>
+          <ol className="nxi-list">
+            {list.map((s, i) => {
+              const pct = s.total ? Math.round((s.learned / s.total) * 100) : 0
+              const chapters = new Set(s.c.nodes.map((n) => n.z)).size
+              const needs = s.needs.map((id) => byId.get(id)?.c.name).filter(Boolean) as string[]
+              return (
+                <li key={s.c.id} className="nxi-row">
+                  <span className="nxi-n">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="nxi-main">
+                    <button type="button" className="nxi-name" onClick={() => onOpen(s.c.id)}>
+                      {s.c.name}
+                    </button>
+                    {s.c.description && <p className="nxi-desc">{s.c.description}</p>}
+                    <p className="nxi-needs">{needs.length ? <>Needs {needs.slice(0, 3).join(', ')}{needs.length > 3 ? ` and ${needs.length - 3} more` : ''}</> : 'No prerequisites — start here'}</p>
+                  </div>
+                  <span className="nxi-stage">
+                    <b>{String(s.tier + 1).padStart(2, '0')}</b> {TIERS[s.tier].name}
+                  </span>
+                  <span className="nxi-ch">{chapters}</span>
+                  <span className="nxi-prog">
+                    <span>
+                      {s.learned}/{s.total}
+                      <em>{pct}%</em>
+                    </span>
+                    <span className="nxm-bar" aria-hidden="true">
+                      <span style={{ width: `${pct}%` }} />
+                    </span>
+                  </span>
+                  <button type="button" className="nxi-map" onClick={() => onShow(s.c.id)} aria-label={`Show ${s.c.name} on the map`}>
+                    Map
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
       ))}
-      {ready.length > 0 && (
-        <div className="ax-tonight-item ax-ready">
-          <span className="ax-tonight-kicker">Lessons ready to read</span>
-          <span className="ax-ready-list">
-            {ready.map((c) => (
-              <button key={c.id} type="button" className="ax-ready-link" onClick={() => onSubject?.(c.id)}>
-                {c.engine === 'dsa' ? 'Data Structures & Algorithms' : c.name}
-              </button>
-            ))}
-          </span>
-          <span className="ax-tonight-why">Every chapter written, animated and one tap away</span>
-        </div>
-      )}
-    </section>
+      {!shown.length && <p className="nxi-empty">No subject by that name.</p>}
+    </div>
   )
 }
 
@@ -231,7 +163,7 @@ export function AtlasLedger({
         </div>
       </div>
       <dl className="ax-fig m-0">
-        <dt>Stars lit</dt>
+        <dt>Topics learned</dt>
         <dd>
           {mastered}
           <span className="text-[0.55em] text-text-muted"> / {total}</span>

@@ -1,0 +1,852 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   The Nexus map (NexusMap.tsx). A still, printed-atlas page: fields are
+   bands, columns run from Foundations to Specialist, cards are paper on
+   paper with one hairline. Colour means something: the field's dot, ink for
+   "needs first", the accent for "leads to" and for what you picked. No
+   tints, glows or gradients; nothing drags.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.nxm {
+  --nxm-gap: 24px;
+  --nxm-line: var(--color-border);
+  --nxm-ink: var(--color-text-primary);
+  --nxm-acc: var(--color-accent-brand);
+  --nxm-panel: 26rem;
+  position: relative;
+}
+
+/* ── Tools: one quiet line ─────────────────────────────────────────────── */
+.nxm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--nxm-line);
+}
+.nxm-search {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+.nxm-total {
+  margin: 0 0 0 auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nxm-total strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ── The sheet ─────────────────────────────────────────────────────────── */
+.nxm-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.nxm-tiers,
+.nxm-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--nxm-gap);
+}
+.nxm-tiers {
+  position: sticky;
+  top: var(--topbar-h, 56px);
+  z-index: 3;
+  padding: 14px 0 12px;
+  background: var(--color-bg-app);
+  border-bottom: 1px solid var(--nxm-line);
+}
+.nxm-tier {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+}
+.nxm-tier-n {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nxm-tier-n::before {
+  content: '0';
+}
+.nxm-tier-name {
+  font-family: var(--kit-display);
+  font-size: 1.0625rem;
+  font-weight: var(--kit-heading-weight, 500);
+  letter-spacing: var(--kit-heading-tracking, -0.01em);
+  color: var(--color-text-primary);
+}
+.nxm-tier-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.nxm-band {
+  padding: 26px 0 30px;
+  border-bottom: 1px solid var(--nxm-line);
+  scroll-margin-top: calc(var(--topbar-h, 56px) + 72px);
+}
+.nxm-band-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.nxm-band-head i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-2px);
+}
+.nxm .nxm-band-head h3 {
+  margin: 0;
+  font-family: var(--kit-display);
+  font-size: 1.375rem;
+  font-weight: var(--kit-heading-weight, 500);
+  letter-spacing: var(--kit-heading-tracking, -0.015em);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+.nxm-band-head span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nxm-cell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+/* ── A subject ─────────────────────────────────────────────────────────── */
+.nxm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px 14px;
+  text-align: left;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--nxm-line);
+  border-radius: var(--kit-card-radius-sm, 8px);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    color 0.25s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.nxm-card:hover {
+  border-color: var(--color-border-strong);
+}
+.nxm-card:focus-visible {
+  outline: 2px solid var(--nxm-acc);
+  outline-offset: 2px;
+}
+.nxm-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nxm-card-name {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+.nxm-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+}
+.nxm-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nxm-card-meta em {
+  font-style: normal;
+  font-family: var(--font-body, inherit);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.nxm-card-meta .is-here,
+.nxm-card-meta .is-next {
+  color: var(--nxm-acc);
+}
+.nxm-card-meta .is-due {
+  color: var(--color-state-warning);
+}
+
+.nxm-bar {
+  display: block;
+  height: 2px;
+  margin-top: 4px;
+  background: var(--nxm-line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.nxm-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-text-primary);
+  border-radius: inherit;
+}
+.nxm-card.is-done .nxm-bar > span {
+  background: var(--color-state-success);
+}
+
+/* Picked or pointed at: the subject, what it needs, what it leads to. */
+.nxm-card.is-dim {
+  color: var(--color-text-muted);
+  border-color: color-mix(in oklab, var(--nxm-line) 60%, transparent);
+}
+.nxm-card.is-dim .nxm-card-meta,
+.nxm-card.is-dim .nxm-card-meta em {
+  color: color-mix(in oklab, var(--color-text-muted) 60%, transparent);
+}
+.nxm-card.is-dim .nxm-bar > span {
+  opacity: 0.4;
+}
+.nxm-card[data-role='me'] {
+  border-color: var(--nxm-acc);
+  box-shadow: 0 0 0 1px var(--nxm-acc);
+}
+.nxm-card[data-role='in'] {
+  border-color: var(--nxm-ink);
+}
+.nxm-card[data-role='out'] {
+  border-color: color-mix(in oklab, var(--nxm-acc) 70%, var(--nxm-line));
+}
+.nxm-card.is-sel {
+  border-color: var(--nxm-acc);
+  box-shadow: 0 0 0 1px var(--nxm-acc);
+}
+
+/* ── Links ─────────────────────────────────────────────────────────────── */
+.nxm-links {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.nxm-link {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nxm-draw 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.nxm-link.is-in {
+  stroke: var(--nxm-ink);
+}
+.nxm-link.is-out {
+  stroke: var(--nxm-acc);
+}
+@keyframes nxm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Key ───────────────────────────────────────────────────────────────── */
+.nxm-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 18px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.nxm-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nxm-key s {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 1.5px solid var(--nxm-ink);
+}
+.nxm-key s.out {
+  border-color: var(--nxm-acc);
+}
+
+/* ── The panel ─────────────────────────────────────────────────────────── */
+.nxm-panel {
+  position: fixed;
+  top: var(--topbar-h, 56px);
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(var(--nxm-panel), 100vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 96px;
+  background: var(--color-bg-surface);
+  border-left: 1px solid var(--color-border-strong);
+  animation: nxm-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nxm-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.nxm-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nxm-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.nxm-x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.nxm-x:hover {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+}
+.nxm-x svg {
+  width: 18px;
+  height: 18px;
+}
+.nxm-title {
+  margin: 6px 0 0;
+  font-family: var(--kit-display);
+  font-size: 1.875rem;
+  font-weight: var(--kit-hero-weight, 500);
+  letter-spacing: var(--kit-hero-tracking, -0.02em);
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+.nxm-desc {
+  margin: 10px 0 0;
+  font-family: var(--kit-read, inherit);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+.nxm-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.nxm-progress strong {
+  color: var(--color-text-primary);
+}
+.nxm-bar.is-big {
+  height: 3px;
+  margin-top: 8px;
+}
+.nxm-open {
+  width: 100%;
+  margin-top: 20px;
+}
+.nxm-h {
+  margin: 28px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--nxm-line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.nxm-none {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.nxm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nxm-chips button {
+  padding: 5px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.nxm-chips.is-out button {
+  border-color: color-mix(in oklab, var(--nxm-acc) 60%, var(--nxm-line));
+}
+.nxm-chips button:hover {
+  background: var(--color-bg-surface-2);
+}
+
+.nxm-chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nxm-chapters > li + li {
+  border-top: 1px solid var(--nxm-line);
+}
+.nxm-chapters summary {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: baseline;
+  gap: 4px;
+  padding: 11px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.nxm-chapters summary::-webkit-details-marker {
+  display: none;
+}
+.nxm-ch-n,
+.nxm-ch-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nxm-ch-name {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: var(--color-text-primary);
+}
+.nxm-chapters ul {
+  margin: 0 0 12px 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+.nxm-chapters ul button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 0;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.nxm-chapters ul button:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-border-strong);
+}
+.nxm-chapters ul i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  transform: translateY(-1px);
+}
+.nxm-chapters ul button[data-state='ok'] i {
+  background: var(--color-state-success);
+  border-color: var(--color-state-success);
+}
+.nxm-chapters ul button[data-state='due'] i {
+  background: var(--color-state-warning);
+  border-color: var(--color-state-warning);
+}
+
+/* Wide screens: the open panel takes its own room beside the map. */
+@media (min-width: 1100px) {
+  .nxm.has-panel > :not(.nxm-panel) {
+    margin-right: max(0px, calc(var(--nxm-panel) - (100vw - 100%) / 2 + 12px));
+  }
+}
+
+/* Narrow screens: one column per field, each subject under its stage. */
+@media (max-width: 860px) {
+  .nxm-tiers,
+  .nxm-links,
+  .nxm-key s,
+  .nxm-key span:not(:last-child) {
+    display: none;
+  }
+  .nxm-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nxm-cell:empty {
+    display: none;
+  }
+  .nxm-cell::before {
+    content: attr(data-tier);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .nxm-band {
+    padding: 20px 0 22px;
+  }
+  .nxm-panel {
+    top: auto;
+    left: 0;
+    width: 100%;
+    max-height: 86dvh;
+    border-left: 0;
+    border-top: 1px solid var(--color-border-strong);
+    border-radius: 16px 16px 0 0;
+    padding: 18px 18px 40px;
+    animation-name: nxm-up;
+  }
+  @keyframes nxm-up {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nxm-link {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .nxm-panel {
+    animation: none;
+  }
+  .nxm-card {
+    transition: none;
+  }
+}
+
+/* ═══ The Index (AtlasIndex.tsx): the subjects as a catalogue ═══════════ */
+.nxi-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.nxi-search {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+}
+.nxi-sort {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+.nxi-sort button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.nxi-sort button[aria-checked='true'] {
+  background: var(--color-text-primary);
+  color: var(--color-bg-app);
+}
+.nxi-fields {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nxi-fields button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nxi-fields button:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+.nxi-fields button[aria-checked='true'] {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 0.5px var(--color-text-primary);
+}
+.nxi-fields i,
+.nxi-group-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.nxi-count {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.nxi-group {
+  margin-top: 36px;
+}
+.nxi-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-text-primary);
+}
+.nxi-group-head i {
+  flex: none;
+  transform: translateY(-3px);
+}
+.nxi .nxi-group-head h2 {
+  margin: 0;
+  font-family: var(--kit-display);
+  font-size: 1.625rem;
+  font-weight: var(--kit-heading-weight, 500);
+  letter-spacing: var(--kit-heading-tracking, -0.015em);
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+.nxi-group-head span {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nxi-cols,
+.nxi-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 10rem 5rem 9rem 3.5rem;
+  column-gap: 20px;
+}
+.nxi-cols {
+  padding: 10px 0 8px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.nxi-cols > :first-child {
+  grid-column: 2;
+}
+.nxi-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nxi-row {
+  position: relative;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease;
+}
+.nxi-row:hover {
+  background: color-mix(in oklab, var(--color-bg-surface) 70%, transparent);
+}
+.nxi-n,
+.nxi-ch,
+.nxi-stage b {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nxi-n {
+  padding-left: 4px;
+}
+.nxi-main {
+  min-width: 0;
+}
+.nxi-name {
+  font-family: var(--kit-display);
+  font-size: 1.1875rem;
+  font-weight: var(--kit-heading-weight, 500);
+  letter-spacing: var(--kit-heading-tracking, -0.01em);
+  line-height: 1.25;
+  text-align: left;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+/* the whole line opens the subject */
+.nxi-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.nxi-name:focus-visible {
+  outline: none;
+}
+.nxi-name:focus-visible::after {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: -2px;
+}
+.nxi-row:hover .nxi-name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
+}
+.nxi-desc {
+  margin: 5px 0 0;
+  max-width: 44rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nxi-needs {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+.nxi-stage {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.nxi-stage b {
+  margin-right: 4px;
+}
+.nxi-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.nxi-prog > span:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.nxi-prog em {
+  font-style: normal;
+  color: var(--color-text-muted);
+}
+.nxi-prog .nxm-bar {
+  margin-top: 0;
+}
+.nxi-map {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.nxi-map:hover {
+  color: var(--color-text-primary);
+}
+.nxi-empty {
+  margin-top: 40px;
+  font-family: var(--kit-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 860px) {
+  .nxi-cols {
+    display: none;
+  }
+  .nxi-row {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    row-gap: 10px;
+  }
+  .nxi-n {
+    grid-row: span 3;
+  }
+  .nxi-main {
+    grid-column: 2 / -1;
+  }
+  .nxi-stage {
+    grid-column: 2;
+  }
+  .nxi-ch {
+    display: none;
+  }
+  .nxi-prog {
+    grid-column: 2;
+  }
+  .nxi-map {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    align-self: center;
+  }
+  .nxi-sort {
+    width: 100%;
+  }
+  .nxi-sort button {
+    flex: 1;
+  }
+}

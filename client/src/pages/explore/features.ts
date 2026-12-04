@@ -101,7 +101,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     title: 'Make it yours',
     line: 'Your look, your Dock, your profile.',
     items: [
-      { id: 'themes', name: 'Twelve themes', what: 'Himalaya, Sakura, Kerala and more — plus your own accent, fonts and text size.', where: 'Appearance', to: '/theme', icon: 'palette' },
+      { id: 'themes', name: 'Art themes', what: 'Paper and thirteen themes built on real paintings and prints (Hokusai, Hiroshige, William Morris, Iznik tiles, Kalamkari, Klimt, Van Gogh and more), light and dark — plus your own accent, fonts and text size.', where: 'Appearance', to: '/theme', icon: 'palette' },
       { id: 'dock', name: 'Your Dock', what: 'Choose what is in it, where it sits and how big it is.', where: 'Dock → … → Customize Dock', to: '/settings', icon: 'sliders' },
       { id: 'profile', name: 'Profile and achievements', what: 'Your levels, badges, solved problems and a shareable card.', where: 'Profile', to: '/profile', icon: 'profile' },
       { id: 'bookmarks', name: 'Bookmarks and submissions', what: 'Everything you saved and every solution you sent.', where: 'Bookmarks', to: '/bookmarks', icon: 'bookmarks' },

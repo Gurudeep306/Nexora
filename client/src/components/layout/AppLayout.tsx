@@ -21,8 +21,7 @@ import { featureForPath } from '@/lib/site'
 import { SiteBanners } from '@/components/site/SiteBanners'
 import { PartOff, SectionOff } from '@/components/site/SectionOff'
 import { DUR, EASE_EMPHASIZED } from '@/lib/motion'
-import { useTheme } from '@/context/ThemeContext'
-import { ThemeScene } from '@/components/look/ThemeScene'
+import { ThemeArt, ThemeArtFoot } from '@/components/look/ThemeArt'
 
 export function AppLayout() {
   const location = useLocation()
@@ -36,12 +35,8 @@ export function AppLayout() {
   const partOff = blockedPart(location.pathname + location.search)
   const flag = featureForPath(location.pathname)
   const sectionOff = !partOff && flag && !featureOn(flag) ? flag : null
-  // The theme's drawn scene sits behind every page except reading and solving,
-  // which keep a calm, plain paper.
-  const { shown } = useTheme()
-  // Community and Messages are app screens (side menu, chat): plain paper too.
-  const appScreen = location.pathname.startsWith('/social') || location.pathname.startsWith('/messages')
-  const scene = wide || appScreen ? null : shown.pattern
+  // The art theme's painting: not while reading or solving, nor behind chats.
+  const art = !wide && !/^\/(social|messages)(\/|$)/.test(location.pathname)
 
   // Start every page at the top.
   useEffect(() => {
@@ -60,12 +55,13 @@ export function AppLayout() {
       <LookSync />
       <DockSync />
       <GlobalActions />
-      {scene && scene !== 'none' && <ThemeScene page scene={scene} />}
 
       <RouteProgress />
       <CommandPalette />
       <ShortcutsDialog />
 
+      {art && <ThemeArt />}
+      {art && <ThemeArtFoot />}
       <div className="relative z-10 flex min-h-dvh flex-col">
         <SiteBanners />
         <Topbar />

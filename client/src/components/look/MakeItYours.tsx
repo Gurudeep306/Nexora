@@ -55,7 +55,7 @@ function Row({ title, hint, children }: { title: string; hint?: string; children
 
 /**
  * Make it yours: the personal layer on top of any theme — accent and text
- * colour, the interface, heading and reading faces, corners and drawings,
+ * colour, the interface, heading and reading faces, and corners,
  * and the Dock. A live specimen beside it shows the result as you choose.
  */
 export function MakeItYours() {
@@ -227,17 +227,6 @@ export function MakeItYours() {
                       <span className="miy-face-name">{c.id === 'theme' ? 'Theme' : c.label}</span>
                     </span>
                   )}
-                />
-              </Section>
-              <Section title="Drawings" hint={`${themeName}'s drawings in the margins behind the page.`}>
-                <Segmented
-                  label="Drawings"
-                  items={[
-                    { id: 'theme', label: 'Show' },
-                    { id: 'off', label: 'Hide' },
-                  ]}
-                  value={look.drawings}
-                  onChange={(id) => setLook({ drawings: id })}
                 />
               </Section>
             </>

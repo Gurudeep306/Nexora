@@ -169,32 +169,43 @@ from a range, since test files run in parallel and a clash fails the run.
     on dark, black on light). Inside the app, primary buttons use the accent.
   - Back buttons use `BackButton` with no props. It goes to the page you came
     from in this tab, else one level up, and its label names the place.
-- **Twelve themes (Appearance page, `/theme`).** A look is one of twelve themes
-  (`client/src/theme/styles.ts`): Himalaya (default), Aurora, Sakura, Thar,
-  Warli, Reef, Bauhaus, Arcade, Blueprint, Kerala, Cosmos and Ghats (owner's
-  choice, 2026-11: no plain or basic themes). Each brings its own palette
-  (light and dark), type, shapes, icons and a drawn, gently animated scene
-  (`components/look/ThemeScene.tsx`, shapes in `sceneArt.ts`, colours in
-  `theme-scene.css`): a fixed sky behind the window and a landscape band
-  across the top of each page, kept calm on the left where titles sit, and
-  off on reading and solving pages. Retired themes migrate in `look.ts`. On top of any theme people can choose (Appearance → Make it
+- **Art themes (Appearance page, `/theme`).** A look is Paper (our field
+  journal, the built-in default) or one of the art themes, each built on a
+  real painting, print or textile from an open museum collection (Hokusai,
+  Hiroshige, William Morris, Iznik tiles, Kalamkari, Klimt, Van Gogh…; owner's
+  choice, 2026-12: real art, never drawn or AI-made pictures). A theme is data:
+  one entry in `PACKS` (`client/src/theme/packs.ts`) plus its pictures in
+  `client/public/theme-art/<id>/`; `fitMode` fits its colours to the contrast
+  rules. It brings colours (light and dark), type, the painting across the top
+  of each page (`components/look/ThemeArt.tsx`; off on reading and solving
+  pages and behind chats), a pattern, and its own boxes, tabs, buttons and
+  page titles (`data-box`, `data-tabs`, `data-buttons`, `data-heading` on
+  `<html>`, drawn once for all themes in `theme/packs.css`). How to add a theme
+  or a new box/tab style: `docs/ui/theme-packs.md`. Retired themes migrate in
+  `look.ts`. On top of any theme people can choose (Appearance → Make it
   yours, look v6): an accent colour (`ACCENTS`) and a text ink (`INKS`) in
-  `theme/palettes.ts`, each checked for contrast on all twelve themes by
+  `theme/palettes.ts`, each checked for contrast on every theme by
   `tests/theme-contrast.test.js`; interface, heading and reading faces
-  (`theme/fonts.ts`); corners and drawings (`theme/personal.css`); text size,
-  code font and solution handwriting; and the Dock (position, size, names,
-  bar, `components/layout/dockStore.ts`). 'theme' means the theme's own. The
-  top-bar theme menu is `components/look/LookPopover.tsx`. All themes dress the same page kit, so build pages with
-  the kit (`ed-*` classes, `data-ui` hooks, tokens) and they work in every
-  theme. Theme rules live in `theme/themes.css`; see `docs/ui/premium.md`
-  ("Adding a theme"). Admins can set the default theme (Admin → Site).
+  (`theme/fonts.ts`); corners (`theme/personal.css`); text size, code font and
+  solution handwriting; and the Dock (position, size, names, bar,
+  `components/layout/dockStore.ts`). 'theme' means the theme's own. The
+  top-bar theme menu is `components/look/LookPopover.tsx`. Build pages with
+  the kit (`ed-*` classes, `data-ui` hooks, tokens, `.card`/`Card` for boxes,
+  `Tabs` for tabs) and they work in every theme. **Default theme**: admins
+  choose it in Admin → Site; the server writes it into the page
+  (`src/site-index.js`, `<meta name="nx-default-style">`), so the landing and
+  sign-in pages and the first paint already wear it. It is never saved as a
+  visitor's own choice (`applySiteDefault` in `context/ThemeContext.tsx`), so
+  a change reaches everyone without a theme of their own.
 - **Landing and sign-in** (`pages/LandingPage.tsx`, `pages/AuthPage.tsx`) use the
   editorial "field journal" look (owner's choice, 2026-11): parchment and ivory
   paper, Newsreader serif for prose, Geist for controls, hairlines instead of
   shadows, one clay button (bottom-only radius) for the main action. Tokens are
-  `--ed-*` in `styles/journal.css` (scope `.lp` / `.ed`), light and dark.
+  `--ed-*` in `styles/journal.css` (scope `.lp` / `.ed`), light and dark. They
+  follow the theme on (the admin's default for new visitors): its colours, and
+  an art theme's painting as their backdrop.
 - **The Field Journal kit** carries the landing look into the app (the
-  Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
+  Field Journal *theme* itself was retired in 2026-11; Paper is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit
   and shell rules under `[data-kit='journal']` in `theme/styles.css` (every
   theme sets `data-kit="journal"`; to branch in code use `isJournalKit()`).

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { ThemeArt } from '@/components/look/ThemeArt'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { LogoMark } from '@/components/brand/Logo'
@@ -261,6 +262,7 @@ export default function LandingPage() {
 
   return (
     <div className="lp min-h-dvh">
+      <ThemeArt page />
       <a href="#main" className="ed-btn ed-btn-ivory sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">
         Skip to content
       </a>

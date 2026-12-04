@@ -2,8 +2,7 @@ import { useEffect, type KeyboardEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui'
-import { useTheme } from '@/context/ThemeContext'
-import { DEFAULT_LOOK } from '@/theme/look'
+import { LOOK_KEY, useTheme } from '@/context/ThemeContext'
 import { THEMES } from '@/theme/styles'
 import { loadUiFont } from '@/theme/fontLoaders'
 import { ModeControl } from '@/components/look/controls'
@@ -12,8 +11,8 @@ import { MakeItYours } from '@/components/look/MakeItYours'
 import '@/components/look/theme-centre.css'
 
 /**
- * Appearance: twelve themes, each a whole design (paper, ink, type, drawings,
- * icons and shapes), then three personal settings that sit on top of any
+ * Appearance: Paper and the art themes, each a whole design (paper, ink, type, icons
+ * and shapes), then three personal settings that sit on top of any
  * theme. Each card is a real specimen of its theme, so what you see is what
  * every page will look like.
  */
@@ -56,9 +55,15 @@ export default function ThemeCentrePage() {
   const reset = () => {
     const before = look
     resetLook()
-    toast('Back to Field Journal with the default settings', { action: { label: 'Undo', onClick: () => setLook(before) } })
+    toast("Back to the site's default theme", { action: { label: 'Undo', onClick: () => setLook(before) } })
   }
-  const isDefault = JSON.stringify(look) === JSON.stringify(DEFAULT_LOOK)
+  // Nothing to reset while this device has no theme of its own (the look re-renders this).
+  let isDefault = true
+  try {
+    isDefault = !localStorage.getItem(LOOK_KEY)
+  } catch {
+    /* storage blocked */
+  }
   const current = THEMES.find((t) => t.id === look.style) ?? THEMES[0]
 
   return (
@@ -72,7 +77,7 @@ export default function ThemeCentrePage() {
             Choose your theme
           </h1>
           <p className="ed-lead mt-2 max-w-2xl">
-            Twelve themes, each with its own paper, ink, type, drawings and icons. Every page works in all of them, in light and dark. You&rsquo;re using {current.name}.
+            Our own Paper, and thirteen themes built on real paintings, prints and textiles from museum collections, each with its own colours, type, boxes, tabs and buttons. Every page works in all of them, in light and dark. You&rsquo;re using {current.name}.
           </p>
         </div>
         <div className="flex flex-wrap items-start gap-2.5">

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ThemeArt } from '@/components/look/ThemeArt'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { AlertTriangle, ArrowRight, AtSign, Check, CornerDownLeft, Eye, EyeOff, KeyRound, Loader2, Mail, Moon, ShieldCheck, Sun, X } from 'lucide-react'
@@ -425,6 +426,8 @@ export default function AuthPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="auth-root ed">
+        {/* An art theme's painting (Admin → Site sets the default theme). */}
+        <ThemeArt page />
         {/* A living field of colour, nothing else: four soft lights drifting slowly. */}
         <div className="auth-field" aria-hidden="true">
           <span className="auth-light l1" />

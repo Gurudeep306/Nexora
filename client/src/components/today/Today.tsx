@@ -59,48 +59,51 @@ export function Masthead({ name, streak, goal, steps, onSync, syncing, updatedAt
   const [first, second] = steps
   return (
     <header className="today-masthead">
-      <p className="ed-label ed-muted m-0">
-        {date} · {streak > 0 ? `Day ${streak} of your streak` : 'Start a streak today'}
-      </p>
-      <p className="today-goal ed-ui-sm ed-muted mt-2 mb-0">
-        <span className="ed-mono ed-ink">
-          {Math.min(goal.done, goal.of)} of {goal.of}
-        </span>{' '}
-        {goal.done >= goal.of ? 'solved today. Daily goal met.' : 'problems solved toward today’s goal.'}{' '}
-        <Link to="/settings?tab=prefs" className="ed-link">
-          Change goal
-        </Link>
-      </p>
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <h1 className="ed-display-sans today-greeting m-0">
+      <div className="today-mast-main">
+        <p className="ed-label ed-muted m-0">
+          {date} · {streak > 0 ? `Day ${streak} of your streak` : 'Start a streak today'}
+        </p>
+        <h1 className="ed-display-sans today-greeting mt-4 mb-0">
           {greeting(now)}, {name}.
         </h1>
+        {first && <p className="ed-lead today-next mt-3 mb-0">{first.line}</p>}
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          {first && (
+            <Link to={first.to} {...prefetchHandlers(first.to)} className="ed-btn ed-btn-clay">
+              {first.cta}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          )}
+          {second && (
+            <Link to={second.to} {...prefetchHandlers(second.to)} className="ed-link ed-ui">
+              {second.cta}
+            </Link>
+          )}
+        </div>
+      </div>
+      {/* Where you stand today: rank, the daily goal, and how fresh the numbers are. */}
+      <aside className="today-mast-side" aria-label="Today at a glance">
         {level != null && (
           <Link to="/nexus?tab=ranks" className="today-rank">
             <RankBadge level={level} size="lg" sub={`Level ${level} of 11 · see the ladder`} />
           </Link>
         )}
-      </div>
-      {first && <p className="ed-lead today-next mt-3 mb-0">{first.line}</p>}
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        {first && (
-          <Link to={first.to} {...prefetchHandlers(first.to)} className="ed-btn ed-btn-clay">
-            {first.cta}
-            <ArrowRight className="size-4" aria-hidden="true" />
+        <p className="today-goal ed-ui-sm ed-muted m-0">
+          <span className="ed-mono ed-ink">
+            {Math.min(goal.done, goal.of)} of {goal.of}
+          </span>{' '}
+          {goal.done >= goal.of ? 'solved today. Daily goal met.' : 'problems solved toward today’s goal.'}{' '}
+          <Link to="/settings?tab=prefs" className="ed-link">
+            Change goal
           </Link>
-        )}
-        {second && (
-          <Link to={second.to} {...prefetchHandlers(second.to)} className="ed-link ed-ui">
-            {second.cta}
-          </Link>
-        )}
-        <span className="ed-ui-sm ed-muted flex items-center gap-2 sm:ml-auto">
+        </p>
+        <span className="ed-ui-sm ed-muted flex items-center gap-2">
           <button type="button" onClick={onSync} className="ed-link cursor-pointer" aria-label="Sync your stats">
             {syncing ? 'Syncing…' : 'Sync'}
           </button>
           {updatedAt && <span className="ed-mono text-[12px]">updated {timeAgo(updatedAt)}</span>}
         </span>
-      </div>
+      </aside>
     </header>
   )
 }

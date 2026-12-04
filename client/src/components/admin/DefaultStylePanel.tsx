@@ -16,14 +16,14 @@ export function DefaultStylePanel() {
   const { status, refresh } = useSite()
   const { look, preferredMode } = useTheme()
   const [busy, setBusy] = useState<string | null>(null)
-  // No setting means the default theme (Himalaya).
+  // No setting means the built-in default theme.
   const current = status?.defaultStyle ?? DEFAULT_STYLE
 
   const save = async (id: string) => {
     setBusy(id)
     try {
       await api.put('/api/admin/site/default-style', { style: id === DEFAULT_STYLE ? null : id })
-      toast.success('Default theme saved', 'New visitors see it from their next page load.')
+      toast.success('Default theme saved', 'Everyone without a theme of their own now sees it, on the landing and sign-in pages too.')
       void refresh()
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not save')
@@ -33,7 +33,7 @@ export function DefaultStylePanel() {
   }
 
   return (
-    <Panel title="Default theme" description="What visitors see before they choose their own theme. People who already picked one keep theirs." icon="palette">
+    <Panel title="Default theme" description="The theme of the whole site: the landing page, sign-in and every page, for everyone who has not picked a theme of their own. People who picked one keep theirs." icon="palette">
       <div role="radiogroup" aria-label="Default theme" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
         {THEMES.map((s) => {
           const on = current === s.id

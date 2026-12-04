@@ -34,8 +34,8 @@ import type {
 } from '@/components/nexus/types'
 import { cachedState, cachedStructure, loadWeb, mergeWeb } from '@/components/nexus/data'
 import { INTRO_SKIP, pickIntro } from '@/components/nexus/intro'
-import { NexusTree } from '@/components/nexus/tree/NexusTree'
-import type { TreeData } from '@/components/nexus/tree/engine'
+import { NexusMap } from '@/components/nexus/map/NexusMap'
+import type { MapData } from '@/components/nexus/map/model'
 import { Icon } from '@/components/icon/Icon'
 import { AtlasIndex, AtlasLedger } from '@/components/nexus/AtlasIndex'
 import { dependents } from '@/components/nexus/atlas-data'
@@ -44,9 +44,10 @@ import { isJournalKit } from '@/theme/styles'
 
 /*
  * The Nexus.
- *   /nexus              all of computer science as one tree: field → subject
- *                       → chapter → topic, with your path drawn through it
- *                       (components/nexus/tree).
+ *   /nexus              the map of computer science: fields as rows, stages
+ *                       from Foundations to Specialist as columns, and the
+ *                       real links between subjects (components/nexus/map);
+ *                       Index lists every subject as a catalogue.
  * A subject's own page lives at /learn/<id>; old /nexus?subject= links
  * redirect there.
  */
@@ -173,7 +174,7 @@ function RadialOverview() {
   const next = useMemo(() => (clusters ? findNextStep(clusters) : null), [clusters])
   const resume = useMemo(() => (clusters ? continueFrom(clusters) : null), [clusters])
   // What the tree draws: the merged web plus where you are and your goal.
-  const treeData = useMemo<TreeData>(
+  const treeData = useMemo<MapData>(
     () => ({
       clusters: clusters ?? [],
       streams: structure?.streams ?? [],
@@ -228,11 +229,11 @@ function RadialOverview() {
     <PageHeader
       icon="nexus"
       eyebrow="The Nexus"
-      title="The tree of computer science"
+      title="The map of computer science"
       subtitle={
         clusters
-          ? `Every field, subject, chapter and topic in one tree, with your path drawn through it. ${mastered} of ${allNodes.length} topics learned · ${started} of ${clusters.length} subjects started · ${pct}%.`
-          : 'Every field, subject, chapter and topic in one tree, with your path drawn through it.'
+          ? `Every subject, from the foundations to the far end of each path, and how they connect. ${mastered} of ${allNodes.length} topics learned · ${started} of ${clusters.length} subjects started · ${pct}%.`
+          : 'Every subject, from the foundations to the far end of each path, and how they connect.'
       }
       actions={
         <Button variant="outline" size="sm" onClick={() => refresh(true)} aria-label="Refresh nexus data">
@@ -355,7 +356,7 @@ function RadialOverview() {
           items={
             atlas
               ? [
-                  { id: 'map', label: 'Chart' },
+                  { id: 'map', label: 'Map' },
                   { id: 'index', label: 'Index' },
                   { id: 'ranks', label: 'Ranks' },
                 ]
@@ -406,7 +407,7 @@ function RadialOverview() {
           )}
         </div>
       ) : (
-        <NexusTree data={treeData} onTopic={(k) => setSel(k)} onSubject={(id) => openSubject(id)} onGoal={setGoal} command={treeCmd} />
+        <NexusMap data={treeData} onTopic={(k) => setSel(k)} onSubject={(id) => openSubject(id)} onGoal={setGoal} command={treeCmd} />
       )}
     </div>
   )

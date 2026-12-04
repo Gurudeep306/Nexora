@@ -680,7 +680,10 @@ function getAuthProviders() {
 /* ── New React client (client/dist) — mounted first so it owns `/` ── */
 const CLIENT_DIST = path.join(__dirname, "..", "client", "dist");
 const HAS_CLIENT_BUILD = fs.existsSync(path.join(CLIENT_DIST, "index.html"));
+const sendClientIndex = require("./site-index").sendIndex(path.join(CLIENT_DIST, "index.html"), () => require("./authz/site-settings").getSettings());
 if (HAS_CLIENT_BUILD) {
+  // The page itself carries the site's default theme (src/site-index.js).
+  app.get(["/", "/index.html"], sendClientIndex);
   app.use(
     express.static(CLIENT_DIST, {
       maxAge: IS_PROD ? "1h" : "0s",
@@ -6751,12 +6754,9 @@ io.on("connection", (socket) => {
     }
     // SPA fallback — new React client owns client-side routes; fall back to
     // the legacy SPA when no client build exists. Never served from a stale cache.
+    if (HAS_CLIENT_BUILD) return sendClientIndex(req, res, () => res.status(500).end());
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(
-      HAS_CLIENT_BUILD
-        ? path.join(CLIENT_DIST, "index.html")
-        : path.join(__dirname, "..", "public", "index.html"),
-    );
+    res.sendFile(path.join(__dirname, "..", "public", "index.html"));
   });
 
   /* ── Global error handler ── */

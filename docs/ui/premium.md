@@ -95,27 +95,9 @@ Hive wears the person's own look too, dressed as "the desk"
 
 ## Adding a theme
 
-1. Add a palette with `light` and `dark` to `theme/palettes.ts`. Run
-   `node --test tests/theme-contrast.test.js` and tune lightness until every
-   rule passes.
-2. Add the theme to `STYLES` in `theme/styles.ts` (with `kit: 'journal'`,
-   `forWho`, a bundle that uses your palette, and a scene id as its
-   `pattern`). Add the id to `PATTERNS` and to `SCENE_IDS`.
-3. Draw the scene: shapes in `components/look/sceneArt.ts` (sky 1600 × 1000,
-   ground 1600 × 320, corner 400 × 300), the layers in `ThemeScene.tsx`, and
-   its day and night colours in `theme-scene.css`. Keep light layers pale
-   (lightness ≥ 0.85) and dark layers deep (≤ 0.32) so text over them reads,
-   keep busy detail on the right half (titles sit on the left), and animate
-   only transforms and opacity. Add a `[data-style='id']` block to
-   `theme/themes.css` with the kit variables (faces, corners).
-4. Make the theme's specimen look right on the Appearance page
-   (`components/look/ThemeCard.tsx` draws the same scene, still until hover).
-5. Check the hub, a lesson, Problems, GATE, Profile, Admin and Nexus in light,
-   dark and phone with `client/scripts/check-page.cjs` and axe: 0 violations,
-   no sideways scroll. Check that `/hive` still renders Studio on Midnight.
-6. Update the test expecting twelve themes (`tests/theme-contrast.test.js`,
-   `tests/theme-scenes.test.js`), the migration of any theme you retire in
-   `look.ts`, and this table.
+Themes are data now. Follow `docs/ui/theme-packs.md`: pictures in
+`client/public/theme-art/<id>/` and one entry in `PACKS`
+(`client/src/theme/packs.ts`). No CSS, no drawing.
 
 ## History: the 2026 premium pass
 

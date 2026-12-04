@@ -1,6 +1,6 @@
 /*
   A theme, shown as itself: a small page on the theme's own paper, with its
-  drawn scene, its heading face, its icon set, its button shape and its colours —
+  heading face, its icon set, its button shape and its colours —
   the real theme rules, scoped onto the card's root (lookAttributes), so the
   card is a true specimen in both modes.
 */
@@ -10,8 +10,8 @@ import { lookAttributes, type Look } from '@/theme/look'
 import type { ThemeMode } from '@/theme/palettes'
 import { themeLook, themeMode } from './themeLook'
 import { DEFAULT_STYLE, type DesignStyle } from '@/theme/styles'
+import { PACK_BY_ID } from '@/theme/packs'
 import { cn } from '@/lib/utils'
-import { ThemeScene } from './ThemeScene'
 import './theme-card.css'
 
 const ICONS = ['learn', 'problems', 'gate', 'trophy'] as const
@@ -24,8 +24,9 @@ export function ThemeSpecimen({ theme, look, mode, compact = false, className }:
   const l = themeLook(look, theme)
   const attrs = lookAttributes(l, mode)
   return (
-    <span {...attrs} aria-hidden="true" className={cn('tk-paper', compact && 'tk-compact', className)}>
-      <ThemeScene scene={theme.bundle.pattern} />
+    <span {...attrs} aria-hidden="true" className={cn('tk-paper', theme.pack && 'tk-has-art', compact && 'tk-compact', className)}>
+      {/* An art theme's painting, on the right where the theme puts it. */}
+      {theme.pack && <span className="tk-art" />}
       <span className="tk-body">
         <span className="tk-kicker">Chapter VII</span>
         <span className="tk-title">Shortest paths</span>
@@ -63,6 +64,7 @@ export function ThemeCard({
   tabIndex?: number
 }) {
   const mode = themeMode(theme, preferred)
+  const art = theme.pack ? PACK_BY_ID.get(theme.pack)?.art.credits[0] : undefined
   return (
     <button type="button" role="radio" aria-checked={checked} tabIndex={tabIndex} onClick={onChoose} className="tk-choice">
       <ThemeSpecimen theme={theme} look={look} mode={mode} />
@@ -75,6 +77,11 @@ export function ThemeCard({
         <span className="tk-tagline">{theme.tagline}</span>
         <span className="tk-about">{theme.about}</span>
         {theme.forWho && <span className="tk-for">For {theme.forWho.charAt(0).toLowerCase() + theme.forWho.slice(1)}</span>}
+        {art && (
+          <span className="tk-credit">
+            Art: <i>{art.title}</i>, {art.artist}, {art.date}
+          </span>
+        )}
       </span>
     </button>
   )

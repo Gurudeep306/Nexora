@@ -10,6 +10,8 @@ export type { Look }
 
 const APPEARANCE_KEY = 'nexora:appearance'
 export const LOOK_KEY = 'nexora:look'
+/** The site's default theme as last seen (Admin → Site); never a visitor's own choice. */
+export const SITE_STYLE_KEY = 'nexora:site-style'
 const RECENT_KEY = 'nexora:recent-themes'
 const MAX_RECENT = 6
 
@@ -38,6 +40,12 @@ interface ThemeValue {
   /** Replace the whole look at once (an account's saved look). */
   applyLook: (l: Partial<Look>) => void
   resetLook: () => void
+  /**
+   * The site's default theme arrived or changed (Admin → Site). It shows for
+   * people with no theme of their own, and is never saved as their choice,
+   * so a later change of the default reaches them too.
+   */
+  applySiteDefault: (style: string | null) => void
   /** Most recently applied themes, newest first. */
   recentThemes: string[]
 }
@@ -54,12 +62,40 @@ function readAppearance(): Appearance {
   return 'system'
 }
 
+const STYLE_ID = /^[a-z-]{2,40}$/
+
+/** The site's default theme: the server writes it into the page; else the last one seen. */
+function readSiteStyle(): string | null {
+  const meta = document.querySelector('meta[name="nx-default-style"]')?.getAttribute('content') ?? ''
+  if (STYLE_ID.test(meta)) return meta
+  try {
+    const kept = localStorage.getItem(SITE_STYLE_KEY) ?? ''
+    return STYLE_ID.test(kept) ? kept : null
+  } catch {
+    return null
+  }
+}
+
+/** The look for someone with no theme of their own: the site default, else the built-in one. */
+function siteLook(style: string | null): Look {
+  return style ? sanitizeLook({ v: 6, style }) : DEFAULT_LOOK
+}
+
+/** True once this device has a theme of its own (chosen, or an account's saved look). */
+function hasOwnLook(): boolean {
+  try {
+    return !!localStorage.getItem(LOOK_KEY)
+  } catch {
+    return true // storage blocked: leave the look alone
+  }
+}
+
 function readLook(): Look {
   try {
     const raw = localStorage.getItem(LOOK_KEY)
-    return raw ? sanitizeLook(JSON.parse(raw)) : DEFAULT_LOOK
+    return raw ? sanitizeLook(JSON.parse(raw)) : siteLook(readSiteStyle())
   } catch {
-    return DEFAULT_LOOK
+    return siteLook(readSiteStyle())
   }
 }
 
@@ -166,7 +202,28 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  const resetLook = useCallback(() => setLook(DEFAULT_LOOK), [setLook])
+  // Back to the site's default theme, and no longer a choice of their own.
+  const resetLook = useCallback(() => {
+    try {
+      localStorage.removeItem(LOOK_KEY)
+    } catch {
+      /* ignore */
+    }
+    setLookState(siteLook(readSiteStyle()))
+  }, [])
+
+  const applySiteDefault = useCallback((style: string | null) => {
+    const id = style && STYLE_ID.test(style) ? style : null
+    try {
+      if (id) localStorage.setItem(SITE_STYLE_KEY, id)
+      else localStorage.removeItem(SITE_STYLE_KEY)
+    } catch {
+      /* the page's own copy still applies */
+    }
+    if (hasOwnLook()) return
+    const next = siteLook(id)
+    setLookState((prev) => (prev.style === next.style ? prev : next))
+  }, [])
 
   const value = useMemo<ThemeValue>(
     () => ({
@@ -184,9 +241,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setLook,
       applyLook: setLook,
       resetLook,
+      applySiteDefault,
       recentThemes,
     }),
-    [appearance, setAppearance, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, recentThemes],
+    [appearance, setAppearance, cycle, mode, modeLocked, preferredMode, look, shown, palette, setLook, resetLook, applySiteDefault, recentThemes],
   )
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

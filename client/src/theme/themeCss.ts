@@ -7,10 +7,13 @@
     @font-face "<Font> Fallback"                metric-matched local fallbacks
     [data-font="z"] / [data-code-font="w"]       family stacks
     [data-solution-font="s"]                    --font-solution + --solution-* tuning
+    [data-style="pack"]                          an art theme's faces, corners and art (packs.ts)
 
   The selectors work on any element, so previews can scope a theme.
 */
 import { ACCENTS, DEFAULT_PALETTE, INKS, PALETTES, type ModeTokens } from './palettes.ts'
+import { PACKS, packArtVars } from './packs.ts'
+import { DISPLAY_FACES } from './styles.ts'
 import { CODE_FONTS, HEADING_FACES, READ_FACES, SOLUTION_FONTS, UI_FONTS, codeFontStack, faceStack, solutionFontStack, uiFontStacks, type FallbackMetrics } from './fonts.ts'
 
 const ok = (s: string) => `oklch(${s})`
@@ -106,6 +109,31 @@ export function buildThemeCss(): string {
       `--solution-variation:${f.variation ?? 'normal'}`,
     ]
     out.push(`[data-solution-font="${f.id}"]{${vars.join(';')}}`)
+  }
+  // Art themes (packs.ts): heading and reading faces, corners, and the
+  // painting and pattern the shared rules in packs.css draw with.
+  const SANS_DISPLAY = new Set(['bricolage', 'unbounded', 'outfit', 'space-grotesk', 'sora'])
+  const RADII = { sharp: ['0.25rem', '0.1875rem', '0.1875rem'], rounded: ['0.75rem', '0.5rem', '0.5rem'], round: ['1.25rem', '0.875rem', '0.75rem'] } as const
+  for (const p of PACKS) {
+    const display = DISPLAY_FACES[p.type.display] ?? faceStack(p.type.display)
+    const read = !p.type.read || p.type.read === p.type.ui ? 'var(--font-body)' : (DISPLAY_FACES[p.type.read] ?? faceStack(p.type.read))
+    const sans = SANS_DISPLAY.has(p.type.display)
+    const [card, cardSm, control] = RADII[p.shape.radius]
+    const v = [
+      `--kit-display:${display}`,
+      `--kit-read:${read}`,
+      `--kit-hero:${display}`,
+      `--kit-hero-weight:${sans ? 640 : 560}`,
+      `--kit-heading-weight:${sans ? 600 : 560}`,
+      `--kit-hero-tracking:${sans ? '-0.03em' : '-0.02em'}`,
+      `--kit-heading-tracking:${sans ? '-0.02em' : '-0.012em'}`,
+      `--kit-card-radius:${card}`,
+      `--kit-card-radius-sm:${cardSm}`,
+      `--kit-control-radius:${control}`,
+      `--kit-tool-radius:${control}`,
+      packArtVars(p),
+    ]
+    out.push(`[data-style="${p.id}"]{${v.join(';')}}`)
   }
   return out.join('\n') + '\n'
 }

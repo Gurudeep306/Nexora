@@ -1,7 +1,7 @@
 /*
   The Look (v5) — what the Appearance page stores in localStorage
   ('nexora:look') and syncs to the account (settings key 'ui_look'): one of
-  the twelve themes plus a few personal settings.
+  Paper and the art themes plus a few personal settings.
 
   sanitizeLookWith() is the one validator. It is deliberately
   self-contained (it reads nothing but its arguments) because vite.config.ts
@@ -14,7 +14,7 @@
 */
 import { CODE_FONTS, DEFAULT_SOLUTION_FONT, DEFAULT_TEXT_SIZE, HEADING_FACES, READ_FACES, SOLUTION_FONTS, TEXT_SIZES, UI_FONTS } from './fonts.ts'
 import { ACCENTS, INKS } from './palettes.ts'
-import { DEFAULT_STYLE, STYLES, THEMES } from './styles.ts'
+import { DEFAULT_STYLE, STYLES, THEMES, shapeOf } from './styles.ts'
 
 export interface Look {
   v: 6
@@ -56,12 +56,16 @@ type Personal = 'v' | 'style' | 'accent' | 'solutionFont' | 'textSize' | 'ink' |
 type Bundle = Omit<Look, Personal>
 
 export interface LookTables {
-  /** The twelve themes people can choose. */
+  /** The themes people can choose. */
   styles: string[]
   /** style id → page kit (styles without one are absent). */
   kits: Record<string, string>
   /** Each theme's full design. */
   bundles: Record<string, Bundle>
+  /** Each theme's boxes, tabs, buttons and page titles (theme/packs.css). */
+  shapes: Record<string, { box: string; tabs: string; buttons: string; heading: string }>
+  /** Themes that carry art (theme/packs.ts). */
+  packs: string[]
   codeFonts: string[]
   solutionFonts: string[]
   textSizes: string[]
@@ -120,6 +124,8 @@ export const LOOK_TABLES: LookTables = {
   styles: THEMES.map((s) => s.id),
   kits: Object.fromEntries(STYLES.filter((s) => s.kit).map((s) => [s.id, s.kit as string])),
   bundles: Object.fromEntries(THEMES.map((s) => [s.id, bundleOf(s.id)])),
+  shapes: Object.fromEntries(THEMES.map((s) => [s.id, { ...shapeOf(s.id) }])),
+  packs: THEMES.filter((s) => s.pack).map((s) => s.id),
   codeFonts: CODE_FONTS.map((f) => f.id),
   solutionFonts: SOLUTION_FONTS.map((f) => f.id),
   textSizes: TEXT_SIZES.map((s) => s.id),
@@ -134,27 +140,36 @@ export const LOOK_TABLES: LookTables = {
   v5: {
     // Old style ids (before v5, and themes retired since) → the theme nearest in spirit.
     styles: {
-      journal: 'himalaya', studio: 'himalaya', editorial: 'himalaya', manuscript: 'himalaya',
-      glass: 'sakura', washi: 'sakura',
-      luxe: 'cosmos', atelier: 'cosmos', observatory: 'cosmos',
-      signal: 'arcade', poster: 'arcade',
-      console: 'arcade', terminal: 'arcade',
-      nordic: 'aurora',
-      swiss: 'bauhaus', blueprint: 'blueprint',
-      canvas: 'warli', sketchbook: 'warli',
-      greenhouse: 'kerala', monsoon: 'kerala', kintsugi: 'ghats', blockprint: 'thar',
-      clear: 'bauhaus',
+      // The twelve illustrated themes (2026-11), retired 2026-12 for the art themes.
+      himalaya: 'paper', aurora: 'lilies', sakura: 'sekka', thar: 'coromandel', warli: 'katagami', reef: 'iznik',
+      bauhaus: 'marigold', arcade: 'klimt', blueprint: 'marigold', kerala: 'willow', cosmos: 'hiroshige', ghats: 'willow',
+      // The editor themes tried in 2026-12 (never released).
+      primer: 'marigold', solarized: 'hiroshige', nord: 'lilies', gruvbox: 'coromandel', 'rose-pine': 'sekka', catppuccin: 'iznik',
+      // Older styles.
+      journal: 'paper', studio: 'paper', editorial: 'paper', manuscript: 'paper',
+      glass: 'sekka', washi: 'sekka',
+      luxe: 'klimt', atelier: 'mughal', observatory: 'iznik',
+      signal: 'iznik', poster: 'iznik',
+      console: 'iznik', terminal: 'iznik',
+      nordic: 'lilies',
+      swiss: 'marigold',
+      canvas: 'coromandel', sketchbook: 'katagami',
+      greenhouse: 'hiroshige', monsoon: 'hiroshige', kintsugi: 'klimt', blockprint: 'kalamkari',
+      clear: 'marigold',
     },
     accessible: ['contrast-dark', 'contrast-light', 'colour-safe', 'tritan-safe', 'e-ink'],
     palettes: {
-      sakura: 'sakura', lavender: 'sakura', 'rose-pine': 'sakura', 'rose-pine-moon': 'sakura', 'rose-pine-dawn': 'sakura', 'catppuccin-latte': 'sakura', 'catppuccin-frappe': 'sakura',
-      forest: 'kerala', mint: 'kerala', everforest: 'kerala',
-      synthwave: 'arcade', 'neon-city': 'arcade', vaporwave: 'arcade', electric: 'arcade', dracula: 'arcade', 'catppuccin-mocha': 'arcade', 'catppuccin-macchiato': 'arcade',
-      phosphor: 'arcade', carbon: 'arcade', monokai: 'arcade', gruvbox: 'arcade',
-      ocean: 'reef', cobalt: 'cosmos', nord: 'aurora', 'tokyo-night': 'cosmos', 'tokyo-storm': 'cosmos', kanagawa: 'cosmos', obsidian: 'cosmos', noir: 'cosmos', aurora: 'aurora',
-      ember: 'thar', saffron: 'thar', crimson: 'thar', citrus: 'thar',
-      glacier: 'himalaya', fjord: 'aurora', swiss: 'bauhaus', blueprint: 'blueprint', 'tokyo-day': 'blueprint', slate: 'blueprint',
-      console: 'arcade', signal: 'arcade', washi: 'sakura',
+      // Editor palettes from the old style pack keep their own theme.
+      'rose-pine': 'sekka', 'rose-pine-moon': 'sekka', 'rose-pine-dawn': 'sekka',
+      'catppuccin-latte': 'iznik', 'catppuccin-frappe': 'iznik', 'catppuccin-macchiato': 'iznik', 'catppuccin-mocha': 'iznik',
+      nord: 'lilies', gruvbox: 'coromandel', 'solarized-dark': 'hiroshige', 'solarized-light': 'hiroshige', 'github-dark': 'marigold', 'github-light': 'marigold',
+      // The rest by mood.
+      sakura: 'sekka', lavender: 'sekka', dracula: 'mughal', synthwave: 'iznik', 'neon-city': 'iznik', vaporwave: 'iznik', electric: 'iznik',
+      phosphor: 'iznik', carbon: 'marigold', monokai: 'klimt', forest: 'willow', mint: 'willow', everforest: 'willow',
+      ocean: 'kanagawa', cobalt: 'iznik', 'tokyo-night': 'iznik', 'tokyo-storm': 'iznik', kanagawa: 'kanagawa', obsidian: 'marigold', noir: 'marigold', aurora: 'lilies',
+      ember: 'coromandel', saffron: 'coromandel', crimson: 'kalamkari', citrus: 'coromandel',
+      glacier: 'lilies', fjord: 'lilies', swiss: 'marigold', blueprint: 'hiroshige', 'tokyo-day': 'marigold', slate: 'marigold',
+      console: 'iznik', signal: 'iznik', washi: 'sekka',
     },
   },
   legacyFontSize: { normal: 'default', comfortable: 'default', large: 'large', huge: 'xl' },
@@ -249,5 +264,10 @@ export function lookAttributes(look: Look, mode: 'light' | 'dark'): Record<strin
     'data-heading-font': look.headingFont === 'theme' ? undefined : look.headingFont,
     'data-read-font': look.readFont === 'theme' ? undefined : look.readFont,
     'data-corners': look.corners === 'theme' ? undefined : look.corners,
+    'data-box': LOOK_TABLES.shapes[look.style]?.box ?? 'plain',
+    'data-tabs': LOOK_TABLES.shapes[look.style]?.tabs ?? 'underline',
+    'data-buttons': LOOK_TABLES.shapes[look.style]?.buttons ?? 'cut',
+    'data-heading': LOOK_TABLES.shapes[look.style]?.heading ?? 'plain',
+    'data-art': look.drawings === 'off' || LOOK_TABLES.packs.indexOf(look.style) < 0 ? undefined : 'on',
   }
 }

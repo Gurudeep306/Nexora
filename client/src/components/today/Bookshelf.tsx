@@ -10,8 +10,9 @@ import { isDone, type ItemState } from '@/learn/progress'
 import { Reveal } from './Today'
 
 /*
- * Your bookshelf: every subject with lessons written, as a book — how far
- * you have read, and the next lesson, one tap from the full reader.
+ * The library: every subject with lessons written, as a book — how far you
+ * have read, and the next lesson, one tap from the full reader. The flagship
+ * (DSA) is shown large with its chapters; the others sit beside it, smaller.
  */
 
 interface Book {
@@ -24,12 +25,14 @@ interface Book {
   unit: string
   next: { title: string; to: string } | null
   home: string
+  /** The flagship's chapters, shown on its large card (real titles, your progress). */
+  chapters?: { id: string; title: string; to: string; read: number; of: number }[]
 }
 
 function BookCard({ b }: { b: Book }) {
   const pct = b.total ? Math.round((b.read / b.total) * 100) : 0
   return (
-    <li className="shelf-book" style={{ ['--book' as string]: b.colour }}>
+    <li className={b.chapters ? 'shelf-book is-featured' : 'shelf-book'} style={{ ['--book' as string]: b.colour }}>
       <Link to={b.home} {...prefetchHandlers(b.home)} className="shelf-cover">
         <span className="shelf-spine" aria-hidden="true" />
         <span className="ed-label ed-muted block">{b.read ? `${pct}% read` : 'Not started'}</span>
@@ -42,6 +45,19 @@ function BookCard({ b }: { b: Book }) {
           {b.read} of {b.total} {b.unit} read
         </span>
       </Link>
+      {b.chapters && (
+        <ol className="shelf-chapters">
+          {b.chapters.map((c, i) => (
+            <li key={c.id}>
+              <Link to={c.to} {...prefetchHandlers(c.to)}>
+                <span className="ed-mono ed-muted shelf-ch-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="min-w-0 flex-1 truncate">{c.title}</span>
+                <span className="ed-mono ed-muted text-[12px]">{c.read ? `${c.read}/${c.of}` : `${c.of} pages`}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
       {b.next && (
         <Link to={b.next.to} {...prefetchHandlers(b.next.to)} className="shelf-next">
           <span className="min-w-0 flex-1">
@@ -78,7 +94,7 @@ function NotesBookCard({ s, home }: { s: NotesSubject; home: string }) {
   return <BookCard b={book} />
 }
 
-export function Bookshelf({ items, homeOf }: { items: Record<string, ItemState>; homeOf: (notesId: string) => string }) {
+export function Bookshelf({ items, homeOf, subjectCount }: { items: Record<string, ItemState>; homeOf: (notesId: string) => string; subjectCount?: number }) {
   const subjects = useNotesSubjects()
   const dsa = useMemo<Book>(() => {
     const ready = DSA_TOPICS.filter((t) => t.load)
@@ -96,6 +112,7 @@ export function Bookshelf({ items, homeOf }: { items: Record<string, ItemState>;
       unit: 'pages',
       next: nx ? { title: nx.title, to: `/learn/dsa/${nx.id}` } : null,
       home: '/learn/dsa',
+      chapters: ready.slice(0, 6).map((t) => ({ id: t.id, title: t.title, to: `/learn/dsa/${t.id}`, read: readOf(t.id), of: t.pages ?? 0 })),
     }
   }, [items])
   // Hidden only means not on the GATE notes index; written lessons belong on the shelf.
@@ -105,20 +122,32 @@ export function Bookshelf({ items, homeOf }: { items: Record<string, ItemState>;
     <Reveal aria-labelledby="today-shelf">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="ed-label ed-muted m-0">Your bookshelf</p>
+          <p className="ed-label ed-muted m-0">The library</p>
           <h2 id="today-shelf" className="ed-h2 mt-3 mb-0">
-            Lessons ready to read
+            Courses ready to read
           </h2>
         </div>
         <Link to="/learn" className="ed-link ed-ui">
           Every subject
         </Link>
       </div>
-      <ul className="shelf mt-8 mb-0 list-none p-0">
+      <ul className="shelf mt-6 mb-0 list-none p-0">
         <BookCard b={dsa} />
         {notes.map((s) => (
           <NotesBookCard key={s.id} s={s} home={homeOf(s.id)} />
         ))}
+        <li>
+          <Link to="/learn" {...prefetchHandlers('/learn')} className="shelf-more h-full">
+            <span>
+              <span className="ed-label ed-muted block">The whole library</span>
+              <span className="shelf-title ed-serif mt-2 block">{subjectCount ? `${subjectCount} subjects` : 'Every subject'}</span>
+              <span className="shelf-blurb mt-2">Every subject with its skill tree, from programming to machine learning.</span>
+            </span>
+            <span className="ed-ui flex items-center gap-2 font-medium">
+              Browse every subject <ArrowRight className="size-4" aria-hidden="true" />
+            </span>
+          </Link>
+        </li>
       </ul>
     </Reveal>
   )

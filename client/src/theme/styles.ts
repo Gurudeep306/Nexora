@@ -14,6 +14,7 @@
 
   Keep this module dependency-free and type-strippable (node reads it).
 */
+import { PACKS, type BoxId, type ButtonStyleId, type HeadingStyleId, type TabStyleId, type ThemePack } from './packs.ts'
 
 export interface StyleBundle {
   theme: string
@@ -50,140 +51,51 @@ export interface DesignStyle {
   kit?: 'journal'
   /** Internal styles (Hive's own look) are never offered or stored. */
   hidden?: boolean
+  /** How boxes, tabs, buttons and page titles are drawn (theme/packs.css). */
+  shape?: { box: BoxId; tabs: TabStyleId; buttons: ButtonStyleId; heading: HeadingStyleId }
+  /** The art theme it comes from (theme/packs.ts). */
+  pack?: string
+}
+
+/** A theme pack as a style: its palette has the pack's id. */
+function packStyle(p: ThemePack): DesignStyle {
+  return {
+    id: p.id,
+    name: p.name,
+    tagline: p.tagline,
+    forWho: p.forWho,
+    about: p.about,
+    bundle: { theme: p.id, font: p.type.ui, codeFont: p.type.code ?? 'jetbrains', radius: p.shape.radius, cardStyle: 'flat', pattern: 'none', iconSet: 'phosphor', iconStyle: 'regular', iconContainer: 'quiet', iconShape: 'squircle' },
+    displayFont: p.type.display,
+    readFont: p.type.read,
+    kit: 'journal',
+    shape: { box: p.shape.box, tabs: p.shape.tabs, buttons: p.shape.buttons, heading: p.shape.heading },
+    pack: p.id,
+  }
 }
 
 /*
-  The twelve NexoraGuru themes. Each is a whole design: its own palette (light
-  and dark), typefaces, corners, an icon set and a drawn scene behind the page
-  (components/look/ThemeScene.tsx): mountains, a reef, a desert fort, folk
-  figures. They all dress the same page kit, so every feature works in every
-  theme; their differences live in theme/themes.css under [data-style='…'].
+  The NexoraGuru themes (owner's choice, 2026-12): Paper, our own field
+  journal, and the art themes, each built on a real public-domain painting,
+  print or textile (theme/packs.ts, credits there). An art theme brings its
+  colours, type, a band of the painting across the top of each page, a
+  pattern, and its own boxes, tabs and buttons. All of them dress the same
+  page kit; the shared rules are in theme/packs.css.
 */
 export const STYLES: DesignStyle[] = [
   {
-    id: 'himalaya',
-    name: 'Himalaya',
-    tagline: 'Snow peaks and prayer flags',
-    about: 'Layered snow peaks at dawn, prayer flags in the wind and drifting clouds, with an elegant serif. At night the ridges turn moonlit under the stars.',
+    id: 'paper',
+    name: 'Paper',
+    tagline: 'Ink on warm paper',
+    about: 'Ivory paper, near-black ink and one clay pencil, with a newspaper serif for headings and reading. The NexoraGuru look, from the front page in.',
     forWho: 'Everyone: the NexoraGuru default',
-    bundle: { theme: 'himalaya', font: 'hanken', codeFont: 'jetbrains', radius: 'rounded', cardStyle: 'flat', pattern: 'himalaya', iconSet: 'phosphor', iconStyle: 'regular', iconContainer: 'quiet', iconShape: 'squircle' },
-    displayFont: 'cormorant',
-    readFont: 'literata',
-    kit: 'journal',
-  },
-  {
-    id: 'aurora',
-    name: 'Aurora',
-    tagline: 'Northern lights',
-    about: 'Ribbons of green and violet light ripple over a snowy pine ridge and a lit cabin, with a wide futuristic heading face. By day it is a pale arctic morning.',
-    forWho: 'Night owls who like it magical',
-    bundle: { theme: 'aurora', font: 'sora', codeFont: 'geist-mono', radius: 'round', cardStyle: 'flat', pattern: 'aurora', iconSet: 'phosphor', iconStyle: 'light', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'unbounded',
-    kit: 'journal',
-  },
-  {
-    id: 'sakura',
-    name: 'Sakura',
-    tagline: 'Blossom letters',
-    about: 'A blossoming branch, falling petals, a pagoda and a snow-capped volcano on blush paper, with a soft rounded serif. At night the garden is lit by the moon.',
-    forWho: 'Soft colours and gentle shapes',
-    bundle: { theme: 'sakura', font: 'nunito', codeFont: 'victor', radius: 'round', cardStyle: 'flat', pattern: 'sakura', iconSet: 'phosphor', iconStyle: 'duotone', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'fraunces',
-    kit: 'journal',
-  },
-  {
-    id: 'thar',
-    name: 'Thar',
-    tagline: 'Dunes, a fort and a caravan',
-    about: 'Golden dunes, a sandstone fort on the ridge and a camel caravan walking past, set in a bold Devanagari-ready serif with indigo ink. At night the desert sky fills with stars.',
-    forWho: 'Warm colours and Indian heritage',
-    bundle: { theme: 'thar', font: 'onest', codeFont: 'fira', radius: 'rounded', cardStyle: 'flat', pattern: 'thar', iconSet: 'remix', iconStyle: 'line', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'rozha',
-    readFont: 'literata',
-    kit: 'journal',
-  },
-  {
-    id: 'warli',
-    name: 'Warli',
-    tagline: 'Folk art on a clay wall',
-    about: 'Warli painting from Maharashtra: stick figures dancing the tarpa circle, huts, trees and a sun, in terracotta on rice paper. At night it is white paint on a red-ochre wall.',
-    forWho: 'Craft, culture and calm colour',
-    bundle: { theme: 'warli', font: 'figtree', codeFont: 'source-code', radius: 'rounded', cardStyle: 'flat', pattern: 'warli', iconSet: 'phosphor', iconStyle: 'regular', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'young-serif',
-    kit: 'journal',
-  },
-  {
-    id: 'reef',
-    name: 'Reef',
-    tagline: 'A sunlit coral lagoon',
-    about: 'Light rays through turquoise water, swaying kelp, coral and fish swimming past, with a lively grotesque. At night it sinks into the deep blue sea.',
-    forWho: 'Ocean lovers and calm focus',
-    bundle: { theme: 'reef', font: 'figtree', codeFont: 'jetbrains', radius: 'round', cardStyle: 'flat', pattern: 'reef', iconSet: 'phosphor', iconStyle: 'duotone', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'bricolage',
-    kit: 'journal',
-  },
-  {
-    id: 'bauhaus',
-    name: 'Bauhaus',
-    tagline: 'Circles, squares and primaries',
-    about: 'A poster from the 1920s design school: bold geometric shapes in red, yellow and blue, a heavy geometric face and square corners. On black at night.',
-    forWho: 'Bold looks and clean lines',
-    bundle: { theme: 'bauhaus', font: 'outfit', codeFont: 'jetbrains', radius: 'sharp', cardStyle: 'flat', pattern: 'bauhaus', iconSet: 'tabler', iconStyle: 'outline', iconContainer: 'quiet', iconShape: 'square' },
-    displayFont: 'outfit',
-    kit: 'journal',
-  },
-  {
-    id: 'arcade',
-    name: 'Arcade',
-    tagline: 'Insert coin',
-    about: 'Pixel headlines, square corners and a pixel city with flickering windows under a sky of pixel stars. Dark is an arcade cabinet; light is a pea-green handheld screen.',
-    forWho: 'Gamers and night owls',
-    bundle: { theme: 'arcade', font: 'space-grotesk', codeFont: 'jetbrains', radius: 'sharp', cardStyle: 'flat', pattern: 'arcade', iconSet: 'tabler', iconStyle: 'outline', iconContainer: 'quiet', iconShape: 'square' },
-    displayFont: 'pixelify',
-    kit: 'journal',
-  },
-  {
-    id: 'blueprint',
-    name: 'Blueprint',
-    tagline: 'From the drafting table',
-    about: 'A drafting grid with a suspension bridge drawn to scale, dimension lines and a turning gear, monospaced labels and square corners. Dark is a blueprint sheet; light is blue ink on vellum.',
-    forWho: 'Builders and engineers',
-    bundle: { theme: 'blueprint', font: 'inter-tight', codeFont: 'martian', radius: 'sharp', cardStyle: 'flat', pattern: 'blueprint', iconSet: 'tabler', iconStyle: 'outline', iconContainer: 'quiet', iconShape: 'square' },
-    displayFont: 'martian',
-    kit: 'journal',
-  },
-  {
-    id: 'kerala',
-    name: 'Kerala',
-    tagline: 'Backwaters and coconut palms',
-    about: 'A houseboat drifting on still backwaters, coconut palms leaning over the bank and paddy fields beyond, set in a newspaper serif. At night the lagoon is lit by the moon.',
-    forWho: 'Calm greens and slow mornings',
-    bundle: { theme: 'kerala', font: 'manrope', codeFont: 'source-code', radius: 'round', cardStyle: 'flat', pattern: 'kerala', iconSet: 'phosphor', iconStyle: 'regular', iconContainer: 'quiet', iconShape: 'circle' },
+    bundle: { theme: 'parchment', font: 'geist', codeFont: 'geist-mono', radius: 'rounded', cardStyle: 'flat', pattern: 'none', iconSet: 'phosphor', iconStyle: 'regular', iconContainer: 'quiet', iconShape: 'squircle' },
     displayFont: 'newsreader',
     readFont: 'newsreader',
     kit: 'journal',
+    shape: { box: 'plain', tabs: 'underline', buttons: 'cut', heading: 'plain' },
   },
-  {
-    id: 'cosmos',
-    name: 'Cosmos',
-    tagline: 'Planets, orbits and comets',
-    about: 'A ringed planet, moons on their orbits, a comet and shooting stars across deep space, with a technical grotesque. By day it is a pale star chart with the same planets.',
-    forWho: 'Space fans and big thinkers',
-    bundle: { theme: 'cosmos', font: 'space-grotesk', codeFont: 'jetbrains', radius: 'rounded', cardStyle: 'flat', pattern: 'cosmos', iconSet: 'tabler', iconStyle: 'outline', iconContainer: 'quiet', iconShape: 'circle' },
-    displayFont: 'space-grotesk',
-    kit: 'journal',
-  },
-  {
-    id: 'ghats',
-    name: 'Ghats',
-    tagline: 'River steps at dusk',
-    about: 'Temple spires and stone steps by a wide river, boats and floating diyas carried by the current, in a warm serif. Saffron dusk by day, a river of lamps at night.',
-    forWho: 'Warm evenings and quiet focus',
-    bundle: { theme: 'ghats', font: 'plex', codeFont: 'plex-mono', radius: 'rounded', cardStyle: 'flat', pattern: 'ghats', iconSet: 'remix', iconStyle: 'line', iconContainer: 'quiet', iconShape: 'squircle' },
-    displayFont: 'fraunces',
-    readFont: 'literata',
-    kit: 'journal',
-  },
+  ...PACKS.map(packStyle),
   {
     // Hive's old look (before 2026-11): never offered, never stored. Kept so old saved looks still read.
     id: 'studio',
@@ -198,28 +110,24 @@ export const STYLES: DesignStyle[] = [
 /** The themes people can choose (Hive's internal look excluded). */
 export const THEMES = STYLES.filter((s) => !s.hidden)
 
-export const DEFAULT_STYLE = 'himalaya'
+export const DEFAULT_STYLE = 'paper'
 export const STYLE_BY_ID = new Map(STYLES.map((s) => [s.id, s]))
+
+/** Every style's shapes (a style without its own uses Paper's). */
+export const PLAIN_SHAPE = { box: 'plain', tabs: 'underline', buttons: 'cut', heading: 'plain' } as const
+export function shapeOf(styleId: string): NonNullable<DesignStyle['shape']> {
+  return STYLE_BY_ID.get(styleId)?.shape ?? PLAIN_SHAPE
+}
 
 /** True when a style dresses the editorial page kit (see DesignStyle.kit). */
 export function isJournalKit(styleId: string | undefined): boolean {
   return !!styleId && STYLE_BY_ID.get(styleId)?.kit === 'journal'
 }
 
+/* Drawn scenes were retired with the twelve illustrated themes (2026-12);
+   art themes show real paintings instead (theme/packs.ts). */
 export const PATTERNS = [
   { id: 'none', label: 'None', hint: 'A plain page.' },
-  { id: 'himalaya', label: 'Snow peaks', hint: 'Snow peaks, prayer flags and drifting clouds.' },
-  { id: 'aurora', label: 'Northern lights', hint: 'Aurora ribbons over a pine ridge.' },
-  { id: 'sakura', label: 'Blossom garden', hint: 'A blossoming branch, falling petals and a pagoda.' },
-  { id: 'thar', label: 'Desert fort', hint: 'Dunes, a fort and a camel caravan.' },
-  { id: 'warli', label: 'Warli', hint: 'Folk figures dancing in a circle.' },
-  { id: 'reef', label: 'Coral reef', hint: 'Light rays, kelp, coral and fish.' },
-  { id: 'bauhaus', label: 'Bauhaus', hint: 'Bold circles, arcs and bars.' },
-  { id: 'arcade', label: 'Pixel city', hint: 'A pixel skyline under pixel stars.' },
-  { id: 'blueprint', label: 'Drawing', hint: 'A bridge drawn to scale and a gear.' },
-  { id: 'kerala', label: 'Backwaters', hint: 'A houseboat, palms and paddy fields.' },
-  { id: 'cosmos', label: 'Planets', hint: 'A ringed planet, orbits and comets.' },
-  { id: 'ghats', label: 'River steps', hint: 'Temple spires, boats and floating diyas.' },
 ] as const
 
 /** Heading faces only styles use (loaded on demand; see fontLoaders.ts). */

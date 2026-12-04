@@ -1,30 +1,20 @@
 import { useEffect } from 'react'
 import { useSite } from '@/context/SiteContext'
-import { useTheme, LOOK_KEY } from '@/context/ThemeContext'
-import { sanitizeLook } from '@/theme/look'
+import { useTheme } from '@/context/ThemeContext'
 
 /**
- * The site's default theme (Admin → Site), for people who have never
- * chosen a look of their own on this device. A signed-in account's saved
- * look still wins (LookSync applies it after). Renders nothing.
+ * The site's default theme (Admin → Site). The server already writes it into
+ * the page for the first paint (src/site-index.js); this keeps it current when
+ * the admin changes it while the page is open. It shows only for people with
+ * no theme of their own, and is never saved as their choice. Renders nothing.
  */
 export function DefaultStyleSync() {
   const { status } = useSite()
-  const { look, setLook } = useTheme()
+  const { applySiteDefault } = useTheme()
+  const loaded = status !== null && status !== undefined
   const want = status?.defaultStyle ?? null
   useEffect(() => {
-    if (!want) return
-    // An older default (one of the retired styles) maps to its nearest theme.
-    const target = sanitizeLook({ ...look, v: 5, style: want }).style
-    let chosen = false
-    try {
-      chosen = !!localStorage.getItem(LOOK_KEY)
-    } catch {
-      chosen = true // storage blocked: don't keep overriding
-    }
-    if (!chosen && look.style !== target) setLook({ style: target })
-    // Only when the site default arrives or changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [want])
+    if (loaded) applySiteDefault(want)
+  }, [loaded, want, applySiteDefault])
   return null
 }

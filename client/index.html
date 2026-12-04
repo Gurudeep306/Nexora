@@ -8,6 +8,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f1013" />
+    <!-- The site's default theme (Admin → Site), written in by the server (src/site-index.js). -->
+    <meta name="nx-default-style" content="" />
     <title>NexoraGuru</title>
     <meta name="description" content="NexoraGuru — a free, gamified way to learn computer science step by step: DSA practice on a real judge, interactive lessons, GATE CSE &amp; DA prep with PYQs and mock tests, contests and an AI tutor." />
     <meta name="application-name" content="NexoraGuru" />
@@ -44,6 +46,15 @@
           var a = localStorage.getItem('nexora:appearance');
           if (a === 'light' || a === 'dark') appearance = a;
         } catch (e) { /* storage blocked or unreadable — defaults apply */ }
+        /* No theme of their own yet: the site's default (Admin → Site). The
+           server writes it into the meta tag; the last one seen is kept for
+           pages served without it. */
+        if (!raw) {
+          var site = '';
+          try { site = document.querySelector('meta[name="nx-default-style"]').getAttribute('content') || ''; } catch (e) {}
+          try { if (!site) site = localStorage.getItem('nexora:site-style') || ''; } catch (e) {}
+          if (/^[a-z-]{2,40}$/.test(site)) raw = { v: 6, style: site };
+        }
         var look = T.defaults;
         try { if (sanitize) look = sanitize(raw, T); } catch (e) {}
         /* Hive wears the person's own look too (theme/look.ts hiveLook). */
@@ -70,6 +81,13 @@
         d.setAttribute('data-icon-style', look.iconStyle);
         d.setAttribute('data-icon-container', look.iconContainer);
         d.setAttribute('data-icon-shape', look.iconShape);
+        /* The theme's boxes, tabs, buttons and titles, and its art (theme/packs.css). */
+        var sh = (T.shapes && T.shapes[look.style]) || { box: 'plain', tabs: 'underline', buttons: 'cut', heading: 'plain' };
+        d.setAttribute('data-box', sh.box);
+        d.setAttribute('data-tabs', sh.tabs);
+        d.setAttribute('data-buttons', sh.buttons);
+        d.setAttribute('data-heading', sh.heading);
+        if (look.drawings !== 'off' && T.packs && T.packs.indexOf(look.style) >= 0) d.setAttribute('data-art', 'on'); else d.removeAttribute('data-art');
         /* Personal choices on top of the theme (v6); 'theme' = none. */
         var own = { 'data-ink': look.ink, 'data-ui-font': look.uiFont, 'data-heading-font': look.headingFont, 'data-read-font': look.readFont, 'data-corners': look.corners };
         for (var a in own) { if (own[a] && own[a] !== 'theme') d.setAttribute(a, own[a]); else d.removeAttribute(a); }

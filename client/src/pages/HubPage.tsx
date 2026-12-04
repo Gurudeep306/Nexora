@@ -20,12 +20,16 @@ import { subjectHref } from '@/components/nexus/course'
  * Home — "Today". The front page of a field journal on the day you open it:
  * what to do next, and how you are doing, in five seconds.
  *
- *   1. Masthead      date and streak, a greeting, the best next step (clay)
+ *   1. Masthead      a greeting, the best next step (the one clay button);
+ *                    rank, daily goal and sync to the side
  *   2. The spread    Continue (with a live figure) · Today's three
- *   3. Your ledger   four figures with 30-day sparklines, the level ladder
- *   4. This week     seven small day columns, one sentence
- *   5. The rooms     six cards that reach every page
- *   6. Field notes   recent solves and pages read
+ *   3. The library   the courses: DSA large with its chapters, the rest beside
+ *   4. For you today four real picks, reshuffled daily
+ *   5. Your ledger   four figures with 30-day sparklines, the level ladder
+ *   6. This week     seven small day columns, one sentence
+ *   7. The rooms     six cards that reach every page
+ *   8. Field notes   recent solves and pages read
+ * Design rules: docs/ui/premium.md and docs/ui/field-journal.md.
  *
  * Every sentence comes from real data (components/today/today-data.ts).
  */
@@ -229,6 +233,10 @@ export default function HubPage() {
         }}
       />
       <Spread cont={cont} rows={rows} also={also} pool={pool} />
+      <Bookshelf items={items} subjectCount={clusters?.length} homeOf={(id) => {
+        const c = clusters?.find((x) => x.gate?.notes === id)
+        return c ? `/learn/${c.id}` : `/gate/notes/${id}`
+      }} />
       <ForYou
         picks={picksApi.data ?? null}
         items={items}
@@ -238,10 +246,6 @@ export default function HubPage() {
         onShuffle={() => setShuffle((n) => n + 1)}
         loading={picksApi.loading}
       />
-      <Bookshelf items={items} homeOf={(id) => {
-        const c = clusters?.find((x) => x.gate?.notes === id)
-        return c ? `/learn/${c.id}` : `/gate/notes/${id}`
-      }} />
       <Ledger stats={stats} items={items} />
       <Week stats={stats} items={items} />
       <Rooms rooms={rooms} />
