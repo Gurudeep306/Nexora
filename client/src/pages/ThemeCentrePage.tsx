@@ -12,7 +12,7 @@ import '@/components/look/theme-centre.css'
  * (Light and Dark), plus clean typography, accent, and corner controls.
  */
 export default function ThemeCentrePage() {
-  const { look, setLook, preferredMode, setPreferredMode, resetLook } = useTheme()
+  const { look, setLook, preferredMode, setAppearance, resetLook } = useTheme()
 
   const reset = () => {
     const before = look
@@ -47,7 +47,7 @@ export default function ThemeCentrePage() {
             type="button"
             role="radio"
             aria-checked={preferredMode === 'light'}
-            onClick={() => setPreferredMode('light')}
+            onClick={() => setAppearance('light')}
             className={cn(
               'group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer',
               preferredMode === 'light'
@@ -88,7 +88,7 @@ export default function ThemeCentrePage() {
             type="button"
             role="radio"
             aria-checked={preferredMode === 'dark'}
-            onClick={() => setPreferredMode('dark')}
+            onClick={() => setAppearance('dark')}
             className={cn(
               'group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer',
               preferredMode === 'dark'
