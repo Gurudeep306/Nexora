@@ -204,87 +204,35 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
     setConfirmBlock(false)
   }
 
+  const uploadedCover = p.cover?.startsWith('/uploads/') ? p.cover : null
   const portrait = (
-    <>
-      {journal && stats ? (
-        <PortraitMedal handle={p.username} level={stats.level.level} name={stats.level.name} progress={stats.level.xpForNext ? stats.level.xpInLevel / stats.level.xpForNext : 1}>
-          <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-[124px]" online={p.status === 'online'} />
-        </PortraitMedal>
-      ) : (
-        <div className="pf-portrait relative -mt-14 sm:-mt-16">
-          <div className="pf-portrait-ring ng-ring rounded-full p-[3px]" style={{ '--ng-ring-a': accent, '--ng-ring-b': 'var(--color-state-info)', '--ng-ring-c': 'var(--color-state-success)' } as React.CSSProperties}>
-            <div className="rounded-full bg-bg-surface p-[3px]">
-              <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-24 sm:[&_img]:size-28" online={p.status === 'online'} />
-            </div>
-          </div>
-          {stats && <RankGlyph level={stats.level.level} size={38} className="pf-rank-corner absolute -right-1 -bottom-1" />}
+    <div className="relative -mt-12 sm:-mt-14 shrink-0">
+      <div className="rounded-full p-[3px] shadow-md" style={{ background: `linear-gradient(135deg, ${accent}, var(--color-accent-brand))` }}>
+        <div className="rounded-full bg-bg-surface p-[3px]">
+          <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-24 sm:[&_img]:size-28" online={p.status === 'online'} />
         </div>
-      )}
-    </>
+      </div>
+      {stats && <RankGlyph level={stats.level.level} size={34} className="absolute -right-1 -bottom-1" />}
+    </div>
   )
 
   return (
     <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="pf-hero card overflow-hidden" aria-label={`${name}'s profile`}>
-      {hasCover && (
-        <div className="pf-stage">
-          <CoverArt cover={p.cover} seed={p.username} accent={p.accent} className="pf-stage-art" />
-          <div className="pf-stage-top">
-              <div className="pf-actions flex flex-wrap items-center gap-2 pt-3">
-                {isSelf ? (
-                  <>
-                    <Button variant="subtle" size="sm" className="rounded-full" onClick={() => setSharing(true)}>
-                      <QrCode /> Share
-                    </Button>
-                    <Button size="sm" className="rounded-full" onClick={() => setEditing(true)}>
-                      <PenLine /> Edit profile
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label="Share profile" onClick={() => setSharing(true)}>
-                      <QrCode />
-                    </Button>
-                    {!relation.blockedByMe && !relation.blocksMe && (
-                      <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label={`Message ${name}`} onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
-                        <MessageSquare />
-                      </Button>
-                    )}
-                    <Menu>
-                      <MenuTrigger asChild>
-                        <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label="More options">
-                          <MoreHorizontal />
-                        </Button>
-                      </MenuTrigger>
-                      <MenuContent>
-                        <MenuItem icon={<Link2 />} onSelect={() => void navigator.clipboard?.writeText(`${window.location.origin}/u/${p.username}`).then(() => toast.success('Link copied'))}>
-                          Copy profile link
-                        </MenuItem>
-                        <MenuSeparator />
-                        <MenuItem icon={<VolumeX />} onSelect={() => void relate('mute', !relation.muted)}>
-                          {relation.muted ? 'Unmute' : 'Mute'} @{p.username}
-                        </MenuItem>
-                        <MenuItem icon={<Ban />} onSelect={() => (relation.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
-                          {relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
-                        </MenuItem>
-                        <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
-                          Report profile
-                        </MenuItem>
-                      </MenuContent>
-                    </Menu>
-                    {socialOn && !relation.blockedByMe && !relation.blocksMe && <FollowButton username={p.username} state={relation.following} onChange={onChanged} size="md" />}
-                  </>
-                )}
-              </div>
-          </div>
-          <div className="pf-stage-row">
-            <div className="pf-stage-pic">{portrait}</div>
-          </div>
-        </div>
-      )}
-      <div className={cn('pf-hero-body relative px-4 pb-5 sm:px-6', !hasCover && 'is-plain', hasCover && 'has-cover')}>
+      <div
+        className="relative h-32 w-full overflow-hidden border-b border-border sm:h-40"
+        style={
+          uploadedCover
+            ? { backgroundImage: `url(${uploadedCover})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+            : {
+                backgroundColor: 'var(--color-bg-raised)',
+                backgroundImage: `radial-gradient(ellipse 75% 85% at 15% 15%, color-mix(in oklab, ${accent} 32%, transparent), transparent 65%), radial-gradient(ellipse 65% 80% at 88% 85%, color-mix(in oklab, var(--color-accent-brand) 24%, transparent), transparent 60%)`,
+              }
+        }
+      />
+      <div className="relative px-4 pb-6 sm:px-6">
         <div className="pf-hero-top flex flex-wrap items-end justify-between gap-3">
-          {!hasCover && portrait}
-          {!hasCover && (
+          {portrait}
+          {(
             <div className="pf-actions flex flex-wrap items-center gap-2 pt-3">
               {isSelf ? (
                 <>
@@ -356,7 +304,7 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
               </span>
             )}
           </p>
-          {!hasCover && (
+          {(
             <>
               {p.bio ? (
                 <RichText text={p.bio} className="pf-bio mt-3 max-w-2xl space-y-1 text-[15px] leading-relaxed text-text-primary" />
@@ -389,7 +337,7 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
               </div>
             </>
           )}
-          {!hasCover && (
+          {(
             <div className="pf-counts mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {socialOn && (
                 <>
