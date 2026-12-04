@@ -45,7 +45,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--kit-control-radius, 6px);
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
@@ -92,7 +92,7 @@
   place-items: center;
   width: 36px;
   height: 42px;
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 6px);
   cursor: pointer;
 }
 .hw-size span {
@@ -110,7 +110,7 @@
   height: 38px;
   padding: 0 14px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   color: var(--color-text-primary);
   font-size: 14px;
   font-weight: 500;
@@ -130,7 +130,7 @@
   height: 40px;
   padding: 0 18px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   color: var(--color-text-primary);
   font-size: 15px;
   font-weight: 600;
@@ -174,7 +174,7 @@
   width: 300px;
   padding: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-app);
 }
 .hw-menu-k {
@@ -200,7 +200,7 @@
   gap: 6px;
   padding: 8px 4px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--kit-control-radius, 6px);
   color: var(--color-text-secondary);
   font-size: 12.5px;
   cursor: pointer;
@@ -310,7 +310,7 @@
   height: 44px;
   padding: 0 20px;
   border: 1px dashed var(--color-border-strong);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   background: var(--color-bg-app);
   color: var(--color-text-primary);
   font-size: 15px;
@@ -326,7 +326,7 @@
   align-items: center;
   margin-left: auto;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
 }
 .hw-zoom button {
   min-width: 36px;
@@ -450,7 +450,7 @@
 .hw-shot {
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 8px);
   background: var(--color-bg-surface);
 }
 .hw-shot-img {
@@ -537,7 +537,7 @@
   width: 44px;
   height: 42px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--kit-control-radius, 6px);
   cursor: pointer;
 }
 .hw-ink-btn.is-on {
@@ -576,7 +576,7 @@
   height: auto;
   padding: 10px 4px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 12.5px;
   color: var(--color-text-secondary);
 }
@@ -624,7 +624,7 @@
   align-items: center;
   padding: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 8px);
   counter-increment: step;
   font-size: 16px;
   line-height: 1.45;
@@ -664,7 +664,7 @@
   gap: 6px;
   padding: 6px 8px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 8px);
   background: var(--color-bg-surface);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
 }
@@ -677,7 +677,7 @@
   flex: none;
   height: 34px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 14px;
   font-weight: 500;
   color: var(--color-text-primary);
@@ -701,7 +701,7 @@
   z-index: 3;
   translate: -50% 0;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   background: var(--color-text-primary);
   color: var(--color-bg-app);
   font-size: 14px;

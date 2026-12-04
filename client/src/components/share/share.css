@@ -1,4 +1,4 @@
-/* ShareSheet: one link, every way to send it. Tokens only. */
+/* ShareSheet: one link, every way to send it. Unified Nexora tokens. */
 @layer components {
   .sh {
     display: grid;
@@ -14,11 +14,15 @@
     height: 36px;
     padding: 0 12px;
     border: 1px solid var(--color-border);
-    border-radius: 10px;
+    border-radius: var(--kit-control-radius, 6px);
     background: var(--color-bg-app);
     color: var(--color-text-secondary);
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: 12.5px;
+  }
+  .sh-link input:focus-visible {
+    outline: none;
+    border-color: var(--color-accent-brand);
   }
   .sh-copy {
     display: inline-flex;
@@ -27,12 +31,16 @@
     height: 36px;
     padding: 0 14px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--kit-control-radius, 6px);
     background: var(--color-accent-brand);
     color: var(--color-on-accent-brand, #fff);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+  .sh-copy:hover {
+    background: var(--color-accent-brand-hover, var(--color-accent-brand));
   }
   .sh-row {
     display: flex;
@@ -43,20 +51,27 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 12px;
+    height: 32px;
+    padding: 0 11px;
     border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: transparent;
+    border-radius: var(--kit-control-radius, 6px);
+    background: var(--color-bg-surface);
     color: var(--color-text-primary);
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
   }
   .sh-btn:hover,
   .sh-btn.is-on {
-    background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-surface-2);
+  }
+  .sh-btn:focus-visible,
+  .sh-copy:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   .sh-btn.is-wa svg {
     color: #1f9d55;

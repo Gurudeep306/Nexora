@@ -94,7 +94,7 @@
 }
 .notes-root .notes-pre {
   background: var(--read-code-bg);
-  border-radius: 10px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 13.5px;
 }
 .notes-root .notes-table th,
@@ -195,9 +195,9 @@
 .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) {
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--ed-line, var(--read-rule-strong));
-  border-radius: 18px;
-  background: var(--ed-card, transparent);
+  border: 1px solid var(--color-border));
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
 }
 .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head {
   display: flex;
@@ -206,7 +206,7 @@
   gap: 0.25em 0.75em;
   margin: 0;
   padding: 0.7em 1.15em;
-  border-bottom: 1px solid var(--ed-line, var(--read-rule));
+  border-bottom: 1px solid var(--color-border));
 }
 .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-kicker {
   font-family: var(--font-mono);
@@ -233,7 +233,7 @@
 }
 @media (max-width: 639px) {
   .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) {
-    border-radius: 14px;
+    border-radius: var(--kit-card-radius-sm, 8px);
   }
   .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > :is(.nb-head, .nb-body) {
     padding-inline: 0.9em;

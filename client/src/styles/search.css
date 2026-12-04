@@ -1,33 +1,16 @@
 /*
-  One search field for the whole site — the "ledger line".
-
-  No box. The field sits on a hairline, like a line in a notebook; the
-  magnifier and the text sit on it, and the placeholder is an italic serif
-  ("Find a lesson…"). Focus draws an ink line over the hairline from the
-  left, and the icon turns to ink. Results drop as a paper sheet below.
-  The top bar takes a quieter variant, a soft pill (.is-bar), because a bare
-  line would not read as a field among the bar's buttons.
-
-    <label class="search-field">                 (or SearchInput / SearchCombobox)
-      <svg class="search-field-icon" …/>
-      <input type="search" placeholder="Search problems" />
-      <kbd class="search-field-kbd">/</kbd>        (optional)
-    </label>
-
-  Sizes: default 40px, .is-lg 52px (page-level search), .is-sm 34px.
-  Tokens only; it follows every theme, light and dark.
+  Unified site-wide search field — Linear / Raycast precision.
+  Clean 1px hairline border, sans placeholder, zero icon rotation or serif gimmicks.
 */
 .search-field,
 .ui-search {
-  --sf-ink: var(--ed-ink, var(--color-text-primary));
-  --sf-line: var(--ed-line, var(--color-border));
-  --sf-muted: var(--ed-muted, var(--color-text-muted));
-  --sf-serif: var(--ed-serif, var(--font-display, Georgia, serif));
-  --sf-ease: var(--ed-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --sf-ink: var(--color-text-primary);
+  --sf-line: var(--color-border);
+  --sf-muted: var(--color-text-muted);
+  --sf-ease: var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
   position: relative;
 }
 
-/* The line under the field, and the ink line drawn over it on focus. */
 .search-field::before,
 .search-field::after,
 .ui-search::before,
@@ -43,26 +26,25 @@
 .search-field::before,
 .ui-search::before {
   background: var(--sf-line);
-  transition: background-color 200ms var(--sf-ease);
+  transition: background-color 140ms var(--sf-ease);
 }
 .search-field::after,
 .ui-search::after {
   height: 1.5px;
-  background: var(--sf-ink);
+  background: var(--color-accent-brand);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 500ms var(--sf-ease);
+  transition: transform 240ms var(--sf-ease);
 }
 .search-field:hover::before,
 .ui-search:hover::before {
-  background: color-mix(in oklab, var(--sf-ink) 35%, var(--sf-line));
+  background: var(--color-border-strong);
 }
 .search-field:focus-within::after,
 .ui-search:focus-within::after {
   transform: scaleX(1);
 }
 
-/* ── The label form (pages that build the field by hand) ── */
 .search-field {
   display: flex;
   align-items: center;
@@ -73,7 +55,7 @@
   cursor: text;
 }
 .search-field.is-lg {
-  height: 52px;
+  height: 48px;
   gap: 12px;
 }
 .search-field.is-sm {
@@ -81,20 +63,17 @@
 }
 .search-field-icon {
   flex: none;
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   color: var(--sf-muted);
-  transition:
-    color 200ms var(--sf-ease),
-    transform 400ms var(--sf-ease);
+  transition: color 140ms var(--sf-ease);
 }
 .search-field.is-lg .search-field-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 .search-field:focus-within .search-field-icon {
   color: var(--sf-ink);
-  transform: rotate(-8deg);
 }
 .search-field input {
   min-width: 0;
@@ -104,23 +83,22 @@
   outline: none;
   background: transparent;
   color: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   box-shadow: none;
   padding: 0;
 }
 .search-field.is-lg input {
-  font-size: 18px;
+  font-size: 16px;
 }
 
-/* ── SearchInput / SearchCombobox: the same line around their input ── */
 .ui-search-input {
-  height: 2.5rem;
+  height: 2.375rem;
   padding-right: 0.25rem;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--sf-ink, var(--color-text-primary));
-  font-size: 15px;
+  color: var(--color-text-primary);
+  font-size: 14px;
   box-shadow: none;
   outline: none;
 }
@@ -131,23 +109,19 @@
 }
 .ui-search .ui-search-icon {
   color: var(--sf-muted);
-  transition:
-    color 200ms var(--sf-ease),
-    transform 400ms var(--sf-ease);
+  transition: color 140ms var(--sf-ease);
 }
 .ui-search:focus-within .ui-search-icon {
   color: var(--sf-ink);
-  transform: rotate(-8deg);
 }
 
-/* The placeholder: an italic serif, quieter than the text you type. */
 .search-field input::placeholder,
 .ui-search-input::placeholder,
 .ui-search-hint {
-  color: var(--sf-muted, var(--color-text-muted));
-  font-family: var(--sf-serif, Georgia, serif);
-  font-style: italic;
-  font-size: 1.06em;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.95em;
   letter-spacing: 0;
   opacity: 1;
 }
@@ -156,49 +130,45 @@
   -webkit-appearance: none;
 }
 
-/* ── The top bar: a soft pill, the line only as a focus mark ── */
+/* Top bar search trigger: crisp 6px control with 1px hairline */
 .ui-search.is-bar {
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
-  transition: background-color 200ms var(--sf-ease);
+  border-radius: var(--kit-control-radius, 6px);
+  background: var(--color-bg-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  transition: background-color 140ms var(--sf-ease), box-shadow 140ms var(--sf-ease);
 }
-.ui-search.is-bar::before {
+.ui-search.is-bar::before,
+.ui-search.is-bar::after {
   display: none;
 }
-.ui-search.is-bar::after {
-  left: 18px;
-  right: 18px;
-  bottom: 5px;
-  height: 1px;
-}
 .ui-search.is-bar:hover {
-  background: color-mix(in oklab, var(--color-text-primary) 7.5%, transparent);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 .ui-search.is-bar:focus-within {
   background: var(--color-bg-surface);
-  box-shadow: inset 0 0 0 1px var(--sf-line);
+  box-shadow: inset 0 0 0 1px var(--color-accent-brand);
 }
 .ui-search.is-bar .ui-search-input {
-  height: 2.375rem;
-  font-size: 14px;
+  height: 2.125rem;
+  font-size: 13.5px;
 }
 
-/* ── Small parts ── */
 .search-field-kbd {
   flex: none;
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
   border-radius: 4px;
-  border: 1px solid var(--sf-line, var(--color-border));
-  background: transparent;
-  color: var(--sf-muted, var(--color-text-muted));
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 18px;
   text-align: center;
   pointer-events: none;
-  transition: opacity 200ms ease;
+  transition: opacity 140ms ease;
 }
 .search-field:focus-within .search-field-kbd,
 .ui-search:focus-within .search-field-kbd {
@@ -208,22 +178,21 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  color: var(--sf-muted, var(--color-text-muted));
+  width: 22px;
+  height: 22px;
+  border-radius: var(--kit-control-radius, 6px);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 .search-field-clear:hover {
   background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
-  color: var(--sf-ink, var(--color-text-primary));
+  color: var(--color-text-primary);
 }
 .search-field-clear:focus-visible {
-  outline: 2px solid var(--color-text-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 1px;
 }
 
-/* ── The results sheet under a search ── */
 .ui-search-panel [role='option'] {
   transition: background-color 120ms ease;
 }
@@ -240,9 +209,5 @@
   .search-field-icon,
   .ui-search .ui-search-icon {
     transition: none;
-  }
-  .search-field:focus-within .search-field-icon,
-  .ui-search:focus-within .ui-search-icon {
-    transform: none;
   }
 }

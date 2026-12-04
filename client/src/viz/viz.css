@@ -3,9 +3,9 @@
 .nxv {
   --viz-subject: var(--notes-subject-ink, var(--color-accent-brand));
   margin: 1.75rem 0;
-  border: 1px solid var(--ed-line, var(--color-border));
-  border-radius: 18px;
-  background: var(--ed-card, var(--color-bg-surface));
+  border: 1px solid var(--color-border));
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface));
   padding: 20px 12px 10px;
   break-inside: avoid;
 }
@@ -55,7 +55,7 @@
 .nxv-deck {
   margin: 0 -12px -10px;
   padding: 14px 18px 12px;
-  border-top: 1px solid var(--ed-line, var(--color-border));
+  border-top: 1px solid var(--color-border));
 }
 .nxv-caption {
   display: flex;
@@ -63,20 +63,20 @@
   gap: 12px;
   margin: 0;
   min-height: 3.1em;
-  font-family: var(--ed-serif, var(--font-body));
+  font-family: var(--font-display));
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--ed-ink, var(--color-text-primary));
+  color: var(--color-text-primary));
 }
 .nxv-step {
   flex: none;
   min-width: 4.6em;
-  font-family: var(--ed-mono, var(--font-mono));
+  font-family: var(--font-mono));
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ed-muted, var(--color-text-muted));
+  color: var(--color-text-muted));
 }
 .nxv-caption-text {
   min-width: 0;
@@ -88,7 +88,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 12px;
-  font-family: var(--ed-sans, var(--font-body));
+  font-family: var(--font-body));
 }
 .nxv-controls--static {
   display: flex;
@@ -101,17 +101,17 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
-  color: var(--ed-ink-2, var(--color-text-secondary));
+  border-radius: var(--kit-control-radius, 6px);
+  color: var(--color-text-secondary));
   cursor: pointer;
   transition:
-    background-color 200ms var(--ed-ease, ease),
-    color 200ms var(--ed-ease, ease),
-    transform 200ms var(--ed-ease, ease);
+    background-color 200ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
+    color 200ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 200ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
 }
 .nxv-key:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--ed-ink, var(--color-text-primary)) 7%, transparent);
-  color: var(--ed-ink, var(--color-text-primary));
+  background: color-mix(in oklab, var(--color-text-primary)) 7%, transparent);
+  color: var(--color-text-primary));
 }
 .nxv-key:active:not(:disabled) {
   transform: scale(0.94);
@@ -124,12 +124,12 @@
   width: 40px;
   height: 40px;
   margin: 0 2px;
-  background: var(--ed-ink, var(--color-text-primary));
-  color: var(--ed-card, var(--color-bg-surface));
+  background: var(--color-text-primary));
+  color: var(--color-bg-surface));
 }
 .nxv-key--play:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--ed-ink, var(--color-text-primary)) 86%, var(--ed-card, var(--color-bg-surface)));
-  color: var(--ed-card, var(--color-bg-surface));
+  background: color-mix(in oklab, var(--color-text-primary)) 86%, var(--color-bg-surface)));
+  color: var(--color-bg-surface));
 }
 
 /* One mark per step: walked steps in ink, the current one longer in the subject colour. */
@@ -153,16 +153,16 @@
   display: block;
   height: 3px;
   border-radius: 2px;
-  background: var(--ed-line-strong, var(--color-border-strong));
+  background: var(--color-border-strong));
   transition:
-    background-color 300ms var(--ed-ease, ease),
-    height 300ms var(--ed-ease, ease);
+    background-color 300ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
+    height 300ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
 }
 .nxv-tick:hover > span {
-  background: var(--ed-muted, var(--color-text-muted));
+  background: var(--color-text-muted));
 }
 .nxv-tick.is-past > span {
-  background: var(--ed-ink-2, var(--color-text-secondary));
+  background: var(--color-text-secondary));
 }
 .nxv-tick.is-now > span {
   height: 6px;
@@ -182,23 +182,23 @@
   flex: none;
   margin-left: auto;
   padding: 2px;
-  border: 1px solid var(--ed-line, var(--color-border));
-  border-radius: 999px;
+  border: 1px solid var(--color-border));
+  border-radius: var(--kit-control-radius, 6px);
   cursor: pointer;
 }
 .nxv-style-opt {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 12px;
   line-height: 1.2;
-  color: var(--ed-muted, var(--color-text-muted));
+  color: var(--color-text-muted));
   transition:
-    background-color 200ms var(--ed-ease, ease),
-    color 200ms var(--ed-ease, ease);
+    background-color 200ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1)),
+    color 200ms var(--ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
 }
 .nxv-style-opt.is-on {
-  background: color-mix(in oklab, var(--ed-ink, var(--color-text-primary)) 9%, transparent);
-  color: var(--ed-ink, var(--color-text-primary));
+  background: color-mix(in oklab, var(--color-text-primary)) 9%, transparent);
+  color: var(--color-text-primary));
   font-weight: 600;
 }
 .nxv-key:focus-visible,
@@ -206,7 +206,7 @@
 .nxv-scrub:focus-visible,
 .nxv-style:focus-visible,
 .nxv-alt summary:focus-visible {
-  outline: 2px solid var(--ed-focus, var(--color-focus));
+  outline: 2px solid var(--color-focus));
   outline-offset: 2px;
 }
 @media (max-width: 479px) {
@@ -352,7 +352,7 @@
 .nxv.nxv.nxv.nxv--full .nxv-deck {
   width: min(100%, 60rem);
   margin: 0 auto;
-  border-top: 1px solid var(--ed-line, var(--color-border));
+  border-top: 1px solid var(--color-border));
 }
 .nxv.nxv.nxv.nxv--full .nxv-caption {
   font-size: 1.15rem;
