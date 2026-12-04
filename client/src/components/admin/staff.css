@@ -1,4 +1,4 @@
-/* Admin → Staff access (StaffAccessSection.tsx). Hairlines, no shadows. */
+/* Admin → Staff access (StaffAccessSection.tsx). Crisp 1px hairlines, zero shadows. */
 .sa-list {
   margin: 0;
   padding: 0;
@@ -12,28 +12,34 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 12px;
-  padding: 14px 4px;
-  background: none;
+  gap: 10px;
+  padding: 11px 8px;
+  border-radius: 6px;
+  background: transparent;
   border: 0;
   cursor: pointer;
   color: inherit;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.sa-head:hover {
+  background: var(--color-bg-surface-2);
 }
 .sa-head:hover .sa-chev {
   color: var(--color-text-primary);
 }
 .sa-chev {
-  width: 1.5rem;
+  width: 1.25rem;
   text-align: center;
-  font-size: 1.25rem;
+  font-size: 1rem;
   line-height: 1;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 .sa-body {
-  padding: 0 4px 18px;
+  padding: 4px 8px 16px;
 }
 .sa-note {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
@@ -41,18 +47,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg-surface);
 }
 .sa-rows {
   display: grid;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg-surface);
+  overflow: hidden;
 }
 .sa-row {
   display: flex;
@@ -61,47 +68,62 @@
   justify-content: space-between;
   gap: 8px 16px;
   margin: 0;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border: 0;
   min-width: 0;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.sa-row:hover:not(:disabled) {
+  background: var(--color-bg-surface-2);
 }
 .sa-row + .sa-row {
   border-top: 1px solid var(--color-border);
 }
 .sa-row:disabled {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 .sa-row-name {
   min-width: 10rem;
   flex: 1 1 10rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
 }
 .sa-seg {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
-  overflow: hidden;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
 }
 .sa-opt {
-  padding: 5px 10px;
-  font-size: 0.8125rem;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
   user-select: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
 }
 .sa-opt + .sa-opt {
-  border-left: 1px solid var(--color-border);
+  border-left: 0;
 }
 .sa-opt:hover {
   color: var(--color-text-primary);
 }
 .sa-opt.is-on {
   background: var(--color-text-primary);
-  color: var(--color-bg-surface);
+  color: var(--color-bg-app);
+  font-weight: 600;
 }
 .sa-opt:has(input:focus-visible) {
-  outline: 2px solid var(--color-accent-brand);
-  outline-offset: -2px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
 }
 .sa-row:disabled .sa-opt {
   cursor: default;
@@ -109,21 +131,30 @@
 .sa-ranks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 20px;
 }
 .sa-rank {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   margin: 0 0 8px;
-  font-family: var(--ed-serif, var(--font-display));
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 .sa-rank-count {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
 .sa-title {
@@ -131,9 +162,9 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 8px 12px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg-surface);
 }

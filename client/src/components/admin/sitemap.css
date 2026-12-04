@@ -1,4 +1,4 @@
-/* Admin → Site map (SiteMapSection.tsx). A tree of hairline rows. */
+/* Admin → Site map (SiteMapSection.tsx). Crisp architectural route tree. */
 .sm-tree,
 .sm-kids,
 .sm-files {
@@ -14,7 +14,7 @@
 }
 .sm-kids {
   margin: 0 0 8px 11px;
-  padding-left: 16px;
+  padding-left: 14px;
   border-left: 1px solid var(--color-border);
 }
 .sm-row {
@@ -23,7 +23,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding: 10px 2px;
+  padding: 8px 6px;
+  border-radius: 6px;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.sm-row:hover {
+  background: var(--color-bg-surface-2);
 }
 .sm-name {
   display: flex;
@@ -35,49 +40,68 @@
 .sm-twist {
   display: inline-grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.375rem;
+  height: 1.375rem;
   flex-shrink: 0;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-bg-surface);
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1;
   color: var(--color-text-secondary);
   cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
 }
 .sm-twist:hover {
   color: var(--color-text-primary);
   border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
+}
+.sm-twist:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .sm-leaf {
   border-color: transparent;
-  background: none;
+  background: transparent;
   cursor: default;
 }
 .sm-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .sm-code-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: none;
-  font-size: 0.8125rem;
+  border-radius: 6px;
+  background: var(--color-bg-surface);
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
 }
 .sm-code-btn:hover,
 .sm-code-btn[aria-expanded='true'] {
   color: var(--color-text-primary);
   border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
+}
+.sm-code-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .sm-tools {
   display: flex;
@@ -89,13 +113,14 @@
 .sm-areas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 20px;
 }
 .sm-area {
-  margin: 0 0 6px;
-  font-family: var(--ed-serif, var(--font-display));
-  font-size: 1.375rem;
-  font-weight: 400;
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 .sm-modes {
@@ -105,27 +130,27 @@
   min-width: 0;
 }
 .sm-modes:disabled {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 .sm-note {
-  margin: -4px 0 8px 32px;
+  margin: -2px 0 8px 30px;
   font-size: 0.75rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
 }
 .sm-detail {
-  margin: 0 0 12px 32px;
+  margin: 0 0 12px 30px;
   padding: 12px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg-surface);
 }
 .sm-label {
   margin: 0 0 6px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
 }
 .sm-files li {
   display: flex;
@@ -133,6 +158,9 @@
   gap: 8px;
   padding: 5px 0;
   min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 .sm-files li + li {
   border-top: 1px solid var(--color-border);
@@ -142,9 +170,13 @@
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: var(--color-accent-brand);
+  text-decoration: none;
+}
+.sm-gh:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -161,6 +193,7 @@
 .sm-legend dt {
   font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--color-text-primary);
 }
 .sm-legend dd {

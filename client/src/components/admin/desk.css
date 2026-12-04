@@ -1,123 +1,134 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   The editor's desk — the admin panel in the journal kit.
+   Nexora Admin Console — Linear / Vercel architectural command dashboard.
 
-   A masthead with one live sentence, a table of contents on the left
-   (roman numerals, serif names, an ink tick on the current section), and
-   sections that read like the front page of a paper: serif figures with ink
-   sparklines, a weather box for the site's health, hairline lists.
-
-   Everything reads the --ed-* roles (styles/journal.css), so each theme that
-   dresses the journal kit gets its own paper, ink and type here too. No
-   gradients, no glows, no shadows; clay only marks the latest point and the
-   one main action.
+   Unified with Nexora Light & Dark OKLCH tokens:
+   - Crisp 1px hairline borders, zero heavy shadows, zero serif/parchment gimmicks
+   - Tight architectural radii (6px controls/badges, 10px panels/cards)
+   - Geometric display sans (-0.03em tracking) + tabular numerals on all metrics
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
   .desk {
-    --desk-gap: clamp(2.5rem, 5vw, 4rem);
+    --desk-gap: clamp(1.5rem, 2.5vw, 2rem);
   }
 
-  /* ── masthead ── */
+  /* ── Masthead ── */
   .desk-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1.25rem 2rem;
-    padding: 0.75rem 0 1.75rem;
-    margin-bottom: 2.25rem;
-    border-bottom: 1px solid var(--ed-line);
+    gap: 1rem 1.5rem;
+    padding: 0.5rem 0 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .desk-kicker {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.875rem;
+    gap: 0.5rem 0.75rem;
   }
-  /* Public / Private as an ink label: a word in a hairline frame, no colour. */
+  /* Public / Private status chip */
   .desk-state {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.375rem;
     height: 1.375rem;
     padding: 0 0.5rem;
-    border: 1px solid var(--ed-ink);
-    border-radius: 4px;
-    color: var(--ed-ink);
-    font-family: var(--ed-mono);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    background: var(--color-bg-surface-2);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
   .desk-state[data-state='private'] {
     border-style: dashed;
+    color: var(--color-text-secondary);
   }
   .desk-title {
-    margin-top: 0.625rem;
-    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    margin-top: 0.375rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
   }
   .desk-lead {
-    margin-top: 0.75rem;
+    margin-top: 0.375rem;
     max-width: 44rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
   }
   .desk-meta {
-    margin-top: 0.75rem;
-    font-family: var(--ed-mono);
-    font-size: 12px;
-    color: var(--ed-muted);
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
   .desk-preview svg {
-    width: 1rem;
-    height: 1rem;
+    width: 0.9375rem;
+    height: 0.9375rem;
   }
 
-  /* ── two columns: contents and the section ── */
+  /* ── Two-column shell: sidebar nav + workspace ── */
   .desk-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
   }
   .desk-toc {
     min-width: 0;
   }
   @media (min-width: 1024px) {
     .desk-grid {
-      grid-template-columns: 15rem minmax(0, 1fr);
-      gap: 3.5rem;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 2rem;
     }
   }
 
-  /* contents, phones: a row of underlined words */
+  /* Mobile horizontal tab strip */
   .desk-toc-row {
     display: flex;
-    gap: 1.25rem;
+    gap: 1rem;
     margin: 0 -1rem;
     padding: 0 1rem;
     overflow-x: auto;
-    border-bottom: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--color-border);
     scrollbar-width: none;
   }
   .desk-toc-tab {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
+    gap: 0.375rem;
+    min-height: 2.5rem;
     white-space: nowrap;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .desk-toc-tab:hover {
+    color: var(--color-text-secondary);
   }
   .desk-toc-tab[aria-current='page'] {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
+    font-weight: 600;
   }
   .desk-toc-tab[aria-current='page']::after {
     content: '';
     position: absolute;
     inset: auto 0 -1px;
     height: 2px;
-    background: var(--ed-ink);
+    background: var(--color-accent-brand);
   }
   .desk-toc-book {
     display: none;
@@ -128,7 +139,7 @@
     }
     .desk-toc {
       position: sticky;
-      top: 5.5rem;
+      top: 5rem;
       align-self: start;
     }
     .desk-toc-book {
@@ -136,116 +147,137 @@
     }
   }
   .desk-toc-label {
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--ed-line);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .desk-toc-group {
-    padding-top: 1rem;
+    padding-top: 0.875rem;
   }
   .desk-toc-part {
-    margin-bottom: 0.25rem;
-    font-family: var(--ed-serif);
-    font-size: 13px;
-    font-style: italic;
-    color: var(--ed-muted);
+    margin-bottom: 0.375rem;
+    padding-left: 0.625rem;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
   }
   .desk-toc-item {
     position: relative;
     display: flex;
     width: 100%;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.4rem 0 0.4rem 0.875rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 6px;
     text-align: left;
-    color: var(--ed-ink-2);
+    color: var(--color-text-secondary);
     cursor: pointer;
-    transition: color 300ms var(--ed-ease);
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard);
   }
   .desk-toc-item:hover {
-    color: var(--ed-ink);
+    background: var(--color-bg-surface-2);
+    color: var(--color-text-primary);
   }
   .desk-toc-num {
-    width: 2.25rem;
+    width: 1.5rem;
     flex-shrink: 0;
-    font-family: var(--ed-serif);
-    font-size: 14px;
-    font-style: italic;
-    color: var(--ed-muted);
-    font-variant-numeric: lining-nums;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
   .desk-toc-name {
     flex: 1;
-    font-family: var(--ed-serif);
-    font-size: 18px;
-    line-height: 1.25;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.3;
     letter-spacing: -0.01em;
   }
-  /* The ink tick on the current section. */
+  /* Active sidebar item with crisp 2px accent indicator */
   .desk-toc-item[aria-current='page'] {
-    color: var(--ed-ink);
+    background: var(--color-bg-surface-2);
+    color: var(--color-text-primary);
+    font-weight: 600;
   }
   .desk-toc-item[aria-current='page']::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 0.55rem;
-    bottom: 0.55rem;
+    top: 0.375rem;
+    bottom: 0.375rem;
     width: 2px;
-    background: var(--ed-ink);
+    border-radius: 1px;
+    background: var(--color-accent-brand);
   }
   .desk-toc-item[aria-current='page'] .desk-toc-num {
-    color: var(--ed-ink);
+    color: var(--color-accent-brand);
   }
   .desk-count {
-    font-family: var(--ed-mono);
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
-    color: var(--ed-ink);
-    border-bottom: 2px solid var(--ed-clay);
-    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent-brand);
+    line-height: 1.35;
   }
   .desk-toc-note {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--ed-line);
-    font-family: var(--ed-prose, var(--ed-serif));
-    font-size: 14px;
-    font-style: italic;
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-style: normal;
     line-height: 1.5;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
 
-  /* ── section head ── */
+  /* ── Section header ── */
   .desk-section-head {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
   .desk-section-title {
-    margin-top: 0.375rem;
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.03em;
   }
   .desk-section-blurb {
-    margin-top: 0.5rem;
-    color: var(--ed-muted);
-    max-width: 40rem;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    max-width: 42rem;
   }
-  /* A section this person can see but not change (Admin → Staff access). */
+  /* Read-only notice chip */
   .desk-readonly {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    padding: 0.375rem 0.75rem;
-    border: 1px solid var(--ed-line);
+    gap: 0.45rem;
+    margin-top: 0.625rem;
+    padding: 0.3125rem 0.625rem;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
-    font-family: var(--ed-sans);
-    font-size: 0.8125rem;
-    color: var(--ed-ink-2);
+    background: var(--color-bg-surface-2);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
   }
   .desk-readonly svg {
-    width: 1rem;
-    height: 1rem;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
-  /* ── the front page ── */
+  /* ── Command overview ── */
   .desk-front {
     display: grid;
     gap: var(--desk-gap);
@@ -253,7 +285,10 @@
   .desk-figures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--ed-ink);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    overflow: hidden;
   }
   @media (min-width: 1280px) {
     .desk-figures {
@@ -262,62 +297,55 @@
   }
   .desk-figure {
     min-width: 0;
-    padding: 1rem 1.25rem 1.125rem;
-    border-bottom: 1px solid var(--ed-line);
-  }
-  .desk-figure:nth-child(odd) {
-    padding-left: 0;
+    padding: 1rem 1.125rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .desk-figure:nth-child(even) {
-    border-left: 1px solid var(--ed-line);
+    border-left: 1px solid var(--color-border);
   }
   @media (min-width: 1280px) {
     .desk-figure {
-      padding-left: 1.25rem;
-    }
-    .desk-figure:nth-child(odd) {
-      padding-left: 1.25rem;
-    }
-    .desk-figure:first-child {
-      padding-left: 0;
+      border-bottom: 0;
     }
     .desk-figure + .desk-figure {
-      border-left: 1px solid var(--ed-line);
+      border-left: 1px solid var(--color-border);
     }
   }
   .desk-figure-n {
-    margin-top: 0.5rem;
-    font-family: var(--ed-serif);
-    font-size: clamp(2.25rem, 4vw, 3rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ed-ink);
-    font-variant-numeric: lining-nums tabular-nums;
+    margin-top: 0.375rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 2.5vw, 2rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
   }
   .desk-figure-note {
-    min-height: 1.25rem;
-    margin-top: 0.5rem;
-    font-size: 12.5px;
-    color: var(--ed-muted);
+    min-height: 1.125rem;
+    margin-top: 0.375rem;
+    font-size: 12px;
+    color: var(--color-text-muted);
   }
   .desk-spark {
-    height: 2.5rem;
-    margin-top: 0.625rem;
+    height: 2.25rem;
+    margin-top: 0.5rem;
   }
   .desk-delta {
-    font-size: 12.5px;
-    color: var(--ed-muted);
+    font-size: 12px;
+    color: var(--color-text-muted);
   }
   .desk-delta-n {
-    font-family: var(--ed-mono);
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
     font-weight: 600;
-    color: var(--ed-ink);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
 
   .desk-band {
     display: grid;
-    gap: 2rem;
+    gap: 1.25rem;
     align-items: start;
   }
   @media (min-width: 1100px) {
@@ -328,72 +356,69 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .desk-figures-2 .desk-figure:nth-child(odd) {
-      padding-left: 0;
       border-left: 0;
     }
     .desk-figures-2 .desk-figure:nth-child(even) {
-      padding-left: 1.25rem;
-      border-left: 1px solid var(--ed-line);
+      border-left: 1px solid var(--color-border);
     }
   }
 
-  /* The weather box: oat paper, a serif word for the day, then the readings. */
+  /* System health telemetry card */
   .desk-weather {
-    padding: 1.5rem;
-    border-radius: var(--radius-card, 1.5rem);
-    background: var(--ed-oat);
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
   }
   .desk-weather-word {
-    margin-top: 0.5rem;
-    font-family: var(--ed-serif);
-    font-size: 2.5rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ed-ink);
-  }
-  .desk-weather-word::after {
-    content: '.';
-    color: var(--ed-clay);
+    margin-top: 0.375rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
   }
   .desk-weather-line {
-    margin-top: 0.625rem;
-    font-family: var(--ed-prose, var(--ed-serif));
-    font-size: 17px;
-    line-height: 1.45;
-    color: var(--ed-ink-2);
+    margin-top: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
   }
   .desk-readings {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 1.25rem;
-    border-top: 1px solid var(--ed-line);
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-border);
   }
   .desk-readings > div {
     padding: 0.75rem 0.75rem 0 0;
   }
   .desk-readings > div + div {
     padding-left: 0.75rem;
-    border-left: 1px solid var(--ed-line);
+    border-left: 1px solid var(--color-border);
   }
   .desk-readings dt {
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 500;
     line-height: 1.3;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .desk-readings dd {
     margin-top: 0.25rem;
-    font-family: var(--ed-mono);
-    font-size: 18px;
+    font-family: var(--font-mono);
+    font-size: 16px;
     font-weight: 600;
-    color: var(--ed-ink);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
   .desk-budget {
     display: grid;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--ed-line);
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
   }
   .desk-budget-head {
     display: flex;
@@ -401,44 +426,47 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.25rem 1rem;
-    font-family: var(--ed-serif);
-    font-size: 18px;
-    color: var(--ed-ink);
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
   .desk-budget-head span {
-    font-family: var(--ed-sans);
-    font-size: 12.5px;
-    color: var(--ed-muted);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-muted);
   }
   .desk-meter-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.125rem 0.75rem;
-    font-size: 13px;
-    color: var(--ed-ink-2);
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
   }
   .desk-meter-n {
-    font-family: var(--ed-mono);
-    font-size: 12px;
-    color: var(--ed-ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
   .desk-meter-n span {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .desk-meter-track {
     position: relative;
-    height: 6px;
+    height: 5px;
     margin-top: 0.375rem;
     border-radius: 999px;
-    background: var(--ed-card);
-    box-shadow: inset 0 0 0 1px var(--ed-line);
+    background: var(--color-bg-surface-3);
     overflow: hidden;
   }
   .desk-meter-fill {
     height: 100%;
     border-radius: inherit;
-    background: var(--ed-ink);
+    background: var(--color-accent-brand);
   }
   .desk-meter[data-state='near'] .desk-meter-fill {
     background: var(--color-state-warning);
@@ -447,36 +475,37 @@
     background: var(--color-state-error);
   }
   .desk-budget-note {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.5;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .desk-queries summary {
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
     text-decoration: underline;
-    text-decoration-color: var(--ed-line-strong);
+    text-decoration-color: var(--color-border-strong);
     text-underline-offset: 0.2em;
   }
   .desk-queries ul {
     display: grid;
     gap: 0.25rem;
-    margin-top: 0.625rem;
+    margin-top: 0.5rem;
   }
   .desk-queries li {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    font-size: 12px;
+    font-size: 11.5px;
   }
   .desk-q-n {
     width: 3.5rem;
     flex-shrink: 0;
     text-align: right;
-    font-family: var(--ed-mono);
-    color: var(--ed-ink);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
   .desk-queries code {
     min-width: 0;
@@ -484,24 +513,26 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: var(--ed-muted);
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
   }
   .desk-q-scan {
     margin-right: 0.375rem;
-    font-weight: 700;
-    color: var(--ed-ink);
+    font-weight: 600;
+    color: var(--color-text-primary);
     text-transform: uppercase;
   }
   .desk-q-calls {
     flex-shrink: 0;
-    font-family: var(--ed-mono);
-    color: var(--ed-muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
 
-  /* ── charts as stories ── */
+  /* ── Telemetry charts ── */
   .desk-stories {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.25rem;
   }
   @media (min-width: 1100px) {
     .desk-stories {
@@ -510,8 +541,10 @@
   }
   .desk-story {
     min-width: 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--ed-ink);
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
   }
   .desk-story-head {
     display: flex;
@@ -521,37 +554,43 @@
     gap: 0.25rem 1rem;
   }
   .desk-story-title {
-    font-size: 24px;
-    line-height: 1.2;
-    color: var(--ed-ink);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
   .desk-story-figure {
-    margin: 0.375rem 0 1rem;
-    font-family: var(--ed-mono);
-    font-size: 14px;
+    margin: 0.375rem 0 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 600;
-    color: var(--ed-ink);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
   }
   .desk-story-figure span {
-    font-family: var(--ed-sans);
+    font-family: var(--font-body);
     font-weight: 400;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
 
-  /* ── on the wire ── */
+  /* ── Live event stream ── */
   .desk-wire {
-    padding-top: 1rem;
-    border-top: 1px solid var(--ed-ink);
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
   }
   .desk-wire-cols {
     display: grid;
-    gap: 2rem;
-    margin-top: 1rem;
+    gap: 1.5rem;
+    margin-top: 0.875rem;
   }
   @media (min-width: 1100px) {
     .desk-wire-cols {
       grid-template-columns: 1.4fr 1fr;
-      gap: 3rem;
+      gap: 2rem;
     }
   }
   .desk-wire-head {
@@ -561,78 +600,83 @@
     justify-content: space-between;
     gap: 0.25rem 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--ed-line);
-    font-family: var(--ed-serif);
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--ed-ink);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
   .desk-wire-count {
-    font-family: var(--ed-mono);
-    font-size: 12px;
-    color: var(--ed-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
   .desk-wire-empty {
-    padding: 1.25rem 0;
-    font-family: var(--ed-prose, var(--ed-serif));
-    font-style: italic;
-    font-size: 16px;
-    color: var(--ed-muted);
+    padding: 1rem 0;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 13px;
+    color: var(--color-text-muted);
   }
   .desk-rows > li + li {
-    border-top: 1px solid var(--ed-line);
+    border-top: 1px solid var(--color-border);
   }
   .desk-row {
     display: flex;
     width: 100%;
-    min-height: 3rem;
+    min-height: 2.625rem;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.5rem 0.5rem 0.5rem 0;
+    padding: 0.4375rem 0.5rem;
+    border-radius: 6px;
     text-align: left;
     cursor: pointer;
-    transition: background-color 300ms var(--ed-ease);
+    transition: background-color var(--dur-fast) var(--ease-standard);
   }
   .desk-row:hover {
-    background: color-mix(in oklab, var(--ed-oat) 55%, transparent);
+    background: var(--color-bg-surface-2);
   }
   .desk-row-name {
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .desk-row-handle {
     display: block;
-    font-family: var(--ed-mono);
-    font-size: 12px;
-    color: var(--ed-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--color-text-muted);
   }
   .desk-row-handle-ink {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .desk-row-time {
     width: 4.5rem;
     flex-shrink: 0;
     text-align: right;
-    font-family: var(--ed-mono);
-    font-size: 12px;
-    color: var(--ed-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
-  /* A live dot that breathes in ink (still under reduced motion). */
+  /* Live presence indicator */
   .desk-live {
-    width: 0.4rem;
-    height: 0.4rem;
+    width: 0.425rem;
+    height: 0.425rem;
     flex-shrink: 0;
     border-radius: 999px;
-    background: var(--ed-clay);
-    animation: desk-breathe 2.4s var(--ed-ease) infinite;
+    background: var(--color-state-success);
+    animation: desk-breathe 2.4s var(--ease-standard) infinite;
   }
   @keyframes desk-breathe {
     50% {
-      transform: scale(0.6);
+      transform: scale(0.65);
+      opacity: 0.65;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -643,224 +687,233 @@
 }
 
 @layer components {
-  /* A glyph in the quiet container: hairline ring, ink when on, muted when off. */
+  /* Architectural icon badge */
   .desk-glyph {
     display: inline-flex;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 999px;
-    color: var(--ed-muted);
-    box-shadow: inset 0 0 0 1px var(--ed-line);
+    border-radius: 8px;
+    background: var(--color-bg-surface-2);
+    color: var(--color-text-muted);
+    box-shadow: inset 0 0 0 1px var(--color-border);
   }
   .desk-glyph svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.125rem;
+    height: 1.125rem;
   }
   .desk-glyph[data-on] {
-    color: var(--ed-ink);
-    box-shadow: inset 0 0 0 1px var(--ed-ink);
+    color: var(--color-accent-brand);
+    background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-brand) 35%, var(--color-border));
   }
   .desk-glyph-sm {
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 6px;
   }
   .desk-glyph-sm svg {
-    width: 1rem;
-    height: 1rem;
+    width: 0.9375rem;
+    height: 0.9375rem;
   }
-  /* Segmented choices as an underlined row of words. */
+
+  /* Segmented underline tabs */
   .desk-seg {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    border-bottom: 1px solid var(--ed-line);
+    gap: 0.25rem 1.125rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .desk-seg-btn {
     position: relative;
     display: inline-flex;
-    min-height: 2.25rem;
+    min-height: 2.125rem;
     align-items: center;
     gap: 0.375rem;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 500;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     cursor: pointer;
-    transition: color 300ms var(--ed-ease);
+    transition: color var(--dur-fast) var(--ease-standard);
   }
   .desk-seg-btn svg {
     width: 0.875rem;
     height: 0.875rem;
   }
   .desk-seg-btn:hover {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .desk-seg-btn:is([aria-pressed='true'], [aria-selected='true']) {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
+    font-weight: 600;
   }
   .desk-seg-btn:is([aria-pressed='true'], [aria-selected='true'])::after {
     content: '';
     position: absolute;
     inset: auto 0 -1px;
     height: 2px;
-    background: var(--ed-ink);
+    background: var(--color-accent-brand);
   }
 }
 
-/* ═══ The shared nx-* blocks, in the journal kit ═════════════════════════
-   The admin sections, site banners, the report dialog and the Nexus side
-   panel are built from these. Unlayered, because the premium pass in
-   site/brand.css is unlayered too. */
+/* ═══ Shared nx-* primitives — unified Linear/Vercel architecture ═══════════
+   Unlayered so these cleanly override legacy brand/journal rules across
+   admin sections, site banners, dialogs, and panels. */
 [data-kit='journal'] .nx-display {
-  font-family: var(--ed-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.03em;
 }
 [data-kit='journal'] .nx-atmos {
   display: none;
 }
 [data-kit='journal'] .nx-panel {
-  border-radius: var(--radius-card, 1.5rem);
-  background: var(--ed-card);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
   box-shadow: none;
 }
 [data-kit='journal'] .nx-panel::before {
-  background: var(--ed-line);
+  background: var(--color-border);
 }
 [data-kit='journal'] .nx-panel > header h2 {
-  font-family: var(--ed-serif);
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 [data-kit='journal'] .nx-panel > header {
-  border-color: var(--ed-line);
+  border-color: var(--color-border);
 }
-/* Panel icons: the quiet container, no tinted tile. */
 [data-kit='journal'] .nx-panel > header span:has(> svg):first-child {
   background: transparent;
   box-shadow: none;
-  color: var(--ed-muted);
+  color: var(--color-text-muted);
 }
 
-/* Chips are small ink labels; state is a word in its own colour, never a tinted pill. */
+/* Architectural status chips */
 [data-kit='journal'] .nx-chip {
   height: 1.375rem;
-  border-radius: 4px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--ed-line);
-  color: var(--ed-ink-2);
-  font-family: var(--ed-mono);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
 }
 [data-kit='journal'] .nx-chip:is([data-tone='brand'], [data-tone='violet'], [data-tone='teal'], [data-tone='gold']) {
-  color: var(--ed-ink);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--ed-ink);
+  color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-brand) 32%, var(--color-border));
 }
 [data-kit='journal'] .nx-chip[data-tone='success'] {
   color: var(--color-state-success);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px currentColor;
+  background: color-mix(in oklab, var(--color-state-success) 10%, var(--color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-success) 32%, var(--color-border));
 }
 [data-kit='journal'] .nx-chip[data-tone='warning'] {
   color: var(--color-state-warning);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px currentColor;
+  background: color-mix(in oklab, var(--color-state-warning) 10%, var(--color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-warning) 32%, var(--color-border));
 }
 [data-kit='journal'] .nx-chip[data-tone='danger'] {
   color: var(--color-state-error);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px currentColor;
+  background: color-mix(in oklab, var(--color-state-error) 10%, var(--color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-error) 32%, var(--color-border));
 }
 
-/* Buttons: tools are ivory with a hairline; the main action is clay with ink text,
-   square on top and rounded at the bottom (the journal's signature). */
+/* Buttons & primary actions — strict 6px architectural radii */
 [data-kit='journal'] .nx-btn {
-  border-radius: var(--kit-btn-radius, 0 0 8px 8px);
-  background: var(--ed-card);
-  box-shadow: inset 0 0 0 1px var(--ed-line-strong);
-  color: var(--ed-ink);
-  font-weight: 600;
+  border-radius: 6px;
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-weight: 550;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
 }
 [data-kit='journal'] .nx-btn:hover:not(:disabled) {
-  background: var(--ed-oat);
+  background: var(--color-bg-surface-2);
 }
 [data-kit='journal'] .nx-btn[data-size='sm'] {
-  border-radius: var(--kit-tool-radius, 8px);
+  border-radius: 6px;
 }
 [data-kit='journal'] .nx-btn[data-tone='danger'] {
   color: var(--color-state-error);
-  box-shadow: inset 0 0 0 1px currentColor;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-state-error) 50%, var(--color-border));
 }
 [data-kit='journal'] .nx-btn[data-tone='danger-solid'] {
   background: var(--color-state-error);
-  color: var(--ed-card);
+  color: var(--color-on-accent-brand);
   box-shadow: none;
 }
 [data-kit='journal'] .nx-cta {
-  border-radius: var(--kit-btn-radius, 0 0 8px 8px);
-  background: var(--ed-clay);
-  color: var(--ed-on-clay);
+  border-radius: 6px;
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand);
   box-shadow: none;
   filter: none;
   text-shadow: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 [data-kit='journal'] .nx-cta:hover:not(:disabled) {
-  background: var(--ed-clay-deep);
+  background: var(--color-accent-brand-hover);
   transform: none;
 }
 [data-kit='journal'] :is(.nx-btn, .nx-cta, .nx-switch):focus-visible {
-  outline: 2px solid var(--ed-ink);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px color-mix(in oklab, var(--ed-focus) 22%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-focus) 18%, transparent);
 }
 [data-kit='journal'] .nx-input {
-  border-radius: var(--radius-control, 0.75rem);
-  background: var(--ed-canvas);
-  box-shadow: inset 0 0 0 1px var(--ed-line);
-  color: var(--ed-ink);
+  border-radius: 6px;
+  background: var(--color-bg-field);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text-primary);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
 }
 [data-kit='journal'] .nx-input:hover {
-  box-shadow: inset 0 0 0 1px var(--ed-line-strong);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 [data-kit='journal'] .nx-input:focus {
   box-shadow:
-    inset 0 0 0 1px var(--ed-ink),
-    0 0 0 3px color-mix(in oklab, var(--ed-focus) 22%, transparent);
+    inset 0 0 0 1px var(--color-focus),
+    0 0 0 3px color-mix(in oklab, var(--color-focus) 18%, transparent);
 }
-/* Switches: an ink track when on, paper when off. */
+/* Switches */
 [data-kit='journal'] .nx-switch {
-  background: var(--ed-card);
-  box-shadow: inset 0 0 0 1px var(--ed-line-strong);
+  background: var(--color-bg-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 [data-kit='journal'] .nx-switch[aria-checked='true'] {
-  background: var(--ed-ink);
+  background: var(--color-accent-brand);
   box-shadow: none;
 }
 [data-kit='journal'] .nx-switch > span {
-  background: var(--ed-ink);
+  background: var(--color-text-primary);
   box-shadow: none;
 }
 [data-kit='journal'] .nx-switch[aria-checked='true'] > span {
-  background: var(--ed-card);
+  background: var(--color-on-accent-brand);
 }
-/* Skeletons: oat bars, no shimmer. */
+/* Skeletons */
 [data-kit='journal'] .nx-skel {
-  background: var(--ed-oat);
+  border-radius: 6px;
+  background: var(--color-bg-surface-3);
   animation: none;
 }
-/* Banners: a paper band with a hairline, the icon in the quiet container. */
+/* Site banners */
 [data-kit='journal'] .nx-bar {
-  background: var(--ed-card);
-  border-bottom-color: var(--ed-line);
+  background: var(--color-bg-surface);
+  border-bottom-color: var(--color-border);
 }
 [data-kit='journal'] .nx-bar[data-variant='maintenance'] {
-  background: var(--ed-oat);
+  background: var(--color-bg-surface-2);
 }
 [data-kit='journal'] .nx-bar-icon {
   background: transparent;
