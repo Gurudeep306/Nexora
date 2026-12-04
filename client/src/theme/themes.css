@@ -1,308 +1,43 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   The twelve NexoraGuru themes (theme/styles.ts) — what makes each one itself.
-
-   Every theme dresses the same page kit ([data-kit='journal'] in styles.css
-   and styles/journal.css), so every page and feature works in all of them.
-   On top of the kit a theme sets:
-     --kit-display / --kit-read     heading face and reading face
-     --kit-heading-weight            heading weight
-     --kit-card-radius, --kit-control-radius, --kit-btn-radius   shapes
-     --paper-image, --paper-size     a texture on the paper itself (optional)
-   and a few rules of its own below. Each theme's drawn scene (mountains, a
-   reef, a fort…) is components/look/ThemeScene.tsx with its colours in
-   components/look/theme-scene.css.
+   Unified Nexora Design System — 1 Definitive Light UI + 1 Definitive Dark UI.
+   Inspired by CollectUI, Linear, Stripe, and Vercel surface discipline:
+   - Crisp luminance ladder & 1px hairlines (no muddy drop shadows)
+   - Subtle top-edge specular light-catch in Dark mode
+   - Tabular numerals & tight negative display tracking
+   - Zero fixed SVG backgrounds, zero scroll jank
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── The paper itself: a grid, dots or ruled bands under everything ── */
 html[data-kit='journal'] body {
-  background-image: var(--paper-image, none);
-  background-size: var(--paper-size, auto);
-  background-attachment: fixed;
+  background-color: var(--color-bg-app);
+  background-image: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
 }
 
-[data-kit='journal'] [data-ui='page-header'] {
-  position: relative;
-}
-
-/* ═══ Himalaya ═════════════════════════════════════════════════════════════ */
-[data-style='himalaya'] {
+[data-style='nexora'] {
+  --kit-display: 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --kit-hero: var(--kit-display);
-  --kit-hero-weight: 600;
-  --kit-hero-tracking: -0.015em;
-  --kit-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', ui-serif, Georgia, serif;
-  --kit-read: 'Literata Variable', 'Literata', ui-serif, Georgia, serif;
-  --kit-heading-weight: 600;
-  --kit-heading-tracking: -0.005em;
-  --kit-card-radius: 1.125rem;
-  --kit-card-radius-sm: 0.875rem;
-  --kit-control-radius: 0.75rem;
-  --kit-btn-radius: 0.75rem;
-  --kit-tool-radius: 0.75rem;
-}
-/* Small caps labels, set wide like a mountaineering map. */
-[data-style='himalaya'] :is(.ed-label, [data-ui='eyebrow'], [data-ui='stat-label']) {
-  letter-spacing: 0.16em;
-}
-
-/* ═══ Aurora ═══════════════════════════════════════════════════════════════ */
-[data-style='aurora'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 600;
+  --kit-hero-weight: 650;
   --kit-hero-tracking: -0.03em;
-  --kit-display: 'Unbounded Variable', 'Unbounded', ui-sans-serif, system-ui, sans-serif;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 500;
+  --kit-read: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --kit-heading-weight: 600;
   --kit-heading-tracking: -0.02em;
-  --kit-card-radius: 1.5rem;
-  --kit-card-radius-sm: 1rem;
-  --kit-control-radius: 999px;
-  --kit-btn-radius: 999px;
-  --kit-tool-radius: 999px;
-}
-/* A thin band of aurora colour along the top of every card. */
-[data-style='aurora'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  box-shadow: inset 0 2px 0 color-mix(in oklab, var(--color-accent-brand) 55%, transparent);
-}
-[data-style='aurora'] :is(.ed-label, [data-ui='eyebrow'], [data-ui='stat-label']) {
-  letter-spacing: 0.12em;
-}
-
-/* ═══ Sakura ═══════════════════════════════════════════════════════════════ */
-[data-style='sakura'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 520;
-  --kit-hero-tracking: -0.02em;
-  --kit-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
-  --kit-read: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
-  --kit-heading-weight: 480;
-  --kit-heading-tracking: -0.01em;
-  --kit-card-radius: 1.75rem;
-  --kit-card-radius-sm: 1.25rem;
-  --kit-control-radius: 1rem;
-  --kit-btn-radius: 999px;
-  --kit-tool-radius: 999px;
-}
-[data-style='sakura'] :is(h1, h2, .ed-title, .ed-h2, .ed-display-serif, .nr-title) {
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
-}
-[data-style='sakura'] ::selection {
-  background: color-mix(in oklab, var(--color-accent-brand) 22%, var(--color-bg-surface));
-}
-
-
-/* ═══ Thar ═════════════════════════════════════════════════════════════════ */
-[data-style='thar'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 400;
-  --kit-hero-tracking: -0.01em;
-  --kit-display: 'Rozha One', ui-serif, Georgia, serif;
-  --kit-read: 'Literata Variable', 'Literata', ui-serif, Georgia, serif;
-  --kit-heading-weight: 400;
-  --kit-heading-tracking: 0;
   --kit-card-radius: 1rem;
   --kit-card-radius-sm: 0.75rem;
-  --kit-control-radius: 0.75rem;
-  /* A jharokha arch: rounded at the top, square at the base. */
-  --kit-btn-radius: 1rem 1rem 0.25rem 0.25rem;
-  --kit-tool-radius: 0.75rem 0.75rem 0.2rem 0.2rem;
-}
-/* A double rule round every card, like a carved sandstone frame. */
-[data-style='thar'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  box-shadow: inset 0 0 0 3px var(--color-bg-surface), inset 0 0 0 4px color-mix(in oklab, var(--color-accent-brand) 26%, transparent);
-}
-
-/* ═══ Warli ════════════════════════════════════════════════════════════════ */
-[data-style='warli'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 400;
-  --kit-hero-tracking: -0.01em;
-  --kit-display: 'Young Serif', ui-serif, Georgia, serif;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 400;
-  --kit-heading-tracking: -0.005em;
-  --kit-card-radius: 0.875rem;
-  --kit-card-radius-sm: 0.625rem;
   --kit-control-radius: 0.625rem;
   --kit-btn-radius: 0.625rem;
   --kit-tool-radius: 0.625rem;
 }
-/* Cards edged with a painted dotted border, as Warli panels are framed. */
-[data-style='warli'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  outline: 1.5px dotted color-mix(in oklab, var(--color-accent-brand) 45%, transparent);
-  outline-offset: -6px;
+
+/* Light mode: crisp pearl canvas + pure white cards with subtle elevation */
+[data-style='nexora'][data-mode='light'] :is(.ed-card, [data-ui='card'], .nx-panel, .card) {
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 16px -6px oklch(0 0 0 / 0.05);
+  transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ═══ Reef ═════════════════════════════════════════════════════════════════ */
-[data-style='reef'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 700;
-  --kit-hero-tracking: -0.035em;
-  --kit-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 650;
-  --kit-heading-tracking: -0.02em;
-  --kit-card-radius: 1.75rem;
-  --kit-card-radius-sm: 1.25rem;
-  --kit-control-radius: 1rem;
-  /* A pebble. */
-  --kit-btn-radius: 999px;
-  --kit-tool-radius: 999px;
-}
-
-/* ═══ Bauhaus ══════════════════════════════════════════════════════════════ */
-[data-style='bauhaus'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 800;
-  --kit-hero-tracking: -0.04em;
-  --kit-display: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 700;
-  --kit-heading-tracking: -0.025em;
-  --kit-card-radius: 0;
-  --kit-card-radius-sm: 0;
-  --kit-control-radius: 0;
-  --kit-btn-radius: 0;
-  --kit-tool-radius: 0;
-}
-/* Firm ink rules round every card. */
-[data-style='bauhaus'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  border-width: 2px;
-  border-color: var(--color-text-primary);
-}
-[data-style='bauhaus'] :is(.ed-label, [data-ui='eyebrow'], [data-ui='stat-label']) {
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-/* ═══ Arcade ═══════════════════════════════════════════════════════════════ */
-[data-style='arcade'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 700;
-  --kit-hero-tracking: 0;
-  --kit-display: 'Pixelify Sans Variable', 'Pixelify Sans', ui-monospace, monospace;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 600;
-  --kit-heading-tracking: 0;
-  --kit-card-radius: 0;
-  --kit-card-radius-sm: 0;
-  --kit-control-radius: 0;
-  --kit-btn-radius: 0;
-  --kit-tool-radius: 0;
-}
-/* Pixel corners: every card and button has its corners notched out, like a sprite. */
-[data-style='arcade'] :is(.ed-card, .ed-card-sm, .ed-oat, .ed-feature, [data-ui='card'], .nx-panel, .desk-weather),
-[data-style='arcade'] :is([data-ui='button'], .ed-btn, .nx-btn, .nx-cta) {
-  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
-}
-[data-style='arcade'] :is([data-ui='card'], .ed-card, .ed-card-sm) {
-  border-width: 2px;
-}
-[data-style='arcade'] .ed-label,
-[data-style='arcade'] [data-ui='eyebrow'] {
-  font-family: var(--kit-display);
-  letter-spacing: 0.06em;
-}
-
-
-/* ═══ Blueprint ════════════════════════════════════════════════════════════ */
-[data-style='blueprint'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 600;
-  --kit-hero-tracking: -0.05em;
-  --kit-display: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 500;
-  --kit-heading-tracking: -0.03em;
-  --kit-card-radius: 0;
-  --kit-card-radius-sm: 0;
-  --kit-control-radius: 0.125rem;
-  --kit-btn-radius: 0;
-  --kit-tool-radius: 0.125rem;
-  --bp-grid: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
-  /* The drafting grid under the drawings. */
-  --paper-image: linear-gradient(var(--bp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
-  --paper-size: 24px 24px;
-}
-/* Corner ticks on every card, like registration marks. */
-[data-style='blueprint'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  background-image:
-    linear-gradient(var(--color-text-primary), var(--color-text-primary)), linear-gradient(var(--color-text-primary), var(--color-text-primary)),
-    linear-gradient(var(--color-text-primary), var(--color-text-primary)), linear-gradient(var(--color-text-primary), var(--color-text-primary));
-  background-size: 10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px;
-  background-position: 0 0, 0 0, 100% 100%, 100% 100%;
-  background-repeat: no-repeat;
-}
-[data-style='blueprint'] :is(.ed-label, [data-ui='eyebrow'], [data-ui='stat-label']) {
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-}
-
-
-/* ═══ Kerala ═══════════════════════════════════════════════════════════════ */
-[data-style='kerala'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 560;
-  --kit-hero-tracking: -0.02em;
-  --kit-display: 'Newsreader Variable', 'Newsreader', ui-serif, Georgia, serif;
-  --kit-read: 'Newsreader Variable', 'Newsreader', ui-serif, Georgia, serif;
-  --kit-heading-weight: 540;
-  --kit-heading-tracking: -0.01em;
-  --kit-card-radius: 1.5rem;
-  --kit-card-radius-sm: 1rem;
-  --kit-control-radius: 0.875rem;
-  /* A palm leaf: two round corners, two pointed. */
-  --kit-btn-radius: 1.25rem 0.3rem 1.25rem 0.3rem;
-  --kit-tool-radius: 0.75rem 0.2rem 0.75rem 0.2rem;
-}
-[data-style='kerala'] :is(h1, h2, .ed-title, .ed-h2, .nr-title) {
-  font-style: italic;
-}
-
-/* ═══ Cosmos ═══════════════════════════════════════════════════════════════ */
-[data-style='cosmos'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 700;
-  --kit-hero-tracking: -0.04em;
-  --kit-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --kit-read: var(--font-body);
-  --kit-heading-weight: 600;
-  --kit-heading-tracking: -0.025em;
-  --kit-card-radius: 1.25rem;
-  --kit-card-radius-sm: 0.875rem;
-  --kit-control-radius: 999px;
-  --kit-btn-radius: 999px;
-  --kit-tool-radius: 999px;
-}
-/* Instruments: a fine inner rule inside every card. */
-[data-style='cosmos'] :is(.ed-card, [data-ui='card'], .nx-panel) {
-  box-shadow: inset 0 0 0 3px var(--color-bg-surface), inset 0 0 0 4px color-mix(in oklab, var(--color-accent-brand) 28%, transparent);
-}
-[data-style='cosmos'] :is(.ed-label, [data-ui='eyebrow'], [data-ui='stat-label']) {
-  font-family: var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-/* ═══ Ghats ════════════════════════════════════════════════════════════════ */
-[data-style='ghats'] {
-  --kit-hero: var(--kit-display);
-  --kit-hero-weight: 600;
-  --kit-hero-tracking: -0.025em;
-  --kit-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
-  --kit-read: 'Literata Variable', 'Literata', ui-serif, Georgia, serif;
-  --kit-heading-weight: 560;
-  --kit-heading-tracking: -0.015em;
-  --kit-card-radius: 1.125rem;
-  --kit-card-radius-sm: 0.75rem;
-  --kit-control-radius: 0.75rem;
-  /* A temple arch over each button. */
-  --kit-btn-radius: 1.5rem 1.5rem 0.3rem 0.3rem;
-  --kit-tool-radius: 0.875rem 0.875rem 0.2rem 0.2rem;
-}
-[data-style='ghats'] :is(h1, h2, .ed-title, .ed-h2, .ed-display-serif, .nr-title) {
-  font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 96;
-}
-
-/* Himalaya's featured spread is snow-cool, not tinted with the saffron accent. */
-[data-style='himalaya'] {
-  --ed-feature: color-mix(in oklab, var(--color-text-primary) 4%, var(--color-bg-surface));
+/* Dark mode: deep obsidian + 1px specular top-edge highlight */
+[data-style='nexora'][data-mode='dark'] :is(.ed-card, [data-ui='card'], .nx-panel, .card) {
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 8px 24px -12px oklch(0 0 0 / 0.45);
+  transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
