@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Free space as a bit vector",
  "width": 640,
- "height": 196,
+ "height": 221,
  "narrow": {
   "width": 340,
-  "height": 196,
+  "height": 205,
   "below": 560
  },
  "intro": "One bit per disk block: 1 = used, 0 = free. Watch the 16-bit vector change as blocks are allocated and freed.",
@@ -59,7 +59,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 170,
+   "y": 195.0,
    "text": "",
    "size": 13,
    "anchor": "middle",
@@ -67,6 +67,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
+    "y": 179.5,
     "size": 11
    }
   }

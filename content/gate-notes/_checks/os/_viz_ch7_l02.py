@@ -226,7 +226,7 @@ def linked():
             els.append(AR(f"a{a}", f"n{a}", f"n{b}"))
         els.append(B("fcb", (W - 150) / 2, 268 if wide else 250, 150, 34,
                      "FCB: head = b7", "accent", "accent", True, 12 if wide else 11))
-        els.append(AR("ah", "fcb", "n7", "head"))
+        els.append(AR("ah", "fcb", "n7"))  # the FCB box already says "head = b7"
         els.append(T("note", W / 2, 340 if wide else 330, "", 13 if wide else 11, anchor="middle"))
         acc = [F.linked_accesses_to_block(k) for k in range(5)]
         steps = []
@@ -580,7 +580,7 @@ def bitmap():
         m = 40 if wide else 14
         cell = (W - 2 * m) / n
         by = 110
-        ny = by + 60
+        ny = by + cell + 50  # clear of the block numbers under the bits
         els = [
             T("hd", W / 2, 40, "free-space management: the bit vector (bit map)", 13 if wide else 11,
               anchor="middle", weight="bold"),
@@ -886,7 +886,7 @@ def pyq2025():
             ["blocks", "ceil(1048576/65532)", f"{p['blocks']}"],
             ["space", f"{p['blocks']} x 65532", f"{p['blocks']*usable} B"],
             ["internal frag", "allocated - file", f"{p['frag']} B"],
-            ["note", "pointer is bookkeeping", "not counted"]]
+            ["pointer", "4 B per block", "not waste"]]
     caps = [
         "GATE 2025-1 Q41: linked allocation on a disk with 64 KiB blocks; each data block reserves 4 bytes for the next pointer (the last block's NULL pointer also takes 4 bytes). A 1 MiB file is stored. Space wasted by internal fragmentation? (NAT, integer)",
         "Each block can hold 65536 - 4 = 65,532 bytes of file data; the 4-byte pointer is bookkeeping, not fragmentation.",

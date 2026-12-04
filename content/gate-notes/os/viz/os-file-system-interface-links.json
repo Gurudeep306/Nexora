@@ -5,7 +5,7 @@
  "height": 360,
  "narrow": {
   "width": 340,
-  "height": 510,
+  "height": 360,
   "below": 560
  },
  "intro": "ln file1 file2 makes a HARD link: a second directory entry pointing at the SAME inode, link count 2. ln -s file1 link1 makes a SYMBOLIC link: a NEW small file whose content is the path 'file1'.",
@@ -42,7 +42,7 @@
    "mono": true,
    "narrow": {
     "x": 10,
-    "cellW": 160
+    "cellW": 76
    }
   },
   {
@@ -56,8 +56,7 @@
    "mono": false,
    "weight": "bold",
    "narrow": {
-    "x": 10,
-    "y": 240,
+    "x": 200,
     "size": 11
    }
   },
@@ -75,7 +74,6 @@
    "size": 12,
    "narrow": {
     "x": 200,
-    "y": 260,
     "w": 130,
     "size": 10
    }
@@ -94,7 +92,6 @@
    "size": 12,
    "narrow": {
     "x": 200,
-    "y": 320,
     "w": 130,
     "size": 10
    }
@@ -113,7 +110,6 @@
    "size": 12,
    "narrow": {
     "x": 200,
-    "y": 380,
     "w": 130,
     "size": 10
    }
@@ -151,7 +147,6 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 480,
     "size": 11
    }
   }

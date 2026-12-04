@@ -147,7 +147,7 @@
     {
      "id": "note",
      "set": {
-      "text": "The kernel's I/O subsystem sits between the file system and "
+      "text": "kernel I/O subsystem: shared services"
      }
     }
    ]
@@ -158,7 +158,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Name resolution: a path like /dev/sda1 or a file name is map",
+      "text": "name -> device number -> driver",
       "tone": "accent"
      }
     },
@@ -177,7 +177,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Buffer cache: recently used disk blocks stay in memory, so r",
+      "text": "buffer cache: repeat reads hit RAM",
       "tone": "accent"
      }
     },
@@ -196,7 +196,7 @@
     {
      "id": "note",
      "set": {
-      "text": "I/O scheduling: requests to the same device are reordered (e",
+      "text": "I/O scheduling: reorder to cut seeks",
       "tone": "accent"
      }
     },
@@ -215,7 +215,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Error handling: a failed command is retried, then the sector",
+      "text": "errors: retry, remap, then report",
       "tone": "accent"
      }
     },
@@ -234,7 +234,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Protection: device files in /dev are files with permission b",
+      "text": "protection: /dev files have permissions",
       "tone": "accent"
      }
     },
@@ -253,7 +253,7 @@
     {
      "id": "note",
      "set": {
-      "text": "Spooling: output for a slow device (a line printer) is writt",
+      "text": "spooling: slow device fed from disk",
       "tone": "accent"
      }
     },

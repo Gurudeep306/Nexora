@@ -317,7 +317,7 @@ def dir_single_two():
                      "patches": [{"id": "u2", "set": {"rows": [["u2 files"], ["notes"]], "highlight": [[1, 0]]}},
                                  {"id": "note", "set": {"text": "/u2/notes coexists with /u1/notes", "tone": "success"}}]},
                     {"caption": "Cost of two levels: every lookup starts at the MFD, so a path is longer and the MFD must be searched first. Benefit: per-user namespaces and per-user quotas. This is the scheme of early personal computers.",
-                     "patches": [{"id": "note", "set": {"text": "lookup: MFD first, then the UFD — longer paths, private names"}}]},
+                     "patches": [{"id": "note", "set": {"text": "MFD first, then the UFD"}}]},
                     {"caption": "Summary: single-level = one global list (name clashes); two-level = MFD of users + one UFD each (names unique per user, paths like /u1/notes). Tree-structured directories generalise this to many levels.",
                      "patches": [{"id": "note", "set": {"text": "single-level: clashes | two-level: /user/name", "weight": "bold", "tone": "success"}}]},
                 ]}
@@ -438,18 +438,18 @@ def links():
         rows = [["name", "inode"], ["file1", "#1"], ["file2", "#1"], ["link1", "#3"]]
         els = [
             T("dl", dx, 60, "directory entries", 12 if wide else 11, weight="bold"),
-            TB("dt", dx, 80, (W - 2 * dx) / 2 - 100 if wide else (W - 2 * dx) / 2, 26, [rows[0]]),
-            T("il", ix if wide else dx, 60 if wide else 240, "inodes (FCBs)", 12 if wide else 11, weight="bold"),
-            B("i1", ix, 80 if wide else 260, iw, 46, "#1 file  links=1", "muted", "none", True, 12 if wide else 10),
-            B("i2", ix, 140 if wide else 320, iw, 46, "#2 file  links=1", "muted", "none", True, 12 if wide else 10),
-            B("i3", ix, 200 if wide else 380, iw, 46, "#3 symlink -> file1", "muted", "none", True, 12 if wide else 10),
+            TB("dt", dx, 80, (W - 2 * dx) / 2 - 100 if wide else 76, 26, [rows[0]]),
+            T("il", ix, 60, "inodes (FCBs)", 12 if wide else 11, weight="bold"),
+            B("i1", ix, 80, iw, 46, "#1 file  links=1", "muted", "none", True, 12 if wide else 10),
+            B("i2", ix, 140, iw, 46, "#2 file  links=1", "muted", "none", True, 12 if wide else 10),
+            B("i3", ix, 200, iw, 46, "#3 symlink -> file1", "muted", "none", True, 12 if wide else 10),
             AR("a1", "dt", "i1"),
             AR("a2", "dt", "i1"),
             AR("a3", "dt", "i3"),
-            T("note", W / 2, 320 if wide else 480, "", 13 if wide else 11, anchor="middle"),
+            T("note", W / 2, 320, "", 13 if wide else 11, anchor="middle"),
         ]
         return {"title": "Hard link vs symbolic link: two names, one inode",
-                "height": 360 if wide else 510,
+                "height": 360,
                 "intro": "ln file1 file2 makes a HARD link: a second directory entry pointing at the SAME inode, link count 2. ln -s file1 link1 makes a SYMBOLIC link: a NEW small file whose content is the path 'file1'.",
                 "elements": els, "steps": [
                     {"caption": "Create file1: directory entry file1 -> inode #1, a regular file with links = 1. The name and the inode are separate things — the name lives in the directory, the data in the inode.",
