@@ -115,20 +115,20 @@ export default function ProfilePage() {
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={cn('relative shrink-0 cursor-pointer px-4 py-3 text-sm font-medium transition-colors', tab === t.id ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary')}
+                className={cn('relative shrink-0 cursor-pointer px-3.5 py-2.5 text-[13.5px] font-medium transition-colors', tab === t.id ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary')}
               >
                 {t.label}
-                {tab === t.id && <motion.span layoutId="profile-tab" className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent-brand" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+                {tab === t.id && <motion.span layoutId="profile-tab" className="absolute inset-x-2.5 -bottom-px h-[2px] rounded-full bg-accent-brand" transition={{ type: 'spring', stiffness: 520, damping: 42 }} />}
               </button>
             ))}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}>
+            <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
               {tab === 'overview' && show && <Overview show={show} accent={ACCENTS[data.profile.accent]?.color} isSelf={isSelf} onAll={() => setTab('achievements')} />}
               {(tab === 'posts' || tab === 'media') && <UserPosts username={data.profile.username} tab={tab} pinned={show?.pinned} />}
               {tab === 'replies' && <UserReplies username={data.profile.username} />}
               {tab === 'achievements' && show?.achievements && (
-                <Folio kicker="The shelf" title={`${show.achievements.filter((a) => a.unlocked_at).length} of ${show.achievements.length} seals earned`}>
+                <Folio kicker="Achievements" title={`${show.achievements.filter((a) => a.unlocked_at).length} of ${show.achievements.length} unlocked`}>
                   <div className="pf-shelf">
                     {show.achievements.map((a) => (
                       <Seal key={a.id} a={a} />
@@ -146,18 +146,18 @@ export default function ProfilePage() {
 
 function ProfileSkeleton() {
   return (
-    <div className="mx-auto max-w-5xl space-y-5" aria-busy="true" aria-label="Loading profile">
-      <Skeleton className="h-44 w-full rounded-2xl sm:h-56" />
-      <div className="flex items-end gap-4 px-4">
-        <Skeleton className="-mt-14 size-28 rounded-full" />
+    <div className="mx-auto max-w-6xl space-y-5" aria-busy="true" aria-label="Loading profile">
+      <Skeleton className="h-36 w-full rounded-xl sm:h-44" />
+      <div className="flex items-end gap-4 px-5">
+        <Skeleton className="-mt-12 size-24 rounded-xl" />
         <div className="flex-1 space-y-2">
-          <Skeleton className="h-6 w-48" />
-          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-6 w-48 rounded-md" />
+          <Skeleton className="h-4 w-32 rounded-md" />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-24" />
+          <Skeleton key={i} className="h-24 rounded-[10px]" />
         ))}
       </div>
     </div>
@@ -187,9 +187,6 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
   const name = p.display_name || p.username
   const accent = ACCENTS[p.accent]?.color ?? ACCENTS.brand.color
   const journal = isJournalKit(useTheme().shown.style)
-  // A chosen cover becomes the stage: actions and the note card sit on it,
-  // and the portrait overlaps its lower edge. Plain keeps the quiet layout.
-  const hasCover = false
 
   const relate = async (kind: 'mute' | 'block', on: boolean) => {
     try {
@@ -205,85 +202,81 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
 
   const uploadedCover = p.cover?.startsWith('/uploads/') ? p.cover : null
   const portrait = (
-    <div className="relative -mt-12 sm:-mt-14 shrink-0">
-      <div className="rounded-2xl p-[2.5px] shadow-sm" style={{ background: `linear-gradient(135deg, ${accent}, var(--color-accent-brand))` }}>
-        <div className="rounded-[14px] bg-bg-surface p-[3px]">
-          <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-24 sm:[&_img]:size-28 [&_img]:rounded-xl" online={p.status === 'online'} />
-        </div>
+    <div className="relative -mt-11 shrink-0 sm:-mt-12">
+      <div className="rounded-[14px] border border-border-strong bg-bg-surface p-[3px] shadow-sm">
+        <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-20 [&_img]:rounded-[10px] sm:[&_img]:size-24" online={p.status === 'online'} />
       </div>
-      {stats && <RankGlyph level={stats.level.level} size={32} className="absolute -right-1.5 -bottom-1.5" />}
+      {stats && <RankGlyph level={stats.level.level} size={28} className="absolute -right-1.5 -bottom-1.5" />}
     </div>
   )
 
   return (
-    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="pf-hero card overflow-hidden" aria-label={`${name}'s profile`}>
+    <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }} className="pf-hero card overflow-hidden rounded-xl border border-border bg-bg-surface" aria-label={`${name}'s profile`}>
       <div
-        className="relative h-32 w-full overflow-hidden border-b border-border sm:h-40"
+        className="relative h-28 w-full overflow-hidden border-b border-border sm:h-36"
         style={
           uploadedCover
             ? { backgroundImage: `url(${uploadedCover})`, backgroundSize: 'cover', backgroundPosition: 'center' }
             : {
-                backgroundColor: 'var(--color-bg-raised)',
-                backgroundImage: `radial-gradient(ellipse 70% 90% at 15% 10%, color-mix(in oklab, ${accent} 24%, transparent), transparent 65%), radial-gradient(ellipse 60% 80% at 88% 90%, color-mix(in oklab, var(--color-accent-brand) 18%, transparent), transparent 60%)`,
+                backgroundColor: 'var(--color-bg-surface-2)',
+                backgroundImage: `radial-gradient(ellipse 65% 90% at 12% 0%, color-mix(in oklab, ${accent} 16%, transparent), transparent 65%), radial-gradient(ellipse 55% 80% at 90% 100%, color-mix(in oklab, var(--color-accent-brand) 10%, transparent), transparent 60%)`,
               }
         }
       />
-      <div className="relative px-5 pb-6 sm:px-7">
+      <div className="relative px-5 pb-5 sm:px-6">
         <div className="pf-hero-top flex flex-wrap items-end justify-between gap-3">
-          {!hasCover && portrait}
-          {!hasCover && (
-            <div className="pf-actions flex flex-wrap items-center gap-2 pt-3">
-              {isSelf ? (
-                <>
-                  <Button variant="subtle" size="sm" className="rounded-full" onClick={() => setSharing(true)}>
-                    <QrCode /> Share
+          {portrait}
+          <div className="pf-actions flex flex-wrap items-center gap-2 pt-3">
+            {isSelf ? (
+              <>
+                <Button variant="subtle" size="sm" className="rounded-md" onClick={() => setSharing(true)}>
+                  <QrCode /> Share
+                </Button>
+                <Button size="sm" className="rounded-md" onClick={() => setEditing(true)}>
+                  <PenLine /> Edit profile
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="Share profile" onClick={() => setSharing(true)}>
+                  <QrCode />
+                </Button>
+                {!relation.blockedByMe && !relation.blocksMe && (
+                  <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label={`Message ${name}`} onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
+                    <MessageSquare />
                   </Button>
-                  <Button size="sm" className="rounded-full" onClick={() => setEditing(true)}>
-                    <PenLine /> Edit profile
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label="Share profile" onClick={() => setSharing(true)}>
-                    <QrCode />
-                  </Button>
-                  {!relation.blockedByMe && !relation.blocksMe && (
-                    <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label={`Message ${name}`} onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
-                      <MessageSquare />
+                )}
+                <Menu>
+                  <MenuTrigger asChild>
+                    <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="More options">
+                      <MoreHorizontal />
                     </Button>
-                  )}
-                  <Menu>
-                    <MenuTrigger asChild>
-                      <Button variant="subtle" size="icon-sm" className="rounded-full" aria-label="More options">
-                        <MoreHorizontal />
-                      </Button>
-                    </MenuTrigger>
-                    <MenuContent>
-                      <MenuItem icon={<Link2 />} onSelect={() => void navigator.clipboard?.writeText(`${window.location.origin}/u/${p.username}`).then(() => toast.success('Link copied'))}>
-                        Copy profile link
-                      </MenuItem>
-                      <MenuSeparator />
-                      <MenuItem icon={<VolumeX />} onSelect={() => void relate('mute', !relation.muted)}>
-                        {relation.muted ? 'Unmute' : 'Mute'} @{p.username}
-                      </MenuItem>
-                      <MenuItem icon={<Ban />} onSelect={() => (relation.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
-                        {relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
-                      </MenuItem>
-                      <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
-                        Report profile
-                      </MenuItem>
-                    </MenuContent>
-                  </Menu>
-                  {socialOn && !relation.blockedByMe && !relation.blocksMe && <FollowButton username={p.username} state={relation.following} onChange={onChanged} size="md" />}
-                </>
-              )}
-            </div>
-          )}
+                  </MenuTrigger>
+                  <MenuContent>
+                    <MenuItem icon={<Link2 />} onSelect={() => void navigator.clipboard?.writeText(`${window.location.origin}/u/${p.username}`).then(() => toast.success('Link copied'))}>
+                      Copy profile link
+                    </MenuItem>
+                    <MenuSeparator />
+                    <MenuItem icon={<VolumeX />} onSelect={() => void relate('mute', !relation.muted)}>
+                      {relation.muted ? 'Unmute' : 'Mute'} @{p.username}
+                    </MenuItem>
+                    <MenuItem icon={<Ban />} onSelect={() => (relation.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
+                      {relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
+                    </MenuItem>
+                    <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
+                      Report profile
+                    </MenuItem>
+                  </MenuContent>
+                </Menu>
+                {socialOn && !relation.blockedByMe && !relation.blocksMe && <FollowButton username={p.username} state={relation.following} onChange={onChanged} size="md" />}
+              </>
+            )}
+          </div>
         </div>
 
-        <div className="pf-hero-info mt-3">
+        <div className="pf-hero-info mt-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="pf-name font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-[28px]">{name}</h1>
+            <h1 className="pf-name font-display text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">{name}</h1>
             <UserBadges username={p.username} role={p.role} verified={p.verified} variant="full" />
             {p.team_title && <span className="pf-team">{p.team_title}</span>}
           </div>
@@ -293,121 +286,64 @@ function ProfileHero({ data, stats, days, isSelf, onChanged }: { data: ProfileRe
             </div>
           )}
           {stats && journal && <RankBadge level={stats.level.level} size="sm" className="mt-2" />}
-          <p className="pf-handle mt-0.5 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+          <p className="pf-handle mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
             <span>@{p.username}</span>
-            {p.pronouns && <span>· {p.pronouns}</span>}
-            {relation.followsMe && <span className="rounded-md bg-bg-surface-3 px-1.5 py-0.5 text-[11px] font-medium text-text-secondary">Follows you</span>}
+            {p.pronouns && <span className="font-sans">· {p.pronouns}</span>}
+            {relation.followsMe && <span className="rounded-[6px] border border-border bg-bg-surface-2 px-1.5 py-0.5 font-sans text-[11px] font-medium text-text-secondary">Follows you</span>}
             {p.visibility === 'followers' && (
-              <span className="inline-flex items-center gap-1 text-xs">
+              <span className="inline-flex items-center gap-1 font-sans text-xs">
                 <Lock className="size-3" /> Private
               </span>
             )}
           </p>
-          {!hasCover && (
-            <>
-              {p.bio ? (
-                <RichText text={p.bio} className="pf-bio mt-3 max-w-2xl space-y-1 text-[15px] leading-relaxed text-text-primary" />
-              ) : (
-                isSelf && (
-                  <button type="button" onClick={() => setEditing(true)} className="pf-bio-empty mt-3 cursor-pointer text-sm text-text-muted italic hover:text-text-primary hover:underline">
-                    Add a bio — tell people what you're learning.
-                  </button>
-                )
-              )}
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-text-secondary">
-                {p.location && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="size-4 text-text-muted" /> {p.location}
-                  </span>
-                )}
-                {p.website && (
-                  <a href={p.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
-                    <Link2 className="size-4" /> {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                  </a>
-                )}
-                {p.links.map((l) => (
-                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
-                    {l.label || l.url.replace(/^https?:\/\//, '')}
-                  </a>
-                ))}
-                <span className="pf-joined inline-flex items-center gap-1.5">
-                  <CalendarDays className="size-4 text-text-muted" /> Joined {formatDate(p.created_at)}
-                </span>
-              </div>
-            </>
+          {p.bio ? (
+            <RichText text={p.bio} className="pf-bio mt-3 max-w-2xl space-y-1 text-[14.5px] leading-relaxed text-text-primary" />
+          ) : (
+            isSelf && (
+              <button type="button" onClick={() => setEditing(true)} className="pf-bio-empty mt-3 cursor-pointer text-sm text-text-muted hover:text-text-primary hover:underline">
+                Add a bio — tell people what you're learning.
+              </button>
+            )
           )}
-          {!hasCover && (
-            <div className="pf-counts mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-              {socialOn && (
-                <>
-                  <button type="button" onClick={() => setPeople('following')} className="cursor-pointer hover:underline" disabled={data.locked}>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.following}</strong> <span className="text-text-secondary">Following</span>
-                  </button>
-                  <button type="button" onClick={() => setPeople('followers')} className="cursor-pointer hover:underline" disabled={data.locked}>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.followers}</strong> <span className="text-text-secondary">{p.counts.followers === 1 ? 'Follower' : 'Followers'}</span>
-                  </button>
-                  <span>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.posts}</strong> <span className="text-text-secondary">Posts</span>
-                  </span>
-                </>
-              )}
-              <span>
-                <strong className="font-semibold text-text-primary tabular-nums">{p.counts.friends}</strong> <span className="text-text-secondary">Friends</span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-text-secondary">
+            {p.location && (
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="size-3.5 text-text-muted" /> {p.location}
               </span>
-            </div>
-          )}
-        </div>
-        {hasCover && (
-          <div className="pf-cover-note">
-            {p.bio ? (
-              <RichText text={p.bio} className="pf-bio mt-3 max-w-2xl space-y-1 text-[15px] leading-relaxed text-text-primary" />
-            ) : (
-              isSelf && (
-                <button type="button" onClick={() => setEditing(true)} className="pf-bio-empty mt-3 cursor-pointer text-sm text-text-muted italic hover:text-text-primary hover:underline">
-                  Add a bio — tell people what you're learning.
-                </button>
-              )
             )}
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-text-secondary">
-              {p.location && (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-4 text-text-muted" /> {p.location}
-                </span>
-              )}
-              {p.website && (
-                <a href={p.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
-                  <Link2 className="size-4" /> {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                </a>
-              )}
-              {p.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
-                  {l.label || l.url.replace(/^https?:\/\//, '')}
-                </a>
-              ))}
-              <span className="pf-joined inline-flex items-center gap-1.5">
-                <CalendarDays className="size-4 text-text-muted" /> Joined {formatDate(p.created_at)}
-              </span>
-            </div>
-            <div className="pf-counts pf-stage-counts mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-              {socialOn && (
-                <>
-                  <button type="button" onClick={() => setPeople('following')} className="cursor-pointer hover:underline" disabled={data.locked}>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.following}</strong> <span className="text-text-secondary">Following</span>
-                  </button>
-                  <button type="button" onClick={() => setPeople('followers')} className="cursor-pointer hover:underline" disabled={data.locked}>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.followers}</strong> <span className="text-text-secondary">{p.counts.followers === 1 ? 'Follower' : 'Followers'}</span>
-                  </button>
-                  <span>
-                    <strong className="font-semibold text-text-primary tabular-nums">{p.counts.posts}</strong> <span className="text-text-secondary">Posts</span>
-                  </span>
-                </>
-              )}
-              <span>
-                <strong className="font-semibold text-text-primary tabular-nums">{p.counts.friends}</strong> <span className="text-text-secondary">Friends</span>
-              </span>
-            </div>
+            {p.website && (
+              <a href={p.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
+                <Link2 className="size-3.5" /> {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              </a>
+            )}
+            {p.links.map((l) => (
+              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-1.5 hover:underline" style={{ color: accent }}>
+                {l.label || l.url.replace(/^https?:\/\//, '')}
+              </a>
+            ))}
+            <span className="pf-joined inline-flex items-center gap-1.5">
+              <CalendarDays className="size-3.5 text-text-muted" /> Joined {formatDate(p.created_at)}
+            </span>
           </div>
-        )}
+          <div className="pf-counts mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-border pt-3.5 text-[13px]">
+            {socialOn && (
+              <>
+                <button type="button" onClick={() => setPeople('following')} className="cursor-pointer hover:underline" disabled={data.locked}>
+                  <strong className="font-semibold text-text-primary tabular-nums">{p.counts.following}</strong> <span className="text-text-secondary">Following</span>
+                </button>
+                <button type="button" onClick={() => setPeople('followers')} className="cursor-pointer hover:underline" disabled={data.locked}>
+                  <strong className="font-semibold text-text-primary tabular-nums">{p.counts.followers}</strong> <span className="text-text-secondary">{p.counts.followers === 1 ? 'Follower' : 'Followers'}</span>
+                </button>
+                <span>
+                  <strong className="font-semibold text-text-primary tabular-nums">{p.counts.posts}</strong> <span className="text-text-secondary">Posts</span>
+                </span>
+              </>
+            )}
+            <span>
+              <strong className="font-semibold text-text-primary tabular-nums">{p.counts.friends}</strong> <span className="text-text-secondary">Friends</span>
+            </span>
+          </div>
+        </div>
       </div>
 
       <Suspense fallback={null}>
@@ -476,21 +412,21 @@ function Overview({ show, accent, isSelf, onAll }: { show: Showcase; accent?: st
   const sentence = calendarSentence(show.heatmap, s?.streak.best ?? 0)
   const [allActivity, setAllActivity] = useState(false)
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {pinned.length > 0 && (
         <section aria-label="Pinned" className="space-y-3">
           {pinned.map((p, i) =>
             p.type === 'post' ? (
               <PostCard key={`p${p.post.id}`} post={p.post} pinned onChange={(np: Post) => setPinned((cur) => cur.map((x, j) => (j === i ? { type: 'post', post: np } : x)))} onRemove={() => setPinned((cur) => cur.filter((_, j) => j !== i))} />
             ) : (
-              <div key={`a${p.achievement.id}`} className="card flex items-center gap-4 p-4">
+              <div key={`a${p.achievement.id}`} className="card flex items-center gap-4 rounded-xl border border-border bg-bg-surface p-4">
                 <div className="w-28 shrink-0">
                   <BadgeCard a={p.achievement} compact />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold tracking-wider text-text-muted uppercase">Pinned achievement</p>
-                  <p className="font-display text-lg font-semibold text-text-primary">{p.achievement.title}</p>
-                  <p className="text-sm text-text-secondary">{p.achievement.description}</p>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-text-muted uppercase">Pinned achievement</p>
+                  <p className="mt-0.5 font-display text-base font-semibold tracking-tight text-text-primary">{p.achievement.title}</p>
+                  <p className="mt-0.5 text-sm text-text-secondary">{p.achievement.description}</p>
                 </div>
               </div>
             ),
@@ -508,23 +444,23 @@ function Overview({ show, accent, isSelf, onAll }: { show: Showcase; accent?: st
           )}
           <div className="pf-craft">
             {s && (
-              <Folio kicker="Craft" title="Problems by difficulty">
+              <Folio kicker="Breakdown" title="Problems by difficulty">
                 <DifficultyMultiples d={s.difficulty} />
               </Folio>
             )}
-            <Folio kicker="Craft" title="Languages">
+            <Folio kicker="Stack" title="Languages">
               <LanguageList langs={show.languages ?? []} />
             </Folio>
           </div>
-          <Folio kicker="Craft" title="Topics">
+          <Folio kicker="Mastery" title="Topics">
             <TopicBars topics={show.topics ?? []} />
           </Folio>
           <Folio
-            kicker="Field notes"
+            kicker="Activity"
             title="Recent activity"
             action={
               (show.timeline?.length ?? 0) > TIMELINE_SHOWN ? (
-                <button type="button" className="ed-link pf-folio-link" onClick={() => setAllActivity((v) => !v)} aria-expanded={allActivity}>
+                <button type="button" className="pf-folio-link" onClick={() => setAllActivity((v) => !v)} aria-expanded={allActivity}>
                   {allActivity ? 'Show fewer' : `Show all ${show.timeline!.length}`}
                 </button>
               ) : undefined
@@ -533,7 +469,7 @@ function Overview({ show, accent, isSelf, onAll }: { show: Showcase; accent?: st
             <Timeline items={allActivity ? (show.timeline ?? []) : (show.timeline ?? []).slice(0, TIMELINE_SHOWN)} />
           </Folio>
         </div>
-        <aside className="pf-rail" aria-label="Rank, seals and linked accounts">
+        <aside className="pf-rail" aria-label="Rank, achievements and linked accounts">
           {s && <RankCard s={s} />}
           <Shelf achievements={show.achievements ?? []} onAll={onAll} />
           <Bridge linked={show.linked ?? []} isSelf={isSelf} />
