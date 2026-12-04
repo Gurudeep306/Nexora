@@ -51,84 +51,112 @@ export default function GateCbtPage() {
       title="Official mock papers"
       subtitle="Sit a past paper as a timed computer-based test — the exam console’s palette, mark for review, calculator and official negative marking. Answers open after you submit."
       actions={
-        <Link to={GATE_ROUTES.tests} aria-label="Custom test" className="btn-secondary inline-flex items-center gap-2 !px-3 !py-2 !text-[13px]">
-          <Icon name="sliders" className="size-4" /> <span className="hidden sm:inline" aria-hidden="true">Custom test</span>
+        <Link
+          to={GATE_ROUTES.tests}
+          aria-label="Custom test"
+          className="btn-secondary inline-flex items-center gap-2 !rounded-[6px] !px-3 !py-2 !text-[13px]"
+        >
+          <Icon name="sliders" className="size-4" />{' '}
+          <span className="hidden sm:inline" aria-hidden="true">
+            Custom test
+          </span>
         </Link>
       }
     >
-    <div className="space-y-5 pb-28">
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-10 min-w-0 flex-1 basis-56 items-center gap-2 rounded-xl border border-border-input bg-bg-field px-3 focus-within:border-accent-brand">
-          <Search className="size-4 text-text-muted" />
-          <span className="sr-only">Find a paper</span>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a paper — e.g. 2019, DA" className="min-w-0 flex-1 bg-transparent text-[14px] text-text-primary outline-none placeholder:text-text-muted" />
-        </label>
-        <div className="flex h-10 items-center rounded-xl border border-border bg-bg-surface p-0.5" role="radiogroup" aria-label="Exam">
-          {EXAMS.map((e) => (
-            <button
-              key={e}
-              type="button"
-              role="radio"
-              aria-checked={exam === e}
-              onClick={() => setExam(e)}
-              className={cn('h-full rounded-[10px] px-3 text-[13px]', exam === e ? 'bg-bg-surface-3 font-semibold text-text-primary' : 'text-text-muted hover:text-text-primary')}
-            >
-              {e === 'ALL' ? 'All' : e}
-            </button>
-          ))}
+      <div className="space-y-6 pb-28">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="flex h-10 min-w-0 flex-1 basis-56 items-center gap-2 rounded-[6px] border border-border-input bg-bg-field px-3 transition-colors focus-within:border-accent-brand">
+            <Search className="size-4 shrink-0 text-text-muted" />
+            <span className="sr-only">Find a paper</span>
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Find a paper — e.g. 2019, DA"
+              className="min-w-0 flex-1 bg-transparent text-[14px] text-text-primary outline-none placeholder:text-text-muted"
+            />
+          </label>
+          <div
+            className="flex h-10 items-center rounded-[6px] border border-border bg-bg-surface p-0.5"
+            role="radiogroup"
+            aria-label="Exam"
+          >
+            {EXAMS.map((e) => (
+              <button
+                key={e}
+                type="button"
+                role="radio"
+                aria-checked={exam === e}
+                onClick={() => setExam(e)}
+                className={cn(
+                  'h-full rounded-[4px] px-3 text-[13px] transition-colors',
+                  exam === e
+                    ? 'bg-bg-surface-3 font-semibold text-text-primary'
+                    : 'text-text-muted hover:text-text-primary',
+                )}
+              >
+                {e === 'ALL' ? 'All' : e}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {meta.loading && !meta.data ? (
-        <LoadingBlock rows={6} />
-      ) : meta.error ? (
-        <ErrorState message={meta.error} onRetry={meta.refetch} />
-      ) : byYear.length === 0 ? (
-        <div className="card">
-          <EmptyState icon="search" title="No papers match" description="Try another year or exam." />
-        </div>
-      ) : (
-        <div className="space-y-5">
-          {byYear.map(([year, papers]) => (
-            <section key={year} aria-labelledby={`y${year}`}>
-              <h2 id={`y${year}`} className="mb-2 px-1 font-mono text-[13px] font-semibold text-text-muted">
-                {year}
-              </h2>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {papers.map((p) => {
-                  const left = savedAttempt(p.id)
-                  return (
-                    <Link
-                      key={p.id}
-                      to={`${GATE_ROUTES.cbt}/${p.id}`}
-                      className="card card-interactive group flex items-center gap-3 !p-3.5"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[14.5px] font-semibold text-text-primary">
-                          GATE {p.exam} {p.year}
-                          {p.set ? ` · Set ${p.set}` : ''}
+        {meta.loading && !meta.data ? (
+          <LoadingBlock rows={6} />
+        ) : meta.error ? (
+          <ErrorState message={meta.error} onRetry={meta.refetch} />
+        ) : byYear.length === 0 ? (
+          <div className="card rounded-[12px] border border-border bg-bg-surface">
+            <EmptyState icon="search" title="No papers match" description="Try another year or exam." />
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {byYear.map(([year, papers]) => (
+              <section key={year} aria-labelledby={`y${year}`}>
+                <h2
+                  id={`y${year}`}
+                  className="mb-2.5 px-0.5 font-mono text-[12px] font-semibold tracking-wider text-text-muted tabular-nums"
+                >
+                  {year}
+                </h2>
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {papers.map((p) => {
+                    const left = savedAttempt(p.id)
+                    return (
+                      <Link
+                        key={p.id}
+                        to={`${GATE_ROUTES.cbt}/${p.id}`}
+                        className="card card-interactive group flex items-center gap-3 rounded-[10px] border border-border bg-bg-surface !p-3.5 transition-colors hover:border-border-hover"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[14px] font-semibold tracking-tight text-text-primary tabular-nums">
+                            GATE {p.exam} {p.year}
+                            {p.set ? ` · Set ${p.set}` : ''}
+                          </div>
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-text-muted tabular-nums">
+                            <span>{p.count} questions</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <Icon name="clock" className="size-3" /> 3 h
+                            </span>
+                            {left !== null && (
+                              <span className="inline-flex items-center rounded-[6px] border border-state-warning/30 bg-state-warning/10 px-1.5 py-0.5 text-[11px] font-medium text-state-warning">
+                                In progress
+                              </span>
+                            )}
+                          </div>
                         </div>
-                        <div className="mt-0.5 flex items-center gap-2 text-[12px] text-text-muted">
-                          <span>{p.count} questions</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-1">
-                            <Icon name="clock" className="size-3" /> 3 h
-                          </span>
-                          {left !== null && <span className="text-state-warning">· In progress</span>}
-                        </div>
-                      </div>
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-text-secondary transition-colors group-hover:border-accent-brand group-hover:text-accent-brand">
-                        <Play className="size-3.5" />
-                      </span>
-                    </Link>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
-      )}
-    </div>
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-border bg-bg-surface-2 text-text-secondary transition-colors group-hover:border-accent-brand group-hover:bg-accent-brand/10 group-hover:text-accent-brand">
+                          <Play className="size-3.5" />
+                        </span>
+                      </Link>
+                    )
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
     </GateShell>
   )
 }

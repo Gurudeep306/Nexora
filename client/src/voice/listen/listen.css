@@ -21,7 +21,7 @@
     width: 9px;
     height: 9px;
     border-radius: 999px;
-    background: var(--ed-clay, var(--color-accent-brand));
+    background: var(--color-accent-brand);
     transform: scale(calc(1 + var(--lv) * 0.9));
     transition: transform 80ms linear;
   }

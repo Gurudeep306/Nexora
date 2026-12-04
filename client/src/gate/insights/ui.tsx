@@ -32,13 +32,13 @@ export function Panel({
   const hid = useId()
   return (
     <Card className={cn('gp flex min-w-0 flex-col', className)} aria-labelledby={hid} role="region" id={id}>
-      <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2 sm:px-5">
+      <div className="flex items-start justify-between gap-3 px-4 pt-3.5 pb-2.5 sm:px-5">
         <div className="min-w-0">
-          <h2 id={hid} className="ed-serif gp-title flex items-center gap-2 text-text-primary">
+          <h2 id={hid} className="gp-title flex items-center gap-2 text-text-primary">
             {icon && <Icon name={icon} className="size-4 shrink-0 text-text-muted" />}
             {title}
           </h2>
-          {subtitle && <p className="mt-0.5 text-[12.5px] text-text-muted">{subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-[12px] text-text-muted">{subtitle}</p>}
         </div>
         {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
       </div>
@@ -51,7 +51,7 @@ export function PanelLink({ to, children }: { to: string; children: ReactNode })
   return (
     <Link
       to={to}
-      className="gp-link inline-flex items-center gap-1 rounded-md text-[12.5px] font-medium text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
+      className="gp-link inline-flex items-center gap-1 rounded-md text-[12.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
     >
       {children}
       <span aria-hidden="true">→</span>
@@ -73,7 +73,6 @@ export function Kpi({
   label: string
   value: ReactNode
   sub?: ReactNode
-  /** Kept as data for callers; the figure has no icon tile. */
   icon: IconName
   tone?: IconTone
   loading?: boolean
@@ -82,8 +81,11 @@ export function Kpi({
 }) {
   return (
     <div className="gk min-w-0" data-icon={icon} data-tone={tone}>
-      <p className="ed-label">{label}</p>
-      {loading ? <Skeleton className="mt-2 h-9 w-16" /> : <p className="gk-n">{value}</p>}
+      <div className="gk-head">
+        <p className="ed-label text-text-muted">{label}</p>
+        <Icon name={icon} className="size-3.5 shrink-0 text-text-muted" />
+      </div>
+      {loading ? <Skeleton className="mt-2 h-8 w-16" /> : <p className="gk-n">{value}</p>}
       {sub && <div className="gk-sub">{sub}</div>}
       {spark && spark.length > 1 && <Sparkline values={spark} className="gk-spark" />}
     </div>
@@ -245,11 +247,11 @@ export function EmptyHint({
   className?: string
 }) {
   return (
-    <div className={cn('gempty flex flex-col items-center justify-center gap-2 px-4 py-8 text-center', className)}>
-      <Icon name={icon} className="size-5 text-text-muted" />
-      <p className="ed-serif text-[18px] text-text-primary">{title}</p>
-      {children && <p className="max-w-sm text-[13px] text-text-secondary">{children}</p>}
-      {action}
+    <div className={cn('gempty flex flex-col items-center justify-center gap-2 px-4 py-6 text-center', className)}>
+      <Icon name={icon} className="size-4 text-text-muted" />
+      <p className="text-[14px] font-semibold tracking-[-0.01em] text-text-primary">{title}</p>
+      {children && <p className="max-w-sm text-[12.5px] leading-relaxed text-text-secondary">{children}</p>}
+      {action && <div className="mt-1">{action}</div>}
     </div>
   )
 }
@@ -278,7 +280,7 @@ export function LinkButton({
 /** "Backend not live yet" note shown instead of an error wall. */
 export function OfflineNote({ what }: { what: string }) {
   return (
-    <p className="flex items-center gap-2 rounded-lg border border-border bg-bg-surface-2 px-3 py-2 text-[12.5px] text-text-muted" role="status">
+    <p className="flex items-center gap-2 rounded-md border border-border bg-bg-surface-2 px-3 py-2 text-[12.5px] text-text-muted" role="status">
       <Icon name="info" className="size-3.5 shrink-0 text-text-muted" />
       {what} will appear here once you start practising.
     </p>

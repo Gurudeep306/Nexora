@@ -1,14 +1,12 @@
 /*
-  GATE home — "The Exam Hall": your exam desk.
+  GATE home — Exam Desk dashboard.
 
-    the desk      countdown in serif numerals · streak · today's goal
-                  and, on a manilla spread, today's plan with the one clay
-                  action (start practising, or review what is due)
-    figures       attempted (with 30 days of real activity) · accuracy ·
-                  review due · papers
-    left          subject mastery as small multiples · the year of activity
-                  · every subject's skill tree, notes and PYQs
-    right         weak topics as sentences · continue · quick start · tests
+    the desk      exam countdown · daily goal · streak
+                  beside today's plan with primary action
+    figures       attempted (30-day sparkline) · accuracy · review due · papers
+    syllabus      unified subject ledger with mastery meter and Read / Tree / PYQs
+    activity      year-long activity heatmap · quick start sprints
+    trio          weak topics · continue · recent tests
 
   Works with zero data: every part has a calm empty state with a next step.
   Nothing is invented: a figure without data says so.
@@ -95,9 +93,9 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
 
   return (
     <section className="gh-desk" aria-label="Your exam desk">
-      {/* Countdown in serif numerals, with the streak and today's goal beneath. */}
+      {/* Exam countdown, streak, and today's question goal */}
       <div className="gh-count">
-        <p className="ed-label">
+        <p className="ed-label text-text-muted">
           The Exam Hall · GATE {exam} · {greeting()}, {user?.username ?? 'there'}
         </p>
         {days != null && days >= 0 ? (
@@ -114,7 +112,7 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
               <span className="gh-days-w gh-days-none">Your exam desk</span>
             </h1>
             <p className="gh-date">
-              <Link to={GATE_ROUTES.planner} className="gp-link text-text-primary">
+              <Link to={GATE_ROUTES.planner} className="gp-link font-medium text-text-primary">
                 Set your exam date
               </Link>{' '}
               for a countdown and a week-by-week plan.
@@ -140,8 +138,8 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
         </div>
       </div>
 
-      {/* Today's plan on the page's one manilla spread, with its one clay action. */}
-      <div className="gh-plan ed-feature">
+      {/* Today's study plan and quick action bar */}
+      <div className="gh-plan">
         <TodayPlan summary={summary} />
         <div className="gh-plan-actions">
           <LinkButton to={dueN > 0 ? GATE_ROUTES.review : practiceLink({ exam })} variant="primary" icon={dueN > 0 ? 'brain' : 'play'}>
@@ -259,26 +257,26 @@ function TodayPlan({ summary }: { summary: GateSummary | null }) {
     <div className="gh-plan-body">
       <div className="gh-plan-head">
         <div>
-          <p className="ed-label">Today&rsquo;s plan</p>
+          <p className="ed-label text-text-muted">Today&rsquo;s plan</p>
           <p className="gh-plan-when">{when}</p>
         </div>
         <PanelLink to={GATE_ROUTES.planner}>Full plan</PanelLink>
       </div>
       {!plan ? (
         <div className="gh-plan-empty">
-          <p className="max-w-md text-[13.5px] text-text-secondary">
+          <p className="max-w-md text-[13px] leading-relaxed text-text-secondary">
             No study plan yet: here are a few picks for now.{' '}
-            <Link to={GATE_ROUTES.planner} className="gp-link font-semibold text-text-primary">
+            <Link to={GATE_ROUTES.planner} className="gp-link font-medium text-text-primary">
               Build my plan
             </Link>{' '}
             and the planner splits the syllabus by weightage and your weak spots.
           </p>
-          <Discover pool={pool} scope={`gate:${exam}`} label="Try today" className="mt-4" />
+          <Discover pool={pool} scope={`gate:${exam}`} label="Try today" className="mt-3" />
         </div>
       ) : !today ? (
         <div className="gh-plan-empty">
-          <p className="text-[13.5px] text-text-secondary">Nothing scheduled today. Enjoy the break, or try one of these.</p>
-          <Discover pool={pool} scope={`gate:${exam}`} label="Try today" className="mt-4" />
+          <p className="text-[13px] text-text-secondary">Nothing scheduled today. Enjoy the break, or try one of these.</p>
+          <Discover pool={pool} scope={`gate:${exam}`} label="Try today" className="mt-3" />
         </div>
       ) : (
         <ol className="gh-tasks">
@@ -318,21 +316,23 @@ function SyllabusLedger({ summary, loading }: { summary: GateSummary | null; loa
 
   return (
     <section className="gh-syl" aria-labelledby="gh-syl-h">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="gh-syl-head">
         <div>
-          <p className="ed-label ed-muted m-0">The syllabus</p>
-          <h2 id="gh-syl-h" className="ed-h2 mt-3 mb-0">
+          <p className="ed-label text-text-muted m-0">The syllabus</p>
+          <h2 id="gh-syl-h" className="gh-syl-heading">
             Every subject, where you stand
           </h2>
         </div>
-        <Link to={GATE_ROUTES.syllabus} className="ed-link ed-ui">
-          Full syllabus
-        </Link>
+        <PanelLink to={GATE_ROUTES.syllabus}>Full syllabus</PanelLink>
       </div>
       {loading || (subjects.meta.loading && !list.length) ? (
-        <LoadingBlock rows={6} />
+        <div className="p-5">
+          <LoadingBlock rows={6} />
+        </div>
       ) : !list.length ? (
-        <EmptyHint icon="layers" title="Syllabus unavailable">The subject list couldn&rsquo;t be loaded. Try again shortly.</EmptyHint>
+        <div className="p-5">
+          <EmptyHint icon="layers" title="Syllabus unavailable">The subject list couldn&rsquo;t be loaded. Try again shortly.</EmptyHint>
+        </div>
       ) : (
         <ol className="gh-syl-rows">
           {list.map((sub, i) => {
@@ -345,7 +345,7 @@ function SyllabusLedger({ summary, loading }: { summary: GateSummary | null; loa
             const home = c ? subjectHref(c) : null
             return (
               <li key={sub.id} className="gh-syl-row">
-                <span className="gh-syl-no ed-mono" aria-hidden="true">
+                <span className="gh-syl-no" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0">
@@ -460,7 +460,7 @@ function WeakTopics({ summary, loading }: { summary: GateSummary | null; loading
       {loading ? (
         <LoadingBlock rows={3} />
       ) : !weak.length ? (
-        <p className="text-[13.5px] text-text-secondary">No weak spots yet. Topics where you get under 70% right (after 3 tries) show up here, each with a one-tap drill.</p>
+        <p className="text-[13px] leading-relaxed text-text-secondary">No weak spots yet. Topics where you get under 70% right (after 3 tries) show up here, each with a one-tap drill.</p>
       ) : (
         <ul className="gh-weak">
           {weak.map((t) => (
@@ -471,7 +471,7 @@ function WeakTopics({ summary, loading }: { summary: GateSummary | null; loading
                   {t.correct} of {t.attempted}
                 </span>{' '}
                 right ({pct(t.accuracy)}%).{' '}
-                <Link to={practiceLink({ exam, subject: t.subject, topic: t.topic })} className="gp-link font-semibold text-text-primary">
+                <Link to={practiceLink({ exam, subject: t.subject, topic: t.topic })} className="gp-link font-medium text-text-primary">
                   Drill it
                 </Link>
               </p>
@@ -503,7 +503,7 @@ function QuickStart() {
             <Link to={t.to} className="gh-quick-row group" data-tone={t.tone}>
               <Icon name={t.icon} className="size-4 shrink-0 text-text-muted" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13.5px] font-semibold text-text-primary">{t.title}</span>
+                <span className="block truncate text-[13px] font-medium text-text-primary">{t.title}</span>
                 <span className="block truncate text-[12px] text-text-muted">{t.hint}</span>
               </span>
               <span aria-hidden="true" className="text-text-muted transition-transform group-hover:translate-x-0.5">

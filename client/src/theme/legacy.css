@@ -177,7 +177,6 @@
   position: absolute;
   display: block;
   border-radius: 9999px;
-  filter: blur(72px);
   will-change: transform;
 }
 .aurora .a1 {

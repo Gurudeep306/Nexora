@@ -42,7 +42,7 @@
     --ed-clay-deep: #364fc7;
     --ed-on-clay: #ffffff;
     --ed-inverse: #141413; /* footer band */
-    --ed-on-inverse: #faf9f5;
+    --ed-on-inverse: #ffffff;
     --ed-on-inverse-muted: #b0aea5;
     --ed-focus: #3b5bdb;
     --ed-serif: 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -64,7 +64,7 @@
     --ed-line-strong: #6b6a64;
     --ed-clay-deep: #e08a6c;
     --ed-inverse: #0f0f0e;
-    --ed-on-inverse: #f0eee6;
+    --ed-on-inverse: #f3f4f6;
     --ed-on-inverse-muted: #a5a299;
     --ed-focus: #e08a6c;
   }

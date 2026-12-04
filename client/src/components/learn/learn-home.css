@@ -1,48 +1,54 @@
-/* /learn — "The Library" (components/learn/LearnHome.tsx). Tokens only. */
+/* /learn — The Library (components/learn/LearnHome.tsx).
+   Unified Nexora OKLCH architectural system: crisp 1px hairlines, tight 10-12px
+   cards, clear section rhythm, zero italic serif journal plates. */
 @layer components {
   .lh {
     display: grid;
-    gap: 4rem;
+    gap: 2.75rem;
   }
   @media (min-width: 768px) {
     .lh {
-      gap: 6rem;
+      gap: 3.5rem;
     }
   }
 
-  /* The spread: the subject in progress. */
+  /* ── Featured spread: the subject in progress ── */
   .lh-spread {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.75rem;
     padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg-surface);
+    box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-1);
   }
   @media (min-width: 768px) {
     .lh-spread {
-      padding: 2.5rem;
+      padding: 1.75rem 2rem;
     }
   }
   @media (min-width: 1024px) {
     .lh-spread {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
-      gap: 4rem;
-      padding: 3rem;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 2.5rem;
+      padding: 2rem 2.25rem;
       align-items: start;
     }
   }
   .lh-spread .ed-label {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .lh-spread .lp-cell {
-    background: var(--ed-card);
+    background: var(--color-bg-surface-2);
   }
   .lh-spread .ed-rows > * + * {
-    border-color: color-mix(in oklab, var(--ed-ink) 14%, transparent);
+    border-color: var(--color-border);
   }
 
-  /* Ivory cards: the other ready subjects. */
+  /* ── Subject cards: ready subjects ── */
   .lh-cards {
     display: grid;
-    gap: 1rem;
+    gap: 0.875rem;
   }
   @media (min-width: 768px) {
     .lh-cards {
@@ -51,88 +57,128 @@
   }
   @media (min-width: 1280px) {
     .lh-cards {
-      /* Two cards share the row instead of leaving an empty third slot. */
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
     }
   }
   .lh-card {
     display: flex;
     flex-direction: column;
-    padding: 1.5rem;
-    transition: border-color 300ms var(--ed-ease);
+    padding: 1.25rem 1.375rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    box-shadow: var(--elev-1);
+    transition:
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .lh-card:hover {
-    border-color: var(--ed-line-strong);
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-surface-2);
+    transform: translateY(-1px);
   }
   .lh-card-title,
   .lh-group {
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+    font-family: var(--font-display, var(--font-body));
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--color-text-primary);
   }
   .lh-card-title {
-    font-size: 1.5rem;
+    font-size: 1.125rem;
   }
   .lh-group {
-    font-size: 1.375rem;
+    font-size: 1.0625rem;
   }
   .lh-card-link {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
     text-decoration: none;
   }
   .lh-card-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.14em;
+    color: var(--color-accent-brand);
   }
   .lh-card-desc {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
   }
 
-  /* Hairline rows (all subjects, more ways, also in progress). */
+  /* ── Directory list (all subjects, more ways, also in progress) ── */
   .lh-list {
     display: grid;
-    column-gap: 3rem;
-    border-top: 1px solid var(--ed-line);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    overflow: hidden;
+    box-shadow: var(--elev-1);
   }
   @media (min-width: 1024px) {
     .lh-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .lh-list > li:nth-child(even) {
+      border-left: 1px solid var(--color-border);
+    }
   }
   .lh-list > li {
-    border-bottom: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .lh-list > li:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 1024px) {
+    .lh-list > li:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
   }
   .lh-row {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 3.5rem;
-    padding: 0.75rem 0;
-    color: var(--ed-ink);
+    gap: 0.875rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-primary);
     text-decoration: none;
+    transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lh-row:hover {
+    background: var(--color-bg-surface-2);
   }
   .lh-row > svg {
-    color: var(--ed-muted);
-    transition: transform 300ms var(--ed-ease), color 300ms var(--ed-ease);
+    color: var(--color-text-muted);
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .lh-row:hover > svg {
-    color: var(--ed-ink);
-    transform: translateX(3px);
+    color: var(--color-text-primary);
+    transform: translateX(2px);
   }
   .lh-row:hover .ed-ui {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    color: var(--color-text-primary);
+    text-decoration: none;
   }
   .lh-row:focus-visible {
-    outline: 2px solid var(--ed-focus);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  .lh-spread-rows .lh-row {
+    padding-inline: 0.5rem;
+    border-radius: 6px;
+  }
+  .lh-more {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    overflow: hidden;
+    box-shadow: var(--elev-1);
   }
   .lh-more .lh-row {
     flex-wrap: wrap;
@@ -142,9 +188,29 @@
       width: 100%;
     }
   }
-  /* "Being written": quieter than ready, still 4.5:1. */
+
+  /* "Being written" quiet status tag */
   .lh-soon {
-    color: var(--ed-muted);
-    font-style: italic;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.45rem;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-bg-surface-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-style: normal;
+    color: var(--color-text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-card,
+  .lh-row,
+  .lh-row > svg {
+    transition: none;
+  }
+  .lh-card:hover {
+    transform: none;
   }
 }

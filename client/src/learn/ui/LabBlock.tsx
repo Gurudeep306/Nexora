@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { Eye, Footprints, Pencil, Play, RotateCcw } from 'lucide-react'
+import { Eye, Footprints, Loader2, Pencil, Play, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -25,7 +25,7 @@ function Highlighted({ code, lang }: { code: string; lang: PlLang }) {
     <pre className="py-code" tabIndex={0} aria-label={`${plInfo(lang).label} code`}>
       {code.split('\n').map((l, i) => (
         <div key={i} className="py-line">
-          <span className="py-ln" aria-hidden="true">
+          <span className="py-ln select-none tabular-nums" aria-hidden="true">
             {i + 1}
           </span>
           <span>
@@ -83,31 +83,74 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
   const live = run.state === 'done' && run.code === code ? run.res : null
   const liveText = live ? (live.verdict === 'OK' ? live.output : [live.output, live.stderr || live.error].filter(Boolean).join('\n')) : ''
   const same = live && live.verdict === 'OK' && recorded !== undefined && live.output.trimEnd() === recorded.trimEnd()
+  const lineCount = code.split('\n').length
 
   return (
-    <div className="py-block lab-block" role="group" aria-label={`${info.label} example: ${title ?? 'code'}`}>
-      <div className="py-head">
-        <span className="py-title">{title ?? info.label}</span>
-        <span className="ml-auto flex flex-wrap items-center gap-1">
-          <Button size="sm" variant="secondary" onClick={() => void doRun()} disabled={run.state === 'running'}>
-            <Play aria-hidden="true" /> Run
+    <div
+      className="py-block lab-block overflow-hidden rounded-[12px] border border-border bg-bg-surface"
+      role="group"
+      aria-label={`${info.label} example: ${title ?? 'code'}`}
+    >
+      <div className="py-head flex flex-wrap items-center gap-2 border-b border-border bg-bg-surface-2/70 px-3.5 py-2">
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="py-title truncate text-[13px] font-semibold text-text-primary">{title ?? info.label}</span>
+          {title && (
+            <span className="rounded-[5px] border border-border bg-bg-surface px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-text-muted">
+              {info.label}
+            </span>
+          )}
+          {edited && (
+            <span className="rounded-[5px] border border-accent-brand/35 bg-accent-brand/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-brand">
+              Edited
+            </span>
+          )}
+        </span>
+        <span className="ml-auto flex flex-wrap items-center gap-1.5">
+          <Button
+            size="sm"
+            variant="primary"
+            className="!h-7 !rounded-[6px] !px-2.5 !text-[12px]"
+            onClick={() => void doRun()}
+            disabled={run.state === 'running'}
+          >
+            {run.state === 'running' ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+            {run.state === 'running' ? 'Running…' : 'Run'}
           </Button>
-          <Button size="sm" variant="ghost" aria-pressed={visual} onClick={() => setVisual((v) => !v)}>
-            <Footprints aria-hidden="true" /> Visualize
+          <Button
+            size="sm"
+            variant="outline"
+            aria-pressed={visual}
+            className={cn(
+              '!h-7 !rounded-[6px] !px-2.5 !text-[12px]',
+              visual && '!border-accent-brand/50 !bg-accent-brand/10 !text-accent-brand',
+            )}
+            onClick={() => setVisual((v) => !v)}
+          >
+            <Footprints className="size-3.5" aria-hidden="true" /> Visualize
           </Button>
-          <Button size="sm" variant="ghost" aria-pressed={editing} onClick={() => setEditing((e) => !e)}>
-            <Pencil aria-hidden="true" /> Edit
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-pressed={editing}
+            className={cn(
+              '!h-7 !rounded-[6px] !px-2.5 !text-[12px]',
+              editing && '!bg-bg-surface-3 !text-text-primary',
+            )}
+            onClick={() => setEditing((e) => !e)}
+          >
+            <Pencil className="size-3.5" aria-hidden="true" /> Edit
           </Button>
           {edited && (
             <Button
               size="sm"
               variant="ghost"
+              className="!h-7 !rounded-[6px] !px-2 !text-[12px]"
               onClick={() => {
                 setEdits((e) => ({ ...e, [lang]: undefined }))
                 setRun({ state: 'idle' })
               }}
             >
-              <RotateCcw aria-hidden="true" /> Reset
+              <RotateCcw className="size-3.5" aria-hidden="true" /> Reset
             </Button>
           )}
         </span>
@@ -115,7 +158,13 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
       {have.length > 1 && (
         <div className="lab-langs" role="group" aria-label="Show this example in">
           {have.map((l) => (
-            <button key={l.id} type="button" className={cn('lab-lang', l.id === lang && 'is-on')} aria-pressed={l.id === lang} onClick={() => switchTo(l.id)}>
+            <button
+              key={l.id}
+              type="button"
+              className={cn('lab-lang !rounded-[6px]', l.id === lang && 'is-on')}
+              aria-pressed={l.id === lang}
+              onClick={() => switchTo(l.id)}
+            >
               {l.label}
               {l.id === chosen && <span className="lab-lang-mine" title="Your language" aria-label="(your language)" />}
             </button>
@@ -124,7 +173,7 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
       )}
 
       {editing ? (
-        <div className="py-editor" style={{ height: `${Math.min(460, Math.max(160, code.split('\n').length * 20 + 48))}px` }}>
+        <div className="py-editor" style={{ height: `${Math.min(460, Math.max(160, lineCount * 20 + 48))}px` }}>
           <Suspense fallback={<Highlighted code={code} lang={lang} />}>
             <CodeEditor
               value={code}
@@ -149,15 +198,50 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
       )}
 
       {visual && (
-        <div className="lab-visual">
-          <Suspense fallback={<p className="py-note">Loading the visualizer…</p>}>
+        <div className="lab-visual border-t border-border bg-bg-app/50 p-3">
+          <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-border pb-2">
+            <span className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-text-secondary">
+              <Footprints className="size-3.5 text-accent-brand" aria-hidden="true" />
+              Step-by-step execution
+            </span>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="!h-6 !rounded-[6px] !px-2 !text-[11.5px] text-text-muted hover:text-text-primary"
+              onClick={() => setVisual(false)}
+              aria-label="Close visualizer"
+            >
+              <X className="size-3.5" aria-hidden="true" /> Close
+            </Button>
+          </div>
+          <Suspense
+            fallback={
+              <div className="flex min-h-[7rem] items-center justify-center gap-2 rounded-[8px] border border-border bg-bg-surface text-[13px] text-text-muted">
+                <Loader2 className="size-4 animate-spin text-accent-brand" aria-hidden="true" />
+                Preparing interactive trace…
+              </div>
+            }
+          >
             <DryRunPanel code={code} language={info.judge} cases={[{ label: input ? 'This input' : 'No input', input }]} />
           </Suspense>
         </div>
       )}
 
-      <div className="py-out" aria-live="polite">
-        <p className="py-out-label">
+      <div className="py-out border-t border-border bg-bg-surface-2/40" aria-live="polite">
+        <p className="py-out-label flex flex-wrap items-center gap-1.5 tabular-nums">
+          <span
+            className={cn(
+              'inline-block size-1.5 rounded-full',
+              run.state === 'running'
+                ? 'animate-pulse bg-accent-brand'
+                : run.state === 'failed' || (live && live.verdict !== 'OK')
+                  ? 'bg-state-error'
+                  : live
+                    ? 'bg-state-success'
+                    : 'bg-text-muted/60',
+            )}
+            aria-hidden="true"
+          />
           {run.state === 'running'
             ? 'Running…'
             : live
@@ -177,9 +261,13 @@ export function LabBlock({ code: programs, out, title, note, stdin = '' }: { cod
             {edited ? 'You changed the code: press Run to see what it prints now.' : recorded || '(nothing printed)'}
           </pre>
         ) : (
-          <button type="button" className="lab-reveal" onClick={() => setShown(true)}>
-            <Eye className="size-4" aria-hidden="true" />
-            What will it print? Think first, then show the output.
+          <button
+            type="button"
+            className="lab-reveal !rounded-[8px] border border-dashed border-border-strong bg-bg-surface transition-colors hover:border-accent-brand/60 hover:bg-bg-surface-2"
+            onClick={() => setShown(true)}
+          >
+            <Eye className="size-4 shrink-0 text-accent-brand" aria-hidden="true" />
+            <span>What will it print? Think first, then reveal the output.</span>
           </button>
         )}
       </div>

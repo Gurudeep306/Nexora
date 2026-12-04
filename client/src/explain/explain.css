@@ -8,16 +8,16 @@
   .ex-section,
   .ex-viewer,
   .ex-studio {
-    --ex-mat: #151513;
-    --ex-mat-ink: #f2f0ea;
+    --ex-mat: var(--color-bg-app, #0b0c0f);
+    --ex-mat-ink: var(--color-bg-app, #f7f7f8);
   }
 
   /* ── the section ── */
   .ex-section {
     margin-top: 28px;
     padding-top: 22px;
-    border-top: 1px solid var(--ed-line);
-    color: var(--ed-ink);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-primary);
   }
   .ex-head {
     display: flex;
@@ -29,19 +29,19 @@
   }
   .ex-title {
     margin: 0;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 21px;
     letter-spacing: -0.01em;
   }
   .ex-count-n {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     font-weight: 400;
   }
   .ex-sub {
     margin: 4px 0 0;
     font-size: 13.5px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-record {
     display: inline-flex;
@@ -49,15 +49,15 @@
     gap: 8px;
     height: 36px;
     padding: 0 14px;
-    border: 1px solid var(--ed-line-strong);
+    border: 1px solid var(--color-border-strong);
     border-radius: 999px;
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 13.5px;
     font-weight: 500;
   }
   .ex-record:hover {
-    border-color: var(--ed-ink);
+    border-color: var(--color-text-primary);
   }
   .ex-empty {
     display: flex;
@@ -66,21 +66,21 @@
     width: 100%;
     text-align: left;
     padding: 18px;
-    border: 1px dashed var(--ed-line-strong);
-    border-radius: var(--radius-card, 14px);
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--kit-card-radius, 12px);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 14px;
     line-height: 1.45;
   }
   .ex-empty strong {
     display: block;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 17px;
   }
   .ex-empty span > span {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-empty-mark {
     display: grid;
@@ -88,9 +88,9 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    border: 1px solid var(--ed-line);
-    background: var(--ed-canvas);
-    color: var(--ed-muted);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-app);
+    color: var(--color-text-muted);
     flex-shrink: 0;
   }
   .ex-grid {
@@ -105,15 +105,15 @@
     display: grid;
     width: 100%;
     text-align: left;
-    border: 1px solid var(--ed-line);
-    border-radius: var(--radius-card, 14px);
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    border: 1px solid var(--color-border);
+    border-radius: var(--kit-card-radius, 12px);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     overflow: hidden;
     transition: border-color 0.15s;
   }
   .ex-card:hover {
-    border-color: var(--ed-line-strong);
+    border-color: var(--color-border-strong);
   }
   .ex-thumb {
     position: relative;
@@ -136,7 +136,7 @@
     bottom: 8px;
     padding: 2px 7px;
     border-radius: 4px;
-    font-family: var(--ed-mono);
+    font-family: var(--font-mono);
     font-size: 11px;
     background: color-mix(in oklab, var(--ex-mat) 82%, transparent);
     color: var(--ex-mat-ink);
@@ -157,7 +157,7 @@
     padding: 10px 12px 12px;
   }
   .ex-card-title {
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-size: 16px;
     line-height: 1.25;
     display: -webkit-box;
@@ -170,13 +170,13 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     min-width: 0;
   }
   .ex-wait {
     margin: 12px 0 0;
     font-size: 13.5px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
 
   /* ── the player ── */
@@ -212,9 +212,9 @@
     width: 72px;
     height: 72px;
     border-radius: 999px;
-    background: var(--ed-card);
-    color: var(--ed-ink);
-    border: 1px solid var(--ed-line);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
   }
   .ex-controls {
     position: absolute;
@@ -280,8 +280,8 @@
     transform: translateX(-50%);
     padding: 3px 8px;
     border-radius: 4px;
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 11.5px;
     white-space: nowrap;
     pointer-events: none;
@@ -306,7 +306,7 @@
     background: color-mix(in oklab, var(--ex-mat-ink) 12%, transparent);
   }
   .ex-time {
-    font-family: var(--ed-mono);
+    font-family: var(--font-mono);
     font-size: 12px;
     margin-left: 6px;
     white-space: nowrap;
@@ -336,13 +336,13 @@
     padding: 0 6px;
   }
   .ex-speed option {
-    color: #1c1b19;
+    color: var(--color-bg-surface, #13151b);
   }
   .ex-chapters {
     list-style: none;
     margin: 6px 0 0;
     padding: 0;
-    border-top: 1px solid var(--ed-line);
+    border-top: 1px solid var(--color-border);
   }
   .ex-chapter-row {
     display: flex;
@@ -350,21 +350,21 @@
     width: 100%;
     text-align: left;
     padding: 9px 4px;
-    border-bottom: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--color-border);
     font-size: 14px;
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .ex-chapter-row:hover {
-    background: color-mix(in oklab, var(--ed-ink) 4%, transparent);
+    background: color-mix(in oklab, var(--color-text-primary) 4%, transparent);
   }
   .ex-chapter-row.is-on {
     box-shadow: inset 2px 0 0 var(--color-accent-brand);
     font-weight: 500;
   }
   .ex-chapter-at {
-    font-family: var(--ed-mono);
+    font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     min-width: 42px;
   }
 
@@ -375,8 +375,8 @@
     z-index: 90;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    background: var(--ed-canvas);
-    color: var(--ed-ink);
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
   }
   @media (max-width: 900px) {
     .ex-viewer {
@@ -389,7 +389,7 @@
     padding: 16px;
     display: grid;
     min-height: 0;
-    background: var(--ed-oat, var(--color-bg-surface-2));
+    background: var(--color-bg-surface-2);
   }
   @media (max-width: 900px) {
     .ex-viewer-main {
@@ -405,8 +405,8 @@
     flex-direction: column;
     gap: 14px;
     padding: 16px 18px;
-    border-left: 1px solid var(--ed-line);
-    background: var(--ed-card);
+    border-left: 1px solid var(--color-border);
+    background: var(--color-bg-surface);
     overflow: auto;
   }
   .ex-viewer-top {
@@ -416,7 +416,7 @@
   }
   .ex-viewer-title {
     margin: 0;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 400;
     font-size: 25px;
     line-height: 1.15;
@@ -430,7 +430,7 @@
   }
   .ex-viewer-note {
     margin: 0;
-    font-family: var(--ed-prose, var(--ed-serif));
+    font-family: var(--font-body);
     font-size: 15px;
     line-height: 1.5;
     white-space: pre-wrap;
@@ -452,8 +452,8 @@
     z-index: 90;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    background: var(--ed-canvas);
-    color: var(--ed-ink);
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
   }
   .ex-studio-head {
     display: flex;
@@ -461,11 +461,11 @@
     justify-content: space-between;
     gap: 12px;
     padding: 12px 18px;
-    border-bottom: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--color-border);
   }
   .ex-studio-about {
     margin: 2px 0 0;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-size: 17px;
     white-space: nowrap;
     overflow: hidden;
@@ -479,7 +479,7 @@
   }
   .ex-h {
     margin: 0 0 14px;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(24px, 3vw, 32px);
     letter-spacing: -0.01em;
@@ -506,30 +506,30 @@
     align-content: start;
     text-align: left;
     padding: 16px;
-    border: 1px solid var(--ed-line);
-    border-radius: var(--radius-card, 14px);
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    border: 1px solid var(--color-border);
+    border-radius: var(--kit-card-radius, 12px);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 13.5px;
     line-height: 1.45;
   }
   .ex-source strong {
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 18px;
   }
   .ex-source span {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-source svg {
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-source.is-on {
     border-color: var(--color-accent-brand);
     box-shadow: inset 0 0 0 1px var(--color-accent-brand);
   }
   .ex-source.is-on svg {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .ex-source:disabled {
     opacity: 0.55;
@@ -544,8 +544,8 @@
   .ex-tips {
     margin: 0;
     padding: 14px 0 0 18px;
-    border-top: 1px solid var(--ed-line);
-    color: var(--ed-muted);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
     font-size: 13px;
     display: grid;
     gap: 4px;
@@ -561,7 +561,7 @@
     inset: 0;
     display: grid;
     padding: 16px;
-    background: var(--ed-oat, var(--color-bg-surface-2));
+    background: var(--color-bg-surface-2);
   }
   .ex-preview {
     width: 100%;
@@ -578,14 +578,14 @@
     inset: 0;
     display: grid;
     place-items: center;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-size: 120px;
     color: var(--ex-mat-ink);
     background: color-mix(in oklab, var(--ex-mat) 55%, transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
     .ex-count span {
-      animation: ex-pop 0.8s var(--ed-ease);
+      animation: ex-pop 0.8s var(--ease-standard);
     }
   }
   @keyframes ex-pop {
@@ -603,9 +603,9 @@
     align-items: center;
     gap: 8px;
     padding: 6px;
-    border-radius: 18px;
-    border: 1px solid var(--ed-line);
-    background: var(--ed-card);
+    border-radius: var(--kit-card-radius, 12px);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-surface);
     flex-wrap: wrap;
     justify-content: center;
     max-width: calc(100% - 32px);
@@ -619,18 +619,18 @@
     border-radius: 12px;
     font-size: 13.5px;
     font-weight: 500;
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .ex-rec-btn:hover {
-    background: color-mix(in oklab, var(--ed-ink) 6%, transparent);
+    background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
   }
   .ex-rec-btn.is-stop {
     background: var(--color-state-error);
-    color: var(--ed-canvas, #fff);
+    color: var(--color-bg-app);
   }
   .ex-rec-n {
     font-size: 12px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     padding: 0 8px;
   }
   .ex-rec-pill {
@@ -639,14 +639,14 @@
     gap: 7px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--color-state-error) 45%, var(--ed-line));
+    border: 1px solid color-mix(in oklab, var(--color-state-error) 45%, var(--color-border));
     color: var(--color-state-error);
-    font-family: var(--ed-mono);
+    font-family: var(--font-mono);
     font-size: 12.5px;
   }
   .ex-rec-pill.is-paused {
-    color: var(--ed-muted);
-    border-color: var(--ed-line);
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
   }
   @media (prefers-reduced-motion: no-preference) {
     .ex-rec-pill:not(.is-paused) svg {
@@ -709,7 +709,7 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 6px;
-    border: 1px solid var(--ed-line);
+    border: 1px solid var(--color-border);
   }
   .ex-trim {
     position: relative;
@@ -722,19 +722,19 @@
     top: 8px;
     height: 16px;
     border-radius: 4px;
-    background: var(--ed-line);
+    background: var(--color-border);
   }
   .ex-trim-kept {
     position: absolute;
     top: 0;
     bottom: 0;
-    background: color-mix(in oklab, var(--color-accent-brand) 45%, var(--ed-card));
+    background: color-mix(in oklab, var(--color-accent-brand) 45%, var(--color-bg-surface));
     border-radius: 4px;
   }
   .ex-trim-track .ex-bar-tick {
     top: 2px;
     height: 12px;
-    background: var(--ed-ink);
+    background: var(--color-text-primary);
   }
   .ex-trim-handle {
     position: absolute;
@@ -755,8 +755,8 @@
     width: 14px;
     height: 24px;
     border-radius: 4px;
-    background: var(--ed-ink);
-    border: 2px solid var(--ed-card);
+    background: var(--color-text-primary);
+    border: 2px solid var(--color-bg-surface);
     cursor: ew-resize;
   }
   .ex-trim-handle::-moz-range-thumb {
@@ -764,8 +764,8 @@
     width: 12px;
     height: 22px;
     border-radius: 4px;
-    background: var(--ed-ink);
-    border: 2px solid var(--ed-card);
+    background: var(--color-text-primary);
+    border: 2px solid var(--color-bg-surface);
     cursor: ew-resize;
   }
   .ex-trim-handle:focus-visible::-webkit-slider-thumb {
@@ -778,9 +778,9 @@
     bottom: 0;
     display: flex;
     justify-content: space-between;
-    font-family: var(--ed-mono);
+    font-family: var(--font-mono);
     font-size: 11.5px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-uploading {
     position: absolute;
@@ -790,21 +790,21 @@
     justify-items: center;
     gap: 12px;
     padding: 24px;
-    background: var(--ed-canvas);
+    background: var(--color-bg-app);
     text-align: center;
   }
   .ex-progress {
     width: min(420px, 80vw);
     height: 6px;
     border-radius: 3px;
-    background: var(--ed-line);
+    background: var(--color-border);
     overflow: hidden;
   }
   .ex-progress span {
     display: block;
     height: 100%;
     background: var(--color-accent-brand);
-    transition: width 0.3s var(--ed-ease);
+    transition: width 0.3s var(--ease-standard);
   }
 
   /* ── a video file ── */
@@ -813,29 +813,29 @@
     align-items: center;
     gap: 14px;
     padding: 16px 18px;
-    border: 1px dashed var(--ed-line-strong);
-    border-radius: var(--radius-card, 14px);
-    background: var(--ed-card);
-    color: var(--ed-ink);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--kit-card-radius, 12px);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 14px;
     line-height: 1.45;
     cursor: pointer;
   }
   .ex-file strong {
     display: block;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 18px;
   }
   .ex-file > svg {
     flex: none;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .ex-file:hover {
-    border-color: var(--ed-ink);
+    border-color: var(--color-text-primary);
   }
   .ex-file:focus-within {
-    outline: 2px solid var(--ed-focus, var(--color-accent-brand));
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -846,9 +846,9 @@
     gap: 24px;
     align-items: start;
     padding: 18px;
-    border: 1px solid var(--ed-line);
-    border-radius: var(--radius-card, 14px);
-    background: var(--ed-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--kit-card-radius, 12px);
+    background: var(--color-bg-surface);
   }
   .ex-tablet-qr {
     width: 100%;
@@ -883,10 +883,10 @@
     gap: 5px;
     height: 24px;
     padding: 0 9px 0 7px;
-    border: 1px solid var(--ed-line);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
     background: transparent;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     font-family: var(--font-body, inherit);
     font-size: 12px;
     font-weight: 500;
@@ -903,13 +903,13 @@
   }
   .ex-sec:hover,
   .ex-sec:focus-visible {
-    color: var(--ed-ink);
-    border-color: var(--ed-line-strong);
-    background: var(--ed-card);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-surface);
   }
   .ex-sec.has-videos {
-    color: var(--ed-ink);
-    border-color: var(--ed-line-strong);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
   }
   @media (hover: hover) {
     .ex-sec:not(.has-videos) {
@@ -931,7 +931,7 @@
     position: fixed;
     inset: 0;
     z-index: 80;
-    background: color-mix(in oklab, var(--ed-ink) 28%, transparent);
+    background: color-mix(in oklab, var(--color-text-primary) 28%, transparent);
   }
   .ex-sheet {
     position: fixed;
@@ -942,9 +942,9 @@
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     width: min(560px, 100vw);
-    background: var(--ed-canvas);
-    color: var(--ed-ink);
-    border-left: 1px solid var(--ed-line);
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
+    border-left: 1px solid var(--color-border);
   }
   .ex-sheet-head {
     display: flex;
@@ -952,11 +952,11 @@
     justify-content: space-between;
     gap: 12px;
     padding: 16px 18px 12px;
-    border-bottom: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--color-border);
   }
   .ex-sheet-title {
     margin: 4px 0 0;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 21px;
     line-height: 1.2;
@@ -977,8 +977,8 @@
       width: 100vw;
       height: min(88dvh, 100%);
       border-left: 0;
-      border-top: 1px solid var(--ed-line);
-      border-radius: 18px 18px 0 0;
+      border-top: 1px solid var(--color-border);
+      border-radius: 12px 12px 0 0;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -1019,11 +1019,11 @@
     gap: 12px;
     min-height: 100dvh;
     padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
-    background: var(--ed-canvas);
-    color: var(--ed-ink);
+    background: var(--color-bg-app);
+    color: var(--color-text-primary);
     font-family: var(--font-body, inherit);
-    --ex-mat: #151513;
-    --ex-mat-ink: #f2f0ea;
+    --ex-mat: var(--color-bg-app, #0b0c0f);
+    --ex-mat-ink: var(--color-bg-app, #f7f7f8);
   }
   .xp-head {
     display: flex;
@@ -1037,11 +1037,11 @@
   .xp-kicker {
     margin: 0;
     font-size: 12px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .xp-about {
     margin: 2px 0 0;
-    font-family: var(--ed-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     font-size: 19px;
     line-height: 1.2;
@@ -1059,14 +1059,14 @@
     height: 36px;
     padding: 0 14px;
     border-radius: 999px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     font-size: 14px;
     font-weight: 500;
   }
   .xp-mode.is-on {
-    background: var(--ed-card);
-    color: var(--ed-ink);
-    box-shadow: inset 0 0 0 1px var(--ed-line-strong);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
   }
   .xp-stage {
     position: relative;
@@ -1085,9 +1085,9 @@
     align-items: center;
     gap: 8px;
     padding: 10px 12px;
-    border: 1px solid var(--ed-line);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: var(--ed-card);
+    background: var(--color-bg-surface);
   }
   .xp-toggle {
     display: inline-flex;
@@ -1095,15 +1095,15 @@
     gap: 7px;
     height: 40px;
     padding: 0 14px;
-    border: 1px solid var(--ed-line);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     font-size: 14px;
     font-weight: 500;
   }
   .xp-toggle.is-on {
-    color: var(--ed-ink);
-    border-color: var(--ed-line-strong);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
   }
   .xp-go {
     margin-left: auto;
@@ -1114,7 +1114,7 @@
     margin: 0;
     text-align: center;
     font-size: 13px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   @media (orientation: portrait) and (max-width: 600px) {
     .xp-turn {
@@ -1131,10 +1131,10 @@
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: 14px;
     font-variant-numeric: tabular-nums;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .xp-bar .ex-rec-btn {
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
   }
   .xp-file {
     max-width: 680px;
@@ -1159,7 +1159,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .xp-bar {
-      border-radius: 18px;
+      border-radius: var(--kit-card-radius, 12px);
     }
     .xp-go {
       flex-basis: 100%;

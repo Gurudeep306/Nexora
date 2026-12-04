@@ -1,176 +1,249 @@
-/* One reading style for every problem statement, whatever the judge's HTML:
-   calm type, normal-case headings, quiet code blocks. */
+/* Problem Statement (Solve workspace):
+   IDE-grade reading surface modeled on Zed, Linear, and CodeSandbox.
+   Stepped neutral surfaces, 1px hairlines, tight radii, and tabular numerals. */
+
 .nx-statement {
-  font-size: 14.5px;
-  line-height: 1.72;
-  color: var(--color-foreground);
+  font-family: var(--kit-read, var(--font-body, 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif));
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+
 .nx-statement p {
   margin: 0 0 0.85em;
+  color: var(--color-text-secondary);
 }
+
 .nx-statement .section-title,
 .nx-statement h1,
 .nx-statement h2,
 .nx-statement h3,
 .nx-statement h4 {
-  font-family: inherit;
+  font-family: var(--kit-display, 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
   text-transform: none;
-  color: var(--color-foreground);
-  margin: 1.6em 0 0.5em;
+  color: var(--color-text-primary);
+  margin: 1.5em 0 0.5em;
 }
+
 .nx-statement > :first-child,
 .nx-statement > .section-title:first-child {
   margin-top: 0;
 }
+
 .nx-statement ul,
 .nx-statement ol {
   margin: 0 0 0.85em;
-  padding-left: 1.3em;
+  padding-left: 1.35em;
+  color: var(--color-text-secondary);
 }
+
 .nx-statement li {
-  margin: 0.2em 0;
+  margin: 0.25em 0;
 }
+
 .nx-statement li::marker {
-  color: var(--color-foreground-faint);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
+
 .nx-statement pre {
-  margin: 0.5em 0 1em;
-  padding: 0.7rem 0.85rem;
-  border: 0;
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--color-foreground) 4.5%, transparent);
-  font-family: var(--font-mono);
+  margin: 0.6em 0 1em;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-field, var(--color-bg-surface-2));
+  color: var(--color-text-primary);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 12.5px;
-  line-height: 1.55;
+  line-height: 1.58;
   white-space: pre;
   overflow-x: auto;
 }
+
 .nx-statement code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  padding: 0.08em 0.3em;
-  border-radius: 4px;
-  background: color-mix(in oklab, var(--color-foreground) 6%, transparent);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.87em;
+  padding: 0.1em 0.36em;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
 }
+
 .nx-statement pre code {
   padding: 0;
+  border: 0;
+  border-radius: 0;
   background: none;
 }
+
 .nx-statement strong,
 .nx-statement b {
   font-weight: 600;
+  color: var(--color-text-primary);
 }
+
 .nx-statement table {
-  border-collapse: collapse;
-  margin: 0.6em 0 1em;
-  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.75em 0 1em;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
 }
+
+.nx-statement th {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-align: left;
+}
+
 .nx-statement td,
 .nx-statement th {
-  border: 1px solid var(--color-border);
-  padding: 0.35em 0.6em;
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: 0.4em 0.65em;
 }
+
+.nx-statement tr:last-child td,
+.nx-statement tr:last-child th {
+  border-bottom: 0;
+}
+
+.nx-statement td:last-child,
+.nx-statement th:last-child {
+  border-right: 0;
+}
+
 .nx-statement img {
   max-width: 100%;
   height: auto;
-  border-radius: 6px;
-  margin: 0.4em 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin: 0.5em 0;
   background: #fff;
   cursor: zoom-in;
 }
+
 .nx-statement a {
-  color: var(--color-primary-bright);
-  text-underline-offset: 2px;
-}
-.nx-statement a:hover {
+  color: var(--color-accent-brand);
   text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-brand) 40%, transparent);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 140ms ease;
 }
+
+.nx-statement a:hover {
+  text-decoration-color: currentColor;
+}
+
 .nx-statement .katex {
-  font-size: 1.04em;
+  font-size: 1.03em;
+  color: var(--color-text-primary);
 }
+
 .nx-statement .nx-math-block {
-  margin: 0.7em 0;
+  margin: 0.75em 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
-/* Codeforces leftovers we don't want twice */
+
+/* Suppress duplicate Codeforces headers and sample blocks */
 .nx-statement .header,
 .nx-statement .sample-tests {
   display: none;
 }
 
-/* The judge keeps its statement to itself: a calm card that opens it there. */
+/* External judge statement card */
 .stmt-away {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
   margin-top: 8px;
-  padding: 22px;
-  border-radius: var(--radius-card);
+  padding: 20px;
+  border-radius: 10px;
   border: 1px solid var(--color-border);
   background: var(--color-bg-surface);
 }
+
 .stmt-away-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
   background: var(--color-bg-surface-2);
   color: var(--color-text-secondary);
 }
+
 .stmt-away-title {
-  margin: 4px 0 0;
-  font-size: 16px;
+  margin: 2px 0 0;
+  font-family: var(--kit-display, 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
+
 .stmt-away-text {
   margin: 0;
   max-width: 52ch;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.58;
   color: var(--color-text-secondary);
 }
-.stmt-away-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  margin-top: 4px;
-  padding: 0 14px;
-  border-radius: var(--radius-control);
-  background: var(--color-accent-brand);
-  color: var(--color-on-accent-brand) !important;
-  font-size: 13.5px;
-  font-weight: 550;
-  text-decoration: none !important;
-}
-.stmt-away-btn:hover {
-  background: var(--color-accent-brand-hover);
-}
-.stmt-away-btn:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
+
 .stmt-away-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 4px;
 }
-/* The quiet one beside the main action (one accent button per card). */
+
+.stmt-away-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand) !important;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stmt-away-btn:hover {
+  background: var(--color-accent-brand-hover);
+}
+
+.stmt-away-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Secondary action beside the primary link */
 button.stmt-away-btn {
   border: 1px solid var(--color-border);
-  background: var(--color-bg-surface);
+  background: var(--color-bg-surface-2);
   color: var(--color-text-primary) !important;
   cursor: pointer;
 }
+
 button.stmt-away-btn:hover {
-  background: var(--color-bg-surface-2);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-3, var(--color-bg-surface-2));
 }

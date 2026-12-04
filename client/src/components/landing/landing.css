@@ -1,27 +1,43 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   NexoraGuru editorial system — landing + sign-in.
+   Nexora Landing & Marketing System — Linear / Vercel architectural UI.
 
-   A field journal on warm paper: parchment and ivory surfaces, an editorial
-   serif (Newsreader) for headlines' voice and every paragraph, Geist for UI
-   chrome, hairline borders instead of shadows, and one clay accent that
-   appears only on the main action. Light is the reference; dark is the same
-   warm family inverted (never pure black). Flat fills only: no gradients,
-   no glows, no blur.
+   Unified with Nexora Light & Dark OKLCH tokens:
+   - Crisp 1px hairline dividers, zero heavy shadows
+   - Geometric display sans with tight negative tracking (-0.03em)
+   - Tight architectural radii (6px controls/chips, 10px cards)
+   - Tabular numerals for metrics, Gantt strips, and code figures
 
-   In the components layer, so Tailwind utilities (spacing) still win.
+   In the components layer so Tailwind utilities (spacing) still win.
    ══════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  .lp .ed-nav { background: var(--ed-canvas); border-bottom: 1px solid transparent; transition: border-color 300ms var(--ed-ease); }
-  .lp .ed-nav.is-scrolled { border-bottom-color: var(--ed-line); }
-  .lp .ed-nav a.ed-nav-link {
-    font-family: var(--ed-sans);
-    font-size: 0.8125rem;
-    color: var(--ed-muted);
-    text-decoration: none;
-    transition: color 300ms var(--ed-ease);
+  .lp .ed-nav {
+    background: var(--color-bg-app);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color var(--dur-fast) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard);
   }
-  .lp .ed-nav a.ed-nav-link:hover { color: var(--ed-ink); }
-  .lp .ed-menu-panel { background: var(--ed-canvas); }
+  .lp .ed-nav.is-scrolled {
+    background: color-mix(in oklab, var(--color-bg-app) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--color-border);
+  }
+  .lp .ed-nav a.ed-nav-link {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .lp .ed-nav a.ed-nav-link:hover {
+    color: var(--color-text-primary);
+  }
+  .lp .ed-menu-panel {
+    background: var(--color-bg-app);
+  }
   .lp .ed-burger span {
     position: absolute;
     left: 50%;
@@ -29,74 +45,128 @@
     width: 18px;
     height: 1.5px;
     background: currentColor;
-    transition: transform 500ms var(--ed-ease);
+    transition: transform var(--dur-base) var(--ease-emphasized);
   }
-  .lp .ed-burger span:nth-child(1) { transform: translate(-50%, -4px); }
-  .lp .ed-burger span:nth-child(2) { transform: translate(-50%, 3px); }
-  .lp .ed-burger[aria-expanded='true'] span:nth-child(1) { transform: translate(-50%, 0) rotate(45deg); }
-  .lp .ed-burger[aria-expanded='true'] span:nth-child(2) { transform: translate(-50%, 0) rotate(-45deg); }
+  .lp .ed-burger span:nth-child(1) {
+    transform: translate(-50%, -4px);
+  }
+  .lp .ed-burger span:nth-child(2) {
+    transform: translate(-50%, 3px);
+  }
+  .lp .ed-burger[aria-expanded='true'] span:nth-child(1) {
+    transform: translate(-50%, 0) rotate(45deg);
+  }
+  .lp .ed-burger[aria-expanded='true'] span:nth-child(2) {
+    transform: translate(-50%, 0) rotate(-45deg);
+  }
+
   /* ── Tagline reveal ───────────────────────────────────────────────── */
   .lp .lp-word {
-    color: color-mix(in oklab, var(--ed-ink) 26%, var(--ed-canvas));
-    transition: color 600ms var(--ed-ease);
+    color: color-mix(in oklab, var(--color-text-primary) 36%, var(--color-bg-app));
+    transition: color var(--dur-slow) var(--ease-emphasized);
   }
-  .lp .lp-word.is-on { color: var(--ed-ink); }
-  /* Unlit words stay readable (3:1 for large type) before they light up. */
-  .lp .lp-word:not(.is-on) { color: #87857e; }
-  [data-mode='dark'] .lp .lp-word:not(.is-on) { color: #75736c; }
+  .lp .lp-word.is-on {
+    color: var(--color-text-primary);
+  }
+  /* Unlit words maintain >=3:1 contrast for large display typography in both modes. */
+  .lp .lp-word:not(.is-on) {
+    color: color-mix(in oklab, var(--color-text-primary) 42%, var(--color-bg-app));
+  }
+  [data-mode='dark'] .lp .lp-word:not(.is-on) {
+    color: color-mix(in oklab, var(--color-text-primary) 44%, var(--color-bg-app));
+  }
 
   /* ── FAQ ──────────────────────────────────────────────────────────── */
-  .lp details > summary { list-style: none; cursor: pointer; }
-  .lp details > summary::-webkit-details-marker { display: none; }
-  .lp details .ed-faq-mark { transition: transform 500ms var(--ed-ease); }
-  .lp details[open] .ed-faq-mark { transform: rotate(45deg); }
-
-  /* ── Footer: the one inversion ────────────────────────────────────── */
-  .lp .ed-footer { background: var(--ed-inverse); color: var(--ed-on-inverse); }
-  .lp .ed-footer a { color: var(--ed-on-inverse-muted); text-decoration: none; transition: color 300ms var(--ed-ease); }
-  .lp .ed-footer a:hover { color: var(--ed-on-inverse); }
-
-
-  /* ── Wordmark, menu links, figures, footer rule ───────────────────── */
-  .lp .ed-nav .ed-wordmark { color: var(--ed-ink); }
-  .lp a.ed-menu-link {
-    font-family: var(--ed-serif);
-    font-size: 2rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    color: var(--ed-ink);
-    text-decoration: none;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--ed-line);
+  .lp details > summary {
+    list-style: none;
+    cursor: pointer;
   }
-  .lp .ed-footer-rule { border-top: 1px solid color-mix(in oklab, var(--ed-on-inverse) 14%, transparent); }
+  .lp details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .lp details .ed-faq-mark {
+    transition: transform var(--dur-base) var(--ease-emphasized);
+  }
+  .lp details[open] .ed-faq-mark {
+    transform: rotate(45deg);
+  }
 
+  /* ── Footer: crisp high-contrast architectural inversion ──────────── */
+  .lp .ed-footer {
+    background: var(--color-text-primary);
+    color: var(--color-bg-app);
+  }
+  .lp .ed-footer a {
+    color: color-mix(in oklab, var(--color-bg-app) 70%, var(--color-text-primary));
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .lp .ed-footer a:hover {
+    color: var(--color-bg-app);
+  }
 
-  /* ── Hero: the cycling glimpse ───────────────────────────────────── */
-  .lp .lp-cycle-window { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: 0.12em; }
+  /* ── Wordmark, menu links, footer rule ────────────────────────────── */
+  .lp .ed-nav .ed-wordmark {
+    color: var(--color-text-primary);
+    letter-spacing: -0.025em;
+  }
+  .lp a.ed-menu-link {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: color var(--dur-fast) var(--ease-standard);
+  }
+  .lp a.ed-menu-link:hover {
+    color: var(--color-accent-brand);
+  }
+  .lp .ed-footer-rule {
+    border-top: 1px solid color-mix(in oklab, var(--color-bg-app) 14%, transparent);
+  }
+
+  /* ── Hero: the cycling glimpse ────────────────────────────────────── */
+  .lp .lp-cycle-window {
+    display: inline-grid;
+    vertical-align: bottom;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+  }
   .lp .lp-cycle-word {
     display: inline-block;
-    color: var(--ed-ink);
+    color: var(--color-text-primary);
     text-decoration: underline;
-    text-decoration-color: var(--ed-clay);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-accent-brand);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
   }
 
-  /* ── Specimen tabs: a hairline index, the current one underlined in ink ── */
-  .lp .lp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid color-mix(in oklab, var(--ed-ink) 16%, transparent); }
+  /* ── Specimen tabs: crisp hairline index ──────────────────────────── */
+  .lp .lp-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--color-border);
+  }
   .lp .lp-tab {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 0 0.5rem 0.875rem 0;
+    padding: 0 0.5rem 0.75rem 0;
     text-align: left;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
     cursor: pointer;
-    transition: color 300ms var(--ed-ease);
+    transition: color var(--dur-fast) var(--ease-standard);
   }
-  .lp .lp-tab .ed-ui { color: inherit; }
+  .lp .lp-tab .ed-ui {
+    color: inherit;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
   .lp .lp-tab::after {
     content: '';
     position: absolute;
@@ -104,115 +174,295 @@
     right: 0.75rem;
     bottom: -1px;
     height: 2px;
-    background: var(--ed-ink);
+    background: var(--color-accent-brand);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 450ms var(--ed-ease);
+    transition: transform var(--dur-base) var(--ease-emphasized);
   }
-  .lp .lp-tab:hover { color: var(--ed-ink-2); }
-  .lp .lp-tab[aria-selected='true'] { color: var(--ed-ink); }
-  .lp .lp-tab[aria-selected='true']::after { transform: scaleX(1); }
-  .lp .lp-tab:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 4px; border-radius: 4px; }
-  @media (max-width: 639px) { .lp .lp-tab .ed-caption { display: none; } }
+  .lp .lp-tab:hover {
+    color: var(--color-text-secondary);
+  }
+  .lp .lp-tab[aria-selected='true'] {
+    color: var(--color-text-primary);
+  }
+  .lp .lp-tab[aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+  .lp .lp-tab:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (max-width: 639px) {
+    .lp .lp-tab .ed-caption {
+      display: none;
+    }
+  }
 
-  /* ── Scheduler: Gantt strip and work-left ticks ──────────────────── */
+  /* ── Scheduler: Gantt strip and work-left ticks ───────────────────── */
   :is(.lp, .ed-specimen) .lp-gantt {
     display: grid;
     gap: 3px;
-    height: 3rem;
+    height: 2.75rem;
     padding: 3px;
-    border-radius: 12px;
-    background: var(--ed-card);
-    border: 1px solid var(--ed-line);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
   }
   :is(.lp, .ed-specimen) .lp-slice {
     grid-row: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
-    font-family: var(--ed-mono);
-    font-size: 12px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     transform-origin: left;
   }
-  :is(.lp, .ed-specimen) .lp-slice.is-new { animation: lp-grow 600ms var(--ed-ease) both; }
-  @keyframes lp-grow { from { transform: scaleX(0); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
-  :is(.lp, .ed-specimen) .lp-job-1 { background: var(--ed-ink); color: var(--ed-canvas); }
-  :is(.lp, .ed-specimen) .lp-job-2 { background: var(--ed-clay); color: var(--ed-on-clay); }
-  :is(.lp, .ed-specimen) .lp-job-3 { background: var(--ed-line-strong); color: var(--ed-canvas); }
-  :is(.lp, .ed-specimen) .lp-tick { height: 10px; flex: 1; max-width: 2rem; border-radius: 3px; transition: opacity 500ms var(--ed-ease), background-color 500ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-tick.is-spent { background: transparent; box-shadow: inset 0 0 0 1px var(--ed-line); }
+  :is(.lp, .ed-specimen) .lp-slice.is-new {
+    animation: lp-grow var(--dur-slow) var(--ease-emphasized) both;
+  }
+  @keyframes lp-grow {
+    from {
+      transform: scaleX(0);
+      opacity: 0.4;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+  :is(.lp, .ed-specimen) .lp-job-1 {
+    background: var(--color-text-primary);
+    color: var(--color-bg-app);
+  }
+  :is(.lp, .ed-specimen) .lp-job-2 {
+    background: var(--color-accent-brand);
+    color: var(--color-on-accent-brand);
+  }
+  :is(.lp, .ed-specimen) .lp-job-3 {
+    background: var(--color-bg-surface-3);
+    color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  }
+  :is(.lp, .ed-specimen) .lp-tick {
+    height: 8px;
+    flex: 1;
+    max-width: 2rem;
+    border-radius: 3px;
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      background-color var(--dur-base) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-tick.is-spent {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
 
-  /* ── Graph ───────────────────────────────────────────────────────── */
-  :is(.lp, .ed-specimen) .lp-edge { stroke: var(--ed-line); stroke-width: 1.5; transition: stroke 500ms var(--ed-ease), stroke-width 500ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-edge.is-seen { stroke: var(--ed-line-strong); }
-  :is(.lp, .ed-specimen) .lp-edge.is-hot { stroke: var(--ed-clay); stroke-width: 2.5; }
-  :is(.lp, .ed-specimen) .lp-node circle { fill: var(--ed-card); stroke: var(--ed-line); stroke-width: 1.5; transition: fill 500ms var(--ed-ease), stroke 500ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-node text { font-family: var(--ed-mono); font-size: 14px; fill: var(--ed-muted); transition: fill 500ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-node.is-seen circle { fill: var(--ed-ink); stroke: var(--ed-ink); }
-  :is(.lp, .ed-specimen) .lp-node.is-seen text { fill: var(--ed-canvas); }
-  :is(.lp, .ed-specimen) .lp-node.is-new circle { fill: var(--ed-clay); stroke: var(--ed-clay); }
-  :is(.lp, .ed-specimen) .lp-node.is-new text { fill: var(--ed-on-clay); }
-  :is(.lp, .ed-specimen) .lp-node text.lp-dist { fill: var(--ed-ink-2); font-size: 12px; }
-  :is(.lp, .ed-specimen) .lp-node.is-new text.lp-dist { fill: var(--ed-clay-deep); }
+  /* ── Graph ────────────────────────────────────────────────────────── */
+  :is(.lp, .ed-specimen) .lp-edge {
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+    transition:
+      stroke var(--dur-base) var(--ease-standard),
+      stroke-width var(--dur-base) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-edge.is-seen {
+    stroke: var(--color-border-strong);
+  }
+  :is(.lp, .ed-specimen) .lp-edge.is-hot {
+    stroke: var(--color-accent-brand);
+    stroke-width: 2.25;
+  }
+  :is(.lp, .ed-specimen) .lp-node circle {
+    fill: var(--color-bg-surface);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+    transition:
+      fill var(--dur-base) var(--ease-standard),
+      stroke var(--dur-base) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-node text {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    fill: var(--color-text-muted);
+    transition: fill var(--dur-base) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-node.is-seen circle {
+    fill: var(--color-text-primary);
+    stroke: var(--color-text-primary);
+  }
+  :is(.lp, .ed-specimen) .lp-node.is-seen text {
+    fill: var(--color-bg-app);
+  }
+  :is(.lp, .ed-specimen) .lp-node.is-new circle {
+    fill: var(--color-accent-brand);
+    stroke: var(--color-accent-brand);
+  }
+  :is(.lp, .ed-specimen) .lp-node.is-new text {
+    fill: var(--color-on-accent-brand);
+  }
+  :is(.lp, .ed-specimen) .lp-node text.lp-dist {
+    fill: var(--color-text-secondary);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.lp, .ed-specimen) .lp-node.is-new text.lp-dist {
+    fill: var(--color-accent-brand);
+    font-weight: 600;
+  }
 
-  /* ── Atlas marquee ───────────────────────────────────────────────── */
+  /* ── Atlas marquee: architectural chips ───────────────────────────── */
   .lp .lp-marquee {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.5rem;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .lp .lp-marquee-track { display: flex; width: max-content; gap: 0.75rem; animation: lp-drift 90s linear infinite; }
-  .lp .lp-marquee-row.is-reverse .lp-marquee-track { animation-direction: reverse; animation-duration: 110s; }
-  .lp .lp-marquee:hover .lp-marquee-track { animation-play-state: paused; }
-  @keyframes lp-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .lp .lp-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0.5rem;
+    animation: lp-drift 90s linear infinite;
+  }
+  .lp .lp-marquee-row.is-reverse .lp-marquee-track {
+    animation-direction: reverse;
+    animation-duration: 110s;
+  }
+  .lp .lp-marquee:hover .lp-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes lp-drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
   .lp .lp-marquee-item {
     white-space: nowrap;
-    padding: 0.625rem 1.25rem;
-    border: 1px solid var(--ed-line);
-    border-radius: 999px;
-    background: var(--ed-card);
-    font-family: var(--ed-serif);
-    font-size: 1.125rem;
-    color: var(--ed-ink-2);
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-surface);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-text-secondary);
+    transition:
+      border-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard);
+  }
+  .lp .lp-marquee-item:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-primary);
   }
   @media (prefers-reduced-motion: reduce) {
-    .lp .lp-marquee { -webkit-mask-image: none; mask-image: none; padding-inline: 1.5rem; }
-    .lp .lp-marquee-track { flex-wrap: wrap; width: auto; }
-    .lp .lp-marquee-item:nth-child(n + 17) { display: none; }
-    .lp .lp-marquee-row.is-reverse .lp-marquee-item:nth-child(n + 19) { display: none; }
+    .lp .lp-marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+      padding-inline: 1.5rem;
+    }
+    .lp .lp-marquee-track {
+      flex-wrap: wrap;
+      width: auto;
+    }
+    .lp .lp-marquee-item:nth-child(n + 17) {
+      display: none;
+    }
+    .lp .lp-marquee-row.is-reverse .lp-marquee-item:nth-child(n + 19) {
+      display: none;
+    }
   }
 
-  /* ── Rooms, numerals, the level ladder ───────────────────────────── */
-  .lp .lp-room { transition: border-color 300ms var(--ed-ease), transform 500ms var(--ed-ease); }
-  .lp .lp-room:hover { border-color: var(--ed-line-strong); transform: translateY(-2px); }
-  :is(.lp, .ed-specimen) .lp-rung { display: block; height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--ed-ink) 7%, transparent); overflow: hidden; }
-  :is(.lp, .ed-specimen) .lp-rung-fill { display: block; height: 100%; background: var(--ed-ink-2); transform-origin: left; border-radius: inherit; }
-  :is(.lp, .ed-specimen) .lp-rung-fill.is-top { background: var(--ed-clay); }
+  /* ── Rooms, numerals, the level ladder ────────────────────────────── */
+  .lp .lp-room {
+    transition:
+      border-color var(--dur-fast) var(--ease-standard),
+      transform var(--dur-base) var(--ease-emphasized);
+  }
+  .lp .lp-room:hover {
+    border-color: var(--color-border-strong);
+    transform: translateY(-1px);
+  }
+  :is(.lp, .ed-specimen) .lp-rung {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-bg-surface-3);
+    overflow: hidden;
+  }
+  :is(.lp, .ed-specimen) .lp-rung-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-text-secondary);
+    transform-origin: left;
+    border-radius: inherit;
+  }
+  :is(.lp, .ed-specimen) .lp-rung-fill.is-top {
+    background: var(--color-accent-brand);
+  }
 
-  /* ── The lesson, printed on the featured spread ───────────────────── */
+  /* ── Interactive lesson specimen ──────────────────────────────────── */
   :is(.lp, .ed-specimen) .lp-cell {
-    font-family: var(--ed-mono);
-    background: var(--ed-card);
-    border: 1px solid var(--ed-line);
-    color: var(--ed-ink);
-    transition: background-color 500ms var(--ed-ease), border-color 500ms var(--ed-ease), opacity 500ms var(--ed-ease), color 500ms var(--ed-ease);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    border-radius: 6px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    transition:
+      background-color var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard),
+      opacity var(--dur-base) var(--ease-standard),
+      color var(--dur-base) var(--ease-standard);
   }
-  /* Ruled out: muted ink on no fill with a dashed edge (still 4.5:1, unlike a 35% fade). */
-  :is(.lp, .ed-specimen) .lp-cell.is-out { color: var(--ed-muted); background: transparent; border-style: dashed; }
-  :is(.lp, .ed-specimen) .lp-cell.is-mid { border-color: var(--ed-ink); box-shadow: inset 0 0 0 0.5px var(--ed-ink); }
-  :is(.lp, .ed-specimen) .lp-cell.is-found { background: var(--ed-clay); border-color: var(--ed-clay); color: var(--ed-on-clay); }
+  /* Ruled out: muted ink on transparent fill with dashed hairline (>=4.5:1 contrast). */
+  :is(.lp, .ed-specimen) .lp-cell.is-out {
+    color: var(--color-text-muted);
+    background: transparent;
+    border-style: dashed;
+  }
+  :is(.lp, .ed-specimen) .lp-cell.is-mid {
+    border-color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 0.5px var(--color-text-primary);
+  }
+  :is(.lp, .ed-specimen) .lp-cell.is-found {
+    background: var(--color-accent-brand);
+    border-color: var(--color-accent-brand);
+    color: var(--color-on-accent-brand);
+  }
   :is(.lp, .ed-specimen) .lp-code {
-    font-family: var(--ed-mono);
-    background: var(--ed-card);
-    border: 1px solid var(--ed-line);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
   }
-  :is(.lp, .ed-specimen) .lp-code-line { color: var(--ed-muted); transition: background-color 300ms var(--ed-ease), color 300ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-code-line.is-on { background: var(--ed-oat); color: var(--ed-ink); }
-  [data-mode='dark'] :is(.lp, .ed-specimen) .lp-code-line.is-on { background: color-mix(in oklab, var(--ed-clay) 22%, transparent); }
-  :is(.lp, .ed-specimen) .lp-step { background: var(--ed-line); transition: background-color 500ms var(--ed-ease); }
-  :is(.lp, .ed-specimen) .lp-step.is-on { background: var(--ed-ink); }
-
+  :is(.lp, .ed-specimen) .lp-code-line {
+    color: var(--color-text-muted);
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-code-line.is-on {
+    background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+    color: var(--color-text-primary);
+  }
+  [data-mode='dark'] :is(.lp, .ed-specimen) .lp-code-line.is-on {
+    background: color-mix(in oklab, var(--color-accent-brand) 18%, transparent);
+  }
+  :is(.lp, .ed-specimen) .lp-step {
+    background: var(--color-border);
+    transition: background-color var(--dur-base) var(--ease-standard);
+  }
+  :is(.lp, .ed-specimen) .lp-step.is-on {
+    background: var(--color-accent-brand);
+  }
 }

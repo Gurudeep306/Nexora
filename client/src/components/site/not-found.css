@@ -27,8 +27,9 @@
   .nf-search {
     margin-top: 2.5rem;
     padding: 1.25rem;
-    border-radius: var(--kit-card-radius, 1.5rem);
-    background: var(--ed-feature);
+    border-radius: var(--kit-card-radius, 12px);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-surface);
   }
   .nf-cells {
     display: grid;
@@ -53,8 +54,8 @@
     font-size: 11px;
     color: var(--color-text-primary);
     transition:
-      background-color 450ms var(--ed-ease),
-      border-color 450ms var(--ed-ease);
+      background-color 450ms var(--ease-standard),
+      border-color 450ms var(--ease-standard);
   }
   /* Discarded halves: muted ink and a dashed edge (never faded text). */
   .nf-cell[data-state='gone'] {
@@ -66,14 +67,14 @@
   }
   /* The middle being compared: the theme's clay. */
   .nf-cell[data-state='mid'] {
-    border-color: var(--ed-clay);
-    background: var(--ed-clay);
-    color: var(--ed-on-clay);
+    border-color: var(--color-accent-brand);
+    background: var(--color-accent-brand);
+    color: var(--color-on-accent-brand);
     font-weight: 600;
   }
   .nf-note {
     margin-top: 1rem;
-    font-family: var(--ed-prose, var(--font-display));
+    font-family: var(--font-body);
     font-size: 1.0625rem;
     line-height: 1.5;
     color: var(--color-text-primary);
@@ -81,7 +82,7 @@
   .nf-step {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--ed-muted);
+    color: var(--color-text-muted);
   }
   .nf-actions {
     display: flex;

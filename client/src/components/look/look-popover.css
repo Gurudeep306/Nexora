@@ -10,19 +10,19 @@
   transform-origin: var(--radix-popover-content-transform-origin);
 }
 .lp-sheet[data-state='open'] {
-  animation: lp-wipe 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lp-wipe 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .lp-sheet[data-state='closed'] {
-  animation: lp-unwipe 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: lp-unwipe 120ms ease both;
 }
 /* The circle grows from the top-right corner, where the button is. */
 @keyframes lp-wipe {
-  from { clip-path: circle(0% at calc(100% - 22px) 0); }
-  to { clip-path: circle(150% at calc(100% - 22px) 0); }
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes lp-unwipe {
-  from { clip-path: circle(150% at calc(100% - 22px) 0); opacity: 1; }
-  to { clip-path: circle(0% at calc(100% - 22px) 0); opacity: 0.6; }
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-3px) scale(0.98); }
 }
 
 .lp-head {
@@ -65,11 +65,11 @@
   padding: 0.3125rem 0.5rem 0.3125rem 0.3125rem;
 }
 .lp-sheet[data-state='open'] .lp-strip-in {
-  animation: lp-fan 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lp-fan 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(80ms + var(--i, 0) * 28ms);
 }
 @keyframes lp-fan {
-  from { opacity: 0; transform: translateY(-10px) rotate(-1.5deg); transform-origin: 0 0; }
+  from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -81,7 +81,7 @@
   flex: none;
   width: 2.75rem;
   height: 2.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--kit-control-radius, 6px);
   background: var(--oklch-bg-0);
   color: var(--oklch-fg-0);
   box-shadow: inset 0 0 0 1px var(--oklch-border);

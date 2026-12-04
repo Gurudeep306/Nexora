@@ -11,6 +11,31 @@ import { CircuitScene, CodeScene } from './code'
 import { Pop } from './common'
 import './scenes.css'
 
+const KIND_LABELS: Record<Frame['kind'], string> = {
+  array: 'Array',
+  stack: 'Stack',
+  queue: 'Queue',
+  table: 'Table',
+  matrix: 'Matrix',
+  graph: 'Graph',
+  tree: 'Tree',
+  automaton: 'Automaton',
+  gantt: 'Gantt',
+  pipeline: 'Pipeline',
+  paging: 'Paging',
+  cache: 'Cache',
+  bits: 'Bits',
+  numberline: 'Number Line',
+  venn: 'Venn',
+  bars: 'Chart',
+  equation: 'Equation',
+  code: 'Code Trace',
+  sequence: 'Sequence',
+  circuit: 'Circuit',
+  kmap: 'K-Map',
+  panels: 'Panels',
+}
+
 function Body({ f }: { f: Frame }) {
   switch (f.kind) {
     case 'array':
@@ -57,7 +82,7 @@ function Body({ f }: { f: Frame }) {
       return <KmapScene f={f} />
     case 'panels':
       return (
-        <div className={f.dir === 'col' ? 'flex flex-col gap-4' : 'grid gap-4 @2xl:grid-flow-col @2xl:auto-cols-fr'}>
+        <div className={f.dir === 'col' ? 'flex flex-col gap-3' : 'grid gap-3 @2xl:grid-flow-col @2xl:auto-cols-fr'}>
           {f.panels.map((p, i) => (
             <FrameView key={i} frame={p} nested />
           ))}
@@ -75,7 +100,7 @@ function Vars({ vars }: { vars: Record<string, string | number> }) {
     setPrev(vars)
   }
   return (
-    <div className="sc-vars justify-center">
+    <div className="sc-vars">
       {Object.entries(vars).map(([k, v]) => (
         <span key={k} className="sc-var" data-changed={changed.has(k) ? 'true' : undefined}>
           <span className="sc-var-k">{k}</span>
@@ -87,16 +112,29 @@ function Vars({ vars }: { vars: Record<string, string | number> }) {
 }
 
 export function FrameView({ frame, nested }: { frame: Frame; nested?: boolean }) {
+  const hasVars = Boolean(frame.vars && Object.keys(frame.vars).length > 0)
+  const hasFooter = hasVars || Boolean(frame.caption)
+  const showHeader = Boolean(frame.title) || (!nested && frame.kind !== 'panels')
+
   return (
-    <div className="sc flex min-w-0 flex-col gap-3">
-      {frame.title && <div className={`text-center font-semibold text-[var(--color-text-secondary)] ${nested ? 'text-[11.5px] uppercase tracking-wider' : 'text-[12.5px]'}`}>{frame.title}</div>}
-      <div className="min-w-0">
+    <div className={nested ? 'sc sc-stage-nested' : 'sc sc-stage'}>
+      {showHeader && (
+        <div className="sc-header">
+          <div className="sc-title">{frame.title || KIND_LABELS[frame.kind]}</div>
+          {!nested && frame.title && <span className="sc-kind-tag">{KIND_LABELS[frame.kind]}</span>}
+        </div>
+      )}
+      <div className="sc-body">
         <Body f={frame} />
       </div>
-      {frame.vars && Object.keys(frame.vars).length > 0 && <Vars vars={frame.vars} />}
-      {frame.caption && (
-        <div className="text-center text-[13px] leading-snug text-[var(--color-text-secondary)] [&_.katex]:text-[var(--color-text-primary)]">
-          <Inline text={frame.caption} />
+      {hasFooter && (
+        <div className="sc-footer">
+          {hasVars && frame.vars && <Vars vars={frame.vars} />}
+          {frame.caption && (
+            <div className="sc-caption">
+              <Inline text={frame.caption} />
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -114,7 +152,14 @@ export function SceneCanvas({ frame }: { frame: Frame }) {
     <MotionConfig reducedMotion="user">
       <LayoutGroup id={id}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={frame.kind} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="@container">
+          <motion.div
+            key={frame.kind}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+            className="@container min-w-0"
+          >
             <FrameView frame={frame} />
           </motion.div>
         </AnimatePresence>

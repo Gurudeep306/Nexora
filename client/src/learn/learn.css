@@ -149,7 +149,7 @@ html:not(.dark) .tok-num { color: oklch(0.55 0.15 55); }
 html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the lit line too */
 
 /* player chrome */
-.viz-player { border-radius: 20px; }
+.viz-player { border-radius: var(--kit-card-radius, 12px); }
 .viz-head { background: transparent; }
 .viz-badge { background: color-mix(in oklab, var(--color-accent-brand) 16%, transparent); color: var(--color-accent-brand); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-brand) 30%, transparent); }
 .viz-stage {
@@ -169,7 +169,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .viz-legend-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--rc); box-shadow: 0 0 0 2px color-mix(in oklab, var(--rc) 25%, transparent); }
 .viz-icon-btn {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 32px; height: 32px; border-radius: 10px; cursor: pointer;
+  width: 32px; height: 32px; border-radius: var(--kit-control-radius, 6px); cursor: pointer;
   color: var(--color-text-secondary);
   transition: background-color 150ms, color 150ms;
 }
@@ -181,10 +181,10 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .viz-play {
   background: var(--color-accent-brand);
   color: var(--color-on-accent-brand);
-  box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--color-accent-brand) 80%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  box-shadow: none;
   transition: transform 150ms var(--ease-smooth), box-shadow 150ms;
 }
-.viz-play:hover { transform: scale(1.06) !important; }
+.viz-play:hover { background: var(--color-accent-brand-hover, var(--color-accent-brand)); transform: none !important; }
 .viz-play:active { transform: scale(0.95) !important; }
 .viz-progress { background: color-mix(in oklab, var(--color-border) 60%, transparent); }
 .viz-input { background: var(--color-background) !important; }
@@ -278,7 +278,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 
 /* ── question bank ── */
 .q-num { background: color-mix(in oklab, var(--qc) 14%, var(--color-bg-surface-2)); color: var(--qc); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--qc) 35%, transparent); }
-.q-chip { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; background: var(--color-bg-surface-3); color: var(--color-text-secondary); }
+.q-chip { padding: 2px 8px; border-radius: var(--kit-control-radius, 6px); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; background: var(--color-bg-surface-3); color: var(--color-text-secondary); }
 .q-chip-diff { background: color-mix(in oklab, var(--qc) 14%, transparent); color: var(--qc); }
 .q-chip-done { background: color-mix(in oklab, var(--color-state-success) 16%, transparent); color: var(--color-state-success); }
 .q-instr { font-size: 11.5px; font-weight: 500; color: var(--color-text-muted); letter-spacing: 0.01em; }
@@ -290,14 +290,14 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
   gap: 12px;
   width: 100%;
   padding: 11px 14px;
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 8px);
   border: 1.5px solid var(--color-border);
   background: color-mix(in oklab, var(--color-bg-surface-2) 70%, transparent);
   text-align: left;
   cursor: pointer;
   transition: border-color 160ms, background-color 160ms, box-shadow 160ms, translate 160ms;
 }
-.q-option:hover:not(:disabled) { border-color: var(--color-border-strong); background: var(--color-bg-surface-2); transform: none !important; translate: 2px 0; }
+.q-option:hover:not(:disabled) { border-color: var(--color-border-strong); background: var(--color-bg-surface-2); transform: none !important;  }
 .q-option:disabled { cursor: default; opacity: 1; }
 .q-option .md { color: var(--color-text-primary); }
 .q-option-on { border-color: var(--color-accent-brand); background: color-mix(in oklab, var(--color-accent-brand) 10%, var(--color-bg-surface-2)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent-brand) 14%, transparent); }
@@ -305,7 +305,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .q-option-wrong { border-color: var(--color-state-error) !important; background: color-mix(in oklab, var(--color-state-error) 11%, var(--color-bg-surface-2)) !important; box-shadow: none !important; }
 .q-dot {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 28px; height: 28px; border-radius: 9px;
+  width: 28px; height: 28px; border-radius: var(--kit-control-radius, 6px);
   border: 1.5px solid var(--color-border-strong);
   background: var(--color-bg-surface-3);
   font: 700 12px var(--font-mono); color: var(--color-text-secondary);
@@ -320,7 +320,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .q-input-right { border-color: var(--color-state-success) !important; }
 .q-input-wrong { border-color: var(--color-state-error) !important; }
 
-.q-cell { display: flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 6px; border-radius: 9px; border: 1.5px solid var(--color-border-strong); background: var(--color-bg-surface-3); font: 600 13.5px var(--font-mono); color: var(--color-text-primary); }
+.q-cell { display: flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 6px; border-radius: var(--kit-control-radius, 6px); border: 1.5px solid var(--color-border-strong); background: var(--color-bg-surface-3); font: 600 13.5px var(--font-mono); color: var(--color-text-primary); }
 .q-cell-empty { border-style: dashed; background: transparent; }
 .q-cell-right { border-color: var(--color-state-success); background: color-mix(in oklab, var(--color-state-success) 18%, var(--color-bg-surface-3)); }
 .q-cell-wrong { border-color: var(--color-state-error); background: color-mix(in oklab, var(--color-state-error) 16%, var(--color-bg-surface-3)); }
@@ -332,7 +332,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .q-blank-right { border-style: solid; border-color: var(--color-state-success); background: color-mix(in oklab, var(--color-state-success) 14%, transparent); }
 .q-blank-wrong { border-style: solid; border-color: var(--color-state-error); background: color-mix(in oklab, var(--color-state-error) 12%, transparent); }
 
-.q-select { padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--color-border-strong); background: var(--color-background); color: var(--color-text-primary); font-size: 13px; cursor: pointer; }
+.q-select { padding: 7px 10px; border-radius: var(--kit-control-radius, 6px); border: 1.5px solid var(--color-border-strong); background: var(--color-background); color: var(--color-text-primary); font-size: 13px; cursor: pointer; }
 .q-select:focus { outline: none; border-color: var(--color-accent-brand); }
 
 .q-hint { --cc: oklch(0.8 0.15 85); border: 1px solid color-mix(in oklab, var(--cc) 40%, transparent); background: color-mix(in oklab, var(--cc) 9%, transparent); color: var(--cc); }
@@ -356,7 +356,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 
 /* ── lesson page ── */
 .learn-readbar { background: var(--color-accent-brand); }
-.learn-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-bg-surface-2); box-shadow: inset 0 0 0 1px var(--color-border); }
+.learn-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--kit-control-radius, 6px); font-size: 12px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-bg-surface-2); box-shadow: inset 0 0 0 1px var(--color-border); }
 .learn-pill svg { color: var(--color-accent-brand); }
 
 /* ═══ Linked structures: lists, trees, graphs, hash tables, grid arrows ═══ */
@@ -395,7 +395,6 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
   fill: color-mix(in oklab, var(--rc) 28%, var(--viz-cell, var(--color-bg-surface-3)));
   stroke: var(--rc);
   stroke-width: 2.4;
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--rc) 55%, transparent));
 }
 .viz-tnode.viz-role-dim { opacity: 0.35; }
 .viz-tnode.viz-role-removed { opacity: 0.5; }
@@ -417,7 +416,6 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
   fill: color-mix(in oklab, var(--rc) 30%, var(--viz-cell, var(--color-bg-surface-3)));
   stroke: var(--rc);
   stroke-width: 2.6;
-  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--rc) 60%, transparent));
 }
 .viz-gnode.viz-role-dim { opacity: 0.35; }
 .viz-gnode-text { font: 700 12.5px var(--font-mono); fill: var(--color-text-primary); }
@@ -427,7 +425,8 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 .viz-gedge[class*='viz-role-'] .viz-gedge-line { stroke: var(--rc); stroke-width: 3.2; }
 .viz-gedge.viz-role-dim { opacity: 0.2; }
 .viz-gedge-head { fill: color-mix(in oklab, var(--color-text-muted) 80%, transparent); }
-.viz-gedge-pulse { fill: var(--rc, var(--color-accent-brand)); filter: drop-shadow(0 0 5px var(--rc, var(--color-accent-brand))); }
+.viz-gedge-pulse { fill: var(--rc, var(--color-accent-brand));
+ }
 .viz-gedge-w { font: 700 10.5px var(--font-mono); fill: var(--color-text-secondary); paint-order: stroke; stroke: var(--color-background); stroke-width: 4px; stroke-linejoin: round; }
 
 /* hash tables */
@@ -454,7 +453,7 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 
 .gate-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  padding: 3px 10px; border-radius: var(--kit-control-radius, 6px); cursor: pointer;
   font-size: 12px; font-weight: 500;
   color: var(--color-text-secondary);
   background: var(--color-bg-surface-2);
@@ -475,12 +474,12 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 }
 .gate-pill-on .gate-pill-n { background: rgb(255 255 255 / 0.25); }
 
-.gate-card { border-radius: 16px; }
+.gate-card { border-radius: var(--kit-card-radius, 12px); }
 .gate-paper { font: 600 11.5px var(--font-body); letter-spacing: 0.01em; color: var(--color-accent-brand); }
 .gate-qno { font: 600 11.5px var(--font-mono); color: var(--color-text-secondary); }
 .gate-chip {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 1px 7px; border-radius: 999px;
+  padding: 1px 7px; border-radius: var(--kit-control-radius, 6px);
   font-size: 10.5px; font-weight: 600;
   background: var(--color-bg-surface-3); color: var(--color-text-secondary);
 }
@@ -510,7 +509,7 @@ html.dark .gate-figure img {
 
 .gate-option {
   display: flex; align-items: flex-start; gap: 10px;
-  padding: 7px 12px; border-radius: 10px;
+  padding: 7px 12px; border-radius: var(--kit-control-radius, 6px);
   border: 1px solid var(--color-border);
   background: color-mix(in oklab, var(--color-bg-surface-2) 60%, transparent);
 }
@@ -525,15 +524,15 @@ html.dark .gate-figure img {
 
 /* Gate Filter Panel Enhancements */
 .gate-filter-panel {
-  border-radius: 18px;
+  border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 4px 20px -4px oklch(0 0 0 / 0.08);
+  box-shadow: none;
 }
 
 .gate-preset-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  padding: 5px 12px; border-radius: var(--kit-control-radius, 6px); cursor: pointer;
   font-size: 12px; font-weight: 600;
   color: var(--color-text-secondary);
   background: var(--color-bg-surface-2);
@@ -545,17 +544,17 @@ html.dark .gate-figure img {
   color: var(--color-text-primary);
   background: var(--color-bg-surface-3);
   border-color: var(--color-border-hover);
-  transform: translateY(-1px);
+  
 }
 .gate-preset-chip-on {
   color: var(--color-on-accent-brand);
   background: var(--color-accent-brand);
   border-color: var(--color-accent-brand);
-  box-shadow: 0 2px 8px -2px color-mix(in oklab, var(--color-accent-brand) 40%, transparent);
+  box-shadow: none;
 }
 
 .gate-domain-box {
-  border-radius: 14px;
+  border-radius: var(--kit-card-radius-sm, 8px);
   padding: 12px 14px;
   background: color-mix(in oklab, var(--color-bg-surface-2) 65%, transparent);
   border: 1px solid var(--color-border);
@@ -567,7 +566,7 @@ html.dark .gate-figure img {
 
 .gate-active-badge {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 9px; border-radius: 999px;
+  padding: 3px 9px; border-radius: var(--kit-control-radius, 6px);
   font-size: 11.5px; font-weight: 600;
   color: var(--color-accent-brand);
   background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
@@ -589,7 +588,7 @@ html.dark .gate-figure img {
 .nx-lesson .md li::marker { color: var(--read-faint); }
 .nx-lesson .md blockquote { border-left: 2px solid var(--read-rule-strong); color: var(--read-muted); font-style: normal; }
 .nx-lesson .md code { background: var(--read-code-bg); }
-.nx-lesson .md-pre { border: 0; background: var(--read-code-bg); color: var(--read-ink); border-radius: 10px; }
+.nx-lesson .md-pre { border: 0; background: var(--read-code-bg); color: var(--read-ink); border-radius: var(--kit-control-radius, 6px); }
 .nx-lesson .md th { background: none; border: 0; border-bottom: 1px solid var(--read-rule-strong); padding: 0.55em 0.9em 0.55em 0; }
 .nx-lesson .md td { border: 0; border-bottom: 1px solid var(--read-rule); padding: 0.55em 0.9em 0.55em 0; }
 .nx-lesson .md-math .katex { color: var(--read-ink); }
@@ -650,7 +649,7 @@ html.dark .gate-figure img {
 .lab-lang {
   position: relative;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 12.5px;
   color: var(--color-text-secondary);
   border: 1px solid transparent;
@@ -779,7 +778,7 @@ html.dark .gate-figure img {
   gap: 0.35rem;
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+  border-radius: var(--kit-control-radius, 6px);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--color-text-primary);

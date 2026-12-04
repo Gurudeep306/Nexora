@@ -1,12 +1,12 @@
-/* Handwritten working under a question (HandSolutions.tsx). The same plate
-   as the question card: paper, one hairline, a slim header. */
+/* Handwritten working under a question (HandSolutions.tsx).
+   Nexora surface card: hairline borders, 6px controls, 10-12px cards. */
 
 .hs-panel {
   margin-top: 1rem;
   padding: 1.1rem 1.25rem 1.25rem;
-  border: 1px solid var(--ed-line, var(--color-border));
-  border-radius: 20px;
-  background: var(--ed-card, var(--color-bg-surface));
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
 }
 .hs-head {
   display: flex;
@@ -17,9 +17,10 @@
 }
 .hs-title {
   margin: 0;
-  font-family: var(--font-display, inherit);
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--color-text-primary);
 }
 .hs-sub {
@@ -31,17 +32,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: var(--color-text-primary);
-  color: var(--color-bg-app);
-  font-size: 13.5px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .hs-add:hover {
-  background: color-mix(in oklab, var(--color-text-primary) 86%, var(--color-bg-app));
+  background: var(--color-accent-brand-hover);
 }
 .hs-empty {
   display: flex;
@@ -51,18 +53,20 @@
   margin-top: 1rem;
   padding: 14px 16px;
   border: 1px dashed var(--color-border-strong);
-  border-radius: 14px;
+  border-radius: 10px;
+  background: var(--color-bg-app);
   color: var(--color-text-secondary);
   font-size: 13.5px;
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard);
 }
 .hs-empty strong {
   color: var(--color-text-primary);
 }
 .hs-empty:hover {
-  border-color: var(--color-text-primary);
+  border-color: var(--color-accent-brand);
 }
 .hs-empty-art svg {
   width: 56px;
@@ -92,7 +96,7 @@
 .hs-card {
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--color-bg-app);
 }
 .hs-thumb {
@@ -101,7 +105,7 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #fff;
+  background: oklch(0.99 0 0);
   cursor: zoom-in;
 }
 .hs-thumb img {
@@ -109,7 +113,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 300ms var(--ed-ease, ease);
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 .hs-thumb:hover img {
   transform: scale(1.03);
@@ -118,12 +122,14 @@
   position: absolute;
   right: 8px;
   bottom: 8px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgb(20 20 20 / 0.72);
-  color: #fff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: oklch(0.14 0 0 / 0.78);
+  color: oklch(0.98 0 0);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .hs-meta {
   display: flex;
@@ -153,6 +159,7 @@
 }
 .hs-when {
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .hs-vote {
   display: inline-flex;
@@ -161,11 +168,12 @@
   margin-left: auto;
   padding: 3px 8px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--color-text-secondary);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 .hs-vote.is-on {
   border-color: var(--color-state-error);
@@ -209,14 +217,15 @@
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 10px;
+  background: var(--color-bg-surface);
   text-align: left;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
 .hs-way:hover:not(:disabled) {
-  border-color: var(--color-text-primary);
-  background: color-mix(in oklab, var(--color-text-primary) 3%, transparent);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
 }
 .hs-way:disabled {
   opacity: 0.6;
@@ -224,7 +233,7 @@
 }
 .hs-way strong {
   display: block;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--color-text-primary);
 }
 .hs-way span span {
@@ -238,14 +247,14 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--color-bg-surface-2);
 }
 .hs-way-art svg {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   fill: none;
   stroke: var(--color-text-primary);
   stroke-width: 1.6;
@@ -276,8 +285,8 @@
 .hs-qr {
   padding: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: #fff;
+  border-radius: 10px;
+  background: oklch(1 0 0);
 }
 .hs-qr svg {
   display: block;
@@ -308,9 +317,10 @@
   width: 24px;
   height: 24px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
 .hs-url {
@@ -320,25 +330,31 @@
 .hs-url input {
   flex: 1;
   min-width: 0;
-  height: 38px;
+  height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  background: var(--color-bg-field);
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
   font-size: 12.5px;
 }
 .hs-copy {
   flex: none;
-  height: 38px;
+  height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
   font-size: 13px;
   font-weight: 600;
   color: var(--color-text-primary);
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.hs-copy:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-3);
 }
 .hs-status {
   display: flex;
@@ -350,8 +366,8 @@
   color: var(--color-text-primary);
 }
 .hs-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--color-text-muted);
   animation: hs-pulse 1.6s ease-in-out infinite;
@@ -370,14 +386,16 @@
 }
 .hs-mins {
   margin-left: auto;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 .hs-live {
   margin: 0;
   padding: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 10px;
 }
 .hs-live img {
   display: block;
@@ -412,8 +430,8 @@
   max-height: 68vh;
   overflow: auto;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: 10px;
+  background: oklch(0.99 0 0);
 }
 .hs-view-img img {
   display: block;
@@ -423,13 +441,13 @@
 .hs-nav {
   position: absolute;
   top: 50%;
-  width: 40px;
-  height: 56px;
+  width: 38px;
+  height: 52px;
   translate: 0 -50%;
-  border-radius: 12px;
-  background: rgb(20 20 20 / 0.6);
-  color: #fff;
-  font-size: 28px;
+  border-radius: 6px;
+  background: oklch(0.14 0 0 / 0.65);
+  color: oklch(0.98 0 0);
+  font-size: 26px;
   line-height: 1;
   cursor: pointer;
 }
@@ -453,12 +471,12 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: 6px;
+  background: oklch(0.99 0 0);
   cursor: pointer;
 }
 .hs-strip-item.is-on {
-  border: 2px solid var(--color-text-primary);
+  border: 2px solid var(--color-accent-brand);
 }
 .hs-strip-item img {
   width: 100%;
@@ -474,9 +492,10 @@
 }
 .hs-seg {
   display: inline-flex;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
 }
 .hs-seg button {
   display: inline-flex;
@@ -484,15 +503,16 @@
   gap: 5px;
   height: 30px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   color: var(--color-text-secondary);
   font-size: 13px;
   cursor: pointer;
 }
 .hs-seg button.is-on {
-  background: var(--color-text-primary);
-  color: var(--color-bg-app);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
   font-weight: 600;
+  box-shadow: var(--elev-1);
 }
 .hs-tool {
   display: inline-flex;
@@ -500,7 +520,7 @@
   gap: 6px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 6px;
   color: var(--color-text-secondary);
   font-size: 13px;
   cursor: pointer;
@@ -522,9 +542,9 @@
 .hs-caption textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  background: var(--color-bg-field);
   color: var(--color-text-primary);
   font-size: 14px;
   line-height: 1.45;
@@ -537,8 +557,9 @@
 }
 .hs-caption textarea:focus,
 .hs-url input:focus {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 1px;
+  border-color: var(--color-accent-brand);
+  box-shadow: var(--shadow-input-focus);
+  outline: none;
 }
 
 @media (max-width: 560px) {
@@ -567,12 +588,12 @@
 
 /* ── Full-screen viewer ──
    A dark room for the page in both themes (like any photo viewer), so the
-   paper reads as paper; the details sit in a side panel. */
+   scanned page retains contrast; the details sit in a side panel. */
 .hs-full {
-  --hf-bg: #121212;
-  --hf-ink: #f2f0ea;
-  --hf-muted: #b5b2aa;
-  --hf-line: rgb(255 255 255 / 0.14);
+  --hf-bg: oklch(0.14 0.004 260);
+  --hf-ink: oklch(0.96 0.004 260);
+  --hf-muted: oklch(0.72 0.006 260);
+  --hf-line: oklch(1 0 0 / 0.14);
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -581,7 +602,7 @@
   background: var(--hf-bg);
   color: var(--hf-ink);
   font-family: var(--font-body);
-  animation: hs-full-in 180ms ease both;
+  animation: hs-full-in var(--dur-base) var(--ease-standard) both;
 }
 @keyframes hs-full-in {
   from {
@@ -600,8 +621,9 @@
 }
 .hs-full-t {
   margin: 0;
-  font-family: var(--font-display, inherit);
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
 }
 .hs-full-s {
   margin: 2px 0 0;
@@ -611,34 +633,36 @@
 .hs-full-btn {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   color: var(--hf-ink);
   cursor: pointer;
 }
 .hs-full-btn:hover,
 .hs-full-btn.is-on {
-  background: rgb(255 255 255 / 0.1);
+  background: oklch(1 0 0 / 0.1);
 }
 .hs-full-zoom {
   display: inline-flex;
   border: 1px solid var(--hf-line);
-  border-radius: 999px;
+  border-radius: 6px;
+  overflow: hidden;
 }
 .hs-full-zoom button {
-  min-width: 36px;
-  height: 34px;
+  min-width: 34px;
+  height: 32px;
   padding: 0 8px;
   color: var(--hf-ink);
-  font-size: 16px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 .hs-full-zoom button:nth-child(2) {
-  min-width: 58px;
+  min-width: 56px;
   border-inline: 1px solid var(--hf-line);
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 .hs-full-main {
   display: grid;
@@ -666,22 +690,22 @@
   max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
-  background: #fff;
+  background: oklch(0.99 0 0);
   transform-origin: center;
-  transition: transform 120ms ease-out;
+  transition: transform var(--dur-fast) var(--ease-standard);
   user-select: none;
   -webkit-user-drag: none;
 }
 .hs-full-nav {
   position: absolute;
   top: 50%;
-  width: 48px;
-  height: 64px;
+  width: 44px;
+  height: 58px;
   translate: 0 -50%;
-  border-radius: 14px;
-  background: rgb(0 0 0 / 0.55);
-  color: #fff;
-  font-size: 32px;
+  border-radius: 6px;
+  background: oklch(0 0 0 / 0.55);
+  color: oklch(0.98 0 0);
+  font-size: 30px;
   line-height: 1;
   cursor: pointer;
 }
@@ -715,6 +739,7 @@
 }
 .hs-full-side .hs-seg {
   border-color: var(--hf-line);
+  background: oklch(1 0 0 / 0.05);
 }
 .hs-full-side .hs-seg button {
   color: var(--hf-muted);
@@ -725,7 +750,7 @@
 }
 .hs-full-side .hs-caption textarea {
   border-color: var(--hf-line);
-  background: rgb(255 255 255 / 0.06);
+  background: oklch(1 0 0 / 0.06);
   color: var(--hf-ink);
 }
 .hs-full-side .hs-tool {
@@ -790,7 +815,8 @@
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 10px;
+  background: var(--color-bg-surface-2);
 }
 @media (max-width: 640px) {
   .hs-tabs {
@@ -808,7 +834,8 @@
   place-items: center;
   aspect-ratio: 1;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 10px;
+  background: var(--color-bg-surface);
   color: var(--color-text-secondary);
 }
 .hs-notes-art .hs-way-art {
@@ -826,33 +853,34 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 44px;
   padding: 6px 10px;
-  border-radius: 12px;
+  border-radius: 6px;
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 .hs-tab .hs-way-art {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
   background: transparent;
 }
 .hs-tab .hs-way-art svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   stroke: currentColor;
 }
 .hs-tab:hover {
   color: var(--color-text-primary);
 }
 .hs-tab.is-on {
-  background: var(--color-text-primary);
-  color: var(--color-bg-app);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
   font-weight: 600;
+  box-shadow: var(--elev-1);
 }
 .hs-tab:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -876,7 +904,7 @@
 }
 .hs-qrcard {
   width: 100%;
-  border-radius: 22px;
+  border-radius: 12px;
   outline: 1px solid var(--color-border);
 }
 .hs-qrcard svg {
@@ -896,7 +924,7 @@
   gap: 6px 10px;
   padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 14px;
   color: var(--color-text-primary);
 }
@@ -927,23 +955,24 @@
   justify-items: center;
   gap: 6px;
   width: 100%;
-  padding: 34px 20px;
-  border: 1.5px dashed var(--color-border-strong);
-  border-radius: 18px;
+  padding: 32px 20px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 10px;
+  background: var(--color-bg-app);
   color: var(--color-text-secondary);
   font-size: 13.5px;
   text-align: center;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
 .hs-drop strong {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--color-text-primary);
 }
 .hs-drop:hover,
 .hs-drop.is-over {
-  border-color: var(--color-text-primary);
-  background: color-mix(in oklab, var(--color-text-primary) 4%, transparent);
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 4%, transparent);
 }
 .hs-drop:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -961,8 +990,8 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: #fff;
+  border-radius: 8px;
+  background: oklch(0.99 0 0);
 }
 .hs-up-list img {
   display: block;
@@ -974,12 +1003,14 @@
   position: absolute;
   left: 6px;
   bottom: 6px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: rgb(20 20 20 / 0.72);
-  color: #fff;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: oklch(0.14 0 0 / 0.78);
+  color: oklch(0.98 0 0);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .hs-up-list button {
   position: absolute;
@@ -987,11 +1018,11 @@
   right: 6px;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: rgb(20 20 20 / 0.72);
-  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: oklch(0.14 0 0 / 0.78);
+  color: oklch(0.98 0 0);
   cursor: pointer;
 }
 .hs-up-send {
@@ -1017,7 +1048,7 @@
 .hs-members {
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--ed-line, var(--color-border));
+  border-top: 1px solid var(--color-border);
 }
 .hs-members-head {
   display: flex;
@@ -1045,11 +1076,11 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--color-bg-app);
   text-align: left;
   cursor: zoom-in;
-  transition: border-color 150ms ease;
+  transition: border-color var(--dur-fast) var(--ease-standard);
 }
 .hs-member:hover {
   border-color: var(--color-border-strong);
@@ -1063,7 +1094,7 @@
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #fff;
+  background: oklch(0.99 0 0);
 }
 .hs-member-img img {
   width: 100%;

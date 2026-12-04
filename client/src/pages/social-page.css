@@ -1,14 +1,15 @@
-/* Community (SocialPage.tsx): a side menu like a social app on wide screens,
-   section chips on a phone. Tokens only; no glow, no gradient. */
+/* Community Shell (SocialPage.tsx): Linear/Vercel side rail on desktop,
+   crisp segmented chips on mobile. 100% Nexora OKLCH tokens. */
 @layer components {
   .soc {
     display: grid;
-    gap: 28px;
+    gap: 1.5rem;
     align-items: start;
   }
   @media (min-width: 1024px) {
     .soc {
-      grid-template-columns: 15rem minmax(0, 1fr);
+      grid-template-columns: 14.5rem minmax(0, 1fr);
+      gap: 1.75rem;
     }
   }
   .soc-rail {
@@ -19,26 +20,31 @@
       position: sticky;
       top: 4.75rem;
       display: grid;
-      gap: 14px;
+      gap: 0.75rem;
     }
   }
   .soc-me {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px;
+    gap: 0.65rem;
+    padding: 0.625rem 0.75rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--kit-card-radius-sm, 0.875rem);
+    border-radius: 10px;
     background: var(--color-bg-surface);
     color: inherit;
     text-decoration: none;
+    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
   }
   .soc-me:hover {
-    border-color: var(--color-border-strong, var(--color-border));
+    border-color: var(--color-border-strong);
+  }
+  .soc-me img {
+    border-radius: 8px;
   }
   .soc-me-text {
     display: grid;
     min-width: 0;
+    gap: 1px;
   }
   .soc-me-name,
   .soc-me-handle {
@@ -47,12 +53,14 @@
     text-overflow: ellipsis;
   }
   .soc-me-name {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--color-text-primary);
   }
   .soc-me-handle {
-    font-size: 12.5px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
     color: var(--color-text-muted);
   }
   .soc-nav {
@@ -62,26 +70,28 @@
   .soc-nav-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.625rem;
     width: 100%;
-    height: 40px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 10px;
+    height: 36px;
+    padding: 0 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
     background: transparent;
     color: var(--color-text-secondary);
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 500;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
   .soc-nav-item:hover {
-    background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+    background: var(--color-bg-surface-2);
     color: var(--color-text-primary);
   }
   .soc-nav-item.is-on {
-    background: color-mix(in oklab, var(--color-accent-brand) 10%, transparent);
+    background: var(--color-bg-surface);
+    border-color: var(--color-border);
     color: var(--color-text-primary);
     font-weight: 600;
   }
@@ -95,32 +105,40 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--color-state-error);
-    color: var(--color-bg-app);
-    font-size: 11px;
-    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in oklab, var(--color-accent-brand) 28%, transparent);
+    background: color-mix(in oklab, var(--color-accent-brand) 14%, var(--color-bg-surface-2));
+    color: var(--color-accent-brand);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .soc-post {
     width: 100%;
     justify-content: center;
+    border-radius: 6px;
   }
   .soc-conn {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
     margin: 0;
-    padding: 0 4px;
-    font-size: 12px;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg-surface);
+    font-size: 11.5px;
+    line-height: 1.3;
     color: var(--color-text-muted);
   }
   .soc-conn > span {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
     border-radius: 999px;
     background: var(--color-state-success);
   }
@@ -132,36 +150,45 @@
     min-width: 0;
   }
   .soc-head {
-    margin-bottom: 18px;
+    margin-bottom: 1.125rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
   }
   .soc-eyebrow {
-    margin: 0 0 4px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    margin: 0 0 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .soc-title {
     margin: 0;
-    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+    font-family: var(--kit-display, var(--font-display, var(--font-body)));
+    font-weight: 650;
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
     line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
   }
   .soc-line {
-    margin: 6px 0 0;
-    font-size: 14px;
+    margin: 0.3rem 0 0;
+    font-size: 13.5px;
     color: var(--color-text-secondary);
   }
   .soc-chips {
     position: sticky;
-    top: 3.6rem;
-    z-index: 5;
+    top: 3.5rem;
+    z-index: 10;
     display: flex;
-    gap: 6px;
-    margin: 0 -16px 16px;
+    gap: 0.375rem;
+    margin: 0 -16px 14px;
     padding: 8px 16px;
     overflow-x: auto;
-    background: var(--color-bg-app);
+    border-bottom: 1px solid var(--color-border);
+    background: color-mix(in oklab, var(--color-bg-app) 88%, transparent);
+    backdrop-filter: blur(12px);
     scrollbar-width: none;
   }
   .soc-chips::-webkit-scrollbar {
@@ -176,36 +203,48 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 6px;
-    height: 34px;
-    padding: 0 12px;
+    gap: 0.375rem;
+    height: 32px;
+    padding: 0 0.65rem;
     border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border-radius: 6px;
     background: var(--color-bg-surface);
     color: var(--color-text-secondary);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+  .soc-chip:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-primary);
   }
   .soc-chip.is-on {
-    border-color: transparent;
+    border-color: var(--color-text-primary);
     background: var(--color-text-primary);
+    color: var(--color-bg-app);
+    font-weight: 600;
+  }
+  .soc-chip.is-on .soc-badge {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--color-bg-app) 22%, transparent);
     color: var(--color-bg-app);
   }
   .soc-chip .soc-badge {
-    min-width: 18px;
-    height: 18px;
-    font-size: 10.5px;
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
   }
-  /* Messages: a short header (title, one line, the switches on the right) so
-     the chat gets the window; the chat sets its own height (MessagesTab). */
+
+  /* Messages: compact header so chat gets full viewport height */
   .soc.is-messages .soc-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     column-gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
   }
   .soc.is-messages .soc-head > :not(.msg-tools) {
     grid-column: 1;
@@ -231,9 +270,8 @@
       grid-row: 1;
     }
     .soc.is-messages .soc-title {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
     }
-    /* A conversation open: only the chat, like a chat app. */
     .soc.is-chatting .soc-head,
     .soc.is-chatting .soc-chips {
       display: none;
@@ -245,7 +283,6 @@
       padding: 0;
       justify-content: center;
     }
-    /* The words stay for screen readers and voice ("turn on notifications"). */
     .soc.is-messages .msg-alerts-text {
       position: absolute;
       width: 1px;
