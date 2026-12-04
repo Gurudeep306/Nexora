@@ -1,600 +1,674 @@
-/* Profile Bento Grid & Analytics (components/profile/Notebook.tsx, RankCard.tsx).
-   Unified with the Nexora OKLCH Light & Dark design system:
-   1px hairlines, crisp Bento KPI tiles, tabular-nums, tight radii, zero wax seals. */
-@layer components {
-  /* ── Rank inline badge ── */
-  .pf-seal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.2rem 0.55rem 0.2rem 0.35rem;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-bg-surface-2);
-    color: var(--color-text-primary);
-  }
-  .pf-seal-mark {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    color: var(--color-accent-brand);
-  }
-  .pf-seal-num {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 700;
-    fill: currentColor;
-  }
-  .pf-seal-text {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--color-text-secondary);
-  }
+/* ═══════════════════════════════════════════════════════════════════════════
+   Nexora Profile — Split Identity Rail + Modular Bento Workspace
+   Linear × Vercel × GitHub 2026 precision — 1px hairlines, tabular numerals,
+   tight 6px/12px radii, zero Field Journal / wax-seal remnants.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-  /* ── KPI Bento Row ── */
-  .pf-colophon {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  @media (min-width: 768px) {
-    .pf-colophon {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1100px) {
-    .pf-colophon {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
-  .pf-colophon .pf-fact {
-    position: relative;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0.9rem 1rem;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .pf-colophon .pf-fact:hover {
-    border-color: var(--color-border-strong);
-  }
-  .pf-colophon .pf-fact-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .pf-colophon .pf-fact-value {
-    margin-top: 0.4rem;
-    font-family: var(--kit-display, var(--font-display, var(--font-body)));
-    font-weight: 650;
-    font-size: 1.625rem;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    color: var(--color-text-primary);
-    font-variant-numeric: tabular-nums;
-  }
-  .pf-unit {
-    font-size: 0.65em;
-    font-weight: 500;
-    margin-left: 0.1em;
-    color: var(--color-text-muted);
-  }
-  .pf-fact-sub {
-    margin-top: 0.35rem;
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--color-text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .pf-fact-spark {
-    display: block;
-    margin-top: 0.55rem;
-    max-width: 100%;
-    opacity: 0.9;
-  }
-
-  /* ── Bento Section Panels ── */
-  .pf-folio {
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 1.25rem 1.375rem;
-    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .pf-folio:hover {
-    border-color: var(--color-border-hover, var(--color-border-strong));
-  }
-  .pf-folio-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-  .pf-folio-head .ed-label {
-    margin: 0;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .pf-folio .pf-folio-title {
-    margin: 0.2rem 0 0;
-    font-family: var(--kit-display, var(--font-display, var(--font-body)));
-    font-weight: 600;
-    font-size: 1.0625rem;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
-  }
-  .pf-folio-link {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    background: var(--color-bg-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    padding: 0.3rem 0.65rem;
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
-  }
-  .pf-folio-link:hover {
-    color: var(--color-text-primary);
-    border-color: var(--color-border-strong);
-    background: var(--color-bg-surface-3);
-  }
-  .pf-note {
-    margin: 0.75rem 0 0;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--color-text-muted);
-  }
-  .pf-calendar-line {
-    margin: 0.875rem 0 0;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--color-text-secondary);
-  }
-
-  /* ── Difficulty breakdown tiles ── */
-  .pf-multiples {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.625rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .pf-multiple {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    gap: 0.45rem 0.5rem;
-    padding: 0.75rem 0.875rem;
-    background: var(--color-bg-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-  }
-  .pf-multiple-word {
-    font-family: var(--font-body);
-    font-style: normal;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-  .pf-multiple-word.is-easy {
-    color: var(--color-state-success);
-  }
-  .pf-multiple-word.is-medium {
-    color: var(--color-state-warning);
-  }
-  .pf-multiple-word.is-hard {
-    color: var(--color-state-error);
-  }
-  .pf-multiple-num {
-    font-family: var(--kit-display, var(--font-display, var(--font-body)));
-    font-weight: 650;
-    font-size: 1.375rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
-    font-variant-numeric: tabular-nums;
-  }
-  .pf-meter {
-    grid-column: 1 / -1;
-    display: block;
-    height: 4px;
-    background: var(--color-bg-surface-3);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .pf-meter-fill {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--color-accent-brand);
-    transform-origin: left;
-  }
-  .pf-meter-fill.is-easy {
-    background: var(--color-state-success);
-  }
-  .pf-meter-fill.is-medium {
-    background: var(--color-state-warning);
-  }
-  .pf-meter-fill.is-hard {
-    background: var(--color-state-error);
-  }
-
-  /* ── Topics & Languages bars ── */
-  .pf-topics {
-    display: grid;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .pf-topic {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.35rem 0.75rem;
-    align-items: baseline;
-  }
-  .pf-topic-name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-text-primary);
-  }
-  .pf-topic-num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ── Achievements Bento Grid (zero cartoonish wax seals) ── */
-  .pf-shelf {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-    gap: 0.625rem;
-  }
-  .pf-shelf-item {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.875rem 0.625rem;
-    text-align: center;
-    background: var(--color-bg-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
-  }
-  .pf-shelf-item:hover {
-    border-color: var(--color-border-strong);
-  }
-  .pf-shelf-item.is-earned {
-    border-color: color-mix(in oklab, var(--color-accent-brand) 30%, var(--color-border));
-    background: color-mix(in oklab, var(--color-accent-brand) 4%, var(--color-bg-surface));
-  }
-  .pf-shelf-item.is-locked {
-    background: var(--color-bg-surface);
-    opacity: 0.72;
-  }
-  .pf-seal-disc {
-    display: grid;
-    place-items: center;
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: 9px;
-    background: var(--color-bg-surface-3);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-primary);
-    box-shadow: none;
-  }
-  .pf-seal-disc svg {
-    width: 18px;
-    height: 18px;
-  }
-  .pf-shelf-item.is-earned .pf-seal-disc {
-    background: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
-    border-color: color-mix(in oklab, var(--color-accent-brand) 32%, var(--color-border));
-    color: var(--color-accent-brand);
-    box-shadow: none;
-  }
-  .pf-shelf-item.is-locked .pf-seal-disc {
-    background: var(--color-bg-surface-2);
-    border-color: var(--color-border);
-    color: var(--color-text-muted);
-    box-shadow: none;
-  }
-  .pf-shelf-item figcaption {
-    display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-    width: 100%;
-  }
-  .pf-shelf-name {
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    color: var(--color-text-primary);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .pf-shelf-item.is-locked .pf-shelf-name {
-    color: var(--color-text-secondary);
-  }
-  .pf-shelf-meta {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-
-  /* ── Linked Judge Accounts ── */
-  .pf-bridge {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--color-border);
-  }
-  .pf-bridge-row {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
-    gap: 0.25rem 0.75rem;
-    align-items: baseline;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .pf-bridge-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .pf-bridge-judge {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-  .pf-bridge-handle {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-accent-brand);
-    text-decoration: none;
-  }
-  .pf-bridge-handle:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .pf-bridge-figs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-secondary);
-  }
-  .pf-bridge-verified {
-    grid-column: 2 / -1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 11.5px;
-    color: var(--color-text-muted);
-  }
-  .pf-bridge-verified svg {
-    color: var(--color-state-success);
-  }
-  @media (max-width: 560px) {
-    .pf-bridge-row {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .pf-bridge-judge,
-    .pf-bridge-verified {
-      grid-column: 1 / -1;
-    }
-  }
-
-  /* ── Craft Bento Row ── */
-  .pf-craft {
-    display: grid;
-    gap: 1.25rem;
-  }
-  @media (min-width: 900px) {
-    .pf-craft {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* ── Two-column Bento Grid + Sticky Rail ── */
-  .pf-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-  .pf-main,
-  .pf-rail {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 1.25rem;
-    min-width: 0;
-  }
-  @media (min-width: 1024px) {
-    .pf-columns {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-      gap: 1.25rem;
-    }
-    .pf-rail {
-      position: sticky;
-      top: 5rem;
-      gap: 1.25rem;
-    }
-    .pf-main .pf-craft {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* ── Rank Card ── */
-  .pf-rank {
-    display: grid;
-    gap: 0.875rem;
-    padding: 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background: var(--color-bg-surface);
-    transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .pf-rank:hover {
-    border-color: var(--color-border-strong);
-  }
-  .pf-rank-head {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-  }
-  .pf-rank-kicker {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .pf-rank-name {
-    margin: 0.15rem 0 0;
-    font-family: var(--kit-display, var(--font-display, var(--font-body)));
-    font-weight: 650;
-    font-size: 1.375rem;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--color-text-primary);
-  }
-  .pf-rank-meter {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .pf-rank-meter-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-  }
-  .pf-rank-meter-row > :last-child {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-primary);
-  }
-  .pf-rank-done {
-    color: var(--color-state-success) !important;
-  }
-  .pf-rank-track {
-    height: 5px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: var(--color-bg-surface-3);
-  }
-  .pf-rank-track > span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-accent-brand);
-  }
-  .pf-rank-line {
-    margin: 0;
-    font-size: 13px;
-    color: var(--color-text-secondary);
-  }
-  .pf-rank-line strong {
-    color: var(--color-text-primary);
-    font-weight: 600;
-  }
-  .pf-rank details {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  /* ── Portrait Medal (clean minimal fallback if mounted) ── */
-  .pf-medal {
-    position: relative;
-    flex: none;
-    display: grid;
-    place-items: center;
-  }
-  .pf-medal-svg {
-    position: absolute;
-    inset: 0;
-    overflow: visible;
-  }
-  .pf-medal-photo {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 112px;
-    height: 112px;
-    border-radius: 16px;
-    overflow: visible;
-  }
-  .pf-medal-ring {
-    fill: none;
-    stroke: var(--color-border-strong);
-    stroke-width: 1;
-  }
-  .pf-medal-track {
-    fill: none;
-    stroke: var(--color-border);
-    stroke-width: 2;
-  }
-  .pf-medal-arc {
-    fill: none;
-    stroke: var(--color-accent-brand);
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-  .pf-medal-text {
-    font-family: var(--font-mono);
-    font-size: 8px;
-    letter-spacing: 0.06em;
-    fill: var(--color-text-muted);
+.pf-shell {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .pf-shell {
+    grid-template-columns: 316px minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .pf-sidebar {
+    position: sticky;
+    top: 4.5rem;
   }
 }
 
-.pf-medal-badge {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
+.pf-sidebar {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.pf-workspace {
+  display: grid;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+/* ── Identity Card (Left Rail) ── */
+.pf-id-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+}
+.pf-id-banner {
+  position: relative;
+  height: 5.25rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface-2);
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 22%, transparent) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+.pf-id-body {
+  padding: 0 1.125rem 1.125rem;
+}
+.pf-id-avatar-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: -2.25rem;
+}
+.pf-id-avatar-frame {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+}
+.pf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.pf-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-text-muted);
+}
+.pf-status-dot.is-online {
+  background: var(--color-state-success);
+}
+
+.pf-team {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--color-accent-brand) 30%, var(--color-border));
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-accent-brand) 10%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-accent-brand);
+}
+
+/* 3-col social counters inside sidebar */
+.pf-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-app);
+  overflow: hidden;
+}
+.pf-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+  border-right: 1px solid var(--color-border);
+  transition: background-color 140ms ease;
+}
+.pf-stat-cell:last-child {
+  border-right: 0;
+}
+button.pf-stat-cell {
+  cursor: pointer;
+}
+button.pf-stat-cell:hover:not(:disabled) {
+  background: var(--color-bg-surface-2);
+}
+.pf-stat-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+.pf-stat-lbl {
+  margin-top: 0.125rem;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* ── Bento KPI Row (4 high-signal cards) ── */
+.pf-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 1280px) {
+  .pf-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.pf-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+  transition: border-color 140ms ease;
+}
+.pf-kpi:hover {
+  border-color: var(--color-border-strong);
+}
+.pf-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pf-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pf-kpi-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-secondary);
+}
+.pf-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+.pf-kpi-unit {
+  margin-left: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.pf-kpi-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.375rem;
+}
+.pf-kpi-sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.pf-kpi-spark {
+  flex: none;
+  color: var(--color-accent-brand);
+  opacity: 0.9;
+}
+
+/* ── Modular Bento Panels (Folio replacement) ── */
+.pf-bento-row {
+  display: grid;
+  gap: 0.875rem;
+}
+@media (min-width: 768px) {
+  .pf-bento-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+  padding: 1.125rem 1.25rem;
+  min-width: 0;
+}
+.pf-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+.pf-panel-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pf-panel-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+.pf-panel-action {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.pf-panel-action:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.pf-calendar-line {
+  margin: 0.75rem 0 0;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+.pf-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ── Segmented Difficulty Bar & Rows ── */
+.pf-diff-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-bg-surface-2);
+}
+.pf-diff-seg {
+  height: 100%;
+  border-radius: 2px;
+}
+.pf-diff-seg.is-easy { background: var(--color-state-success); }
+.pf-diff-seg.is-medium { background: var(--color-state-warning); }
+.pf-diff-seg.is-hard { background: var(--color-state-error); }
+
+.pf-bars {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+.pf-bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--color-accent-brand);
+}
+.pf-bar-dot.is-easy { background: var(--color-state-success); }
+.pf-bar-dot.is-medium { background: var(--color-state-warning); }
+.pf-bar-dot.is-hard { background: var(--color-state-error); }
+.pf-bar-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.pf-bar-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.pf-bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+.pf-bar-fill.is-easy { background: var(--color-state-success); }
+.pf-bar-fill.is-medium { background: var(--color-state-warning); }
+.pf-bar-fill.is-hard { background: var(--color-state-error); }
+
+/* ── Modern Rank Card (Sidebar) ── */
+.pf-rank {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+}
+.pf-rank-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.pf-rank-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pf-rank-name {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+.pf-rank-meter {
+  display: grid;
+  gap: 0.3rem;
+}
+.pf-rank-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.pf-rank-done {
+  color: var(--color-state-success);
+  font-weight: 600;
+}
+.pf-rank-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.pf-rank-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+.pf-rank-line {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+.pf-rank-line strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ── Modern Geometric Rank Pill (Replaces Wax Seal) ── */
+.pf-level-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.pf-level-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand, #fff);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Milestone Tiles (Replaces Circular Wax Seals) ── */
+.pf-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.625rem;
+}
+.pf-milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-app);
+  transition: border-color 140ms ease;
+}
+.pf-milestone.is-earned {
+  border-color: color-mix(in oklab, var(--color-accent-brand) 32%, var(--color-border));
+  background: color-mix(in oklab, var(--color-accent-brand) 4%, var(--color-bg-surface));
+}
+.pf-milestone.is-locked {
+  opacity: 0.76;
+}
+.pf-milestone-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
   border: 1px solid var(--color-border);
   background: var(--color-bg-surface);
+  color: var(--color-text-muted);
+}
+.pf-milestone.is-earned .pf-milestone-icon {
+  border-color: color-mix(in oklab, var(--color-accent-brand) 35%, transparent);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+  color: var(--color-accent-brand);
+}
+.pf-milestone-body {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 0.15rem;
+}
+.pf-milestone-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-milestone-desc {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pf-milestone-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.pf-milestone-bar {
+  height: 4px;
+  margin-top: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.pf-milestone-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+
+/* ── Connected Judge Accounts (Sidebar Card) ── */
+.pf-judges {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-judge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-app);
+}
+.pf-judge-left {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.pf-judge-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.pf-judge-handle {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-accent-brand);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-judge-handle:hover {
+  text-decoration: underline;
+}
+.pf-judge-right {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+/* ── Tab Bar ── */
+.pf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pf-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.pf-tab:hover {
+  color: var(--color-text-primary);
+}
+.pf-tab.is-active {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.pf-tab-badge {
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: var(--color-bg-app);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* ── Achievements Filter Pills ── */
+.pf-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+.pf-filter-btn {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-app);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.pf-filter-btn.is-on {
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+  color: var(--color-text-primary);
+  font-weight: 600;
 }

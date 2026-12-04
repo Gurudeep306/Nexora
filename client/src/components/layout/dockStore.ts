@@ -1,13 +1,5 @@
 import { useSyncExternalStore } from 'react'
 
-/**
- * Everything that can live in the Dock, and the user's arrangement of it.
- *
- * Each destination has its own calibrated tile colour (a hue), so the Dock
- * and launchpad read at a glance. The glyph is semantic (dockIcons.ts) and
- * drawn in the user's icon set; the tile is an <IconBadge> (DockBadge.tsx),
- * so it follows the chosen icon container and shape.
- */
 export interface DockItem {
   id: string
   label: string
@@ -25,13 +17,13 @@ export interface DockItem {
   hiveOnly?: boolean
 }
 
+// GATE is now integrated directly inside Learn (/learn?tab=gate) rather than a separate Dock icon.
 export const DOCK_ITEMS: DockItem[] = [
   { id: 'hub', label: 'Home', hue: 255, to: '/hub' },
   { id: 'problems', label: 'Problems', hue: 25, to: '/problems' },
   { id: 'contests', label: 'Contests', hue: 78, to: '/contests' },
   { id: 'nexus', label: 'Nexus', hue: 295, to: '/nexus' },
-  { id: 'learn', label: 'Learn', hue: 150, to: '/learn' },
-  { id: 'gate', label: 'GATE', hue: 175, to: '/gate' },
+  { id: 'learn', label: 'Lessons', hue: 150, to: '/learn' },
   { id: 'analytics', label: 'Analytics', hue: 210, to: '/analytics' },
   { id: 'social', label: 'Social', hue: 185, to: '/social' },
   { id: 'live', label: 'Live', hue: 20, to: '/live' },
@@ -54,24 +46,16 @@ export const MAX_PINNED = 14
 
 export interface DockPrefs {
   /**
-   * 2 = saved after mono became the default; 3 = after Messages left the
-   * default pins (it lives in Community). Older saves migrate once.
+   * 2 = mono default; 3 = Messages folded into Social; 4 = GATE folded into Lessons.
    */
-  v?: 2 | 3
+  v?: 2 | 3 | 4
   pinned: string[]
-  /** Icons swell under the pointer, as in the macOS Dock. */
   magnify: boolean
-  /** Colour tiles, or plain monochrome glyphs. */
   iconStyle: 'colour' | 'mono'
-  /** Slip the Dock off-screen until the cursor nears the bottom edge. */
   autoHide: boolean
-  /** Which edge of the screen it sits on (wide screens; phones keep the tab bar). */
   position: DockPosition
-  /** Resting icon size. */
   size: DockSize
-  /** Names: on hover only, or always under each icon. */
   labels: 'hover' | 'always'
-  /** The bar: paper (the theme's surface), tinted with the accent, or ink. */
   surface: DockSurface
 }
 
@@ -95,7 +79,7 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 ]
 
 export const DEFAULT_DOCK: DockPrefs = {
-  pinned: ['hub', 'problems', 'contests', 'nexus', 'learn', 'gate', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search'],
+  pinned: ['hub', 'problems', 'contests', 'nexus', 'learn', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search'],
   magnify: false,
   iconStyle: 'mono',
   autoHide: false,
@@ -108,7 +92,6 @@ export const DEFAULT_DOCK: DockPrefs = {
 export const DOCK_FOCUS_PREFIXES = ['/solve', '/learn/dsa', '/gate/cbt']
 
 export function isDockFocusRoute(pathname: string): boolean {
-  // A lesson open in the GATE notes reader is a focus surface too.
   if (/^\/gate\/notes\/[^/]+\/[^/_][^/]*\/?$/.test(pathname)) return true
   return DOCK_FOCUS_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 }
@@ -121,14 +104,12 @@ export function sanitizeDock(raw: unknown): DockPrefs {
   let pinned = Array.isArray(r.pinned)
     ? [...new Set(r.pinned.filter((id): id is string => typeof id === 'string' && DOCK_BY_ID.has(id)))].slice(0, MAX_PINNED)
     : DEFAULT_DOCK.pinned
-  // Messages is a section of Community (Social), so it left the Dock: take it
-  // off once from older saves. It can still be pinned again from "…".
   if (v < 3) pinned = pinned.filter((id) => id !== 'messages')
+  if (v < 4) pinned = pinned.filter((id) => id !== 'gate')
   return {
-    v: 3,
+    v: 4,
     pinned: pinned.length ? pinned : DEFAULT_DOCK.pinned,
     magnify: typeof r.magnify === 'boolean' ? r.magnify : DEFAULT_DOCK.magnify,
-    // Before v2 the colour tiles were simply the default: move those to mono once.
     iconStyle: v >= 2 && r.iconStyle === 'colour' ? 'colour' : 'mono',
     autoHide: typeof r.autoHide === 'boolean' ? r.autoHide : DEFAULT_DOCK.autoHide,
     position: DOCK_POSITIONS.some((x) => x.id === r.position) ? (r.position as DockPosition) : DEFAULT_DOCK.position,
@@ -175,13 +156,7 @@ export function useDock(): DockPrefs {
   )
 }
 
-/**
- * The tile colour for an item, in OKLCH. Its lightness comes from --dock-l
- * (index.css, .dock-badge), tuned per light/dark mode so the glyph stays
- * legible on soft and bare containers as well as on solid ones.
- */
 export function tileColor(item: DockItem): string {
-  // Yellows turn muddy at the shared lightness; lift them a little.
   const l = item.hue >= 60 && item.hue <= 110 ? 'calc(var(--dock-l) + 0.05)' : 'var(--dock-l)'
   return `oklch(${l} ${item.chroma ?? 0.16} ${item.hue})`
 }

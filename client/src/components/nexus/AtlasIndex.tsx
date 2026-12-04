@@ -1,23 +1,30 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { RankGlyph, SearchInput, tierFor } from '@/components/ui'
+import { ArrowRight, GitBranch } from 'lucide-react'
+import { SearchInput } from '@/components/ui'
+import { cn } from '@/lib/utils'
 import type { WebCluster, WebStream } from './types'
-import { keyOf, keystone, tally, type StarKey } from './atlas-data'
+import { keyOf, tally, type StarKey } from './atlas-data'
 import './atlas.css'
 
-/*
- * The Atlas's companion pieces (journal style):
- *  - TonightSky: three real suggestions above the chart.
- *  - AtlasLedger: the web rank as one ruled line.
- *  - AtlasIndex: every subject drawn as its own small constellation (rings
- *    by zone, a star per skill, sized by how much builds on it), grouped by
- *    stream. Small multiples on one scale; also the list view on phones.
- */
+const EASE = [0.16, 1, 0.3, 1] as const
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/** One subject as a tiny star chart: you at the centre, a ring per zone, a star per skill. */
-export function ConstellationGlyph({ c, deps, size = 76, x, y, draw = size }: { c: WebCluster; deps: Map<StarKey, number>; size?: number; x?: number; y?: number; draw?: number }) {
+/** Preserved for SkyMap.tsx compatibility. */
+export function ConstellationGlyph({
+  c,
+  deps,
+  size = 76,
+  x,
+  y,
+  draw = size,
+}: {
+  c: WebCluster
+  deps: Map<StarKey, number>
+  size?: number
+  x?: number
+  y?: number
+  draw?: number
+}) {
   const mid = size / 2
   const zones = [...new Set(c.nodes.map((n) => n.z))].sort((a, b) => a - b)
   const zi = new Map(zones.map((z, i) => [z, i]))
@@ -48,203 +55,187 @@ export function ConstellationGlyph({ c, deps, size = 76, x, y, draw = size }: { 
   )
 }
 
-export function AtlasIndex({ clusters, streams, deps, onOpen, onShow }: { clusters: WebCluster[]; streams: WebStream[]; deps: Map<StarKey, number>; onOpen: (id: string) => void; onShow: (id: string) => void }) {
+type StatusFilter = 'all' | 'active' | 'done' | 'idle'
+
+/** Structured Domain -> Subject -> Topic Preview Curriculum Roadmap Grid. */
+export function AtlasIndex({
+  clusters,
+  streams,
+  onOpen,
+  onShow,
+}: {
+  clusters: WebCluster[]
+  streams: WebStream[]
+  deps?: Map<StarKey, number>
+  onOpen: (id: string) => void
+  onShow: (id: string) => void
+}) {
   const [q, setQ] = useState('')
+  const [domain, setDomain] = useState<string>('all')
+  const [status, setStatus] = useState<StatusFilter>('all')
   const still = useReducedMotion()
+
+  const sortedStreams = useMemo(() => [...streams].sort((a, b) => a.order - b.order), [streams])
+
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase()
-    const list = clusters.filter((c) => !needle || c.name.toLowerCase().includes(needle) || c.short.toLowerCase().includes(needle))
-    return [...streams]
-      .sort((a, b) => a.order - b.order)
-      .map((st) => ({ st, list: list.filter((c) => c.stream === st.id).sort((a, b) => a.order - b.order) }))
-      .filter((g) => g.list.length)
-  }, [clusters, streams, q])
+    const list = clusters.filter((c) => {
+      if (domain !== 'all' && c.stream !== domain) return false
+      const t = tally(c)
+      if (status === 'done' && t.pct < 100) return false
+      if (status === 'active' && (t.pct === 0 || t.pct >= 100)) return false
+      if (status === 'idle' && t.pct > 0) return false
+      if (!needle) return true
+      return (
+        c.name.toLowerCase().includes(needle) ||
+        c.short.toLowerCase().includes(needle) ||
+        c.nodes.some((n) => n.n.toLowerCase().includes(needle))
+      )
+    })
+    return sortedStreams
+      .map((st) => ({
+        st,
+        list: list.filter((c) => c.stream === st.id).sort((a, b) => a.order - b.order),
+      }))
+      .filter((g) => g.list.length > 0)
+  }, [clusters, sortedStreams, q, domain, status])
+
   return (
     <div>
-      <div className="ax-filter">
-        <div className="w-full max-w-sm">
-          <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a constellation" aria-label="Find a subject" />
+      <div className="nx-toolbar">
+        <div className="nx-toolbar-top">
+          <div className="w-full max-w-sm">
+            <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search subjects or topics..." aria-label="Search subjects or topics" />
+          </div>
+          <div className="nx-domain-pills" role="group" aria-label="Filter by status">
+            {(
+              [
+                ['all', 'All'],
+                ['active', 'In Progress'],
+                ['done', 'Completed'],
+                ['idle', 'Not Started'],
+              ] as const
+            ).map(([id, label]) => (
+              <button key={id} type="button" className={cn('nx-pill', status === id && 'is-on')} onClick={() => setStatus(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-        <p className="m-0 text-[13px] text-text-muted">Each subject is drawn as its own small sky: you at the centre, a ring per zone, bigger stars unlock more.</p>
+        <div className="nx-domain-pills" role="group" aria-label="Filter by domain">
+          <button type="button" className={cn('nx-pill', domain === 'all' && 'is-on')} onClick={() => setDomain('all')}>
+            All Domains <span className="nx-pill-n">{clusters.length}</span>
+          </button>
+          {sortedStreams.map((st) => {
+            const count = clusters.filter((c) => c.stream === st.id).length
+            if (!count) return null
+            return (
+              <button key={st.id} type="button" className={cn('nx-pill', domain === st.id && 'is-on')} onClick={() => setDomain(st.id)}>
+                <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
+                {st.name}
+                <span className="nx-pill-n">{count}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
-      <div className="ax-index">
+
+      <div className="nx-domains">
         {groups.map(({ st, list }) => {
-          const lit = list.reduce((a, c) => a + tally(c).mastered, 0)
-          const all = list.reduce((a, c) => a + tally(c).total, 0)
+          const mastered = list.reduce((a, c) => a + tally(c).mastered, 0)
+          const total = list.reduce((a, c) => a + tally(c).total, 0)
+          const domainPct = total ? Math.round((mastered / total) * 100) : 0
           return (
-            <section key={st.id} aria-labelledby={`ax-st-${st.id}`}>
-              <header className="ax-stream-head">
-                <h2 id={`ax-st-${st.id}`} className="ax-stream-title">
-                  {st.name}
-                </h2>
-                <span className="ax-stream-count">
-                  {lit} of {all} stars lit
-                </span>
+            <section key={st.id} aria-labelledby={`nx-dom-${st.id}`}>
+              <header className="nx-domain-head">
+                <div className="nx-domain-title-wrap">
+                  <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
+                  <h2 id={`nx-dom-${st.id}`} className="nx-domain-title">
+                    {st.name}
+                  </h2>
+                </div>
+                <div className="nx-domain-meta">
+                  <span>
+                    {mastered}/{total} topics · {domainPct}%
+                  </span>
+                  <div className="nx-domain-bar" aria-hidden="true">
+                    <span style={{ width: `${domainPct}%`, background: st.hue }} />
+                  </div>
+                </div>
               </header>
-              <div className="ax-grid">
+
+              <div className="nx-card-grid">
                 {list.map((c, i) => {
                   const t = tally(c)
+                  const isDone = t.total > 0 && t.mastered === t.total
+                  const isActive = !isDone && (t.mastered > 0 || t.open > 0)
+                  const previewTopics = [
+                    ...c.nodes.filter((n) => n.s === 1),
+                    ...c.nodes.filter((n) => n.s === 0),
+                    ...c.nodes.filter((n) => n.s === 2),
+                  ].slice(0, 3)
+
                   return (
-                    <motion.div key={c.id} initial={still ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: EASE, delay: Math.min(i * 0.03, 0.3) }}>
-                      <button type="button" className="ax-const w-full" onClick={() => onOpen(c.id)} onContextMenu={(e) => (e.preventDefault(), onShow(c.id))}>
-                        <ConstellationGlyph c={c} deps={deps} />
-                        <span className="min-w-0">
-                          <span className="ax-const-name block">{c.name}</span>
-                          <span className="ax-const-meta block">
-                            {t.mastered} of {t.total} stars · {t.pct}%
-                            {t.open ? ` · ${t.open} open` : ''}
+                    <motion.article
+                      key={c.id}
+                      initial={still ? false : { opacity: 0, y: 6 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.28, ease: EASE, delay: Math.min(i * 0.025, 0.2) }}
+                      className="nx-subj-card"
+                    >
+                      <div>
+                        <div className="nx-subj-top">
+                          <span className="nx-subj-code">
+                            <span className="nx-pill-dot" style={{ background: st.hue }} aria-hidden="true" />
+                            {c.short}
                           </span>
-                          <span className="ax-bar block" aria-hidden="true">
-                            <span style={{ width: `${t.pct}%` }} />
+                          <span className={cn('nx-subj-status', isDone ? 'is-done' : isActive ? 'is-active' : 'is-idle')}>
+                            {isDone ? 'Mastered' : `${t.pct}%`}
                           </span>
-                        </span>
-                      </button>
-                    </motion.div>
+                        </div>
+                        <h3 className="nx-subj-name">{c.name}</h3>
+                        <p className="nx-subj-stats">
+                          {t.mastered} / {t.total} topics mastered{t.open ? ` · ${t.open} ready` : ''}
+                        </p>
+                        <div className="nx-progress" aria-hidden="true">
+                          <span className={cn(isDone && 'is-done')} style={{ width: `${t.pct}%` }} />
+                        </div>
+                        {previewTopics.length > 0 && (
+                          <div className="nx-topic-chips">
+                            {previewTopics.map((n) => (
+                              <span key={n.id} className={cn('nx-topic-chip', n.s === 1 && 'is-open')}>
+                                {n.n}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="nx-subj-foot">
+                        <button type="button" className="nx-subj-open" onClick={() => onOpen(c.id)}>
+                          {t.mastered > 0 ? 'Continue' : 'Open curriculum'}
+                          <ArrowRight className="size-3.5" />
+                        </button>
+                        <button type="button" className="nx-subj-tree" onClick={() => onShow(c.id)} title="Inspect in interactive skill tree">
+                          <GitBranch className="size-3.5" />
+                          Tree
+                        </button>
+                      </div>
+                    </motion.article>
                   )
                 })}
               </div>
             </section>
           )
         })}
-        {!groups.length && <p className="font-serif text-lg text-text-secondary italic">No constellation by that name.</p>}
+        {!groups.length && (
+          <div className="nx-stat-card py-10 text-center">
+            <p className="m-0 font-display text-base font-semibold text-text-primary">No matching subjects</p>
+            <p className="nx-stat-sub mt-1">Try clearing your search or switching domain filters.</p>
+          </div>
+        )}
       </div>
     </div>
-  )
-}
-
-/** Three real suggestions: the next star, the keystone in reach, and what is due for review. */
-export function TonightSky({
-  clusters,
-  deps,
-  next,
-  due,
-  onOpen,
-  ready = [],
-  onSubject,
-}: {
-  clusters: WebCluster[]
-  deps: Map<StarKey, number>
-  next: string | null
-  due: Set<string>
-  onOpen: (key: string) => void
-  /** Subjects with lessons written to read now. */
-  ready?: WebCluster[]
-  onSubject?: (id: string) => void
-}) {
-  const find = (k: string | null) => {
-    if (!k) return null
-    const [sid, ...rest] = k.split(':')
-    const c = clusters.find((x) => x.id === sid)
-    const n = c?.nodes.find((x) => x.id === rest.join(':'))
-    return c && n ? { c, n } : null
-  }
-  const nx = find(next)
-  const ks = keystone(clusters, deps)
-  const dueFirst = [...due][0] ?? null
-  const df = find(dueFirst)
-  const items = [
-    nx && {
-      key: keyOf(nx.c, nx.n),
-      kicker: 'Next star',
-      title: nx.n.n,
-      why: `${nx.c.name} · ring ${nx.n.z} ${tierFor(nx.n.z).name}${nx.n.p ? ` · ${nx.n.p}% there` : ''}`,
-    },
-    ks &&
-      (!nx || keyOf(ks.cluster, ks.node) !== keyOf(nx.c, nx.n)) && {
-        key: keyOf(ks.cluster, ks.node),
-        kicker: 'Keystone in reach',
-        title: ks.node.n,
-        why: `${ks.cluster.name} · ${ks.unlocks} ${ks.unlocks === 1 ? 'skill builds' : 'skills build'} on it`,
-      },
-    df && {
-      key: keyOf(df.c, df.n),
-      kicker: 'Due for review',
-      title: df.n.n,
-      why: due.size > 1 ? `and ${due.size - 1} more ${due.size - 1 === 1 ? 'star' : 'stars'} to revisit` : `${df.c.name} · keep it lit`,
-    },
-  ].filter(Boolean) as { key: string; kicker: string; title: string; why: string }[]
-  if (!items.length && !ready.length) return null
-  return (
-    <section className="ax-tonight" aria-label="Tonight's sky">
-      {items.slice(0, ready.length ? 2 : 3).map((it) => (
-        <button key={it.kicker} type="button" className="ax-tonight-item" onClick={() => onOpen(it.key)}>
-          <span className="ax-tonight-kicker">{it.kicker}</span>
-          <span className="ax-tonight-title">{it.title}</span>
-          <span className="ax-tonight-why">{it.why}</span>
-        </button>
-      ))}
-      {ready.length > 0 && (
-        <div className="ax-tonight-item ax-ready">
-          <span className="ax-tonight-kicker">Lessons ready to read</span>
-          <span className="ax-ready-list">
-            {ready.map((c) => (
-              <button key={c.id} type="button" className="ax-ready-link" onClick={() => onSubject?.(c.id)}>
-                {c.engine === 'dsa' ? 'Data Structures & Algorithms' : c.name}
-              </button>
-            ))}
-          </span>
-          <span className="ax-tonight-why">Every chapter written, animated and one tap away</span>
-        </div>
-      )}
-    </section>
-  )
-}
-
-/** The web rank as one ruled line: level and progress, and three figures. */
-export function AtlasLedger({
-  level,
-  name,
-  xpInLevel,
-  xpForNext,
-  toNext,
-  mastered,
-  total,
-  week,
-  streak,
-}: {
-  level: number
-  name: string
-  xpInLevel: number
-  xpForNext: number
-  toNext: string | null
-  mastered: number
-  total: number
-  week?: { concepts: number; xp: number } | null
-  streak?: number
-}) {
-  const pct = xpForNext ? Math.min(100, Math.round((xpInLevel / xpForNext) * 100)) : 100
-  return (
-    <section className="ax-ledger" aria-label="Your rank">
-      <div className="ax-ledger-main">
-        <RankGlyph level={level} size={58} animated={false} className="ax-ledger-glyph" />
-        <div className="min-w-0 flex-1">
-        <p className="ax-tonight-kicker m-0">Web rank</p>
-        <p className="ax-ledger-rank m-0 mt-1">
-          Level {level} · {name}
-        </p>
-        <div className="ax-bar" role="progressbar" aria-label="Progress to the next level" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <span style={{ width: `${pct}%` }} />
-        </div>
-        <p className="ax-ledger-sub m-0">
-          {xpInLevel} of {xpForNext} XP{toNext ? ` · ${toNext}` : ''}
-        </p>
-        </div>
-      </div>
-      <dl className="ax-fig m-0">
-        <dt>Stars lit</dt>
-        <dd>
-          {mastered}
-          <span className="text-[0.55em] text-text-muted"> / {total}</span>
-        </dd>
-      </dl>
-      <dl className="ax-fig m-0">
-        <dt>This week</dt>
-        <dd>{week ? week.concepts : 0}</dd>
-      </dl>
-      <dl className="ax-fig m-0">
-        <dt>Day streak</dt>
-        <dd>{streak ?? '—'}</dd>
-      </dl>
-    </section>
   )
 }

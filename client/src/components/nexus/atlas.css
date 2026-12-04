@@ -1,612 +1,386 @@
-/* Nexus Skill Map, Telemetry Ledger, Hover Plates & Sky Map
-   Unified Nexora OKLCH Light & Dark architectural design system.
-   Layered so utility classes still win for spacing. */
-@layer components {
-  /* ── Hover plate (node inspector popover on map) ── */
-  .nx-plate {
-    position: absolute;
-    z-index: 5;
-    width: 236px;
-    padding: 0.75rem 0.875rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 10px;
-    background: var(--color-bg-surface);
-    color: var(--color-text-primary);
-    box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
-    pointer-events: none;
-    animation: nx-plate-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes nx-plate-in {
-    from {
-      opacity: 0;
-      transform: translateY(3px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .nx-plate {
-      animation: none;
-    }
-  }
-  .nx-plate p {
-    margin: 0;
-  }
-  .nx-plate-kicker {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .nx-plate-title {
-    margin-top: 0.25rem !important;
-    font-family: var(--font-display, var(--font-body));
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: var(--color-text-primary);
-  }
-  .nx-plate-state {
-    margin-top: 0.35rem !important;
-    font-family: var(--font-body);
-    font-style: normal;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-  }
-  .nx-plate-state.is-done::before,
-  .nx-plate-state.is-open::before {
-    content: '';
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 0.4rem;
-    border-radius: 999px;
-    vertical-align: 1px;
-  }
-  .nx-plate-state.is-done::before {
-    background: var(--color-state-success);
-  }
-  .nx-plate-state.is-open::before {
-    background: var(--color-accent-brand);
-  }
-  .nx-plate-figs {
-    margin-top: 0.5rem !important;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-secondary);
-  }
-  .nx-plate-hint {
-    margin-top: 0.55rem !important;
-    padding-top: 0.45rem;
-    border-top: 1px solid var(--color-border);
-    font-size: 11px;
-    color: var(--color-text-muted);
-  }
+/* ═══════════════════════════════════════════════════════════════════════════
+   Nexora Nexus — Linear × Roadmap.sh × Brilliant Curriculum Command Center
+   Zero constellation/star-chart gimmicks; crisp domain-filtered roadmap cards,
+   executive telemetry strip, and interactive topic previews.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-  /* ── Telemetry ledger card (rank + progress + KPI strip) ── */
-  .ax-ledger {
-    display: grid;
-    gap: 1rem 1.5rem;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.125rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    background: var(--color-bg-surface);
-    box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-1);
-    margin-bottom: 1.25rem;
-  }
-  @media (min-width: 900px) {
-    .ax-ledger {
-      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(6.5rem, auto));
-      align-items: center;
-    }
-  }
-  .ax-ledger-main {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    min-width: 0;
-  }
-  .ax-ledger-rank {
-    font-family: var(--font-display, var(--font-body));
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--color-text-primary);
-  }
-  .ax-ledger-sub {
-    margin-top: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-  .ax-bar {
-    position: relative;
-    height: 4px;
-    margin-top: 0.5rem;
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--color-bg-surface-3);
-  }
-  .ax-ledger-main .ax-bar {
-    max-width: 28rem;
-  }
-  .ax-bar > span {
-    position: absolute;
-    inset: 0 auto 0 0;
-    border-radius: inherit;
-    background: var(--color-accent-brand);
-    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-fig {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
-  }
-  @media (min-width: 900px) {
-    .ax-fig {
-      padding-top: 0;
-      padding-left: 1.25rem;
-      border-top: 0;
-      border-left: 1px solid var(--color-border);
-    }
-  }
-  .ax-fig dt {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .ax-fig dd {
-    margin: 0.25rem 0 0;
-    font-family: var(--font-display, var(--font-body));
-    font-size: 1.375rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-primary);
-  }
-
-  /* ── Recommended focus strip ("Tonight's sky") ── */
-  .ax-tonight {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 1.25rem;
-  }
-  @media (min-width: 900px) {
-    .ax-tonight {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .ax-tonight-item {
-    display: grid;
-    gap: 0.3rem;
-    align-content: start;
-    padding: 0.875rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    text-align: left;
-    background: var(--color-bg-surface);
-    cursor: pointer;
-    color: inherit;
-    transition:
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-tonight-item:hover {
-    border-color: var(--color-border-strong);
-    background: var(--color-bg-surface-2);
-  }
-  .ax-tonight-item:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .ax-tonight-kicker {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-  .ax-tonight-title {
-    font-family: var(--font-display, var(--font-body));
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-    color: var(--color-text-primary);
-  }
-  .ax-tonight-why {
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: var(--color-text-secondary);
-  }
-
-  /* ── Legend under the chart ── */
-  .ax-legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 1.25rem;
-    margin-top: 0.75rem;
-    font-size: 12px;
-    color: var(--color-text-muted);
-  }
-  .ax-legend .nx-star {
-    margin-right: 0.35rem;
-  }
-
-  /* ── Skill Map Index: Domain -> Subject small multiples ── */
-  .ax-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-  .ax-index {
-    display: grid;
-    gap: 2.25rem;
-  }
-  .ax-stream-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.625rem;
-    margin-bottom: 0.875rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .ax-stream-title {
-    margin: 0;
-    font-family: var(--font-display, var(--font-body));
-    font-weight: 600;
-    font-size: 1.0625rem;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
-  }
-  .ax-stream-count {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.1875rem 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-bg-surface-2);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-secondary);
-  }
-  .ax-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
-    gap: 0.75rem;
-  }
-  .ax-const {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 0.875rem;
-    align-items: center;
-    padding: 0.75rem 0.875rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    text-align: left;
-    background: var(--color-bg-surface);
-    color: inherit;
-    cursor: pointer;
-    box-shadow: var(--elev-1);
-    transition:
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-const:hover {
-    border-color: var(--color-border-strong);
-    background: var(--color-bg-surface-2);
-    transform: translateY(-1px);
-  }
-  .ax-const:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .ax-const svg {
-    width: 64px;
-    height: 64px;
-  }
-  .ax-const-name {
-    font-family: var(--font-display, var(--font-body));
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-    color: var(--color-text-primary);
-  }
-  .ax-const-meta {
-    margin-top: 0.2rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-  .ax-const .ax-bar {
-    margin-top: 0.5rem;
-  }
-  .ax-glyph-ring {
-    fill: none;
-    stroke: var(--color-border);
-    stroke-width: 0.75;
-  }
-  .ax-glyph-done {
-    fill: var(--color-state-success);
-  }
-  .ax-glyph-open {
-    fill: var(--color-bg-surface);
-    stroke: var(--color-accent-brand);
-    stroke-width: 1.25;
-  }
-  .ax-glyph-locked {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: 0.55;
-    stroke-width: 0.75;
-  }
-  .ax-glyph-core {
-    fill: var(--color-text-primary);
+.nx-telemetry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .nx-telemetry {
+    grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Unified chart container across styles */
-[data-kit='journal'] .nx-chart {
+.nx-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--kit-card-radius, 12px);
   background: var(--color-bg-surface);
-  box-shadow: var(--elev-1);
 }
-[data-kit='journal'] .nx-rail:not(.nx-bloom > .nx-rail) {
-  display: none;
+.nx-stat-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
-
-/* ── The sky map (SkyMap.tsx) ── */
-@layer components {
-  .ax-sky-scroll {
-    overflow-x: auto;
-    outline: none;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    background: var(--color-bg-surface);
-  }
-  .ax-sky-scroll:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .ax-sky-plate {
-    position: relative;
-    min-width: 760px;
-  }
-  .ax-sky-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .ax-region {
-    fill: none;
-    stroke: var(--color-border-strong);
-    stroke-width: 1;
-    stroke-dasharray: 4 4;
-  }
-  .ax-region-name {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    fill: var(--color-text-secondary);
-  }
-  .ax-region-count {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    fill: var(--color-text-muted);
-  }
-  .ax-link {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: 0.28;
-    transition: stroke-opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-links.is-dim .ax-link {
-    stroke-opacity: 0.08;
-  }
-  .ax-link-hot {
-    fill: none;
-    stroke: var(--color-accent-brand);
-    stroke-linecap: round;
-  }
-  .ax-link-hot.is-need {
-    stroke: var(--color-text-primary);
-  }
-  .ax-hot.is-drawing .ax-link-hot {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: ax-draw 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes ax-draw {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  .ax-arrow {
-    fill: var(--color-accent-brand);
-  }
-  .ax-sub {
-    cursor: pointer;
-    outline: none;
-  }
-  .ax-sub-hit {
-    fill: transparent;
-  }
-  .ax-sub:hover .ax-sub-hit,
-  .ax-sub.is-on .ax-sub-hit {
-    fill: var(--color-bg-surface-2);
-  }
-  .ax-sub:focus-visible .ax-sub-hit {
-    fill: var(--color-bg-surface-2);
-    stroke: var(--color-focus);
-    stroke-width: 1.5;
-  }
-  .ax-sub.is-linked .ax-sub-hit {
-    fill: var(--color-bg-surface);
-    stroke: var(--color-border-strong);
-    stroke-width: 1;
-  }
-  .ax-sub-name {
-    font-family: var(--font-display, var(--font-body));
-    font-size: 13px;
-    font-weight: 600;
-    fill: var(--color-text-primary);
-  }
-  .ax-sub-meta {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    fill: var(--color-text-muted);
-  }
-  .ax-you {
-    fill: none;
-    stroke: var(--color-accent-brand);
-    stroke-width: 1.5;
-  }
-  .ax-you-label {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    fill: var(--color-text-primary);
-  }
-  .ax-you-key {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 0.4rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1.5px var(--color-accent-brand);
-    vertical-align: -1px;
-  }
-  .ax-sky-plate-card {
-    position: absolute;
-  }
-
-  /* Segmented view switcher */
-  .ax-view {
-    display: inline-flex;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-bg-surface);
-    font-size: 12.5px;
-  }
-  .ax-view button {
-    padding: 0.3rem 0.7rem;
-    border-radius: 6px;
-    font-weight: 500;
-    color: var(--color-text-muted);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    transition:
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-view button:hover {
-    color: var(--color-text-primary);
-  }
-  .ax-view button[aria-pressed='true'] {
-    background: var(--color-bg-surface-2);
-    color: var(--color-text-primary);
-    box-shadow: inset 0 0 0 1px var(--color-border);
-  }
-  .ax-view button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
-  /* Stream bands & ready links */
-  .ax-band-rule {
-    stroke: var(--color-border);
-    stroke-width: 1;
-  }
-  .ax-band-lit {
-    stroke: var(--color-accent-brand);
-    stroke-width: 2;
-  }
-  .ax-sub-track {
-    fill: none;
-    stroke: var(--color-border);
-    stroke-width: 1.5;
-  }
-  .ax-sub-arc {
-    fill: none;
-    stroke: var(--color-accent-brand);
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-  .ax-sub-ready {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    fill: var(--color-text-primary);
-    font-weight: 600;
-  }
-  .ax-ready-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin: 0.25rem 0;
-  }
-  .ax-ready-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-bg-surface-2);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--color-text-primary);
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ax-ready-link:hover {
-    border-color: var(--color-border-strong);
-    background: var(--color-bg-surface-3);
-  }
-  .ax-ready-link:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
+.nx-stat-big {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+.nx-stat-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ax-const,
-  .ax-tonight-item,
-  .ax-bar > span {
-    transition: none;
-  }
-  .ax-const:hover {
-    transform: none;
-  }
+/* ── Quick Launch / Next-Step Action Strip ── */
+.nx-next-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
+.nx-next-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.nx-next-card:hover {
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 4%, var(--color-bg-surface));
+}
+.nx-next-card.is-primary {
+  border-color: color-mix(in oklab, var(--color-accent-brand) 38%, var(--color-border));
+  background: color-mix(in oklab, var(--color-accent-brand) 6%, var(--color-bg-surface));
+}
+.nx-next-title {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-next-why {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Filter & Domain Toolbar ── */
+.nx-toolbar {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+}
+.nx-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.nx-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.nx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-app);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.nx-pill:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+.nx-pill.is-on {
+  border-color: var(--color-accent-brand);
+  background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.nx-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+}
+.nx-pill-n {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Domain Sections & Roadmap Subject Cards ── */
+.nx-domains {
+  display: grid;
+  gap: 2rem;
+}
+.nx-domain-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.nx-domain-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nx-domain-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+.nx-domain-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.nx-domain-bar {
+  width: 6.5rem;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.nx-domain-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+
+.nx-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19.5rem, 1fr));
+  gap: 0.875rem;
+}
+
+.nx-subj-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-card-radius, 12px);
+  background: var(--color-bg-surface);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.nx-subj-card:hover {
+  border-color: var(--color-border-strong);
+}
+.nx-subj-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.nx-subj-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-app);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+.nx-subj-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.45rem;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.nx-subj-status.is-done {
+  background: color-mix(in oklab, var(--color-state-success) 14%, transparent);
+  color: var(--color-state-success);
+}
+.nx-subj-status.is-active {
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
+  color: var(--color-accent-brand);
+}
+.nx-subj-status.is-idle {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-muted);
+}
+
+.nx-subj-name {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+.nx-subj-stats {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.nx-progress {
+  height: 6px;
+  width: 100%;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  background: var(--color-bg-surface-2);
+  overflow: hidden;
+}
+.nx-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent-brand);
+}
+.nx-progress > span.is-done {
+  background: var(--color-state-success);
+}
+
+.nx-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+.nx-topic-chip {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-bg-app);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-topic-chip.is-open {
+  border-color: color-mix(in oklab, var(--color-accent-brand) 32%, var(--color-border));
+  color: var(--color-text-primary);
+}
+
+.nx-subj-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+.nx-subj-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: var(--color-bg-surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.nx-subj-open:hover {
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand, #fff);
+}
+.nx-subj-tree {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.nx-subj-tree:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+/* Kept for SkyMap.tsx ConstellationGlyph compatibility */
+.ax-glyph-ring { fill: none; stroke: var(--color-border); stroke-width: 0.7; }
+.ax-glyph-done { fill: var(--color-accent-brand); }
+.ax-glyph-open { fill: var(--color-text-primary); }
+.ax-glyph-locked { fill: var(--color-border-strong); }
+.ax-glyph-core { fill: var(--color-text-primary); }
