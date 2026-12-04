@@ -1,11 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Star, Swords } from 'lucide-react'
+import { Star, Swords, X } from 'lucide-react'
 import {
   Button,
-  Card,
-  CardContent,
   ConfirmDialog,
   EmptyState,
   ErrorState,
@@ -21,6 +19,7 @@ import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { useAuth } from '@/context/AuthContext'
 import { useSources } from '@/lib/sources'
+import { cn } from '@/lib/utils'
 import { BookmarkCard } from '@/components/library/BookmarkCard'
 import type { BookmarkedProblem, BookmarksResponse } from '@/components/library/types'
 
@@ -62,7 +61,7 @@ export default function BookmarksPage() {
         label: p.title,
         hint: p.problem_id || undefined,
         icon: Swords,
-        trailing: <PlatformBadge platform={p.platform} />,
+        trailing: <PlatformBadge platform={p.platform} className="rounded-[6px]" />,
         onSelect: () => navigate(`/solve/${p.id}`),
       }))
   }, [problems, search, navigate])
@@ -101,6 +100,14 @@ export default function BookmarksPage() {
     return byStatus
   }, [problems])
 
+  const hasFilters = Boolean(search.trim()) || platform !== 'all' || status !== 'all'
+
+  const resetFilters = () => {
+    setSearch('')
+    setPlatform('all')
+    setStatus('all')
+  }
+
   const confirmRemove = useCallback(async () => {
     if (!pendingRemove) return
     setRemoving(true)
@@ -116,6 +123,13 @@ export default function BookmarksPage() {
     }
   }, [pendingRemove, username, toast, bookmarksApi])
 
+  const statusTabs = [
+    { id: 'all', label: 'All', count: problems.length, tone: 'border-border bg-bg-surface-2/70 text-text-primary' },
+    { id: 'unsolved', label: 'Unsolved', count: counts.unsolved, tone: 'border-border bg-bg-surface-2/70 text-text-primary' },
+    { id: 'attempted', label: 'Attempted', count: counts.attempted, tone: 'border-warning/35 bg-warning/10 text-warning' },
+    { id: 'solved', label: 'Solved', count: counts.solved, tone: 'border-success/35 bg-success/10 text-success' },
+  ] as const
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -125,83 +139,133 @@ export default function BookmarksPage() {
         subtitle="Problems you saved for later."
         actions={
           problems.length > 0 ? (
-            <span className="text-xs text-foreground-faint">
-              <Star className="mr-1 inline size-3.5 text-gold" aria-hidden="true" />
-              <span className="font-mono text-foreground tabular-nums">{problems.length}</span> saved ·{' '}
-              <span className="font-mono text-success tabular-nums">{counts.solved}</span> solved
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border border-border bg-bg-surface px-2 text-[12px] font-medium text-text-secondary tabular-nums">
+                <Star className="size-3 text-gold" aria-hidden="true" />
+                <span className="font-mono text-text-primary">{problems.length}</span>
+                <span>saved</span>
+              </span>
+              <span className="inline-flex h-7 items-center gap-1 rounded-[6px] border border-success/30 bg-success/10 px-2 text-[12px] font-medium text-success tabular-nums">
+                <span className="font-mono">{counts.solved}</span>
+                <span>solved</span>
+              </span>
+            </div>
           ) : undefined
         }
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
-        className="relative z-20"
+        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 rounded-[10px] border border-border bg-bg-surface/80 p-3"
       >
-        <Card>
-          <CardContent className="grid grid-cols-1 gap-3 py-4 sm:grid-cols-2 lg:grid-cols-4">
-            <SearchCombobox
-              value={search}
-              onValueChange={setSearch}
-              onSelect={() => setSearch('')}
-              items={suggestions}
-              placeholder="Search bookmarks…"
-              emptyText="No bookmarks match."
-              aria-label="Search bookmarks"
-            />
-            <Select
-              value={platform}
-              onChange={(e) => setPlatform(e.target.value)}
-              aria-label="Filter by platform"
-            >
-              <option value="all">All platforms</option>
-              {sources.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
-              ))}
-            </Select>
-            <Select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-              aria-label="Filter by solve status"
-            >
-              <option value="all">Any status</option>
-              <option value="unsolved">Unsolved</option>
-              <option value="attempted">Attempted</option>
-              <option value="solved">Solved</option>
-            </Select>
-            <Select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortKey)}
-              aria-label="Sort bookmarks"
-            >
-              <option value="recent">Recently saved</option>
-              <option value="rating_desc">Rating: high → low</option>
-              <option value="rating_asc">Rating: low → high</option>
-              <option value="title">Title A–Z</option>
-            </Select>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <SearchCombobox
+            value={search}
+            onValueChange={setSearch}
+            onSelect={() => setSearch('')}
+            items={suggestions}
+            placeholder="Search bookmarks…"
+            emptyText="No bookmarks match."
+            aria-label="Search bookmarks"
+            className="!rounded-[6px] text-[13px]"
+          />
+          <Select
+            value={platform}
+            onChange={(e) => setPlatform(e.target.value)}
+            aria-label="Filter by platform"
+            className="rounded-[6px] text-[13px]"
+          >
+            <option value="all">All platforms</option>
+            {sources.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </Select>
+          <Select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            aria-label="Filter by solve status"
+            className="rounded-[6px] text-[13px]"
+          >
+            <option value="all">Any status</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="attempted">Attempted</option>
+            <option value="solved">Solved</option>
+          </Select>
+          <Select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+            aria-label="Sort bookmarks"
+            className="rounded-[6px] text-[13px]"
+          >
+            <option value="recent">Recently saved</option>
+            <option value="rating_desc">Rating: high → low</option>
+            <option value="rating_asc">Rating: low → high</option>
+            <option value="title">Title A–Z</option>
+          </Select>
+        </div>
+
+        {problems.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by status">
+              {statusTabs.map((tab) => {
+                const active = status === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setStatus(tab.id)}
+                    aria-pressed={active}
+                    className={cn(
+                      'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] border px-2 text-[11.5px] font-medium transition-colors',
+                      active
+                        ? tab.tone
+                        : 'border-transparent bg-transparent text-text-muted hover:border-border/70 hover:bg-bg-surface-2/50 hover:text-text-secondary',
+                    )}
+                  >
+                    <span>{tab.label}</span>
+                    <span className="font-mono text-[11px] opacity-80 tabular-nums">{tab.count}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="ml-auto flex items-center gap-2">
+              {hasFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[11.5px] font-medium text-text-muted transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary"
+                >
+                  <X className="size-3" aria-hidden="true" />
+                  Clear
+                </button>
+              )}
+              <span className="font-mono text-[12px] text-text-muted tabular-nums">
+                {filtered.length} / {problems.length}
+              </span>
+            </div>
+          </div>
+        )}
       </motion.div>
 
       {bookmarksApi.loading ? (
         <LoadingBlock rows={6} />
       ) : bookmarksApi.error ? (
-        <div className="card-neon">
+        <div className="rounded-[10px] border border-border bg-bg-surface">
           <ErrorState message={bookmarksApi.error} onRetry={bookmarksApi.refetch} />
         </div>
       ) : problems.length === 0 ? (
-        <div className="card-neon">
+        <div className="rounded-[10px] border border-border bg-bg-surface">
           <EmptyState
             icon="star"
             title="No bookmarks yet"
             description="Bookmark a problem from the Problems page and it appears here."
             action={
               <Link to="/problems">
-                <Button variant="primary" size="sm">
+                <Button variant="primary" size="sm" className="rounded-[6px]">
                   Browse problems
                 </Button>
               </Link>
@@ -209,11 +273,18 @@ export default function BookmarksPage() {
           />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="card-neon">
+        <div className="rounded-[10px] border border-border bg-bg-surface">
           <EmptyState
             icon="bookmark"
             title="No bookmarks match"
             description="Try clearing the search or widening your filters."
+            action={
+              hasFilters ? (
+                <Button variant="outline" size="sm" onClick={resetFilters} className="rounded-[6px]">
+                  Reset filters
+                </Button>
+              ) : undefined
+            }
           />
         </div>
       ) : (
