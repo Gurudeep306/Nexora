@@ -26,6 +26,20 @@ export interface SiteStatus {
   maintenance: { message: string } | null
   /** The design style new visitors get until they choose their own. */
   defaultStyle?: string | null
+  themeConfig?: {
+    style: string
+    accent?: string
+    ink?: string
+    uiFont?: string
+    headingFont?: string
+    readFont?: string
+    codeFont?: string
+    textSize?: string
+    corners?: string
+    tabStyle?: string
+    drawings?: 'theme' | 'off'
+    enforceForAll?: boolean
+  } | null
   banners: Announcement[]
   broadcasts: Announcement[]
   notices: { id: number; reason: string; created_at: number }[]
