@@ -5,7 +5,7 @@
  "height": 386,
  "narrow": {
   "width": 340,
-  "height": 330,
+  "height": 346,
   "below": 560
  },
  "intro": "One request queue, six algorithms: bars grow one algorithm at a time with its total head movement.",
@@ -31,16 +31,31 @@
    "type": "text",
    "x": 320.0,
    "y": 42,
-   "text": "head at 65, queue 98 12 41 130 76 22 165 53, cylinders 0–199",
-   "size": 11,
+   "text": "head at 65, queue 98 12 41 130",
+   "size": 13,
    "anchor": "middle",
    "mono": false,
    "weight": "normal",
    "tone": "muted",
    "narrow": {
     "x": 170.0,
-    "y": 36,
-    "size": 10
+    "y": 36
+   }
+  },
+  {
+   "id": "subq",
+   "type": "text",
+   "x": 320.0,
+   "y": 60,
+   "text": "76 22 165 53, cylinders 0–199",
+   "size": 13,
+   "anchor": "middle",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 170.0,
+    "y": 54
    }
   },
   {
@@ -81,7 +96,7 @@
    "label": "total head movement (cylinders)",
    "narrow": {
     "x": 12,
-    "y": 64,
+    "y": 80,
     "w": 316,
     "h": 200
    }
@@ -98,7 +113,7 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 304,
+    "y": 320,
     "size": 11
    }
   }

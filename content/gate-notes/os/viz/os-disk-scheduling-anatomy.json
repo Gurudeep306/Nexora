@@ -2,7 +2,7 @@
  "version": 1,
  "title": "Anatomy of a moving-head disk",
  "width": 640,
- "height": 328,
+ "height": 362,
  "narrow": {
   "width": 340,
   "height": 560,
@@ -511,7 +511,7 @@
    "type": "text",
    "x": 252,
    "y": 230,
-   "text": "capacity = surfaces × tracks/surface × sectors/track × bytes/sector",
+   "text": "capacity = surfaces × tracks/surface",
    "size": 12,
    "anchor": "start",
    "mono": false,
@@ -524,10 +524,27 @@
    }
   },
   {
+   "id": "l6b",
+   "type": "text",
+   "x": 252,
+   "y": 264,
+   "text": "× sectors/track × bytes/sector",
+   "size": 12,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "ink",
+   "narrow": {
+    "x": 15,
+    "y": 444,
+    "size": 10
+   }
+  },
+  {
    "id": "sum",
    "type": "text",
    "x": 252,
-   "y": 278,
+   "y": 312,
    "text": "",
    "size": 12,
    "anchor": "start",
@@ -536,7 +553,7 @@
    "tone": "success",
    "narrow": {
     "x": 15,
-    "y": 454,
+    "y": 478,
     "size": 11
    }
   }
@@ -698,6 +715,13 @@
    "patches": [
     {
      "id": "l6",
+     "set": {
+      "tone": "info",
+      "weight": "bold"
+     }
+    },
+    {
+     "id": "l6b",
      "set": {
       "tone": "info",
       "weight": "bold"
