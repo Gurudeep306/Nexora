@@ -23,40 +23,40 @@
   .ed {
     background: var(--ed-canvas);
     color: var(--ed-ink);
-    font-family: var(--ed-serif);
+    font-family: var(--font-body, var(--ed-sans));
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   :root:not([data-style]) :is(.lp, .ed) {
-    --ed-canvas: #f0eee6; /* page */
-    --ed-card: #faf9f5; /* cards, inputs */
-    --ed-feature: #f5e3c7; /* the one featured spread */
-    --ed-oat: #e3dacc; /* grouped panels */
-    --ed-ink: #141413; /* text, footer */
+    --ed-canvas: #f7f7f8; /* page */
+    --ed-card: #ffffff; /* cards, inputs */
+    --ed-feature: #f0f1f4; /* the one featured spread */
+    --ed-oat: #eef0f4; /* grouped panels */
+    --ed-ink: #0f1117; /* text, footer */
     --ed-ink-2: #3d3d3a; /* secondary text */
     --ed-muted: #6b6a64; /* helper text (darker than the source so small text passes 4.5:1) */
     --ed-faint: #b0aea5; /* decoration only, never text */
     --ed-line: #cccbc8; /* hairlines */
     --ed-line-strong: #87867f; /* outlined buttons */
-    --ed-clay: #d97757; /* the single action colour */
-    --ed-clay-deep: #c6613f;
-    --ed-on-clay: #141413;
+    --ed-clay: #3b5bdb; /* the single action colour */
+    --ed-clay-deep: #364fc7;
+    --ed-on-clay: #ffffff;
     --ed-inverse: #141413; /* footer band */
     --ed-on-inverse: #faf9f5;
     --ed-on-inverse-muted: #b0aea5;
-    --ed-focus: #c6613f;
-    --ed-serif: 'Newsreader Variable', Newsreader, Charter, Georgia, 'Times New Roman', serif;
+    --ed-focus: #3b5bdb;
+    --ed-serif: 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
     --ed-sans: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
     --ed-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace;
     --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ed-prose: var(--ed-serif);
   }
   :root:not([data-style])[data-mode='dark'] :is(.lp, .ed) {
-    --ed-canvas: #1a1917;
-    --ed-card: #22211e;
-    --ed-feature: #2c2822;
-    --ed-oat: #2a2824;
-    --ed-ink: #f0eee6;
+    --ed-canvas: #0b0c0f;
+    --ed-card: #13151b;
+    --ed-feature: #1a1d26;
+    --ed-oat: #1a1d26;
+    --ed-ink: #f5f7fa;
     --ed-ink-2: #d4d1c7;
     --ed-muted: #a5a299;
     --ed-faint: #5e5c55;
@@ -98,17 +98,17 @@
   /* The house style on its own paper: the exact manilla and clay. */
   [data-kit='journal'][data-palette='parchment'],
   [data-kit='journal'] [data-palette='parchment'] {
-    --ed-feature: #f5e3c7;
-    --ed-clay: #d97757;
-    --ed-clay-deep: #c6613f;
-    --ed-on-clay: #141413;
-    --ed-focus: #c6613f;
+    --ed-feature: #f0f1f4;
+    --ed-clay: #3b5bdb;
+    --ed-clay-deep: #364fc7;
+    --ed-on-clay: #ffffff;
+    --ed-focus: #3b5bdb;
     --ed-faint: #b0aea5;
   }
   [data-kit='journal'][data-palette='parchment'][data-mode='dark'],
   [data-kit='journal'][data-mode='dark'] [data-palette='parchment'],
   [data-mode='dark'] [data-kit='journal'][data-palette='parchment'] {
-    --ed-feature: #2c2822;
+    --ed-feature: #1a1d26;
     --ed-clay-deep: #e08a6c;
     --ed-focus: #e08a6c;
     --ed-faint: #5e5c55;
@@ -123,18 +123,18 @@
     margin: 0;
     text-wrap: pretty;
   }
-  :is(.lp, .ed, [data-style]) .ed-serif { font-family: var(--ed-serif); }
+  :is(.lp, .ed, [data-style]) .ed-serif { font-family: var(--font-body, var(--ed-sans)); }
   :is(.lp, .ed, [data-style]) .ed-sans { font-family: var(--ed-sans); }
   :is(.lp, .ed, [data-style]) .ed-mono { font-family: var(--ed-mono); }
   :is(.lp, .ed, [data-style]) .ed-tabular { font-variant-numeric: tabular-nums; }
   /* Declarative display: sans, bold, tight. */
   :is(.lp, .ed, [data-style]) .ed-display-sans { font-family: var(--kit-hero, var(--ed-sans)); font-weight: var(--kit-hero-weight, 700); font-size: 2.5rem; line-height: 1.08; letter-spacing: var(--kit-hero-tracking, -0.03em); }
   /* Editorial display: serif, regular. */
-  :is(.lp, .ed, [data-style]) .ed-display-serif { font-family: var(--ed-serif); font-weight: var(--kit-heading-weight, 400); font-size: 2.25rem; line-height: 1.12; letter-spacing: -0.01em; }
+  :is(.lp, .ed, [data-style]) .ed-display-serif { font-family: var(--font-body, var(--ed-sans)); font-weight: var(--kit-heading-weight, 400); font-size: 2.25rem; line-height: 1.12; letter-spacing: -0.01em; }
   /* A page title inside the app: serif, a step below display. */
-  :is(.lp, .ed, [data-style]) .ed-title { font-family: var(--ed-serif); font-weight: var(--kit-heading-weight, 400); font-size: 2rem; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  :is(.lp, .ed, [data-style]) .ed-title { font-family: var(--font-body, var(--ed-sans)); font-weight: var(--kit-heading-weight, 400); font-size: 2rem; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
   /* A section title: serif. */
-  :is(.lp, .ed, [data-style]) .ed-h2 { font-family: var(--ed-serif); font-weight: var(--kit-heading-weight, 400); font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+  :is(.lp, .ed, [data-style]) .ed-h2 { font-family: var(--font-body, var(--ed-sans)); font-weight: var(--kit-heading-weight, 400); font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
   :is(.lp, .ed, [data-style]) .ed-heading { font-family: var(--ed-sans); font-weight: 600; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
   :is(.lp, .ed, [data-style]) .ed-subheading { font-family: var(--ed-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
   :is(.lp, .ed, [data-style]) .ed-body { font-family: var(--ed-prose, var(--ed-serif)); font-size: 1.125rem; line-height: 1.5; }
@@ -245,10 +245,10 @@
   :is(.lp, .ed, [data-style]) .ed-icon-btn:hover { color: var(--ed-ink); background: var(--ed-card); }
 
   /* ── Wordmark, figures, numerals ──────────────────────────────────── */
-  :is(.lp, .ed, [data-style]) .ed-wordmark { font-family: var(--ed-serif); font-size: 1.1875rem; line-height: 1; font-weight: 500; letter-spacing: -0.01em; color: inherit; }
-  :is(.lp, .ed, [data-style]) .ed-figure { font-family: var(--ed-serif); font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ed-ink); }
+  :is(.lp, .ed, [data-style]) .ed-wordmark { font-family: var(--font-body, var(--ed-sans)); font-size: 1.1875rem; line-height: 1; font-weight: 500; letter-spacing: -0.01em; color: inherit; }
+  :is(.lp, .ed, [data-style]) .ed-figure { font-family: var(--font-body, var(--ed-sans)); font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ed-ink); }
   @media (min-width: 768px) { :is(.lp, .ed, [data-style]) .ed-figure { font-size: 2.75rem; } }
-  :is(.lp, .ed, [data-style]) .ed-serif-numeral { font-family: var(--ed-serif); font-size: 1.5rem; line-height: 1; font-style: italic; }
+  :is(.lp, .ed, [data-style]) .ed-serif-numeral { font-family: var(--font-body, var(--ed-sans)); font-size: 1.5rem; line-height: 1; font-style: italic; }
 
   /* ── Underlined tab row (no pills) ────────────────────────────────── */
   :is(.lp, .ed, [data-style]) .ed-tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--ed-line); overflow-x: auto; scrollbar-width: none; }
