@@ -1,15 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { Modal } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
-
-/*
-  "How levels are earned", from the server's own rules (GET /api/levels/rules),
-  so this page can never disagree with how XP is really counted:
-  - the problem level: XP for each first Accepted, by rating, plus a number of
-    solved problems for each level;
-  - the Nexus web rank, which also counts a share of the problem XP.
-  Opens by itself when the page is reached at #levels ("+XP" links here).
-*/
+import { cn } from '@/lib/utils'
 
 type Rules = {
   xpByRating: { below: number | null; xp: number }[]
@@ -20,76 +14,91 @@ type Rules = {
 function ratingText(rows: Rules['xpByRating'], i: number) {
   const r = rows[i]
   const from = i === 0 ? null : rows[i - 1].below
-  if (from === null) return `below ${r.below}`
-  if (r.below === null) return `${from} and up`
+  if (from === null) return `Below ${r.below}`
+  if (r.below === null) return `${from}+`
   return `${from}–${r.below - 1}`
 }
 
+/** Button + crisp modal explaining how Nexora XP and the 11 engineering ranks work. */
 export function LevelRules({ currentLevel }: { currentLevel?: number }) {
   const { data } = useApi(() => api.get<Rules & { ok: boolean }>('/api/levels/rules'), [], { cacheKey: 'level-rules' })
-  const ref = useRef<HTMLDetailsElement>(null)
+  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.location.hash === '#levels')
+
   useEffect(() => {
-    if (data && window.location.hash === '#levels' && ref.current) {
-      ref.current.open = true
-      ref.current.scrollIntoView({ block: 'start' })
+    const onHash = () => {
+      if (window.location.hash === '#levels') setOpen(true)
     }
-  }, [data])
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   if (!data) return null
   const share = Math.round(data.web.dsaShare * 100)
+
   return (
-    <details id="levels" ref={ref} className="mt-3 text-[13px] text-text-secondary">
-      <summary className="cursor-pointer text-text-primary">How levels are earned</summary>
-      <div className="mt-2 space-y-3">
-        <p className="m-0">
-          Your first Accepted on a problem earns XP by its rating. Solving it again earns nothing more. A level needs both its XP and its number of
-          solved problems.
-        </p>
-        <table className="w-full max-w-sm text-left text-[12.5px]">
-          <caption className="sr-only">XP for a first Accepted, by problem rating</caption>
-          <thead>
-            <tr className="text-text-muted">
-              <th scope="col" className="py-1 font-medium">Rating</th>
-              <th scope="col" className="py-1 text-right font-medium">XP</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.xpByRating.map((r, i) => (
-              <tr key={i} className="border-t border-border">
-                <td className="py-1">{ratingText(data.xpByRating, i)}</td>
-                <td className="py-1 text-right font-mono tabular-nums">{r.xp}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[18rem] text-left text-[12.5px]">
-            <caption className="sr-only">What each level needs</caption>
-            <thead>
-              <tr className="text-text-muted">
-                <th scope="col" className="py-1 font-medium">Level</th>
-                <th scope="col" className="py-1 text-right font-medium">XP</th>
-                <th scope="col" className="py-1 text-right font-medium">Problems solved</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.problemLevels.map((l) => (
-                <tr key={l.level} className="border-t border-border" aria-current={l.level === currentLevel ? 'true' : undefined}>
-                  <td className={l.level === currentLevel ? 'py-1 font-semibold text-text-primary' : 'py-1'}>
-                    {l.level}. {l.name}
-                    {l.level === currentLevel && <span className="text-text-muted"> (you)</span>}
-                  </td>
-                  <td className="py-1 text-right font-mono tabular-nums">{l.xp.toLocaleString()}</td>
-                  <td className="py-1 text-right font-mono tabular-nums">{l.minProblems.toLocaleString()}</td>
-                </tr>
+    <div id="levels">
+      <button type="button" onClick={() => setOpen(true)} className="pf-rank-rules-btn">
+        <span>How levels &amp; XP work</span>
+        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+      </button>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Levels & XP progression"
+        description="First Accepted solutions, GATE lessons, and past-paper questions contribute toward your rank."
+        size="lg"
+      >
+        <div className="space-y-5 text-[13px] text-text-secondary">
+          <div className="rounded-lg border border-border bg-bg-app p-3.5">
+            <h3 className="m-0 mb-2 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">XP by problem rating (first Accepted)</h3>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {data.xpByRating.map((r, i) => (
+                <div key={i} className="flex items-center justify-between rounded-md border border-border bg-bg-surface px-2.5 py-1.5">
+                  <span className="text-xs text-text-secondary">{ratingText(data.xpByRating, i)}</span>
+                  <span className="font-mono text-xs font-semibold text-text-primary tabular-nums">+{r.xp} XP</span>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-border">
+            <table className="w-full min-w-[18rem] text-left text-[12.5px]">
+              <caption className="sr-only">Rank requirements</caption>
+              <thead className="bg-bg-app font-mono text-[10.5px] tracking-wider text-text-muted uppercase">
+                <tr>
+                  <th scope="col" className="px-3.5 py-2.5 font-semibold">Rank</th>
+                  <th scope="col" className="px-3.5 py-2.5 text-right font-semibold">XP Required</th>
+                  <th scope="col" className="px-3.5 py-2.5 text-right font-semibold">Problems Solved</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {data.problemLevels.map((l) => {
+                  const isCurrent = l.level === currentLevel
+                  return (
+                    <tr key={l.level} className={cn(isCurrent && 'bg-accent-brand/8')} aria-current={isCurrent ? 'true' : undefined}>
+                      <td className="px-3.5 py-2 font-medium text-text-primary">
+                        <span className="font-mono text-text-muted mr-1.5">{String(l.level).padStart(2, '0')}</span>
+                        {l.name}
+                        {isCurrent && (
+                          <span className="ml-2 rounded bg-accent-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold text-on-accent-brand">Current</span>
+                        )}
+                      </td>
+                      <td className="px-3.5 py-2 text-right font-mono tabular-nums text-text-primary">{l.xp.toLocaleString()}</td>
+                      <td className="px-3.5 py-2 text-right font-mono tabular-nums text-text-primary">{l.minProblems.toLocaleString()}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="m-0 rounded-lg border border-border bg-bg-app px-3.5 py-2.5 text-xs leading-relaxed text-text-secondary">
+            Your Nexus curriculum rank is tracked separately: mastered concepts, <strong className="text-text-primary">{data.web.lessonXp} XP</strong> per completed lesson,{' '}
+            <strong className="text-text-primary">{data.web.pyqXp} XP</strong> per solved GATE PYQ, plus <strong className="text-text-primary">{share}%</strong> of your problem XP.
+          </p>
         </div>
-        <p className="m-0">
-          Your Nexus rank is counted separately: the concepts you master, {data.web.lessonXp} XP for each GATE lesson you finish, {data.web.pyqXp} XP for
-          each GATE past-paper question you get right, and {share}% of your problem XP.
-        </p>
-      </div>
-    </details>
+      </Modal>
+    </div>
   )
 }

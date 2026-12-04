@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { langName } from '@/lib/langNames'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { Icon, type IconName } from '@/components/icon/Icon'
 import { cn, timeAgo } from '@/lib/utils'
 import type { Achievement, Showcase } from '@/components/social/feed/types'
@@ -78,7 +79,6 @@ export function DifficultyBreakdown({ d }: { d: NonNullable<Showcase['stats']>['
     { k: 'Unrated', v: d.unrated, c: 'var(--color-text-muted)' },
   ]
   const total = rows.reduce((s, r) => s + r.v, 0) || 1
-  // Donut
   let acc = 0
   const R = 42
   const C = 2 * Math.PI * R
@@ -128,14 +128,14 @@ export function TopicRadar({ topics }: { topics: { topic: string; solved: number
   const max = Math.max(...topics.map((t) => t.solved))
   const cx = 120
   const cy = 110
-  const r = 78
+  const r = 74
   const pt = (i: number, f: number) => {
     const a = (Math.PI * 2 * i) / n - Math.PI / 2
     return [cx + Math.cos(a) * r * f, cy + Math.sin(a) * r * f] as const
   }
   const poly = topics.map((t, i) => pt(i, Math.max(0.08, t.solved / max)).join(',')).join(' ')
   return (
-    <svg viewBox="-50 -5 340 230" className="mx-auto w-full max-w-md" role="img" aria-label={`Topic mastery: ${topics.map((t) => `${t.topic} ${t.solved}`).join(', ')}`}>
+    <svg viewBox="-54 -8 348 236" className="mx-auto w-full max-w-[340px]" role="img" aria-label={`Topic mastery: ${topics.map((t) => `${t.topic} ${t.solved}`).join(', ')}`}>
       {[0.25, 0.5, 0.75, 1].map((f) => (
         <polygon key={f} points={topics.map((_, i) => pt(i, f).join(',')).join(' ')} fill="none" stroke="var(--color-border)" strokeWidth="1" />
       ))}
@@ -145,22 +145,22 @@ export function TopicRadar({ topics }: { topics: { topic: string; solved: number
       })}
       <motion.polygon
         points={poly}
-        fill="color-mix(in oklab, var(--color-accent-brand) 28%, transparent)"
+        fill="color-mix(in oklab, var(--color-accent-brand) 22%, transparent)"
         stroke="var(--color-accent-brand)"
         strokeWidth="2"
         strokeLinejoin="round"
-        initial={{ opacity: 0, scale: 0.6 }}
+        initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         style={{ transformOrigin: `${cx}px ${cy}px` }}
-        transition={{ duration: 0.6, ease: [0.2, 0.7, 0.3, 1] }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       />
       {topics.map((t, i) => {
         const [x, y] = pt(i, Math.max(0.08, t.solved / max))
-        const [lx, ly] = pt(i, 1.2)
+        const [lx, ly] = pt(i, 1.22)
         return (
           <g key={t.topic}>
-            <circle cx={x} cy={y} r="3" fill="var(--color-accent-brand)" />
-            <text x={lx} y={ly} textAnchor={lx < cx - 5 ? 'end' : lx > cx + 5 ? 'start' : 'middle'} dominantBaseline="middle" className="fill-[var(--color-text-secondary)] text-[9.5px] capitalize">
+            <circle cx={x} cy={y} r="3.2" fill="var(--color-accent-brand)" stroke="var(--color-bg-surface)" strokeWidth="1.5" />
+            <text x={lx} y={ly} textAnchor={lx < cx - 5 ? 'end' : lx > cx + 5 ? 'start' : 'middle'} dominantBaseline="middle" className="fill-[var(--color-text-secondary)] font-mono text-[9.5px] capitalize">
               {t.topic.length > 14 ? `${t.topic.slice(0, 13)}…` : t.topic}
             </text>
           </g>
@@ -204,7 +204,6 @@ export function achievementIcon(a: Pick<Achievement, 'icon' | 'category'>): Icon
   return BY_ICON[a.icon] ?? BY_CATEGORY[a.category] ?? 'trophy'
 }
 
-/** A badge card that tilts toward the pointer. */
 export function BadgeCard({ a, compact }: { a: Achievement; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const unlocked = !!a.unlocked_at
@@ -236,11 +235,11 @@ export function BadgeCard({ a, compact }: { a: Achievement; compact?: boolean })
       title={`${a.title} — ${a.description}`}
       className={cn(
         'ng-tilt relative flex flex-col items-center rounded-xl border p-3 text-center',
-        unlocked ? 'border-state-gold/30 bg-state-gold/[0.05]' : 'border-border bg-bg-surface-2/40',
+        unlocked ? 'border-accent-brand/35 bg-accent-brand/[0.05]' : 'border-border bg-bg-surface-2/40',
       )}
     >
       <span
-        className={cn('grid size-11 place-items-center rounded-full text-xl', unlocked ? 'bg-state-gold/15 text-state-gold shadow-[0_6px_20px_-8px_var(--color-state-gold)]' : 'bg-bg-surface-3 text-text-muted grayscale')}
+        className={cn('grid size-10 place-items-center rounded-lg text-xl', unlocked ? 'bg-accent-brand/15 text-accent-brand' : 'bg-bg-surface-3 text-text-muted')}
         aria-hidden="true"
       >
         <Icon name={achievementIcon(a)} className="size-5" />
@@ -252,31 +251,44 @@ export function BadgeCard({ a, compact }: { a: Achievement; compact?: boolean })
   )
 }
 
-const TL_ICON: Record<string, IconName> = { solved: 'check-circle', post: 'chat', achievement: 'trophy' }
+const TL_META: Record<string, { icon: IconName; label: string; tone: string }> = {
+  solved: { icon: 'check-circle', label: 'Solved', tone: 'is-solved' },
+  post: { icon: 'chat', label: 'Posted', tone: 'is-post' },
+  achievement: { icon: 'trophy', label: 'Unlocked', tone: 'is-unlock' },
+}
+
+/** Linear-style structured activity feed with tonal icon tiles and monospace timestamps. */
 export function Timeline({ items }: { items: NonNullable<Showcase['timeline']> }) {
-  if (!items.length) return <p className="text-sm text-text-muted">Nothing yet.</p>
+  if (!items.length) return <p className="pf-note py-4">Solve a problem, complete a GATE quiz, or share a post to start your activity log.</p>
   return (
-    <ol className="relative space-y-3 border-l border-border pl-5">
-      {items.map((t, i) => (
-        <li key={i} className="relative">
-          <span className="pf-tl-mark absolute top-0.5 -left-[29px] grid size-[18px] place-items-center rounded-full border border-border bg-bg-surface text-accent-brand">
-            <Icon name={TL_ICON[t.kind] ?? 'activity'} className="size-2.5" />
-          </span>
-          <div className="text-sm">
-            {t.link ? (
-              <Link to={t.link} className="line-clamp-1 font-medium text-text-primary hover:underline">
-                {t.title}
-              </Link>
-            ) : (
-              <span className="line-clamp-1 font-medium text-text-primary">{t.title}</span>
-            )}
-            <span className="text-xs text-text-muted">
-              {t.kind === 'solved' ? 'Solved' : t.kind === 'post' ? 'Posted' : t.kind === 'achievement' ? 'Unlocked' : t.kind.replace(/_/g, ' ')}
-              {t.meta ? ` · ${t.meta}` : ''} · {timeAgo(t.at)}
+    <ol className="pf-timeline">
+      {items.map((t, i) => {
+        const meta = TL_META[t.kind] ?? { icon: 'activity' as IconName, label: t.kind.replace(/_/g, ' '), tone: 'is-default' }
+        return (
+          <li key={i} className="pf-tl-item">
+            <span className={cn('pf-tl-icon', meta.tone)} aria-hidden="true">
+              <Icon name={meta.icon} className="size-3.5" />
             </span>
-          </div>
-        </li>
-      ))}
+            <div className="pf-tl-content">
+              <div className="pf-tl-title-row">
+                {t.link ? (
+                  <Link to={t.link} className="pf-tl-link">
+                    <span>{t.title}</span>
+                    <ArrowUpRight className="size-3 opacity-60" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <span className="pf-tl-title">{t.title}</span>
+                )}
+              </div>
+              <div className="pf-tl-meta">
+                <span className={cn('pf-tl-badge', meta.tone)}>{meta.label}</span>
+                {t.meta && <span className="truncate">{t.meta}</span>}
+              </div>
+            </div>
+            <time className="pf-tl-time">{timeAgo(t.at)}</time>
+          </li>
+        )
+      })}
     </ol>
   )
 }

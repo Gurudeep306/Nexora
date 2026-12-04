@@ -1,18 +1,18 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Ban, CalendarDays, Flag, Link2, Lock, MapPin, MessageSquare, MoreHorizontal, PenLine, QrCode, VolumeX } from 'lucide-react'
-import { Avatar, Button, Card, ConfirmDialog, EmptyState, ErrorState, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Modal, RankGlyph, Skeleton, useToast } from '@/components/ui'
+import { Avatar, Button, Card, ConfirmDialog, EmptyState, ErrorState, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Modal, Skeleton, useToast } from '@/components/ui'
 import { UserBadges } from '@/components/shared/UserBadges'
 import { useAuth } from '@/context/AuthContext'
 import { useAgentPageContext } from '@/context/AgentContext'
-import { api } from '@/lib/api'
+import { api, assetUrl } from '@/lib/api'
 import { cn, formatDate } from '@/lib/utils'
 import { ActivityHeatmap } from '@/components/profile/ActivityHeatmap'
 import { ACCENTS } from '@/components/profile/covers'
 import { BadgeCard, Timeline } from '@/components/profile/Showcase'
 import { RankCard } from '@/components/profile/RankCard'
-import { Bridge, Colophon, DifficultyMultiples, Folio, LanguageList, RankSeal, Seal, Shelf, TopicBars } from '@/components/profile/Notebook'
+import { Bridge, Colophon, DifficultyMultiples, Folio, LanguageList, Seal, Shelf, TopicBars } from '@/components/profile/Notebook'
 import { calendarSentence, usePersonJsonLd } from '@/components/profile/notebook-data'
 import { PostCard } from '@/components/social/feed/PostCard'
 import { FeedEmpty, PostList, usePostList } from '@/components/social/feed/PostList'
@@ -23,6 +23,7 @@ import { errorText, useSocialPerms } from '@/components/social/feed/lib'
 import type { FeedPage, Post, ProfileResponse, Showcase, SocialUser } from '@/components/social/feed/types'
 import { postPath } from '@/components/social/feed/types'
 import '@/components/social/feed/social.css'
+import '@/components/profile/notebook.css'
 
 const EditProfileSheet = lazy(() => import('@/components/profile/EditProfileSheet'))
 const ShareProfileDialog = lazy(() => import('@/components/profile/ShareProfileDialog'))
@@ -77,6 +78,9 @@ export default function ProfilePage() {
   const locked = data.locked || !!show?.locked
   const blocked = data.relation.blocksMe || data.relation.blockedByMe
   const unlockedCount = show?.achievements?.filter((a) => a.unlocked_at).length ?? 0
+  const totalAch = show?.achievements?.length ?? 0
+  const achPct = totalAch ? Math.round((unlockedCount / totalAch) * 100) : 0
+
   const tabs: { id: TabId; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
     ...(socialOn
@@ -95,56 +99,88 @@ export default function ProfilePage() {
     return true
   })
 
-  return (
-    <div className="pf-shell mx-auto max-w-7xl">
-      <aside className="pf-sidebar" aria-label="Profile identity and rank">
-        <ProfileIdentityCard data={data} stats={show?.stats} days={show?.heatmap} isSelf={isSelf} onChanged={load} />
-        {!blocked && !locked && show?.stats && <RankCard s={show.stats} />}
-        {!blocked && !locked && <Bridge linked={show?.linked ?? []} isSelf={isSelf} />}
-      </aside>
+  const showRankHero = !blocked && !locked && !!show?.stats
 
-      <div className="pf-workspace">
-        {blocked ? (
-          <Card>
-            <EmptyState
-              icon="shield"
-              title={data.relation.blockedByMe ? `You blocked @${data.profile.username}` : 'This profile is unavailable'}
-              description={data.relation.blockedByMe ? 'Unblock them from the ⋯ menu to see their posts again.' : "You can't view this account's posts."}
-            />
-          </Card>
-        ) : locked ? (
-          <Card>
-            <EmptyState icon="lock" title="These posts are protected" description={`Only approved followers can see @${data.profile.username}'s posts and stats. Send a follow request to ask.`} />
-          </Card>
-        ) : (
-          <>
-            <div role="tablist" aria-label="Profile sections" className="pf-tabs sticky top-14 z-20">
-              {tabs.map((t) => (
-                <button
-                  key={t.id}
-                  role="tab"
-                  aria-selected={tab === t.id}
-                  onClick={() => setTab(t.id)}
-                  className={cn('pf-tab', tab === t.id && 'is-active')}
-                >
-                  <span>{t.label}</span>
-                  {t.count != null && <span className="pf-tab-badge">{t.count}</span>}
-                </button>
-              ))}
+  return (
+    <div className="pf-page">
+      <div className={cn(showRankHero && 'pf-hero-grid')}>
+        <ProfileHeroCard data={data} stats={show?.stats} days={show?.heatmap} isSelf={isSelf} onChanged={load} />
+        {showRankHero && show?.stats && <RankCard s={show.stats} />}
+      </div>
+
+      {blocked ? (
+        <Card>
+          <EmptyState
+            icon="shield"
+            title={data.relation.blockedByMe ? `You blocked @${data.profile.username}` : 'This profile is unavailable'}
+            description={data.relation.blockedByMe ? 'Unblock them from the ⋯ menu to see their posts again.' : "You can't view this account's posts."}
+          />
+        </Card>
+      ) : locked ? (
+        <Card>
+          <EmptyState icon="lock" title="These posts are protected" description={`Only approved followers can see @${data.profile.username}'s posts and stats. Send a follow request to ask.`} />
+        </Card>
+      ) : (
+        <>
+          <div className="pf-tabs-wrap">
+            <div role="tablist" aria-label="Profile sections" className="pf-tabs">
+              {tabs.map((t) => {
+                const active = tab === t.id
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setTab(t.id)}
+                    className={cn('pf-tab', active && 'is-active')}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="pf-active-tab"
+                        className="pf-tab-bg"
+                        transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                      />
+                    )}
+                    <span>{t.label}</span>
+                    {t.count != null && <span className="pf-tab-badge">{t.count}</span>}
+                  </button>
+                )
+              })}
             </div>
-            <AnimatePresence mode="wait">
-              <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}>
-                {tab === 'overview' && show && <Overview show={show} onAll={() => setTab('achievements')} />}
-                {(tab === 'posts' || tab === 'media') && <UserPosts username={data.profile.username} tab={tab} pinned={show?.pinned} />}
-                {tab === 'replies' && <UserReplies username={data.profile.username} />}
-                {tab === 'achievements' && show?.achievements && (
-                  <Folio kicker="Milestones" title={`${unlockedCount} of ${show.achievements.length} unlocked`}>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}>
+              {tab === 'overview' && show && <Overview show={show} isSelf={isSelf} onAll={() => setTab('achievements')} />}
+              {(tab === 'posts' || tab === 'media') && (
+                <div className="mx-auto max-w-3xl">
+                  <UserPosts username={data.profile.username} tab={tab} pinned={show?.pinned} />
+                </div>
+              )}
+              {tab === 'replies' && (
+                <div className="mx-auto max-w-3xl">
+                  <UserReplies username={data.profile.username} />
+                </div>
+              )}
+              {tab === 'achievements' && show?.achievements && (
+                <section className="pf-panel" aria-label="Achievements">
+                  <div className="pf-ach-header">
+                    <div className="min-w-[14rem] flex-1">
+                      <p className="pf-kicker">Milestone Progression</p>
+                      <h2 className="pf-panel-title">
+                        {unlockedCount} of {totalAch} unlocked · {achPct}%
+                      </h2>
+                      <div className="mt-2 h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-bg-surface-2">
+                        <div className="h-full rounded-full bg-accent-brand" style={{ width: `${achPct}%` }} />
+                      </div>
+                    </div>
                     <div className="pf-filter-row" role="group" aria-label="Filter achievements">
                       {(
                         [
-                          ['all', `All (${show.achievements.length})`],
+                          ['all', `All (${totalAch})`],
                           ['earned', `Unlocked (${unlockedCount})`],
-                          ['progress', `In Progress (${show.achievements.length - unlockedCount})`],
+                          ['progress', `In Progress (${totalAch - unlockedCount})`],
                         ] as const
                       ).map(([id, label]) => (
                         <button key={id} type="button" className={cn('pf-filter-btn', achFilter === id && 'is-on')} onClick={() => setAchFilter(id)}>
@@ -152,43 +188,44 @@ export default function ProfilePage() {
                         </button>
                       ))}
                     </div>
-                    <div className="pf-milestones">
-                      {filteredAchievements.map((a) => (
-                        <Seal key={a.id} a={a} />
-                      ))}
-                    </div>
-                  </Folio>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </>
-        )}
-      </div>
+                  </div>
+                  <div className="pf-milestones">
+                    {filteredAchievements.map((a) => (
+                      <Seal key={a.id} a={a} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </>
+      )}
     </div>
   )
 }
 
 function ProfileSkeleton() {
   return (
-    <div className="pf-shell mx-auto max-w-7xl" aria-busy="true" aria-label="Loading profile">
-      <div className="space-y-4">
-        <Skeleton className="h-80 w-full rounded-xl" />
-        <Skeleton className="h-44 w-full rounded-xl" />
+    <div className="pf-page" aria-busy="true" aria-label="Loading profile">
+      <div className="pf-hero-grid">
+        <Skeleton className="h-72 w-full rounded-[14px]" />
+        <Skeleton className="h-72 w-full rounded-[14px]" />
       </div>
-      <div className="space-y-4">
-        <Skeleton className="h-11 w-full rounded-lg" />
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-28 rounded-xl" />
-          ))}
-        </div>
-        <Skeleton className="h-48 w-full rounded-xl" />
+      <Skeleton className="h-11 w-96 rounded-[10px]" />
+      <div className="pf-kpi-grid">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <Skeleton key={i} className="h-32 rounded-[14px]" />
+        ))}
+      </div>
+      <div className="pf-bento-12">
+        <Skeleton className="pf-span-8 h-52 rounded-[14px]" />
+        <Skeleton className="pf-span-4 h-52 rounded-[14px]" />
       </div>
     </div>
   )
 }
 
-function ProfileIdentityCard({
+function ProfileHeroCard({
   data,
   stats,
   days,
@@ -221,7 +258,7 @@ function ProfileIdentityCard({
   const [confirmBlock, setConfirmBlock] = useState(false)
   const name = p.display_name || p.username
   const accent = ACCENTS[p.accent]?.color ?? ACCENTS.brand.color
-  const uploadedCover = p.cover?.startsWith('/uploads/') ? p.cover : null
+  const uploadedCover = p.cover?.startsWith('/uploads/') ? assetUrl(p.cover) : null
 
   const relate = async (kind: 'mute' | 'block', on: boolean) => {
     try {
@@ -235,160 +272,159 @@ function ProfileIdentityCard({
     setConfirmBlock(false)
   }
 
+  const onSpot = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="pf-id-card"
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      onPointerMove={onSpot}
+      style={{ '--pf-accent': accent } as CSSProperties}
+      className="pf-hero-card pf-spotlight"
       aria-label={`${name}'s profile`}
     >
-      <div
-        className="pf-id-banner"
-        style={
-          uploadedCover
-            ? { backgroundImage: `url(${uploadedCover})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-            : {
-                backgroundImage: `radial-gradient(ellipse 75% 110% at 15% 0%, color-mix(in oklab, ${accent} 18%, transparent), transparent 65%), radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-text-muted) 20%, transparent) 1px, transparent 0)`,
-                backgroundSize: '100% 100%, 16px 16px',
-              }
-        }
-      />
-      <div className="pf-id-body">
-        <div className="pf-id-avatar-row">
-          <div className="pf-id-avatar-frame">
-            <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="[&_img]:size-[76px] [&_img]:rounded-[9px]" online={p.status === 'online'} />
-            {stats && <RankGlyph level={stats.level.level} size={24} className="absolute -right-1.5 -bottom-1.5" />}
-          </div>
-          <span className="pf-status-pill">
-            <span className={cn('pf-status-dot', p.status === 'online' && 'is-online')} aria-hidden="true" />
-            {p.status === 'online' ? 'Online' : 'Offline'}
-          </span>
+      <div>
+        <div
+          className="pf-banner"
+          style={
+            uploadedCover
+              ? { backgroundImage: `url(${uploadedCover})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+              : undefined
+          }
+        >
+          <div className="pf-banner-scrim" />
         </div>
 
-        <div className="mt-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <h1 className="font-display text-lg font-semibold tracking-tight text-text-primary">{name}</h1>
-            <UserBadges username={p.username} role={p.role} verified={p.verified} variant="full" />
-            {p.team_title && <span className="pf-team">{p.team_title}</span>}
-          </div>
-          <p className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-xs text-text-muted">
-            <span>@{p.username}</span>
-            {p.pronouns && <span className="font-sans">· {p.pronouns}</span>}
-            {relation.followsMe && <span className="rounded border border-border bg-bg-surface-2 px-1.5 py-0.5 font-sans text-[10.5px] font-medium text-text-secondary">Follows you</span>}
-            {p.visibility === 'followers' && (
-              <span className="inline-flex items-center gap-1 font-sans text-xs">
-                <Lock className="size-3" /> Private
+        <div className="pf-hero-body">
+          <div className="pf-hero-top">
+            <div className="pf-avatar-frame">
+              <Avatar seed={p.username} avatar={p.avatar} src={p.avatar_url} name={name} size="3xl" ring={false} className="pf-avatar" />
+            </div>
+            <div className="pf-hero-actions">
+              <span className="pf-status-pill">
+                <span className={cn('pf-status-dot', p.status === 'online' && 'is-online')} aria-hidden="true" />
+                {p.status === 'online' ? 'Online' : 'Offline'}
               </span>
-            )}
-          </p>
-          {stats && (
-            <div className="mt-2.5">
-              <RankSeal level={stats.level.level} name={stats.level.name} />
-            </div>
-          )}
-        </div>
-
-        {p.bio ? (
-          <RichText text={p.bio} className="mt-3 space-y-1 text-[13.5px] leading-relaxed text-text-secondary" />
-        ) : (
-          isSelf && (
-            <button type="button" onClick={() => setEditing(true)} className="mt-3 cursor-pointer text-xs text-text-muted hover:text-text-primary hover:underline">
-              + Add a bio — share what you are building or studying
-            </button>
-          )
-        )}
-
-        <div className="mt-3.5 grid gap-1.5 text-[12.5px] text-text-secondary">
-          {p.location && (
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="size-3.5 shrink-0 text-text-muted" /> {p.location}
-            </span>
-          )}
-          {p.website && (
-            <a href={p.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-2 truncate hover:underline" style={{ color: accent }}>
-              <Link2 className="size-3.5 shrink-0" /> {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-            </a>
-          )}
-          {p.links.map((l) => (
-            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-flex items-center gap-2 truncate hover:underline" style={{ color: accent }}>
-              <Link2 className="size-3.5 shrink-0" /> {l.label || l.url.replace(/^https?:\/\//, '')}
-            </a>
-          ))}
-          <span className="inline-flex items-center gap-2 text-text-muted">
-            <CalendarDays className="size-3.5 shrink-0" /> Joined {formatDate(p.created_at)}
-          </span>
-        </div>
-
-        <div className="pf-stat-strip">
-          {socialOn ? (
-            <>
-              <button type="button" className="pf-stat-cell" onClick={() => setPeople('following')} disabled={data.locked}>
-                <span className="pf-stat-num">{p.counts.following}</span>
-                <span className="pf-stat-lbl">Following</span>
-              </button>
-              <button type="button" className="pf-stat-cell" onClick={() => setPeople('followers')} disabled={data.locked}>
-                <span className="pf-stat-num">{p.counts.followers}</span>
-                <span className="pf-stat-lbl">Followers</span>
-              </button>
-              <div className="pf-stat-cell">
-                <span className="pf-stat-num">{p.counts.friends}</span>
-                <span className="pf-stat-lbl">Friends</span>
-              </div>
-            </>
-          ) : (
-            <div className="pf-stat-cell col-span-3">
-              <span className="pf-stat-num">{p.counts.friends}</span>
-              <span className="pf-stat-lbl">Friends</span>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          {isSelf ? (
-            <>
-              <Button size="sm" className="flex-1 rounded-md" onClick={() => setEditing(true)}>
-                <PenLine /> Edit profile
-              </Button>
-              <Button variant="subtle" size="sm" className="rounded-md" onClick={() => setSharing(true)}>
-                <QrCode /> Share
-              </Button>
-            </>
-          ) : (
-            <>
-              {socialOn && !relation.blockedByMe && !relation.blocksMe && <FollowButton username={p.username} state={relation.following} onChange={onChanged} size="md" />}
-              {!relation.blockedByMe && !relation.blocksMe && (
-                <Button variant="subtle" size="sm" className="flex-1 rounded-md" onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
-                  <MessageSquare /> Message
-                </Button>
-              )}
-              <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="Share profile" onClick={() => setSharing(true)}>
-                <QrCode />
-              </Button>
-              <Menu>
-                <MenuTrigger asChild>
-                  <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="More options">
-                    <MoreHorizontal />
+              {isSelf ? (
+                <>
+                  <Button variant="subtle" size="sm" className="rounded-md" onClick={() => setSharing(true)}>
+                    <QrCode /> Share
                   </Button>
-                </MenuTrigger>
-                <MenuContent>
-                  <MenuItem icon={<Link2 />} onSelect={() => void navigator.clipboard?.writeText(`${window.location.origin}/u/${p.username}`).then(() => toast.success('Link copied'))}>
-                    Copy profile link
-                  </MenuItem>
-                  <MenuSeparator />
-                  <MenuItem icon={<VolumeX />} onSelect={() => void relate('mute', !relation.muted)}>
-                    {relation.muted ? 'Unmute' : 'Mute'} @{p.username}
-                  </MenuItem>
-                  <MenuItem icon={<Ban />} onSelect={() => (relation.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
-                    {relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
-                  </MenuItem>
-                  <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
-                    Report profile
-                  </MenuItem>
-                </MenuContent>
-              </Menu>
-            </>
-          )}
+                  <Button size="sm" className="rounded-md" onClick={() => setEditing(true)}>
+                    <PenLine /> Edit profile
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="Share profile" onClick={() => setSharing(true)}>
+                    <QrCode />
+                  </Button>
+                  {!relation.blockedByMe && !relation.blocksMe && (
+                    <Button variant="subtle" size="sm" className="rounded-md" onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
+                      <MessageSquare /> Message
+                    </Button>
+                  )}
+                  <Menu>
+                    <MenuTrigger asChild>
+                      <Button variant="subtle" size="icon-sm" className="rounded-md" aria-label="More options">
+                        <MoreHorizontal />
+                      </Button>
+                    </MenuTrigger>
+                    <MenuContent>
+                      <MenuItem icon={<Link2 />} onSelect={() => void navigator.clipboard?.writeText(`${window.location.origin}/u/${p.username}`).then(() => toast.success('Link copied'))}>
+                        Copy profile link
+                      </MenuItem>
+                      <MenuSeparator />
+                      <MenuItem icon={<VolumeX />} onSelect={() => void relate('mute', !relation.muted)}>
+                        {relation.muted ? 'Unmute' : 'Mute'} @{p.username}
+                      </MenuItem>
+                      <MenuItem icon={<Ban />} onSelect={() => (relation.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
+                        {relation.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
+                      </MenuItem>
+                      <MenuItem icon={<Flag />} danger onSelect={() => setReporting(true)}>
+                        Report profile
+                      </MenuItem>
+                    </MenuContent>
+                  </Menu>
+                  {socialOn && !relation.blockedByMe && !relation.blocksMe && <FollowButton username={p.username} state={relation.following} onChange={onChanged} size="md" />}
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="pf-display-name">{name}</h1>
+              <UserBadges username={p.username} role={p.role} verified={p.verified} variant="full" />
+              {p.team_title && <span className="pf-team">{p.team_title}</span>}
+            </div>
+            <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
+              <span>@{p.username}</span>
+              {p.pronouns && <span className="font-sans">· {p.pronouns}</span>}
+              {relation.followsMe && <span className="rounded border border-border bg-bg-surface-2 px-1.5 py-0.5 font-sans text-[10.5px] font-medium text-text-secondary">Follows you</span>}
+              {p.visibility === 'followers' && (
+                <span className="inline-flex items-center gap-1 font-sans text-xs">
+                  <Lock className="size-3" /> Private
+                </span>
+              )}
+            </p>
+
+            {p.bio ? (
+              <RichText text={p.bio} className="mt-3 max-w-2xl space-y-1 text-[14px] leading-relaxed text-text-secondary" />
+            ) : (
+              isSelf && (
+                <button type="button" onClick={() => setEditing(true)} className="mt-3 cursor-pointer text-xs text-text-muted hover:text-text-primary hover:underline">
+                  + Add a bio — tell people what you are building or studying
+                </button>
+              )
+            )}
+
+            <div className="pf-meta-row">
+              {p.location && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="size-3.5 text-text-muted" /> {p.location}
+                </span>
+              )}
+              {p.website && (
+                <a href={p.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="pf-meta-link">
+                  <Link2 className="size-3.5" /> {p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                </a>
+              )}
+              {p.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="pf-meta-link">
+                  <Link2 className="size-3.5" /> {l.label || l.url.replace(/^https?:\/\//, '')}
+                </a>
+              ))}
+              <span className="inline-flex items-center gap-1.5 text-text-muted">
+                <CalendarDays className="size-3.5" /> Joined {formatDate(p.created_at)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="pf-hero-strip">
+        {socialOn && (
+          <>
+            <button type="button" className="pf-strip-cell" onClick={() => setPeople('following')} disabled={data.locked}>
+              <strong>{p.counts.following}</strong> Following
+            </button>
+            <button type="button" className="pf-strip-cell" onClick={() => setPeople('followers')} disabled={data.locked}>
+              <strong>{p.counts.followers}</strong> {p.counts.followers === 1 ? 'Follower' : 'Followers'}
+            </button>
+            <div className="pf-strip-cell">
+              <strong>{p.counts.posts}</strong> Posts
+            </div>
+          </>
+        )}
+        <div className="pf-strip-cell">
+          <strong>{p.counts.friends}</strong> Friends
         </div>
       </div>
 
@@ -444,7 +480,7 @@ function PeopleModal({ username, list, onClose }: { username: string; list: null
 
 const TIMELINE_SHOWN = 8
 
-function Overview({ show, onAll }: { show: Showcase; onAll: () => void }) {
+function Overview({ show, isSelf, onAll }: { show: Showcase; isSelf: boolean; onAll: () => void }) {
   const s = show.stats
   const [pinned, setPinned] = useState(show.pinned ?? [])
   useEffect(() => setPinned(show.pinned ?? []), [show.pinned])
@@ -455,6 +491,7 @@ function Overview({ show, onAll }: { show: Showcase; onAll: () => void }) {
   })
   const sentence = calendarSentence(show.heatmap, s?.streak.best ?? 0)
   const [allActivity, setAllActivity] = useState(false)
+  const hasBridge = (show.linked?.length ?? 0) > 0 || isSelf
 
   return (
     <div className="space-y-4">
@@ -470,12 +507,12 @@ function Overview({ show, onAll }: { show: Showcase; onAll: () => void }) {
                 onRemove={() => setPinned((cur) => cur.filter((_, j) => j !== i))}
               />
             ) : (
-              <div key={`a${p.achievement.id}`} className="pf-panel flex items-center gap-4">
+              <div key={`a${p.achievement.id}`} className="pf-panel flex flex-row items-center gap-4">
                 <div className="w-28 shrink-0">
                   <BadgeCard a={p.achievement} compact />
                 </div>
                 <div>
-                  <p className="pf-panel-kicker">Pinned Milestone</p>
+                  <p className="pf-kicker">Pinned Milestone</p>
                   <p className="mt-0.5 font-display text-base font-semibold tracking-tight text-text-primary">{p.achievement.title}</p>
                   <p className="mt-0.5 text-sm text-text-secondary">{p.achievement.description}</p>
                 </div>
@@ -487,44 +524,58 @@ function Overview({ show, onAll }: { show: Showcase; onAll: () => void }) {
 
       {s && <Colophon s={s} days={show.heatmap} today={today} />}
 
-      {show.heatmap && (
-        <Folio kicker="Consistency" title="Practice Heatmap">
-          <ActivityHeatmap days={show.heatmap} />
-          <p className="pf-calendar-line">{sentence ?? 'Every day you solve a problem or answer a GATE question fills a square.'}</p>
-        </Folio>
-      )}
-
-      <div className="pf-bento-row">
+      {/* Row 2: 8:4 Activity Heatmap + Difficulty Donut */}
+      <div className="pf-bento-12">
+        {show.heatmap && (
+          <Folio
+            kicker="Consistency"
+            title="Practice Activity"
+            className={s ? 'pf-span-8' : 'col-span-full'}
+            action={sentence ? <span className="hidden rounded-md border border-border bg-bg-app px-2.5 py-1 font-mono text-[11px] text-text-secondary sm:inline-block">{sentence}</span> : undefined}
+          >
+            <ActivityHeatmap days={show.heatmap} />
+          </Folio>
+        )}
         {s && (
-          <Folio kicker="Distribution" title="Problems by Difficulty">
+          <Folio kicker="Breakdown" title="Solved by Difficulty" className={show.heatmap ? 'pf-span-4' : 'col-span-full'}>
             <DifficultyMultiples d={s.difficulty} />
           </Folio>
         )}
-        <Folio kicker="Stack" title="Languages">
-          <LanguageList langs={show.languages ?? []} />
-        </Folio>
       </div>
 
-      <div className="pf-bento-row">
-        <Folio kicker="Mastery" title="Top Topics">
+      {/* Row 3: 5:4:3 Topic Radar/Bars + Language Stack + Connected Judges */}
+      <div className="pf-bento-12">
+        <Folio kicker="Mastery" title="Top Topics" className={hasBridge ? 'pf-span-5' : 'pf-span-7'}>
           <TopicBars topics={show.topics ?? []} />
         </Folio>
-        <Shelf achievements={show.achievements ?? []} onAll={onAll} />
+        <Folio kicker="Stack" title="Languages" className={hasBridge ? 'pf-span-4' : 'pf-span-5'}>
+          <LanguageList langs={show.languages ?? []} />
+        </Folio>
+        {hasBridge && (
+          <div className="pf-span-3 flex flex-col">
+            <Bridge linked={show.linked ?? []} isSelf={isSelf} />
+          </div>
+        )}
       </div>
 
-      <Folio
-        kicker="Activity"
-        title="Recent Timeline"
-        action={
-          (show.timeline?.length ?? 0) > TIMELINE_SHOWN ? (
-            <button type="button" className="pf-panel-action" onClick={() => setAllActivity((v) => !v)} aria-expanded={allActivity}>
-              {allActivity ? 'Show fewer' : `Show all ${show.timeline!.length}`}
-            </button>
-          ) : undefined
-        }
-      >
-        <Timeline items={allActivity ? (show.timeline ?? []) : (show.timeline ?? []).slice(0, TIMELINE_SHOWN)} />
-      </Folio>
+      {/* Row 4: 5:7 Milestones + Linear Activity Feed */}
+      <div className="pf-bento-12">
+        <Shelf achievements={show.achievements ?? []} onAll={onAll} />
+        <Folio
+          kicker="Activity Log"
+          title="Recent Activity"
+          className="pf-span-7"
+          action={
+            (show.timeline?.length ?? 0) > TIMELINE_SHOWN ? (
+              <button type="button" className="pf-panel-action" onClick={() => setAllActivity((v) => !v)} aria-expanded={allActivity}>
+                {allActivity ? 'Show fewer' : `Show all ${show.timeline!.length}`}
+              </button>
+            ) : undefined
+          }
+        >
+          <Timeline items={allActivity ? (show.timeline ?? []) : (show.timeline ?? []).slice(0, TIMELINE_SHOWN)} />
+        </Folio>
+      </div>
     </div>
   )
 }
