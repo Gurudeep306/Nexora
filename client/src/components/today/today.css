@@ -2,12 +2,12 @@
 @layer components {
   .today {
     display: grid;
-    gap: 4rem;
+    gap: 2rem;
     padding-bottom: 2rem;
   }
   @media (min-width: 768px) {
     .today {
-      gap: 6rem;
+      gap: 2.75rem;
     }
   }
 
@@ -27,7 +27,7 @@
   }
   @media (min-width: 1024px) {
     .today-greeting {
-      font-size: 3.5rem;
+      font-size: 2.25rem; letter-spacing: -0.03em; font-weight: 650;
     }
   }
   .today-next {
@@ -48,8 +48,8 @@
   @media (min-width: 1024px) {
     .today-spread {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 4rem;
-      padding: 3rem;
+      gap: 2rem;
+      padding: 1.75rem;
     }
   }
   .today-spread .ed-label {
