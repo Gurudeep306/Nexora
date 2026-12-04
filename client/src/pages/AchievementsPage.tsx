@@ -57,14 +57,14 @@ export default function AchievementsPage() {
   const completion = useMemo(() => achievements.length ? Math.round((earned.length / achievements.length) * 100) : 0, [earned, achievements.length])
 
   return (
-    <div>
+    <div className="space-y-5">
       <PageHeader
         icon="achievements"
-        eyebrow="The Ledger"
+        eyebrow="Milestones"
         title="Achievements"
-        subtitle={earned.length ? `${earned.length} of ${achievements.length} seals earned. Each one says what it takes.` : 'Seals you earn by solving, keeping streaks and climbing ratings. Each one says what it takes.'}
+        subtitle={earned.length ? `${earned.length} of ${achievements.length} achievements unlocked. Each card tracks live progress.` : 'Milestones earned by solving problems, keeping streaks, and climbing ratings.'}
         actions={
-          <Button variant="outline" size="sm" onClick={refetch} aria-label="Refresh achievements">
+          <Button variant="outline" size="sm" className="rounded-md" onClick={refetch} aria-label="Refresh achievements">
             <RefreshCw className="size-3.5" />
             Refresh
           </Button>
@@ -72,7 +72,7 @@ export default function AchievementsPage() {
       />
 
       <h2 className="sr-only">Summary</h2>
-      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard label="Unlocked" value={earned.length} icon="medal" accent="success" sub={`of ${achievements.length} · ${completion}%`} />
         <StatCard label="Trophy XP" value={earnedXp.toLocaleString()} icon="award" accent="accent" sub="earned from achievements" />
         <StatCard label="In Progress" value={inProgress} icon="lock" accent="warning" sub="partially complete" />
@@ -90,8 +90,8 @@ export default function AchievementsPage() {
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : (
-        <>
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-bg-surface px-3 py-2.5">
             <Tabs
               variant="pills"
               items={[
@@ -106,7 +106,7 @@ export default function AchievementsPage() {
               variant="pills"
               items={categories.map((c) => ({
                 id: c,
-                label: c === 'all' ? 'Every tree' : (CATEGORY_LABELS[c] ?? c),
+                label: c === 'all' ? 'All categories' : (CATEGORY_LABELS[c] ?? c),
               }))}
               active={category}
               onChange={setCategory}
@@ -128,7 +128,7 @@ export default function AchievementsPage() {
                       {CATEGORY_LABELS[cat] ?? cat}
                     </h2>
                     <span className="ac-group-count">
-                      {list.filter((a) => a.unlocked_at).length} of {list.length} earned
+                      {list.filter((a) => a.unlocked_at).length} / {list.length}
                     </span>
                   </header>
                   <div className="ac-seals">
@@ -149,7 +149,7 @@ export default function AchievementsPage() {
               </div>
             </>
           )}
-        </>
+        </div>
       )}
     </div>
   )
