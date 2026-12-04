@@ -1,28 +1,32 @@
-/* The Nexus tree (engine.ts). Site tokens only, so every theme and both
-   modes dress it. Hairlines, no glows; colour means state: green learned,
-   accent "you are here / next", amber due for review. */
+/* The Nexus tree (engine.ts). Unified Nexora OKLCH design system.
+   Linear / Roadmap.sh architectural discipline: crisp 1px hairlines, tight
+   radii (6px controls, 10-12px cards/board), unmistakable 5-tier hierarchy
+   (Root -> Domain -> Subject -> Chapter -> Topic), semantic state colors only. */
 .nxt {
-  --nxt-board: color-mix(in oklab, var(--color-bg-surface) 55%, var(--color-bg-app));
+  --nxt-board: color-mix(in oklab, var(--color-bg-surface) 40%, var(--color-bg-app));
   --nxt-node: var(--color-bg-surface);
+  --nxt-node-2: var(--color-bg-surface-2);
   --nxt-ink: var(--color-text-primary);
   --nxt-soft: var(--color-text-secondary);
   --nxt-mute: var(--color-text-muted);
   --nxt-line: var(--color-border);
-  --nxt-edge: color-mix(in oklab, var(--color-border-strong) 80%, var(--color-bg-app));
-  --nxt-hov: color-mix(in oklab, var(--color-text-primary) 5%, var(--color-bg-surface));
+  --nxt-line-strong: var(--color-border-strong);
+  --nxt-edge: color-mix(in oklab, var(--color-border-strong) 72%, var(--color-bg-app));
+  --nxt-hov: var(--color-bg-surface-2);
   --nxt-accent: var(--color-accent-brand);
   --nxt-on-accent: var(--color-on-accent-brand);
-  --nxt-accent-t: color-mix(in oklab, var(--color-accent-brand) 13%, var(--color-bg-surface));
+  --nxt-accent-t: color-mix(in oklab, var(--color-accent-brand) 12%, var(--color-bg-surface));
   --nxt-ok: var(--color-state-success);
-  --nxt-ok-t: color-mix(in oklab, var(--color-state-success) 11%, var(--color-bg-surface));
+  --nxt-ok-t: color-mix(in oklab, var(--color-state-success) 10%, var(--color-bg-surface));
   --nxt-due: var(--color-state-warning);
-  --nxt-due-t: color-mix(in oklab, var(--color-state-warning) 15%, var(--color-bg-surface));
-  --nxt-serif: var(--ed-serif, 'Newsreader Variable', Newsreader, Charter, Georgia, serif);
+  --nxt-due-t: color-mix(in oklab, var(--color-state-warning) 14%, var(--color-bg-surface));
+  --nxt-display: var(--font-display, var(--font-body), system-ui, sans-serif);
+  --nxt-body: var(--font-body, system-ui, sans-serif);
   --nxt-mono: var(--font-mono, ui-monospace, monospace);
   display: block;
   color: var(--nxt-ink);
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 15px;
+  font-family: var(--nxt-body);
+  font-size: 14px;
   line-height: 1.45;
 }
 .nxt *,
@@ -41,53 +45,58 @@
   color: inherit;
 }
 .nxt :is(.nxt-tb, .nxt-seg button, .nxt-sel, .nxt-search input, .nxt-crumbs button, .nd, .pbtn, .chip, .step, .x, .rows button, .nxt-zoom button):focus-visible {
-  outline: 2px solid var(--nxt-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-/* ── toolbar ── */
+/* ── Toolbar ── */
 .nxt-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 10px;
 }
 .nxt-search {
   position: relative;
-  flex: 1 1 260px;
-  max-width: 380px;
+  flex: 1 1 240px;
+  max-width: 340px;
 }
 .nxt-search input {
   width: 100%;
-  height: 38px;
+  height: 34px;
   border: 1px solid var(--nxt-line);
   background: var(--nxt-node);
-  border-radius: 10px;
-  padding: 0 36px 0 34px;
-  font-size: 15px;
+  border-radius: 6px;
+  padding: 0 34px 0 32px;
+  font-size: 13.5px;
+  transition: border-color 140ms ease;
+}
+.nxt-search input:hover {
+  border-color: var(--nxt-line-strong);
 }
 .nxt-search input::placeholder {
   color: var(--nxt-mute);
 }
 .nxt-search > svg {
   position: absolute;
-  left: 11px;
+  left: 10px;
   top: 50%;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   transform: translateY(-50%);
   color: var(--nxt-mute);
 }
 .nxt-search kbd {
   position: absolute;
-  right: 9px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  font: 500 11px var(--nxt-mono);
+  font: 500 10.5px var(--nxt-mono);
   color: var(--nxt-mute);
   border: 1px solid var(--nxt-line);
-  border-radius: 5px;
+  background: var(--nxt-node-2);
+  border-radius: 4px;
   padding: 1px 5px;
 }
 .nxt-res {
@@ -99,17 +108,18 @@
   max-height: 340px;
   overflow: auto;
   padding: 4px;
-  border: 1px solid var(--nxt-line);
-  border-radius: 12px;
+  border: 1px solid var(--nxt-line-strong);
+  border-radius: 10px;
   background: var(--nxt-node);
+  box-shadow: var(--elev-2);
 }
 .nxt-res button {
   display: block;
   width: 100%;
   border: 0;
   background: none;
-  border-radius: 8px;
-  padding: 7px 10px;
+  border-radius: 6px;
+  padding: 6px 9px;
   text-align: left;
   cursor: pointer;
 }
@@ -119,78 +129,94 @@
 }
 .nxt-res b {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 .nxt-res small {
   display: block;
   color: var(--nxt-soft);
-  font-size: 12px;
+  font-size: 11.5px;
 }
 .nxt-res .k {
   float: right;
   margin-top: 2px;
-  font: 500 10.5px var(--nxt-mono);
+  font: 500 10px var(--nxt-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--nxt-mute);
 }
 .nxt-res .none {
   padding: 10px;
   color: var(--nxt-soft);
-  font-size: 14px;
+  font-size: 13px;
 }
 .nxt-sel {
-  height: 38px;
+  height: 34px;
   border: 1px solid var(--nxt-line);
   background: var(--nxt-node);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 0 10px;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   max-width: 100%;
+  transition: border-color 140ms ease;
+}
+.nxt-sel:hover {
+  border-color: var(--nxt-line-strong);
 }
 .nxt-seg {
   display: flex;
   padding: 2px;
   border: 1px solid var(--nxt-line);
   background: var(--nxt-node);
-  border-radius: 10px;
+  border-radius: 7px;
 }
 .nxt-seg button {
   border: 0;
   background: none;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 14px;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--nxt-soft);
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.nxt-seg button:hover {
+  color: var(--nxt-ink);
 }
 .nxt-seg button[aria-pressed='true'] {
-  background: var(--nxt-ink);
-  color: var(--nxt-node);
+  background: var(--nxt-node-2);
+  color: var(--nxt-ink);
+  box-shadow: inset 0 0 0 1px var(--nxt-line);
 }
 .nxt-tb {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
+  height: 34px;
   border: 1px solid var(--nxt-line);
   background: var(--nxt-node);
-  border-radius: 10px;
-  padding: 0 12px;
-  font-size: 14px;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 .nxt-tb:hover {
   background: var(--nxt-hov);
+  border-color: var(--nxt-line-strong);
 }
 .nxt-tb svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: var(--nxt-soft);
 }
 .nxt-sp {
   flex: 1;
 }
 
-/* ── goal path ── */
+/* ── Goal path strip ── */
 .nxt-path {
   display: flex;
   align-items: center;
@@ -204,12 +230,16 @@
 }
 .nxt-path .lbl {
   margin-right: 4px;
-  font-size: 13px;
-  color: var(--nxt-soft);
+  font-family: var(--nxt-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--nxt-mute);
   white-space: nowrap;
 }
 .nxt-path .arr {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--nxt-mute);
 }
 .nxt .step {
@@ -218,22 +248,29 @@
   gap: 6px;
   border: 1px solid var(--nxt-line);
   background: var(--nxt-node);
-  border-radius: 99px;
-  padding: 4px 11px 4px 4px;
-  font-size: 13px;
+  border-radius: 6px;
+  padding: 3px 9px 3px 4px;
+  font-size: 12.5px;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.nxt .step:hover {
+  border-color: var(--nxt-line-strong);
+  background: var(--nxt-hov);
 }
 .nxt .step i {
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font: 600 11px/1 var(--font-display, sans-serif);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font: 600 10.5px/1 var(--nxt-mono);
   font-style: normal;
-  background: var(--nxt-line);
-  color: var(--nxt-ink);
+  font-variant-numeric: tabular-nums;
+  background: var(--nxt-node-2);
+  color: var(--nxt-soft);
 }
 .nxt .step.done i {
   background: var(--nxt-ok);
@@ -241,23 +278,24 @@
 }
 .nxt .step.cur {
   border-color: var(--nxt-accent);
+  background: var(--nxt-accent-t);
 }
 .nxt .step.cur i {
   background: var(--nxt-accent);
   color: var(--nxt-on-accent);
 }
 
-/* ── board ── */
+/* ── Board canvas ── */
 .nxt-board {
   position: relative;
   height: clamp(560px, calc(100dvh - 220px), 920px);
   overflow: hidden;
   border: 1px solid var(--nxt-line);
-  border-radius: 16px;
+  border-radius: 12px;
   background-color: var(--nxt-board);
-  /* a faint dot grid, like squared paper, so panning has something to hold */
-  background-image: radial-gradient(color-mix(in oklab, var(--nxt-ink) 9%, transparent) 1px, transparent 1.2px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(color-mix(in oklab, var(--nxt-ink) 8%, transparent) 1px, transparent 1.1px);
+  background-size: 20px 20px;
+  box-shadow: inset 0 1px 0 0 var(--specular);
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -286,13 +324,13 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity 0.18s;
+  transition: opacity 0.16s ease;
 }
 .nxt-lines .e0 {
   stroke: var(--nxt-edge);
 }
 .nxt-lines .e1 {
-  stroke: color-mix(in oklab, var(--nxt-ok) 75%, var(--nxt-edge));
+  stroke: color-mix(in oklab, var(--nxt-ok) 72%, var(--nxt-edge));
 }
 .nxt-lines .e2 {
   stroke: var(--nxt-accent);
@@ -301,8 +339,8 @@
   stroke: var(--nxt-ink);
 }
 .nxt-lines .lk {
-  stroke-width: 1.8;
-  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
 }
 .nxt-lines .lk.in {
   stroke: var(--nxt-due);
@@ -311,7 +349,7 @@
   stroke: var(--nxt-ok);
 }
 .nxt-board.hv .nxt-lines :is(.e0, .e1) {
-  opacity: 0.4;
+  opacity: 0.32;
 }
 .nxt-dot {
   fill: var(--nxt-accent);
@@ -319,30 +357,32 @@
   stroke-width: 2;
 }
 
-/* ── boxes ── */
+/* ── Tree nodes (5-tier hierarchy: Root -> Domain -> Subject -> Chapter -> Topic) ── */
 .nxt .nd {
   position: absolute;
   left: 0;
   top: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   padding: 0 10px 0 12px;
   border: 1px solid var(--nxt-line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--nxt-node);
+  box-shadow: var(--elev-1);
   cursor: pointer;
   transition:
-    opacity 0.18s,
-    border-color 0.15s,
-    background-color 0.15s,
-    box-shadow 0.15s;
+    opacity 0.16s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease,
+    box-shadow 0.14s ease;
 }
 .nxt .nd:hover {
-  border-color: var(--nxt-soft);
+  border-color: var(--nxt-line-strong);
+  background: var(--nxt-hov);
 }
 .nxt-board.hv .nd:not(.lit) {
-  opacity: 0.55;
+  opacity: 0.45;
 }
 .nxt .nd.lit {
   border-color: var(--nxt-ink);
@@ -352,11 +392,11 @@
 }
 .nxt .nd.on {
   border-color: var(--nxt-ink);
-  box-shadow: 0 0 0 1.5px var(--nxt-ink);
+  box-shadow: 0 0 0 1.5px var(--nxt-ink), var(--elev-2);
 }
 .nxt .nd.here {
   border-color: var(--nxt-accent);
-  box-shadow: 0 0 0 2px var(--nxt-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--nxt-accent) 55%, transparent), var(--elev-1);
 }
 .nxt .nd .tx {
   flex: 1;
@@ -370,13 +410,14 @@
 .nxt .nd .mt {
   display: block;
   overflow: hidden;
-  font: 500 11.5px/1.3 var(--font-display, sans-serif);
-  color: var(--nxt-soft);
+  font: 500 11px/1.3 var(--nxt-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--nxt-mute);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 .nxt .nd .pc {
-  font: 500 12px var(--nxt-mono);
+  font: 500 11.5px var(--nxt-mono);
   color: var(--nxt-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -390,17 +431,18 @@
   position: absolute;
   left: 12px;
   right: 16px;
-  bottom: 7px;
+  bottom: 6px;
   height: 3px;
   overflow: hidden;
-  border-radius: 2px;
-  background: color-mix(in oklab, var(--nxt-line) 80%, transparent);
+  border-radius: 999px;
+  background: var(--color-bg-surface-3);
 }
 .nxt .nd .pb i {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--nxt-ok);
-  transition: width 0.5s;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nxt .nd .tg {
   position: absolute;
@@ -412,31 +454,35 @@
   height: 22px;
   padding: 0 5px;
   transform: translateY(-50%);
-  border: 1px solid var(--nxt-line);
-  border-radius: 11px;
+  border: 1px solid var(--nxt-line-strong);
+  border-radius: 6px;
   background: var(--nxt-node);
-  font: 600 10.5px/1 var(--nxt-mono);
+  font: 600 10px/1 var(--nxt-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--nxt-soft);
+  box-shadow: var(--elev-1);
 }
 .nxt .nd .tg:hover {
   border-color: var(--nxt-ink);
   color: var(--nxt-ink);
+  background: var(--nxt-hov);
 }
 .nxt .nd .ch {
   flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--fc);
 }
 .nxt .nd .num {
   display: grid;
   flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  font: 600 11px/1 var(--font-display, sans-serif);
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font: 600 10.5px/1 var(--nxt-mono);
+  font-variant-numeric: tabular-nums;
   background: var(--nxt-ink);
   color: var(--nxt-node);
 }
@@ -444,9 +490,11 @@
   background: var(--nxt-ok);
 }
 .nxt .nd .mk {
-  padding: 3px 6px;
-  border-radius: 5px;
-  font: 600 10.5px/1 var(--font-display, sans-serif);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font: 600 10px/1.2 var(--nxt-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 .nxt .mk.next {
@@ -455,52 +503,76 @@
 }
 .nxt .mk.due {
   background: var(--nxt-due-t);
-  color: var(--nxt-ink);
+  color: var(--nxt-due);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--nxt-due) 35%, transparent);
 }
 .nxt .mk.here {
   background: var(--nxt-accent-t);
-  color: var(--nxt-ink);
+  color: var(--nxt-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--nxt-accent) 35%, transparent);
 }
+
+/* Tier 1: Root */
 .nxt .k-root {
   justify-content: center;
   text-align: center;
   border-color: var(--nxt-ink);
   border-width: 1.5px;
+  border-radius: 10px;
+  background: var(--nxt-node);
+  box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
 }
 .nxt .k-root .nm {
-  font: 500 22px/1.1 var(--nxt-serif);
-  letter-spacing: -0.01em;
+  font: 600 17px/1.15 var(--nxt-display);
+  letter-spacing: -0.025em;
 }
+
+/* Tier 2: Domain / Field */
 .nxt .k-field {
-  border-color: color-mix(in oklab, var(--fc) 45%, var(--nxt-line));
-  background: color-mix(in oklab, var(--fc) 8%, var(--nxt-node));
-}
-.nxt .k-field .nm {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-}
-.nxt .k-sub .nm {
-  font: 500 17.5px/1.15 var(--nxt-serif);
-  letter-spacing: -0.005em;
-}
-.nxt .k-chap {
+  border-color: color-mix(in oklab, var(--fc) 36%, var(--nxt-line));
+  background: color-mix(in oklab, var(--fc) 6%, var(--nxt-node));
+  box-shadow: inset 3px 0 0 var(--fc), var(--elev-1);
   border-radius: 10px;
 }
+.nxt .k-field .nm {
+  font-family: var(--nxt-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Tier 3: Subject */
+.nxt .k-sub {
+  border-color: var(--nxt-line-strong);
+  border-radius: 9px;
+}
+.nxt .k-sub .nm {
+  font: 600 14px/1.2 var(--nxt-display);
+  letter-spacing: -0.015em;
+}
+
+/* Tier 4: Chapter */
+.nxt .k-chap {
+  border-radius: 8px;
+}
 .nxt .k-chap .nm {
-  font-size: 14px;
+  font-family: var(--nxt-body);
+  font-size: 13.5px;
   font-weight: 500;
 }
+
+/* Tier 5: Topic leaf */
 .nxt .k-top {
   gap: 7px;
   padding: 0 9px;
-  border-radius: 9px;
-  font-size: 13.5px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: none;
 }
 .nxt .k-top .st {
   flex: none;
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border: 1.5px solid var(--nxt-mute);
   border-radius: 50%;
 }
@@ -521,18 +593,19 @@
 }
 .nxt .k-top.s-m {
   background: var(--nxt-ok-t);
+  border-color: color-mix(in oklab, var(--nxt-ok) 32%, var(--nxt-line));
 }
 .nxt .nd.flash {
-  animation: nxt-flash 1.2s ease;
+  animation: nxt-flash 1.1s ease;
 }
 @keyframes nxt-flash {
   0%,
   40% {
-    box-shadow: 0 0 0 5px color-mix(in oklab, var(--nxt-accent) 40%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--nxt-accent) 36%, transparent);
   }
 }
 
-/* ── overlays ── */
+/* ── Floating board overlays ── */
 .nxt-crumbs {
   position: absolute;
   left: 10px;
@@ -542,31 +615,39 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   pointer-events: none;
 }
 .nxt-crumbs > * {
   pointer-events: auto;
 }
 .nxt-crumbs button {
-  border: 0;
-  background: color-mix(in oklab, var(--nxt-board) 88%, transparent);
-  border-radius: 7px;
-  padding: 3px 7px;
-  font-size: 13px;
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--nxt-node) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--nxt-soft);
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.nxt-crumbs button:hover {
+  color: var(--nxt-ink);
+  border-color: var(--nxt-line);
 }
 .nxt-crumbs button:last-child {
   color: var(--nxt-ink);
   font-weight: 600;
+  border-color: var(--nxt-line);
 }
 .nxt-crumbs span {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--nxt-mute);
 }
 .nxt-crumbs .up {
-  margin-right: 6px;
+  margin-right: 4px;
   border: 1px solid var(--nxt-line);
   color: var(--nxt-ink);
 }
@@ -579,31 +660,33 @@
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--nxt-line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--nxt-node);
+  box-shadow: var(--elev-1);
 }
 .nxt-zoom button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: 0;
   background: none;
-  border-radius: 8px;
-  font-size: 17px;
+  border-radius: 6px;
+  font-size: 15px;
   cursor: pointer;
 }
 .nxt-zoom button svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 .nxt-zoom button:hover {
   background: var(--nxt-hov);
 }
 .nxt-zoom span {
   align-self: center;
-  min-width: 3.6em;
-  font: 500 11.5px var(--nxt-mono);
+  min-width: 3.5em;
+  font: 500 11px var(--nxt-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--nxt-soft);
   text-align: center;
 }
@@ -612,33 +695,36 @@
   right: 10px;
   bottom: 10px;
   z-index: 5;
-  width: 180px;
-  height: 112px;
+  width: 176px;
+  height: 108px;
   border: 1px solid var(--nxt-line);
   border-radius: 10px;
   background: var(--nxt-node);
+  box-shadow: var(--elev-1);
   color: var(--nxt-ink);
   cursor: pointer;
 }
 .nxt-toast {
   position: absolute;
   left: 50%;
-  bottom: 58px;
+  bottom: 54px;
   z-index: 9;
   max-width: calc(100% - 32px);
-  padding: 8px 14px;
+  padding: 7px 12px;
   transform: translateX(-50%);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--nxt-ink);
   color: var(--nxt-node);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   text-align: center;
+  box-shadow: var(--elev-2);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition: opacity 0.18s ease;
 }
 
-/* ── details panel ── */
+/* ── Inspector side panel ── */
 .nxt-panel {
   position: absolute;
   top: 10px;
@@ -647,11 +733,12 @@
   z-index: 8;
   display: flex;
   flex-direction: column;
-  width: min(364px, calc(100% - 20px));
+  width: min(356px, calc(100% - 20px));
   overflow: hidden;
-  border: 1px solid var(--nxt-line);
-  border-radius: 14px;
+  border: 1px solid var(--nxt-line-strong);
+  border-radius: 10px;
   background: var(--nxt-node);
+  box-shadow: inset 0 1px 0 0 var(--specular), var(--elev-2);
   cursor: auto;
   user-select: text;
   -webkit-user-select: text;
@@ -662,31 +749,40 @@
   border-bottom: 1px solid var(--nxt-line);
 }
 .nxt-panel .kind {
-  font: 500 11.5px var(--nxt-mono);
+  font: 600 10.5px var(--nxt-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--nxt-mute);
 }
 .nxt-panel h2 {
-  margin: 4px 40px 4px 0;
-  font: 500 25px/1.12 var(--nxt-serif);
-  letter-spacing: -0.01em;
+  margin: 4px 36px 2px 0;
+  font: 600 19px/1.2 var(--nxt-display);
+  letter-spacing: -0.02em;
 }
 .nxt-panel .x {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 32px;
-  height: 32px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--nxt-line);
   background: none;
-  border-radius: 9px;
-  font-size: 17px;
+  border-radius: 6px;
+  font-size: 16px;
+  color: var(--nxt-soft);
   cursor: pointer;
+}
+.nxt-panel .x:hover {
+  background: var(--nxt-hov);
+  color: var(--nxt-ink);
 }
 .nxt-panel .pbody {
   overflow: auto;
-  padding: 12px 16px 18px;
+  padding: 14px 16px 18px;
   overscroll-behavior: contain;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 .nxt-panel .status {
   margin: 0;
@@ -695,31 +791,30 @@
 .nxt-panel .prog {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   color: var(--nxt-soft);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .nxt-panel .prog b {
-  font: 600 22px var(--font-display, sans-serif);
+  font: 600 20px var(--nxt-display);
   color: var(--nxt-ink);
   font-variant-numeric: tabular-nums;
 }
 .nxt-panel .prog .due {
-  color: var(--nxt-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--nxt-due);
-  text-decoration-thickness: 2px;
+  color: var(--nxt-due);
+  font-weight: 600;
 }
 .nxt-panel .pbar {
-  height: 6px;
+  height: 4px;
   margin-top: 6px;
   overflow: hidden;
-  border-radius: 3px;
-  background: var(--nxt-line);
+  border-radius: 999px;
+  background: var(--color-bg-surface-3);
 }
 .nxt-panel .pbar i {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--nxt-ok);
 }
 .nxt-panel .acts {
@@ -730,14 +825,17 @@
 }
 .nxt-panel .pbtn {
   border: 1px solid var(--nxt-line);
-  background: none;
-  border-radius: 9px;
-  padding: 7px 12px;
-  font-size: 13.5px;
+  background: var(--nxt-node);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 .nxt-panel .pbtn:hover {
   background: var(--nxt-hov);
+  border-color: var(--nxt-line-strong);
 }
 .nxt-panel .pbtn.main {
   border-color: var(--nxt-accent);
@@ -745,13 +843,20 @@
   color: var(--nxt-on-accent);
   font-weight: 600;
 }
+.nxt-panel .pbtn.main:hover {
+  background: var(--color-accent-brand-hover);
+  border-color: var(--color-accent-brand-hover);
+}
 .nxt-panel .pbtn[aria-pressed='true'] {
   border-color: var(--nxt-ink);
+  background: var(--nxt-hov);
 }
 .nxt-panel h3 {
   margin: 16px 0 7px;
-  font: 600 12.5px var(--font-display, sans-serif);
-  color: var(--nxt-soft);
+  font: 600 11px var(--nxt-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nxt-mute);
 }
 .nxt-panel .chips {
   display: flex;
@@ -763,25 +868,27 @@
   align-items: center;
   gap: 6px;
   border: 1px solid var(--nxt-line);
-  background: none;
-  border-radius: 99px;
-  padding: 3px 10px 3px 7px;
-  font-size: 13px;
+  background: var(--nxt-node);
+  border-radius: 6px;
+  padding: 3px 8px 3px 7px;
+  font-size: 12.5px;
   text-align: left;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 .nxt-panel .chip:hover {
   background: var(--nxt-hov);
+  border-color: var(--nxt-line-strong);
 }
 .nxt-panel .chip small {
   color: var(--nxt-mute);
 }
 .nxt-panel .chip i {
   flex: none;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--nxt-line);
+  background: var(--nxt-line-strong);
 }
 .nxt-panel .chip.m i {
   background: var(--nxt-ok);
@@ -800,9 +907,9 @@
   grid-template-columns: minmax(0, 1fr) 46px 44px;
   align-items: center;
   gap: 8px;
-  padding: 5px 0;
+  padding: 6px 0;
   border-top: 1px solid var(--nxt-line);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .nxt-panel .rows button {
   overflow: hidden;
@@ -810,30 +917,34 @@
   background: none;
   padding: 0;
   text-align: left;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
   cursor: pointer;
 }
 .nxt-panel .rows button:hover {
-  text-decoration: underline;
+  color: var(--nxt-accent);
 }
 .nxt-panel .rows .pbar {
   margin: 0;
 }
 .nxt-panel .rows em {
-  font: 500 12px var(--nxt-mono);
+  font: 500 11.5px var(--nxt-mono);
   font-style: normal;
+  font-variant-numeric: tabular-nums;
   color: var(--nxt-soft);
   text-align: right;
 }
 
-/* ── under the board ── */
+/* ── Footer legend & shortcuts ── */
 .nxt-under {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 32px;
-  margin-top: 14px;
-  font-size: 13px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12.5px;
   color: var(--color-text-secondary);
 }
 .nxt-legend {
@@ -844,11 +955,11 @@
 .nxt-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 .nxt-legend i {
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   border: 1.5px solid var(--color-text-muted);
 }
@@ -866,9 +977,9 @@
 }
 .nxt-legend s {
   display: inline-block;
-  width: 24px;
+  width: 22px;
   height: 0;
-  border-top: 3px solid var(--color-accent-brand);
+  border-top: 2.5px solid var(--color-accent-brand);
   border-radius: 2px;
   text-decoration: none;
 }
@@ -885,11 +996,11 @@
   margin: 0;
 }
 .nxt-keys kbd {
-  padding: 1px 6px;
+  padding: 1px 5px;
   border: 1px solid var(--color-border);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--color-bg-surface);
-  font: 500 11.5px var(--font-mono, monospace);
+  font: 500 11px var(--font-mono, monospace);
   color: var(--color-text-primary);
 }
 
@@ -933,7 +1044,7 @@
     display: none;
   }
   .nxt-tb {
-    padding: 0 11px;
+    padding: 0 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

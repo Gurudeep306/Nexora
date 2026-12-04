@@ -284,71 +284,76 @@ function RadialOverview() {
           />
         </div>
       ) : (
-      /* The web rank, in the original player card. */
-      <Card glow className="nx-hud mb-4" style={hud(70)}>
-        <CardContent className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <RankGlyph level={player.level} size={40} />
-              <div>
-                <p className="font-display text-base tracking-wider text-foreground">
-                  LVL {player.level} · {player.name}
+      /* The web rank telemetry strip. */
+      <Card className="nx-hud mb-5 border-border bg-bg-surface" style={hud(70)}>
+        <CardContent className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div className="min-w-0 space-y-2.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <RankGlyph level={player.level} size={38} />
+              <div className="min-w-0">
+                <p className="font-display text-base font-semibold tracking-tight text-text-primary">
+                  Level {player.level} · {player.name}
                 </p>
-                <p className="text-[11px] tracking-wider text-foreground-faint uppercase">
-                  {mastered}/{allNodes.length} skill nodes mastered · {formatNumber(player.xp)} web XP
+                <p className="font-mono text-[11.5px] text-text-muted tabular-nums">
+                  {mastered}/{allNodes.length} topics mastered · {formatNumber(player.xp)} web XP
                 </p>
               </div>
             </div>
             <XpBar xp={player.xpInLevel} nextLevelXp={player.xpForNext} levelName={`Web ${player.name}`} />
-            {player.xpToNext ? (
-              <p className="text-xs text-foreground-dim">
-                Next rank in <span className="font-mono text-cyan tabular-nums">about {player.conceptsToNext} concept{player.conceptsToNext === 1 ? '' : 's'}</span> ·{' '}
-                <span className="font-mono text-primary-bright tabular-nums">{formatNumber(player.xpToNext)} XP</span>
-              </p>
-            ) : (
-              <p className="text-xs text-foreground-dim">Top web rank reached.</p>
-            )}
-            {week && (
-              <p className="mb-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-foreground-dim" aria-label="This week">
-                <span className="text-[10px] font-semibold tracking-wider text-foreground-faint uppercase">This week</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
+              {player.xpToNext ? (
                 <span>
-                  <span className="font-mono text-foreground tabular-nums">{week.concepts}</span> concept{week.concepts === 1 ? '' : 's'} mastered
+                  Next rank in{' '}
+                  <span className="font-mono font-medium text-text-primary tabular-nums">
+                    ~{player.conceptsToNext} topic{player.conceptsToNext === 1 ? '' : 's'}
+                  </span>{' '}
+                  · <span className="font-mono font-medium text-accent-brand tabular-nums">{formatNumber(player.xpToNext)} XP</span>
                 </span>
-                <span>
-                  <span className="font-mono text-foreground tabular-nums">+{formatNumber(week.xp)}</span> XP
-                </span>
-                {statsApi.data && (
+              ) : (
+                <span>Top web rank reached.</span>
+              )}
+              {week && (
+                <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-text-muted" aria-label="This week">
+                  <span className="font-mono text-[10.5px] font-semibold tracking-wider uppercase text-text-muted">This week</span>
                   <span>
-                    <span className="font-mono text-foreground tabular-nums">{statsApi.data.streak.current}</span>-day streak
+                    <span className="font-mono font-medium text-text-primary tabular-nums">{week.concepts}</span> mastered
                   </span>
-                )}
-              </p>
-            )}
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="text-center">
-              <p className="font-display text-2xl text-primary-bright tabular-nums">{player.level}</p>
-              <p className="text-[10px] tracking-wider text-foreground-faint uppercase">Web Rank</p>
+                  <span>
+                    <span className="font-mono font-medium text-text-primary tabular-nums">+{formatNumber(week.xp)}</span> XP
+                  </span>
+                  {statsApi.data && (
+                    <span>
+                      <span className="font-mono font-medium text-text-primary tabular-nums">{statsApi.data.streak.current}</span>d streak
+                    </span>
+                  )}
+                </span>
+              )}
             </div>
-            <div className="text-center">
-              <p className="flex items-center justify-center gap-1 font-display text-2xl text-warning tabular-nums">
-                <Icon name="flame" className="size-4 text-streak" aria-hidden="true" />
+          </div>
+          <div className="grid grid-cols-3 divide-x divide-border rounded-[8px] border border-border bg-bg-app/50">
+            <div className="px-4 py-2.5 text-center">
+              <p className="font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">{player.level}</p>
+              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">Web Rank</p>
+            </div>
+            <div className="px-4 py-2.5 text-center">
+              <p className="flex items-center justify-center gap-1 font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">
+                <Icon name="flame" className="size-3.5 text-text-muted" aria-hidden="true" />
                 {statsApi.data?.streak.current ?? '—'}
               </p>
-              <p className="text-[10px] tracking-wider text-foreground-faint uppercase">
-                Day Streak{statsApi.data ? ` · best ${statsApi.data.streak.best}` : ''}
+              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">
+                Streak{statsApi.data ? ` · ${statsApi.data.streak.best}` : ''}
               </p>
             </div>
-            <div className="text-center">
-              <p className="font-display text-2xl text-cyan tabular-nums">{clusters.length}</p>
-              <p className="text-[10px] tracking-wider text-foreground-faint uppercase">Subjects</p>
+            <div className="px-4 py-2.5 text-center">
+              <p className="font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">{clusters.length}</p>
+              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">Subjects</p>
             </div>
           </div>
         </CardContent>
       </Card>
       )}
 
-      <div className="nx-hud mb-4 flex flex-wrap items-end justify-between gap-3" style={hud(140)}>
+      <div className="nx-hud mb-5 flex flex-wrap items-center justify-between gap-3" style={hud(140)}>
         <Tabs
           variant="pills"
           items={[
