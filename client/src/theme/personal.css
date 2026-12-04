@@ -1,10 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Personal choices on top of any theme (Appearance → Make it yours).
-
-   Colours (accent, ink) and faces (interface, headings, reading) are
-   generated from palettes.ts and fonts.ts into virtual:nexora-theme.css.
-   This file holds the rest. Each rule names two attributes, so it wins over
-   a theme's own [data-style='…'] setting whatever the file order.
+   Personal & Admin choices on top of any theme.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Corners ── */
@@ -23,14 +18,44 @@
   --kit-tool-radius: 0.5rem;
 }
 [data-corners='round'][data-mode] {
-  --kit-card-radius: 1.75rem;
-  --kit-card-radius-sm: 1.25rem;
+  --kit-card-radius: 1.5rem;
+  --kit-card-radius-sm: 1.125rem;
   --kit-control-radius: 1rem;
   --kit-btn-radius: 999px;
   --kit-tool-radius: 999px;
 }
 
-/* ── An accent of your own replaces the theme's clay everywhere ── */
+/* ── Tab Bar Treatments ── */
+[data-tab-style='underline'][data-mode] [role='tablist'] {
+  background: transparent;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 0;
+}
+[data-tab-style='underline'][data-mode] [role='tab'][aria-selected='true'] {
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--color-accent-brand);
+  border-radius: 0;
+}
+[data-tab-style='pill'][data-mode] [role='tab'] {
+  border-radius: 999px;
+}
+[data-tab-style='pill'][data-mode] [role='tab'][aria-selected='true'] {
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand, var(--on-accent));
+}
+[data-tab-style='segmented'][data-mode] [role='tablist'] {
+  background: var(--color-bg-raised, var(--color-bg-surface-2));
+  border: 1px solid var(--color-border);
+  border-radius: var(--kit-control-radius, 0.625rem);
+  padding: 3px;
+}
+[data-tab-style='segmented'][data-mode] [role='tab'][aria-selected='true'] {
+  background: var(--color-bg-surface);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.12);
+}
+
+/* ── Custom accent replacement ── */
 [data-kit='journal'][data-accent][data-mode],
 [data-kit='journal'] [data-accent][data-mode] {
   --ed-clay: var(--color-accent-brand);
