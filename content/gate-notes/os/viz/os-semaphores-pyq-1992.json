@@ -103,6 +103,18 @@
  ],
  "steps": [
   {
+   "caption": "Start: S = 7, nobody waiting. Each P will subtract 1 and each V add 1.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "S = 7",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
    "caption": "7 P operations: S falls from 7 to 0. S stays ≥ 0, so nobody waits.",
    "patches": [
     {
@@ -414,6 +426,30 @@
         3
        ]
       ]
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Count instead of tracing: every P is −1 and every V is +1, so S = 7 − 20 + 15, whatever the order.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "S = 7 − 20 + 15",
+      "tone": "info"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check with another order: all 15 V first takes S to 22, then 20 P bring it to 2. Nobody ever blocks this time — the order decides WHO waits, never the final value.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "V first: 22 → 2, no waiting",
+      "tone": "info"
      }
     }
    ]

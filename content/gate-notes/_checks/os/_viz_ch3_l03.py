@@ -300,7 +300,7 @@ def pyq_1998():
                        "Final value S = 10 − 6 + 4 = 8 — option B. (GATE 1998-a-31.)")
 
 
-def phase_trace(init, ops, title, intro, final_caption):
+def phase_trace(init, ops, title, intro, final_caption, extra=()):
     """Long runs of P and V, taught in phases: a phase ends where S crosses 0
     (P starts blocking, or V stops waking someone)."""
     s, ev = trace_ops("S", init, ops)
@@ -331,7 +331,8 @@ def phase_trace(init, ops, title, intro, final_caption):
             {"id": "note", "type": "text", "x": pad, "y": 250 + 30 * len(rows) + 34, "text": "", "size": 14, "weight": "bold"},
         ]
         H = 250 + 30 * len(rows) + 70
-        steps = []
+        steps = [{"caption": f"Start: S = {init}, nobody waiting. Each P will subtract 1 and each V add 1.",
+                  "patches": [{"id": "note", "set": {"text": f"S = {init}", "tone": "info"}}]}]
         before = init
         for i, ph in enumerate(phases):
             op, blocked, woke = ph["kind"]
@@ -354,6 +355,8 @@ def phase_trace(init, ops, title, intro, final_caption):
                 {"id": "tb", "set": {"rows": [list(r) for r in rows], "highlight": [[i + 1, 2], [i + 1, 3]]}},
             ]})
             before = v
+        for cap, note in extra:
+            steps.append({"caption": cap, "patches": [{"id": "note", "set": {"text": note, "tone": "info"}}]})
         steps.append({"caption": final_caption, "patches": [
             {"id": "ch", "set": {"bars": [{"label": f"{q['op']}×{q['n']}", "value": abs(q["value"]),
                                            "tone": "success" if j == len(phases) - 1 else ("danger" if q["value"] < 0 else "info")}
@@ -369,9 +372,15 @@ def pyq_1992():
     ops = [("X", "P")] * 20 + [("X", "V")] * 15
     s, _ = trace_ops("S", 7, ops)
     assert s.value == 2
+    alt, _ = trace_ops("S", 7, [("X", "V")] * 15 + [("X", "P")] * 20)
+    assert alt.value == s.value
+    extra = [("Count instead of tracing: every P is −1 and every V is +1, so S = 7 − 20 + 15, whatever the order.",
+              "S = 7 − 20 + 15"),
+             (f"Check with another order: all 15 V first takes S to 22, then 20 P bring it to {alt.value}. Nobody ever blocks this time — the order decides WHO waits, never the final value.",
+              f"V first: 22 → {alt.value}, no waiting")]
     return phase_trace(7, ops, "GATE 1992: value 7, then 20 P and 15 V",
                        "At some instant a counting semaphore holds 7. Then 20 P operations and 15 V operations are completed on it. P and V only ever subtract or add 1, so the final value depends on the counts alone. We follow it in phases: a red bar is a negative S, whose size is the number of processes waiting.",
-                       "Final value S = 7 − 20 + 15 = 2 — option B. (GATE 1992-a-2-x.)")
+                       "Final value S = 7 − 20 + 15 = 2 — option B. (GATE 1992-a-2-x.)", extra)
 
 
 # ── 6. GATE 2016-2-49: largest initial value with a blocked P ───────────────
