@@ -57,27 +57,28 @@ export const CATEGORIES: { id: ThemeCategory; label: string; hint: string }[] = 
 export const DEFAULT_PALETTE = 'nexora'
 
 /*
-  Nexora Blue — the one look, in two modes (owner's choice, 2026-12).
-  Dark: deep night-blue surfaces with a clear blue accent.
-  Light: cool paper white with the same blue, darkened for contrast.
+  Nexora "calm" — the one look, in two modes (2026-12).
+  Mostly neutral surfaces with a faint blue tint; colour is kept for the
+  main action, the current item and state. Dark: near-black blue-grey.
+  Light: cool paper white. Reference: docs/ui/reference/calm.html.
   Every pair is checked by tests/theme-contrast.test.js.
 */
 const NEXORA_DARK: ModeTokens = {
-  bg: ['0.146 0.023 265', '0.189 0.037 264', '0.221 0.046 264', '0.255 0.052 264', '0.289 0.058 265'],
-  fg: ['0.960 0.014 264', '0.818 0.032 263', '0.707 0.041 263'],
-  border: '0.340 0.055 265',
-  accent: '0.664 0.177 264', accent2: '0.734 0.137 265', onAccent: '0.154 0.038 265',
-  success: '0.776 0.135 165', warning: '0.832 0.128 81', danger: '0.731 0.137 25', info: '0.786 0.120 241',
-  syntax: { keyword: '0.78 0.13 290', string: '0.79 0.13 160', number: '0.83 0.12 75', function: '0.79 0.12 245', type: '0.80 0.10 205', comment: '0.70 0.035 263' },
+  bg: ['0.165 0.010 265', '0.200 0.011 265', '0.232 0.012 265', '0.268 0.013 265', '0.305 0.014 265'],
+  fg: ['0.955 0.004 265', '0.800 0.010 265', '0.700 0.012 265'],
+  border: '0.345 0.014 265',
+  accent: '0.700 0.130 262', accent2: '0.760 0.110 262', onAccent: '0.170 0.020 262',
+  success: '0.770 0.120 160', warning: '0.820 0.110 80', danger: '0.730 0.130 25', info: '0.780 0.100 240',
+  syntax: { keyword: '0.78 0.11 290', string: '0.79 0.11 160', number: '0.83 0.10 75', function: '0.79 0.10 245', type: '0.80 0.08 205', comment: '0.70 0.012 265' },
 }
 
 const NEXORA_LIGHT: ModeTokens = {
-  bg: ['0.978 0.007 261', '1.000 0.000 90', '0.963 0.012 260', '0.941 0.018 261', '0.913 0.024 260'],
-  fg: ['0.188 0.037 262', '0.377 0.057 265', '0.470 0.047 263'],
-  border: '0.860 0.030 260',
-  accent: '0.546 0.215 263', accent2: '0.488 0.217 264', onAccent: '1.000 0.000 90',
-  success: '0.529 0.112 162', warning: '0.531 0.119 65', danger: '0.540 0.182 28', info: '0.528 0.160 253',
-  syntax: { keyword: '0.48 0.17 290', string: '0.47 0.12 160', number: '0.50 0.12 60', function: '0.48 0.16 255', type: '0.47 0.10 205', comment: '0.50 0.035 262' },
+  bg: ['0.982 0.003 265', '1.000 0.000 90', '0.968 0.004 265', '0.942 0.006 265', '0.912 0.008 265'],
+  fg: ['0.205 0.012 265', '0.400 0.014 265', '0.490 0.014 265'],
+  border: '0.865 0.008 265',
+  accent: '0.520 0.170 262', accent2: '0.460 0.170 262', onAccent: '1.000 0.000 90',
+  success: '0.520 0.110 160', warning: '0.530 0.110 65', danger: '0.530 0.170 28', info: '0.520 0.140 250',
+  syntax: { keyword: '0.48 0.15 290', string: '0.47 0.11 160', number: '0.50 0.11 60', function: '0.48 0.14 255', type: '0.47 0.09 205', comment: '0.50 0.014 265' },
 }
 
 export const PALETTES: Palette[] = [
@@ -85,7 +86,7 @@ export const PALETTES: Palette[] = [
     id: 'nexora',
     name: 'Nexora',
     category: 'signature',
-    blurb: 'Nexora Blue: deep night-blue in Dark, cool paper white in Light.',
+    blurb: 'Calm: quiet blue-grey in Dark, cool paper white in Light.',
     light: NEXORA_LIGHT,
     dark: NEXORA_DARK,
   },
