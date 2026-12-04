@@ -522,7 +522,7 @@ def embedded():
         pad = 20 if wide else 14
         els = [
             {"id": "g", "type": "gantt", "x": pad, "y": 60, "w": W - 2 * pad, "h": 40, "t0": 0, "t1": T, "bars": [], "cursor": 0, "ticks": [10, 20, 30], "label": "control loop, one cycle every 10 ms"},
-            {"id": "leg", "type": "text", "x": pad, "y": 140 if wide else 148, "text": "s = read sensor (2 ms)   c = compute (4 ms)   a = actuate (2 ms)", "size": 12 if wide else 11},
+            {"id": "leg", "type": "text", "x": pad, "y": 140 if wide else 148, "text": "s sensor 2 ms · c compute 4 ms · a actuate 2 ms", "size": 12 if wide else 11},
             {"id": "note", "type": "text", "x": W / 2, "y": 176 if wide else 182, "anchor": "middle", "text": "", "size": 13 if wide else 12, "weight": "bold"},
         ]
         return {"title": "Embedded system: the same small loop, forever", "height": 230 if wide else 240,

@@ -703,13 +703,13 @@ def pyq_2020():
         wide = W > 400
         pad = 20 if wide else 12
         T = num(max(sjf.makespan, max(r.completion.values())))
-        return {"title": "GATE 2020: SJF against round robin (q = 4)", "height": 460 if wide else 470,
+        return {"title": "GATE 2020: SJF against round robin (q = 4)", "height": 476 if wide else 486,
                 "intro": "P1, P2, P3, P4 all arrive at 0 with bursts 8, 7, 2, 4. Top: SJF (shortest first). Bottom: round robin with quantum 4, queued P1, P2, P3, P4. The chart compares the average turnaround times.",
                 "elements": [
                     {"id": "gs", "type": "gantt", "x": pad, "y": 36, "w": W - 2 * pad, "h": 30, "t0": 0, "t1": T, "bars": [], "label": "SJF (P3, P4, P2, P1)"},
-                    {"id": "gr", "type": "gantt", "x": pad, "y": 106, "w": W - 2 * pad, "h": 30, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "RR q = 4"},
-                    {"id": "ch", "type": "chart", "x": pad, "y": 190, "w": W - 2 * pad - (140 if wide else 0), "h": 170, "bars": [{"label": "SJF", "value": 0}, {"label": "RR", "value": 0}], "max": 14, "unit": " ms", "label": "average turnaround"},
-                    {"id": "know", "type": "text", "x": (pad + W - 2 * pad - 130) if wide else pad, "y": 210 if wide else 380, "text": "", "size": 13 if wide else 12, "weight": "bold"},
+                    {"id": "gr", "type": "gantt", "x": pad, "y": 122, "w": W - 2 * pad, "h": 30, "t0": 0, "t1": T, "bars": [], "cursor": 0, "label": "RR q = 4"},
+                    {"id": "ch", "type": "chart", "x": pad, "y": 206, "w": W - 2 * pad - (140 if wide else 0), "h": 170, "bars": [{"label": "SJF", "value": 0}, {"label": "RR", "value": 0}], "max": 14, "unit": " ms", "label": "average turnaround"},
+                    {"id": "know", "type": "text", "x": (pad + W - 2 * pad - 130) if wide else pad, "y": 226 if wide else 396, "text": "", "size": 13 if wide else 12, "weight": "bold"},
                 ],
                 "steps": p20_steps(sjf, r, diff)}
 

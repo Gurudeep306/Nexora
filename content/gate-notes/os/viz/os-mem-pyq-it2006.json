@@ -234,7 +234,7 @@
     {
      "id": "note",
      "set": {
-      "text": "page-count cross-check: 9 KB vs 80 B vs 9 KB + seg tables"
+      "text": "in table pages: 9 KB vs 80 B vs 9 KB+"
      }
     }
    ]

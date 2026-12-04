@@ -309,7 +309,7 @@ def pull_cold():
         els += cpu_rows(3, T, W, y0, 62, pad)
         rows = [["job", "start", "wait", "CPU"]] + [[n, "", "", ""] for n in names]
         els.append({"id": "tb", "type": "table", "x": pad, "y": y0 + 196, "cellW": 80 if wide else 62, "cellH": 26, "rows": rows, "header": True, "mono": True})
-        els.append({"id": "ch", "type": "chart", "x": pad if not wide else pad + 340, "y": y0 + 196 if wide else y0 + 396, "w": W - 2 * pad - (340 if wide else 0), "h": 170, "bars": [{"label": "none", "value": 0}, {"label": "pull", "value": 0}, {"label": "cold", "value": 0}], "max": 14, "label": "makespan"})
+        els.append({"id": "ch", "type": "chart", "x": pad if not wide else pad + 340, "y": y0 + 196 if wide else y0 + 396, "w": W - 2 * pad - (340 if wide else 0), "h": 170, "bars": [{"label": "none", "value": 0}, {"label": "pull", "value": 0}, {"label": "cold", "value": 0}], "max": 16, "label": "makespan"})
         return {"title": "Pull migration with a cold cache", "height": 520 if wide else 840,
                 "intro": "The same six jobs and pull migration, but every migrated job now pays 1 extra unit on its new CPU (orange) while its cache is refilled. Watch B: by the time a thief is free, its own CPU is free too, so it stays home.",
                 "elements": els, "steps": pull_cold_steps(none, pull, pc)}
@@ -730,11 +730,11 @@ def cfs_nice_steps(sh, sh01, slices):
                 "patches": [{"id": "ch", "set": {"bars": [{"label": "nice 0", "value": num(100 * sh[0]), "tone": "accent"}, {"label": "nice 5", "value": num(100 * sh[1]), "tone": "info"}, {"label": "nice 1", "value": num(100 * sh01[1]), "tone": "warning"}]}},
                             {"id": "note", "set": {"text": f"nice 0 vs nice 1: {fmt(100 * sh01[0])} % vs {fmt(100 * sh01[1])} %"}}]})
     out.append({"caption": cap(f"vruntime check: a nice-5 task running for 10 ms gains Δvruntime = 10 × 1024/335 = {fmt(round(10 * 1024 / 335, 2))} ms of virtual time, so it must wait about three times as long as a nice-0 task to be 'behind' again."),
-                "patches": [{"id": "note", "set": {"text": f"Δvruntime = Δt × 1024/w: 10 ms at nice 5 → +{fmt(round(10 * 1024 / 335, 2))} ms vruntime"}}]})
+                "patches": [{"id": "note", "set": {"text": f"10 ms at nice 5 → +{fmt(round(10 * 1024 / 335, 2))} ms vruntime"}}]})
     out.append({"caption": cap(f"Slices: with a target latency of 12 ms and weights 1024, 1024, 2048, each task's slice is 12 × w/4096 → {fmt(slices[0])}, {fmt(slices[1])} and {fmt(slices[2])} ms. One round serves everyone, heavier tasks getting longer slices."),
                 "patches": [{"id": "note", "set": {"text": f"slices for 12 ms target: {fmt(slices[0])}, {fmt(slices[1])}, {fmt(slices[2])} ms"}}]})
     out.append({"caption": cap("But 40 equal tasks would get 12/40 = 0.3 ms each, below the 0.75 ms minimum granularity. Each gets the 0.75 ms floor and one round takes 40 × 0.75 = 30 ms: the floor exists so tiny slices are not eaten by context switches."),
-                "patches": [{"id": "note", "set": {"text": "40 tasks: slice floor 0.75 ms → one round = 30 ms, past the target"}}]})
+                "patches": [{"id": "note", "set": {"text": "40 tasks × 0.75 ms floor = 30 ms round"}}]})
     out.append({"caption": cap("Summary: CPU share = weight ÷ Σweights; vruntime grows at 1024/w times real time; slices are target latency × w/Σw with a minimum-granularity floor. All three follow from one rule — always run the smallest vruntime."),
                 "patches": []})
     return out

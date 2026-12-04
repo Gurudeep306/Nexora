@@ -657,7 +657,7 @@ def it2006_steps(P_e, pages, outer, S_e, T_e, nseg):
                                                     {"label": "T", "value": T_e, "tone": "warning"}]}},
                      {"id": "note", "set": {"text": f"S={S_e} < P={P_e} < T={T_e}"}}]},
         {"caption": "Cross-check counting whole table PAGES instead: paging's tables occupy 2+2+2+3 = 9 KB; segmentation's table is 80 B; segmentation+paging needs those 9 KB plus the segment tables — the same order S < P < T.",
-         "patches": [{"id": "note", "set": {"text": "page-count cross-check: 9 KB vs 80 B vs 9 KB + seg tables"}}]},
+         "patches": [{"id": "note", "set": {"text": "in table pages: 9 KB vs 80 B vs 9 KB+"}}]},
         {"caption": "Count ENTRIES, not tables: paging has one entry per page (858 of them), segmentation one per segment (20). Comparing 'number of tables' is the classic wrong reasoning.",
          "patches": [{"id": "note", "set": {"text": "count entries: pages >> segments"}}]},
         {"caption": f"Answer: S < P < T (option B in the original paper). A process usually has far more pages than segments, so segmentation alone is the cheapest scheme.",

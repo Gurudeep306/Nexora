@@ -2,10 +2,10 @@
  "version": 1,
  "title": "GATE 2020: SJF against round robin (q = 4)",
  "width": 640,
- "height": 460,
+ "height": 476,
  "narrow": {
   "width": 340,
-  "height": 470,
+  "height": 486,
   "below": 560
  },
  "intro": "P1, P2, P3, P4 all arrive at 0 with bursts 8, 7, 2, 4. Top: SJF (shortest first). Bottom: round robin with quantum 4, queued P1, P2, P3, P4. The chart compares the average turnaround times.",
@@ -30,7 +30,7 @@
    "id": "gr",
    "type": "gantt",
    "x": 20,
-   "y": 106,
+   "y": 122,
    "w": 600,
    "h": 30,
    "t0": 0,
@@ -47,7 +47,7 @@
    "id": "ch",
    "type": "chart",
    "x": 20,
-   "y": 190,
+   "y": 206,
    "w": 460,
    "h": 170,
    "bars": [
@@ -72,13 +72,13 @@
    "id": "know",
    "type": "text",
    "x": 490,
-   "y": 210,
+   "y": 226,
    "text": "",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 12,
-    "y": 380,
+    "y": 396,
     "size": 12
    }
   }
