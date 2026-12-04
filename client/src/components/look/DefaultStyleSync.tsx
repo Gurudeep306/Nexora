@@ -5,7 +5,7 @@ import { sanitizeLook } from '@/theme/look'
 
 export function DefaultStyleSync() {
   const { status } = useSite()
-  const { look, setLook, setPreferredMode } = useTheme()
+  const { look, setLook, setAppearance } = useTheme()
   const cfg = status?.themeConfig ?? null
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function DefaultStyleSync() {
     if (cfg.enforceForAll || !chosen) {
       const next = sanitizeLook({ ...look, v: 6, ...cfg, style: 'nexora' })
       if (JSON.stringify(next) !== JSON.stringify(look)) setLook(next)
-      if (cfg.mode === 'light' || cfg.mode === 'dark') setPreferredMode(cfg.mode)
+      if (cfg.mode === 'light' || cfg.mode === 'dark') setAppearance(cfg.mode)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(cfg)])
