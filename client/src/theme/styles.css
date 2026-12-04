@@ -33,8 +33,8 @@
 /* Each theme names its heading and reading faces (theme/themes.css);
    Field Journal's are Newsreader. */
 [data-kit='journal'] {
-  --kit-display: 'Newsreader Variable', 'Newsreader Fallback', Charter, Georgia, 'Times New Roman', serif;
-  --kit-read: 'Newsreader Variable', 'Newsreader Fallback', Charter, Georgia, 'Times New Roman', serif;
+  --kit-display: 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --kit-read: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 [data-kit='journal'][data-font],
 [data-kit='journal'] [data-font] {
@@ -51,23 +51,23 @@
   --elev-3: 0 0 #0000;
   --specular: transparent;
   --field-shadow: transparent;
-  --focus-ring-color: var(--ed-focus);
-  --shadow-input-focus: 0 0 0 3px color-mix(in oklab, var(--ed-focus) 22%, transparent);
+  --focus-ring-color: var(--color-focus);
+  --shadow-input-focus: 0 0 0 3px color-mix(in oklab, var(--color-focus) 22%, transparent);
   --hairline: var(--color-border);
 }
 
 /* Corners: generous cards and 12px controls, unless the theme sets its own. */
 [data-kit='journal'][data-radius],
 [data-kit='journal'] [data-radius] {
-  --radius-control: var(--kit-control-radius, 0.75rem);
-  --radius-card: var(--kit-card-radius, 1.5rem);
-  --radius-sheet: var(--kit-card-radius, 1.5rem);
+  --radius-control: var(--kit-control-radius, 0.375rem);
+  --radius-card: var(--kit-card-radius, 0.75rem);
+  --radius-sheet: var(--kit-card-radius, 0.75rem);
 }
 
 /* ── Type ── */
 /* Headings that use the editorial classes (ed-*) keep their own setting. */
 [data-kit='journal'] :is(h1, h2, .sx-h):not([class*='ed-']) {
-  font-weight: var(--kit-heading-weight, 400);
+  font-weight: var(--kit-heading-weight, 600);
   letter-spacing: -0.02em;
   font-optical-sizing: auto;
   text-wrap: balance;
@@ -120,14 +120,14 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-kit='journal'] [data-ui='button']:is([data-variant='primary'], [data-variant='accent']) {
-  background: var(--ed-clay);
-  color: var(--ed-on-clay);
+  background: var(--color-accent-brand);
+  color: var(--color-on-accent-brand);
   border: 0;
   border-radius: var(--kit-btn-radius, 0 0 8px 8px);
   filter: none;
 }
 [data-kit='journal'] [data-ui='button']:is([data-variant='primary'], [data-variant='accent']):hover {
-  background: var(--ed-clay-deep);
+  background: var(--color-accent-brand-hover);
 }
 [data-kit='journal'] [data-ui='button']:is([data-variant='secondary'], [data-variant='subtle']) {
   background: var(--color-bg-surface);
@@ -177,7 +177,7 @@
 }
 [data-kit='journal'] .input-base:focus {
   background-color: var(--color-bg-surface);
-  border-color: var(--ed-focus);
+  border-color: var(--color-focus);
   box-shadow: var(--shadow-input-focus);
 }
 
@@ -307,7 +307,7 @@
   background: var(--color-text-primary);
 }
 [data-kit='journal'] [data-ui='progress'][data-done] [data-ui='progress-bar'] {
-  background: var(--ed-clay);
+  background: var(--color-accent-brand);
 }
 
 /* ── Page header: a serif title, a label above, one line of prose below ── */
@@ -400,7 +400,7 @@
   width: 14px;
   height: 2px;
   border-radius: 1px;
-  background: var(--ed-clay) !important;
+  background: var(--color-accent-brand) !important;
   box-shadow: none !important;
 }
 [data-kit='journal'] .dock-dot[data-side='bottom'] { bottom: -6px; }
@@ -443,7 +443,7 @@
   border-top-color: var(--color-border);
 }
 [data-kit='journal'] .tabbar-tick {
-  background: var(--ed-clay);
+  background: var(--color-accent-brand);
   height: 2px;
   border-radius: 0 0 1px 1px;
 }
@@ -556,14 +556,14 @@
 }
 [data-kit='journal'] .nr-toc-tick,
 [data-kit='journal'] .nr-end-dot.is-current::after {
-  background: var(--ed-clay);
-  border-color: var(--ed-clay);
+  background: var(--color-accent-brand);
+  border-color: var(--color-accent-brand);
 }
 [data-kit='journal'] .nr-end-dot.is-current::after {
   background: transparent;
 }
 [data-kit='journal'] .nr-end-next:hover .nr-end-title {
-  text-decoration-color: var(--ed-clay);
+  text-decoration-color: var(--color-accent-brand);
 }
 [data-kit='journal'] .nr-bar-link {
   border-radius: 12px;
@@ -574,9 +574,9 @@
 [data-kit='journal'] .nr-figure {
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--ed-line, var(--color-border));
+  border: 1px solid var(--color-border));
   border-radius: 20px;
-  background: var(--ed-card, var(--color-bg-surface));
+  background: var(--color-bg-surface));
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label {
   display: flex;
@@ -584,13 +584,13 @@
   gap: 0.75rem;
   margin: 0;
   padding: 0.8rem 1.25rem;
-  border-bottom: 1px solid var(--ed-line, var(--color-border));
+  border-bottom: 1px solid var(--color-border));
   font-family: var(--font-display, var(--font-body));
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.005em;
   text-transform: none;
-  color: var(--ed-ink, var(--color-text-primary));
+  color: var(--color-text-primary));
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no {
   flex: none;
@@ -599,7 +599,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ed-muted, var(--color-text-muted));
+  color: var(--color-text-muted));
 }
 [data-kit='journal'] .nr-figure > .nr-figure-label .nr-fig-no::before {
   content: 'Fig. ' counter(nr-fig);
@@ -636,7 +636,7 @@
 [data-kit='journal'] .nr-figure-caption {
   font-family: var(--kit-read);
   font-style: italic;
-  color: var(--ed-muted, var(--color-text-secondary));
+  color: var(--color-text-muted));
 }
 
 /* Callouts: a label and one hairline, no fill */
@@ -650,7 +650,7 @@
 [data-kit='journal'] .nx-aside[data-tone='danger'] { border-left-color: var(--color-state-error); }
 [data-kit='journal'] .nx-aside[data-tone='good'] { border-left-color: var(--color-state-success); }
 [data-kit='journal'] .nx-aside[data-tone='warn'] { border-left-color: var(--color-state-warning); }
-[data-kit='journal'] .nx-aside[data-tone='accent'] { border-left-color: var(--ed-clay); }
+[data-kit='journal'] .nx-aside[data-tone='accent'] { border-left-color: var(--color-accent-brand); }
 [data-kit='journal'] .nx-aside-label,
 [data-kit='journal'] .nx-aside[data-tone] .nx-aside-label {
   font-family: var(--font-body);
@@ -662,7 +662,7 @@
 }
 [data-kit='journal'] .nr-check > h3 {
   padding-left: 1.1rem;
-  border-left: 2px solid var(--ed-clay);
+  border-left: 2px solid var(--color-accent-brand);
 }
 
 /* Sidenotes: italic serif under a hairline */
@@ -673,7 +673,7 @@
   color: var(--color-text-secondary);
 }
 [data-kit='journal'] .nr-sidenote[data-tone='good'].is-margin { border-top-color: var(--color-state-success); }
-[data-kit='journal'] .nr-sidenote[data-tone='accent'].is-margin { border-top-color: var(--ed-clay); }
+[data-kit='journal'] .nr-sidenote[data-tone='accent'].is-margin { border-top-color: var(--color-accent-brand); }
 
 /* Tables: hairlines only, label headers, tabular figures */
 [data-kit='journal'] .nr-main .nx-read :is(table),
@@ -706,7 +706,7 @@
   box-shadow: none;
 }
 [data-kit='journal'] .nr-main .nx-read :not(pre) > code {
-  background: color-mix(in oklab, var(--ed-oat) 70%, transparent);
+  background: color-mix(in oklab, var(--color-bg-surface-2) 70%, transparent);
   border: 0;
 }
 
@@ -787,17 +787,17 @@
   box-shadow: 0 0 0 2px color-mix(in oklab, var(--rc) 22%, transparent);
 }
 [data-kit='journal'] .viz-role-active,
-[data-kit='journal'] .viz-range-active { --rc: var(--ed-clay); }
+[data-kit='journal'] .viz-range-active { --rc: var(--color-accent-brand); }
 [data-kit='journal'] .viz-role-compare,
 [data-kit='journal'] .viz-range-compare { --rc: var(--color-state-warning); }
-[data-kit='journal'] .viz-role-swap { --rc: var(--ed-clay-deep); }
+[data-kit='journal'] .viz-role-swap { --rc: var(--color-accent-brand-hover); }
 [data-kit='journal'] .viz-role-write,
 [data-kit='journal'] .viz-role-window,
 [data-kit='journal'] .viz-range-window { --rc: var(--color-state-info); }
 [data-kit='journal'] .viz-role-pivot { --rc: oklch(0.45 0.08 340); }
 [data-kit='journal'][data-mode='dark'] .viz-role-pivot { --rc: oklch(0.72 0.08 340); }
 [data-kit='journal'] .viz-role-best,
-[data-kit='journal'] .viz-range-best { --rc: var(--ed-clay-deep); }
+[data-kit='journal'] .viz-range-best { --rc: var(--color-accent-brand-hover); }
 [data-kit='journal'] .viz-role-new { --rc: var(--color-state-success); }
 [data-kit='journal'] .viz-role-removed { --rc: var(--color-state-error); }
 /* done / found: the visited look, ink fill and canvas text */
@@ -839,8 +839,8 @@
   background: var(--color-bg-surface);
 }
 [data-kit='journal'] .viz-var-changed {
-  background: color-mix(in oklab, var(--ed-clay) 14%, var(--color-bg-surface));
-  border-color: var(--ed-clay);
+  background: color-mix(in oklab, var(--color-accent-brand) 14%, var(--color-bg-surface));
+  border-color: var(--color-accent-brand);
 }
 /* narration: one serif line that explains why */
 [data-kit='journal'] .viz-note p {
@@ -859,10 +859,10 @@
   border-color: var(--color-border);
 }
 [data-kit='journal'] .viz-code-bar {
-  background: color-mix(in oklab, var(--ed-oat) 85%, transparent);
-  box-shadow: inset 2px 0 0 var(--ed-clay);
+  background: color-mix(in oklab, var(--color-bg-surface-2) 85%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-accent-brand);
 }
-:root[data-kit='journal'] .tok-kw { color: var(--color-accent-brand-hover, var(--ed-clay-deep)); }
+:root[data-kit='journal'] .tok-kw { color: var(--color-accent-brand-hover, var(--color-accent-brand-hover)); }
 :root[data-kit='journal'] .tok-str { color: var(--color-state-success); }
 :root[data-kit='journal'] .tok-num { color: var(--color-state-warning); }
 :root[data-kit='journal'] .tok-fn { color: var(--color-text-primary); }
@@ -882,7 +882,7 @@
   border-radius: 12px;
 }
 [data-kit='journal'] .viz-icon-btn:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--ed-oat) 70%, transparent);
+  background: color-mix(in oklab, var(--color-bg-surface-2) 70%, transparent);
 }
 [data-kit='journal'] .viz-icon-btn-on {
   background: none;
@@ -891,13 +891,13 @@
 }
 /* Play: the same ink circle as the notes animations (viz/viz.css .nxv-key--play). */
 [data-kit='journal'] .viz-play {
-  background: var(--ed-ink, var(--color-text-primary));
-  color: var(--ed-card, var(--color-bg-surface));
+  background: var(--color-text-primary));
+  color: var(--color-bg-surface));
   box-shadow: none;
   border-radius: 999px;
 }
 [data-kit='journal'] .viz-play:hover {
-  background: color-mix(in oklab, var(--ed-ink, var(--color-text-primary)) 86%, var(--ed-card, var(--color-bg-surface)));
+  background: color-mix(in oklab, var(--color-text-primary)) 86%, var(--color-bg-surface)));
   transform: none !important;
 }
 [data-kit='journal'] .viz-progress > div {
@@ -915,12 +915,12 @@
 /* Phase 4 contrast: clay is never text. Small labels on the manilla figure use
    the figure's own muted ink; the selected code tab is ink with a clay rule. */
 [data-kit='journal'] .nr-figure :is(.viz-addr, .viz-idx) {
-  color: var(--ed-muted-on-feature, var(--color-text-secondary));
+  color: var(--color-text-secondary));
 }
 [data-kit='journal'] .bg-accent-brand\/15.text-accent-brand {
   background: transparent;
   color: var(--color-text-primary);
-  box-shadow: inset 0 -2px 0 var(--ed-clay, var(--color-accent-brand));
+  box-shadow: inset 0 -2px 0 var(--color-accent-brand));
   border-radius: 0;
 }
 [data-kit='journal'] .viz-slot {
@@ -931,7 +931,7 @@
    specimen plate (from .nr-figure); the drawing sits straight on it; the
    "current" colour is clay (marks only, never text). */
 [data-kit='journal'] .nr-figure .nxv {
-  --viz-subject: var(--ed-clay, var(--color-accent-brand));
+  --viz-subject: var(--color-accent-brand));
 }
 [data-kit='journal'] .nr-figure .nxv-stage {
   /* The drawing sits straight on the plate; it stays capped inside (viz.css). */
@@ -939,18 +939,18 @@
 }
 [data-kit='journal'] .nr-figure :is(.nxv-caption, .nxv-captions) {
   font-family: var(--kit-read, var(--font-display));
-  color: var(--ed-ink, var(--color-text-primary));
+  color: var(--color-text-primary));
 }
 [data-kit='journal'] .nr-figure .nxv-figcaption {
   font-family: var(--font-body);
-  color: var(--ed-muted, var(--color-text-secondary));
+  color: var(--color-text-muted));
 }
 
 /* Notes front page: the subject's animation on a manilla plate. */
 [data-kit='journal'] .nh-thumb {
-  background: var(--ed-feature, var(--color-bg-surface-2));
+  background: var(--color-bg-surface-2));
   border-radius: 16px;
-  --viz-subject: var(--ed-clay, var(--color-accent-brand));
+  --viz-subject: var(--color-accent-brand));
 }
 [data-kit='journal'] .nh-soon li {
   color: var(--color-text-muted);
@@ -1005,7 +1005,7 @@
 }
 [data-kit='journal'] .nh-lesson.is-next {
   background: transparent;
-  box-shadow: inset 2px 0 0 var(--ed-clay, var(--color-accent-brand));
+  box-shadow: inset 2px 0 0 var(--color-accent-brand));
   padding-left: 12px;
 }
 [data-kit='journal'] .nh-lesson-meta {
@@ -1264,7 +1264,7 @@
   }
 }
 .cr-row[data-bucket='live'] {
-  box-shadow: inset 2px 0 0 var(--ed-clay, var(--color-accent-brand));
+  box-shadow: inset 2px 0 0 var(--color-accent-brand));
 }
 .cr-row[data-bucket='live'] .cr-date {
   padding-left: 0.5rem;
@@ -1324,7 +1324,7 @@
 .cr-live {
   color: var(--color-text-primary);
   text-decoration: underline;
-  text-decoration-color: var(--ed-clay, var(--color-accent-brand));
+  text-decoration-color: var(--color-accent-brand));
   text-underline-offset: 3px;
 }
 .cr-when {
@@ -1358,7 +1358,7 @@
   text-underline-offset: 3px;
 }
 .cr-link:hover {
-  text-decoration-color: var(--ed-clay, var(--color-accent-brand));
+  text-decoration-color: var(--color-accent-brand));
 }
 
 /* ── Field Journal — phase 6: the Atlas key ───────────────────────────── */
@@ -1477,14 +1477,14 @@
 }
 /* Bio in serif italic; the joined date and handle in mono. */
 [data-kit='journal'] .pf-bio {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
 [data-kit='journal'] .pf-bio-empty {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-size: 1.0625rem;
 }
 [data-kit='journal'] .pf-handle,
@@ -1539,7 +1539,7 @@
 /* Serif chart titles, figures in ink, today's bars in ink with the latest
    day in clay; sections as plain serif headings. */
 [data-kit='journal'] .an-page [data-ui='card-title'] {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.1875rem;
   letter-spacing: -0.01em;
@@ -1551,7 +1551,7 @@
   color: var(--color-text-muted);
 }
 [data-kit='journal'] .an-today-num {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-weight: 400;
   color: var(--color-text-primary);
 }
@@ -1559,7 +1559,7 @@
   background: var(--color-text-secondary);
 }
 [data-kit='journal'] .an-section {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.75rem;
   letter-spacing: -0.015em;
@@ -1568,12 +1568,12 @@
   border-top: 1px solid var(--color-border);
 }
 [data-kit='journal'] .an-next {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
 [data-kit='journal'] .an-empty {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-size: 1rem;
   border-radius: 0;
   border-width: 0 0 0 2px;
@@ -1588,7 +1588,7 @@
 /* One reading column: posts on ivory with the body in serif, reactions as
    quiet counts, the margin as hairline lists, no floating shadows. */
 [data-kit='journal'] .so-body {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-size: 1.125rem;
   line-height: 1.55;
 }
@@ -1611,7 +1611,7 @@
   padding-inline: 0;
 }
 [data-kit='journal'] .so-aside .card h2 {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.25rem;
 }
@@ -1635,7 +1635,7 @@
 
 /* ── Field Journal — phase 5: custom contests as ivory cards ───────────── */
 [data-kit='journal'] .cc-heading {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.75rem;
   letter-spacing: -0.015em;
@@ -1648,13 +1648,13 @@
 }
 [data-kit='journal'] .cc-card.cc-live {
   border-color: var(--color-border-strong);
-  box-shadow: inset 3px 0 0 var(--ed-clay, var(--color-accent-brand));
+  box-shadow: inset 3px 0 0 var(--color-accent-brand));
 }
 [data-kit='journal'] .cc-live-badge {
   animation: none;
 }
 [data-kit='journal'] .cc-title {
-  font-family: var(--ed-serif);
+  font-family: var(--font-display);
   font-size: 1.125rem;
   letter-spacing: -0.005em;
   text-transform: none;
@@ -1673,5 +1673,5 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--ed-clay, var(--color-accent-brand));
+  background: var(--color-accent-brand));
 }
