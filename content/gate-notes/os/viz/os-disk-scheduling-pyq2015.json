@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 2015-1-cs-30: SSTF vs SCAN",
  "width": 640,
- "height": 256,
+ "height": 274,
  "narrow": {
   "width": 340,
-  "height": 246,
+  "height": 274,
   "below": 560
  },
  "intro": "Same queue (45, 20, 90, 10, 50, 60, 80, 25, 70), head at 50: SSTF on top, SCAN sweeping towards 100 below. The extra distance is the answer.",
@@ -452,7 +452,7 @@
    "id": "note",
    "type": "text",
    "x": 320.0,
-   "y": 226,
+   "y": 244,
    "text": "",
    "size": 12,
    "anchor": "middle",
@@ -460,7 +460,6 @@
    "weight": "normal",
    "narrow": {
     "x": 170.0,
-    "y": 218,
     "size": 11
    }
   }

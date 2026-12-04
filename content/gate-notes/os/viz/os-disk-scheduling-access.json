@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Disk access time",
  "width": 640,
- "height": 244,
+ "height": 266,
  "narrow": {
   "width": 340,
-  "height": 244,
+  "height": 266,
   "below": 560
  },
  "intro": "One sector read broken into its three time parts: seek (4 ms), average rotation (3 ms), transfer (0.01 ms).",
@@ -31,16 +31,31 @@
    "type": "text",
    "x": 20,
    "y": 52,
-   "text": "access time = seek time + rotational latency + transfer time",
-   "size": 12,
+   "text": "access time = seek time + rotational latency",
+   "size": 13,
    "anchor": "start",
    "mono": false,
    "weight": "normal",
    "tone": "info",
    "narrow": {
     "x": 12,
-    "y": 44,
-    "size": 10
+    "y": 44
+   }
+  },
+  {
+   "id": "fb",
+   "type": "text",
+   "x": 20,
+   "y": 70,
+   "text": "+ transfer time",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "info",
+   "narrow": {
+    "x": 12,
+    "y": 62
    }
   },
   {
@@ -206,6 +221,21 @@
    "narrow": {
     "x": 12
    }
+  },
+  {
+   "id": "n2b",
+   "type": "text",
+   "x": 20,
+   "y": 236,
+   "text": "",
+   "size": 13,
+   "anchor": "start",
+   "mono": false,
+   "weight": "normal",
+   "tone": "muted",
+   "narrow": {
+    "x": 12
+   }
   }
  ],
  "steps": [
@@ -267,7 +297,13 @@
     {
      "id": "n2",
      "set": {
-      "text": "2000 × (4 ms seek + 3 ms latency) + transfer of 2000 × 512 B"
+      "text": "2000 × (4 ms seek + 3 ms latency)"
+     }
+    },
+    {
+     "id": "n2b",
+     "set": {
+      "text": "+ transfer of 2000 × 512 B"
      }
     }
    ]
@@ -278,7 +314,13 @@
     {
      "id": "n2",
      "set": {
-      "text": "seek total 8000 ms; latency total 6000 ms"
+      "text": "seek total 8000 ms;"
+     }
+    },
+    {
+     "id": "n2b",
+     "set": {
+      "text": "latency total 6000 ms"
      }
     }
    ]
@@ -289,7 +331,13 @@
     {
      "id": "n2",
      "set": {
-      "text": "transfer = 1,024,000 B / 51,200 B/ms = 20 ms"
+      "text": "transfer = 1,024,000 B / 51,200 B/ms"
+     }
+    },
+    {
+     "id": "n2b",
+     "set": {
+      "text": "= 20 ms"
      }
     }
    ]
@@ -310,6 +358,12 @@
      "set": {
       "text": "answer: 14020 ms",
       "tone": "success"
+     }
+    },
+    {
+     "id": "n2b",
+     "set": {
+      "text": ""
      }
     }
    ]

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "PYQ 2018: SSTF power consumption",
  "width": 640,
- "height": 414,
+ "height": 440,
  "narrow": {
   "width": 340,
-  "height": 402,
+  "height": 428,
   "below": 560
  },
  "intro": "SSTF from cylinder 80 over 72, 134, 20, 86, 116, 16. 20 mW per 100 cylinders moved, 15 mW per direction reversal. Total power?",
@@ -223,7 +223,7 @@
    "id": "ql",
    "type": "text",
    "x": 26,
-   "y": 144,
+   "y": 170,
    "text": "pending queue (front → back)",
    "size": 11,
    "anchor": "start",
@@ -232,14 +232,14 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 132
+    "y": 158
    }
   },
   {
    "id": "q",
    "type": "queue",
    "x": 26,
-   "y": 154,
+   "y": 180,
    "cell": 34,
    "items": [
     "72",
@@ -252,7 +252,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 142,
+    "y": 168,
     "cell": 29
    }
   },
@@ -260,7 +260,7 @@
    "id": "tl",
    "type": "text",
    "x": 26,
-   "y": 198,
+   "y": 224,
    "text": "arm moves",
    "size": 11,
    "anchor": "start",
@@ -269,14 +269,14 @@
    "tone": "muted",
    "narrow": {
     "x": 14,
-    "y": 186
+    "y": 212
    }
   },
   {
    "id": "tb",
    "type": "table",
    "x": 26,
-   "y": 208,
+   "y": 234,
    "cellW": 147,
    "cellH": 22,
    "rows": [
@@ -291,7 +291,7 @@
    "mono": true,
    "narrow": {
     "x": 14,
-    "y": 196,
+    "y": 222,
     "cellW": 78
    }
   },
@@ -299,7 +299,7 @@
    "id": "pw",
    "type": "text",
    "x": 26,
-   "y": 390,
+   "y": 416,
    "text": "",
    "size": 12,
    "anchor": "start",
@@ -308,7 +308,7 @@
    "tone": "info",
    "narrow": {
     "x": 14,
-    "y": 378,
+    "y": 404,
     "size": 11
    }
   }
