@@ -37,37 +37,84 @@ import { discoverPool } from '@/lib/discover'
 
 const QUESTIONS_PER_HOUR = 6
 
+type GateDeskTab = 'plan' | 'syllabus' | 'insights' | 'tests'
+
 export default function GateHomePage() {
   const [exam] = useGateExam()
   const summary = useGateSummary()
   const s = summary.data
   const loading = summary.loading && !s
+  const [deskTab, setDeskTab] = useState<GateDeskTab>('plan')
 
   return (
-    <GateShell title="Your exam desk" cta={false} bare>
+    <GateShell title="GATE Exam Desk" cta={false} bare>
       <div className="gh">
         <ExamDesk summary={s} loading={loading} />
         <KpiRow summary={s} loading={loading} />
 
-        {/* The syllabus: every subject once, with your mastery and where to go. */}
-        <SyllabusLedger summary={s} loading={loading} />
+        <div
+          role="tablist"
+          aria-label="Exam desk sections"
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-bg-surface p-1"
+        >
+          {(
+            [
+              ['plan', 'Today & Sprints'],
+              ['syllabus', 'Syllabus Mastery'],
+              ['insights', 'Weak Spots & Activity'],
+              ['tests', 'Mock Tests'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={deskTab === id}
+              onClick={() => setDeskTab(id)}
+              className={
+                deskTab === id
+                  ? 'rounded-md bg-bg-surface-2 px-3 py-1.5 text-[13px] font-semibold text-text-primary ring-1 ring-inset ring-border cursor-pointer'
+                  : 'rounded-md px-3 py-1.5 text-[13px] font-medium text-text-secondary hover:text-text-primary cursor-pointer'
+              }
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
-        <div className="gh-cols">
-          <div className="min-w-0">
+        {deskTab === 'plan' && (
+          <div className="gh-cols">
+            <div className="min-w-0">
+              <ContinuePanel summary={s} loading={loading} />
+            </div>
+            <div className="min-w-0">
+              <QuickStart />
+            </div>
+          </div>
+        )}
+
+        {deskTab === 'syllabus' && <SyllabusLedger summary={s} loading={loading} />}
+
+        {deskTab === 'insights' && (
+          <div className="space-y-4">
+            <WeakTopics summary={s} loading={loading} />
             <Panel title="Activity" icon="activity" subtitle="Questions attempted per day over the last year">
               {loading ? <LoadingBlock rows={3} /> : <ActivityHeatmap activity={s?.activity ?? {}} />}
             </Panel>
           </div>
-          <div className="min-w-0">
-            <QuickStart />
-          </div>
-        </div>
+        )}
 
-        <div className="gh-trio">
-          <WeakTopics summary={s} loading={loading} />
-          <ContinuePanel summary={s} loading={loading} />
-          <RecentTests />
-        </div>
+        {deskTab === 'tests' && (
+          <div className="gh-cols">
+            <div className="min-w-0">
+              <RecentTests />
+            </div>
+            <div className="min-w-0">
+              <QuickStart />
+            </div>
+          </div>
+        )}
+
         <p className="sr-only" aria-live="polite">
           {summary.error ? `Personal progress is unavailable right now. Showing ${exam} defaults.` : ''}
         </p>
@@ -96,7 +143,7 @@ function ExamDesk({ summary, loading }: { summary: GateSummary | null; loading: 
       {/* Exam countdown, streak, and today's question goal */}
       <div className="gh-count">
         <p className="ed-label text-text-muted">
-          The Exam Hall · GATE {exam} · {greeting()}, {user?.username ?? 'there'}
+          GATE {exam} Exam Desk · {greeting()}, {user?.username ?? 'there'}
         </p>
         {days != null && days >= 0 ? (
           <>
