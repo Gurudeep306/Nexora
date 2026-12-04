@@ -89,6 +89,7 @@ function build(raw) {
     maintenance: { enabled: !!maint.enabled, message: String(maint.message || "") },
     // The design style new visitors see until they pick their own (Admin → Site).
     default_style: typeof raw.default_style === "string" && /^[a-z-]{2,40}$/.test(raw.default_style) ? raw.default_style : null,
+    theme_config: objectAt(raw, "theme_config"),
     // The iCloud link of the NexoraGuru Shortcut for the iPad Notes app
     // (Admin → Site; docs/hand/NOTES_SHORTCUT.md). NOTES_SHORTCUT_URL is the fallback.
     notes_shortcut_url: NOTES_SHORTCUT_RE.test(String(raw.notes_shortcut_url || "")) ? raw.notes_shortcut_url : null,

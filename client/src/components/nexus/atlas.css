@@ -42,8 +42,8 @@
   }
   .nx-plate-state {
     margin-top: 0.35rem !important;
-    font-family: var(--ed-serif);
-    font-style: italic;
+    font-family: var(--font-body);
+    font-style: normal;
     font-size: 0.9375rem;
     color: var(--color-text-secondary);
   }
@@ -523,5 +523,20 @@
     outline: 2px solid var(--color-text-primary);
     outline-offset: 2px;
     border-radius: 2px;
+  }
+}
+
+
+/* ── Unified Nexora Telemetry & Skill Map Overrides (Nexus) ── */
+@layer components {
+  .nx-plate {
+    border-radius: var(--kit-card-radius-sm, 0.75rem);
+    border-color: var(--color-border);
+    box-shadow: 0 12px 32px -12px oklch(0 0 0 / 0.35);
+  }
+  .nx-plate-title {
+    font-family: var(--font-display, var(--font-body));
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 }

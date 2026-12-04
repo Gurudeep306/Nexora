@@ -1,82 +1,37 @@
-import { useEffect, type KeyboardEvent } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { Check, Moon, RotateCcw, Sun } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui'
 import { useTheme } from '@/context/ThemeContext'
 import { DEFAULT_LOOK } from '@/theme/look'
-import { THEMES } from '@/theme/styles'
-import { loadUiFont } from '@/theme/fontLoaders'
-import { ModeControl } from '@/components/look/controls'
-import { ThemeCard } from '@/components/look/ThemeCard'
 import { MakeItYours } from '@/components/look/MakeItYours'
+import { cn } from '@/lib/utils'
 import '@/components/look/theme-centre.css'
 
 /**
- * Appearance: twelve themes, each a whole design (paper, ink, type, drawings,
- * icons and shapes), then three personal settings that sit on top of any
- * theme. Each card is a real specimen of its theme, so what you see is what
- * every page will look like.
+ * Appearance: one unified Nexora design system with two definitive modes
+ * (Light and Dark), plus clean typography, accent, and corner controls.
  */
 export default function ThemeCentrePage() {
-  const { look, setLook, preferredMode, resetLook } = useTheme()
-
-  // The cards are specimens: they need every theme's faces.
-  useEffect(() => {
-    for (const t of THEMES) for (const f of [t.bundle.font, t.displayFont, t.readFont]) if (f) void loadUiFont(f)
-  }, [])
-
-  const choose = (i: number) => {
-    const t = THEMES[i]
-    if (!t || t.id === look.style) return
-    const before = look
-    // A new theme brings new type, so everything above the card can change
-    // height. Keep the card you clicked exactly where it was on screen.
-    const card = document.querySelectorAll<HTMLElement>('.tc-grid [role="radio"]')[i]
-    const top = card?.getBoundingClientRect().top
-    setLook({ style: t.id })
-    if (card && top != null) {
-      const settle = () => window.scrollBy(0, card.getBoundingClientRect().top - top)
-      requestAnimationFrame(() => requestAnimationFrame(settle))
-      void document.fonts?.ready.then(() => requestAnimationFrame(settle))
-    }
-    toast(`${t.name} is on`, { description: t.tagline, action: { label: 'Undo', onClick: () => setLook(before) } })
-  }
-  // A radio group: arrows move between themes.
-  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const cards = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')]
-    const i = cards.findIndex((c) => c === document.activeElement)
-    if (i < 0) return
-    const n = THEMES.length
-    const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1
-    if (next < 0) return
-    e.preventDefault()
-    cards[next]?.focus()
-  }
+  const { look, setLook, preferredMode, setAppearance, resetLook } = useTheme()
 
   const reset = () => {
     const before = look
     resetLook()
-    toast('Back to Field Journal with the default settings', { action: { label: 'Undo', onClick: () => setLook(before) } })
+    toast('Appearance reset to Nexora defaults', { action: { label: 'Undo', onClick: () => setLook(before) } })
   }
   const isDefault = JSON.stringify(look) === JSON.stringify(DEFAULT_LOOK)
-  const current = THEMES.find((t) => t.id === look.style) ?? THEMES[0]
 
   return (
     <div className="tc-page pb-10">
       <header data-ui="page-header" className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
-          <p data-ui="eyebrow" className="ed-label">
-            Appearance
-          </p>
-          <h1 data-ui="page-title" className="ed-title mt-2">
-            Choose your theme
-          </h1>
+          <p data-ui="eyebrow" className="ed-label">Appearance</p>
+          <h1 data-ui="page-title" className="ed-title mt-2">Light &amp; Dark Interface</h1>
           <p className="ed-lead mt-2 max-w-2xl">
-            Twelve themes, each with its own paper, ink, type, drawings and icons. Every page works in all of them, in light and dark. You&rsquo;re using {current.name}.
+            One cohesive design system crafted for focus across every page—switch between crisp pearl Light mode and deep obsidian Dark mode.
           </p>
         </div>
-        <div className="flex flex-wrap items-start gap-2.5">
-          <ModeControl />
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="secondary" size="md" onClick={reset} disabled={isDefault}>
             <RotateCcw aria-hidden="true" />
             Reset
@@ -84,25 +39,94 @@ export default function ThemeCentrePage() {
         </div>
       </header>
 
-      <section aria-labelledby="tc-themes">
-        <h2 id="tc-themes" className="sr-only">
-          Themes
-        </h2>
-        <div role="radiogroup" aria-label="Theme" className="tc-grid" onKeyDown={onKey}>
-          {THEMES.map((t, i) => (
-            <ThemeCard key={t.id} theme={t} look={look} preferred={preferredMode} checked={t.id === look.style} tabIndex={t.id === current.id ? 0 : -1} onChoose={() => choose(i)} />
-          ))}
+      <section aria-labelledby="tc-mode-heading" className="mb-8">
+        <h2 id="tc-mode-heading" className="sr-only">Interface mode</h2>
+        <div role="radiogroup" aria-label="Interface mode" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Light Mode Visual Thumbnail */}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={preferredMode === 'light'}
+            onClick={() => setAppearance('light')}
+            className={cn(
+              'group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer',
+              preferredMode === 'light'
+                ? 'border-[var(--color-accent-brand)] bg-[var(--color-bg-surface)] shadow-[0_0_0_1px_var(--color-accent-brand)]'
+                : 'border-[var(--color-border)] bg-[var(--color-bg-surface)] hover:border-[var(--color-border-strong)]',
+            )}
+          >
+            <div className="w-full overflow-hidden rounded-xl border border-black/10 bg-[#f7f7f8] p-3 text-[#0f1117]">
+              <div className="mb-2 flex items-center justify-between">
+                <div className="flex gap-1"><span className="size-2 rounded-full bg-black/15" /><span className="size-2 rounded-full bg-black/15" /><span className="size-2 rounded-full bg-black/15" /></div>
+                <span className="rounded-md bg-[#3b5bdb] px-2 py-0.5 text-[10px] font-medium text-white">Nexora Light</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2 rounded-lg border border-black/10 bg-white p-2.5 shadow-xs">
+                  <div className="h-2 w-20 rounded bg-black/70" />
+                  <div className="mt-1.5 h-1.5 w-28 rounded bg-black/20" />
+                </div>
+                <div className="rounded-lg border border-black/10 bg-white p-2.5 shadow-xs">
+                  <div className="h-2 w-10 rounded bg-[#3b5bdb]/80" />
+                  <div className="mt-1.5 h-1.5 w-12 rounded bg-black/15" />
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between px-1">
+              <div className="flex items-center gap-2">
+                <Sun className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">Light Mode</p>
+                  <p className="text-xs text-[var(--color-text-secondary)]">Crisp pearl canvas, pure white cards, 1px hairlines</p>
+                </div>
+              </div>
+              {preferredMode === 'light' && <Check className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />}
+            </div>
+          </button>
+
+          {/* Dark Mode Visual Thumbnail */}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={preferredMode === 'dark'}
+            onClick={() => setAppearance('dark')}
+            className={cn(
+              'group flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer',
+              preferredMode === 'dark'
+                ? 'border-[var(--color-accent-brand)] bg-[var(--color-bg-surface)] shadow-[0_0_0_1px_var(--color-accent-brand)]'
+                : 'border-[var(--color-border)] bg-[var(--color-bg-surface)] hover:border-[var(--color-border-strong)]',
+            )}
+          >
+            <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0c0f] p-3 text-[#f5f7fa]">
+              <div className="mb-2 flex items-center justify-between">
+                <div className="flex gap-1"><span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-white/20" /></div>
+                <span className="rounded-md bg-[#748ffc] px-2 py-0.5 text-[10px] font-medium text-[#0b0c0f]">Nexora Dark</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2 rounded-lg border border-white/10 bg-[#13151b] p-2.5">
+                  <div className="h-2 w-20 rounded bg-white/80" />
+                  <div className="mt-1.5 h-1.5 w-28 rounded bg-white/25" />
+                </div>
+                <div className="rounded-lg border border-white/10 bg-[#13151b] p-2.5">
+                  <div className="h-2 w-10 rounded bg-[#748ffc]/90" />
+                  <div className="mt-1.5 h-1.5 w-12 rounded bg-white/20" />
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between px-1">
+              <div className="flex items-center gap-2">
+                <Moon className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">Dark Mode</p>
+                  <p className="text-xs text-[var(--color-text-secondary)]">Deep obsidian surfaces, specular top-edge highlights</p>
+                </div>
+              </div>
+              {preferredMode === 'dark' && <Check className="size-4 text-[var(--color-accent-brand)]" aria-hidden="true" />}
+            </div>
+          </button>
         </div>
       </section>
 
-      <section aria-labelledby="tc-tune" className="mt-16">
-        <p className="ed-label">On top of any theme</p>
-        <h2 id="tc-tune" className="ed-h2 mt-2">
-          Make it yours
-        </h2>
-        <p className="ed-body-sm mt-1 mb-8 max-w-2xl text-text-secondary">Your colours, fonts, corners and Dock. They follow you from theme to theme and to every device you sign in on.</p>
-        <MakeItYours />
-      </section>
+      <MakeItYours />
     </div>
   )
 }
