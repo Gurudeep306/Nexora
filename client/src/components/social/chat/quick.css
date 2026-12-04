@@ -1,4 +1,6 @@
-/* The quick chat panel (QuickChat.tsx). Tokens only; one hairline, no glow. */
+/* Quick Chat Slide-Over Panel (QuickChat.tsx):
+   Raycast / Linear floating panel with 1px hairline, stepped header surface, and restrained elevation. */
+
 @layer components {
   .qchat {
     position: fixed;
@@ -11,78 +13,106 @@
     height: min(40rem, calc(100dvh - 5.5rem));
     overflow: hidden;
     border: 1px solid var(--color-border-strong, var(--color-border));
-    border-radius: var(--radius-card);
+    border-radius: 12px;
     background: var(--color-bg-surface);
+    box-shadow: inset 0 1px 0 var(--specular), var(--elev-2);
   }
+
   .qchat-head {
     display: flex;
     align-items: center;
     gap: 4px;
     padding: 8px 8px 8px 14px;
     border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-surface-2);
   }
+
   .qchat-title {
     margin-right: auto;
-    font-size: 14.5px;
+    font-family: var(--kit-display, 'Inter Tight Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
+    font-size: 13.5px;
     font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--color-text-primary);
   }
+
   .qchat-head .msg-tools {
     gap: 4px;
   }
+
   .qchat-head .msg-tool {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-color: transparent;
+    background: transparent;
   }
+
+  .qchat-head .msg-tool:hover:not(:disabled) {
+    border-color: var(--color-border);
+    background: var(--color-bg-surface);
+  }
+
   .qchat-body {
     grid-row: 3;
     min-height: 0;
   }
-  /* "Send this page": the problem or lesson under the panel, in one tap. */
+
+  /* "Send this page": contextual page link strip */
   .qchat-page {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
     padding: 7px 14px;
+    border: 0;
     border-bottom: 1px solid var(--color-border);
-    background: transparent;
+    background: var(--color-bg-surface);
     color: var(--color-text-secondary);
-    font-size: 12.5px;
+    font-size: 12px;
     text-align: left;
     cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
   }
-  .qchat-page:hover {
-    background: color-mix(in oklab, var(--color-text-primary) 5%, transparent);
+
+  .qchat-page:hover:not(:disabled) {
+    background: var(--color-bg-surface-2);
     color: var(--color-text-primary);
   }
-  .qchat-page:disabled {
-    opacity: 0.6;
+
+  .qchat-page:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
   }
+
+  .qchat-page:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
   .qchat-page-text {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+
   .qchat-page-text strong {
     font-weight: 600;
     color: var(--color-text-primary);
   }
-  /* Message alerts and the panel don't stack on each other. */
+
+  /* Prevent message alerts from overlapping the open panel */
   :root[data-quick-chat] .ma {
     right: calc(min(24rem, calc(100vw - 2rem)) + 2rem);
   }
 }
 
 /* Outside the layer so it wins over the assistant's own styles. */
-/* The assistant's round button sits where the panel is: it steps aside (the
-   top bar's sparkle still opens the assistant). */
 :root[data-quick-chat] .ai-fab {
   display: none;
 }
-/* Above a Dock along the bottom, never under it. */
+
+/* Stay clear of bottom dock when docked along the bottom edge */
 :root[data-dock='bottom'] .qchat {
   bottom: calc(var(--dock-room, 80px) + 0.25rem);
   height: min(40rem, calc(100dvh - 4.75rem - var(--dock-room, 80px)));
