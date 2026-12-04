@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Search } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Search, X } from 'lucide-react'
 import {
   Button,
   EmptyState,
@@ -60,23 +60,33 @@ export default function SubmissionsPage() {
 
   const acCount = rows.filter((r) => r.verdict === 'AC').length
   const accuracy = rows.length ? Math.round((acCount / rows.length) * 100) : 0
+  const hasFilters = Boolean(search.trim()) || verdict !== 'all' || language !== 'all'
+  const rangeStart = filtered.length === 0 ? 0 : safePage * PAGE_SIZE + 1
+  const rangeEnd = Math.min((safePage + 1) * PAGE_SIZE, filtered.length)
+
+  const resetFilters = () => {
+    setSearch('')
+    setVerdict('all')
+    setLanguage('all')
+    setPage(0)
+  }
 
   return (
-    <div>
+    <div className="space-y-4">
       <PageHeader
         icon="submissions"
         eyebrow="Your record"
         title="Submissions"
         subtitle="Every verdict the judge has given you, with the code you sent."
         actions={
-          <Button variant="outline" size="sm" onClick={refetch} aria-label="Refresh submissions">
+          <Button variant="outline" size="sm" onClick={refetch} aria-label="Refresh submissions" className="rounded-[6px]">
             <RefreshCw className="size-3.5" />
             Refresh
           </Button>
         }
       />
 
-      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard label="Total Runs" value={rows.length} icon="submissions" sub="archived submissions" />
         <StatCard label="Accepted" value={acCount} icon="check-circle" accent="success" sub="accepted runs" />
         <StatCard label="Accuracy" value={`${accuracy}%`} icon="crosshair" accent="cyan" sub="AC / total" />
@@ -92,20 +102,24 @@ export default function SubmissionsPage() {
       {loading ? (
         <LoadingBlock rows={8} />
       ) : error ? (
-        <ErrorState message={error} onRetry={refetch} />
+        <div className="rounded-[10px] border border-border bg-bg-surface">
+          <ErrorState message={error} onRetry={refetch} />
+        </div>
       ) : rows.length === 0 ? (
-        <EmptyState
-          icon="submissions"
-          title="No submissions yet"
-          description="Once you submit code from the solve IDE, the full verdict history shows up here."
-        />
+        <div className="rounded-[10px] border border-border bg-bg-surface">
+          <EmptyState
+            icon="submissions"
+            title="No submissions yet"
+            description="Once you submit code from the solve IDE, the full verdict history shows up here."
+          />
+        </div>
       ) : (
         <>
           {/* filters */}
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <div className="relative min-w-40 flex-1 sm:max-w-64">
+          <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-border bg-bg-surface/75 p-2.5">
+            <div className="relative min-w-44 flex-1 sm:max-w-64">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-foreground-faint"
+                className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-muted"
                 aria-hidden="true"
               />
               <Input
@@ -115,9 +129,9 @@ export default function SubmissionsPage() {
                   setSearch(e.target.value)
                   setPage(0)
                 }}
-                placeholder="Search problem…"
+                placeholder="Search problem or ID…"
                 aria-label="Search submissions by problem"
-                className="pl-9"
+                className="h-8.5 rounded-[6px] pl-8 text-[13px]"
               />
             </div>
             <Select
@@ -127,7 +141,7 @@ export default function SubmissionsPage() {
                 setPage(0)
               }}
               aria-label="Filter by verdict"
-              className="w-auto min-w-36"
+              className="h-8.5 w-auto min-w-34 rounded-[6px] text-[13px]"
             >
               <option value="all">All verdicts</option>
               {verdictOptions.map((v) => (
@@ -143,7 +157,7 @@ export default function SubmissionsPage() {
                 setPage(0)
               }}
               aria-label="Filter by language"
-              className="w-auto min-w-36"
+              className="h-8.5 w-auto min-w-34 rounded-[6px] text-[13px]"
             >
               <option value="all">All languages</option>
               {languageOptions.map((l) => (
@@ -152,24 +166,30 @@ export default function SubmissionsPage() {
                 </option>
               ))}
             </Select>
-            <span className="ml-auto font-mono text-xs text-foreground-faint tabular-nums">
+            {hasFilters && (
+              <Button variant="ghost" size="sm" onClick={resetFilters} className="h-8.5 rounded-[6px] px-2.5 text-xs text-text-muted hover:text-text-primary">
+                <X className="size-3.5" aria-hidden="true" />
+                Clear
+              </Button>
+            )}
+            <span className="ml-auto font-mono text-[12px] text-text-muted tabular-nums">
               {filtered.length} result{filtered.length === 1 ? '' : 's'}
             </span>
           </div>
 
-          <div className="card-neon overflow-hidden">
+          <div className="overflow-hidden rounded-[10px] border border-border bg-bg-surface">
             <Table>
               <THead>
-                <TR className="hover:bg-transparent">
-                  <TH className="w-8">
+                <TR className="border-b border-border bg-bg-surface-2/40 hover:bg-bg-surface-2/40">
+                  <TH className="w-9">
                     <span className="sr-only">Details</span>
                   </TH>
-                  <TH>Verdict</TH>
-                  <TH>Problem</TH>
-                  <TH className="hidden md:table-cell">Platform</TH>
-                  <TH className="hidden lg:table-cell">Language</TH>
-                  <TH className="text-right">Runtime</TH>
-                  <TH className="hidden sm:table-cell text-right">When</TH>
+                  <TH className="text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Verdict</TH>
+                  <TH className="text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Problem</TH>
+                  <TH className="hidden text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase md:table-cell">Platform</TH>
+                  <TH className="hidden text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase lg:table-cell">Language</TH>
+                  <TH className="text-right text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase">Runtime</TH>
+                  <TH className="hidden text-right text-[11px] font-medium tracking-[0.04em] text-text-muted uppercase sm:table-cell">When</TH>
                 </TR>
               </THead>
               <TBody>
@@ -178,10 +198,13 @@ export default function SubmissionsPage() {
                   return (
                     <Fragment key={row.id}>
                       <TR
-                        className={cn('cursor-pointer', open && 'bg-surface-2/80')}
+                        className={cn(
+                          'cursor-pointer border-b border-border/60 transition-colors last:border-b-0 hover:bg-text-primary/[0.03]',
+                          open && 'bg-text-primary/[0.04]',
+                        )}
                         onClick={() => setExpanded(open ? null : row.id)}
                       >
-                        <TD className="pr-0 text-foreground-faint">
+                        <TD className="pr-0 text-text-muted">
                           <button
                             type="button"
                             aria-expanded={open}
@@ -189,28 +212,38 @@ export default function SubmissionsPage() {
                               e.stopPropagation()
                               setExpanded(open ? null : row.id)
                             }}
-                            className="grid size-6 cursor-pointer place-items-center rounded-md hover:text-text-primary"
+                            className="grid size-6 cursor-pointer place-items-center rounded-[6px] transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary"
                           >
                             <ChevronDown
-                              className={cn('size-4 transition-transform duration-200', open && 'rotate-180')}
+                              className={cn('size-3.5 transition-transform duration-150', open && 'rotate-180')}
                               aria-hidden="true"
                             />
                             <span className="sr-only">{open ? 'Hide' : 'Show'} the code of submission {row.id}</span>
                           </button>
                         </TD>
                         <TD>
-                          <VerdictBadge verdict={row.verdict} />
+                          <VerdictBadge verdict={row.verdict} className="rounded-[6px]" />
                         </TD>
                         <TD>
-                          <span className="block max-w-64 truncate text-sm text-foreground">{row.title}</span>
-                          <span className="font-mono text-[10px] text-foreground-faint">#{row.id} · {row.problem_id}</span>
+                          <span className="block max-w-64 truncate text-[13.5px] font-medium text-text-primary">{row.title}</span>
+                          <span className="font-mono text-[11px] text-text-muted tabular-nums">#{row.id} · {row.problem_id}</span>
                         </TD>
                         <TD className="hidden md:table-cell">
-                          <PlatformBadge platform={row.platform} />
+                          <PlatformBadge platform={row.platform} className="rounded-[6px]" />
                         </TD>
-                        <TD className="hidden font-mono text-xs lg:table-cell">{row.language ?? '—'}</TD>
-                        <TD className="text-right font-mono text-xs tabular-nums">{row.exec_time_ms} ms</TD>
-                        <TD className="hidden text-right text-xs whitespace-nowrap sm:table-cell">
+                        <TD className="hidden lg:table-cell">
+                          {row.language ? (
+                            <span className="inline-flex items-center rounded-[6px] border border-border/70 bg-bg-surface-2/60 px-1.5 py-0.5 font-mono text-[11px] text-text-secondary">
+                              {row.language}
+                            </span>
+                          ) : (
+                            <span className="font-mono text-xs text-text-muted">—</span>
+                          )}
+                        </TD>
+                        <TD className="text-right font-mono text-[12px] whitespace-nowrap text-text-secondary tabular-nums">
+                          {row.exec_time_ms} ms
+                        </TD>
+                        <TD className="hidden text-right font-mono text-[12px] whitespace-nowrap text-text-muted tabular-nums sm:table-cell">
                           {formatDate(parseSubmittedAt(row.submitted_at))}
                         </TD>
                       </TR>
@@ -221,9 +254,9 @@ export default function SubmissionsPage() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.18 }}
+                            transition={{ duration: 0.16 }}
                           >
-                            <TD colSpan={7} className="bg-background/60 px-4 py-4">
+                            <TD colSpan={7} className="border-b border-border/60 bg-bg-app/50 px-4 py-4">
                               <SubmissionDetails row={row} />
                             </TD>
                           </motion.tr>
@@ -233,9 +266,15 @@ export default function SubmissionsPage() {
                   )
                 })}
                 {pageRows.length === 0 && (
-                  <TR>
-                    <TD colSpan={7} className="py-8 text-center text-sm text-foreground-faint">
-                      No submissions match these filters.
+                  <TR className="hover:bg-transparent">
+                    <TD colSpan={7} className="py-12 text-center">
+                      <p className="mb-1 text-sm font-medium text-text-primary">No submissions match these filters</p>
+                      <p className="mb-3 text-xs text-text-muted">Try adjusting your search query, verdict, or language.</p>
+                      {hasFilters && (
+                        <Button variant="outline" size="sm" onClick={resetFilters} className="rounded-[6px]">
+                          Reset filters
+                        </Button>
+                      )}
                     </TD>
                   </TR>
                 )}
@@ -244,30 +283,32 @@ export default function SubmissionsPage() {
           </div>
 
           {/* pagination */}
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <p className="font-mono text-xs text-foreground-faint tabular-nums">
-              Page {safePage + 1} / {pageCount}
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <p className="font-mono text-[12px] text-text-muted tabular-nums">
+              {filtered.length > 0 ? `${rangeStart}–${rangeEnd} of ${filtered.length} · ` : ''}Page {safePage + 1} / {pageCount}
             </p>
-            <div className="flex gap-2">
+            <div className="flex gap-1.5">
               <Button
-                variant="subtle"
+                variant="outline"
                 size="sm"
                 disabled={safePage === 0}
                 onClick={() => setPage(safePage - 1)}
                 aria-label="Previous page"
+                className="rounded-[6px]"
               >
                 <ChevronLeft className="size-3.5" aria-hidden="true" />
                 Previous
               </Button>
               <Button
-                variant="subtle"
+                variant="outline"
                 size="sm"
                 disabled={safePage >= pageCount - 1}
                 onClick={() => setPage(safePage + 1)}
                 aria-label="Next page"
+                className="rounded-[6px]"
               >
                 Next
-                <ChevronRight className="size-3.5" />
+                <ChevronRight className="size-3.5" aria-hidden="true" />
               </Button>
             </div>
           </div>
