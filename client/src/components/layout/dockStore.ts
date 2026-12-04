@@ -96,11 +96,11 @@ export const DOCK_SURFACES: { id: DockSurface; label: string }[] = [
 
 export const DEFAULT_DOCK: DockPrefs = {
   pinned: ['hub', 'problems', 'contests', 'nexus', 'learn', 'gate', 'analytics', 'social', 'live', 'submissions', 'bookmarks', 'explore', 'search'],
-  magnify: true,
+  magnify: false,
   iconStyle: 'mono',
   autoHide: false,
   position: 'bottom',
-  size: 'medium',
+  size: 'small',
   labels: 'hover',
   surface: 'paper',
 }
