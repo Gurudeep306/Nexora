@@ -42,7 +42,7 @@
   height: 62vmax;
   border-radius: 50%;
   opacity: var(--auth-light);
-  filter: blur(90px);
+  background: radial-gradient(circle, var(--auth-c1) 0%, transparent 65%);
   will-change: transform;
 }
 .auth-light.l1 {
