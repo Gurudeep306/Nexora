@@ -22,7 +22,7 @@
       "mono": false,
       "size": 13,
       "narrow": {
-        "cx": 66
+        "cx": 60
       }
     },
     {
@@ -37,7 +37,7 @@
       "mono": false,
       "size": 13,
       "narrow": {
-        "cx": 170.0
+        "cx": 180
       }
     },
     {
@@ -52,7 +52,7 @@
       "mono": false,
       "size": 13,
       "narrow": {
-        "cx": 274
+        "cx": 302
       }
     },
     {
@@ -67,7 +67,7 @@
       "mono": true,
       "size": 13,
       "narrow": {
-        "cx": 60,
+        "cx": 210,
         "cy": 290
       }
     },
@@ -83,7 +83,7 @@
       "mono": true,
       "size": 13,
       "narrow": {
-        "cx": 140,
+        "cx": 36,
         "cy": 290
       }
     },
@@ -99,7 +99,7 @@
       "mono": true,
       "size": 13,
       "narrow": {
-        "cx": 220,
+        "cx": 282,
         "cy": 290
       }
     },

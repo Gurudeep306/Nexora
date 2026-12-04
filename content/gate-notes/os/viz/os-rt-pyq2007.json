@@ -2,201 +2,120 @@
  "version": 1,
  "title": "GATE 2007: match the scheduler to its purpose",
  "width": 640,
- "height": 280,
+ "height": 290,
  "narrow": {
   "width": 340,
-  "height": 320,
+  "height": 290,
   "below": 560
  },
  "intro": "Match P, Q, R on the left with 1, 2, 3 on the right by drawing the correct arrows.",
  "elements": [
   {
-   "id": "nP",
-   "type": "node",
-   "cx": 85,
-   "cy": 60,
-   "r": 30,
-   "label": "P",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
+   "id": "hl",
+   "type": "text",
+   "x": 20,
+   "y": 26,
+   "text": "algorithm",
+   "size": 12,
+   "weight": "bold",
    "narrow": {
-    "cx": 75,
-    "cy": 56,
-    "r": 24
+    "x": 8
    }
   },
   {
-   "id": "tP",
+   "id": "hr",
    "type": "text",
-   "x": 125,
-   "y": 65,
-   "text": "gang scheduling",
-   "size": 13,
-   "hidden": true,
+   "x": 410,
+   "y": 26,
+   "text": "what it schedules",
+   "size": 12,
+   "weight": "bold",
    "narrow": {
-    "x": 75,
-    "y": 98,
-    "anchor": "middle",
-    "size": 11
+    "x": 190
+   }
+  },
+  {
+   "id": "nP",
+   "type": "box",
+   "x": 20,
+   "y": 40,
+   "w": 210,
+   "h": 44,
+   "label": "P  gang scheduling",
+   "size": 13,
+   "narrow": {
+    "x": 8,
+    "w": 142
    }
   },
   {
    "id": "nQ",
-   "type": "node",
-   "cx": 85,
-   "cy": 140,
-   "r": 30,
-   "label": "Q",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
-   "narrow": {
-    "cx": 75,
-    "cy": 150,
-    "r": 24
-   }
-  },
-  {
-   "id": "tQ",
-   "type": "text",
-   "x": 125,
-   "y": 145,
-   "text": "rate monotonic",
+   "type": "box",
+   "x": 20,
+   "y": 130,
+   "w": 210,
+   "h": 44,
+   "label": "Q  rate monotonic",
    "size": 13,
-   "hidden": true,
    "narrow": {
-    "x": 75,
-    "y": 192,
-    "anchor": "middle",
-    "size": 11
+    "x": 8,
+    "w": 142
    }
   },
   {
    "id": "nR",
-   "type": "node",
-   "cx": 85,
-   "cy": 220,
-   "r": 30,
-   "label": "R",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
-   "narrow": {
-    "cx": 75,
-    "cy": 244,
-    "r": 24
-   }
-  },
-  {
-   "id": "tR",
-   "type": "text",
-   "x": 125,
-   "y": 225,
-   "text": "fair share",
+   "type": "box",
+   "x": 20,
+   "y": 220,
+   "w": 210,
+   "h": 44,
+   "label": "R  fair share",
    "size": 13,
-   "hidden": true,
    "narrow": {
-    "x": 75,
-    "y": 286,
-    "anchor": "middle",
-    "size": 11
+    "x": 8,
+    "w": 142
    }
   },
   {
    "id": "m1",
-   "type": "node",
-   "cx": 555,
-   "cy": 60,
-   "r": 26,
-   "label": "1",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
-   "narrow": {
-    "cx": 265,
-    "cy": 56,
-    "r": 22
-   }
-  },
-  {
-   "id": "u1",
-   "type": "text",
-   "x": 470,
-   "y": 48,
-   "text": "guaranteed share",
-   "anchor": "end",
+   "type": "box",
+   "x": 410,
+   "y": 40,
+   "w": 210,
+   "h": 44,
+   "label": "1  guaranteed share",
    "size": 13,
-   "hidden": true,
    "narrow": {
-    "x": 265,
-    "y": 96,
-    "anchor": "middle",
-    "size": 11
+    "x": 190,
+    "w": 142
    }
   },
   {
    "id": "m2",
-   "type": "node",
-   "cx": 555,
-   "cy": 140,
-   "r": 26,
-   "label": "2",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
-   "narrow": {
-    "cx": 265,
-    "cy": 150,
-    "r": 22
-   }
-  },
-  {
-   "id": "u2",
-   "type": "text",
-   "x": 470,
-   "y": 128,
-   "text": "real-time tasks",
-   "anchor": "end",
+   "type": "box",
+   "x": 410,
+   "y": 130,
+   "w": 210,
+   "h": 44,
+   "label": "2  real-time tasks",
    "size": 13,
-   "hidden": true,
    "narrow": {
-    "x": 265,
-    "y": 190,
-    "anchor": "middle",
-    "size": 11
+    "x": 190,
+    "w": 142
    }
   },
   {
    "id": "m3",
-   "type": "node",
-   "cx": 555,
-   "cy": 220,
-   "r": 26,
-   "label": "3",
-   "mono": true,
-   "size": 14,
-   "hidden": true,
-   "narrow": {
-    "cx": 265,
-    "cy": 244,
-    "r": 22
-   }
-  },
-  {
-   "id": "u3",
-   "type": "text",
-   "x": 470,
-   "y": 208,
-   "text": "threads of a job",
-   "anchor": "end",
+   "type": "box",
+   "x": 410,
+   "y": 220,
+   "w": 210,
+   "h": 44,
+   "label": "3  threads of a job",
    "size": 13,
-   "hidden": true,
    "narrow": {
-    "x": 265,
-    "y": 284,
-    "anchor": "middle",
-    "size": 11
+    "x": 190,
+    "w": 142
    }
   },
   {
@@ -231,13 +150,8 @@
     {
      "id": "nP",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "tP",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]
@@ -248,13 +162,8 @@
     {
      "id": "nQ",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "tQ",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]
@@ -265,13 +174,8 @@
     {
      "id": "nR",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "tR",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]
@@ -282,13 +186,8 @@
     {
      "id": "m1",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "u1",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]
@@ -299,13 +198,8 @@
     {
      "id": "m2",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "u2",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]
@@ -316,13 +210,8 @@
     {
      "id": "m3",
      "set": {
-      "hidden": false
-     }
-    },
-    {
-     "id": "u3",
-     "set": {
-      "hidden": false
+      "tone": "info",
+      "fill": "info"
      }
     }
    ]

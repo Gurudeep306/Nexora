@@ -5,7 +5,7 @@
  "height": 578,
  "narrow": {
   "width": 340,
-  "height": 578,
+  "height": 662,
   "below": 560
  },
  "intro": "Assume, for contradiction, that both processes are inside the critical section at once. Each line derives one fact; lines 5–6 contradict each other. The claim is also machine-checked in oslib_c3_02.py by enumerating every reachable state of the algorithm.",
@@ -244,6 +244,99 @@
     "x": 10,
     "size": 12
    }
+  },
+  {
+   "id": "vh",
+   "type": "text",
+   "x": 240,
+   "y": 60,
+   "text": "what the proof knows",
+   "size": 12,
+   "weight": "bold",
+   "narrow": {
+    "x": 10.0,
+    "y": 540
+   }
+  },
+  {
+   "id": "v0",
+   "type": "box",
+   "x": 240,
+   "y": 72,
+   "w": 170,
+   "h": 40,
+   "label": "flag[0]: ?",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10.0,
+    "y": 552,
+    "w": 104.0
+   }
+  },
+  {
+   "id": "v1",
+   "type": "box",
+   "x": 240,
+   "y": 128,
+   "w": 170,
+   "h": 40,
+   "label": "flag[1]: ?",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 118.0,
+    "y": 552,
+    "w": 104.0
+   }
+  },
+  {
+   "id": "v2",
+   "type": "box",
+   "x": 240,
+   "y": 184,
+   "w": 170,
+   "h": 40,
+   "label": "turn: ?",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 226.0,
+    "y": 552,
+    "w": 104.0
+   }
+  },
+  {
+   "id": "v3",
+   "type": "box",
+   "x": 240,
+   "y": 240,
+   "w": 170,
+   "h": 40,
+   "label": "P0: ?",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 10.0,
+    "y": 600,
+    "w": 104.0
+   }
+  },
+  {
+   "id": "v4",
+   "type": "box",
+   "x": 240,
+   "y": 296,
+   "w": 170,
+   "h": 40,
+   "label": "P1: ?",
+   "size": 13,
+   "mono": true,
+   "narrow": {
+    "x": 118.0,
+    "y": 600,
+    "w": 104.0
+   }
   }
  ],
  "steps": [
@@ -260,6 +353,41 @@
     {
      "id": "l0",
      "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
       "tone": "danger"
      }
     }
@@ -285,6 +413,41 @@
      "id": "l0",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -315,6 +478,41 @@
      "id": "l1",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -351,6 +549,41 @@
      "id": "l2",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -393,6 +626,41 @@
      "id": "l3",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -441,6 +709,41 @@
      "id": "l4",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: ?",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -495,6 +798,41 @@
      "id": "l5",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: in CS?",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -555,6 +893,41 @@
      "id": "l6",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -621,6 +994,41 @@
      "id": "l7",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -693,6 +1101,41 @@
      "id": "l8",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: in CS?",
+      "tone": "danger"
      }
     }
    ]
@@ -771,6 +1214,41 @@
      "id": "l9",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: spins",
+      "tone": "danger"
      }
     }
    ]
@@ -855,6 +1333,41 @@
      "id": "l10",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: spins",
+      "tone": "danger"
      }
     }
    ]
@@ -945,6 +1458,41 @@
      "id": "l11",
      "set": {
       "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: passes",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: spins",
+      "tone": "danger"
      }
     }
    ]
@@ -1040,6 +1588,41 @@
     {
      "id": "l12",
      "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: inside",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: waits",
       "tone": "success"
      }
     }
@@ -1142,6 +1725,41 @@
     {
      "id": "l13",
      "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: inside",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: waits",
       "tone": "success"
      }
     }
@@ -1250,6 +1868,41 @@
     {
      "id": "l14",
      "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: inside",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: waits",
       "tone": "success"
      }
     }
@@ -1364,6 +2017,41 @@
     {
      "id": "l15",
      "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "label": "flag[0]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "label": "flag[1]: true",
+      "tone": "info"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "turn: 0",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "label": "P0: inside",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "v4",
+     "set": {
+      "label": "P1: waits",
       "tone": "success"
      }
     }

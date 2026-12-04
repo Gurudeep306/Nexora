@@ -105,12 +105,14 @@ def CH(id, x, y, w, h, bars, maxv=None, unit=""):
 def domains():
     def build(W):
         wide = W > 400
-        dx1 = 90 if wide else 66
-        dx2 = W / 2 if wide else W / 2
-        dx3 = W - 90 if wide else W - 66
+        dx1 = 90 if wide else 60
+        dx2 = W / 2 if wide else 180
+        dx3 = W - 90 if wide else W - 38
         oy = 300 if wide else 290
-        ox = {"report": W * 0.2 if wide else 60, "code": W * 0.45 if wide else 140,
-              "printer": W * 0.7 if wide else 220, "D2": W * 0.92 if wide else 292}
+        # On a phone the arrows must cross somewhere; these places keep every
+        # crossing at least 20 px from any label (found by a small search).
+        ox = {"report": W * 0.2 if wide else 210, "code": W * 0.45 if wide else 36,
+              "printer": W * 0.7 if wide else W - 58, "D2": W * 0.92 if wide else 292}
         els = [
             ND("d1", dx1, 90, 30, "D1", "accent"),
             ND("d2", dx2, 90, 30, "D2"),
@@ -394,20 +396,20 @@ def lock_key():
 
     def build(W):
         wide = W > 400
-        oy = 100
+        oy = 116
         kx = W - 184 if wide else W - 176
-        ry = 250 if wide else 260
+        ry = 280 if wide else 290
         note_y = ry + len(trace) * 26 + 36
         req_rows = [["ticket", "check", "verdict"]] + [[f'{t["id"]} {t["operation"]} {t["object"]}', "?", "?"] for t in trace]
         els = [
-            T("ol", 40 if wide else 10, oy - 24, "object locks (bit patterns)", 12 if wide else 11, weight="bold"),
+            T("ol", 40 if wide else 10, oy - 44, "object locks (bit patterns)", 12 if wide else 11, weight="bold"),
             T("n0", 40 if wide else 10, oy + 34, "report", 11, mono=True),
             BT("b0", 40 if wide else 10, oy, f'{F.LOCK_KEY_OBJECTS["report"]:04b}', 24 if wide else 20,
                labels=["8", "4", "2", "1"]),
-            T("n1", 40 if wide else 10, oy + 94, "printer", 11, mono=True),
-            BT("b1", 40 if wide else 10, oy + 60, f'{F.LOCK_KEY_OBJECTS["printer"]:04b}', 24 if wide else 20,
+            T("n1", 40 if wide else 10, oy + 118, "printer", 11, mono=True),
+            BT("b1", 40 if wide else 10, oy + 84, f'{F.LOCK_KEY_OBJECTS["printer"]:04b}', 24 if wide else 20,
                labels=["8", "4", "2", "1"]),
-            T("cl", kx, oy - 24, "capability keys", 12 if wide else 11, weight="bold"),
+            T("cl", kx, oy - 44, "capability keys", 12 if wide else 11, weight="bold"),
             TB("ck", kx, oy, 56 if wide else 54, 26,
                [["ticket", "key", "rights"]] + [[k, f'{v["key"]:04b}', v["rights"]] for k, v in F.LOCK_KEY_CAPS.items()]),
             T("rl", 40 if wide else 10, ry - 20, "access checks: key must EQUAL the lock", 12 if wide else 11, weight="bold"),
@@ -656,10 +658,10 @@ def unix_ids():
         note_y = cy + 40
         short_calls = ["start", "exec", "euid 1000", "euid 0", "setuid"]
         rows = [["call", "real", "effective", "saved"]] + [[short_calls[i], str(s[1]), str(s[2]), str(s[3])] for i, s in enumerate(states)]
-        code = ["./a.out            # real=eff=saved=1000",
-                "exec(\"/bin/login\") # setuid-root: eff=0",
-                "seteuid(1000)      # eff back to 1000",
-                "seteuid(0)         # eff back to 0 (saved!)",
+        code = ["./a.out            # all three = 1000",
+                "exec(\"/bin/login\") # eff = 0 (root)",
+                "seteuid(1000)      # eff = 1000",
+                "seteuid(0)         # eff = 0 again",
                 "setuid(1000)       # all three = 1000"]
         els = [
             T("hd", W / 2, 40, "setuid-root program: three ids, one table", 13 if wide else 11, anchor="middle", weight="bold"),

@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Spooling: the printer works while the CPU does something else",
  "width": 640,
- "height": 310,
+ "height": 324,
  "narrow": {
   "width": 340,
-  "height": 340,
+  "height": 346,
   "below": 560
  },
  "intro": "Three jobs each print 300 lines. The printer does 150 lines/min, so printing takes 6 min; each job needs only 1 min of CPU. With spooling, output goes to a disk buffer and the printer drains it in the background.",
@@ -31,7 +31,7 @@
    "id": "gp",
    "type": "gantt",
    "x": 20,
-   "y": 112,
+   "y": 126,
    "w": 600,
    "h": 36,
    "t0": 0,
@@ -41,7 +41,6 @@
    "label": "printer (150 lines/min)",
    "narrow": {
     "x": 14,
-    "y": 118,
     "w": 312
    }
   },
@@ -49,7 +48,7 @@
    "id": "disk",
    "type": "box",
    "x": 20,
-   "y": 192,
+   "y": 206,
    "w": 210,
    "h": 44,
    "label": "spool on disk",
@@ -58,7 +57,6 @@
    "size": 12,
    "narrow": {
     "x": 14,
-    "y": 200,
     "w": 180
    }
   },
@@ -66,38 +64,38 @@
    "id": "l1",
    "type": "text",
    "x": 20,
-   "y": 252,
+   "y": 266,
    "text": "each job writes its output here (a fast disk write)",
    "size": 12,
    "narrow": {
     "x": 14,
-    "y": 262
+    "y": 268
    }
   },
   {
    "id": "l2",
    "type": "text",
    "x": 20,
-   "y": 274,
+   "y": 288,
    "text": "the printer drains the queue in the background",
    "size": 12,
    "narrow": {
     "x": 14,
-    "y": 284
+    "y": 290
    }
   },
   {
    "id": "note",
    "type": "text",
    "x": 620,
-   "y": 214,
+   "y": 228,
    "anchor": "end",
    "text": "",
    "size": 13,
    "weight": "bold",
    "narrow": {
     "x": 326,
-    "y": 306,
+    "y": 314,
     "size": 12
    }
   }

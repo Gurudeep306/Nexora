@@ -55,10 +55,10 @@
       "w": 560,
       "lineH": 22,
       "lines": [
-        "./a.out            # real=eff=saved=1000",
-        "exec(\"/bin/login\") # setuid-root: eff=0",
-        "seteuid(1000)      # eff back to 1000",
-        "seteuid(0)         # eff back to 0 (saved!)",
+        "./a.out            # all three = 1000",
+        "exec(\"/bin/login\") # eff = 0 (root)",
+        "seteuid(1000)      # eff = 1000",
+        "seteuid(0)         # eff = 0 again",
         "setuid(1000)       # all three = 1000"
       ],
       "numbers": true,

@@ -186,14 +186,43 @@ def peterson_proof():
         for i, (txt, _tag, _tone) in enumerate(lines):
             els.append({"id": f"l{i}", "type": "text", "x": 20 if wide else 10, "y": 72 + i * 28,
                         "text": txt, "size": 15 if wide else 12, "tone": "muted"})
+        # The shared variables the proof reasons about, beside the proof on a
+        # laptop and under it on a phone.
+        names = ["flag[0]", "flag[1]", "turn", "P0", "P1"]
+        if wide:
+            bx, bw, bh = W - 190, 170, 40
+            pos = [(bx, 72 + k * 56) for k in range(len(names))]
+            base_h = 72 + len(lines) * 28 + 30
+        else:
+            bw, bh = (W - 20 - 8) / 3, 40
+            top = 72 + len(lines) * 28 + 4
+            pos = [(10 + (k % 3) * (bw + 4), top + (k // 3) * (bh + 8)) for k in range(len(names))]
+            base_h = top + 2 * (bh + 8) + 14
+        els.append({"id": "vh", "type": "text", "x": pos[0][0], "y": pos[0][1] - 12, "text": "what the proof knows", "size": 12, "weight": "bold"})
+        for k, (n, (x, y)) in enumerate(zip(names, pos)):
+            els.append({"id": f"v{k}", "type": "box", "x": x, "y": y, "w": bw, "h": bh, "label": f"{n}: ?", "size": 13, "mono": True})
+        def state(i):
+            # line index -> (flag0, flag1, turn, P0, P1) with tones
+            st = [("flag[0]: true", "info"), ("flag[1]: true", "info"), ("turn: ?", "muted"), ("P0: in CS?", "danger"), ("P1: in CS?", "danger")]
+            if i >= 6:
+                st[2] = ("turn: 0", "warning")
+            if i >= 7:
+                st[3] = ("P0: passes", "success")
+            if i >= 10:
+                st[4] = ("P1: spins", "danger")
+            if i >= 13:
+                st[3] = ("P0: inside", "success")
+                st[4] = ("P1: waits", "success")
+            return st
         steps = []
         for i, (txt, tag, tone) in enumerate(lines):
             steps.append({"caption": txt, "patches": [
                 {"id": "tag", "set": {"text": tag, "tone": tone}},
                 {"id": f"l{i}", "set": {"tone": tone}},
-            ] + ([{"id": f"l{j}", "set": {"tone": "success"}} for j in range(i) if j not in (i,)] )})
+            ] + ([{"id": f"l{j}", "set": {"tone": "success"}} for j in range(i) if j not in (i,)] )
+              + [{"id": f"v{k}", "set": {"label": lab, "tone": t}} for k, (lab, t) in enumerate(state(i))]})
         return {"title": "Why Peterson's algorithm guarantees mutual exclusion",
-                "height": 72 + len(lines) * 28 + 30, "intro": "", "elements": els, "steps": steps}
+                "height": base_h, "intro": "", "elements": els, "steps": steps}
 
     spec = R(build)
     spec["intro"] = ("Assume, for contradiction, that both processes are inside the critical section at once. "
@@ -413,8 +442,10 @@ def tas_race():
 
 # ── 10. Compare-and-swap lock ────────────────────────────────────────────────
 def cas_lock():
-    lines = (["while !CAS(lock,0,1)", "  spin", "  critical", "lock = 0", "remainder"],
-             ["while !CAS(lock,0,1)", "  spin", "  critical", "lock = 0", "remainder"])
+    # The CAS call is split over two lines so it fits a phone's code panel;
+    # pcs below are written for the one-line form and shifted after.
+    lines = (["while !CAS(lock,", "          0, 1)", "  spin", "  critical", "lock = 0", "remainder"],
+             ["while !CAS(lock,", "          0, 1)", "  spin", "  critical", "lock = 0", "remainder"])
     events = [
         {"p": 0, "pcs": (0, 4), "cs": [], "caption": "lock = 0. P0 calls CAS(lock, 0, 1): compare lock with 0 — equal, so store 1 and return TRUE. The lock was free: P0 acquired it in one atomic step.",
          "status": "P0 CAS(0->1): true", "vars": {"b_l": _b("lock = 1", "success", "success"), "b_r": _b("CAS true", "success")}},
@@ -433,9 +464,11 @@ def cas_lock():
         {"p": 1, "pcs": (4, 0), "cs": [], "caption": "P1 exits with lock = 0. CAS gives the same guarantee as TAS — mutual exclusion via one atomic step — and is also the building block of lock-free algorithms (it can implement wait-free updates).",
          "status": "done", "vars": {"b_l": _b("lock = 0", "ink"), "b_r": _b("-", "muted")}},
     ]
+    for e in events:
+        e["pcs"] = tuple(pc + 1 if pc >= 1 else pc for pc in e["pcs"])
     return ev_scene("os-peterson-and-locks-cas", "Compare-and-swap lock",
                     "CAS(lock, expected, new) swaps only if lock == expected and returns whether it swapped. The lock is: while (!CAS(&lock, 0, 1)); — exit is lock = 0.",
-                    lines, events, ["b_l", "b_r"], h=390, status0="lock = 0")
+                    lines, events, ["b_l", "b_r"], h=410, status0="lock = 0")
 
 
 # ── 11. Swap / exchange lock ─────────────────────────────────────────────────

@@ -300,12 +300,77 @@ def pyq_1998():
                        "Final value S = 10 − 6 + 4 = 8 — option B. (GATE 1998-a-31.)")
 
 
+def phase_trace(init, ops, title, intro, final_caption):
+    """Long runs of P and V, taught in phases: a phase ends where S crosses 0
+    (P starts blocking, or V stops waking someone)."""
+    s, ev = trace_ops("S", init, ops)
+    phases = []
+    for k, e in enumerate(ev):
+        kind = (e["op"], bool(e["blocked"]), bool(e["woke"]))
+        if phases and phases[-1]["kind"] == kind:
+            phases[-1]["end"] = k + 1
+            phases[-1]["value"] = e["value"]
+            phases[-1]["n"] += 1
+        else:
+            phases.append({"kind": kind, "start": k + 1, "end": k + 1, "n": 1, "value": e["value"], "op": e["op"]})
+    for ph in phases:
+        op, blocked, woke = ph["kind"]
+        ph["what"] = ("blocks" if blocked else "wakes 1") if (blocked or woke) else "no wait"
+
+    def build(W):
+        wide = W > 400
+        pad = 20 if wide else 12
+        rows = [["ops", "what", "S after", "waiting"]] + [["", "", "", ""] for _ in phases]
+        cw = 120 if wide else (W - 2 * pad) // 4
+        els = [
+            {"id": "ch", "type": "chart", "x": pad, "y": 40, "w": W - 2 * pad, "h": 180,
+             "bars": [{"label": f"{ph['op']}×{ph['n']}", "value": 0} for ph in phases],
+             "max": max(init, max(abs(ph["value"]) for ph in phases)),
+             "label": f"|S| after each phase (start {init})"},
+            {"id": "tb", "type": "table", "x": pad, "y": 250, "cellW": cw, "cellH": 30, "rows": rows, "header": True, "mono": True},
+            {"id": "note", "type": "text", "x": pad, "y": 250 + 30 * len(rows) + 34, "text": "", "size": 14, "weight": "bold"},
+        ]
+        H = 250 + 30 * len(rows) + 70
+        steps = []
+        before = init
+        for i, ph in enumerate(phases):
+            op, blocked, woke = ph["kind"]
+            v = ph["value"]
+            rows[i + 1] = [f"{ph['op']} {ph['start']}–{ph['end']}" if ph["n"] > 1 else f"{ph['op']} {ph['start']}",
+                           ph["what"], str(v), str(max(0, -v))]
+            if op == "P" and not blocked:
+                cap = f"{ph['n']} P operations: S falls from {before} to {v}. S stays ≥ 0, so nobody waits."
+            elif op == "P":
+                cap = f"{ph['n']} more P operations: S goes from {before} to {v}. Every one of them blocks — a negative S counts the waiting processes ({-v} now)."
+            elif woke:
+                cap = f"{ph['n']} V operations: S rises from {before} to {v}, and each V wakes one waiting process ({max(0, -v)} still waiting)."
+            else:
+                cap = f"{ph['n']} V operations with nobody waiting: S rises from {before} to {v}."
+            tone = "danger" if v < 0 else "info"
+            steps.append({"caption": cap, "patches": [
+                {"id": "ch", "set": {"bars": [{"label": f"{q['op']}×{q['n']}", "value": abs(q["value"]) if j <= i else 0,
+                                               "tone": ("danger" if q["value"] < 0 else "info") if j <= i else "info"}
+                                              for j, q in enumerate(phases)]}},
+                {"id": "tb", "set": {"rows": [list(r) for r in rows], "highlight": [[i + 1, 2], [i + 1, 3]]}},
+            ]})
+            before = v
+        steps.append({"caption": final_caption, "patches": [
+            {"id": "ch", "set": {"bars": [{"label": f"{q['op']}×{q['n']}", "value": abs(q["value"]),
+                                           "tone": "success" if j == len(phases) - 1 else ("danger" if q["value"] < 0 else "info")}
+                                          for j, q in enumerate(phases)]}},
+            {"id": "note", "set": {"text": f"final S = {s.value}", "tone": "success"}},
+        ]})
+        return {"title": title, "height": H, "intro": intro, "elements": els, "steps": steps}
+
+    return responsive(build)
+
+
 def pyq_1992():
     ops = [("X", "P")] * 20 + [("X", "V")] * 15
     s, _ = trace_ops("S", 7, ops)
     assert s.value == 2
-    return value_trace(7, ops, "GATE 1992: value 7, then 20 P and 15 V",
-                       "At some instant a counting semaphore holds 7. Then 20 P operations and 15 V operations are completed on it. P and V only ever subtract or add 1, so the final value depends on the counts alone.",
+    return phase_trace(7, ops, "GATE 1992: value 7, then 20 P and 15 V",
+                       "At some instant a counting semaphore holds 7. Then 20 P operations and 15 V operations are completed on it. P and V only ever subtract or add 1, so the final value depends on the counts alone. We follow it in phases: a red bar is a negative S, whose size is the number of processes waiting.",
                        "Final value S = 7 − 20 + 15 = 2 — option B. (GATE 1992-a-2-x.)")
 
 
@@ -512,7 +577,7 @@ def pyq_2013():
         [("P", "S"), ("rmw", "x", -2), ("V", "S")],
     ]
     code = [
-        ["P(S)", "x = x+1 (not atomic)", "V(S)"],
+        ["P(S)", "x = x+1", "V(S)"],
         ["P(S)", "x = x+1", "V(S)"],
         ["P(S)", "x = x-2", "V(S)"],
         ["P(S)", "x = x-2", "V(S)"],

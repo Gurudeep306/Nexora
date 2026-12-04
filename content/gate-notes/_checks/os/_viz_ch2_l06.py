@@ -778,37 +778,32 @@ def pyq2007():
 
     def build(W):
         wide = W > 400
-        pad = 20 if wide else 10
-        lx, rx = pad + 10, W - pad - 110
-        ys = [60, 140, 220] if wide else [56, 150, 244]
-        els = []
+        pad = 20 if wide else 8
+        bw = 210 if wide else 142
+        bh = 44
+        lx, rx = pad, W - pad - bw
+        ys = [40, 130, 220]
+        els = [{"id": "hl", "type": "text", "x": lx, "y": 26, "text": "algorithm", "size": 12, "weight": "bold"},
+               {"id": "hr", "type": "text", "x": rx, "y": 26, "text": "what it schedules", "size": 12, "weight": "bold"}]
         for (l, lab), y in zip(left, ys):
-            els.append({"id": f"n{l}", "type": "node", "cx": lx + 55, "cy": y, "r": 30 if wide else 24, "label": l, "mono": True, "size": 14, "hidden": True})
-            if wide:
-                els.append({"id": f"t{l}", "type": "text", "x": lx + 95, "y": y + 5, "text": lab, "size": 13, "hidden": True})
-            else:
-                els.append({"id": f"t{l}", "type": "text", "x": lx + 55, "y": y + 42, "text": lab, "anchor": "middle", "size": 11, "hidden": True})
+            els.append({"id": f"n{l}", "type": "box", "x": lx, "y": y, "w": bw, "h": bh, "label": f"{l}  {lab}", "size": 13})
         for (r_, lab), y in zip(right, ys):
-            els.append({"id": f"m{r_}", "type": "node", "cx": rx + 45, "cy": y, "r": 26 if wide else 22, "label": r_, "mono": True, "size": 14, "hidden": True})
-            if wide:
-                els.append({"id": f"u{r_}", "type": "text", "x": rx - 40, "y": y - 12, "text": lab, "anchor": "end", "size": 13, "hidden": True})
-            else:
-                els.append({"id": f"u{r_}", "type": "text", "x": rx + 45, "y": y + 40, "text": lab, "anchor": "middle", "size": 11, "hidden": True})
+            els.append({"id": f"m{r_}", "type": "box", "x": rx, "y": y, "w": bw, "h": bh, "label": f"{r_}  {lab}", "size": 13})
         for a, b in match:
             els.append({"id": f"a{a}{b}", "type": "arrow", "from": f"n{a}", "to": f"m{b}", "head": "end", "hidden": True})
         steps = [
             {"caption": "GATE 2007 asked to match three algorithms with what they schedule. P is gang scheduling.",
-             "patches": [{"id": "nP", "set": {"hidden": False}}, {"id": "tP", "set": {"hidden": False}}]},
+             "patches": [{"id": "nP", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "Q is rate-monotonic scheduling: fixed priorities by period, for periodic tasks with deadlines.",
-             "patches": [{"id": "nQ", "set": {"hidden": False}}, {"id": "tQ", "set": {"hidden": False}}]},
+             "patches": [{"id": "nQ", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "R is fair-share scheduling: the CPU is shared among users or groups, not processes.",
-             "patches": [{"id": "nR", "set": {"hidden": False}}, {"id": "tR", "set": {"hidden": False}}]},
+             "patches": [{"id": "nR", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "On the right: 1 promises each user a guaranteed share of the CPU.",
-             "patches": [{"id": "m1", "set": {"hidden": False}}, {"id": "u1", "set": {"hidden": False}}]},
+             "patches": [{"id": "m1", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "2 is real-time scheduling: deadlines that must be met.",
-             "patches": [{"id": "m2", "set": {"hidden": False}}, {"id": "u2", "set": {"hidden": False}}]},
+             "patches": [{"id": "m2", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "3 is thread scheduling: the threads of one parallel job run together.",
-             "patches": [{"id": "m3", "set": {"hidden": False}}, {"id": "u3", "set": {"hidden": False}}]},
+             "patches": [{"id": "m3", "set": {"tone": "info", "fill": "info"}}]},
             {"caption": "Gang scheduling co-schedules the threads of one program, so P → 3.",
              "patches": [{"id": "aP3", "set": {"hidden": False}}]},
             {"caption": "Rate-monotonic is the classic real-time scheduler, so Q → 2.",
@@ -818,7 +813,7 @@ def pyq2007():
             {"caption": "Summary: P-3, Q-2, R-1 — the 2007 answer. Read each algorithm's purpose, then match; no computation needed.",
              "patches": []},
         ]
-        return {"title": "GATE 2007: match the scheduler to its purpose", "height": 280 if wide else 320,
+        return {"title": "GATE 2007: match the scheduler to its purpose", "height": 290,
                 "intro": "Match P, Q, R on the left with 1, 2, 3 on the right by drawing the correct arrows.",
                 "elements": els, "steps": steps}
 
