@@ -1,11 +1,8 @@
-import { useTheme } from '@/context/ThemeContext'
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { RefreshCw } from 'lucide-react'
+import { ArrowRight, Crosshair, Flame, Maximize2, RefreshCw, Search } from 'lucide-react'
 import {
   Button,
-  Card,
-  CardContent,
   ErrorState,
   LoadingBlock,
   PageHeader,
@@ -23,8 +20,7 @@ import { WebLeaderboard } from '@/components/nexus/WebLeaderboard'
 import { subjectHref } from '@/components/nexus/course'
 import { continueFrom, isDue, nextStep as findNextStep } from '@/components/nexus/insights'
 import { NexusPalette, type PaletteCommand } from '@/components/nexus/NexusPalette'
-import { ContinueChip, RadialSkeleton, RankCardSkeleton, useCelebration, useGoal, usePaletteHotkey } from '@/components/nexus/extras'
-import { Crosshair, Maximize2 } from 'lucide-react'
+import { RadialSkeleton, RankCardSkeleton, useCelebration, useGoal, usePaletteHotkey } from '@/components/nexus/extras'
 import type {
   NexusStatsResponse,
   NexusWebState,
@@ -37,24 +33,9 @@ import { INTRO_SKIP, pickIntro } from '@/components/nexus/intro'
 import { NexusTree } from '@/components/nexus/tree/NexusTree'
 import type { TreeData } from '@/components/nexus/tree/engine'
 import { Icon } from '@/components/icon/Icon'
-import { AtlasIndex, AtlasLedger } from '@/components/nexus/AtlasIndex'
-import { dependents } from '@/components/nexus/atlas-data'
+import { AtlasIndex } from '@/components/nexus/AtlasIndex'
 import '@/components/nexus/atlas.css'
-import { isJournalKit } from '@/theme/styles'
 
-/*
- * The Nexus.
- *   /nexus              all of computer science as one tree: field → subject
- *                       → chapter → topic, with your path drawn through it
- *                       (components/nexus/tree).
- * A subject's own page lives at /learn/<id>; old /nexus?subject= links
- * redirect there.
- */
-
-/**
- * The rank ladder shown under /ranks on the overview, placed by the web
- * rank: same ladder (names, badges, XP and solve gates), across subjects.
- */
 function webTitles(stats: NexusStatsResponse | null, player: RiftPlayer, levels: RiftLevel[]): NexusStatsResponse | null {
   if (!stats || stats.allTitles.length !== levels.length) return stats
   const cur = stats.allTitles[player.level - 1]
@@ -74,14 +55,12 @@ function webTitles(stats: NexusStatsResponse | null, player: RiftPlayer, levels:
 
 export default function NexusPage() {
   const [params] = useSearchParams()
-  // Older links: ?subject=x[&node=y] and ?node=x:y open the subject's page.
   const node = params.get('node')
   const subject = params.get('subject') ?? (node?.includes(':') ? node.split(':')[0] : null)
   const nodeId = node?.includes(':') ? node.split(':').slice(1).join(':') : node
   return subject ? <SubjectRedirect subject={subject} node={nodeId} /> : <RadialOverview />
 }
 
-/** Old links (/nexus?subject=x&node=y) open the subject's own page. */
 function SubjectRedirect({ subject, node }: { subject: string; node: string | null }) {
   const [structure, setStructure] = useState<NexusWebStructure | null>(() => cachedStructure())
   useEffect(() => {
@@ -96,17 +75,13 @@ function SubjectRedirect({ subject, node }: { subject: string; node: string | nu
   return <LoadingBlock rows={6} />
 }
 
-/* ── every subject in one radial tree ── */
-
 function RadialOverview() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
-  // The tree opens first everywhere (phones get its list layout).
   const [tab, setTab] = useState<'index' | 'map' | 'ranks'>(() => {
     const asked = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null
     return asked === 'ranks' || asked === 'map' ? asked : 'index'
   })
-  // The opening animation: full on the first open this session, short after.
   const [intro] = useState(() => pickIntro(typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
   const [introState, setIntroState] = useState<string>(intro.mode)
   useEffect(() => {
@@ -117,7 +92,6 @@ function RadialOverview() {
   const { user } = useAuth()
   const username = user?.username ?? ''
 
-  // From the device at once, then fresh in the background.
   const [structure, setStructure] = useState<NexusWebStructure | null>(() => cachedStructure())
   const [state, setState] = useState<NexusWebState | null>(() => cachedState(username))
   const [error, setError] = useState<string | null>(null)
@@ -143,7 +117,6 @@ function RadialOverview() {
     { cacheKey: `stats:${username}` },
   )
 
-  // A concept opens its lesson, in place on its subject's page.
   const setSel = useCallback(
     (key: string | null) => {
       if (!key) return
@@ -153,7 +126,6 @@ function RadialOverview() {
     },
     [navigate, structure],
   )
-  // A subject opens its own page (with its tree); a node lands on it there.
   const openSubject = useCallback(
     (id: string, nodeId?: string) => {
       const c = structure?.clusters.find((x) => x.id === id)
@@ -162,7 +134,6 @@ function RadialOverview() {
     [navigate, structure],
   )
 
-  // Goal path, review hints, the next step, where you left off, celebrations.
   const { goal, plan, setGoal } = useGoal(structure?.routes ?? [], clusters)
   const due = useMemo(() => {
     const out = new Set<string>()
@@ -171,7 +142,27 @@ function RadialOverview() {
   }, [clusters])
   const next = useMemo(() => (clusters ? findNextStep(clusters) : null), [clusters])
   const resume = useMemo(() => (clusters ? continueFrom(clusters) : null), [clusters])
-  // What the tree draws: the merged web plus where you are and your goal.
+
+  const nextTopicInfo = useMemo(() => {
+    const key = plan?.next[0] ?? next
+    if (!key || !clusters) return null
+    const [sid, ...rest] = key.split(':')
+    const nid = rest.join(':')
+    const c = clusters.find((x) => x.id === sid)
+    const n = c?.nodes.find((x) => x.id === nid)
+    return c && n ? { key, subjectName: c.name, topicName: n.n } : null
+  }, [plan, next, clusters])
+
+  const dueTopicInfo = useMemo(() => {
+    const first = [...due][0]
+    if (!first || !clusters) return null
+    const [sid, ...rest] = first.split(':')
+    const nid = rest.join(':')
+    const c = clusters.find((x) => x.id === sid)
+    const n = c?.nodes.find((x) => x.id === nid)
+    return c && n ? { key: first, subjectName: c.name, topicName: n.n, count: due.size } : null
+  }, [due, clusters])
+
   const treeData = useMemo<TreeData>(
     () => ({
       clusters: clusters ?? [],
@@ -188,7 +179,6 @@ function RadialOverview() {
   useCelebration(clusters, !refreshing && !!state)
   const [paletteOpen, setPaletteOpen] = useState(false)
   usePaletteHotkey(() => setPaletteOpen(true))
-  // Palette commands for the tree; the counter makes a repeat run again.
   const [treeCmd, setTreeCmd] = useState<string | null>(() => (params.get('focus') ? `subject:${params.get('focus')}` : null))
   const run = (cmd: string) => {
     setTab('map')
@@ -204,43 +194,44 @@ function RadialOverview() {
 
   const allNodes = useMemo(() => (clusters ?? []).flatMap((c) => c.nodes), [clusters])
   const mastered = allNodes.filter((n) => n.s === 2).length
+  const started = (clusters ?? []).filter((c) => c.nodes.some((n) => n.s === 2 || n.p > 0)).length
+  const pct = allNodes.length ? Math.round((mastered / allNodes.length) * 100) : 0
+
   const brief = useMemo(() => {
     if (!state || !clusters) return undefined
     const p = state.player
     return [
       `Web rank: level ${p.level} (${p.name}), ${p.xp} web XP across every subject; ${p.xpInLevel}/${p.xpForNext} XP toward the next level.`,
-      `The Nexus tree: computer science as fields, ${clusters.length} subjects, chapters and topics; ${mastered}/${allNodes.length} topics learned.`,
-    ]
-      .filter(Boolean)
-      .join('\n')
-  }, [state, clusters, mastered, allNodes.length])
+      `Nexus curriculum: ${clusters.length} subjects across CS domains; ${mastered}/${allNodes.length} topics mastered (${pct}%).`,
+    ].join('\n')
+  }, [state, clusters, mastered, allNodes.length, pct])
   useAgentPageContext({ label: 'Nexus', visibleText: brief })
 
-  // The Field Journal calls the web "The Atlas": every subject a
-  // constellation, every skill a star. Other styles keep "The Nexus".
-  const atlas = isJournalKit(useTheme().shown.style)
-  const deps = useMemo(() => dependents(clusters ?? []), [clusters])
-  // A constellation is started once one of its stars is lit or begun (open alone isn't started).
-  const started = (clusters ?? []).filter((c) => c.nodes.some((n) => n.s === 2 || n.p > 0)).length
-  const pct = allNodes.length ? Math.round((mastered / allNodes.length) * 100) : 0
   const header = (
     <PageHeader
       icon="nexus"
-      eyebrow="The Nexus"
-      title="The tree of computer science"
+      eyebrow="Nexus Curriculum"
+      title="Computer Science Skill Map"
       subtitle={
         clusters
-          ? `Every field, subject, chapter and topic in one tree, with your path drawn through it. ${mastered} of ${allNodes.length} topics learned · ${started} of ${clusters.length} subjects started · ${pct}%.`
-          : 'Every field, subject, chapter and topic in one tree, with your path drawn through it.'
+          ? `${mastered} of ${allNodes.length} topics mastered (${pct}%) · ${started} of ${clusters.length} subjects active.`
+          : 'Structured domain-to-subject roadmap and interactive dependency tree.'
       }
       actions={
-        <Button variant="outline" size="sm" onClick={() => refresh(true)} aria-label="Refresh nexus data">
-          <RefreshCw className={cn('size-3.5', refreshing && 'animate-spin')} />
-          Refresh
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" onClick={() => setPaletteOpen(true)} aria-label="Search curriculum">
+            <Search className="size-3.5" />
+            Jump
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => refresh(true)} aria-label="Refresh nexus data">
+            <RefreshCw className={cn('size-3.5', refreshing && 'animate-spin')} />
+            Refresh
+          </Button>
+        </div>
       }
     />
   )
+
   if (!state || !clusters) {
     return (
       <div>
@@ -259,98 +250,100 @@ function RadialOverview() {
       </div>
     )
   }
+
   const player = state.player
   const week = state.week
-
   const hud = (d: number) => ({ '--nx-hud-d': `${d}ms` }) as CSSProperties
+
   return (
-    // The header fades in; the tree unfolds by itself.
     <div data-intro={introState === 'done' ? 'done' : 'fade'}>
       <div className="nx-hud" style={hud(0)}>
         {header}
       </div>
-      {atlas ? (
-        <div className="nx-hud" style={hud(70)}>
-          <AtlasLedger
-            level={player.level}
-            name={player.name}
-            xpInLevel={player.xpInLevel}
-            xpForNext={player.xpForNext}
-            toNext={player.xpToNext ? `about ${player.conceptsToNext} more ${player.conceptsToNext === 1 ? 'star' : 'stars'} to the next level` : 'top rank reached'}
-            mastered={mastered}
-            total={allNodes.length}
-            week={week}
-            streak={statsApi.data?.streak.current}
-          />
+
+      {/* Executive Telemetry Bento Strip */}
+      <section className="nx-hud nx-telemetry" style={hud(60)} aria-label="Curriculum progress">
+        <div className="nx-stat-card">
+          <div className="flex items-center gap-3">
+            <RankGlyph level={player.level} size={36} />
+            <div className="min-w-0 flex-1">
+              <p className="nx-stat-kicker">Web Rank · Level {player.level}</p>
+              <p className="m-0 font-display text-base font-semibold tracking-tight text-text-primary">{player.name}</p>
+            </div>
+            <span className="font-mono text-xs font-semibold text-accent-brand tabular-nums">{formatNumber(player.xp)} XP</span>
+          </div>
+          <div className="mt-2">
+            <XpBar xp={player.xpInLevel} nextLevelXp={player.xpForNext} levelName={`Level ${player.level}`} />
+          </div>
+          <p className="nx-stat-sub">
+            {player.xpToNext ? `~${player.conceptsToNext} topics (${formatNumber(player.xpToNext)} XP) to next rank` : 'Maximum web rank achieved'}
+          </p>
         </div>
-      ) : (
-      /* The web rank telemetry strip. */
-      <Card className="nx-hud mb-5 border-border bg-bg-surface" style={hud(70)}>
-        <CardContent className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="min-w-0 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <RankGlyph level={player.level} size={38} />
+
+        <div className="nx-stat-card">
+          <p className="nx-stat-kicker">Topics Mastered</p>
+          <p className="nx-stat-big">
+            {mastered} <span className="text-sm font-normal text-text-muted">/ {allNodes.length}</span>
+          </p>
+          <p className="nx-stat-sub">{pct}% of full CS curriculum</p>
+        </div>
+
+        <div className="nx-stat-card">
+          <p className="nx-stat-kicker">This Week</p>
+          <p className="nx-stat-big">+{week ? week.concepts : 0}</p>
+          <p className="nx-stat-sub">+{formatNumber(week ? week.xp : 0)} XP earned</p>
+        </div>
+
+        <div className="nx-stat-card">
+          <p className="nx-stat-kicker">Streak &amp; Scope</p>
+          <p className="nx-stat-big flex items-center gap-1.5">
+            <Flame className="size-5 text-accent-brand" aria-hidden="true" />
+            {statsApi.data?.streak.current ?? 0}d
+          </p>
+          <p className="nx-stat-sub">
+            {started}/{clusters.length} subjects active
+          </p>
+        </div>
+      </section>
+
+      {/* Next-Step Action Strip */}
+      {(resume || nextTopicInfo || dueTopicInfo) && (
+        <section className="nx-hud nx-next-strip" style={hud(100)} aria-label="Recommended next steps">
+          {resume && (
+            <button
+              type="button"
+              className="nx-next-card is-primary"
+              onClick={() => openSubject(resume.subject, resume.key.split(':').slice(1).join(':'))}
+            >
               <div className="min-w-0">
-                <p className="font-display text-base font-semibold tracking-tight text-text-primary">
-                  Level {player.level} · {player.name}
-                </p>
-                <p className="font-mono text-[11.5px] text-text-muted tabular-nums">
-                  {mastered}/{allNodes.length} topics mastered · {formatNumber(player.xp)} web XP
-                </p>
+                <span className="nx-stat-kicker text-accent-brand">Resume Lesson</span>
+                <span className="nx-next-title">{resume.name}</span>
+                <span className="nx-next-why">{resume.subjectName}</span>
               </div>
-            </div>
-            <XpBar xp={player.xpInLevel} nextLevelXp={player.xpForNext} levelName={`Web ${player.name}`} />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
-              {player.xpToNext ? (
-                <span>
-                  Next rank in{' '}
-                  <span className="font-mono font-medium text-text-primary tabular-nums">
-                    ~{player.conceptsToNext} topic{player.conceptsToNext === 1 ? '' : 's'}
-                  </span>{' '}
-                  · <span className="font-mono font-medium text-accent-brand tabular-nums">{formatNumber(player.xpToNext)} XP</span>
-                </span>
-              ) : (
-                <span>Top web rank reached.</span>
-              )}
-              {week && (
-                <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-text-muted" aria-label="This week">
-                  <span className="font-mono text-[10.5px] font-semibold tracking-wider uppercase text-text-muted">This week</span>
-                  <span>
-                    <span className="font-mono font-medium text-text-primary tabular-nums">{week.concepts}</span> mastered
-                  </span>
-                  <span>
-                    <span className="font-mono font-medium text-text-primary tabular-nums">+{formatNumber(week.xp)}</span> XP
-                  </span>
-                  {statsApi.data && (
-                    <span>
-                      <span className="font-mono font-medium text-text-primary tabular-nums">{statsApi.data.streak.current}</span>d streak
-                    </span>
-                  )}
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="grid grid-cols-3 divide-x divide-border rounded-[8px] border border-border bg-bg-app/50">
-            <div className="px-4 py-2.5 text-center">
-              <p className="font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">{player.level}</p>
-              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">Web Rank</p>
-            </div>
-            <div className="px-4 py-2.5 text-center">
-              <p className="flex items-center justify-center gap-1 font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">
-                <Icon name="flame" className="size-3.5 text-text-muted" aria-hidden="true" />
-                {statsApi.data?.streak.current ?? '—'}
-              </p>
-              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">
-                Streak{statsApi.data ? ` · ${statsApi.data.streak.best}` : ''}
-              </p>
-            </div>
-            <div className="px-4 py-2.5 text-center">
-              <p className="font-display text-xl font-semibold tracking-tight text-text-primary tabular-nums">{clusters.length}</p>
-              <p className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-text-muted uppercase">Subjects</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+              <ArrowRight className="size-4 shrink-0 text-accent-brand" />
+            </button>
+          )}
+          {nextTopicInfo && nextTopicInfo.key !== resume?.key && (
+            <button type="button" className="nx-next-card" onClick={() => setSel(nextTopicInfo.key)}>
+              <div className="min-w-0">
+                <span className="nx-stat-kicker">Recommended Next</span>
+                <span className="nx-next-title">{nextTopicInfo.topicName}</span>
+                <span className="nx-next-why">{nextTopicInfo.subjectName}</span>
+              </div>
+              <ArrowRight className="size-4 shrink-0 text-text-muted" />
+            </button>
+          )}
+          {dueTopicInfo && (
+            <button type="button" className="nx-next-card" onClick={() => setSel(dueTopicInfo.key)}>
+              <div className="min-w-0">
+                <span className="nx-stat-kicker">Due for Review ({dueTopicInfo.count})</span>
+                <span className="nx-next-title">{dueTopicInfo.topicName}</span>
+                <span className="nx-next-why">{dueTopicInfo.subjectName}</span>
+              </div>
+              <ArrowRight className="size-4 shrink-0 text-text-muted" />
+            </button>
+          )}
+        </section>
       )}
 
       <div className="nx-hud mb-5 flex flex-wrap items-center justify-between gap-3" style={hud(140)}>
@@ -358,18 +351,14 @@ function RadialOverview() {
           variant="pills"
           items={[
             { id: 'index', label: 'Skill Map', icon: <Icon name="book" className="size-3.5" aria-hidden="true" /> },
-            { id: 'map', label: 'Tree View', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
-            { id: 'ranks', label: 'Ranks', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" />, badge: statsApi.data ? statsApi.data.allTitles.length : undefined },
+            { id: 'map', label: 'Interactive Tree', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
+            { id: 'ranks', label: 'Ranks & Leaderboard', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" />, badge: statsApi.data ? statsApi.data.allTitles.length : undefined },
           ]}
           active={tab}
           onChange={(id) => setTab(id as 'index' | 'map' | 'ranks')}
         />
-        {(tab === 'index' || tab === 'map') && resume && (
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <ContinueChip name={resume.name} subjectName={resume.subjectName} onClick={() => openSubject(resume.subject, resume.key.split(':').slice(1).join(':'))} />
-          </div>
-        )}
       </div>
+
       <NexusPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
@@ -384,7 +373,6 @@ function RadialOverview() {
         <AtlasIndex
           clusters={clusters}
           streams={structure?.streams ?? []}
-          deps={deps}
           onOpen={(id) => openSubject(id)}
           onShow={(id) => {
             setTab('map')
