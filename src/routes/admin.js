@@ -261,6 +261,7 @@ function createAdminRouter(deps) {
         })(),
         maintenance: s.maintenance.enabled ? { message: s.maintenance.message } : null,
         defaultStyle: s.default_style,
+        themeConfig: s.theme_config && Object.keys(s.theme_config).length ? s.theme_config : null,
         banners: announcements.filter((x) => x.kind === "banner").slice(0, 3),
         broadcasts: announcements.filter((x) => x.kind === "broadcast").slice(0, 8),
         notices,
@@ -1173,6 +1174,35 @@ function createAdminRouter(deps) {
       await audit(req, "site.default_style", { targetType: "site", target: "default_style", before, after });
       siteChanged();
       res.json({ ok: true, default_style: after });
+    }),
+  );
+
+  router.put(
+    "/api/admin/site/theme-config",
+    requirePerm("site.settings"),
+    h(async (req, res) => {
+      const before = (await getSettings()).theme_config;
+      const b = req.body && typeof req.body === "object" ? req.body : {};
+      const pick = (k, max = 40) => (typeof b[k] === "string" && /^[a-z0-9-]{1,40}$/.test(b[k]) ? b[k].slice(0, max) : undefined);
+      const after = {
+        style: pick("style") || "aurora-silk",
+        accent: pick("accent") || "theme",
+        ink: pick("ink") || "theme",
+        uiFont: pick("uiFont") || "theme",
+        headingFont: pick("headingFont") || "theme",
+        readFont: pick("readFont") || "theme",
+        codeFont: pick("codeFont") || "jetbrains",
+        textSize: pick("textSize") || "default",
+        corners: pick("corners") || "theme",
+        tabStyle: pick("tabStyle") || "theme",
+        drawings: b.drawings === "off" ? "off" : "theme",
+        enforceForAll: !!b.enforceForAll,
+      };
+      await setSetting("theme_config", after, req.access.username);
+      await setSetting("default_style", after.style, req.access.username);
+      await audit(req, "site.theme_config", { targetType: "site", target: "theme_config", before, after });
+      siteChanged();
+      res.json({ ok: true, themeConfig: after });
     }),
   );
 
