@@ -359,6 +359,7 @@ export function Shelf({ achievements, onAll }: { achievements: Achievement[]; on
     <Folio
       kicker="Milestones"
       title={`${earned.length} of ${achievements.length} unlocked`}
+      className="pf-span-5"
       action={
         onAll && achievements.length > 0 ? (
           <button type="button" className="pf-panel-action" onClick={onAll}>
