@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Crosshair, Flame, Maximize2, RefreshCw, Search } from 'lucide-react'
+import { ArrowRight, Crosshair, Maximize2, RefreshCw, Search } from 'lucide-react'
 import {
   Button,
   ErrorState,
@@ -8,7 +8,6 @@ import {
   PageHeader,
   RankGlyph,
   Tabs,
-  XpBar,
 } from '@/components/ui'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -210,12 +209,11 @@ function RadialOverview() {
   const header = (
     <PageHeader
       icon="nexus"
-      eyebrow="Nexus Curriculum"
-      title="Computer Science Skill Map"
+      title="Nexus"
       subtitle={
         clusters
-          ? `${mastered} of ${allNodes.length} topics mastered (${pct}%) · ${started} of ${clusters.length} subjects active.`
-          : 'Structured domain-to-subject roadmap and interactive dependency tree.'
+          ? `${formatNumber(mastered)} of ${formatNumber(allNodes.length)} topics mastered · ${pct}%`
+          : 'Every computer-science subject, and how its topics connect.'
       }
       actions={
         <div className="flex items-center gap-2">
@@ -261,98 +259,82 @@ function RadialOverview() {
         {header}
       </div>
 
-      {/* Executive Telemetry Bento Strip */}
-      <section className="nx-hud nx-telemetry" style={hud(60)} aria-label="Curriculum progress">
-        <div className="nx-stat-card">
-          <div className="flex items-center gap-3">
-            <RankGlyph level={player.level} size={36} />
-            <div className="min-w-0 flex-1">
-              <p className="nx-stat-kicker">Web Rank · Level {player.level}</p>
-              <p className="m-0 font-display text-base font-semibold tracking-tight text-text-primary">{player.name}</p>
-            </div>
-            <span className="font-mono text-xs font-semibold text-accent-brand tabular-nums">{formatNumber(player.xp)} XP</span>
+      {/* One calm summary: the next step on the left, where you stand on the right. */}
+      <section className="nx-hud nx-summary" style={hud(60)} aria-label="Your progress">
+        <div className="nx-summary-main">
+          {(() => {
+            const p = resume ? { kicker: 'Continue', title: resume.name, sub: resume.subjectName, go: () => openSubject(resume.subject, resume.key.split(':').slice(1).join(':')) } : nextTopicInfo ? { kicker: 'Next step', title: nextTopicInfo.topicName, sub: nextTopicInfo.subjectName, go: () => setSel(nextTopicInfo.key) } : null
+            return p ? (
+              <>
+                <p className="nx-summary-kicker">{p.kicker}</p>
+                <h2 className="nx-summary-title">{p.title}</h2>
+                <p className="nx-summary-sub">{p.sub}</p>
+                <div className="nx-summary-actions">
+                  <Button size="sm" onClick={p.go}>
+                    {p.kicker === 'Continue' ? 'Continue' : 'Start'}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Button>
+                  {dueTopicInfo && (
+                    <button type="button" className="nx-summary-link" onClick={() => setSel(dueTopicInfo.key)}>
+                      {dueTopicInfo.count} due for review · {dueTopicInfo.topicName}
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="nx-summary-kicker">All caught up</p>
+                <h2 className="nx-summary-title">Pick any subject to keep going</h2>
+                <p className="nx-summary-sub">Every topic you have started is up to date.</p>
+              </>
+            )
+          })()}
+        </div>
+        <dl className="nx-summary-stats">
+          <div className="nx-summary-stat">
+            <dt>Rank</dt>
+            <dd>
+              <span className="flex items-center gap-2">
+                <RankGlyph level={player.level} size={18} />
+                {player.name}
+                <span className="font-normal text-text-muted">· level {player.level}</span>
+              </span>
+              <span className="nx-summary-bar" role="progressbar" aria-label="XP towards the next rank" aria-valuenow={player.xpInLevel} aria-valuemin={0} aria-valuemax={player.xpForNext || 1}>
+                <span style={{ width: `${player.xpForNext ? Math.min(100, (player.xpInLevel / player.xpForNext) * 100) : 100}%` }} />
+              </span>
+              <span className="nx-summary-note">
+                {player.xpToNext ? `${formatNumber(player.xpInLevel)} of ${formatNumber(player.xpForNext)} XP · ${formatNumber(player.xpToNext)} to the next rank` : 'Highest rank reached'}
+              </span>
+            </dd>
           </div>
-          <div className="mt-2">
-            <XpBar xp={player.xpInLevel} nextLevelXp={player.xpForNext} levelName={`Level ${player.level}`} />
+          <div className="nx-summary-stat">
+            <dt>This week</dt>
+            <dd>
+              <span>
+                <span className="nx-summary-num">{week ? week.concepts : 0}</span> {(week ? week.concepts : 0) === 1 ? 'topic' : 'topics'}
+              </span>
+              <span className="nx-summary-note">{formatNumber(week ? week.xp : 0)} XP earned</span>
+            </dd>
           </div>
-          <p className="nx-stat-sub">
-            {player.xpToNext ? `~${player.conceptsToNext} topics (${formatNumber(player.xpToNext)} XP) to next rank` : 'Maximum web rank achieved'}
-          </p>
-        </div>
-
-        <div className="nx-stat-card">
-          <p className="nx-stat-kicker">Topics Mastered</p>
-          <p className="nx-stat-big">
-            {mastered} <span className="text-sm font-normal text-text-muted">/ {allNodes.length}</span>
-          </p>
-          <p className="nx-stat-sub">{pct}% of full CS curriculum</p>
-        </div>
-
-        <div className="nx-stat-card">
-          <p className="nx-stat-kicker">This Week</p>
-          <p className="nx-stat-big">+{week ? week.concepts : 0}</p>
-          <p className="nx-stat-sub">+{formatNumber(week ? week.xp : 0)} XP earned</p>
-        </div>
-
-        <div className="nx-stat-card">
-          <p className="nx-stat-kicker">Streak &amp; Scope</p>
-          <p className="nx-stat-big flex items-center gap-1.5">
-            <Flame className="size-5 text-accent-brand" aria-hidden="true" />
-            {statsApi.data?.streak.current ?? 0}d
-          </p>
-          <p className="nx-stat-sub">
-            {started}/{clusters.length} subjects active
-          </p>
-        </div>
+          <div className="nx-summary-stat">
+            <dt>Streak</dt>
+            <dd>
+              <span>
+                <span className="nx-summary-num">{statsApi.data?.streak.current ?? 0}</span> {(statsApi.data?.streak.current ?? 0) === 1 ? 'day' : 'days'}
+              </span>
+              <span className="nx-summary-note">{started} of {clusters.length} subjects started</span>
+            </dd>
+          </div>
+        </dl>
       </section>
-
-      {/* Next-Step Action Strip */}
-      {(resume || nextTopicInfo || dueTopicInfo) && (
-        <section className="nx-hud nx-next-strip" style={hud(100)} aria-label="Recommended next steps">
-          {resume && (
-            <button
-              type="button"
-              className="nx-next-card is-primary"
-              onClick={() => openSubject(resume.subject, resume.key.split(':').slice(1).join(':'))}
-            >
-              <div className="min-w-0">
-                <span className="nx-stat-kicker text-accent-brand">Resume Lesson</span>
-                <span className="nx-next-title">{resume.name}</span>
-                <span className="nx-next-why">{resume.subjectName}</span>
-              </div>
-              <ArrowRight className="size-4 shrink-0 text-accent-brand" />
-            </button>
-          )}
-          {nextTopicInfo && nextTopicInfo.key !== resume?.key && (
-            <button type="button" className="nx-next-card" onClick={() => setSel(nextTopicInfo.key)}>
-              <div className="min-w-0">
-                <span className="nx-stat-kicker">Recommended Next</span>
-                <span className="nx-next-title">{nextTopicInfo.topicName}</span>
-                <span className="nx-next-why">{nextTopicInfo.subjectName}</span>
-              </div>
-              <ArrowRight className="size-4 shrink-0 text-text-muted" />
-            </button>
-          )}
-          {dueTopicInfo && (
-            <button type="button" className="nx-next-card" onClick={() => setSel(dueTopicInfo.key)}>
-              <div className="min-w-0">
-                <span className="nx-stat-kicker">Due for Review ({dueTopicInfo.count})</span>
-                <span className="nx-next-title">{dueTopicInfo.topicName}</span>
-                <span className="nx-next-why">{dueTopicInfo.subjectName}</span>
-              </div>
-              <ArrowRight className="size-4 shrink-0 text-text-muted" />
-            </button>
-          )}
-        </section>
-      )}
 
       <div className="nx-hud mb-5 flex flex-wrap items-center justify-between gap-3" style={hud(140)}>
         <Tabs
           variant="pills"
           items={[
-            { id: 'index', label: 'Skill Map', icon: <Icon name="book" className="size-3.5" aria-hidden="true" /> },
-            { id: 'map', label: 'Interactive Tree', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
-            { id: 'ranks', label: 'Ranks & Leaderboard', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" />, badge: statsApi.data ? statsApi.data.allTitles.length : undefined },
+            { id: 'index', label: 'Map', icon: <Icon name="book" className="size-3.5" aria-hidden="true" /> },
+            { id: 'map', label: 'Tree', icon: <Icon name="map" className="size-3.5" aria-hidden="true" /> },
+            { id: 'ranks', label: 'Ranks', icon: <Icon name="trophy" className="size-3.5" aria-hidden="true" /> },
           ]}
           active={tab}
           onChange={(id) => setTab(id as 'index' | 'map' | 'ranks')}
