@@ -53,10 +53,11 @@ const step = (name, dark, i) => oklch(R[`${name}${dark ? 'Dark' : ''}`][`${name}
 function mode(dark) {
   const s = (i) => step('slate', dark, i)
   return {
-    // Light: slate-2 page, white cards. Dark: slate-1 page, slate-2 cards.
-    bg: dark ? [s(1), s(2), s(3), s(4), s(5)] : [s(2), '1.000 0.000 0', s(3), s(4), s(5)],
+    // Solid boxes: a card is a clear filled step above the page, not a line.
+    // Dark: slate-1 page, slate-3 cards. Light: slate-2 page, white cards.
+    bg: dark ? [s(1), s(3), s(4), s(5), s(6)] : [s(2), '1.000 0.000 0', s(3), s(4), s(5)],
     fg: [s(12), s(11), s(10)],
-    border: dark ? s(6) : s(7),
+    border: s(7),
     // Indigo: step 9 is the solid fill, 10 its hover; dark uses 11 so the
     // same colour also reads as link text on the dark page.
     accent: dark ? step('indigo', true, 11) : step('indigo', false, 9),
